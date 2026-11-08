@@ -22,6 +22,9 @@ confirmation; the numbered questions are at the end.
   is attenuated to **single-photon level at the SNSPD**.
 * **Context switching.** The context is chosen through the Python API, and a change takes effect from the next
   frame. The FPGA does not switch contexts by itself.
+* **Hold details (§2a)** are confirmed as proposed: immediate hold, an unconnected pin means run, a software hold
+  OR'ed with DIO0_P, and a fresh frame 0 on release.
+* **IM drive.** V_π = 3 V into 50 Ω, driven **directly from OUT1 and OUT2 with no RF amplifier** (§3a).
 
 ## 1. What the experiment does
 
@@ -145,6 +148,43 @@ DIO0_P (connector E1, 3.3 V) is a **hold input**.
   the prepared vector, at most 1, and for ψ the events give 1/√12 and the completions give 0. So OUT2's range is
   set by the probabilities, not by U.
 
+## 3a. Driving the modulators without an amplifier
+
+At null bias the transmitted field is E ∝ sin(πV/2V_π).
+
+* OUT1 and OUT2 give about **±0.5 V into 50 Ω** (±1 V open circuit, 50 Ω source). With **V_π = 3 V**, full scale
+  is a phase of x = π·0.5/6 ≈ 0.262 rad.
+* **Almost linear.** sin x / x = 0.9886 at full scale, so the field is 1.1% low there. Probabilities are about
+  2.3% low near the top and much less below it. The arcsin correction table (`set_output_lut`) removes this at
+  no cost, so it stays in the design. With the table switched off, the drive is linear in the amplitude.
+* **Light budget.** At full scale the intensity is sin²(0.262) ≈ 6.7% of the IM's peak transmission, about
+  −12 dB. At the homodyne this lowers the signal amplitude, so it should be checked against the SNR. At the
+  SNSPD it costs nothing, because the light is attenuated to single photons anyway.
+* **DAC scaling.** The DAC's full scale is mapped to the largest |amplitude| the channel has to play: max |v_i|
+  of the prepared vector on OUT1, max |y_j| on OUT2. The scaling can be set per frame type from Python.
+
+## 3b. DIO pins to BNC
+
+The DIO pins sit on connector **E1**, a 2×13 header with 2.54 mm pitch. Take DIO0_P, DIO1_P and GND to a small
+breakout box with panel-mount BNCs: signal to the centre, GND to the shield. Check the pin numbers against the E1
+pinout in Red Pitaya's documentation before wiring.
+
+* **DIO1_P (sync out).** This is 3.3 V LVCMOS with only a few mA of drive, so it **cannot drive a 50 Ω-terminated
+  input** to a proper logic level. Either:
+  * set the receiving input (time tagger or counter) to high impedance and fit about **33 Ω in series** at the
+    source, which makes a series-terminated line, or
+  * fit a **line driver** on the breakout, for example a 74LVC1G125 or similar, powered from E1's 3.3 V, if the
+    input must stay at 50 Ω. Even then, expect well under 3.3 V into 50 Ω and set the receiver's threshold to
+    match, for example 0.5–1 V.
+* **DIO0_P (hold in).** The maximum is **3.3 V + 0.55 V; the pin is not 5 V-tolerant.**
+  * A 3.3 V source can connect directly.
+  * A 5 V TTL source or a pulse generator set higher needs a 5 V-tolerant buffer on 3.3 V (for example a 74LVC1G17)
+    or a level shifter.
+  * A series resistor (about 1 kΩ) with clamp diodes to 3.3 V and GND is the minimum protection.
+  * Terminate in 50 Ω only if the source expects a 50 Ω load. The internal pull-down keeps an open BNC at "run".
+* Keep the cable from E1 to the box short and twist each signal with a ground wire, or use ribbon with alternating
+  grounds. The sync edges are only a few ns.
+
 ## 4. Python interface
 
 Python on the Red Pitaya's ARM processor writes FPGA registers and block RAM through `/dev/mem`. Optionally, a
@@ -170,8 +210,8 @@ These are from Red Pitaya's documentation; check them against your board.
 * Zynq 7010 SoC: dual-core ARM A9 and an FPGA with 80 DSP48E1 slices.
 * **IN1, IN2**: 14-bit, 125 MS/s, about DC–50/60 MHz. The jumper selects ±1 V (LV) or ±20 V (HV). Inputs are high
   impedance (1 MΩ), so a 50 Ω homodyne output needs external termination.
-* **OUT1, OUT2**: 14-bit, 125 MS/s, about ±1 V. The 50 Ω source gives about ±0.5 V into 50 Ω, so the IMs need RF
-  drivers to reach a useful fraction of V_π.
+* **OUT1, OUT2**: 14-bit, 125 MS/s, about ±1 V. The 50 Ω source gives about ±0.5 V into 50 Ω, which is ±V_π/6
+  for these IMs (§3a).
 * **E1**: 3.3 V digital I/O. DIO0_P is the default external trigger input; this design uses it as the **hold
   input** and **DIO1_P as the 1 MHz sync output**.
 * **Sample clock**: an on-board 125 MHz oscillator. A standard Gen 1 board cannot take an external ADC/DAC
@@ -190,18 +230,13 @@ These are from Red Pitaya's documentation; check them against your board.
 * the hold on DIO0_P;
 * the optics: same laser, external LO servo;
 * the photon level: bright at the homodyne, single photon at the SNSPD;
-* context switching: through the Python API.
+* context switching: through the Python API;
+* the hold details (§2a), as proposed;
+* the IM drive: V_π = 3 V, no amplifier (§3a).
 
 **Still open:**
 
-1. **Hold details (§2a).**
-   * Should hold act **immediately**, even mid-frame, or only at the end of the current frame?
-   * Should an unconnected DIO0_P mean **run** (pull-down)?
-   * Is a **software hold** from Python wanted, OR'ed with DIO0_P?
-   * When hold releases, is restarting at frame 0 with one dark OUT2 frame right?
-2. **IM drive.** What are the V_π values and RF drivers of IM1 and IM2? This sets the DAC scaling and the arcsin
-   predistortion.
-3. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
+1. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
    a PC, or both? Which time tagger records the SNSPD clicks?
-4. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
+2. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
    to include all three.
