@@ -148,6 +148,39 @@ DIO0_P (connector E1, 3.3 V) is a **hold input**.
   the prepared vector, at most 1, and for ψ the events give 1/√12 and the completions give 0. So OUT2's range is
   set by the probabilities, not by U.
 
+## 3c. Latency and throughput of the matrix multiply (estimate)
+
+**How it runs.** The multiply **streams with the input**. Each bin is 5 cycles (40 ns). As soon as a_i is
+integrated, 20 multiply-accumulators add U[j,i]·a_i into all twenty y_j in one cycle. Only the work after the
+last bin, a_20, adds latency.
+
+**Delay after the last input bin** (1 cycle = 8 ns; typical pipeline depths, to be confirmed by synthesis and a
+loop-back measurement):
+
+| step | cycles | ns |
+|---|---|---|
+| ADC pipeline + input registers | about 7–10 | 56–80 |
+| bin integrator (5-tap weighted sum) | about 3–4 | 24–32 |
+| **multiply-accumulate (last term)** | **about 4–6** | **32–48** |
+| rounding, scaling, arcsin LUT | about 3 | 24 |
+| output registers + DAC pipeline | about 3–5 | 24–40 |
+| **total, IN1 to OUT2** | **about 20–28** | **160–220** |
+
+* The FPGA's share, from a_20 to y ready, is about 10 cycles (~80 ns). Most of the rest is the converters.
+* The ADC latency is the least certain figure, because the Gen 1 ADC part has not been confirmed.
+* The homodyne cable and detector delay only shift the input bin alignment (`bin_delay`); they do not add to the
+  multiply.
+
+**Throughput is not a constraint.**
+
+* The load is 1 MHz × 20×20 = 0.4 GMAC/s. Twenty DSP48 slices at 125 MHz give 2.5 GMAC/s, so they are 16%
+  used, and four time-shared DSPs would also keep up.
+* The frame rate is limited by the 20 input bins (800 ns), not by the multiply.
+
+**It fits the frame plan.** The 5 empty bins (200 ns) at the end of each frame are about the same as the
+160–220 ns from input to output. So OUT2 can start the output frame at the next frame boundary, aligned with OUT1's
+frames (the one-frame latency of §2), with some margin.
+
 ## 3a. Driving the modulators without an amplifier
 
 At null bias the transmitted field is E ∝ sin(πV/2V_π).
