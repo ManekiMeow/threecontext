@@ -13,6 +13,15 @@ confirmation; the numbered questions are at the end.
   dark. Each bin carries its **signed amplitude y_j**, so IM2 works like IM1, with a null bias and signed fields.
   The photon counts are normalized afterwards over all 20 bins. This matches the full-basis objective of
   `min_linf.py`.
+* **Timing master.** The Red Pitaya generates the 1 MHz frame from its 125 MHz clock and outputs a **1 MHz sync
+  on DIO1_P** for the rest of the lab, such as the SNSPD time tagger.
+* **Hold on DIO0_P.** While DIO0_P is high, OUT1, OUT2 and DIO1_P are zero and nothing is computed (§3).
+* **Optics.** IM1 and IM2 are fed by the **same laser**. An **external servo** locks the homodyne LO phase, so the
+  Red Pitaya does no phase locking.
+* **Photon level.** The light is **bright at the homodyne**, so the amplitudes a_i are classical with high SNR. It
+  is attenuated to **single-photon level at the SNSPD**.
+* **Context switching.** The context is chosen through the Python API, and a change takes effect from the next
+  frame. The FPGA does not switch contexts by itself.
 
 ## 1. What the experiment does
 
@@ -28,7 +37,8 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
                                                                      │
  laser ─▶ IM2 ◀──────────────────── OUT2 (20 output bins) ◀──────────┘
            └──▶ attenuator ─▶ SNSPD (click probability in bin j ∝ y_j²)
- trigger / clock ─▶ DIO0_P (E1)         IN2: idle for now
+ 125 MHz clock (PLL from 10 MHz) ─▶ ext. clock in     DIO0_P (E1) ◀─ hold     DIO1_P (E1) ─▶ 1 MHz sync
+ IN2: idle for now
 ```
 
 * **Preparation (OUT1 → IM1).** OUT1 drives IM1 with one 20-bin pulse train per frame. The train is either
@@ -37,17 +47,16 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
     |⟨b′|b⟩|², which is zero exactly on the non-edges of H33.
 
   Homodyne detection sees the **sign** of each amplitude, so IM1 has to make signed real fields. That means
-  biasing it at null and driving it on both sides, where the field is ∝ sin(πV/2V_π). **(?)**
+  biasing it at null and driving it on both sides, where the field is ∝ sin(πV/2V_π).
 * **Measurement (IN1).** The homodyne signal is integrated over each time bin to give a real amplitude a_i,
-  including its sign. This needs the LO phase locked to the signal; I assume that is done optically, outside the
-  Red Pitaya. **(?)**
+  including its sign. An external servo locks the LO phase to the signal (both come from the same laser).
 * **Interferometer (FPGA).** The FPGA computes y = U_k a, where U_k is the real 20×20 matrix of context k
   (`bases[k]` in `H33_alt.npz`). For A it is the identity.
 * **Output (OUT2 → IM2 → SNSPD).** OUT2 plays the signed amplitude y_j in every one of the 20 bins, including the
   completion bins. IM2 is biased at null like IM1, so the click probability in bin j is ∝ y_j². The counts are
   normalized over the 20 bins.
 
-## 2. Timing (my reading of "25 MHz" and "1 MHz")
+## 2. Timing
 
 The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide evenly into that clock:
 
@@ -56,8 +65,8 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
 | time bin ("basis switch", 25 MHz) | 40 ns | 5 | one vector component e_i |
 | frame (repetition rate, 1 MHz) | 1 µs | 125 | 25 bins: components 1–20, then 5 empty bins (200 ns guard) |
 
-**(?)** I read "25 MHz switch between basis" as **the time-bin rate**: component i of the vector sits in bin i. I am
-*not* reading it as switching the measurement context at 25 MHz.
+"25 MHz switch between basis" is the **time-bin rate**: component i of the vector sits in bin i. The measurement
+context is switched from Python, not at 25 MHz.
 
 * **Pulse shape.** A 40 ns bin is 5 DAC samples. A pulse of about 2–3 samples (16–24 ns) with guard samples on
   both sides suits the 50–60 MHz analog bandwidth. The shape is programmable as a 5-sample template.
@@ -69,13 +78,44 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
     programmable offset.
   * The input and output channels are separate, so the 1 MHz rate is sustained with no dead time.
   * The computation itself takes well under 1 µs (§3).
-* **Clock and trigger.**
+* **Clock and sync.**
   * The ADC/DAC clock comes from the external PLL, locked to the 10 MHz lab reference. The FPGA logic runs on the
     clock the ADC sends back, so every sample is locked to the lab.
-  * A 3.3 V frame trigger on **DIO0_P (connector E1)** sets the frame phase. The FPGA aligns it to the next sample
-    edge, so there is no ±8 ns jitter, provided the trigger is also derived from the 10 MHz reference.
+  * The FPGA counts 125 samples per frame. It outputs the **1 MHz sync on DIO1_P** (3.3 V): high for a
+    programmable number of samples at a programmable offset in the frame, by default 8 samples (64 ns) starting at
+    bin 1 of OUT1. The sync is derived from the same clock, so it has no jitter relative to the pulses.
   * The timing is written in samples: 5 per bin and 125 per frame. At 125 MHz that is 40 ns per bin and 1 µs per
     frame.
+
+## 2a. Hold (DIO0_P)
+
+DIO0_P (connector E1, 3.3 V) is a **hold input**.
+
+**While DIO0_P is high:**
+
+* OUT1 and OUT2 output **0**, the DAC's zero code. With IM1 and IM2 biased at null, that means no light.
+* **DIO1_P is held low**, so no syncs are sent.
+* **Nothing is computed.** The frame counter stops, the ADC samples are ignored, and the bin integrator and the
+  multiply-accumulators are cleared. Diagnostic capture skips the held time, and any frame cut short by the hold is
+  thrown away. **(?)**
+* The configuration is kept: the prep vector, the context, the timing and the look-up tables. Python can still
+  change them during the hold.
+
+**On release (DIO0_P goes low):**
+
+* A **new frame 0** starts on the next clock edge after the synchronizer. OUT1 plays the prep vector, and DIO1_P
+  sends its sync again.
+* OUT2 stays at 0 for the first frame after release, because nothing has been computed yet. Its first output is
+  the result of the first full input frame, so **OUT2 never plays a frame that was interrupted**.
+
+**Timing and reading it back.**
+
+* DIO0_P passes through a 2-flip-flop synchronizer. The outputs go to zero about 3 clock cycles plus the DAC
+  pipeline after the rising edge, roughly 30–50 ns, to be measured.
+* By default hold acts **immediately**, even mid-frame. **(?)**
+* Python can read the hold state, count the hold events, and **force a hold by register**. The software hold is
+  OR'ed with DIO0_P. **(?)**
+* DIO0_P has a pull-down, so an unconnected pin means **run**. **(?)**
 
 ## 3. FPGA data path
 
@@ -86,7 +126,9 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
 | matrix storage | the 3 contexts (or any user matrix) as fixed-point coefficients in block RAM; switch context by register, effective from the next frame |
 | prep generator | stores ψ and all 60 basis vectors (or any user vector) and plays the selected one on OUT1 with the pulse template |
 | output generator | y_j (signed, all 20 bins) → look-up table (arcsin predistortion of IM2) → pulse template on OUT2 |
-| diagnostics | a ring buffer of a and y for the last N frames, readable from Python; per-bin statistics |
+| frame / sync generator | 125-sample frame counter; DIO1_P sync pulse with programmable offset and width |
+| hold logic | DIO0_P synchronizer, OR'ed with a software hold register; when active it zeroes OUT1, OUT2 and DIO1_P, stops the frame counter and clears the integrator and accumulators (§2a) |
+| diagnostics | a ring buffer of a and y for the last N frames, readable from Python; per-bin statistics; hold status and a hold counter |
 
 **Fixed-point and where L∞ matters.**
 
@@ -112,10 +154,13 @@ thin client on the lab PC talks to it over the network. **(?)**
 rp = H33Pitaya()                        # loads the bitstream, maps the registers
 rp.load_realization("H33/H33_alt.npz")  # writes U_A, U_B, U_C and all prep vectors to BRAM
 rp.prepare("psi")                       # or rp.prepare(("B", 3)) = basis vector 3 of context B, or rp.prepare(vec)
-rp.interferometer("C")                  # or "A", "B", or any 20x20 matrix
+rp.interferometer("C")                  # or "A", "B", or any 20x20 matrix; takes effect from the next frame
 rp.set_timing(bin_delay=..., out_offset=..., template_in=[...], template_out=[...])
 rp.set_output_lut(...)                  # IM2 calibration (and IM1 arcsin predistortion)
+rp.set_sync(offset=0, width=8)          # DIO1_P sync pulse, in samples
 rp.start(); a, y = rp.capture(frames=1000); rp.stop()
+rp.hold_status()                        # DIO0_P level, software hold, number of hold events
+rp.hold(True); rp.hold(False)           # software hold (OR'ed with DIO0_P)
 ```
 
 ## 5. Hardware facts
@@ -127,8 +172,8 @@ These are from Red Pitaya's documentation; check them against your board.
   impedance (1 MΩ), so a 50 Ω homodyne output needs external termination.
 * **OUT1, OUT2**: 14-bit, 125 MS/s, about ±1 V. The 50 Ω source gives about ±0.5 V into 50 Ω, so the IMs need RF
   drivers to reach a useful fraction of V_π.
-* **E1**: 3.3 V digital I/O. **DIO0_P is the external trigger input.** The other DIO pins can output markers,
-  for example a frame sync for the SNSPD time tagger.
+* **E1**: 3.3 V digital I/O. DIO0_P is the default external trigger input; this design uses it as the **hold
+  input** and **DIO1_P as the 1 MHz sync output**.
 * **Sample clock**: an on-board 125 MHz oscillator. A standard Gen 1 board cannot take an external ADC/DAC
   clock; that needs the (discontinued) external-clock variant, an LVDS input enabled by moving two resistors.
   **Your board is modified this way** and is fed from a PLL locked to 10 MHz. Red Pitaya's documentation gives the
@@ -137,19 +182,26 @@ These are from Red Pitaya's documentation; check them against your board.
 
 ## 6. Questions
 
-Answered on 8 Nov: the clock (an external PLL locked to 10 MHz, giving a 125 MHz sample clock), the OUT2 encoding
-(signed y_j) and the completion rows (all 20 bins on OUT2). The rest are still open.
+**Answered on 8 Nov:**
 
-1. **Trigger source.** Is the DIO0_P frame trigger also derived from the 10 MHz reference? Then frames are locked
-   to samples with no jitter. Alternatively, should the Red Pitaya generate the 1 MHz frame internally from its
-   clock and output a sync on a DIO pin?
-2. **Optics.** Who locks the homodyne LO phase? Do IM1 and IM2 use the same laser? What are the V_π values and RF
-   drivers of both IMs?
-3. **Photon level.** Is the light bright at the homodyne (classical amplitudes, high SNR) and attenuated to below
-   one photon per frame before the SNSPD? That fixes the IN1 gain and range and what the SNSPD statistics mean.
-4. **Context switching.** Is one fixed context per run enough, switched from Python? Or should the context change
-   frame by frame, for example A, B, C cycling at 1 MHz, so that drift is shared between contexts?
-5. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
+* the clock: an external PLL locked to 10 MHz gives a 125 MHz sample clock;
+* the OUT2 encoding: signed y_j in all 20 bins;
+* the timing master: the Red Pitaya, with a 1 MHz sync on DIO1_P;
+* the hold on DIO0_P;
+* the optics: same laser, external LO servo;
+* the photon level: bright at the homodyne, single photon at the SNSPD;
+* context switching: through the Python API.
+
+**Still open:**
+
+1. **Hold details (§2a).**
+   * Should hold act **immediately**, even mid-frame, or only at the end of the current frame?
+   * Should an unconnected DIO0_P mean **run** (pull-down)?
+   * Is a **software hold** from Python wanted, OR'ed with DIO0_P?
+   * When hold releases, is restarting at frame 0 with one dark OUT2 frame right?
+2. **IM drive.** What are the V_π values and RF drivers of IM1 and IM2? This sets the DAC scaling and the arcsin
+   predistortion.
+3. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
    a PC, or both? Which time tagger records the SNSPD clicks?
-6. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
+4. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
    to include all three.
