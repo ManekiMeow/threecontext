@@ -29,7 +29,18 @@ confirmation; the numbered questions are at the end.
 * **Software.** The board runs Red Pitaya OS 2.07. The design is in **Verilog**, built with a current Vivado
   (§4a).
 * **Calibration modes.** The design has a **bypass** mode (y = a), an **acquisition-only** mode, and a
-  **triangle-scan test waveform** with alternating signs in successive bins (§3d).
+  **triangle-scan test waveform** with alternating signs in successive bins. The level steps **once per frame**
+  (§3d).
+* **Signs for DC balance (§2b).** Both free sign choices are used. ψ has mixed signs on the nine points, and the
+  event rows of B and C carry signs that make OUT2's sum zero for ψ. The realization actually loaded is
+  **`H33_alt_balanced.npz`**, written by `dc_balance.py`.
+* **Pulse shape.** Each 40 ns bin is **4 samples on, 1 sample off: a 32 ns pulse** (§2).
+* **Corrections.** **Arcsin predistortion** and **first-order pre-emphasis** are both in the design, on both
+  outputs. They matter more if an RF driver is added later.
+* **Window offsets.** The optical delays are cut to length, so OUT2's window can start wherever the processing
+  needs it to (§2b).
+* **Time tagger.** A Swabian time tagger with 8 channels (§3c).
+* **Vivado 2024.2** (§4a).
 
 ## 1. What the experiment does
 
@@ -50,7 +61,7 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
 ```
 
 * **Preparation (OUT1 → IM1).** OUT1 drives IM1 with one 20-bin pulse train per frame. The train is either
-  * the state ψ = (1,…,1,0,…,0)/3, or
+  * the state ψ = (1,…,1,0,…,0)/3, or, as loaded, its DC-balanced form ψ′ = (±1,…,±1,0,…,0)/3 (§2b), or
   * any basis vector b of a context, to check orthogonality. Preparing b and measuring context l should give
     |⟨b′|b⟩|², which is zero exactly on the non-edges of H33.
 
@@ -59,7 +70,7 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
 * **Measurement (IN1).** The homodyne signal is integrated over each time bin to give a real amplitude a_i,
   including its sign. An external servo locks the LO phase to the signal (both come from the same laser).
 * **Interferometer (FPGA).** The FPGA computes y = U_k a, where U_k is the real 20×20 matrix of context k
-  (`bases[k]` in `H33_alt.npz`). For A it is the identity.
+  (`bases[k]` in `H33_alt_balanced.npz`, the DC-balanced form of `H33_alt.npz`). For A it is the identity.
 * **Output (OUT2 → IM2 → SNSPD).** OUT2 plays the signed amplitude y_j in every one of the 20 bins, including the
   completion bins. IM2 is biased at null like IM1, so the click probability in bin j is ∝ y_j². The counts are
   normalized over the 20 bins.
@@ -76,8 +87,16 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
 "25 MHz switch between basis" is the **time-bin rate**: component i of the vector sits in bin i. The measurement
 context is switched from Python, not at 25 MHz.
 
-* **Pulse shape.** A 40 ns bin is 5 DAC samples. A pulse of about 2–3 samples (16–24 ns) with guard samples on
-  both sides suits the 50–60 MHz analog bandwidth. The shape is programmable as a 5-sample template.
+* **Pulse shape.** A 40 ns bin is 5 DAC samples. The data pulse is **4 samples on, 1 sample off: 32 ns** with an
+  8 ns gap, programmable as a 5-sample template.
+  * With 50–60 MHz of analog bandwidth (rise time about 6–7 ns), a one-sample gap does not fully return to zero.
+    Expect a few percent of **crosstalk into the next bin**, at the homodyne and at the SNSPD.
+  * The crosstalk is linear in the drive, so it can be measured: play single-bin vectors in bypass mode and fit a
+    20×20 crosstalk matrix C.
+  * The input side can then be folded into the loaded matrix, using U·C⁻¹ in place of U. This changes the
+    coefficients and their L∞ slightly.
+  * If the output side turns out too large, the template can go back to 3 + 2 samples by register, with no
+    rebuild.
 * **Input integration.** The FPGA takes a weighted sum of the 5 ADC samples in each bin (a programmable matched
   filter), with a programmable delay so that bins line up with the optical path.
 * **Latency.** Every output y_j depends on all 20 inputs, so output frame n can start only after input bin 20 of
@@ -105,7 +124,7 @@ DIO0_P (connector E1, 3.3 V) is a **hold input**.
 * **DIO1_P is held low**, so no syncs are sent.
 * **Nothing is computed.** The frame counter stops, the ADC samples are ignored, and the bin integrator and the
   multiply-accumulators are cleared. Diagnostic capture skips the held time, and any frame cut short by the hold is
-  thrown away. **(?)**
+  thrown away.
 * The configuration is kept: the prep vector, the context, the timing and the look-up tables. Python can still
   change them during the hold.
 
@@ -120,10 +139,10 @@ DIO0_P (connector E1, 3.3 V) is a **hold input**.
 
 * DIO0_P passes through a 2-flip-flop synchronizer. The outputs go to zero about 3 clock cycles plus the DAC
   pipeline after the rising edge, roughly 30–50 ns, to be measured.
-* By default hold acts **immediately**, even mid-frame. **(?)**
+* Hold acts **immediately**, even mid-frame.
 * Python can read the hold state, count the hold events, and **force a hold by register**. The software hold is
-  OR'ed with DIO0_P. **(?)**
-* DIO0_P has a pull-down, so an unconnected pin means **run**. **(?)**
+  OR'ed with DIO0_P.
+* DIO0_P has a pull-down, so an unconnected pin means **run**.
 
 ## 2b. DC balance for the AC-coupled modulators
 
@@ -137,15 +156,18 @@ positive pulses therefore arrives shifted down by its mean.
   OUT2 and the gaps on OUT1.
 * The pulse amplitudes shift with the content of the frame.
 
-**How big it is.** Measured in full-scale pulses (FS = largest |amplitude| the channel plays), the per-frame sum is:
+**How big it is.** Measured in full-scale pulses (FS = largest |amplitude| the channel plays), the per-frame sum is
+shown below. "Balanced" is `H33_alt_balanced.npz`, after the free sign choices further down; the numbers are from
+`dc_balance.log`.
 
-| waveform | Σ amplitude / FS |
-|---|---|
-| OUT1 playing ψ (9 equal positive pulses) | 9.0 |
-| OUT1 playing a B or C basis vector | up to 6.2 / 6.9 (mean about 2.2) |
-| OUT2 with ψ in, context A | 9.0 |
-| OUT2 with ψ in, contexts B and C | 12.0 (with the row signs as stored) |
-| triangle scan with alternating signs | 0 (20 bins, an even number) |
+| waveform | Σ / FS, as stored (`H33_alt.npz`) | Σ / FS, balanced |
+|---|---|---|
+| OUT1 playing ψ | 9 | **1** |
+| OUT1 playing a basis vector (orthogonality tests), worst of 60 | 6.89 | **4.42** |
+| OUT2 with ψ in, context A | 9 | **1** |
+| OUT2 with ψ in, contexts B and C | 12 | **0** |
+| OUT2, any of the 60 test preps, contexts B and C, worst | 7.24 / 7.99 | **3.87 / 3.92** |
+| triangle scan with alternating signs | 0 | 0 |
 
 **Compensation pulses (as requested).** The empty bins **before** each frame's data carry one compensation pulse
 whose area is minus the frame's data area, so every frame has zero mean.
@@ -153,44 +175,66 @@ whose area is minus the frame's data area, so every frame has zero mean.
 * **Placement.**
   * On OUT1 the compensation for frame n sits in bins 21–25 of frame n−1, immediately before the data.
   * Its area is known from the prep vector and the pulse template, so Python can precompute it.
-* **Shape.** The pulse is flat across the whole bin (all 5 samples). That gives the lowest level for the area
-  needed.
+* **Shape.** The compensation pulse is flat across all 5 samples of each compensation bin, consecutive from
+  bin to bin. That gives the lowest level for the area needed.
 * **Number of bins.** The number of compensation bins n_c is programmable, default 4. The fifth empty bin is left
   dark as a **guard** before bin 1, because the SNSPD's dead time after a click in a compensation bin would
   otherwise suppress clicks in bin 1.
 * **It makes light.** At null bias a negative drive gives as much light as a positive one. Compensation bins
   therefore show up at the homodyne, where they are not integrated, and at the SNSPD, where the time tagger
-  gates them out. For ψ the compensation carries about as much optical energy as the data, so it can cost up to
-  about half the SNSPD's count budget.
-* **Capacity.** The compensation needs |Σ| × w FS·samples, where w is the data pulse width in samples. It has
-  n_c × 5 FS·samples available.
-  * With n_c = 4 (20 samples), ψ on OUT1 fits for w ≤ 2.2, and OUT2 with 12 FS for w ≤ 1.7.
-  * With all 5 empty bins (25 samples), ψ fits for w ≤ 2.7.
-  * If the compensation would exceed full scale, the FPGA clips it and counts the event (status register), and
-    Python warns at load time for OUT1.
-* **OUT2 needs a different window.** Its compensation depends on y, but Σ_j y_j = (column sums of U)·a is just one
-  more accumulator, ready together with y. To put it *before* the data, OUT2's 25-bin window must start once Σy is
-  known, about 1.0–1.1 µs after OUT1's frame start (§3a). OUT2 data therefore lags OUT1 data by about 1.2–1.3 µs
-  rather than exactly 1 µs. It is a fixed, programmable offset, and the time tagger just uses it.
+  gates them out. With the balanced signs this light is small. For ψ′ the compensation carries 1 FS·w spread
+  over 20 samples (0.2 FS), which is about 1% of the data's optical energy.
+* **Capacity.** The compensation needs |Σ| × w FS·samples, where w is the data pulse width in samples (now 4).
+  It has n_c × 5 FS·samples available: 20 with n_c = 4.
 
-**Free ways to shrink the DC content.** These change no probability and no ray.
+  | case | needs | compensation level |
+  |---|---|---|
+  | ψ′ (OUT1, and OUT2 in A) | 1 × 4 = 4 | 0.2 FS |
+  | ψ′ on OUT2 in B or C | 0 | none |
+  | worst orthogonality test, OUT1 | 4.42 × 4 = 17.7 | 0.88 FS |
+  | worst orthogonality test, OUT2 | 3.92 × 4 = 15.7 | 0.78 FS |
 
-* **Row signs on OUT2.** A basis vector and its negative are the same ray. Choosing the signs of B's and C's event
-  rows half +, half − makes **Σ_j y_j = 0 exactly for ψ** in B and C (6 + 6 events at ±1/√12). Then OUT2 needs no
-  compensation for ψ. In A there are 9 events of 1/3, an odd number, so the best is 1 FS if its rows may also
-  be flipped. The Python driver can choose
-  these signs when it loads the matrices; `H33_alt.npz` and its L∞ are unchanged. **(?)**
-* **Signs of ψ.** Flipping the signs of some coordinates turns ψ into (±1,…,±1,0,…,0)/3. This is the same
-  physics, because A stays the identity up to row signs. With five + and four − on OUT1, ψ's sum drops from 9 FS
-  to 1 FS. It changes the convention you chose, so it is your call. **(?)**
+  **Everything fits with 4 bins**, which leaves bin 25 as the SNSPD guard. Without the sign choices, ψ alone would
+  need 36 FS·samples and would not fit. If the compensation would exceed full scale, the FPGA clips it and counts
+  the event (status register), and Python warns at load time.
+* **The arcsin table comes first.** The coupling capacitor acts on the drive *voltage*, so the compensation area
+  is computed after the arcsin table: −Σ_j LUT(v_j) × w. On OUT1 Python precomputes it. On OUT2 the FPGA puts the 20
+  y_j through the table one by one (20 cycles) and sums them. That fits easily, because the OUT2 window offset is
+  free. For ψ′ in B and C the |y_j| are all equal, so the sum is still exactly zero.
+* **OUT2 needs a different window.** Its compensation depends on y, so it can only be played once y is known
+  and has gone through the table: about 1.0–1.3 µs after the start of OUT1's frame (§3a). OUT2's 25-bin window
+  (compensation first, then data) therefore starts there. OUT2 data lags OUT1 data by about 1.2–1.5 µs, a fixed,
+  programmable offset. The optical delays are cut to length, so this costs nothing, and the time tagger just
+  uses the offset.
+
+**Free sign choices (adopted; `dc_balance.py` → `H33_alt_balanced.npz`).** These change no probability and no
+ray, and L∞ stays 0.351236. All searches are exhaustive.
+
+* **Coordinate signs.** D = diag(±1) flips coordinates, mapping ψ → Dψ and b → Db for every basis vector.
+  * A stays exactly the identity, because D e_i = ±e_i is the same ray.
+  * On the nine points, ψ′ gets five + and four −, so its sum drops from 9 FS to 1 FS. Context A on OUT2 then
+    sees y = ψ′ and gets 1 FS too.
+  * Among all such D, including the signs of coordinates 10–20, D minimizes the worst sum of the 60 basis vectors
+    that OUT1 prepares for orthogonality tests: from 6.89 FS to 4.42 FS.
+  * Result: ψ′ = (1,−1,1,−1,−1,−1,1,1,1,0,…,0)/3.
+* **Row signs of B and C.** A basis vector and its negative are the same ray.
+  * The signs are chosen so that ψ′'s outputs in B and C are six +1/√12 and six −1/√12, giving **Σ_j y_j = 0
+    exactly**.
+  * Among those, they minimize OUT2's worst sum over all 60 test preparations: from 7.2–8.0 FS to 3.9 FS.
+  * A's rows are not flipped.
 
 **Residual droop.** Zero mean per frame removes the offset, but within a frame the baseline still wanders by about
 (1/τ) × (cumulative area so far).
 
-* For ψ with w = 2.5, that is up to 9 × 2.5 × 8 ns / 3.18 µs ≈ **6% of FS** in the gaps. A 6% field error is a
-  0.3% intensity leak, comparable to a 25–30 dB extinction ratio.
-* An optional **first-order pre-emphasis** in the FPGA, u = v + (1/τ)∫v, cancels this. It is bounded because
-  every frame now has zero mean. It needs about 6% DAC headroom and a calibrated τ per channel (§3d).
+* **For ψ′ with w = 4:** the running sum, starting from the −1 FS compensation, peaks at 3 pulse areas. That is
+  3 × 4 × 8 ns / 3.18 µs ≈ **3% of FS**: a 3% field error, or a 0.1% intensity leak, comparable to a 30 dB
+  extinction ratio.
+* **For the orthogonality tests:** up to a few % more.
+* **First-order pre-emphasis** in the FPGA cancels this: u = v + (1/τ)∫v, in the voltage domain after the arcsin
+  table. It is bounded because every frame has zero mean.
+  * It is **included**, with τ calibrated per channel and switchable off. It needs about 3–5% of DAC headroom.
+  * If the coupling is not first order, which is likely with an RF driver added, the pre-emphasis can be widened
+    to a short programmable IIR or FIR stage.
 
 ## 3. FPGA data path
 
@@ -200,10 +244,10 @@ whose area is minus the frame's data area, so every frame has zero mean.
 | matrix multiply | streaming: as each a_i arrives, 20 multiply-accumulators add U[j,i]·a_i into y_j. That is 20 DSP48 slices, out of 80 on the Zynq 7010. |
 | matrix storage | the 3 contexts (or any user matrix) as fixed-point coefficients in block RAM; switch context by register, effective from the next frame |
 | prep generator | stores ψ and all 60 basis vectors (or any user vector) and plays the selected one on OUT1 with the pulse template |
-| output generator | y_j (signed, all 20 bins) → look-up table (arcsin predistortion of IM2) → pulse template on OUT2 |
+| output chain (OUT1 and OUT2) | amplitude → arcsin look-up table → pulse template (4 + 1 samples) → compensation bins → first-order pre-emphasis → DAC |
 | frame / sync generator | 125-sample frame counter; DIO1_P sync pulse with programmable offset and width |
 | hold logic | DIO0_P synchronizer, OR'ed with a software hold register; when active it zeroes OUT1, OUT2 and DIO1_P, stops the frame counter and clears the integrator and accumulators (§2a) |
-| DC balance | per channel: a compensation pulse in the n_c bins before the data (area = −Σ data area; for OUT2 from an extra accumulator Σ_j y_j); optional first-order pre-emphasis with programmable τ; clip counter (§2b) |
+| DC balance | per channel: a compensation pulse in the n_c bins before the data, with area −Σ_j LUT(v_j) × w (on OUT2 summed by the FPGA after the table); pre-emphasis with programmable τ; clip counter (§2b) |
 | test pattern | triangle scan with alternating sign per bin, on OUT1 and/or OUT2 (§3d) |
 | diagnostics | a ring buffer of a and y for the last N frames, readable from Python; raw ADC capture of whole frames (125 samples each) for setting `bin_delay` and templates; per-bin statistics; hold status and a hold counter |
 
@@ -289,6 +333,9 @@ pinout in Red Pitaya's documentation before wiring.
     or a level shifter.
   * A series resistor (about 1 kΩ) with clamp diodes to 3.3 V and GND is the minimum protection.
   * Terminate in 50 Ω only if the source expects a 50 Ω load. The internal pull-down keeps an open BNC at "run".
+* **Time tagger.** A Swabian time tagger with 8 channels. Swabian's inputs are, as far as I know, 50 Ω with an
+  adjustable trigger level; check this for your model. So the DIO1_P sync needs the **line driver** option above,
+  with the tagger's trigger level set to about 0.5 V.
 * Keep the cable from E1 to the box short and twist each signal with a ground wire, or use ribbon with alternating
   grounds. The sync edges are only a few ns.
 
@@ -311,8 +358,8 @@ n. It runs from −FS to +FS and back over a programmable number of frames.
     the IN1 scaling;
   * OUT2 → SNSPD measures the IM2 intensity curve;
   * with a slow scan, it tests the τ of the pre-emphasis.
-* **Open:** should L step once per frame (a slow scan, one level per frame), or also step from bin to bin within
-  a frame (a fast staircase)? **(?)**
+* **L steps once per frame**, so every bin of a frame has the same |level|, and L sweeps over the programmable
+  number of frames.
 
 The **hold** (§2a) overrides every mode.
 
@@ -323,7 +370,7 @@ thin client on the lab PC talks to it over the network. **(?)**
 
 ```python
 rp = H33Pitaya()                        # loads the bitstream, maps the registers
-rp.load_realization("H33/H33_alt.npz")  # writes U_A, U_B, U_C and all prep vectors to BRAM
+rp.load_realization("H33/H33_alt_balanced.npz")  # writes U_A, U_B, U_C and all prep vectors to BRAM
 rp.prepare("psi")                       # or rp.prepare(("B", 3)) = basis vector 3 of context B, or rp.prepare(vec)
 rp.interferometer("C")                  # or "A", "B", or any 20x20 matrix; takes effect from the next frame
 rp.set_timing(bin_delay=..., out_offset=..., template_in=[...], template_out=[...])
@@ -331,7 +378,7 @@ rp.set_output_lut(...)                  # IM2 calibration (and IM1 arcsin predis
 rp.set_sync(offset=0, width=8)          # DIO1_P sync pulse, in samples
 rp.mode("run")                          # "run" | "bypass" | "acquire" | "triangle"
 rp.set_triangle(period_frames=1000, amplitude=1.0, outputs=("OUT1",))
-rp.set_dc_balance("OUT1", n_comp=4, preemphasis_tau=3.18e-6)   # tau=None switches pre-emphasis off
+rp.set_dc_balance("OUT1", n_comp=4, preemphasis_tau=3.18e-6)   # per output; tau=None switches pre-emphasis off
 rp.capture_raw(frames=10)               # raw ADC samples, 125 per frame
 rp.start(); a, y = rp.capture(frames=1000); rp.stop()
 rp.hold_status()                        # DIO0_P level, software hold, number of hold events
@@ -347,10 +394,10 @@ rp.hold(True); rp.hold(False)           # software hold (OR'ed with DIO0_P)
 * **Vivado.** Any recent release that supports the Zynq-7010 in the free edition works for a bitstream loaded this
   way. I suggest **Vivado 2024.2**, a mature release. Red Pitaya's own FPGA project scripts target an older
   version; check their FPGA repository's README. We use them only as a reference for the pin constraints (`.xdc`)
-  and the PS7 settings, not as a build base. **(?)**
+  and the PS7 settings, not as a build base. **Agreed: 2024.2.**
 * **HDL.** Verilog, with a self-contained top level: ADC/DAC interfaces, the data path of §3, and an AXI-Lite
   register block plus BRAM for the PS. A testbench drives it from the Python reference model (`h33.py` and
-  `H33_alt.npz`).
+  `H33_alt_balanced.npz`).
 * **Python.** The driver runs on the board and accesses `/dev/mem`. A PC client is optional.
 
 ## 5. Hardware facts
@@ -378,25 +425,22 @@ These are from Red Pitaya's documentation; check them against your board.
 * the OUT2 encoding: signed y_j in all 20 bins;
 * the timing master: the Red Pitaya, with a 1 MHz sync on DIO1_P;
 * the hold on DIO0_P, with its details;
-* the optics: same laser, external LO servo;
+* the optics: same laser, external LO servo, delays cut to length;
 * the photon level: bright at the homodyne, single photon at the SNSPD;
 * context switching: through the Python API;
 * the IM drive: V_π = 3 V, no amplifier, AC-coupled at 50 kHz;
-* the software: RP OS 2.07, Verilog, a current Vivado;
-* the calibration modes: bypass, acquisition only, triangle scan with alternating signs, DC-balancing
-  compensation.
+* the software: RP OS 2.07, Verilog, Vivado 2024.2;
+* the calibration modes: bypass, acquisition only, triangle scan (alternating signs, one level per frame);
+* DC balance: compensation pulses before the data, with both free sign choices;
+* the pulse: 4 + 1 samples (32 ns);
+* arcsin and pre-emphasis included;
+* time tagger: a Swabian with 8 channels.
 
-**Still open:**
+**Still open (none of these block the start of the HDL):**
 
-1. **Triangle scan.** Should L step once per frame (a slow scan), or also from bin to bin within a frame (§3d)?
-2. **Row signs on OUT2.** May the driver choose the signs of B's and C's event rows (half +, half −) so that OUT2
-   needs no compensation for ψ? A's rows could be flipped too (§2b).
-3. **Signs of ψ.** Keep ψ = (1,…,1,0,…,0)/3 with 9 FS of compensation per frame on OUT1? Or allow
-   (±1,…,±1,0,…,0)/3, which leaves 1 FS (§2b)?
-4. **Compensation layout.** Is a default of 4 compensation bins plus 1 dark guard bin before the data right? And
-   what is the data pulse width w? It has to be about 2.2 samples or less for ψ to fit (§2b).
-5. **Pre-emphasis.** Include the optional first-order pre-emphasis against the remaining droop of about 6% FS?
-   Where does the 50 kHz coupling sit (a bias-tee or the IM's RF port), and is it close to first order?
-6. **Vivado.** Is 2024.2 acceptable (4a)?
-7. **Time tagger.** Which time tagger records the SNSPD clicks, and is its sync input 50 Ω or high impedance
-   (3c)?
+1. **Coupling.** Where does the 50 kHz coupling sit (a bias-tee or the IM's RF port), and is it close to first
+   order? This decides whether first-order pre-emphasis is enough (§2b).
+2. **Time tagger model.** Which Swabian model, and are its inputs fixed at 50 Ω? This decides the DIO1_P driver
+   (§3c).
+3. **Crosstalk.** Is a few percent of bin-to-bin crosstalk with 4 + 1 samples acceptable, given the calibration
+   and the fallback to 3 + 2 samples (§2)?

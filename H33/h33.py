@@ -104,12 +104,14 @@ def linf(bases):
     return np.abs(bases[1:]).max(), np.abs(events(bases)[9:]).max()
 
 
-def verify(state, bases, tol=1e-12):
-    """Check that (state, bases) realizes H33 with the required conventions. Returns the maximum error."""
+def verify(state, bases, tol=1e-12, signed_state=False):
+    """Check that (state, bases) realizes H33 with the required conventions. Returns the maximum error.
+    signed_state=True accepts psi = (+-1,...,+-1, 0,...,0)/3 (any signs on the nine points), as dc_balance.py uses."""
     labels, adj, G = graph()
     err = []
     err.append(abs(np.linalg.norm(state) - 1))
-    err.append(np.abs(state - np.r_[np.ones(9), np.zeros(D - 9)] / 3).max())            # state convention
+    want = np.r_[np.ones(9), np.zeros(D - 9)] / 3
+    err.append(np.abs((np.abs(state) if signed_state else state) - want).max())          # state convention
     err.append(np.abs(bases[0] - np.eye(D)).max())                                       # A is the identity
     for k in range(3):
         err.append(np.abs(bases[k] @ bases[k].T - np.eye(D)).max())                      # orthonormal bases

@@ -27,6 +27,9 @@ The realization is unique up to unitaries (RESULTS.md Theorem 5) and lives in R^
 | `h33.py` | Builds the graph and `H33.npz`, and provides `verify`, `load` and `save`. Run `python3 H33/h33.py`. |
 | `min_linf.py` | Searches for the realization with the smallest L∞ norm and writes `H33_alt.npz`. |
 | `min_linf.log` | Output of the run that produced `H33_alt.npz`. |
+| `H33_alt_balanced.npz` | `H33_alt.npz` with its free signs chosen for the AC-coupled modulators. This is the file the FPGA loads. ψ′ = (1,−1,1,−1,−1,−1,1,1,1,0,…,0)/3, A is still exactly the identity, and the probabilities and L∞ are unchanged. It adds the arrays `coordinate_signs` and `row_signs`. |
+| `dc_balance.py`, `dc_balance.log` | Writes `H33_alt_balanced.npz` by exhaustive sign searches (see `fpga-design.md` §2b). Run `python3 H33/dc_balance.py`. |
+| `fpga-design.md` | Design notes for the Red Pitaya experiment: homodyne, FPGA, intensity modulators, SNSPD. |
 
 Both `.npz` files have the same arrays, all real float64 and stored as row vectors:
 
@@ -48,7 +51,8 @@ psi, bases = z["state"], z["bases"]
 probs = (bases @ psi) ** 2          # (3, 20): 1/9 on A events, 1/12 on B, C events, 0 on completions
 ```
 
-`h33.verify(state, bases)` checks all of the following:
+`h33.verify(state, bases)` checks all of the following. Pass `signed_state=True` for `H33_alt_balanced.npz`, whose ψ has
+mixed signs.
 
 * ψ has the stated form and A is the identity;
 * every basis is orthonormal;
