@@ -42,6 +42,10 @@ confirmation; the numbered questions are at the end.
 * **Time tagger.** A Swabian time tagger with 8 channels (§3c).
 * **Vivado 2024.2** (§4a).
 
+**Implementation (8 Nov):** the Verilog, Python driver, testbenches and Vivado 2024.2 build scripts are in
+[`fpga/`](fpga/README.md). The design follows this note: the register map, fixed-point formats and bring-up steps
+are in `fpga/README.md`. Simulation passes bit-exactly; the Vivado build and the hardware are not tested yet.
+
 ## 1. What the experiment does
 
 The interferometer is *simulated*: it is measured by homodyne detection, multiplied in an FPGA, and re-emitted.

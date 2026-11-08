@@ -30,6 +30,7 @@ The realization is unique up to unitaries (RESULTS.md Theorem 5) and lives in R^
 | `H33_alt_balanced.npz` | `H33_alt.npz` with its free signs chosen for the AC-coupled modulators. This is the file the FPGA loads. ψ′ = (1,−1,1,−1,−1,−1,1,1,1,0,…,0)/3, A is still exactly the identity, and the probabilities and L∞ are unchanged. It adds the arrays `coordinate_signs` and `row_signs`. |
 | `dc_balance.py`, `dc_balance.log` | Writes `H33_alt_balanced.npz` by exhaustive sign searches (see `fpga-design.md` §2b). Run `python3 H33/dc_balance.py`. |
 | `fpga-design.md` | Design notes for the Red Pitaya experiment: homodyne, FPGA, intensity modulators, SNSPD. |
+| `fpga/` | Verilog, Python driver, testbenches and Vivado build scripts for the Red Pitaya (see `fpga/README.md`). |
 
 Both `.npz` files have the same arrays, all real float64 and stored as row vectors:
 

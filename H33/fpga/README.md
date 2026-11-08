@@ -1,0 +1,161 @@
+# H33 FPGA image for the Red Pitaya STEMlab 125-14 Gen 1
+
+This folder holds the Verilog, Python driver, testbenches and Vivado build scripts for the homodyne + FPGA test of
+H33. `../fpga-design.md` describes the experiment and the design decisions.
+
+| folder | contents |
+|---|---|
+| `rtl/` | `h33_top.v` (board pins, PLL, ADC/DAC interfaces, DIO), `h33_axi_bridge.v`, `h33_core.v` (frame timing, hold, sync, registers, capture), `h33_in.v` (bin integrator), `h33_mac.v` (20×20 multiply), `h33_outch.v` (output channel), `h33_sdpram.v` |
+| `sw/` | `h33_pitaya.py`, the driver, which runs on the Red Pitaya |
+| `sim/` | testbenches and `run_all.sh` (lint plus all simulations) |
+| `build/` | `h33.xdc`, `system_bd.tcl`, `build.tcl`, `build.sh` (Vivado and bootgen), `deploy.sh` |
+
+## Status
+
+| | |
+|---|---|
+| RTL | complete; Verilator lint is clean |
+| simulation | **all checks pass** (`sim/run_all.sh`, see below) |
+| Vivado build | scripts written for 2024.2 but **not run yet**: Vivado was not available where this was written |
+| hardware | **not tested yet** |
+
+Expect the first Vivado run to need small fixes, most likely in `system_bd.tcl`.
+
+## Build and load
+
+```sh
+source /tools/Xilinx/Vivado/2024.2/settings64.sh      # vivado and bootgen on PATH
+cd H33/fpga && ./build/build.sh                       # -> out/h33.bit.bin, out/timing.rpt, out/utilization.rpt
+./build/deploy.sh root@rp-xxxxxx.local                # copies image, driver, H33_alt_balanced.npz; fpgautil -b
+```
+
+* On Red Pitaya OS 2.0x a bitstream must be a `.bit.bin` made with `bootgen`. It is loaded with `fpgautil -b` and
+  keeps the stock device tree.
+* To return to the stock Red Pitaya image, reboot or load it again with Red Pitaya's tools (`overlay.sh`).
+* `out/timing.rpt` must show non-negative worst setup and hold slack. `build.tcl` prints both at the end.
+
+## Bring-up on the bench
+
+Run as root on the Red Pitaya, in `/root/h33`:
+
+```python
+from h33_pitaya import H33Pitaya
+rp = H33Pitaya()                          # checks the FPGA ID; the system starts held (soft hold)
+rp.load_realization("H33_alt_balanced.npz")
+rp.set_timing()                           # default delays, 4 + 1-sample pulses
+rp.set_dc_balance(1, n_comp=4, preemphasis_tau=3.18e-6)   # 50 kHz coupling; tau=None turns pre-emphasis off
+rp.set_dc_balance(2, n_comp=4, preemphasis_tau=3.18e-6)
+rp.set_lut(1, vpi=3.0, v_fs=0.5); rp.set_lut(2, vpi=3.0, v_fs=0.5)       # arcsin predistortion
+rp.interferometer("B"); rp.prepare("psi")
+rp.start()                                # release the soft hold; DIO0_P high still holds
+```
+
+Then calibrate, in this order:
+
+1. **Clock.** Read `rp.status()["pll_locked"]`; LED 0 is lit when the PLL is locked. With no external clock the
+   PLL does not lock, register reads return `0xDEADC10C`, and LED 3 lights.
+2. **Signs and the triangle scan.** Run `rp.triangle(out1=True, period_frames=1000)` and look at IN1 with
+   `rp.capture_raw()`. If the homodyne sign is inverted, use `rp.set_signs(adc_neg=True)`. Use `dac1_neg` /
+   `dac2_neg` if a modulator is biased on the other side of its null. Switch the scan off again with
+   `rp.triangle(out1=False)`.
+3. **Input delay.** `rp.measure_in_delay()` plays one pulse in bin 0, finds where it arrives in a raw capture, and
+   sets `in_delay`.
+4. **Input gain.** Prepare ψ, then `rp.calibrate_input()`. This measures the OUT1 → IN1 gain from the ring buffer
+   and scales the input so that |a|₂ ≈ 117 960, which keeps a within 18 bits and y within 16 bits for every
+   preparation.
+5. **Check.** `a, y = rp.capture(64)`. Then `y**2 / (y**2).sum(1)` should be about 1/12 on B's and C's event bins
+   for ψ, and about 0 on the completion bins. `rp.status()` shows clip and late counters, which should be 0 after
+   start-up.
+
+## Frame layout
+
+Times are in samples of 8 ns. Each frame is 125 samples (1 µs); each bin is 5 samples (40 ns).
+
+| | frame samples |
+|---|---|
+| OUT1 window | starts at `out1_off`: compensation for `5·n_comp` samples, dark up to 24, data bins 0–19 at 25–124 (bin i at 25 + 5i, template 4 on + 1 off) |
+| IN1 bins | start at `in_delay`: 20 bins × 5 samples, weighted by `tpl_in` |
+| OUT2 window | starts at `out2_off`, same layout as OUT1. It plays the y of an earlier frame; `set_timing` picks an offset just after y is ready (OUT2 data lag OUT1 data by 2 frames) |
+| DIO1_P sync | high from `sync_off` (default 25 = OUT1's first data sample) for `sync_width` samples (default 8) |
+
+* After a change, the prep vector and the context take effect within one frame.
+* **Hold** (DIO0_P high, or the soft hold): OUT1, OUT2 and the sync are 0 three cycles later. Everything is cleared,
+  and on release a new frame 0 starts. The first OUT1 window and the first two OUT2 windows after a release are
+  dark.
+
+## Fixed point
+
+| quantity | format |
+|---|---|
+| amplitudes (prep, y, triangle) | signed 16 bit, ±32767 = DAC full scale |
+| templates `tpl_out`, `tpl_in` | signed Q1.15 |
+| sample x | sat16((amp × tpl_out[s]) >> 15) |
+| DAC code | arcsin table: v = sign(x)·LUT[min(\|x\|>>2, 8191)]; table off: v = x >> 2 (14 bit) |
+| compensation | sat14(−(Σ v × round(2²⁰/5n)) >> 20) on 5n samples, so each window sums to 0 within rounding |
+| pre-emphasis | u = v + (acc·k) >> 24, acc ← acc + v − (acc >> leak), k = round(2²⁴ T/τ); `set_dc_balance` lowers the template to 95% when it is on |
+| input | a_i = sat18((Σ_s tpl_in[s] x_s) >> a_shift) |
+| matrix | coefficient = round(U·2^sh) per slot (18 bit, largest power of two that fits), y = sat16((Σ C a) >> y_shift) with y_shift = sh + 2 |
+
+The driver sets every shift and scale (see `sw/h33_pitaya.py`).
+
+## Register map
+
+Byte offsets from `0x4000_0000`; every access is 32 bits.
+
+| offset | name | bits |
+|---|---|---|
+| 0x000 | ID (ro) | 0x48330001 |
+| 0x004 | CTRL | 0 soft_hold (1 at reset), 2:1 mode (0 run, 1 bypass y = a, 2 acquire), 3 tri1, 4 tri2, 5 comp1, 6 comp2, 7 pre1, 8 pre2, 9 lut1, 10 lut2, 11 adc_neg, 12 dac1_neg, 13 dac2_neg |
+| 0x008 | STATUS (ro) | 0 DIO0_P, 1 hold active, 2 PLL locked, 3 OUT2 engine busy |
+| 0x00C, 0x010 | HOLD_CNT, FRAME_CNT (ro) | DIO0_P rising edges; frames |
+| 0x014, 0x018, 0x01C, 0x02C | CLIP1, CLIP2, LATE1, LATE2 (ro) | clipped samples; dark windows (no new data) |
+| 0x020 | SYNC | 6:0 sync_off, 14:8 sync_width |
+| 0x024 | IN_DELAY | 6:0 |
+| 0x028 | OUT_OFF | 6:0 out1_off, 14:8 out2_off |
+| 0x030–0x040 | TPL_OUT[0..4] | 15:0 Q1.15 |
+| 0x044–0x054 | TPL_IN[0..4] | 15:0 Q1.15 |
+| 0x058 | NCOMP | 2:0 OUT1 compensation bins (0–5), 10:8 OUT2 |
+| 0x05C | SHIFTS | 4:0 a_shift, 13:8 y_shift |
+| 0x060 | TRI_LEVEL (ro) | current triangle level |
+| 0x064 | SEL | 1:0 context slot, 9:8 prep slot |
+| 0x06C, 0x070 | TRI_STEP, TRI_AMP | level step per frame; peak level |
+| 0x074, 0x078, 0x07C | PRE_K1, PRE_K2, PRE_LEAK | pre-emphasis gains (18 bit); leak shift |
+| 0x080 | CAP | write: 0 arm raw capture, 1 freeze ring, 11:8 raw frames − 1. Read: 0 busy, 1 frozen, 2 raw done |
+| 0x084 | RING_CNT (ro) | completed frames written to the ring; the latest is slot (RING_CNT − 1) mod 64 |
+| 0x088 | CNT_CLR | write 1: clear the clip and late counters |
+| 0x08C | CAP_CNT (ro) | input captures started |
+| 0x10000 | matrix | + slot<<12 + row<<7 + col<<2; signed 18 bit, write only |
+| 0x20000 | prep vectors | + slot<<7 + i<<2; signed 16 bit |
+| 0x30000, 0x40000 | arcsin LUT OUT1, OUT2 | + i<<2, i < 8192; 13 bit, write only |
+| 0x50000, 0x58000 | ring a, ring y (ro) | + slot<<7 + i<<2, 64 slots |
+| 0x60000 | raw IN1 capture (ro) | + frame<<9 + sample<<2, 16 frames × 125 |
+
+## Verification
+
+Run `sim/run_all.sh`. It needs `verilator`, `iverilog`, and Python with numpy.
+
+* **Lint.** Verilator `-Wall` on the whole design, with behavioural stubs for the Xilinx primitives and the block
+  design. Width warnings are switched off; each one was checked by hand.
+* **AXI bridge (`tb_axi.v`).** AXI3 at 100 MHz, the core at 125 MHz. It checks single and burst reads and writes,
+  response IDs, and the timeout with the core clock stopped (`0xDEADC10C`), with recovery afterwards.
+* **Core in loopback (`run_tb.py` + `tb_core.v`).** The testbench is configured through the real driver, with OUT1
+  fed back into IN1. In every scenario OUT1, the ring buffer a, the ring buffer y and OUT2 are compared **bit for
+  bit** with a numpy model, over the whole run from release. Each window is checked for zero mean, and y²/Σy² is
+  compared with |⟨b|v⟩|².
+
+  | scenario | max probability error |
+  |---|---|
+  | ψ in B, in C (digital loop) and in A | ≤ 2.5·10⁻⁵ |
+  | orthogonality tests (prep B₃, measure B and C) | ≤ 1.2·10⁻⁵ |
+  | optics model in the loop (50 kHz high-pass + IM sine response), no corrections | 1.5·10⁻³ (reported) |
+  | the same, with arcsin table + pre-emphasis | **2.9·10⁻⁵** |
+
+  Hold (zeros within 3 cycles, a new frame 0 on release, OUT2 dark until valid, HOLD_CNT), the triangle scan
+  (alternating signs, one level per frame) and the in_delay measurement from a raw capture are tested as well.
+
+**Not covered by simulation:**
+
+* the real ADC/DAC interface timing (it copies Red Pitaya's design);
+* the PLL (the stub passes the clock through);
+* the block design;
+* timing closure at 125 MHz.
