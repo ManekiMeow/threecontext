@@ -55,6 +55,24 @@ probs = (bases @ psi) ** 2          # (3, 20): 1/9 on A events, 1/12 on B, C eve
 * the |Gram| matrix of the 33 events is the exact one, so the orthogonality graph is H33;
 * the Born probabilities are as stated.
 
+## Why the smallest L∞ norm: the experiment
+
+The planned test of H33 works as follows:
+
+1. The state is written as **pulsed light** with an intensity modulator, as nine pulses of equal amplitude in
+   twenty time bins.
+2. The interferometer is simulated: the pulses are **homodyne detected**, and an **FPGA** multiplies the
+   amplitudes by the matrix of the measured context.
+3. The FPGA's output voltages carve new pulses with the intensity modulator, and these go to **SNSPDs**.
+
+Only an intensity modulator is available, so every amplitude is **real**, with sign. All realizations here are real
+for that reason.
+
+For context k the FPGA applies U_k = `bases[k]`, so output j has amplitude ⟨b_j|ψ⟩ and is click-probability
+|⟨b_j|ψ⟩|². Context A is the identity, so for A the pulses simply pass through. The coefficients of U_B and U_C
+must fit the FPGA's fixed-point range. **The smaller their largest |entry|, the more of that range each
+coefficient uses.** That is why we minimize L∞.
+
 ## Smallest L∞ norm
 
 **What is free.** Once ψ and the A basis are fixed, the remaining freedom is:
@@ -78,10 +96,21 @@ so its own L∞ norm is 1 whatever is chosen.
 2. It polishes every start on the exact maximum by sequential linear programming with a trust region. Each step is
    a Cayley rotation, so orthogonality is exact.
 
-**Result (8 starts, `--starts 8 --polish 2`; a 64-start run is in progress).** **L∞ = 0.353051484930**.
+**Result (`python3 H33/min_linf.py --starts 64`, about 21 min on 4 cores; see `min_linf.log`).**
+**L∞ = 0.351236388** in `H33_alt.npz`. The event rows alone reach 0.351236387, so the event rows and the
+completion rows are almost equally tight.
 
-* The event entries alone reach 0.353042762.
-* All 8 starts reach the same smooth value (0.35373), and polishing takes them to the same point.
-* That point is a strict local minimum of the exact max: 58 entries are active, all in the completion vectors,
-  and the trust-region LP cannot improve it.
-* Global optimality is **not certified**. The only proven lower bound is 1/√12, a gap of 0.064.
+* After polishing, the 64 starts end at three values:
+
+  | L∞ | starts |
+  |---|---|
+  | 0.351236 | 1 |
+  | 0.353051 | 62 |
+  | 0.353379 | 1 |
+
+  Each value is a local minimum of the exact max: the trust-region LP cannot improve it.
+* Because one start in 64 found a lower basin, more starts (`--starts`, `--seed`) may find lower values still.
+* Global optimality is **not certified**. The only proven lower bound is 1/√12 ≈ 0.288675, a gap of 0.063.
+
+Compared with the Cholesky realization in `H33.npz` (L∞ = √3/2 ≈ 0.866), the coefficients of U_B and U_C use
+about 2.5 times more of a fixed-point range.
