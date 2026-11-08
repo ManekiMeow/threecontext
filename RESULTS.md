@@ -30,7 +30,7 @@ property, and the contradiction first shows at algebraic degree 4.
 | question | result |
 |---|---|
 | (1) smaller graph than Perkel (57 vertices) | **33 vertices, dimension 20** (exact, new; Section 1.7): H33, built from the affine plane AG(2,3), with the 9 points as one context and two copies of the 12 lines as the other two. Its realization is unique and has dimension 20, the smallest known. It was found from the equality case of Theorem 5, not by search. It is the smallest member of a family built from affine planes and nets (Section 1.8), and the operator lift of the qutrit Hesse configuration (Section 1.9). Previous record: **36 vertices** (exact), an 8-regular, vertex-transitive tri-Cayley graph over Z2×Z6 with integer spectrum {8, 2^16, 0^9, −4^10}. It is certified by the **unweighted** Hoffman bound and has a real realization in dimension 26 in which every overlap is ±1/4 and every event has probability 1/12. Also found: a 37-vertex graph that has realizations of rank 32 (and approximately 24), and a 39-vertex graph over Z13. See Section 1.6 on dimensions. |
-| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact proofs, Sections 2–2.3). Every three-context GHZ graph has at least 30 vertices (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30, from the three-projection trace inequality, Lemma 29) rules out dimension 18. Its equality case rules out 31 events in dimension 19 (Theorem 31), so **dimension 19 requires exactly 30 positive-probability events, in contexts (10,10,10)**. No event has probability exactly 1/9. **The rotated-tail shape is now excluded (Theorem 35), and so are all pairwise-isoclinic reduced context triples (Theorem 36).** Only the generic case with at least one non-isoclinic pair remains; H33's dimension minimality is not yet proved. Every event has probability ≤ 1/9 (Lemma 3). A context with exactly 9 events forces at least 12 in each other context and dimension ≥ 20 (Theorem 5); H33 is the only equality case. Two events of probability exactly 1/9 in one context force ≥ 11 events in each other context, and three force ≥ 12 (Theorem 21). For contexts (10,10,10), (10,10,11) or (10,10,12), no event has probability 1/9 at all (Corollary 32). H33 attains both n = 2d − 7 and d = max_k |I_k| + 8. The 33-, 36- and 37-vertex graphs are vertex-critical (exact). The symmetric families searched contain nothing below 36: tri-Cayley graphs over all groups of order ≤ 12, and all Cayley graphs of order 30 and 33. A bounded search of the four size partitions below 33 (Section 2.1) found nothing either. **All ten balanced linear-incidence generalizations of H33 are excluded in every dimension by exact theta certificates (Theorem 38, Section 1.10); regular unweighted Hoffman constructions on 30 events are also impossible (Proposition 37).** H33 is not vertex-transitive and its contexts have unequal sizes. Lemma 29 to Theorem 31 and §3.15 come from the branch `research/ghz-gaps-four-context` (4 Nov) and were checked here. |
+| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact proofs, Sections 2–2.3). Every three-context GHZ graph has at least 30 vertices (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30, from the three-projection trace inequality, Lemma 29) rules out dimension 18. Its equality case rules out 31 events in dimension 19 (Theorem 31), so **dimension 19 requires exactly 30 positive-probability events, in contexts (10,10,10)**. No event has probability exactly 1/9. **The rotated-tail shape is now excluded (Theorem 35), and so are all pairwise-isoclinic reduced context triples (Theorem 36).** Only the generic case with at least one non-isoclinic pair remains. Section 2.5 (route 1) shows that the triple splits into two-dimensional blocks whenever E² commutes with the three projections, and that a uniform-probability realization of this aligned kind needs a four-element neighbourhood. It also certifies exactly that no 30-event support invariant under Z10, D5, A5, S5, F20 or Z2⁴⋊Z5 has ϑ = 3, in any dimension. **Section 2.6 (Theorem 47) excludes every 30-event GHZ graph whose context-preserving automorphism group is transitive on some context**, in any dimension. The remaining symmetric candidates must be intransitive on every context, and the richest open family is C5-double (two 5-cycles per context). In every dimension each event's deviation from the rigid H33-type overlaps is capped entrywise (Lemma 39), which forces near-covering of each context (Corollary 40). H33's dimension minimality is not yet proved. Every event has probability ≤ 1/9 (Lemma 3). A context with exactly 9 events forces at least 12 in each other context and dimension ≥ 20 (Theorem 5); H33 is the only equality case. Two events of probability exactly 1/9 in one context force ≥ 11 events in each other context, and three force ≥ 12 (Theorem 21). For contexts (10,10,10), (10,10,11) or (10,10,12), no event has probability 1/9 at all (Corollary 32). H33 attains both n = 2d − 7 and d = max_k |I_k| + 8. The 33-, 36- and 37-vertex graphs are vertex-critical (exact). The symmetric families searched contain nothing below 36: tri-Cayley graphs over all groups of order ≤ 12, and all Cayley graphs of order 30 and 33. A bounded search of the four size partitions below 33 (Section 2.1) found nothing either. **All ten balanced linear-incidence generalizations of H33 are excluded in every dimension by exact theta certificates (Theorem 38, Section 1.10); regular unweighted Hoffman constructions on 30 events are also impossible (Proposition 37).** H33 is not vertex-transitive and its contexts have unequal sizes. Lemma 29 to Theorem 31 and §3.15 come from the branch `research/ghz-gaps-four-context` (4 Nov) and were checked here. |
 | (3) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 30; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 31, §3.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 3.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 3.8, Theorem 15). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 3.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 19). Attempts to build a KS set on H33 in d = 20 all fail, and the structure behind this (four 5-dimensional class blocks, a duality W, a 10000-ray orbit of GHZ states) is in Section 3.11. **Symmetric families (Section 3.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 3.12–3.13):**
 * e = 2 and e = 3 give no example for any p (Theorem 24, Corollary 26).
 * e = 4 gives exactly ten skeletons passing every necessary condition we have (Theorem 28; p = 97 to 457, 388 to 1828 rays).
@@ -1703,6 +1703,474 @@ that uniform or irregular (10,10,10) examples do not exist.
 python search/event30_uniform_search.py --verify --output search/event30_uniform_results.json
 ```
 
+*Checked here (4 Nov, second pass).*
+* Theorems 35 and 36 and the connectivity condition were checked line by line, including:
+  * the row identities and the |N| ≤ 3 step;
+  * the bipartite D-graph and the RS = 1 contradiction;
+  * the odd-rank argument forcing W = −I;
+  * the design integrality k(k − 1)/9.
+* Proposition 37 was checked line by line, including the A³ = 7A − 6I + 6J counting.
+* `tail_obstruction.py`, `construction30_isoclinic.py`, `event30_hoffman.py` and both certificate checkers of §1.10
+  run cleanly.
+
+### 2.4 Near-rigidity budgets (new, 4 Nov)
+
+In H33 every event is "rigid" towards the others in a precise sense: Theorem 31's edge formula
+⟨g_x|g_y⟩ = 3√(c_xc_y) holds where E vanishes. The operator E = F − (3/2)(1 + |ψ⟩⟨ψ|) measures the deviation, and
+Lemma 3 caps it event by event. Writing the cap entrywise gives a budget that holds **in every dimension**.
+
+**Lemma 39 (E-budget).** For every event x of context k and every context l,
+
+    Σ_{y ∈ I_l} |⟨g_y|E|g_x⟩|² = ‖Π_l E g_x‖² ≤ ‖E g_x‖² = (1 − 9c_x)/4.
+
+With phases ⟨g|ψ⟩ = √c > 0 and m the remaining context, the entries are:
+* for y ∈ I_l with l ≠ k: ⟨g_y|E|g_x⟩ = ½⟨g_y|g_x⟩ + ⟨g_y|Π_m|g_x⟩ − (3/2)√(c_xc_y);
+* for y ∈ I_k, y ≠ x: ⟨g_y|E|g_x⟩ = ⟨g_y|Π_l|g_x⟩ + ⟨g_y|Π_m|g_x⟩ − (3/2)√(c_xc_y), with l, m the two other contexts.
+
+*Proof.* Π_k g_x = g_x, and ⟨g_y|Π_l|g_x⟩ = ⟨g_y|g_x⟩ when y ∈ I_l. Expand ⟨g_y|F|g_x⟩ and subtract
+(3/2)(⟨g_y|g_x⟩ + √(c_xc_y)). The bound is Bessel's inequality for the orthonormal set I_l, together with Lemma 3. ∎
+
+On an edge, triangle-freeness kills ⟨g_y|Π_m|g_x⟩, so the entry is ½⟨g_y|g_x⟩ − (3/2)√(c_xc_y). This is the edge
+formula with its error term. The rigid values are therefore:
+* 3√(c_xc_y) on edges;
+* (3/2)√(c_xc_y) for ⟨g_y|Π_m|g_x⟩ on non-edges;
+* (3/2)√(c_xc_y) for the common-neighbour overlaps ⟨g_y|Π_l + Π_m|g_x⟩ inside one context.
+
+Lemma 39 caps each event's total squared deviation from these values, separately for each context, by (1 − 9c_x)/4.
+
+**Corollary 40 (covering).** Put δ_x = 1/9 − c_x.
+* (a) Fix l ≠ k. Let B_0(x) be the events of I_l that are neither adjacent to x nor share a neighbour with x in
+  I_m. Then c_x · Σ_{y ∈ B_0(x)} c_y ≤ δ_x.
+* (b) Let D_2(x) be the other events of I_k that share no neighbour with x. Then c_x · Σ_{y ∈ D_2(x)} c_y ≤ δ_x.
+
+*Proof.* For such y both overlap terms vanish, so the entry is −(3/2)√(c_xc_y). Sum the squares and compare with
+Lemma 39. ∎
+
+Consequences:
+* A rigid event is adjacent to, or at distance 2 from, every event of the other contexts. It shares a neighbour with
+  every event of its own context.
+* H33 satisfies all of this (`search/ebudget_check.py`: max slack 8·10⁻¹⁶, entry formulas to 10⁻¹⁵, no
+  violation).
+* For (10,10,10), so in dimension 19, summing gives Σ_{x ∈ I_k} c_x c(B_0(x)) ≤ 1/9, and likewise for D_2.
+  With probabilities near 1/10, each event leaves **at most about one event** of each context uncovered. With
+  exactly uniform probabilities (all 1/10), |B_0(x)| ≤ 1 and |D_2(x)| ≤ 1.
+
+**Remark 41 (more structure in the generic shape).**
+* *Perfect matchings.* In shape (ii), the overlap matrix of every pair of contexts is nonsingular: its singular values
+  are 1 and the nine cosines, all positive. By the Frobenius–König theorem each pair support has a perfect matching.
+  With the connectivity condition above, each pair support is connected and has a perfect matching.
+  Moreover, for every event x, N_l(x) × N_m(x) is a zero block of the nonsingular (l, m) overlap matrix, so
+  |N_l(x)| + |N_m(x)| ≤ 10.
+* *One isoclinic pair is already restrictive.* Suppose a single pair (B, C) has all nine cosines equal to t. Its
+  overlap matrix X then satisfies XX† = t²I + (1 − t²)pp†.
+  * For b ≠ b′, Σ_c X_bc X̄_b′c = (1 − t²)√(c_bc_b′) > 0. So every two B-events share a C-neighbour, and likewise
+    with B and C exchanged (the disjoint-support graph of Theorem 35 is empty).
+  * Counting pairs gives Σ_c C(k_c, 2) ≥ 45, so the pair has at least 35 edges (average degree ≥ 3.5; 35 needs
+    five degrees 4 and five degrees 3). About half of its neighbourhoods are therefore heavy (weight > 1/3).
+  * Theorem 36 needs all three pairs isoclinic; this constraint holds pair by pair.
+* *Transfer form of triangle-freeness.* Take the pair (A, B) and principal frames, with Y − pp† = R_A†DR_B and D
+  the diagonal matrix of cosines. The compression through C is Z = Y_AC Y_CB. Then
+  Z = pp† + Φ̃Y with Φ̃ = R_A† M D⁻¹ R_A, where M is the matrix of A_C between the principal frames.
+  Triangle-freeness reads Φ̃Y = −pp† on the support of Y.
+  * Theorem 36 is the case Φ̃ ∝ I − pp†. There the edge entries all become proportional to √(c_ac_b), which leads to
+    the design contradiction.
+  * In the generic case Φ̃ mixes the rows.
+
+**Why this does not yet close dimension 19.** For spread patterns the budgets are not exhausted. Take probabilities
+near 1/10, so each budget is (9/4)(1/90) = 1/40 per context. By Cauchy–Schwarz on the row identities, a row needs
+at least:
+* about 0.0012 of its budget with three neighbours;
+* about 0.0042 with four neighbours;
+* exactly the whole budget with two neighbours (so equality is forced there).
+
+Integrality gaps of the Theorem 31/36 type (1/12 or 1/6 against sums of probabilities near 1/9) bite only with
+rigid or isoclinic structure, so the generic non-isoclinic case still needs one more idea. Two routes look viable:
+1. A design argument for the three transfer matrices Φ̃ simultaneously, generalising Theorem 36.
+2. A finite, isomorph-free enumeration of support graphs, followed by exact ϑ certificates. The pruning rules would
+   be:
+   * connected pair supports with perfect matchings;
+   * Proposition 37's degree pairs;
+   * Corollary 40.
+
+   With uniform probabilities all of these are purely combinatorial, so the search in `event30_uniform_search.py`
+   could be made exhaustive for that sub-case.
+
+### 2.5 Route 1: transfer matrices, aligned triples and symmetric constructions (new, 4–5 Nov)
+
+This section follows route 1 above. It:
+* records the transfer structure behind Theorem 36 (Lemma 42);
+* characterizes the triples that split into two-dimensional blocks, which contain the most rigid non-isoclinic case,
+  E² scalar (Proposition 43);
+* constructs the natural examples of the remaining class, where a group acts transitively on each context, and
+  identifies why they fail (Proposition 44 and two examples);
+* shows that the supports of all these examples already fail rank-free (Theorem 45).
+
+**H33's dimension minimality is still open.** Every example we could construct in the remaining class fails, for an
+identified reason, but the general non-aligned case is not settled.
+
+**Lemma 42 (transfer form of triangle-freeness, d = 19).** In shape (ii), Y = Y_AB is invertible. Put
+Z = Y_AC Y_CB and Ω = Y⁻¹Z.
+1. Ω p_B = p_B. Ω is the matrix, in the B-event basis, of T_B = (Π_A|_{S_B})⁻¹ Π_AΠ_C on S_B. On ran A_B,
+   T_B = Q_B E − 1/2, where Q_B is the oblique projection onto ran A_B along (ran A_A)^⊥.
+2. For every a ∈ A, the principal submatrix Ω[N_B(a), N_B(a)] is singular, with left null vector
+   (Y_ab)_{b ∈ N_B(a)}. Columns of Ω_A = ZY⁻¹ behave the same way.
+3. If the three projections are simultaneously block diagonal with two-dimensional blocks (lines α_j, β_j, γ_j;
+   "aligned"), then Ω = U_B^† diag(1, λ_j) U_B is normal, with λ_j = conj(τ_j)/|⟨α_j|β_j⟩|² and τ_j the block's
+   triple product. If moreover all three pairs are isoclinic, the blocks are identical (Theorem 36, step 1) and
+   Ω = λ + (1 − λ) p_B p_B^†. Item 2 then gives Y_ab = (1 − 1/λ)√(c_a c_b) on every edge, the starting point of
+   Theorem 36.
+
+*Proof.*
+1. Invertibility of Y gives G_A^†Π_C G_B = G_A^†G_B Ω, i.e. Π_AΠ_C = Π_A (G_B Ω G_B^†) on S_B. T_B fixes ψ.
+2. For w ∈ ran A_B, Ew = A_A w + A_C w − w/2, so A_A A_C w = A_A (E − 1/2) w. Applying (A_A|_{ran A_B})⁻¹ gives
+   item 1's formula.
+3. Item 2 is the Hadamard condition Y ⊙ Z = 0 written as Z = YΩ: row a of Y vanishes off N_B(a), so
+   (Z_ab′)_{b′ ∈ N_B(a)} = (Y_ab)_{b ∈ N_B(a)} Ω[N_B(a), N_B(a)] = 0.
+4. In the aligned case Y = U_A^† diag(1, ⟨α_j|β_j⟩) U_B and Z = U_A^† diag(1, ⟨α_j|γ_j⟩⟨γ_j|β_j⟩) U_B. ∎
+
+So every B-neighbourhood is a singular set of one matrix, whose spectrum {1, λ_j} is fixed by the projection geometry.
+* Theorem 36 is the case of a single eigenvalue on p_B^⊥.
+* With two or more eigenvalues the edge overlaps are no longer proportional to √(c_a c_b), and integrality is lost.
+  The results below show what replaces it in the structured cases.
+
+**Proposition 43 (aligned triples).** Put J_k = 2A_k − 1 on W, so that 2E = J_A + J_B + J_C.
+1. *Criterion.* If E² commutes with A_A, A_B and A_C, then every anticommutator {J_k, J_l} is central in the algebra
+   generated by the three. In shape (ii), W therefore splits into nine two-dimensional blocks invariant under all
+   three projections, each A_k being a line in each block (the triple is aligned).
+
+   Conversely, an aligned triple has E² = ⊕_j ρ_j² 1₂ with ρ_j² = μ_j/4, where μ_j = 1 + 8 Re τ_j and Σ_j μ_j = 1.
+2. *E² scalar.* If E² is a multiple of the identity, then E² = 1/36 and all thirty probabilities equal 1/10. Every
+   block has Re τ_j = −1/9, and G = I + Y satisfies
+
+       Y³ = (7/9) Y + (2/9)(J − I),    Y_AB Y_BC Y_CA + Y_AC Y_CB Y_BA = (2/9)(J − I)  on each context block.
+
+   * So any two events of a context are joined by three-step paths through the other two contexts.
+   * Proposition 37's identity A³ = 7A − 6I + 6J is the unweighted case Y = A/3.
+   * Theorem 36's isoclinic triples are the case of nine congruent blocks.
+3. *Aligned counting.* An aligned triple has σ = Σ_{k<l} tr(A_kA_l) = 7, so Σ_{k<l} ‖Y_kl‖_F² = 10. Summed over
+   all thirty events, the row bound Σ_{y ∈ N_l(x)} |Y_xy|² ≥ c_x/f_l(x) then gives
+
+       Σ_x c_x (1/f_l(x) + 1/f_m(x)) ≤ 20.
+
+   Suppose the probabilities are uniform and every event has three neighbours in each other context. Then equality
+   holds, every row is flat, Y = A/3, and Proposition 37 excludes it. **So an aligned dimension-19 realization with
+   uniform probabilities (in particular any with E² scalar) has an event with four neighbours in some context.**
+4. *Design identities.* In the aligned case put P = Y_AB Y_BA, Q = Y_AC Y_CA and M = Y_AB Y_BC Y_CA on the A-events.
+   These matrices commute (all are diagonal in the A-event unitary U_A), M has zero diagonal, and
+
+       P Q (I + M + M^† − P − Q) = M M^†.
+
+   This is the vanishing Gram determinant of every block, written in event coordinates. The B and C versions hold
+   too. These identities are the aligned replacement for the isoclinic formulas behind Theorem 36. They constrain
+   the support and the weights together, but we have not turned them into a contradiction.
+
+*Proof.*
+1. Write K_kl = {J_k, J_l} and X = 2E, so X² = 3 + K_AB + K_AC + K_BC and {J_A, X} = X² − 1 − K_BC.
+   * Since X² commutes with J_A, 0 = [X², J_A] = [X, {J_A, X}] = −[X, K_BC].
+   * K_BC commutes with J_B and J_C (use J² = 1), hence with J_A = X − J_B − J_C. The same holds for K_AB and K_AC.
+   * In each irreducible block the J_k are Hermitian unitaries with scalar anticommutators 2c_kl. They therefore
+     represent a Clifford algebra of a positive semidefinite form, whose irreducible representations have dimension
+     at most 2.
+   * One-dimensional blocks, or two-dimensional ones on which some A_k is 0 or 1, would create one-dimensional
+     sectors of a pair. Lemma 33 excludes these in shape (ii).
+2. If E² = ρ², Lemma 3 gives ρ²(1 − c_x) = (1 − 9c_x)/4 for every event. Summing over a context gives 9ρ² = 1/4.
+   * The spectrum of G is {3, (5/3)⁹, (4/3)⁹, 0¹¹}, and Y1 = 2·1.
+   * So (Y − 2/3)(Y − 1/3)(Y + 1) = (2/9)J, which expands to the cubic identity.
+   * Its context blocks are the second identity (triangle-freeness kills the diagonal).
+3. In the aligned case each block's Gram determinant vanishes, |x_j|² + |y_j|² + |z_j|² = 1 + 2 Re τ_j. Sum over j.
+   * The row bound is Cauchy–Schwarz on Σ_{N_l(x)} Y_xy √c_y = √c_x.
+   * Count each pair twice, once by rows and once by columns.
+   * With c ≡ 1/10 and all degrees 3, the left side is 30 · 2/3 = 20. Equality in Cauchy–Schwarz makes
+     Y_xy = √(c_x c_y)/f_l(x) = 1/3 on every edge. ∎
+
+`search/aligned_d19.py` checks item 1 in two ways:
+* on random two-valued triples (commutant of dimension 9, central anticommutators);
+* on random solutions of [E², A_k] = 0 with tr(ABC) = −1 (always nine 2-dimensional blocks).
+
+It also checks the identities of items 2 and 4 on aligned data.
+
+Without alignment σ is not fixed. On random rank-9 triples with tr(A_AA_BA_C) = −1 and near-trine cosines it took
+values on both sides of 7, from 6.985 to 7.010. The counting of item 3 therefore holds only approximately in
+general.
+
+**Proposition 44 (covariant configurations).** Let a finite group Γ act unitarily on C^d, fix ψ up to a phase,
+preserve each context and act transitively on it.
+1. All events have the same probability (1/10 in (10,10,10)). After twisting by the character of ψ, each context
+   span is the permutation module Ind_{H_k}^Γ 1, by Frobenius reciprocity, since ⟨g_x|ψ⟩ ≠ 0.
+2. Let d = 19, and suppose the three contexts are the same Γ-set with module 1 ⊕ ρ_1 ⊕ … ⊕ ρ_r, multiplicity free.
+   * Then each ρ_i occurs in W exactly twice: W ≅ ran A_A ⊕ ran A_B.
+   * By Schur's lemma A_k = ⊕_i 1_{ρ_i} ⊗ |ℓ_{k,i}⟩⟨ℓ_{k,i}| with lines ℓ_{k,i} ∈ C², so the triple is aligned with r
+     block types.
+   * With E_i the primitive idempotents of the orbital (Bose–Mesner) algebra,
+
+         Y_kl = J/10 + Σ_i a_kl(i) E_i,   a_kl(i) = ⟨ℓ_{k,i}|ℓ_{l,i}⟩.
+
+   * The support of Y_kl is a union of orbitals. Each missing orbital is one linear equation on the a_kl(i), and each
+     block type needs a singular 3×3 Gram matrix of its three lines.
+3. If r = 1 (Γ is 2-transitive), all pairs are isoclinic and Theorem 36 applies. For r ≥ 2 the pairs are isoclinic
+   inside each block type only. The configuration then lies in the remaining non-isoclinic case unless all block
+   types happen to have the same overlaps.
+
+*Example (S5 on the 2-subsets of {1,…,5}: module 1 ⊕ V4 ⊕ V5, the Petersen scheme).*
+* With degrees 3–4, the only triangle-free orbital support is disjointness for all three pairs (the Petersen
+  relation). Every other union of orbitals has a degree outside {3, 4} or creates a triangle.
+* The vanishing of the "equal" and "meet" coefficients forces a(V4) = −2/3 and a(V5) = 1/3 for every pair, and
+  overlap 1/3 on every edge. This is a genuinely non-isoclinic candidate: its pair cosines are 2/3 four times and
+  1/3 five times.
+* It fails because the two block Gram matrices have determinants **−25/27 and 20/27** instead of 0. Three lines in
+  C² cannot have these overlaps.
+
+*Example (Z10 acting regularly: all nine nontrivial characters, r = 9).*
+* Write y_kl for the first row of Y_kl, a function on Z10 with sum 1, and x, y, z for the Fourier coefficients of
+  y_AB, y_BC, y_AC. Each χ ≠ 0 needs Φ_χ = 1 + 2 Re(x y z̄) − |x|² − |y|² − |z|² = 0.
+* Triangle-freeness (S_AB + S_BC disjoint from S_AC) gives the identity
+  Σ_χ Φ_χ = 10(1 − ‖y_AB‖² − ‖y_BC‖² − ‖y_AC‖²).
+* If all supports have size 3, the right side is ≤ 0, with equality only for flat y = 1/3. Then x(5), y(5),
+  z(5) ∈ {±1/3} (±1 would give coinciding lines), and Φ_5 = 2/3 ± 2/27 ≠ 0.
+* For the remaining support classes with degrees 3 and 4, a least-squares search finds no solution of the nine
+  equations. The smallest residual over 132 classes is 0.41, and Φ_χ < 0 dominates: the Gram matrices would have to
+  be indefinite.
+
+`search/covariant_d19.py` checks both examples (the first exactly). Theorem 45 makes the second rigorous and much
+stronger.
+
+**Theorem 45 (symmetric 30-event supports, exact).** Let Γ be one of the following, acting in the same way on the
+three contexts:
+* Z10 or D5, acting regularly (the tri-Cayley supports of Section 1.1);
+* A5 or S5 on the 2-subsets of {1,…,5};
+* F20 = AGL(1,5) on its ten cosets of an involution;
+* Z2⁴ ⋊ Z5 on Z5 × Z2 (translations and even sign changes).
+
+Then every Γ-invariant triangle-free (10,10,10) support H has ϑ(H̄) < 3. **No 30-event GHZ realization in any
+dimension, in particular none in dimension 19, has a support invariant under one of these groups.** Γ-covariant
+realizations are a special case.
+
+| Γ | maximal invariant supports | max ϑ(H̄) | largest certified bound |
+|---|---|---|---|
+| Z10 regular | 45 classes | 2.82847 | 2.8295 |
+| D5 regular | 18 classes | 2.76659 | 2.7676 |
+| A5 or S5 on 2-subsets | 19 | 2.77227 | 2.7733 |
+| F20 on 10 cosets | 522 | 2.86603 | 2.867 |
+| Z2⁴ ⋊ Z5 | 656 | 2.76659 | 2.7676 |
+
+*Proof.*
+* ϑ only grows when edges are added, so maximal triangle-free supports suffice.
+* Relabelling a context, automorphisms of Γ and permuting the contexts preserve ϑ.
+* Every listed bound is a rational dual matrix with an exact PSD check (`dualcert.exact_upper`).
+* Supports with an empty pair have ϑ ≤ 2: two contexts would then be mutually orthogonal and carry total
+  probability 2. ∎
+
+Section 1.1 had already scanned the regular cases numerically (tri-Cayley graphs over groups of order ≤ 12). The
+certificates make them exact, and the non-regular actions are new.
+
+```sh
+python3 search/symmetric_theta.py --certify     # about 5 minutes
+python3 search/covariant_d19.py
+python3 search/aligned_d19.py
+python3 search/transfer_d19.py
+```
+
+**Search beyond symmetry (heuristic, not evidence of absence).**
+* Method: a dual-guided local search over maximal triangle-free tripartite supports, maximising ϑ(H̄). It adds the
+  non-edge with the largest dual multiplier and removes the weaker edge of each triangle this creates.
+* (10,10,10), 30 events: best ϑ = 2.93747 after about 10⁴ supports, with exact upper bound 5877/2000 = 2.9385
+  (`search/best30_support.json`).
+  * It is a 94-edge irregular support.
+  * It passes the 3-path screen of the four-context branch (`research/ghz-gaps-four-context`, its new Proposition 39:
+    any two events of a context are joined by a path through the other two contexts).
+  * Its A–B support is disconnected, so it is not a dimension-19 candidate.
+  * For comparison, that branch's overnight campaign (about 7·10⁴ scored supports by 22:00) reports 2.9123 as its
+    best asymmetric value.
+* Z5-invariant supports (two orbits per context, a family containing every family of Theorem 45 and allowing two
+  probability values per context): two independent runs stop at ϑ = 2.913434. This matches, to all printed digits,
+  the best "C5-double" support of that campaign (2.9134341612, exact bound 1821/625). It is not the family maximum,
+  however: the exhaustive F20 screen of Section 2.6 finds a C5-double support with ϑ = 2.91609 (exact bound 2.9171).
+* Calibration at (12,12,12), where GHZ graphs exist: it reached ϑ = 2.999988 on a 130-edge graph. That graph is not
+  itself a GHZ graph: two solvers agree that ϑ < 3, and all 36 weights are positive.
+* Calibration at (9,12,12), where H33 is the unique answer (Theorem 5): it stalled at 2.9451.
+
+Final values of the overnight runs (4–5 Nov). Each run was stopped at the end of the session, before its time budget.
+
+| run | supports | best |
+|---|---|---|
+| (10,10,10), long dual-guided run | ≈ 1.2·10⁴ moves | ϑ = 2.9202 (no improvement on 2.93747) |
+| (10,10,10), only dimension-19-eligible supports (every pair support connected, with a perfect matching) | ≈ 1.8·10³ moves | ϑ = 2.9084 |
+| (9,12,12) calibration, long run | ≈ 7·10³ moves | ϑ = 2.9429 |
+| (9,12,12) calibration with vertex-rewiring moves | ≈ 3·10³ moves | ϑ = 2.9355 |
+| E²-scalar cubic filter (`search/e2scalar_cubic.py`, seed 7) | ≥ 193 SAT-stream supports | smallest residual cost 0.938 (a weighting needs 0) |
+| uniform-probability SAT/SDP search (`event30_uniform_search.py`, seed 11) | 4113 scored graphs | best margin −0.2743 (a realization needs ≥ 0) |
+
+The rewiring moves did not rediscover H33 either. So the search does not find rare graphs, and its silence at 30
+events is weak evidence that no 30-event GHZ graph exists, not a proof. Restricting to dimension-19-eligible supports
+lowers the best value from 2.937 to 2.908.
+
+**What this means for d_min = 20.**
+* Every construction in the remaining class that we could build fails, and its support already fails rank-free.
+  Theorem 31 puts every dimension-19 realization at exactly 30 events. So the strongest form of the question is
+  whether any (10,10,10) support has ϑ(H̄) = 3; a negative answer would give both n_min ≥ 31 and d_min = 20. By
+  SDP duality (a theorem of alternatives against the clique-cover dual 3I + J − 3·blockJ), ϑ(H̄) < 3 holds exactly
+  when some real symmetric X, supported on same-context pairs and cross non-edges, is negative definite on
+  {v : equal context sums}.
+* Within dimension 19, Proposition 43 settles the structure of the aligned family. The remaining gap is:
+  * aligned triples with non-uniform probabilities;
+  * aligned triples with uniform probabilities, as soon as some event has a four-element neighbourhood;
+  * all non-aligned triples, where E² does not commute with the projections.
+
+  The E²-scalar sub-case is the natural next target. It has the exact weighted identity of Proposition 43.2, but the
+  integrality that closed Proposition 37 is gone once the edge weights vary.
+
+  A first handle on that sub-case is the diagonal of Y⁴ = (7/9)Y² + (2/9)(2J − Y), i.e. (Y⁴)_xx = (7/9)r_x + 4/9,
+  where r_x is the squared norm of row x. Split the off-diagonal entries of row x of Y² into three groups:
+  * the 9 other events of x's context, with sum 2 − r_x;
+  * the 10 − d_l non-neighbours in context l, with sum 1 (the entries vanish on N_l(x));
+  * the 10 − d_m non-neighbours in context m, with sum 1.
+
+  Cauchy–Schwarz on each group gives, for every event,
+
+      (7/9) r_x + 4/9 − r_x² ≥ 1/(10 − d_l) + 1/(10 − d_m) + (2 − r_x)²/9,
+
+  with d_l, d_m the two neighbourhood sizes. Consequences:
+  * a (3,3) event has r_x ≤ 0.763 and a (3,4) event r_x ≤ 0.705;
+  * the saturated types (4,4) and (2,4) of Proposition 37 (r_x = 1/2 and 3/4) attain equality.
+
+  Their two-step rows are therefore flat. For a (4,4) event, every non-neighbour in another context receives 2-path
+  weight exactly 1/6, and every other event of its context exactly 1/6. These counts are consistent, so they do not
+  yet give a contradiction.
+
+  In each block θ_{k,j} := |⟨t_j|ℓ_{k,j}⟩|² = 4/3 − 3·(squared cosine of the other two lines), where t_j is defined
+  below. Since 0 ≤ θ ≤ 1, **every squared cosine lies in [1/9, 4/9]**. Equivalently, every nontrivial singular value
+  of every Y_kl lies in [1/3, 2/3]. Applied to e_b − 1/10 this gives, for each event, a squared row norm at most 1/2
+  into each other context.
+
+  The blocks give more. Let T be the +1/6 eigenprojection of E, so that 3Y² + 2Y − I − J/2 = W†TW =: q. This is 5/3
+  times a rank-9 projection. In block j, T is the line of the unit Bloch vector n̂_j = 3(n_A + n_B + n_C). Call
+  block j **k-special** if n_k = −n̂_j. Its squared cosines are then 1/6, 1/6 and 4/9 (the 4/9 for the pair not
+  involving k), and τ_j = −1/9. A block is special for at most one context.
+  * A (4,4) event x has q_xx = 0. So Tw_x = 0, and its profile lives on the blocks special for its own context.
+  * For a (2,4) event x of context k, with four neighbours in context m, the flat rows give q_xz = 0 for every
+    z ∈ I_m. So A_m T w_x = 0, and the value q_xx = 3/4 forces x to live on the m-special blocks only.
+  * Two events of one context have ⟨w_x|w_x′⟩ = −1/10 ≠ 0, so their profiles share a block. Hence each context
+    contains saturated events of at most one of these kinds. There are at most nine special blocks, and therefore
+    at most nine (4,4) events. Every other event, of any context, also needs weight on those special blocks; for a
+    (4,4) event of A, each B-event needs weight ≥ 1/15 there.
+
+  **The E²-scalar case is a weighted-graph problem.** Conversely, let Y be a Hermitian weighting of a
+  triangle-free (10,10,10) support with:
+  * zero diagonal blocks;
+  * row sums 1 into each other context;
+  * Y³ = (7/9)Y + (2/9)(J − I).
+
+  Then I + Y ⪰ 0 is the Gram matrix of a GHZ realization with all probabilities 1/10 and E² = 1/36 (take ψ as the
+  normalised sum of one context). The traces tr Y = tr Y³ = 0 leave four multiplicity patterns. Their ranks are
+  21, 20, 19 and 18, and 18 is excluded by Corollary 30. So this single problem covers the E²-scalar case in
+  dimensions 19, 20 and 21. Proposition 37's excluded unweighted case is Y = A/3. Its integrality gap (Σμ² = 42
+  against the integer bound 44) disappears for weighted Y, so the weighted problem is open.
+
+### 2.6 Which symmetries can a 30-event GHZ graph have? (new, 5 Nov)
+
+Dimension 19 forces exactly 30 events in contexts (10,10,10) (Theorem 31). Every statement in this section is about
+the support graph alone, so it holds in every dimension, and in particular in dimension 19. Let K be the group of
+automorphisms of H that map each context to itself. Two facts from the four-context branch
+(`research/ghz-gaps-four-context`, its Proposition 39 and Corollary 40, checked here) drive everything:
+* (F1) K acts faithfully on each context. An automorphism fixing a context pointwise is the identity.
+* (F2) For contexts A ≠ B, b ↦ N_A(b) is a K-equivariant injection of B into the nonempty proper subsets of A. In
+  particular, if K has r orbits on A, it fixes at most 2^r − 2 vertices of B.
+
+**Lemma 46 (minimal transitive groups of degree 10).** Every transitive permutation group of degree 10 contains a
+transitive subgroup permutation-isomorphic to one of six groups:
+* C10 or D5, acting regularly;
+* F20 = AGL(1,5), on its ten cosets of an involution;
+* A5, on the ten 2-subsets of {1,…,5};
+* 2⁴:5, on Z5 × Z2: translations and even sign changes;
+* 5²:8, on two blocks of five points: the two block rotations σ1, σ2 together with t of order 8, where
+  tσ1t⁻¹ = σ2 and tσ2t⁻¹ = σ1², so that t² multiplies both blocks by 2.
+
+*Proof.* Let T be a minimal transitive subgroup.
+1. *Primitive.* The nine primitive groups of degree 10 are A5, S5, A6, PGL(2,9), M10, S6, PΓL(2,9), A10 and S10.
+   * A5 and S5 act on the 2-subsets of five points.
+   * The other seven contain A6, acting on the ten splittings of six points into two triples.
+   * A point stabiliser A5 of A6 acts on these splittings as on 2-subsets.
+2. *Blocks of size 2.* T has an element σ of order 5. It is a 5-cycle on the five blocks and has two point orbits.
+   * Suppose T contains a nontrivial sign change k.
+     * The σ-module generated by k is ⟨11111⟩, the even-weight code, or everything.
+     * T therefore contains C10 or 2⁴:5.
+   * Otherwise T embeds into the transitive subgroups of S5 of order divisible by 10.
+     * D5 gives the regular D5.
+     * F20 gives the coset action of F20.
+     * S5 contains a transitive F20.
+     * A5 is impossible: its block stabiliser A4 has no subgroup of index 2.
+3. *Two blocks of size 5.* Let P be a Sylow 5-subgroup.
+   * If |P| = 5, then P = ⟨σ⟩ acts with two 5-cycles. The Frattini argument gives a block-swapping 2-element t
+     normalising P. According as t centralises, inverts or acts with order 4 on P, ⟨σ, t⟩ is C10, D5 or F20.
+   * If |P| = 25 and some block-swapping t fixes a line through σ1^aσ2^b (a, b ≠ 0), the same argument applies to
+     that line.
+   * Otherwise t acts on P = F5² with L² = cI, c a non-square. Then t has order 8 and T = P⋊⟨t⟩ = 5²:8. It is
+     minimal because no subgroup of order 5 is normalised by a block-swapping element. ∎
+
+**Theorem 47 (no transitive symmetry).** No 30-event GHZ graph, in any dimension, has a context-preserving
+automorphism group that is transitive on one of its contexts.
+
+*Proof.* Suppose K is transitive on A. Let M ≤ K be minimal transitive on A; by Lemma 46 it is one of the six groups.
+1. By (F1) and (F2) with r = 1, M acts faithfully and without fixed points on B and on C.
+2. The orbit sizes of each group leave only these actions on ten points:
+   * C10: regular only (the 5+5 and 2+2+2+2+2 actions are not faithful);
+   * D5, F20, A5: the transitive action, or two copies of the natural action on five points;
+   * 2⁴:5 and 5²:8: a transitive action with one of three point-stabiliser classes.
+3. For every such triple of M-sets, the table lists all maximal triangle-free M-invariant supports.
+   * Every one has ϑ(H̄) < 3.
+   * One representative of every class (classes as defined below the table) carries a rational dual certificate
+     with an exact PSD check.
+4. ϑ is monotone, so every M-invariant support has ϑ(H̄) < 3. ∎
+
+| minimal group M | actions on (A, B, C) | maximal invariant supports | classes | max ϑ(H̄) | largest certified bound |
+|---|---|---|---|---|---|
+| C10 | (10, 10, 10) | 50829 | 200 | 2.82847 | 5659/2000 |
+| D5 | (10, 10, 10) | 35729 | 74 | 2.76659 | 6919/2500 |
+| D5 | (10, 10, 5+5) | 20877 | 97 | 2.80754 | 5617/2000 |
+| D5 | (10, 5+5, 5+5) | 24353 | 451 | 2.84853 | 5699/2000 |
+| F20 | (10, 10, 10) | 519 | 83 | 2.86603 | 2867/1000 |
+| F20 | (10, 10, 5+5) | 223 | 223 | 2.89072 | 28917/10000 |
+| F20 | (10, 5+5, 5+5) | 287 | 287 | **2.91609** | 29171/10000 |
+| A5 | (10, 10, 10) | 16 | 16 | 2.77227 | 27733/10000 |
+| A5 | (10, 10, 5+5) | 19 | 19 | 2.68825 | 6723/2500 |
+| A5 | (10, 5+5, 5+5) | 62 | 62 | 2.67517 | 13381/5000 |
+| 2⁴:5 | one stabiliser class on all three (3 cases) | 653 each | 130 each | 2.76659 | 6919/2500 |
+| 2⁴:5 | mixed stabiliser classes (15 cases) | 425 each | 221 each | 2.52102 | 1261/500 |
+| 5²:8 | one stabiliser class on all three (3 cases) | 13 each | 13 each | 2.66644 | 13337/5000 |
+| 5²:8 | mixed stabiliser classes (15 cases) | 4 each | 4 each | 2 | 2 |
+
+Here "10" is a transitive action and "5+5" two copies of the natural action on five points. "Classes" counts
+supports up to the relabellings induced by automorphisms of M and of the three M-sets. A computer check confirms
+that 5²:8 has exactly three conjugacy classes of subgroups of index 10, all with faithful coset actions.
+
+`python3 search/transitive_symmetry.py --certify` reproduces the table.
+
+**Consequences.**
+* *Vertex-transitive graphs.* §1.1 checked only the Cayley ones. Suppose the full automorphism group preserves the
+  context partition and is transitive on all 30 vertices.
+  * The stabiliser of A is transitive on A, and K has index at most 2 in it.
+  * So K has orbits (10) or (5,5) on A, and Theorem 47 excludes (10).
+  * In the (5,5) case K contains an element of order 5 with two 5-cycles on A. By (F2) it then has two 5-cycles on
+    every context.
+* *Elements of order 5.* An element of order 5 acts with two 5-cycles on all three contexts ("C5-double") or with a
+  single 5-cycle on all three. By (F2), two 5-cycles on A allow at most two fixed points on B.
+
+**What symmetry can remain.** A 30-event GHZ graph, and so any dimension-19 realization, has one of the following:
+1. No context-preserving symmetry.
+2. Context-preserving symmetry that is intransitive on every context. The richest family is **C5-double**.
+   * It contains every remaining vertex-transitive candidate, and every action of D5, F20 or A5 by two natural
+     5-point copies on each context.
+   * Two independent heuristic searches (Section 2.5 and the four-context branch) stopped at ϑ = 2.913434. The
+     exhaustive screens behind Theorem 47 contain C5-double supports with ϑ = 2.91609 (F20 acting by two natural
+     copies on two contexts). So both searches missed better supports, and the family is not settled.
+   * Every other surviving symmetry has smaller orbits (for example C2, C3, C4, C7, C9, or a single 5-cycle per
+     context). All of these are constrained by (F2):
+     * one-pair involutions must induce a 6-cycle;
+     * single p-cycles per context obey Proposition 41 of the branch.
+
+     The branch's campaign searched C2 and C3 actions heuristically, reaching best ϑ 2.88 and 2.82.
+3. Automorphisms that permute the contexts, together with a context-preserving group of type 1 or 2.
+
 ---
 
 ## 3. Four-context Kochen–Specker sets
@@ -3001,6 +3469,7 @@ including Route B, remains open.
   Lemma 33, and (`--adversarial`) an adversarial test of Lemma 29.
 * `search/tail_obstruction.py`, `search/construction30_isoclinic.py`: exact algebra for Theorems 35–36, excluding
   the rotated-tail case and all pairwise-isoclinic reduced context triples.
+* `search/ebudget_check.py`: Lemma 39 and Corollary 40 (near-rigidity budgets and covering) on H33.
 * `search/event30_hoffman.py`: Proposition 37, uniform-probability degree constraints and the regular unweighted
   Hoffman obstruction in all dimensions.
 * `search/event30_uniform_search.py`, `search/event30_uniform_results.json`: bounded SAT/SDP construction search
