@@ -9,16 +9,14 @@ Builds the graph, its Gram matrix and a quantum realization in R^20, in the same
 
 Run `python3 H33/h33.py` to write H33/H33.npz and verify it. `load` and `verify` are used by min_linf.py too.
 
-File format (numpy .npz; float64, or complex128 for a complex realization; row vectors throughout):
+File format (numpy .npz, all real float64; row vectors throughout):
   state        (20,)         psi
-  bases        (3, 20, 20)   bases[k, j] is the j-th basis vector |b> of context k (A, B, C); the first n_k rows are
-                             the graph's events, the remaining rows complete the basis (probability 0).
-                             The amplitudes are <b|psi> = bases[k].conj() @ psi, so U_k = bases[k].conj() is the
-                             matrix that maps input amplitudes to the 20 outputs of context k.
-  projectors   (3, 20, 20, 20)  projectors[k, j] = |b><b| = outer(bases[k, j], bases[k, j].conj())
+  bases        (3, 20, 20)   bases[k, j] is the j-th basis vector of context k (A, B, C); the first n_k rows are
+                             the graph's events, the remaining rows complete the basis (probability 0)
+  projectors   (3, 20, 20, 20)  projectors[k, j] = outer(bases[k, j], bases[k, j])
   n_events     (3,)          [9, 12, 12]
   labels       (33,) str     event labels, in the order A, B, C (same order as gram and adjacency)
-  gram         (33, 33)      <g_u|g_v> of the 33 event vectors as stored (gram = ev.conj() @ ev.T)
+  gram         (33, 33)      <g_u|g_v> of the 33 event vectors as stored
   adjacency    (33, 33)      H33 (1 = non-orthogonal pair)
 """
 import itertools, os, sys
@@ -88,10 +86,8 @@ def canonical():
 def save(path, state, bases, **extra):
     labels, adj, _ = graph()
     ev = events(bases)
-    if np.iscomplexobj(bases) and np.abs(bases.imag).max() == 0:
-        bases = bases.real
-    np.savez(path, state=state, bases=bases, projectors=np.einsum("kji,kjl->kjil", bases, bases.conj()),
-             n_events=np.array(N_EVENTS), labels=labels, gram=ev.conj() @ ev.T, adjacency=adj, **extra)
+    np.savez(path, state=state, bases=bases, projectors=np.einsum("kji,kjl->kjil", bases, bases),
+             n_events=np.array(N_EVENTS), labels=labels, gram=ev @ ev.T, adjacency=adj, **extra)
 
 
 def load(path):
@@ -103,14 +99,9 @@ def events(bases):
     return np.concatenate([bases[k, :nk] for k, nk in enumerate(N_EVENTS)])
 
 
-def size(x, norm="abs"):
-    """|x| (norm="abs"), or max(|Re x|, |Im x|) (norm="reim": the range of a fixed-point complex coefficient)."""
-    return np.abs(x) if norm == "abs" else np.maximum(np.abs(np.real(x)), np.abs(np.imag(x)))
-
-
-def linf(bases, norm="abs"):
-    """Largest entry size in the bases that are not the identity (B and C), and in their event vectors alone."""
-    return size(bases[1:], norm).max(), size(events(bases)[9:], norm).max()
+def linf(bases):
+    """Largest |entry| of the bases that are not the identity (B and C), and of their event vectors alone."""
+    return np.abs(bases[1:]).max(), np.abs(events(bases)[9:]).max()
 
 
 def verify(state, bases, tol=1e-12):
@@ -121,16 +112,15 @@ def verify(state, bases, tol=1e-12):
     err.append(np.abs(state - np.r_[np.ones(9), np.zeros(D - 9)] / 3).max())            # state convention
     err.append(np.abs(bases[0] - np.eye(D)).max())                                       # A is the identity
     for k in range(3):
-        err.append(np.abs(bases[k].conj() @ bases[k].T - np.eye(D)).max())               # orthonormal bases
+        err.append(np.abs(bases[k] @ bases[k].T - np.eye(D)).max())                      # orthonormal bases
     ev = events(bases)
-    gram = ev.conj() @ ev.T
-    err.append(np.abs(np.abs(gram) - np.abs(G)).max())                                   # |Gram| = |G| (rays)
-    p = np.abs(bases.conj() @ state) ** 2                                                # Born probabilities
+    err.append(np.abs(np.abs(ev @ ev.T) - np.abs(G)).max())                              # |Gram| = |G| (rays)
+    p = (bases @ state) ** 2                                                             # Born probabilities
     want = np.zeros((3, D)); want[0, :9] = 1 / 9; want[1, :12] = 1 / 12; want[2, :12] = 1 / 12
     err.append(np.abs(p - want).max())
     worst = max(err)
     assert worst < tol, f"verification failed, max error {worst:.2e}"
-    nonorth = np.abs(gram) > 1e-9
+    nonorth = np.abs(ev @ ev.T) > 1e-9
     np.fill_diagonal(nonorth, False)
     assert (nonorth == adj.astype(bool)).all()                                           # orthogonality graph
     return worst
