@@ -3,6 +3,17 @@
 This file records how I understand the experiment. Items marked **(?)** are assumptions waiting for your
 confirmation; the numbered questions are at the end.
 
+**Decided (8 Nov):**
+
+* The understanding below is confirmed, apart from the items listed here.
+* **Clock.** The board is modified to take an external sample clock. A 10 MHz lab reference is multiplied by a PLL
+  and sent to the board's ADC/DAC clock input, so the converters and the FPGA logic are locked to the lab
+  reference. (Question 1 checks the frequency.)
+* **OUT2.** OUT2 plays **all 20 bins** of every context, including the 8 completion bins of B and C that should be
+  dark. Each bin carries its **signed amplitude y_j**, so IM2 works like IM1, with a null bias and signed fields.
+  The photon counts are normalized afterwards over all 20 bins. This matches the full-basis objective of
+  `min_linf.py`.
+
 ## 1. What the experiment does
 
 The interferometer is *simulated*: it is measured by homodyne detection, multiplied in an FPGA, and re-emitted.
@@ -32,8 +43,9 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
   Red Pitaya. **(?)**
 * **Interferometer (FPGA).** The FPGA computes y = U_k a, where U_k is the real 20×20 matrix of context k
   (`bases[k]` in `H33_alt.npz`). For A it is the identity.
-* **Output (OUT2 → IM2 → SNSPD).** The SNSPD sees only intensity, so the sign of y_j does not matter on this side.
-  IM2 can be driven for intensity ∝ y_j² through a calibrated look-up table, with no null bias needed. **(?)**
+* **Output (OUT2 → IM2 → SNSPD).** OUT2 plays the signed amplitude y_j in every one of the 20 bins, including the
+  completion bins. IM2 is biased at null like IM1, so the click probability in bin j is ∝ y_j². The counts are
+  normalized over the 20 bins.
 
 ## 2. Timing (my reading of "25 MHz" and "1 MHz")
 
@@ -57,8 +69,13 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
     programmable offset.
   * The input and output channels are separate, so the 1 MHz rate is sustained with no dead time.
   * The computation itself takes well under 1 µs (§3).
-* **Trigger.** A 3.3 V frame trigger on **DIO0_P (connector E1)** starts each frame. See question 1 about the
-  clock.
+* **Clock and trigger.**
+  * The ADC/DAC clock comes from the external PLL, locked to the 10 MHz lab reference. The FPGA logic runs on the
+    clock the ADC sends back, so every sample is locked to the lab.
+  * A 3.3 V frame trigger on **DIO0_P (connector E1)** sets the frame phase. The FPGA aligns it to the next sample
+    edge, so there is no ±8 ns jitter, provided the trigger is also derived from the 10 MHz reference.
+  * The timing is written in samples: 5 per bin and 125 per frame. That keeps it correct at any clock frequency,
+    but the 40 ns / 1 µs figures need a 125 MHz sample clock (question 1).
 
 ## 3. FPGA data path
 
@@ -68,7 +85,7 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
 | matrix multiply | streaming: as each a_i arrives, 20 multiply-accumulators add U[j,i]·a_i into y_j. That is 20 DSP48 slices, out of 80 on the Zynq 7010. |
 | matrix storage | the 3 contexts (or any user matrix) as fixed-point coefficients in block RAM; switch context by register, effective from the next frame |
 | prep generator | stores ψ and all 60 basis vectors (or any user vector) and plays the selected one on OUT1 with the pulse template |
-| output generator | y_j → (optional look-up table, e.g. y² → IM2 drive) → pulse template on OUT2 |
+| output generator | y_j (signed, all 20 bins) → look-up table (arcsin predistortion of IM2) → pulse template on OUT2 |
 | diagnostics | a ring buffer of a and y for the last N frames, readable from Python; per-bin statistics |
 
 **Fixed-point and where L∞ matters.**
@@ -82,6 +99,9 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
   scale, and flatter vectors keep the small entries above the DAC and IM noise floor.
 * For the zero-probability outputs, the main limit is probably **IM2's extinction ratio**, not the arithmetic: a
   "0" output still lets through about 1/ER of the light.
+* OUT2 plays signed y_j in all 20 bins, so its full scale is set by the largest |y_j|. That is an overlap with
+  the prepared vector, at most 1, and for ψ the events give 1/√12 and the completions give 0. So OUT2's range is
+  set by the probabilities, not by U.
 
 ## 4. Python interface
 
@@ -109,29 +129,31 @@ These are from Red Pitaya's documentation; check them against your board.
   drivers to reach a useful fraction of V_π.
 * **E1**: 3.3 V digital I/O. **DIO0_P is the external trigger input.** The other DIO pins can output markers,
   for example a frame sync for the SNSPD time tagger.
-* **Sample clock**: an on-board 125 MHz oscillator. **A standard Gen 1 board cannot take an external ADC/DAC
-  clock.** That needs the (discontinued) external-clock variant, an LVDS input enabled by moving two resistors.
+* **Sample clock**: an on-board 125 MHz oscillator. A standard Gen 1 board cannot take an external ADC/DAC
+  clock; that needs the (discontinued) external-clock variant, an LVDS input enabled by moving two resistors.
+  **Your board is modified this way** and is fed from a PLL locked to 10 MHz. Red Pitaya's documentation gives the
+  external clock as LVDS between 1 and 125 MHz, and with external clock selected the board needs the clock present
+  to boot.
 
 ## 6. Questions
 
-1. **Clock.** Should the external signal on DIO0_P be only a **1 MHz frame trigger**, with the Red Pitaya's own
-   125 MHz clock doing the sampling? Then each frame starts with up to ±8 ns of jitter against the trigger, unless
-   the trigger itself comes from the Red Pitaya. Alternatively, is your board the external-clock variant, or should
-   the **Red Pitaya be the master** and send the 1 MHz clock and trigger to the laser, pulse generator and time
-   tagger? I would suggest making the Red Pitaya the master.
-2. **25 MHz.** Is "25 MHz" the time-bin rate, giving 20 data bins plus 5 empty bins per 1 µs frame (§2)?
-3. **Optics.** Is IM1 biased at null to give signed amplitudes? Who locks the homodyne LO phase? Do IM1 and IM2
-   use the same laser? What are the V_π values and drivers of both IMs?
-4. **Output encoding.** Should OUT2 drive IM2 for intensity ∝ y_j² (signs dropped, since the SNSPD only counts),
-   or for signed field ∝ y_j? The second matters if the output light is ever interfered.
-5. **Photon level.** Is the light bright at the homodyne (classical amplitudes, high SNR) and attenuated to below
+Answered on 8 Nov: the clock source (external PLL from 10 MHz), the OUT2 encoding (signed y_j) and the completion
+rows (all 20 bins on OUT2). The rest are still open.
+
+1. **Clock frequency.** You wrote that the PLL turns 10 MHz into **12.5 MHz**. If the ADC and DAC really run at
+   12.5 MS/s, one sample is 80 ns, and 25 MHz bins (40 ns) cannot be made. A 1 µs frame would be only 12.5
+   samples. I assume you meant **125 MHz** (10 MHz × 25/2). Can you confirm? If it really is 12.5 MHz, the bin and
+   frame rates need to change.
+2. **Trigger source.** Is the DIO0_P frame trigger also derived from the 10 MHz reference? Then frames are locked
+   to samples with no jitter. Alternatively, should the Red Pitaya generate the 1 MHz frame internally from its
+   clock and output a sync on a DIO pin?
+3. **Optics.** Who locks the homodyne LO phase? Do IM1 and IM2 use the same laser? What are the V_π values and RF
+   drivers of both IMs?
+4. **Photon level.** Is the light bright at the homodyne (classical amplitudes, high SNR) and attenuated to below
    one photon per frame before the SNSPD? That fixes the IN1 gain and range and what the SNSPD statistics mean.
-6. **Completion rows.** Should OUT2 play all 20 outputs, including the 8 completion bins of B and C that should
-   stay dark? Or only the 12 event bins (or 9 for A)? This decides the objective of `min_linf.py` (see the
-   README).
-7. **Context switching.** Is one fixed context per run enough, switched from Python? Or should the context change
+5. **Context switching.** Is one fixed context per run enough, switched from Python? Or should the context change
    frame by frame, for example A, B, C cycling at 1 MHz, so that drift is shared between contexts?
-8. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
-   a PC, or both? Do you have a time tagger, and which, for the SNSPD sync?
-9. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
+6. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
+   a PC, or both? Which time tagger records the SNSPD clicks?
+7. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
    to include all three.
