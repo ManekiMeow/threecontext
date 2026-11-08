@@ -6,9 +6,9 @@ confirmation; the numbered questions are at the end.
 **Decided (8 Nov):**
 
 * The understanding below is confirmed, apart from the items listed here.
-* **Clock.** The board is modified to take an external sample clock. A 10 MHz lab reference is multiplied by a PLL
-  and sent to the board's ADC/DAC clock input, so the converters and the FPGA logic are locked to the lab
-  reference. (Question 1 checks the frequency.)
+* **Clock.** The board is modified to take an external sample clock. A PLL locks a **125 MHz** clock to the 10 MHz
+  lab reference and sends it to the board's ADC/DAC clock input, so the converters and the FPGA logic are locked
+  to the lab reference. A sample is 8 ns, a bin 5 samples (40 ns) and a frame 125 samples (1 µs).
 * **OUT2.** OUT2 plays **all 20 bins** of every context, including the 8 completion bins of B and C that should be
   dark. Each bin carries its **signed amplitude y_j**, so IM2 works like IM1, with a null bias and signed fields.
   The photon counts are normalized afterwards over all 20 bins. This matches the full-basis objective of
@@ -74,8 +74,8 @@ The Red Pitaya samples at 125 MS/s, so one sample is 8 ns. The two rates divide 
     clock the ADC sends back, so every sample is locked to the lab.
   * A 3.3 V frame trigger on **DIO0_P (connector E1)** sets the frame phase. The FPGA aligns it to the next sample
     edge, so there is no ±8 ns jitter, provided the trigger is also derived from the 10 MHz reference.
-  * The timing is written in samples: 5 per bin and 125 per frame. That keeps it correct at any clock frequency,
-    but the 40 ns / 1 µs figures need a 125 MHz sample clock (question 1).
+  * The timing is written in samples: 5 per bin and 125 per frame. At 125 MHz that is 40 ns per bin and 1 µs per
+    frame.
 
 ## 3. FPGA data path
 
@@ -137,23 +137,19 @@ These are from Red Pitaya's documentation; check them against your board.
 
 ## 6. Questions
 
-Answered on 8 Nov: the clock source (external PLL from 10 MHz), the OUT2 encoding (signed y_j) and the completion
-rows (all 20 bins on OUT2). The rest are still open.
+Answered on 8 Nov: the clock (an external PLL locked to 10 MHz, giving a 125 MHz sample clock), the OUT2 encoding
+(signed y_j) and the completion rows (all 20 bins on OUT2). The rest are still open.
 
-1. **Clock frequency.** You wrote that the PLL turns 10 MHz into **12.5 MHz**. If the ADC and DAC really run at
-   12.5 MS/s, one sample is 80 ns, and 25 MHz bins (40 ns) cannot be made. A 1 µs frame would be only 12.5
-   samples. I assume you meant **125 MHz** (10 MHz × 25/2). Can you confirm? If it really is 12.5 MHz, the bin and
-   frame rates need to change.
-2. **Trigger source.** Is the DIO0_P frame trigger also derived from the 10 MHz reference? Then frames are locked
+1. **Trigger source.** Is the DIO0_P frame trigger also derived from the 10 MHz reference? Then frames are locked
    to samples with no jitter. Alternatively, should the Red Pitaya generate the 1 MHz frame internally from its
    clock and output a sync on a DIO pin?
-3. **Optics.** Who locks the homodyne LO phase? Do IM1 and IM2 use the same laser? What are the V_π values and RF
+2. **Optics.** Who locks the homodyne LO phase? Do IM1 and IM2 use the same laser? What are the V_π values and RF
    drivers of both IMs?
-4. **Photon level.** Is the light bright at the homodyne (classical amplitudes, high SNR) and attenuated to below
+3. **Photon level.** Is the light bright at the homodyne (classical amplitudes, high SNR) and attenuated to below
    one photon per frame before the SNSPD? That fixes the IN1 gain and range and what the SNSPD statistics mean.
-5. **Context switching.** Is one fixed context per run enough, switched from Python? Or should the context change
+4. **Context switching.** Is one fixed context per run enough, switched from Python? Or should the context change
    frame by frame, for example A, B, C cycling at 1 MHz, so that drift is shared between contexts?
-6. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
+5. **Software.** Which Red Pitaya OS and Vivado version, and is Verilog fine? Should Python run on the board, on
    a PC, or both? Which time tagger records the SNSPD clicks?
-7. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
+6. **Calibration modes.** Should I include pass-through (y = a), a DAC test pattern and a capture-only mode? I plan
    to include all three.
