@@ -1,4 +1,4 @@
-"""RESULTS.md Section 2.5, Proposition 43: when E^2 commutes with the three projections, the triple is aligned.
+"""RESULTS.md Section 2.5, Proposition 63: when E^2 commutes with the three projections, the triple is aligned.
 
 Write J_k = 2A_k - 1 and X = J_A + J_B + J_C = 2E on W = psi^perp (dimension 18). If X^2 commutes with every J_k, then
 each anticommutator {J_k, J_l} is central, so every irreducible block has dimension <= 2 (Clifford relations).

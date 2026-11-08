@@ -1,4 +1,4 @@
-"""RESULTS.md Section 2.5, Lemma 42: identities of the transfer matrix Omega = Y_AB^{-1} Y_AC Y_CB in dimension 19.
+"""RESULTS.md Section 2.5, Lemma 62: identities of the transfer matrix Omega = Y_AB^{-1} Y_AC Y_CB in dimension 19.
 
 Checked on random data in the generic shape (three random 10-dimensional context spans through psi in C^19, random
 event bases with <g|psi> > 0); these are identities, so they need no triangle-freeness:
