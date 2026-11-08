@@ -30,7 +30,7 @@ property, and the contradiction first shows at algebraic degree 4.
 | question | result |
 |---|---|
 | (1) smaller graph than Perkel (57 vertices) | **33 vertices, dimension 20** (exact, new; Section 1.7): H33, built from the affine plane AG(2,3), with the 9 points as one context and two copies of the 12 lines as the other two. Its realization is unique and has dimension 20, the smallest known. It was found from the equality case of Theorem 5, not by search. It is the smallest member of a family built from affine planes and nets (Section 1.8), and the operator lift of the qutrit Hesse configuration (Section 1.9). Previous record: **36 vertices** (exact), an 8-regular, vertex-transitive tri-Cayley graph over Z2×Z6 with integer spectrum {8, 2^16, 0^9, −4^10}. It is certified by the **unweighted** Hoffman bound and has a real realization in dimension 26 in which every overlap is ±1/4 and every event has probability 1/12. Also found: a 37-vertex graph that has realizations of rank 32 (and approximately 24), and a 39-vertex graph over Z13. See Section 1.6 on dimensions. |
-| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact proofs, Sections 2–2.3). Every three-context GHZ graph has at least 30 vertices (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30, from the three-projection trace inequality, Lemma 29) rules out dimension 18. Its equality case rules out 31 events in dimension 19 (Theorem 31), so **dimension 19 requires exactly 30 positive-probability events, in contexts (10,10,10)**. No event has probability exactly 1/9. **The rotated-tail shape is now excluded (Theorem 35), and so are all pairwise-isoclinic reduced context triples (Theorem 36).** Only the generic case with at least one non-isoclinic pair remains. Section 2.5 (route 1) shows that the triple splits into two-dimensional blocks whenever E² commutes with the three projections, and that a uniform-probability realization of this aligned kind needs a four-element neighbourhood. It also certifies exactly that no 30-event support invariant under Z10, D5, A5, S5, F20 or Z2⁴⋊Z5 has ϑ = 3, in any dimension. **Section 2.6 (Theorem 47) excludes every 30-event GHZ graph whose context-preserving automorphism group is transitive on some context**, in any dimension. The remaining symmetric candidates must be intransitive on every context, and the richest open family is C5-double (two 5-cycles per context). In every dimension each event's deviation from the rigid H33-type overlaps is capped entrywise (Lemma 39), which forces near-covering of each context (Corollary 40). H33's dimension minimality is not yet proved. Every event has probability ≤ 1/9 (Lemma 3). A context with exactly 9 events forces at least 12 in each other context and dimension ≥ 20 (Theorem 5); H33 is the only equality case. Two events of probability exactly 1/9 in one context force ≥ 11 events in each other context, and three force ≥ 12 (Theorem 21). For contexts (10,10,10), (10,10,11) or (10,10,12), no event has probability 1/9 at all (Corollary 32). H33 attains both n = 2d − 7 and d = max_k |I_k| + 8. **Upper bounds on d (Section 2.7):** a strict vector 3-colouring of rank r forces d ≤ N − r (complementary slackness), and this is exact on every known GHZ graph. It reproves d = 20 for every realization of H33, real or complex, and a dimension-19 support must have α ≤ 13. The 33-, 36- and 37-vertex graphs are vertex-critical (exact). The symmetric families searched contain nothing below 36: tri-Cayley graphs over all groups of order ≤ 12, and all Cayley graphs of order 30 and 33. A bounded search of the four size partitions below 33 (Section 2.1) found nothing either. **All ten balanced linear-incidence generalizations of H33 are excluded in every dimension by exact theta certificates (Theorem 38, Section 1.10); regular unweighted Hoffman constructions on 30 events are also impossible (Proposition 37).** H33 is not vertex-transitive and its contexts have unequal sizes. Lemma 29 to Theorem 31 and §3.15 come from the branch `research/ghz-gaps-four-context` (4 Nov) and were checked here. |
+| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact proofs, Sections 2–2.3). Every three-context GHZ graph has at least 30 vertices (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30, from the three-projection trace inequality, Lemma 29) rules out dimension 18. Its equality case rules out 31 events in dimension 19 (Theorem 31), so **dimension 19 requires exactly 30 positive-probability events, in contexts (10,10,10)**. No event has probability exactly 1/9. **The rotated-tail shape is now excluded (Theorem 35), and so are all pairwise-isoclinic reduced context triples (Theorem 36).** Only the generic case with at least one non-isoclinic pair remains. Section 2.5 (route 1) shows that the triple splits into two-dimensional blocks whenever E² commutes with the three projections, and that a uniform-probability realization of this aligned kind needs a four-element neighbourhood. It also certifies exactly that no 30-event support invariant under Z10, D5, A5, S5, F20 or Z2⁴⋊Z5 has ϑ = 3, in any dimension. **Section 2.6 (Theorem 47) excludes every 30-event GHZ graph whose context-preserving automorphism group is transitive on some context**, in any dimension. The remaining symmetric candidates must be intransitive on every context, and the richest open family is C5-double (two 5-cycles per context). In every dimension each event's deviation from the rigid H33-type overlaps is capped entrywise (Lemma 39), which forces near-covering of each context (Corollary 40). H33's dimension minimality is not yet proved. Every event has probability ≤ 1/9 (Lemma 3). A context with exactly 9 events forces at least 12 in each other context and dimension ≥ 20 (Theorem 5); H33 is the only equality case. Two events of probability exactly 1/9 in one context force ≥ 11 events in each other context, and three force ≥ 12 (Theorem 21). For contexts (10,10,10), (10,10,11) or (10,10,12), no event has probability 1/9 at all (Corollary 32). H33 attains both n = 2d − 7 and d = max_k |I_k| + 8. **Upper bounds on d (Section 2.7):** a strict vector 3-colouring of rank r forces d ≤ N − r (complementary slackness). This is exact on all 21 GHZ graphs from our searches and constructions, but not on every GHZ graph: Perkel plus eight unusable edges has largest dimension 37 and colouring rank 4. It reproves d = 20 for every realization of H33, real or complex, and a dimension-19 support must have α ≤ 13. The 33-, 36- and 37-vertex graphs are vertex-critical (exact). The symmetric families searched contain nothing below 36: tri-Cayley graphs over all groups of order ≤ 12, and all Cayley graphs of order 30 and 33. A bounded search of the four size partitions below 33 (Section 2.1) found nothing either. **All ten balanced linear-incidence generalizations of H33 are excluded in every dimension by exact theta certificates (Theorem 38, Section 1.10); regular unweighted Hoffman constructions on 30 events are also impossible (Proposition 37).** H33 is not vertex-transitive and its contexts have unequal sizes. Lemma 29 to Theorem 31 and §3.15 come from the branch `research/ghz-gaps-four-context` (4 Nov) and were checked here. |
 | (3) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 30; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 31, §3.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 3.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 3.8, Theorem 15). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 3.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 19). Attempts to build a KS set on H33 in d = 20 all fail, and the structure behind this (four 5-dimensional class blocks, a duality W, a 10000-ray orbit of GHZ states) is in Section 3.11. **Symmetric families (Section 3.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 3.12–3.13):**
 * e = 2 and e = 3 give no example for any p (Theorem 24, Corollary 26).
 * e = 4 gives exactly ten skeletons passing every necessary condition we have (Theorem 28; p = 97 to 457, 388 to 1828 rays).
@@ -1460,8 +1460,9 @@ numerical rank. Notes on the columns:
 | Perkel | 57 | 37 | 20 | 57 | 60, **20** | 55 | 38 | 46.2 | 32 |
 
 * **Strict complementarity holds on all five graphs.** It is exact for H33, H36, Perkel and Z13 (exact ranks on both
-  sides) and numerical for H37. So N − r_v is exactly the largest realization dimension of every known GHZ graph. On
-  these graphs no upper bound valid for all realizations can beat it, and every other bound here is weaker.
+  sides) and numerical for H37. So N − r_v is exactly the largest realization dimension of each of these graphs. On
+  them no upper bound valid for all realizations can beat it, and every other bound here is weaker. It is not
+  automatic, though; see "Is d_max + r_v = N automatic?" below.
 * *Exact certificates.* Each gives d ≤ N − rank for every realization, real or complex.
   * H33. Z has 2 on the diagonal and −1 on edges, and the following off-edge entries:
     * 1/2 between two points;
@@ -1481,6 +1482,51 @@ numerical rank. Notes on the columns:
     and 37 either.**
 * For H33 the probability-one sets give only 5 of the 13 relations, while Proposition 50 (nine rigid points, four line
   components) gives all 13. For Perkel the sets alone give all 20.
+
+**Is d_max + r_v = N automatic? No** (8 Nov, `search/strict_complementarity.py`; numerical except Lemma 53).
+* It holds on all 21 GHZ graphs from our searches and constructions: H33, H36, Perkel, the 14 tri-Cayley hits over
+  Z13 and Z14 (r_v = 2 or 3), and the affine graphs H(4,3), H(4,4), H(4,5), H(5,3) (r_v = 13, 5, 6, 4).
+* It also held on most graphs derived from these: disjoint unions and random gluings of H33, H36 and H(4,3), vertex
+  deletions of affine graphs, and Perkel, Z13 and H37 with random extra edges. The exceptions are below.
+
+**Lemma 53 (adding an edge).** Let G be a GHZ graph and let e = xy join two events in different contexts with no
+common neighbour. Then G + e is again a GHZ graph. Let [z₋, z₊] be the range of Z_xy over the strict vector
+3-colourings of G; it contains −1 (the context colouring). If z₋ < −1 < z₊, then d_max(G + e) = d_max(G) and
+r_v(G + e) = r_v(G). In particular, equality for G gives equality for G + e unless −1 is an endpoint of [z₋, z₊].
+
+*Proof.* G + e is triangle-free and still three-coloured by the contexts, and the realizations of G remain
+realizations. Let B be optimal for G + e and Z a colouring of G. Then ⟨Z, B⟩ = 3 tr B − ⟨J, B⟩ + 2(1 + Z_xy)B_xy
+= 2(1 + Z_xy)B_xy ≥ 0. Both signs of 1 + Z_xy occur, so B_xy = 0. Hence B is optimal for G and the primal faces
+agree. The colourings of G + e are those of G with Z_xy = −1. This hyperplane meets the relative interior of the
+colouring face of G, so the largest rank is unchanged. ∎
+
+**A counterexample.** Let E' consist of eight new edges added to Perkel's graph, each joining two events in different
+contexts with no common neighbour. In the (context, index) labels of `search/perkel.json` they are (1,11)–(2,9),
+(0,10)–(2,0), (0,4)–(1,6), (0,14)–(2,4), (0,12)–(2,5), (0,18)–(2,17), (1,18)–(2,16) and (0,7)–(2,6). Then
+Perkel + E' is a GHZ graph, and Perkel's realization B_P (all probabilities 1/19) is still optimal for it.
+* *No realization uses the new edges.* Over the optimal face every B_e (e ∈ E') stays within [−2·10⁻⁷, 8·10⁻⁷]; an
+  edge of Perkel carries 5.8·10⁻³. Forcing B_e = ±10⁻⁴ on one of them lowers the value. So the face is {B_P} and
+  d_max = 37.
+* *The colourings collapse.* They have range in ker B_P, so in exact coordinates (an integer basis of ker(A + 3I))
+  they form a 31-dimensional affine family of 20 × 20 matrices.
+  * Random 4-dimensional sections carry positive margin (≥ 0.05).
+  * Random 5-dimensional sections carry none (|margin| ≤ 2·10⁻⁹).
+  * So r_v = 4, and d_max + r_v = 41 < 57.
+* *Why.* With the other seven new edges fixed at −1, the range of Z_e + 1 over the colourings of Perkel is [0, ·]
+  for each new edge, and {0} for two of them. So each new constraint only touches the colouring face: this is the
+  endpoint case that Lemma 53 leaves open. For a control set E'' of eight other random edges the ranges contain 0
+  in their interior (for example [−0.8, 2.4]). Applying the proof of Lemma 53 to all eight edges at once then gives
+  d_max = 37 and r_v = 20, which is what the computation finds.
+* Two random 12-edge augmentations of Perkel show the same signature (margin ≈ 2·10⁻⁵ on ker B_P).
+
+*Support graphs.* In the counterexample all eight new edges are unusable by every realization. Deleting them gives
+back Perkel, where equality holds. In a support graph, i.e. the non-orthogonality graph of an actual realization,
+every edge carries a nonzero overlap in that realization, so such edges cannot occur. Whether
+d_max + r_v = N holds for every support graph is open. Random 14- and 16-edge augmentations of Perkel are too
+degenerate numerically to decide.
+
+In any case equality concerns the largest realization, while dimension 19 concerns the smallest. So only the
+inequality of Proposition 48 is available for that question.
 
 **What this means for dimension 19.** A dimension-19 support (30 events, contexts (10,10,10)) must satisfy:
 * r_v(H) ≤ 11. In particular, the colour classes of all proper 3-colourings, and all supports of optimal fractional
@@ -2794,6 +2840,8 @@ including Route B, remains open.
 * `search/tail_obstruction.py`, `search/construction30_isoclinic.py`: exact algebra for Theorems 35–36, excluding
   the rotated-tail case and all pairwise-isoclinic reduced context triples.
 * `search/ebudget_check.py`: Lemma 39 and Corollary 40 (near-rigidity budgets and covering) on H33.
+* `search/strict_complementarity.py`, `search/strict_complementarity.log`: §2.7, d_max + r_v = N on the 21 GHZ graphs
+  from our searches, and the Perkel + E' counterexample with its control (about 15 minutes).
 * `search/upper_bounds.py`, `search/upper_bounds.log`: §2.7 upper bounds on d on H33, H36, H37, Z13 and Perkel
   (strict complementarity, exact rank-13/10/20 vector colourings, the dimension-19 eigenvalue counts).
 * `search/event30_hoffman.py`: Proposition 37, uniform-probability degree constraints and the regular unweighted
