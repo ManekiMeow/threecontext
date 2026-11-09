@@ -5,7 +5,7 @@
 // Without +optics the loop is a plain digital wire. Commands:
 //   W <addr hex> <data hex>   register / memory write
 //   R <addr hex>              read; the result goes to reads.txt
-//   H <0|1>                   DIO0_P level
+//   H <0|1>                   DIO1_P level
 //   C <cycles dec>            run, logging every cycle to trace.txt: dac1 dac2 sync hold
 `timescale 1ns / 1ps
 module tb_core;

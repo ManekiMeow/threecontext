@@ -5,8 +5,8 @@
 //        samples 0..5*n_comp-1 compensation, up to 24 dark, 25..124 the 20 data bins.
 //   IN1  is integrated in 20 bins starting at frame sample in_delay -> a (18 bit) -> y = U a (16 bit).
 //   OUT2 plays y (or the triangle scan, or nothing in acquire mode) in a window starting at frame sample out2_off.
-//   DIO1_P (sync_o) is high for sync_width samples starting at frame sample sync_off.
-//   Hold (DIO0_P high, or the soft hold bit): OUT1 = OUT2 = 0, sync low, frame counter stopped at 0, all
+//   DIO0_P (sync_o) is high for sync_width samples starting at frame sample sync_off.
+//   Hold (DIO1_P high, or the soft hold bit): OUT1 = OUT2 = 0, sync low, frame counter stopped at 0, all
 //   datapath state cleared. On release a new frame 0 starts. The soft hold bit is set at reset.
 //
 // Register bus (byte addresses, 32-bit words): see the map in H33/fpga/README.md. req is a one-cycle pulse;
@@ -16,11 +16,11 @@ module h33_core (
   input  wire               clk,
   input  wire               rst,
   input  wire signed [13:0] adc_in,      // IN1, two's complement
-  input  wire               hold_pin,    // DIO0_P, asynchronous
+  input  wire               hold_pin,    // DIO1_P, asynchronous
   input  wire               pll_locked,
   output reg  signed [13:0] dac1,        // OUT1, two's complement
   output reg  signed [13:0] dac2,        // OUT2
-  output reg                sync_o,      // DIO1_P
+  output reg                sync_o,      // DIO0_P
   output wire               hold_o,
   output wire               frame_o,     // toggles every frame (LED heartbeat)
   // register bus

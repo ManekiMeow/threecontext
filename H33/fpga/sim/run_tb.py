@@ -237,7 +237,7 @@ def scenario(vvp, label, frames=14, optics=False, p_tol=2e-3, **kw):
 
 
 def hold_test(vvp):
-    print("\n[hold on DIO0_P]")
+    print("\n[hold on DIO1_P]")
     rp, rec, amps, luts = setup()
     rp.start()
     cmds = writes(rec) + ["C 1300", "H 1", "C 300", "H 0", "C 1000"]

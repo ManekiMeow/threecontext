@@ -70,10 +70,10 @@ set_property PACKAGE_PIN N16 [get_ports dac_sel_o]
 set_property PACKAGE_PIN M18 [get_ports dac_clk_o]
 set_property PACKAGE_PIN N15 [get_ports dac_rst_o]
 
-### Extension connector E1: DIO0_P = hold input (pull-down: open = run), DIO1_P = 1 MHz sync output
-set_property -dict {PACKAGE_PIN G17 IOSTANDARD LVCMOS33 PULLDOWN TRUE} [get_ports dio0_p_i]
-set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 8} [get_ports dio1_p_o]
-set_property IOB TRUE [get_ports dio1_p_o]
+### Extension connector E1: DIO1_P = hold input (pull-down: open = run), DIO0_P = 1 MHz sync output
+set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 PULLDOWN TRUE} [get_ports dio1_p_i]
+set_property -dict {PACKAGE_PIN G17 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 8} [get_ports dio0_p_o]
+set_property IOB TRUE [get_ports dio0_p_o]
 
 ### LEDs: 0 PLL locked, 1 hold, 2 frame heartbeat, 3 AXI timeout seen
 set_property IOSTANDARD LVCMOS33 [get_ports {led_o[*]}]
@@ -98,7 +98,7 @@ set_input_delay -clock adc_clk 3.400 [get_ports {adc_dat_a_i[*]}]
 set_clock_groups -asynchronous -group [get_clocks clk_fpga_0] -group [get_clocks -include_generated_clocks adc_clk]
 
 # Asynchronous or slow pins
-set_false_path -from [get_ports dio0_p_i]
+set_false_path -from [get_ports dio1_p_i]
 set_false_path -to   [get_ports {led_o[*]}]
-set_false_path -to   [get_ports dio1_p_o]
+set_false_path -to   [get_ports dio0_p_o]
 

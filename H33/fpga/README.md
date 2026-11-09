@@ -47,7 +47,7 @@ rp.set_dc_balance(1, n_comp=4, preemphasis_tau=3.18e-6)   # 50 kHz coupling; tau
 rp.set_dc_balance(2, n_comp=4, preemphasis_tau=3.18e-6)
 rp.set_lut(1, vpi=3.0, v_fs=0.5); rp.set_lut(2, vpi=3.0, v_fs=0.5)       # arcsin predistortion
 rp.interferometer("B"); rp.prepare("psi")
-rp.start()                                # release the soft hold; DIO0_P high still holds
+rp.start()                                # release the soft hold; DIO1_P high still holds
 ```
 
 Then calibrate, in this order:
@@ -76,10 +76,10 @@ Times are in samples of 8 ns. Each frame is 125 samples (1 µs); each bin is 5 s
 | OUT1 window | starts at `out1_off`: compensation for `5·n_comp` samples, dark up to 24, data bins 0–19 at 25–124 (bin i at 25 + 5i, template 4 on + 1 off) |
 | IN1 bins | start at `in_delay`: 20 bins × 5 samples, weighted by `tpl_in` |
 | OUT2 window | starts at `out2_off`, same layout as OUT1. It plays the y of an earlier frame; `set_timing` picks an offset just after y is ready (OUT2 data lag OUT1 data by 2 frames) |
-| DIO1_P sync | high from `sync_off` (default 25 = OUT1's first data sample) for `sync_width` samples (default 8) |
+| DIO0_P sync | high from `sync_off` (default 25 = OUT1's first data sample) for `sync_width` samples (default 8) |
 
 * After a change, the prep vector and the context take effect within one frame.
-* **Hold** (DIO0_P high, or the soft hold): OUT1, OUT2 and the sync are 0 three cycles later. Everything is cleared,
+* **Hold** (DIO1_P high, or the soft hold): OUT1, OUT2 and the sync are 0 three cycles later. Everything is cleared,
   and on release a new frame 0 starts. The first OUT1 window and the first two OUT2 windows after a release are
   dark.
 
@@ -106,8 +106,8 @@ Byte offsets from `0x4000_0000`; every access is 32 bits.
 |---|---|---|
 | 0x000 | ID (ro) | 0x48330001 |
 | 0x004 | CTRL | 0 soft_hold (1 at reset), 2:1 mode (0 run, 1 bypass y = a, 2 acquire), 3 tri1, 4 tri2, 5 comp1, 6 comp2, 7 pre1, 8 pre2, 9 lut1, 10 lut2, 11 adc_neg, 12 dac1_neg, 13 dac2_neg |
-| 0x008 | STATUS (ro) | 0 DIO0_P, 1 hold active, 2 PLL locked, 3 OUT2 engine busy |
-| 0x00C, 0x010 | HOLD_CNT, FRAME_CNT (ro) | DIO0_P rising edges; frames |
+| 0x008 | STATUS (ro) | 0 DIO1_P, 1 hold active, 2 PLL locked, 3 OUT2 engine busy |
+| 0x00C, 0x010 | HOLD_CNT, FRAME_CNT (ro) | DIO1_P rising edges; frames |
 | 0x014, 0x018, 0x01C, 0x02C | CLIP1, CLIP2, LATE1, LATE2 (ro) | clipped samples; dark windows (no new data) |
 | 0x020 | SYNC | 6:0 sync_off, 14:8 sync_width |
 | 0x024 | IN_DELAY | 6:0 |

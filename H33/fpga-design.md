@@ -14,8 +14,9 @@ confirmation; the numbered questions are at the end.
   The photon counts are normalized afterwards over all 20 bins. This matches the full-basis objective of
   `min_linf.py`.
 * **Timing master.** The Red Pitaya generates the 1 MHz frame from its 125 MHz clock and outputs a **1 MHz sync
-  on DIO1_P** for the rest of the lab, such as the SNSPD time tagger.
-* **Hold on DIO0_P.** While DIO0_P is high, OUT1, OUT2 and DIO1_P are zero and nothing is computed (§3).
+  on DIO0_P** for the rest of the lab, such as the SNSPD time tagger.
+* **Hold on DIO1_P.** While DIO1_P is high, OUT1, OUT2 and DIO0_P are zero and nothing is computed (§3).
+  (Until 9 Nov the two pins were the other way round; the sync is on DIO0_P and the hold on DIO1_P.)
 * **Optics.** IM1 and IM2 are fed by the **same laser**. An **external servo** locks the homodyne LO phase, so the
   Red Pitaya does no phase locking.
 * **Photon level.** The light is **bright at the homodyne**, so the amplitudes a_i are classical with high SNR. It
@@ -23,7 +24,7 @@ confirmation; the numbered questions are at the end.
 * **Context switching.** The context is chosen through the Python API, and a change takes effect from the next
   frame. The FPGA does not switch contexts by itself.
 * **Hold details (§2a)** are confirmed as proposed: immediate hold, an unconnected pin means run, a software hold
-  OR'ed with DIO0_P, and a fresh frame 0 on release.
+  OR'ed with DIO1_P, and a fresh frame 0 on release.
 * **IM drive.** V_π = 3 V into 50 Ω, driven **directly from OUT1 and OUT2 with no RF amplifier** (§3b). The
   modulator input is **AC-coupled with a 50 kHz corner**, so every frame must be DC-balanced (§2b).
 * **Software.** The board runs Red Pitaya OS 2.07. The design is in **Verilog**, built with a current Vivado
@@ -60,7 +61,7 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
                                                                      │
  laser ─▶ IM2 ◀──────────────────── OUT2 (20 output bins) ◀──────────┘
            └──▶ attenuator ─▶ SNSPD (click probability in bin j ∝ y_j²)
- 125 MHz clock (PLL from 10 MHz) ─▶ ext. clock in     DIO0_P (E1) ◀─ hold     DIO1_P (E1) ─▶ 1 MHz sync
+ 125 MHz clock (PLL from 10 MHz) ─▶ ext. clock in     DIO1_P (E1) ◀─ hold     DIO0_P (E1) ─▶ 1 MHz sync
  IN2: idle for now
 ```
 
@@ -112,41 +113,41 @@ context is switched from Python, not at 25 MHz.
 * **Clock and sync.**
   * The ADC/DAC clock comes from the external PLL, locked to the 10 MHz lab reference. The FPGA logic runs on the
     clock the ADC sends back, so every sample is locked to the lab.
-  * The FPGA counts 125 samples per frame. It outputs the **1 MHz sync on DIO1_P** (3.3 V): high for a
+  * The FPGA counts 125 samples per frame. It outputs the **1 MHz sync on DIO0_P** (3.3 V): high for a
     programmable number of samples at a programmable offset in the frame, by default 8 samples (64 ns) starting at
     bin 1 of OUT1. The sync is derived from the same clock, so it has no jitter relative to the pulses.
   * The timing is written in samples: 5 per bin and 125 per frame. At 125 MHz that is 40 ns per bin and 1 µs per
     frame.
 
-## 2a. Hold (DIO0_P)
+## 2a. Hold (DIO1_P)
 
-DIO0_P (connector E1, 3.3 V) is a **hold input**.
+DIO1_P (connector E1, 3.3 V) is a **hold input**.
 
-**While DIO0_P is high:**
+**While DIO1_P is high:**
 
 * OUT1 and OUT2 output **0**, the DAC's zero code. With IM1 and IM2 biased at null, that means no light.
-* **DIO1_P is held low**, so no syncs are sent.
+* **DIO0_P is held low**, so no syncs are sent.
 * **Nothing is computed.** The frame counter stops, the ADC samples are ignored, and the bin integrator and the
   multiply-accumulators are cleared. Diagnostic capture skips the held time, and any frame cut short by the hold is
   thrown away.
 * The configuration is kept: the prep vector, the context, the timing and the look-up tables. Python can still
   change them during the hold.
 
-**On release (DIO0_P goes low):**
+**On release (DIO1_P goes low):**
 
-* A **new frame 0** starts on the next clock edge after the synchronizer. OUT1 plays the prep vector, and DIO1_P
+* A **new frame 0** starts on the next clock edge after the synchronizer. OUT1 plays the prep vector, and DIO0_P
   sends its sync again.
 * OUT2 stays at 0 for the first frame after release, because nothing has been computed yet. Its first output is
   the result of the first full input frame, so **OUT2 never plays a frame that was interrupted**.
 
 **Timing and reading it back.**
 
-* DIO0_P passes through a 2-flip-flop synchronizer. The outputs go to zero about 3 clock cycles plus the DAC
+* DIO1_P passes through a 2-flip-flop synchronizer. The outputs go to zero about 3 clock cycles plus the DAC
   pipeline after the rising edge, roughly 30–50 ns, to be measured.
 * Hold acts **immediately**, even mid-frame.
 * Python can read the hold state, count the hold events, and **force a hold by register**. The software hold is
-  OR'ed with DIO0_P.
-* DIO0_P has a pull-down, so an unconnected pin means **run**.
+  OR'ed with DIO1_P.
+* DIO1_P has a pull-down, so an unconnected pin means **run**.
 
 ## 2b. DC balance for the AC-coupled modulators
 
@@ -249,8 +250,8 @@ ray, and L∞ stays 0.351236. All searches are exhaustive.
 | matrix storage | the 3 contexts (or any user matrix) as fixed-point coefficients in block RAM; switch context by register, effective from the next frame |
 | prep generator | stores ψ and all 60 basis vectors (or any user vector) and plays the selected one on OUT1 with the pulse template |
 | output chain (OUT1 and OUT2) | amplitude → arcsin look-up table → pulse template (4 + 1 samples) → compensation bins → first-order pre-emphasis → DAC |
-| frame / sync generator | 125-sample frame counter; DIO1_P sync pulse with programmable offset and width |
-| hold logic | DIO0_P synchronizer, OR'ed with a software hold register; when active it zeroes OUT1, OUT2 and DIO1_P, stops the frame counter and clears the integrator and accumulators (§2a) |
+| frame / sync generator | 125-sample frame counter; DIO0_P sync pulse with programmable offset and width |
+| hold logic | DIO1_P synchronizer, OR'ed with a software hold register; when active it zeroes OUT1, OUT2 and DIO0_P, stops the frame counter and clears the integrator and accumulators (§2a) |
 | DC balance | per channel: a compensation pulse in the n_c bins before the data, with area −Σ_j LUT(v_j) × w (on OUT2 summed by the FPGA after the table); pre-emphasis with programmable τ; clip counter (§2b) |
 | test pattern | triangle scan with alternating sign per bin, on OUT1 and/or OUT2 (§3d) |
 | diagnostics | a ring buffer of a and y for the last N frames, readable from Python; raw ADC capture of whole frames (125 samples each) for setting `bin_delay` and templates; per-bin statistics; hold status and a hold counter |
@@ -320,25 +321,25 @@ At null bias the transmitted field is E ∝ sin(πV/2V_π).
 
 ## 3c. DIO pins to BNC
 
-The DIO pins sit on connector **E1**, a 2×13 header with 2.54 mm pitch. Take DIO0_P, DIO1_P and GND to a small
+The DIO pins sit on connector **E1**, a 2×13 header with 2.54 mm pitch. Take DIO1_P, DIO0_P and GND to a small
 breakout box with panel-mount BNCs: signal to the centre, GND to the shield. Check the pin numbers against the E1
 pinout in Red Pitaya's documentation before wiring.
 
-* **DIO1_P (sync out).** This is 3.3 V LVCMOS with only a few mA of drive, so it **cannot drive a 50 Ω-terminated
+* **DIO0_P (sync out).** This is 3.3 V LVCMOS with only a few mA of drive, so it **cannot drive a 50 Ω-terminated
   input** to a proper logic level. Either:
   * set the receiving input (time tagger or counter) to high impedance and fit about **33 Ω in series** at the
     source, which makes a series-terminated line, or
   * fit a **line driver** on the breakout, for example a 74LVC1G125 or similar, powered from E1's 3.3 V, if the
     input must stay at 50 Ω. Even then, expect well under 3.3 V into 50 Ω and set the receiver's threshold to
     match, for example 0.5–1 V.
-* **DIO0_P (hold in).** The maximum is **3.3 V + 0.55 V; the pin is not 5 V-tolerant.**
+* **DIO1_P (hold in).** The maximum is **3.3 V + 0.55 V; the pin is not 5 V-tolerant.**
   * A 3.3 V source can connect directly.
   * A 5 V TTL source or a pulse generator set higher needs a 5 V-tolerant buffer on 3.3 V (for example a 74LVC1G17)
     or a level shifter.
   * A series resistor (about 1 kΩ) with clamp diodes to 3.3 V and GND is the minimum protection.
   * Terminate in 50 Ω only if the source expects a 50 Ω load. The internal pull-down keeps an open BNC at "run".
 * **Time tagger.** A Swabian time tagger with 8 channels. Swabian's inputs are, as far as I know, 50 Ω with an
-  adjustable trigger level; check this for your model. So the DIO1_P sync needs the **line driver** option above,
+  adjustable trigger level; check this for your model. So the DIO0_P sync needs the **line driver** option above,
   with the tagger's trigger level set to about 0.5 V.
 * Keep the cable from E1 to the box short and twist each signal with a ground wire, or use ribbon with alternating
   grounds. The sync edges are only a few ns.
@@ -379,14 +380,14 @@ rp.prepare("psi")                       # or rp.prepare(("B", 3)) = basis vector
 rp.interferometer("C")                  # or "A", "B", or any 20x20 matrix; takes effect from the next frame
 rp.set_timing(bin_delay=..., out_offset=..., template_in=[...], template_out=[...])
 rp.set_output_lut(...)                  # IM2 calibration (and IM1 arcsin predistortion)
-rp.set_sync(offset=0, width=8)          # DIO1_P sync pulse, in samples
+rp.set_sync(offset=0, width=8)          # DIO0_P sync pulse, in samples
 rp.mode("run")                          # "run" | "bypass" | "acquire" | "triangle"
 rp.set_triangle(period_frames=1000, amplitude=1.0, outputs=("OUT1",))
 rp.set_dc_balance("OUT1", n_comp=4, preemphasis_tau=3.18e-6)   # per output; tau=None switches pre-emphasis off
 rp.capture_raw(frames=10)               # raw ADC samples, 125 per frame
 rp.start(); a, y = rp.capture(frames=1000); rp.stop()
-rp.hold_status()                        # DIO0_P level, software hold, number of hold events
-rp.hold(True); rp.hold(False)           # software hold (OR'ed with DIO0_P)
+rp.hold_status()                        # DIO1_P level, software hold, number of hold events
+rp.hold(True); rp.hold(False)           # software hold (OR'ed with DIO1_P)
 ```
 
 ## 4a. Software and toolchain
@@ -413,8 +414,8 @@ These are from Red Pitaya's documentation; check them against your board.
   impedance (1 MΩ), so a 50 Ω homodyne output needs external termination.
 * **OUT1, OUT2**: 14-bit, 125 MS/s, about ±1 V. The 50 Ω source gives about ±0.5 V into 50 Ω, which is ±V_π/6
   for these IMs (§3b).
-* **E1**: 3.3 V digital I/O. DIO0_P is the default external trigger input; this design uses it as the **hold
-  input** and **DIO1_P as the 1 MHz sync output**.
+* **E1**: 3.3 V digital I/O. In Red Pitaya's own design DIO0_P is the external trigger input. This design uses
+  **DIO0_P as the 1 MHz sync output** and **DIO1_P as the hold input** (assignment swapped on 9 Nov).
 * **Sample clock**: an on-board 125 MHz oscillator. A standard Gen 1 board cannot take an external ADC/DAC
   clock; that needs the (discontinued) external-clock variant, an LVDS input enabled by moving two resistors.
   **Your board is modified this way** and is fed from a PLL locked to 10 MHz. Red Pitaya's documentation gives the
@@ -427,8 +428,8 @@ These are from Red Pitaya's documentation; check them against your board.
 
 * the clock: an external PLL locked to 10 MHz gives a 125 MHz sample clock;
 * the OUT2 encoding: signed y_j in all 20 bins;
-* the timing master: the Red Pitaya, with a 1 MHz sync on DIO1_P;
-* the hold on DIO0_P, with its details;
+* the timing master: the Red Pitaya, with a 1 MHz sync on DIO0_P;
+* the hold on DIO1_P, with its details;
 * the optics: same laser, external LO servo, delays cut to length;
 * the photon level: bright at the homodyne, single photon at the SNSPD;
 * context switching: through the Python API;
@@ -444,7 +445,7 @@ These are from Red Pitaya's documentation; check them against your board.
 
 1. **Coupling.** Where does the 50 kHz coupling sit (a bias-tee or the IM's RF port), and is it close to first
    order? This decides whether first-order pre-emphasis is enough (§2b).
-2. **Time tagger model.** Which Swabian model, and are its inputs fixed at 50 Ω? This decides the DIO1_P driver
+2. **Time tagger model.** Which Swabian model, and are its inputs fixed at 50 Ω? This decides the DIO0_P driver
    (§3c).
 3. **Crosstalk.** Is a few percent of bin-to-bin crosstalk with 4 + 1 samples acceptable, given the calibration
    and the fallback to 3 + 2 samples (§2)?

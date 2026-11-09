@@ -110,7 +110,7 @@ class H33Pitaya:
 
     # ------------------------------------------------------------------ run control
     def start(self):
-        """Release the soft hold (DIO0_P can still hold)."""
+        """Release the soft hold (DIO1_P can still hold)."""
         self._ctrl(soft_hold=False)
 
     def stop(self):
@@ -125,7 +125,7 @@ class H33Pitaya:
 
     def hold_status(self):
         st = self.r("STATUS")
-        return dict(dio0_p=bool(st & 1), hold=bool(st & 2), pll_locked=bool(st & 4), hold_events=self.r("HOLD_CNT"))
+        return dict(dio1_p=bool(st & 1), hold=bool(st & 2), pll_locked=bool(st & 4), hold_events=self.r("HOLD_CNT"))
 
     def status(self):
         return dict(**self.hold_status(), frames=self.r("FRAME_CNT"), clip1=self.r("CLIP1"), clip2=self.r("CLIP2"),
@@ -138,7 +138,7 @@ class H33Pitaya:
     def set_timing(self, in_delay=None, out1_off=0, out2_off=None, sync_off=25, sync_width=8,
                    tpl_out=None, tpl_in=None):
         """Frame sample (0..124) at which the input bins start, OUT1's window starts (its data start 25 samples
-        later), OUT2's window starts, and the DIO1_P sync rises. out2_off=None picks the earliest phase after y is
+        later), OUT2's window starts, and the DIO0_P sync rises. out2_off=None picks the earliest phase after y is
         ready. Templates are 5 weights in [-1, 1] per bin (default 4 on, 1 off). The default in_delay assumes no
         delay outside the FPGA; add the measured cable/detector delay in samples (see capture_raw)."""
         if in_delay is None:

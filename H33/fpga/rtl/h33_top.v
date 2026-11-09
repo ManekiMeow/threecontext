@@ -1,7 +1,7 @@
 // Top level for the Red Pitaya STEMlab 125-14 Gen 1 (Zynq 7010), H33 experiment.
 // Pin names follow H33/fpga/build/h33.xdc (taken from Red Pitaya's sdc/red_pitaya.xdc).
 //   IN1  = ADC channel A,  OUT1 = DAC channel A,  OUT2 = DAC channel B,  IN2 unused.
-//   DIO0_P (E1, exp_p_io[0]) = hold input,  DIO1_P (E1, exp_p_io[1]) = 1 MHz sync output.
+//   DIO1_P (E1, exp_p_io[1]) = hold input,  DIO0_P (E1, exp_p_io[0]) = 1 MHz sync output.
 // Clocking as in Red Pitaya's design: the ADC clock pins (125 MHz, here from the external PLL) feed a PLLE2 that
 // makes the logic clock (125 MHz) and the DAC clocks (125 MHz, 250 MHz, 250 MHz -45 deg). Register access runs on
 // the PS clock FCLK0 and crosses into the logic clock in h33_axi_bridge.
@@ -42,8 +42,8 @@ module h33_top (
   output wire        dac_clk_o,
   output wire        dac_rst_o,
   // extension connector E1
-  input  wire        dio0_p_i,       // hold
-  output reg         dio1_p_o,       // sync
+  input  wire        dio1_p_i,       // hold
+  output reg         dio0_p_o,       // sync
   // LEDs
   output wire [7:0]  led_o
 );
@@ -141,10 +141,10 @@ module h33_top (
     .clk(clk), .rst(rst), .c_req(c_req), .c_we(c_we), .c_addr(c_addr), .c_wdata(c_wdata),
     .c_rdata(c_rdata), .c_ack(c_ack));
   h33_core u_core (
-    .clk(clk), .rst(rst), .adc_in(adc_in), .hold_pin(dio0_p_i), .pll_locked(pll_locked),
+    .clk(clk), .rst(rst), .adc_in(adc_in), .hold_pin(dio1_p_i), .pll_locked(pll_locked),
     .dac1(dac1), .dac2(dac2), .sync_o(sync), .hold_o(hold), .frame_o(frame_t),
     .bus_req(c_req), .bus_we(c_we), .bus_addr(c_addr), .bus_wdata(c_wdata), .bus_rdata(c_rdata), .bus_ack(c_ack));
-  always @(posedge clk) dio1_p_o <= sync;
+  always @(posedge clk) dio0_p_o <= sync;
 
   // ------------------------------------------------------------------ DAC (OUT1 = A, OUT2 = B), as in Red Pitaya's top
   reg [13:0] dac_dat_a, dac_dat_b;
