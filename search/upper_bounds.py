@@ -10,9 +10,9 @@ For each known GHZ graph H (H33, H36, H37, the Z13 39-vertex graph, Perkel) this
   rho_k    number of rigid events (probability exactly 1/9) in context k,
   alpha    independence number, and k1 = #{eigenvalues of S that are <= 1},
 and compares the realization's d with the bounds of Section 2.7:
-  (P48)  d <= N - r_v              (vector colourings; equality iff strict complementarity),
-  (C49)  d <= N - r_T              (independent sets of probability 1),
-  (P50)  d <= N - min(rho_A + 1, |I_A|) - c_BC   (rigid events and components; best context labelling),
+  (P68)  d <= N - r_v              (vector colourings; equality iff strict complementarity),
+  (C69)  d <= N - r_T              (independent sets of probability 1),
+  (P70)  d <= N - min(rho_A + 1, |I_A|) - c_BC   (rigid events and components; best context labelling),
   (inertia)  d <= N - alpha + k1,
   (spectral) 3(d-1)/2 <= N - 3 + sqrt((N - 27) tr S^-1)/2.
 Numerical ranks use an eigenvalue gap; the script prints the gap so that the reader can judge it.
@@ -210,7 +210,7 @@ def analyse(name, H):
     print(f"   ||B Z|| = {np.abs(B @ Z).max():.1e};  probabilities {sorted(set(np.round(c, 6).tolist()))};  rigid per context {rho}")
     print(f"   components c_AB, c_AC, c_BC = {comp[(0, 1)]}, {comp[(0, 2)]}, {comp[(1, 2)]};"
           f"  tight independent sets: {len(K)}, affine dimension r_T = {rT};  alpha = {al};  k1 = {k1}")
-    print(f"   bounds on d ({d}):  N-2 = {n - 2}   P48: N-r_v = {n - rv}   C49: N-r_T = {n - rT}   P50: {n - p50}"
+    print(f"   bounds on d ({d}):  N-2 = {n - 2}   P68: N-r_v = {n - rv}   C69: N-r_T = {n - rT}   P70: {n - p50}"
           f"   inertia: {n - al + k1}   spectral: {spec:.2f} (tr S^-1 = {(1 / s).sum():.2f})")
     print(f"   lower bounds:  Cor 30: (N+7)/2 = {(n + 7) / 2}   max|I_k|+8 = {max(sizes) + 8}   alpha + #(s<1) = "
           f"{al + int((s < 1 - 1e-7).sum())}")
@@ -244,7 +244,7 @@ def is_colouring(Z, edge):
 
 
 def exact_checks():
-    """Exact strict vector 3-colourings of maximal rank for H33, H36 and Perkel (Proposition 48 / Corollary 49)."""
+    """Exact strict vector 3-colourings of maximal rank for H33, H36 and Perkel (Proposition 68 / Corollary 69)."""
     from fractions import Fraction as Fr
     # H33: one point of a one-parameter family of rank-13 colourings
     H = h33()
@@ -312,7 +312,7 @@ def exact_checks():
 
 
 def d19_counts():
-    """Proposition 52: in dimension 19 (N = 30) the 18 eigenvalues of S satisfy sum s = 27 and
+    """Proposition 72: in dimension 19 (N = 30) the 18 eigenvalues of S satisfy sum s = 27 and
     sum s (s - 3/2)^2 = 3/4. Minimal cost of k eigenvalues <= 1 (concave on [0,1], convex on [1, oo))."""
     f = lambda s: s * (s - 1.5) ** 2
     for k in (1, 2, 3, 4):
@@ -327,5 +327,5 @@ if __name__ == "__main__":
     for name, f in GRAPHS:
         analyse(name, f())
     exact_checks()
-    print("\nDimension 19 (Proposition 52):")
+    print("\nDimension 19 (Proposition 72):")
     d19_counts()

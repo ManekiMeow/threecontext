@@ -3,42 +3,42 @@
    d_max = 20 (eigenvalue gap 4.17e-02 | 8.6e-14);  r_v = 13 (gap 3.87e+00 | 1.4e-08);  d_max + r_v = 33  = N: strictly complementary
    ||B Z|| = 1.4e-06;  probabilities [0.083333, 0.111111];  rigid per context [9, 0, 0]
    components c_AB, c_AC, c_BC = 1, 1, 4;  tight independent sets: 17, affine dimension r_T = 5;  alpha = 12;  k1 = 0
-   bounds on d (20):  N-2 = 31   P48: N-r_v = 20   C49: N-r_T = 28   P50: 20   inertia: 21   spectral: 23.85 (tr S^-1 = 12.17)
+   bounds on d (20):  N-2 = 31   P68: N-r_v = 20   C69: N-r_T = 28   P70: 20   inertia: 21   spectral: 23.85 (tr S^-1 = 12.17)
    lower bounds:  Cor 30: (N+7)/2 = 20.0   max|I_k|+8 = 20   alpha + #(s<1) = 12
 
 == H36: N = 36, contexts [12, 12, 12], |E| = 144, theta = 3.000000000
    d_max = 26 (eigenvalue gap 2.78e-02 | -3.8e-15);  r_v = 10 (gap 7.20e+00 | 3.4e-12);  d_max + r_v = 36  = N: strictly complementary
    ||B Z|| = 2.5e-13;  probabilities [0.083333];  rigid per context [0, 0, 0]
    components c_AB, c_AC, c_BC = 1, 1, 1;  tight independent sets: 6, affine dimension r_T = 4;  alpha = 12;  k1 = 9
-   bounds on d (26):  N-2 = 34   P48: N-r_v = 26   C49: N-r_T = 32   P50: 34   inertia: 33   spectral: 27.43 (tr S^-1 = 19.67)
+   bounds on d (26):  N-2 = 34   P68: N-r_v = 26   C69: N-r_T = 32   P70: 34   inertia: 33   spectral: 27.43 (tr S^-1 = 19.67)
    lower bounds:  Cor 30: (N+7)/2 = 21.5   max|I_k|+8 = 20   alpha + #(s<1) = 12
 
 == H37: N = 37, contexts [12, 13, 12], |E| = 129, theta = 3.000000000
    d_max = 35 (eigenvalue gap 6.29e-05 | -1.9e-15);  r_v = 2 (gap 3.60e+01 | 3.7e-06);  d_max + r_v = 37  = N: strictly complementary
    ||B Z|| = 3.6e-09;  probabilities [0.061903, 0.068698, 0.079074, 0.079247, 0.080808, 0.081376, 0.083408, 0.085009, 0.085111, 0.085843, 0.086604, 0.091902, 0.093054];  rigid per context [0, 0, 0]
    components c_AB, c_AC, c_BC = 1, 1, 1;  tight independent sets: 3, affine dimension r_T = 2;  alpha = 13;  k1 = 12
-   bounds on d (35):  N-2 = 35   P48: N-r_v = 35   C49: N-r_T = 35   P50: 35   inertia: 36   spectral: 74.95 (tr S^-1 = 2366.65)
+   bounds on d (35):  N-2 = 35   P68: N-r_v = 35   C69: N-r_T = 35   P70: 35   inertia: 36   spectral: 74.95 (tr S^-1 = 2366.65)
    lower bounds:  Cor 30: (N+7)/2 = 22.0   max|I_k|+8 = 21   alpha + #(s<1) = 25
 
 == Z13-39: N = 39, contexts [13, 13, 13], |E| = 130, theta = 3.000000000
    d_max = 37 (eigenvalue gap 1.09e-03 | -7.0e-15);  r_v = 2 (gap 3.90e+01 | 9.6e-08);  d_max + r_v = 39  = N: strictly complementary
    ||B Z|| = 1.9e-10;  probabilities [0.076923];  rigid per context [0, 0, 0]
    components c_AB, c_AC, c_BC = 1, 1, 1;  tight independent sets: 3, affine dimension r_T = 2;  alpha = 13;  k1 = 12
-   bounds on d (37):  N-2 = 37   P48: N-r_v = 37   C49: N-r_T = 37   P50: 37   inertia: 38   spectral: 45.00 (tr S^-1 = 300.00)
+   bounds on d (37):  N-2 = 37   P68: N-r_v = 37   C69: N-r_T = 37   P70: 37   inertia: 38   spectral: 45.00 (tr S^-1 = 300.00)
    lower bounds:  Cor 30: (N+7)/2 = 23.0   max|I_k|+8 = 21   alpha + #(s<1) = 25
 
 == Perkel: N = 57, contexts [19, 19, 19], |E| = 171, theta = 3.000000000
    d_max = 37 (eigenvalue gap 1.98e-02 | -4.5e-13);  r_v = 20 (gap 5.70e+00 | 2.7e-11);  d_max + r_v = 57  = N: strictly complementary
    ||B Z|| = 9.5e-13;  probabilities [0.052632];  rigid per context [0, 0, 0]
    components c_AB, c_AC, c_BC = 1, 1, 1;  tight independent sets: 60, affine dimension r_T = 20;  alpha = 19;  k1 = 0
-   bounds on d (37):  N-2 = 55   P48: N-r_v = 37   C49: N-r_T = 37   P50: 55   inertia: 38   spectral: 46.23 (tr S^-1 = 25.58)
+   bounds on d (37):  N-2 = 55   P68: N-r_v = 37   C69: N-r_T = 37   P70: 55   inertia: 38   spectral: 46.23 (tr S^-1 = 25.58)
    lower bounds:  Cor 30: (N+7)/2 = 32.0   max|I_k|+8 = 27   alpha + #(s<1) = 19
 
 H33: explicit colouring (2 diag, -1 edges, 1/2 point-point, 0 point-off-line, 0 parallel lines, 1/6 intersecting lines, 1 two copies of a line): colouring True, PSD True, rank 13;  ||Z B|| = 8.7e-18;  hence d <= 20 for every realization
 H36: Z = (36/5) P_(-4) = -(A^3 - 10A^2 + 16A)/40: colouring True, PSD True, rank 10;  hence d <= 26 for every realization
 Perkel: 60 independent 19-sets, each vertex in 20; Z = (3/20) sum 1_K 1_K^T - J: colouring True, PSD True, rank 20;  hence d <= 37 for every realization
 
-Dimension 19 (Proposition 52):
+Dimension 19 (Proposition 72):
    k = 1 eigenvalues <= 1: minimal sum s(s-3/2)^2 = 0.2102 <= 3/4 possible
    k = 2 eigenvalues <= 1: minimal sum s(s-3/2)^2 = 0.5977 <= 3/4 possible
    k = 3 eigenvalues <= 1: minimal sum s(s-3/2)^2 = 0.9900 > 3/4: impossible

@@ -1,11 +1,11 @@
-"""Lemma 39 and Corollary 40 (RESULTS.md §2.4) checked on the H33 realization.
+"""Lemma 59 and Corollary 60 (RESULTS.md §2.4) checked on the H33 realization.
 
-Lemma 39: for every event x of context k and every context l,
+Lemma 59: for every event x of context k and every context l,
     sum_{y in I_l} |<g_y|E|g_x>|^2 = ||Pi_l E g_x||^2 <= (1 - 9 c_x)/4,
 with E = F - (3/2)(1 + |psi><psi|) and explicit entries:
     l != k:  <g_y|E|g_x> = <g_y|g_x>/2 + <g_y|Pi_m|g_x> - (3/2) sqrt(c_x c_y)
     l == k:  <g_y|E|g_x> = <g_y|Pi_l'|g_x> + <g_y|Pi_m|g_x> - (3/2) sqrt(c_x c_y)   (y != x)
-Corollary 40 (covering): c_x * c(B_0) <= 1/9 - c_x and c_x * c(D_2) <= 1/9 - c_x.
+Corollary 60 (covering): c_x * c(B_0) <= 1/9 - c_x and c_x * c(D_2) <= 1/9 - c_x.
 """
 import itertools
 
@@ -62,5 +62,5 @@ for k in range(3):
                 viol += c[x] * c[B0].sum() > 1 / 9 - c[x] + 1e-12
         D2 = [y for y in ctx[k] if y != x and not any(adj[x, z] and adj[z, y] for z in range(n) if z not in ctx[k])]
         viol += c[x] * c[D2].sum() > 1 / 9 - c[x] + 1e-12
-print(f"H33: max_x,l [sum_(y in I_l) |<g_y|E g_x>|^2 - (1 - 9c_x)/4] = {worst:.1e} (Lemma 39: <= 0)")
-print(f"     entry formulas, max error {err:.1e}; covering violations (Corollary 40): {viol}")
+print(f"H33: max_x,l [sum_(y in I_l) |<g_y|E g_x>|^2 - (1 - 9c_x)/4] = {worst:.1e} (Lemma 59: <= 0)")
+print(f"     entry formulas, max error {err:.1e}; covering violations (Corollary 60): {viol}")
