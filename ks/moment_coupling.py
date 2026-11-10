@@ -178,6 +178,72 @@ def solve(sk, chars, label):
     return lam.value, x.value
 
 
+def solve_real(sk, chars, label):
+    """Lighter solver for skeletons with -1 in H. Conjugating a realization conjugates its moments, so the orbit
+    variables may be taken real; M(t) then commutes with (s -> -s) composed with conjugation and becomes real
+    symmetric in an adapted basis. Solved with Clarabel directly (no cvxpy)."""
+    import clarabel
+    t0 = time.time()
+    p = sk.p
+    assert (p - 1) in sk.Hs
+    n, nv, blocks, rows = build(sk, chars)
+    types = [("v", k, 0) for k in range(4)] + [("u", k, s) for k in range(3) for s in sorted(sk.S[(3, k)])]
+    idx = {tp: i for i, tp in enumerate(types)}
+    U = sp.lil_matrix((n, n), dtype=complex)
+    col = 0
+    for i, tp in enumerate(types):
+        j = idx[(tp[0], tp[1], (-tp[2]) % p)]
+        if j == i:
+            U[i, col] = 1; col += 1
+        elif j > i:
+            U[i, col] = U[j, col] = 2 ** -0.5; col += 1
+            U[i, col] = 1j * 2 ** -0.5; U[j, col] = -1j * 2 ** -0.5; col += 1
+    U = U.tocsr()
+    K = sp.kron(U.conj().T, U.T, format="csr")               # row-major vec(U^H M U) = (U^H kron U^T) vec(M)
+    tri = [(i, j) for j in range(n) for i in range(j + 1)]   # Clarabel: upper triangle, column by column
+    sel = np.array([i * n + j for i, j in tri])
+    scale = np.array([1.0 if i == j else 2 ** 0.5 for i, j in tri])
+    RA, RB, rc = row_matrices(sk, rows, nv)
+    R = (RA + RB).real.toarray()
+    Uq, Sq, Vq = np.linalg.svd(R, full_matrices=False)       # drop redundant completeness rows
+    rk = int((Sq > 1e-9 * Sq[0]).sum())
+    rhs = Uq[:, :rk].T @ (-rc.real)
+    print(f"{label}: completeness rank {rk} of {R.shape[0]}, inconsistency {np.abs(R @ np.linalg.lstsq(R, -rc.real, rcond=None)[0] + rc.real).max():.1e}", flush=True)
+    R = sp.csr_matrix(Sq[:rk, None] * Vq[:rk])
+    Arows, brows, cones = [sp.hstack([R, sp.csr_matrix((rk, 1))])], [rhs], [clarabel.ZeroConeT(rk)]
+    # completeness forces sum_x u_(w;x) = v_w for each basis k: three null vectors of every block.
+    # Adding their projector to M makes "M >= lam on the complement" a well-posed, possibly strictly feasible problem.
+    Z = np.zeros((n, 3))
+    for k in range(3):
+        Z[idx[("v", 3, 0)], k] = -1
+        for sx in sk.S[(3, k)]:
+            Z[idx[("u", k, sx)], k] = 1
+    Zr = U.conj().T @ Z
+    assert np.abs(Zr.imag).max() < 1e-12
+    Zn = np.linalg.qr(Zr.real)[0]
+    addc = (Zn @ Zn.T).reshape(-1)
+    Arows.append(sp.csr_matrix(([1.0], ([0], [nv])), shape=(1, nv + 1))); brows.append(np.array([1.0]))
+    cones.append(clarabel.NonnegativeConeT(1))
+    worst = 0.0
+    for A, B, c in blocks:
+        C = (K @ (A + B)).tocsr()[sel]
+        c2 = (K @ c + addc)[sel]
+        worst = max(worst, abs(C.imag).max() if C.nnz else 0, np.abs(c2.imag).max())
+        D = sp.diags(scale)
+        lamcol = sp.csr_matrix(np.array([1.0 if i == j else 0.0 for i, j in tri])[:, None])
+        Arows.append(sp.hstack([-(D @ C.real), lamcol])); brows.append(scale * c2.real)
+        cones.append(clarabel.PSDTriangleConeT(n))
+    Amat = sp.vstack(Arows, format="csc"); b = np.concatenate(brows)
+    q = np.zeros(nv + 1); q[nv] = -1.0
+    st = clarabel.DefaultSettings(); st.verbose = False; st.max_iter = 500
+    sol = clarabel.DefaultSolver(sp.csc_matrix((nv + 1, nv + 1)), q, Amat, b, cones, st).solve()
+    lam = sol.x[nv]
+    print(f"{label}: block size {n}, {len(chars)} real blocks, {nv} real orbit variables, {R.shape[0]} completeness rows;"
+          f" imaginary defect of the real form {worst:.1e}", flush=True)
+    print(f"{label}: status {sol.status}, max lambda = {lam:.3e}  ({time.time() - t0:.0f}s)", flush=True)
+    return lam, np.array(sol.x[:nv])
+
+
 def mub_test(p=5):
     """Four mutually unbiased bases in C^p, covariant under the shift X: every constraint must hold exactly."""
     om = np.exp(2j * np.pi / p)
@@ -226,4 +292,4 @@ if __name__ == "__main__":
         g = next(a for a in range(2, p) if len({pow(a, i, p) for i in range(p - 1)}) == p - 1)
         Hs = sorted({pow(g, e * i, p) for i in range((p - 1) // e)})
         sk = Skeleton(p, {(int(k[0]), int(k[1])): s for k, s in d["sets"].items()}, Hs)
-        solve(sk, [0] + [pow(g, j, p) for j in range(e)], f"p = {p}, e = {e}")
+        lam, x = solve_real(sk, [0] + [pow(g, j, p) for j in range(e)], f"p = {p}, e = {e}")

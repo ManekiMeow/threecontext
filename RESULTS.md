@@ -36,7 +36,7 @@ property, and the contradiction first shows at algebraic degree 4.
 * e = 4 gives exactly ten skeletons passing every necessary condition we have (Theorem 28; p = 97 to 457, 388 to 1828 rays).
 * e = 5 gives 19 and e = 6 at least 111.
 
-Whether these conditions (K4-free, ϑ = 3 at every ray, ϑ(G) = 4, the flat spectral signature) are sufficient is exactly the open realizability question. No realization was found numerically, but the searches are only weak evidence (Section 3.14). Flat realizations are excluded for p = 97 by a counting proof (Proposition 27). **KS-uncolourable skeletons without a realization exist** (Section 3.14, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 3.15. **Proposition 74 (§3.15)** turns the duality of Proposition 68 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 67 also forbids ray stabilisers that are transitive on a neighbour set. The path forward is in Sections 3.8 and 3.14. |
+Whether these conditions (K4-free, ϑ = 3 at every ray, ϑ(G) = 4, the flat spectral signature) are sufficient is exactly the open realizability question. No realization was found numerically, but the searches are only weak evidence (Section 3.14). Flat realizations are excluded for p = 97 by a counting proof (Proposition 27). **KS-uncolourable skeletons without a realization exist** (Section 3.14, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 3.15. **Proposition 74 (§3.15)** turns the duality of Proposition 68 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 67 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§3.16), so it does not exclude that candidate either. The path forward is in Sections 3.8 and 3.14. |
 
 ---
 
@@ -3703,6 +3703,48 @@ below 2d − c_kl, even when every local test passes.
 * All 20 multiplier candidates of §3.12–3.13 (e = 4 and 5, p = 97 to 941) attain the generic largest rank 4d − 3
   (`ks/projector_rank.py`, log `ks/projector_rank.log`). They pass the test, and their realizability stays open.
 
+### 3.16 Coupling several neighbourhoods: a moment relaxation, and remarks on a general proof (new, 10 Nov)
+
+§3.14 ended with the remark that a proof for a zoo member must combine several neighbourhoods. This section does
+that with a convex relaxation. **It does not exclude the p = 97 candidate.**
+
+**The relaxation.** Take the vectors v_x = |x⟩ for all rays, and u_(w;x) = P_x|w⟩ for w in one fixed basis and x a
+neighbour of w. Their Gram matrix M is positive semidefinite.
+* Its entries are the path moments ⟨z|w⟩, ⟨z|P_x|w⟩ and ⟨w|P_xP_y|w′⟩. An entry vanishes when two consecutive rays
+  are orthogonal in the skeleton.
+* Completeness gives linear relations: Σ_{x∈B_k}⟨z|P_x|w⟩ = ⟨z|w⟩ and Σ_{x∈B_k}⟨w|P_xP_y|w′⟩ = ⟨w|P_y|w′⟩.
+* The principal blocks with w = w′ are the local ϑ tests of §3.14. The blocks with w ≠ w′ couple different
+  neighbourhoods; for example they contain Σ_x⟨w|x⟩⟨x|w′⟩ = 0 for orthogonal w, w′ of one basis.
+* The relaxation is convex. So it can be averaged over the automorphisms Z_p ⋊ H of a multiplier skeleton, and over
+  complex conjugation, which makes all orbit variables real. A Fourier transform leaves one real block of size
+  4 + 3|S| per H-orbit of characters.
+* Completeness forces three null vectors in every block. The program maximises λ with M ⪰ λ on their complement.
+  λ < 0 would prove that the skeleton has no realization. λ ≥ 0 is inconclusive.
+
+**Results** (`ks/moment_coupling.py`, log `ks/moment_coupling.log`; numerical).
+* Control: four mutually unbiased bases in dimension 5 satisfy every relation (residual 10⁻¹⁵), with PSD blocks.
+* **p = 97, e = 4:** five blocks of size 76, 1917 real orbit variables, 600 independent completeness relations.
+  The optimum is **λ = 4.7·10⁻³ > 0**. The relaxation is strictly feasible, so this level of coupling does not
+  exclude the candidate.
+* Not tried: u-vectors for w in all four bases (blocks of size 292), the other candidates, and the cuts
+  |⟨x|y⟩| ≤ 1/3.
+
+**Remarks on a general proof that Route A is impossible.** None was found. Three observations:
+1. *Any such proof must beat the zoo.* The 20 multiplier candidates pass every test we have: the combinatorial
+   conditions, the local ϑ tests, the global rank test (Proposition 74) and, for p = 97, the coupled relaxation
+   above. Every one of these tests is convex or combinatorial. A general proof therefore needs information that
+   convex relaxations of low order do not see, such as rank or algebraic identities (Proposition 27 is of that
+   kind, for flat realizations only).
+2. *A tensor form of the K4-free condition.* For bases B_1, B_2, B_3 and a ray e of B_4, the condition says that
+   |e⟩⊗|e⟩⊗|e⟩ is orthogonal to |a⟩⊗|b⟩⊗|c⟩ for every triangle (a, b, c). With τ_abc = ⟨a|b⟩⟨b|c⟩⟨c|a⟩ and
+   D_abc = Σ_e |⟨a|e⟩⟨b|e⟩⟨c|e⟩|², both sums Σ τ_abc and Σ D_abc equal d, and K4-freeness says τ_abc·D_abc = 0
+   for every triple. We did not turn this into a contradiction: τ is complex, and the cyclic shift has off-diagonal
+   entries in the product basis.
+3. *Route A is overdetermined in every dimension.* By Corollary 30 every ray is orthogonal to at least d + 7 rays
+   of the other bases. That is at least 4d(d + 7) real equations on fewer than 3d² real parameters (three
+   unitaries). A solution would have to be non-generic. Sparse unitary structures of this kind do exist (tensor
+   products, group-covariant bases), so this is not an obstruction by itself.
+
 ## Files
 
 * `search/verify_all.py`: exact verification of the 39- and 37-vertex examples (runs in under a second).
@@ -3742,6 +3784,8 @@ below 2d − c_kl, even when every local test passes.
   with uniform probabilities, irregular supports and free overlap weights; exact check of its best saved graph.
 * `search/gap_search.py`, `search/gap_search_results.json`: bounded searches of the four missing event-size
   partitions and exact dual checks of the best saved graphs.
+* `ks/moment_coupling.py`, `ks/moment_coupling.log`: §3.16, the multi-neighbourhood moment relaxation (MUB
+  control and the p = 97 candidate; about 5 minutes).
 * `ks/projector_rank.py`, `ks/projector_rank.log`: §3.15, Proposition 74's global rank test on the 20 multiplier
   candidates (about a minute).
 * `ks/skeleton_certificate.py`, `ks/skeleton_d6_certificate.json`, `ks/shrikhande_blowup_certificate.json`:

@@ -1,0 +1,6 @@
+p = 97, e = 4: completeness rank 600 of 618, inconsistency 1.1e-15
+p = 97, e = 4: block size 76, 5 real blocks, 1917 real orbit variables, 600 completeness rows; imaginary defect of the real form 1.1e-14
+p = 97, e = 4: status Solved, max lambda = 4.749e-03  (241s)
+MUB control p = 5: 600 variables, 210 rows; completeness residual 1.2e-15; invariance/Hermiticity defect 3.1e-16; smallest block eigenvalue -4.5e-15
+MUB control p = 5 (SDP): block size 19, 5 blocks, 600 orbit variables, 210 completeness rows (built in 0s)
+MUB control p = 5 (SDP): status optimal, max lambda = -1.189e-08  (2s)
