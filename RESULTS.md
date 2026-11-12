@@ -2163,13 +2163,26 @@ that 5²:8 has exactly three conjugacy classes of subgroups of index 10, all wit
    * Two independent heuristic searches (Section 2.5 and the four-context branch) stopped at ϑ = 2.913434. The
      exhaustive screens behind Theorem 67 contain C5-double supports with ϑ = 2.91609 (F20 acting by two natural
      copies on two contexts). So both searches missed better supports, and the family is not settled.
-   * Every other surviving symmetry has smaller orbits (for example C2, C3, C4, C7, C9, or a single 5-cycle per
-     context). All of these are constrained by (F2):
+   * Other actions still not excluded include C2, C3 and C4 actions, and a single 5-cycle per context with
+     five fixed points. This is not an exhaustive list of surviving group actions. C7 and C9 elements are
+     already excluded by Theorem 42; the earlier list here incorrectly included them. The remaining actions
+     are constrained by (F2):
      * one-pair involutions must induce a 6-cycle;
      * single p-cycles per context obey Proposition 41 (Section 1.10).
 
      The branch's campaign searched C2 and C3 actions heuristically, reaching best ϑ 2.88 and 2.82.
 3. Automorphisms that permute the contexts, together with a context-preserving group of type 1 or 2.
+
+**Complete C5-double reduction (12 Nov).** A new census covers every twelve-block cardinality pattern,
+not just the overnight sample. Degree, Hall, regularity and Z5 sumset constraints leave **62,891 quotient
+classes** under context permutations and orbit swaps. Independent C++ and Python enumerators agree on the
+full set of **2,947,616 labelled quotients**. Exact orbit-probability interval propagation leaves 693 classes;
+181 further rational saturation/probability certificates leave **512**. Complete shift enumeration gives
+**122,796** translation-normalized triangle-free assignments, or **31,084 representatives** after common
+units. Every quotient's counts agree between independent C++ and Python implementations. This is a complete
+finite reduction, not yet an exclusion of the family; every final representative still needs an exact proof.
+The derivation, full census and certificates are in
+`search/c5_double_classification/2026-11-12/README.md`.
 
 ### 2.7 Upper bounds on the dimension (new, 8 Nov)
 
