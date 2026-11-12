@@ -1,0 +1,6 @@
+coordinate signs D = [1, -1, 1, -1, -1, -1, 1, 1, 1, -1, -1, 1, 1, -1, -1, 1, 1, 1, -1, 1]
+  psi on OUT1: |sum|/FS 9 -> 1;  worst basis-vector prep: 6.893 -> 4.418
+  OUT2 context B: psi |sum y|/FS 12 -> 0;  worst over test preps: 7.242 -> 3.868
+  OUT2 context C: psi |sum y|/FS 12 -> 0;  worst over test preps: 7.989 -> 3.920
+  OUT2 context A: psi |sum y|/FS = 1 (A stays the identity)
+wrote H33/H33_alt_balanced.npz: verified to 4.4e-15; L-infinity 0.351236388036 (unchanged)
