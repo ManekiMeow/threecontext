@@ -77,6 +77,8 @@ def certify(args):
     try:
         with gzip.open(journal, 'at', compresslevel=6) as stream:
             for index, (key, masks) in enumerate(phases):
+                if not args.start <= index < args.stop:
+                    continue
                 if index in done:
                     continue
                 if time.monotonic()-started >= args.seconds:
@@ -113,7 +115,8 @@ def certify(args):
     finally:
         worker.stop()
     summary = {'certified': len(done), 'total': len(phases), 'proof_counts': dict(counts),
-               'complete': len(done) == len(phases), 'best_numeric': best, 'pending_attempts': pending}
+               'complete': len(done) == len(phases), 'best_numeric': best, 'pending_attempts': pending,
+               'range': [args.start, min(args.stop, len(phases))]}
     (args.output/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps({k: v for k, v in summary.items() if k != 'pending_attempts'}))
 
@@ -121,24 +124,29 @@ def certify(args):
 def verify(args):
     phases = all_phases(args.phases)
     seen, counts, worst = set(), Counter(), None
-    with gzip.open(args.output/'proofs.jsonl.gz', 'rt') as stream:
-        for line in stream:
-            row = json.loads(line)
-            i = row['index']
-            assert type(i) is int and 0 <= i < len(phases) and i not in seen
-            assert (row['key'], row['masks']) == phases[i]
-            edges = [list(e) for e in graph_edges(row['masks'])]
-            proof = row['certificate']
-            if row['kind'] == 'dual':
-                assert proof['n'] == 30 and proof['edges'] == edges
-                upper = verify_dual(proof)
-                worst = upper if worst is None else max(worst, upper)
-            else:
-                assert row['kind'] == 'merge' and proof['method'] == 'same_context_merge'
-                assert proof['graph']['edges'] == edges
-                verify_graph(proof)
-            counts[row['kind']] += 1
-            seen.add(i)
+    paths = [args.output/'proofs.jsonl.gz'] if (args.output/'proofs.jsonl.gz').exists() else sorted((args.output/'proofs').glob('*.jsonl.gz'))
+    assert paths
+    def records():
+        for path in paths:
+            with gzip.open(path, 'rt') as stream:
+                for line in stream:
+                    yield json.loads(line)
+    for row in records():
+        i = row['index']
+        assert type(i) is int and 0 <= i < len(phases) and i not in seen
+        assert (row['key'], row['masks']) == phases[i]
+        edges = [list(e) for e in graph_edges(row['masks'])]
+        proof = row['certificate']
+        if row['kind'] == 'dual':
+            assert proof['n'] == 30 and proof['edges'] == edges
+            upper = verify_dual(proof)
+            worst = upper if worst is None else max(worst, upper)
+        else:
+            assert row['kind'] == 'merge' and proof['method'] == 'same_context_merge'
+            assert proof['graph']['edges'] == edges
+            verify_graph(proof)
+        counts[row['kind']] += 1
+        seen.add(i)
     summary = json.loads((args.output/'summary.json').read_text())
     assert summary['certified'] == len(seen) and summary['total'] == len(phases)
     assert summary['proof_counts'] == dict(counts)
@@ -154,7 +162,10 @@ def main():
     for name in ('certify', 'verify'):
         p = sub.add_parser(name)
         p.add_argument('phases', type=Path); p.add_argument('output', type=Path)
-        if name == 'certify': p.add_argument('--seconds', type=float, default=600)
+        if name == 'certify':
+            p.add_argument('--seconds', type=float, default=600)
+            p.add_argument('--start', type=int, default=0)
+            p.add_argument('--stop', type=int, default=10**9)
     args = parser.parse_args()
     {'enumerate': enumerate_all, 'certify': certify, 'verify': verify}[args.command](args)
 

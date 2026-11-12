@@ -2155,34 +2155,52 @@ that 5²:8 has exactly three conjugacy classes of subgroups of index 10, all wit
 * *Elements of order 5.* An element of order 5 acts with two 5-cycles on all three contexts ("C5-double") or with a
   single 5-cycle on all three. By (F2), two 5-cycles on A allow at most two fixed points on B.
 
-**What symmetry can remain.** A 30-event GHZ graph, and so any dimension-19 realization, has one of the following:
-1. No context-preserving symmetry.
-2. Context-preserving symmetry that is intransitive on every context. The richest family is **C5-double**.
-   * It contains every remaining vertex-transitive candidate, and every action of D5, F20 or A5 by two natural
-     5-point copies on each context.
-   * Two independent heuristic searches (Section 2.5 and the four-context branch) stopped at ϑ = 2.913434. The
-     exhaustive screens behind Theorem 67 contain C5-double supports with ϑ = 2.91609 (F20 acting by two natural
-     copies on two contexts). So both searches missed better supports, and the family is not settled.
-   * Other actions still not excluded include C2, C3 and C4 actions, and a single 5-cycle per context with
-     five fixed points. This is not an exhaustive list of surviving group actions. C7 and C9 elements are
-     already excluded by Theorem 42; the earlier list here incorrectly included them. The remaining actions
-     are constrained by (F2):
-     * one-pair involutions must induce a 6-cycle;
-     * single p-cycles per context obey Proposition 41 (Section 1.10).
+**Theorem 75 (complete C5-double exclusion, 12 Nov).** No thirty-event GHZ graph, in any dimension,
+admits a context-preserving automorphism with two 5-cycles on each of its three contexts. No symmetry of the
+realizing vectors, uniform event probabilities, or restriction to real realizations is assumed.
 
-     The branch's campaign searched C2 and C3 actions heuristically, reaching best ϑ 2.88 and 2.82.
-3. Automorphisms that permute the contexts, together with a context-preserving group of type 1 or 2.
+*Computer-assisted proof.* Label the six five-orbits by `A0,A1,B0,B1,C0,C1`. Each of the twelve cross-orbit
+blocks is a shift subset of Z5, with cardinality between zero and five. Theorem 44's orbit/context probability
+budgets, Theorem 52's Hall condition and Theorem 45's regularity restriction give necessary quotient filters.
+For each nonempty triple of blocks, Cauchy-Davenport and triangle-freeness force the three cardinalities to
+sum to at most six. The six-node quotient itself must contain a triangle, by Proposition 39. Exhausting all
+block counts leaves **2,947,616 labelled quotients**, or **62,891 classes** under context permutations and
+within-context orbit swaps. Independent C++ and Python implementations compare the entire labelled sets.
 
-**Complete C5-double reduction (12 Nov).** A new census covers every twelve-block cardinality pattern,
-not just the overnight sample. Degree, Hall, regularity and Z5 sumset constraints leave **62,891 quotient
-classes** under context permutations and orbit swaps. Independent C++ and Python enumerators agree on the
-full set of **2,947,616 labelled quotients**. Exact orbit-probability interval propagation leaves 693 classes;
-181 further rational saturation/probability certificates leave **512**. Complete shift enumeration gives
-**122,796** translation-normalized triangle-free assignments, or **31,084 representatives** after common
-units. Every quotient's counts agree between independent C++ and Python implementations. This is a complete
-finite reduction, not yet an exclusion of the family; every final representative still needs an exact proof.
-The derivation, full census and certificates are in
-`search/c5_double_classification/2026-11-12/README.md`.
+Average a state-weighted Gram matrix over the cyclic action. Its orbit probabilities satisfy
+`4/45 < x_i < 1/9` and `x_(2k)+x_(2k+1)=1/5`. Thus every neighborhood mass lies in an exactly computable
+rational interval. Maximizing the three-sector harmonic bound over the two-mass rectangle, with upward
+rational rounding, excludes **62,198** quotient classes. Twelve exact saturation certificates and 169 exact
+probability certificates exclude another 181, leaving **512 quotients**. This averaging is used only for a
+rank-free obstruction and does not require an equivariant realization.
+
+Each remaining quotient has a spanning tree of nonempty proper shift blocks. Fix the five relative orbit
+translations on that tree and enumerate all triangle-free shift assignments. Independent C++ and Python
+counts agree, quotient by quotient: **122,796** normalized assignments remain. Common nonzero multipliers
+of Z5 leave **31,084 representatives** (not necessarily pairwise nonisomorphic). Every representative has
+an exact exclusion: **10,192** have a same-context pair with no length-three path, so Proposition 39 applies;
+the other **20,892** have rational theta-dual bounds at most **598932314483/200000000000 < 3**.
+All certificates are graph-bound
+and checked by two arithmetic implementations. Numerical optimization only discovers the dual candidates;
+integer matrix products and diagonal-dominance bounds verify positivity. No representative is left unresolved. ∎
+
+The full census, analytic derivation, certificates and reproduction instructions are in
+`search/c5_double_classification/2026-11-12/README.md`. Run `python search/c5_double_verify_all.py` to rebuild
+both coverage stages and replay every certificate, without an SDP solver. Existing theorem numbers are unchanged.
+
+**Consequences and remaining symmetry.**
+* Combining Theorems 67 and 75 excludes every vertex-transitive action that preserves the three-context
+  partition: the context-preserving kernel would have one ten-orbit or two five-orbits on each context, and
+  the latter case contains a C5-double element, as above.
+* Every context-preserving element of order five must now have exactly one 5-cycle and five fixed vertices
+  in each context. A Sylow 5-subgroup has order at most five: a subgroup of order 25 in S10 contains an element
+  with two disjoint 5-cycles. Faithfulness on each context follows from Proposition 39.
+* C5-double was **not** the only unexcluded intransitive symmetry. C2, C3 and C4 actions, and the single-5-cycle
+  action with five fixed points per context, remain possible subject to the existing restrictions. This is not
+  an exhaustive list of group actions. C7 and C9 elements were already excluded by Theorem 42; the previous
+  frontier paragraph here incorrectly listed them as open.
+* Automorphisms that permute contexts without a transitive action on all thirty vertices, and fully asymmetric
+  graphs, are not settled by this theorem. The global bounds remain `30 <= n_min <= 33` and `19 <= d_min <= 20`.
 
 ### 2.7 Upper bounds on the dimension (new, 8 Nov)
 

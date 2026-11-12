@@ -1,4 +1,6 @@
-# Complete C5-double census, 12 November 2026
+# Complete C5-double exclusion, 12 November 2026
+
+**Result: the entire C5-double family is excluded (Theorem 75).**
 
 This work starts from `main` at `d657da8`. It covers the action consisting of
 two 5-cycles on each of the three ten-event contexts, with arbitrary complex
@@ -78,13 +80,44 @@ assignments; common nonzero multipliers and tree renormalization leave
 enumerator agree for every quotient, including counts before triangle pruning.
 These representatives may still include isomorphic graphs.
 
-The census and analytic exclusions are complete reductions. A full C5-double
-exclusion additionally requires an exact proof for every final representative.
-Numerical solver failure never removes a representative.
+All **31,084 representatives are excluded**. Of these, 10,192 have two
+same-context vertices with no length-three path and are excluded by Proposition
+39. The other 20,892 have exact rational theta-dual certificates below three.
+There are no unresolved representatives. Numerical solver failure never removes
+a representative.
+
+The dual certificates store integer matrices D and L, a denominator q, and an
+integer p. Verification forms the exact residual
+`E = q(p I-D)-L L^T`. An integer shift delta makes `E+delta I` diagonally
+dominant with nonnegative diagonal. Therefore
+`((p q+delta)/q^2) I-D/q` is PSD; the saved diagonal and support-edge entries of
+D equal q. The certified rational upper bound `(p q+delta)/q^2` is below three.
+A second verifier reconstructs graph edges from the phase masks, counts
+length-three walks by integer matrix cubing, and independently computes the
+dual residual using overflow-checked integer products. It shares neither the
+merge test nor the dual verification function with discovery.
+
+The theorem applies in every dimension, even when the realization has no
+corresponding unitary symmetry. Together with Theorem 67 it rules out
+vertex-transitive automorphism actions preserving the three-context partition.
+Single-5-cycle actions with five fixed points per context, other weak actions,
+and asymmetric graphs remain open. The global event and dimension bounds do
+not change.
 
 ## Reproduction
 
-From the repository root:
+Run the complete check from the repository root, **without `python -O`**:
+
+```sh
+python search/c5_double_verify_all.py
+```
+
+It recompiles both C++ enumerators, compares the independently enumerated
+labelled quotient sets, replays the exact probability reduction and all 181
+quotient certificates, regenerates all phase representatives, and checks every
+graph-bound proof twice. No SDP solver is needed for verification.
+
+Individual stages can also be reproduced:
 
 ```sh
 c++ -O3 -std=c++17 search/c5_double_census.cpp -o /tmp/c5-census
@@ -100,3 +133,18 @@ The compressed quotient file is the exact stdout of the first command;
 labelled-set comparison. `refinement.json.gz` contains all 181 proofs, with
 their quotient keys. `phase_representatives.json.gz` contains the complete final
 set, coverage counts and hashes; it is a deterministic output of enumeration.
+
+The phase proof archive is split into three gzip JSONL files in
+`phase_proofs/proofs/`. Their index ranges partition the complete phase list;
+`phase_proofs/summary.json` records coverage and proof counts. The largest
+exact dual upper bound in this final subcatalog is
+`598932314483/200000000000 = 2.994661572415 < 3`. This bounds the representatives
+certified by duals; it is not a claimed maximum theta over the whole family.
+Other quotients and representatives were excluded analytically or combinatorially.
+
+`controls.json` records reduced/full SDP comparisons, an exact-theta-three
+positive control, interval-boundary checks and certificate-tamper checks.
+
+`verification.log` records a successful end-to-end rebuild and both full proof
+replays. `verification.json` summarizes the exact counts. The SHA256 manifest
+binds the published artifact files.
