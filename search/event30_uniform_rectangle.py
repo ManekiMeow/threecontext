@@ -140,6 +140,15 @@ def verify():
         (F(3, 4), F(1, 2), F(1, 4)),
         (F(1, 2), F(3, 4), F(1, 4)),
         (F(3, 4), F(3, 4), F(1, 2))]
+    # Lemma 76: every outside event has positive total overlap into the
+    # opposite neighbourhood. Therefore a saturated empty rectangle is
+    # maximal on both sides, even for complex overlap matrices.
+    outside_sums = []
+    for k,l in types:
+        a,b,d = saturated_coefficients((k,l))
+        assert d/b == F(l,10-k) > 0 and d/a == F(k,10-l) > 0
+        outside_sums.append((str(d/b),str(d/a)))
+    assert outside_sums == [('1/2','1/3'),('1/3','1/2'),('2/3','2/3')]
     compatibility = {}
     for first, second in itertools.combinations_with_replacement(types, 2):
         assert overlap(first, first, *first) == 1
@@ -193,6 +202,7 @@ def verify():
     return {
         'scope': 'two uniform ten-event contexts; every dimension and complex vectors',
         'saturated_type_compatibility': compatibility,
+        'saturated_outside_overlap_sums': outside_sums,
         'rectangle_proof_requires_moment_bound': False,
         'uniform_degree_two_events_per_context_at_most': 3,
         'petersen_leaf_pair_checks': leaf_pairs,
