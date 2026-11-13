@@ -2113,9 +2113,64 @@ lowers the best value from 2.937 to 2.908.
 
   Then I + Y ⪰ 0 is the Gram matrix of a GHZ realization with all probabilities 1/10 and E² = 1/36 (take ψ as the
   normalised sum of one context). The traces tr Y = tr Y³ = 0 leave four multiplicity patterns. Their ranks are
-  21, 20, 19 and 18, and 18 is excluded by Corollary 30. So this single problem covers the E²-scalar case in
-  dimensions 19, 20 and 21. Proposition 37's excluded unweighted case is Y = A/3. Its integrality gap (Σμ² = 42
-  against the integer bound 44) disappears for weighted Y, so the weighted problem is open.
+  21, 20, 19 and 18. These are only formal trace possibilities: Corollary 30 excludes 18, and Lemma 78 below
+  excludes 20 and 21 by the projection algebra. Thus only dimension 19 can occur. Proposition 37's excluded
+  unweighted case is Y = A/3. The weighted problem remains open, now subject also to Theorem 77 and Lemma 78.
+
+**Lemma 78 (scalar-defect rigidity and a support obstruction, 13 Nov).** Suppose a GHZ realization in
+contexts (10,10,10) has E² scalar on the reduced event span W=span{g_i}∩ψ⊥. Then its probabilities are 1/10,
+its event span has dimension exactly 19, and every cross-context degree is **three or four**. In particular
+neither saturated degree type (2,4) nor (4,2) can occur. No reality or support-symmetry assumption is needed.
+
+*Proof.*
+1. **Scalar defect forces nine two-dimensional blocks.** If E²=sI on W, Lemma 3 gives
+   `s(1−c_i)=(1−9c_i)/4`. Summing over ten events yields s=1/36, and then c_i=1/10.
+   Put A_k=Π_k−|ψ⟩⟨ψ|, J_k=2A_k−I on W and X=ΣJ_k=2E, so X²=I/9.
+   The central-anticommutator argument of Proposition 63.1 uses no dimension assumption: each
+   `{J_k,J_l}` commutes with all three generators. On each irreducible block these anticommutators are
+   scalars, so the three generators form a representation of a Clifford algebra on at most three generators;
+   its irreducible blocks have dimension one or two. A one-dimensional block would give X=±1 or ±3,
+   contradicting X²=1/9. In a two-dimensional irreducible block no J_k can be scalar: its anticommutators
+   would then force both other generators to be scalar too. Each J_k is therefore traceless and each A_k
+   has rank one in that block. Since rank A_k=9, there are exactly nine blocks: dim W=18.
+2. **Pair singular values are bounded.** In one block write a,b,c for the three squared pair cosines and
+   τ for the triple product. Proposition 63 gives Re τ=−1/9. The three-line Gram determinant gives
+   `a+b+c=7/9`, while `abc=|τ|²≥1/81`. Hence
+
+       a(7/9−a)²−4/81 = (a−1/9)(a−4/9)(a−1) ≥ 0.
+
+   Since 0≤a≤7/9, this forces 1/9≤a≤4/9, and likewise for b,c. Thus every nontrivial squared singular value
+   of a pair overlap matrix Y=Y_AB lies in [1/9,4/9]. In positively rephased event coordinates, put
+   `p=1/√10 · 1`. The row and column sums of Y are one, and
+
+       Q := (4/9)I + (5/9)pp† − YY† ⪰ 0.
+
+3. **An endpoint row would need too many common neighbours.** Suppose an A-event a has exactly two
+   B-neighbours. Its row sum is one, so Cauchy–Schwarz gives `(YY†)_aa≥1/2`. The displayed PSD bound gives
+   `(YY†)_aa≤4/9+(5/9)/10=1/2`. Equality makes Q_aa=0; positivity then makes the entire a-row of Q zero.
+   Therefore `(YY†)_aa′=1/18` for all nine other A-events a′. Each must share a B-neighbour with a.
+   But each of a's two B-neighbours has at most four A-neighbours by Proposition 37, so together they can
+   reach at most `2(4−1)=6` other A-events. This contradicts nine. Interchange the contexts to exclude
+   every degree-two neighbourhood. ∎
+
+The proof couples a matrix equality case to the actual zero pattern. Its final contradiction cannot be read
+from singular values alone. It also closes the earlier degree-two/special-block possibility in the discussion
+above. It does **not** say that uniform probabilities imply E² scalar, or exclude general uniform dimension 19.
+
+**A smaller analytic target.** In the existing 8,854-class necessary degree-profile catalog, removing both
+degree-two types leaves 476 classes. Theorem 77 excludes 66 of these because they contain a cubic pair,
+leaving **410 necessary classes for the E²-scalar subcase**. This counts profiles, not support graphs or
+realizable configurations. Every remaining event has type (3,3), (3,4), (4,3), or (4,4).
+
+The next proof target is to couple these remaining zero patterns to Lemma 62's neighbourhood null vectors
+and Proposition 63's simultaneous weighted identities. All neighbourhood submatrices must be singular in
+transfer matrices arising from the **same three overlap matrices**. Treating their spectra or their singular
+submatrices independently loses that compatibility. An exclusion of this subcase would still leave aligned
+non-scalar and non-aligned dimension-19 configurations open.
+
+`python search/e2scalar_endpoint.py` checks the exact polynomial factorisation, rational endpoint constants,
+counting contradiction and the 476−66=410 profile reduction. The proof itself is analytic, not a numerical
+search or an enumeration of those 410 families.
 
 ### 2.6 Which symmetries can a 30-event GHZ graph have? (new, 5 Nov)
 
