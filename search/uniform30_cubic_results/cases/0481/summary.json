@@ -1,0 +1,141 @@
+{
+  "scope": "all uniform d=19 completions of this fixed cubic A-B support",
+  "ab_edges": [
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      1,
+      19
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      2,
+      18
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      3,
+      17
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      4,
+      18
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      5,
+      17
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      19
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      9,
+      18
+    ]
+  ],
+  "rectangles": 230,
+  "variables": 24209,
+  "initial_clauses": 58992,
+  "final_clauses": 58992,
+  "counts": {
+    "sat_budget_yields": 6
+  },
+  "seconds_budget": 60.0,
+  "saturated_cover": true,
+  "solver": "glucose42",
+  "dimension19": true,
+  "elapsed_seconds": 3.6381728929995916,
+  "solver_unsat": true,
+  "independent_unsat_verified": false,
+  "pending": [],
+  "max_rss_kib": 58328
+}

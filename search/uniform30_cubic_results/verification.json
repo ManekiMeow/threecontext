@@ -1,0 +1,14 @@
+{
+  "catalog_count": 1165,
+  "counts": {
+    "twins": 494,
+    "unsat": 671,
+    "cuts": 283,
+    "theta_dual": 275,
+    "uniform_independent11": 8
+  },
+  "largest_exact_theta_bound": "716514154733/250000000000",
+  "full_trace_replay": false,
+  "scope": "uniform thirty-event realizations with a cubic actual pair support; all dimensions; complex weights",
+  "degree_profile_classes_removed": 154
+}

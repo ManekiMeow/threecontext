@@ -1,5 +1,10 @@
 # Uniform-probability support enumeration
 
+The first exhaustive stage proves **Theorem 77**: a uniform thirty-event
+realization cannot have a cubic pair support, in any dimension, even with
+arbitrary complex weights. All 1,165 pair classes are covered by exact
+exclusions. The unrestricted uniform-probability problem remains open.
+
 Target: thirty positive-probability events in three contexts of ten, all
 probabilities 1/10, in dimension 19. This is a conditional subproblem of the
 open dimension bound. Overlap weights are arbitrary complex numbers; graph
@@ -26,8 +31,11 @@ B event's C-degree three or four; C's degrees can be any of the six types.
 
 There are 1,140 connected cubic bipartite A--B supports in the genbg catalog.
 473 have a pair of identical neighbourhoods in one part and are excluded by
-Proposition 39. The remaining 667 are a bounded batch target. This is a
-complete catalog of **cubic pairs**, not of all possible A--B pairs.
+Proposition 39. All remaining 667 have now been exhausted and independently checked. The
+all-dimensions extension also checks the four twin-free disconnected cases.
+The complete catalog has 1,165 pairs: 494 twin exclusions and 671 SAT
+exclusions. This is a complete catalog of **cubic pairs**, not of all possible
+A--B pairs.
 
 ## Pilot and resource limits
 
@@ -97,3 +105,43 @@ needs no numerical SDP. The pilot includes its original proof as well.
 
 Uniform-probability dimension 19 remains open until every necessary support
 family is excluded; even that would leave nonuniform dimension 19 open.
+
+## Completed result: Theorem 77
+
+No uniform thirty-event realization can have a cubic actual pair support,
+in any dimension, even with arbitrary complex weights and no symmetry.
+At least two pair supports must therefore be irregular (Theorem 45).
+This removes 154 of the 8,854 degree-profile classes, including the
+all-(3,3) case left pending by the initial direct SAT pilot.
+
+The main 667-case pass completed in **27.98 minutes**,
+including its independent proof checks, with three workers on the four-CPU
+cloud container. Twelve cases reused the earlier timing pilot’s saved solver
+results; their independent audits ran in the main pass. Pilot/setup time is
+additional. No case hit its discovery budget. The four disconnected
+cases and the one all-dimensions retry were checked separately. The final
+package contains 275 exact theta certificates and
+8 independent-set cuts; no connectivity or other
+dimension-specific cuts remain. The largest certified theta upper bound is
+`716514154733/250000000000`. These bounds certify individual surviving
+supports; they are not a bound on every member of the entire family.
+
+```sh
+python search/uniform30_cubic_verify.py search/uniform30_cubic_results
+# Full independent replay, regenerating the omitted SAT proofs:
+python search/uniform30_cubic_verify.py search/uniform30_cubic_results \
+  --replay --drat /path/to/drat-trim
+```
+
+The default command rechecks exact cuts and reconstructed-formula hashes
+against recorded independent audits. It does not rerun SAT proof checking.
+The replay command does both and leaves the published audit files unchanged.
+Catalog completeness relies on nauty 2.8.8; regenerate it with
+`genbg -d3 -D3 10 10` and compare the manifest's SHA-256.
+
+The finite first stage is affordable on this machine. The unrestricted
+uniform problem still needs staged enumeration: even the next connected
+pair class (31 edges, all degrees three or four) has **122,190** bicoloured
+isomorphism classes before further screens. Pairs with degree-two vertices
+and higher edge totals add other families. No full-uniform cloud cost or
+nonexistence claim follows from the cubic result.

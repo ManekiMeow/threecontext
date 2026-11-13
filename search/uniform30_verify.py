@@ -16,7 +16,7 @@ from overnight30_fast_dual import verify_certificate, require
 from uniform30_rectangles import build, graph_edges, validate
 
 
-def verify(folder, drat, regenerate=False, audit_only=False):
+def verify(folder, drat, regenerate=False, audit_only=False, write_audit=True):
     summary = json.loads((folder/'summary.json').read_text())
     ab = [tuple(e) for e in summary['ab_edges']]
     saturated_cover = summary.get('saturated_cover', False)
@@ -105,8 +105,8 @@ def verify(folder, drat, regenerate=False, audit_only=False):
         require(proc.returncode == 0 and 's VERIFIED' in log, 'independent DRAT check failed: '+log[-1000:])
         report.update(independent_unsat_verified=True,
                       proof_sha256=hashlib.sha256(proof).hexdigest())
-        (folder/'drat-check.log').write_text(log)
-    (folder/'audit.json').write_text(json.dumps(report,indent=2)+'\n')
+        if write_audit: (folder/'drat-check.log').write_text(log)
+    if write_audit: (folder/'audit.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 
 

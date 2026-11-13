@@ -1,0 +1,8 @@
+{
+  "cuts_verified": 0,
+  "exact_theta_bounds": [],
+  "dimension19_cuts": 0,
+  "cnf_sha256": "16b7b0415d38493a5edc78e6eb692f12f1bda9015d80633a299558d957a55c3f",
+  "independent_unsat_verified": true,
+  "proof_sha256": "c77ed4ce1ed971fef40f3d8feeffe8eb7c53c1bb1c3c00a28d44795de11ad0f5"
+}
