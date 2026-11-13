@@ -1,8 +1,8 @@
-c parsing input formula with 22063 variables and 53438 clauses
-c finished parsing
-c detected empty clause; start verification via backward checking
-c 18953 of 53438 clauses in core                            
-c 21688 of 31990 lemmas in core using 1544735 resolution steps
-c 0 RAT lemmas in core; 14863 redundant literals in core lemmas
-s VERIFIED
-c verification time: 2.501 seconds
+c parsing input formula with 22063 variables and 53438 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 18953 of 53438 clauses in core
+c 21688 of 31990 lemmas in core using 1544735 resolution steps
+c 0 RAT lemmas in core; 14863 redundant literals in core lemmas
+s VERIFIED
+c verification time: 2.501 seconds
