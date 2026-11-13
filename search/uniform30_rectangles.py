@@ -19,7 +19,7 @@ os.environ['OMP_NUM_THREADS'] = '1'
 from uniform30_enumeration import TYPES, PARTS, check_structure
 
 
-def rectangles(ab, saturated_cover=True):
+def rectangles(ab, saturated_cover=True, require_connected=True):
     adj = [set() for _ in range(20)]
     for a, b in ab:
         assert 0 <= a < 10 <= b < 20
@@ -29,7 +29,7 @@ def rectangles(ab, saturated_cover=True):
     while todo:
         u = todo.pop()
         for v in adj[u]-reached: reached.add(v); todo.append(v)
-    assert len(reached) == 20, 'Disconnected A-B support is already excluded in dimension 19'
+    assert not require_connected or len(reached) == 20, 'Disconnected A-B support is already excluded in dimension 19'
     result = []
     for k, l in TYPES:
         for s in itertools.combinations(range(10), k):
@@ -42,10 +42,10 @@ def rectangles(ab, saturated_cover=True):
     return result, adj
 
 
-def build(ab, saturated_cover=True):
+def build(ab, saturated_cover=True, require_connected=True):
     from pysat.card import CardEnc, EncType
     from pysat.formula import IDPool
-    rr, adj = rectangles(ab, saturated_cover=saturated_cover)
+    rr, adj = rectangles(ab, saturated_cover=saturated_cover, require_connected=require_connected)
     pool = IDPool(start_from=len(rr)+1)
     clauses = []
     sets = [set(s+t) for s, t in rr]
@@ -126,7 +126,8 @@ def run(args):
     folder = args.output; folder.mkdir(parents=True, exist_ok=True)
     if (folder/'summary.json').exists(): raise ValueError('Use a fresh output directory')
     started = time.monotonic()
-    rr, clauses, variables = build(ab)
+    dimension19 = not args.all_dimensions
+    rr, clauses, variables = build(ab, require_connected=dimension19)
     initial = len(clauses)
     solver = Glucose42(bootstrap_with=clauses, with_proof=True)
     worker = NumericalWorker(); counts = Counter(); records = []; exhausted = False; pending = []
@@ -141,7 +142,7 @@ def run(args):
             selected = [i for i in range(len(rr)) if i+1 in mdl]
             assert len(selected) == 10
             edges = graph_edges(ab, rr, selected); validate(edges, saturated_cover=True)
-            cut = structural_cut(edges)
+            cut = structural_cut(edges, dimension19=dimension19)
             if cut:
                 _, witness = cut
                 clause = [-i-1 for i in selected]
@@ -173,10 +174,10 @@ def run(args):
             stream.write(f'p cnf {variables} {len(clauses)}\n')
             for clause in clauses: stream.write(' '.join(map(str,clause))+' 0\n')
         (folder/'cuts.json.gz').write_bytes(gzip.compress(json.dumps(records,separators=(',',':')).encode(),compresslevel=1,mtime=0))
-        summary = {'scope':'all uniform d=19 completions of this fixed cubic A-B support',
+        summary = {'scope':('all uniform d=19 completions' if dimension19 else 'all uniform completions in any dimension')+' of this fixed cubic A-B support',
                    'ab_edges':ab,'rectangles':len(rr),'variables':variables,'initial_clauses':initial,
                    'final_clauses':len(clauses),'counts':dict(counts),'seconds_budget':args.seconds,
-                   'saturated_cover':True,'solver':'glucose42',
+                   'saturated_cover':True,'solver':'glucose42','dimension19':dimension19,
                    'elapsed_seconds':time.monotonic()-started,'solver_unsat':exhausted,
                    'independent_unsat_verified':False,'pending':pending,
                    'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
@@ -189,4 +190,5 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path);parser.add_argument('output',type=Path)
     parser.add_argument('--seconds',type=float,default=120)
+    parser.add_argument('--all-dimensions', action='store_true', help='allow disconnected pairs; disable dimension-19 connectivity cuts')
     run(parser.parse_args())

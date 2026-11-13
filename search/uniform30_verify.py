@@ -16,11 +16,12 @@ from overnight30_fast_dual import verify_certificate, require
 from uniform30_rectangles import build, graph_edges, validate
 
 
-def verify(folder, drat, regenerate=False):
+def verify(folder, drat, regenerate=False, audit_only=False):
     summary = json.loads((folder/'summary.json').read_text())
     ab = [tuple(e) for e in summary['ab_edges']]
     saturated_cover = summary.get('saturated_cover', False)
-    rr, clauses, variables = build(ab, saturated_cover=saturated_cover)
+    dimension19 = summary.get('dimension19', True)
+    rr, clauses, variables = build(ab, saturated_cover=saturated_cover, require_connected=dimension19)
     require((len(rr), variables, len(clauses)) ==
             (summary['rectangles'], summary['variables'], summary['initial_clauses']), 'base CNF differs')
     records = json.loads(gzip.decompress((folder/'cuts.json.gz').read_bytes()))
@@ -45,6 +46,7 @@ def verify(folder, drat, regenerate=False):
             require(all(not adj[u] & subset for u in subset), 'set is not independent')
             expected = [-selected[v-20]-1 for v in witness['subset'] if v >= 20]
         elif kind == 'connectivity_d19':
+            require(dimension19, 'dimension-specific cut in all-dimensions search')
             k, l = witness['pair']
             require(k in (0, 1) and l == 2, 'invalid pair')
             vertices = set(range(10*k, 10*k+10)) | set(range(20,30))
@@ -67,13 +69,21 @@ def verify(folder, drat, regenerate=False):
     expected_cnf = f'p cnf {variables} {len(clauses)}\n' + ''.join(
         ' '.join(map(str,c))+' 0\n' for c in clauses)
     cnf_file = folder/'formula.cnf.gz'
-    require(cnf_file.exists() or regenerate, 'CNF omitted; use --regenerate')
+    require(cnf_file.exists() or regenerate or audit_only, 'CNF omitted; use --regenerate')
     cnf = gzip.decompress(cnf_file.read_bytes()) if cnf_file.exists() else expected_cnf.encode()
     require(cnf == expected_cnf.encode(), 'published CNF is not the reconstructed formula')
     require(len(clauses) == summary['final_clauses'], 'final clause count differs')
     report = {'cuts_verified': len(records), 'exact_theta_bounds': bounds,
+              'dimension19_cuts': sum(r['witness']['kind'] == 'connectivity_d19' for r in records),
               'cnf_sha256': hashlib.sha256(cnf).hexdigest(),
               'independent_unsat_verified': False}
+    if audit_only:
+        recorded = json.loads((folder/'audit.json').read_text())
+        require(recorded['cnf_sha256'] == report['cnf_sha256'], 'recorded audit covers a different formula')
+        require(recorded['cuts_verified'] == len(records) and recorded['exact_theta_bounds'] == bounds,
+                'recorded audit covers different cuts')
+        report['recorded_independent_unsat_verified'] = recorded['independent_unsat_verified']
+        return report  # Do not overwrite the actual independent checker audit.
     if summary['solver_unsat']:
         proof_file = folder/'unsat.drat.gz'
         if proof_file.exists():
@@ -106,5 +116,6 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('--drat', type=Path, required=True)
     parser.add_argument('--regenerate', action='store_true', help='reconstruct omitted CNF and SAT proof')
+    parser.add_argument('--audit-only', action='store_true', help='verify cuts and formula binding to a recorded audit; do not rerun DRAT')
     args = parser.parse_args()
-    print(json.dumps(verify(args.folder, args.drat, args.regenerate)))
+    print(json.dumps(verify(args.folder, args.drat, args.regenerate, args.audit_only)))

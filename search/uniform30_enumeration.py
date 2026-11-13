@@ -183,7 +183,7 @@ def check_structure(profile, edges, lex=True, saturated_cover=False):
     return adj
 
 
-def structural_cut(edges):
+def structural_cut(edges, dimension19=True):
     import networkx as nx
     from overnight30_screen import components, hall_deficiency
     adj = [set() for _ in range(30)]
@@ -191,7 +191,7 @@ def structural_cut(edges):
     for k, l in itertools.combinations(range(3), 2):
         vertices = set(PARTS[k]+PARTS[l])
         cc = components(adj, vertices)
-        if len(cc) > 1:
+        if dimension19 and len(cc) > 1:
             subset = set(cc[0])
             cut = sorted({tuple(sorted((u, v))) for u in subset for v in vertices-subset if u//10 != v//10})
             return cut, {'kind': 'connectivity_d19', 'pair': [k, l], 'subset': sorted(subset)}
