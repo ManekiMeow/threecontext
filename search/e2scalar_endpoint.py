@@ -44,6 +44,7 @@ def verify():
         (cubic if has_cubic else remaining).append(index)
     assert (len(no_degree_two),len(cubic),len(remaining)) == (476,66,410)
     return {'scope':'thirty-event GHZ realizations with E squared scalar on the reduced event span',
+            'profile_reduction_stage':'Lemma 78 and Theorem 77; Theorem 79 further reduces this to 55',
             'forced_dimension':19, 'allowed_degree_types':[[3,3],[3,4],[4,3],[4,4]],
             'pair_squared_singular_value_interval':['1/9','4/9'],
             'degree_two_row_norm_squared':str(row_cap),

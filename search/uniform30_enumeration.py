@@ -74,7 +74,7 @@ def degrees(profile):
     return result
 
 
-def build(profile, lex=True, saturated_cover=True):
+def build(profile, lex=True, saturated_cover=True, scalar_cover=False):
     from pysat.card import CardEnc, EncType
     from pysat.formula import IDPool
     pool, clauses = IDPool(), []
@@ -112,6 +112,19 @@ def build(profile, lex=True, saturated_cover=True):
                 clause = [h(u, v), h(u, w)]
                 if k != u//10: clause += [e(u, v), e(u, w)]
                 clauses.append(clause)  # Corollary 60: at most one uncovered event.
+    if scalar_cover:
+        # Lemma 81 applies only under the E^2-scalar hypothesis. Keeping this
+        # optional preserves the general uniform formulas and their hashes.
+        for u in range(30):
+            for v in PARTS[u//10]:
+                if u != v: clauses.append([h(u,v)])
+            other = [v for v in range(30) if v//10 != u//10]
+            if sum(ds[u].values()) == 7:
+                for v in other: clauses.append([e(u,v),h(u,v)])
+            else:
+                assert sum(ds[u].values()) == 6
+                for v,w in itertools.combinations(other,2):
+                    clauses.append([e(u,v),h(u,v),e(u,w),h(u,w)])
     # Proposition 39: every same-context pair has a length-three path.
     for part in PARTS:
         for u, v in itertools.combinations(part, 2):
@@ -151,7 +164,7 @@ def build(profile, lex=True, saturated_cover=True):
     return clauses, edge, pool.top
 
 
-def check_structure(profile, edges, lex=True, saturated_cover=False):
+def check_structure(profile, edges, lex=True, saturated_cover=False, scalar_cover=False):
     """Direct graph checks independent of auxiliary SAT variables."""
     ds = degrees(profile)
     adj = [set() for _ in range(30)]
@@ -163,6 +176,10 @@ def check_structure(profile, edges, lex=True, saturated_cover=False):
             missed = [v for v in part if v != u and not adj[u] & adj[v]
                       and (k == u//10 or v not in adj[u])]
             assert len(missed) <= 1
+        if scalar_cover:
+            missed = [v for v in range(30) if v != u and v not in adj[u] and not adj[u]&adj[v]]
+            assert len(missed) <= 1 and all(v//10 != u//10 for v in missed)
+            assert not missed or sum(ds[u].values()) == 6
     sat = {u for u in range(30) if tuple(ds[u].values()) in ((2, 4), (4, 2), (4, 4))}
     if saturated_cover:
         for u in sat:

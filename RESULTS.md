@@ -2085,8 +2085,8 @@ lowers the best value from 2.937 to 2.908.
   * the saturated types (4,4) and (2,4) of Proposition 37 (r_x = 1/2 and 3/4) attain equality.
 
   Their two-step rows are therefore flat. For a (4,4) event, every non-neighbour in another context receives 2-path
-  weight exactly 1/6, and every other event of its context exactly 1/6. These counts are consistent, so they do not
-  yet give a contradiction.
+  weight exactly 1/6, and every other event of its context exactly 1/6. Those counts alone are consistent;
+  Theorem 79 below couples the three context pairs and excludes the (4,4) case by a tree-parity argument.
 
   In each block θ_{k,j} := |⟨t_j|ℓ_{k,j}⟩|² = 4/3 − 3·(squared cosine of the other two lines), where t_j is defined
   below. Since 0 ≤ θ ≤ 1, **every squared cosine lies in [1/9, 4/9]**. Equivalently, every nontrivial singular value
@@ -2159,8 +2159,8 @@ above. It does **not** say that uniform probabilities imply E² scalar, or exclu
 
 **A smaller analytic target.** In the existing 8,854-class necessary degree-profile catalog, removing both
 degree-two types leaves 476 classes. Theorem 77 excludes 66 of these because they contain a cubic pair,
-leaving **410 necessary classes for the E²-scalar subcase**. This counts profiles, not support graphs or
-realizable configurations. Every remaining event has type (3,3), (3,4), (4,3), or (4,4).
+leaving **410 necessary classes at this stage**. Theorem 79 below further reduces this to 55.
+These counts describe profiles, not support graphs or realizable configurations. Every remaining event has type (3,3), (3,4), (4,3), or (4,4).
 
 The next proof target is to couple these remaining zero patterns to Lemma 62's neighbourhood null vectors
 and Proposition 63's simultaneous weighted identities. All neighbourhood submatrices must be singular in
@@ -2171,6 +2171,166 @@ non-scalar and non-aligned dimension-19 configurations open.
 `python search/e2scalar_endpoint.py` checks the exact polynomial factorisation, rational endpoint constants,
 counting contradiction and the 476−66=410 profile reduction. The proof itself is analytic, not a numerical
 search or an enumeration of those 410 families.
+
+**Theorem 79 (no saturated event in the scalar-defect case, 13 Nov).** Under Lemma 78's hypothesis,
+no event has degree type (4,4). Together with Lemma 78 this leaves only **(3,3), (3,4), and (4,3)**.
+This is an analytic exclusion for arbitrary complex weights; its proof does not use Theorem 77's enumeration.
+
+*Proof.* Work in positive-state phases, so every pair overlap matrix has row and column sums one.
+
+1. **A degree-three pair row cannot attain squared norm 1/2.** Lemma 78 gives
+   `Q=(4/9)I+(5/9)pp†−YY† ⪰0`. If such a row attained 1/2, Q would vanish on that row and
+   `(YY†)_aa′=1/18` for all nine other rows. Its three neighbour columns, each of degree at most four,
+   must therefore each have degree four and have disjoint sets of other row-neighbours. Write z_j for
+   the three nonzero row entries. For each neighbour column, its three other entries must all equal
+   `1/(18 conjugate(z_j))`. The column sum gives
+
+       z_j + 1/(6 conjugate(z_j)) = 1,
+       |z_j|² + 1/6 = conjugate(z_j).
+
+   Thus every z_j is real and solves `z²−z+1/6=0`. Three such roots cannot sum to one: if m use the plus
+   root, that would require `2m−3=−√3`. Consequently the squared norm is strictly below 1/2. In particular,
+   **an overlap 2/3 cannot be incident to a degree-three pair row or column**, since its other two entries
+   sum to 1/3 and Cauchy–Schwarz would give squared norm at least `4/9+1/18=1/2`.
+
+2. **There could be at most one (4,4) event globally.** For such an event x, sector equality gives
+   `Fg_x=(4/3)g_x+(√10/6)ψ`, hence `Ew_x=−w_x/6`, where w_x=g_x−ψ/√10.
+   In each scalar-defect two-dimensional block, E has a unique negative eigenline. If x is in context A,
+   its nonzero block components therefore occupy A-lines equal to that eigenline. The B- and C-lines
+   cannot equal it, since their pair squared cosines are at most 4/9. A (4,4) event in a different context
+   would consequently have reduced vector orthogonal to w_x. Its overlap with x would be 1/10, whereas
+   saturation forces any nonzero overlap of x to be 1/4. This is impossible. Two such events in one
+   context are already excluded by Theorem 57's saturation consequences.
+
+3. **A putative x forces a local tree.** Suppose x∈A has neighbourhoods S⊂B and T⊂C, both of size four;
+   put V=B\S and U=C\T, both of size six. The A-special blocks occupied by w_x have squared cosines
+   `(1/6,1/6,4/9)` for A–B, A–C, B–C. Indeed on their A-line, `(A_B+A_C)w_x=w_x/3`; the two-line
+   projection sum then has smaller eigenvalue 1/3, giving B–C cosine 2/3 and the two A cosines squared 1/6.
+   Thus for Y=Y_AB,
+
+       YY† e_x = (1/6)e_x + (1/12)1.
+
+   Since Y_xb=1/4 on S, every a∈A\{x} obeys `Σ_{b∈S}Y_ab=1/3`. Each column b∈S obeys
+   `Σ_{a≠x}Y_ab=3/4`. In the incidence graph between the nine other A-events and S, a connected component
+   with r A-vertices and c S-vertices must therefore satisfy `r/3=3c/4`, or `4r=9c`. The only nonempty
+   possibility within r≤9,c≤4 is (r,c)=(9,4), so this graph is connected. It has at least twelve edges,
+   and at most twelve because each b∈S has at most three neighbours besides x. It is therefore a tree,
+   and **every b∈S has degree four toward A**. By step 2 and Lemma 78, every b∈S has degree three toward C.
+   The same partial-sum argument gives `Σ_{c∈T}Y_AC(a,c)=1/3` for every a≠x.
+
+4. **The third context turns that tree into a parity contradiction.** Saturation of x gives
+   `Σ_{b∈S}Y_BC(b,c)=2/3` for each c∈U (Lemma 76's outside-overlap identity). If c had only one S-neighbour,
+   that edge would have weight 2/3 at a degree-three B–C row b∈S, forbidden by step 1. Hence every c∈U
+   has at least two S-neighbours. There are exactly twelve S–U edges, so **every c∈U has exactly two**.
+
+   Every a≠x has overlap sum 2/3 toward U and hence a neighbour there. Triangle-freeness makes its
+   S-neighbourhood disjoint from that neighbour's two S-neighbours, so a has at most two S-neighbours.
+   The local tree in step 3 therefore has six A-leaves and three A-vertices with two S-neighbours.
+   Suppressing the latter and deleting the leaves gives a tree on the four S-vertices, with three distinct edges.
+
+   For any of those three double-neighbour A-events a, its overlap sum toward V is 2/3. If its total
+   B-degree were three, its sole V-edge would have weight 2/3, forbidden by step 1. Its B-degree is thus
+   four, and its C-degree must be three by step 2. Its T-overlap sum is 1/3; two T-neighbours would leave
+   a sole U-edge of weight 2/3, again impossible. Consequently it has one T-neighbour and **two U-neighbours**.
+   Both U-neighbours must have S-neighbourhood equal to the complementary pair of its two S-neighbours.
+
+   The three distinct edges of the contracted tree have three distinct complementary pairs. Each needs
+   two distinct U-events, accounting for all six U-events. Every S-vertex consequently belongs to an even
+   number of these S-neighbourhoods. Its degree toward U, however, is three. Contradiction. ∎
+
+**Lemma 80 (oriented transfer paths and neighbourhood antichains, 13 Nov).** In the scalar-defect case,
+for every ordered pair of distinct A-events a,a′ there is a path `a–B–C–a′`, in this prescribed context order.
+The cyclic variants hold too. In particular, in every pair support, no vertex neighbourhood is contained in
+another vertex neighbourhood on the same side. Thus both the row and column neighbourhood families are antichains.
+
+*Proof.* Put `M=Y_AB Y_BC Y_CA`. In the aligned block basis M is normal with eigenvalues 1 and τ_j, where
+`Re τ_j=−1/9`. Write `M=H+iK`, with H and K Hermitian. Uniform probabilities give `H=(J−I)/9` and K has
+spectrum {0, Im τ_j}. For a block's squared pair cosines a,b,c,
+
+    a+b+c=7/9,     |τ_j|²=abc≤(7/27)³,
+    ‖K‖² ≤ (7/27)³−1/81 = 100/19683 < 1/81.
+
+If an off-diagonal entry M_aa′ vanished, then `K_aa′=i/9`, contradicting this norm bound. Therefore every
+M_aa′ is nonzero, which requires an actual path in the specified order. If `N_B(a)⊆N_B(a′)`, every term in
+M_aa′ would vanish: triangle-freeness forbids an edge from N_B(a′) to N_C(a′). This proves the antichain
+statement; interchange and cycle contexts for the other versions. The argument permits complex entries and
+cancellation; it bounds K as a Hermitian matrix, not entrywise real or imaginary parts of M. ∎
+
+**Lemma 81 (global covering and reflected events, 13 Nov).** In the scalar-defect case, every two distinct
+events in the same context share a neighbour. Pairs having neither an edge nor a common neighbour form a
+matching between different contexts. Both endpoints of any such pair have degree type (3,3), and every
+incident overlap at either endpoint equals 1/3 in positive-state phases.
+
+*Proof.* Call a distinct pair u,v uncovered if it has neither an edge nor a common neighbour.
+
+1. **Uncovered pairs form a matching.** Lemma 59 gives `⟨g_v,E g_u⟩=−3/20` for an uncovered pair.
+   Since F has largest eigenvalue 5/3 on W and `‖E g_u‖²=1/40`,
+
+       Σ_v |⟨g_v,E g_u⟩|² = ⟨E g_u,F E g_u⟩ ≤ (5/3)(1/40) = 1/24.
+
+   Two uncovered partners would contribute `2(3/20)²=9/200>1/24`, so each vertex has at most one.
+2. **An uncovered pair is an exact reflection, forcing flat edges.** Put R=6E on W; this is a Hermitian
+   involution. With `w_u=g_u−ψ/√10`, we have `‖w_u‖²=‖w_v‖²=9/10` and
+   `⟨w_v,Rw_u⟩=−9/10`. Cauchy equality therefore gives `Rw_u=−w_v`.
+   If z is a neighbour of u, it is not a neighbour of v. Triangle-freeness and Lemma 59 give
+
+       6⟨g_z,E g_u⟩ = 3⟨g_z,g_u⟩−9/10 = −⟨g_z,w_v⟩ = 1/10.
+
+   Thus every overlap incident to u equals 1/3. The row sum into each other context is one, so u has
+   exactly three neighbours there. The same argument applies to v.
+3. **The two endpoints cannot lie in the same context.** Suppose u,v∈A. In every two-dimensional block
+   occupied by w_u, the relation `Rw_u=−w_v` makes the A-line an R-eigenline. If its eigenvalue is ε=±1,
+   then the sum of the other two line projections acts there with eigenvalue `1/2+ε/6`. The squared
+   cosine from A to either other line is consequently `1/4+ε/12`. For the A–B pair Gram matrix
+   `P=Y_AB Y_BA`, this implies, after restoring the common state,
+
+       P e_u = (1/4)e_u − (1/12)e_v + (1/12)1.
+
+   Let S=N_B(u), of size three. Its incident weights are 1/3, and v has no S-neighbours. For each of the
+   eight other A-events a, the displayed identity gives `Σ_{b∈S}Y_AB(a,b)=1/4`. Each S-column has sum
+   2/3 over these eight rows. A connected component with r rows and c columns must satisfy
+   `r/4=2c/3`, or `3r=8c`. Within r≤8,c≤3, the only nonempty possibility is (8,3).
+   This incidence graph is therefore connected and needs at least ten edges. But each S-column has
+   at most three neighbours besides u, giving at most nine edges. Contradiction. ∎
+
+Thus the support graph's square is the complete graph on thirty vertices minus a possible cross-context
+matching. A degree-seven event has no uncovered partner. This is stronger than applying Corollary 60
+separately to the three contexts: it uses the common frame operator and the scalar defect to couple them.
+As a regression check, the same-context obstruction rejects all 275 saved theta-certified supports in the
+cubic-pair archive under the scalar hypothesis. Those supports were already excluded; this is a check of
+the new analytic screen, not an additional claim about the unrestricted uniform problem.
+
+**The remaining scalar target now has 55 profiles.** Theorem 79 removes all saturated degree types. Write
+`t_AB,t_AC,t_BC` for the numbers of degree-four vertices on either side of each pair; equality of edge totals
+makes the two sides agree. The pair edge counts are `30+t_AB`, `30+t_AC`, `30+t_BC`. At each context the two
+sets of degree-four vertices are disjoint, so every pairwise sum of the t's is at most ten. Theorem 77 makes
+each t positive. Up to context permutation this is exactly
+
+    1 ≤ t₁ ≤ t₂ ≤ t₃,     t₂+t₃ ≤ 10,
+
+which has **55** solutions. All three pair supports are now irregular, with between 31 and 39 edges.
+This sharpens the earlier 410-profile reduction; it is not an enumeration of support graphs. The full
+scalar-defect problem remains open. The new target is to impose Lemmas 80–81 and the simultaneous weighted
+transfer identities on these 55 profiles, rather than searching the already excluded saturated cases.
+
+`python search/e2scalar_support.py` checks the endpoint arithmetic, local component balance, all sixteen
+labelled contracted trees as a parity sanity check, the exact transfer norm bound, and the 55 profiles by two
+independent descriptions. It also checks Lemma 81’s frame budget and component balance;
+`--check-archive` replays its support screen on the 275 archived supports. These analytic proofs do not rely
+on a bounded numerical search.
+
+**Bounded feasibility probes.** `search/e2scalar_support_pilot.py` encodes a selected one of the 55 profiles
+with triangle-freeness, the earlier necessary support constraints, and Lemma 80's directed paths. Three
+30-second probes, at edge-excess triples (1,1,1), (3,3,3) and (5,5,5), all returned **UNKNOWN**: neither a
+support model nor a refutation was found within the budget. The summaries and reconstructed CNF hashes
+are in `search/e2scalar_support_pilot_results/`. These runs add no exclusions and do not test the full complex
+weighted identities. Reproduce one with
+`python search/e2scalar_support_pilot.py 1,1,1 /tmp/scalar-111 --seconds 30`.
+
+A second round added Lemma 81's stronger covering constraints with `--scalar-cover` and used
+60 seconds per profile; all three runs again returned UNKNOWN. Both rounds are archived explicitly as
+inconclusive. These time limits are checked between bounded solver calls, so a call can slightly overrun
+its nominal wall-time budget.
 
 ### 2.6 Which symmetries can a 30-event GHZ graph have? (new, 5 Nov)
 
