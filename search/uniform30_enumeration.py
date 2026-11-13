@@ -254,11 +254,11 @@ def run_case(args):
             records.append(record); clauses.append(clause); solver.add_clause(clause)
         if exhausted:
             proof = solver.get_proof()
-            (folder/'unsat.drat.gz').write_bytes(gzip.compress(('\n'.join(proof)+'\n').encode(), mtime=0))
-        with gzip.open(folder/'formula.cnf.gz', 'wt') as stream:
+            (folder/'unsat.drat.gz').write_bytes(gzip.compress(('\n'.join(proof)+'\n').encode(), compresslevel=1, mtime=0))
+        with gzip.open(folder/'formula.cnf.gz', 'wt', compresslevel=1) as stream:
             stream.write(f'p cnf {variables} {len(clauses)}\n')
             for clause in clauses: stream.write(' '.join(map(str, clause))+' 0\n')
-        (folder/'cuts.json.gz').write_bytes(gzip.compress(json.dumps(records, separators=(',', ':')).encode(), mtime=0))
+        (folder/'cuts.json.gz').write_bytes(gzip.compress(json.dumps(records, separators=(',', ':')).encode(), compresslevel=1, mtime=0))
         summary = {'case': args.case, 'profile': profile, 'scope': 'uniform probabilities, dimension 19; arbitrary complex overlaps',
                    'seconds_budget': args.seconds, 'elapsed_seconds': time.monotonic()-started,
                    'variables': variables, 'initial_clauses': initial_count, 'final_clauses': len(clauses),

@@ -80,8 +80,10 @@ def verify(folder, drat, regenerate=False):
             proof = gzip.decompress(proof_file.read_bytes())
         else:
             require(regenerate, 'proof omitted; use --regenerate')
-            from pysat.solvers import Cadical153
-            with Cadical153(bootstrap_with=clauses, with_proof=True) as solver:
+            from pysat.solvers import Solver
+            engine = summary.get('solver', 'cadical153')
+            require(engine in ('cadical153', 'glucose42'), 'unknown solver')
+            with Solver(name=engine, bootstrap_with=clauses, with_proof=True) as solver:
                 require(solver.solve() is False, 'reconstructed formula is not UNSAT')
                 proof = ('\n'.join(solver.get_proof())+'\n').encode()
         with tempfile.TemporaryDirectory(prefix='uniform30-verify-') as tmp:

@@ -117,7 +117,7 @@ def validate(edges, saturated_cover=False):
 
 
 def run(args):
-    from pysat.solvers import Cadical153
+    from pysat.solvers import Glucose42
     from event30_c5_phases import NumericalWorker, factor_certificate
     from overnight30_fast_dual import verify_certificate
     from uniform30_enumeration import structural_cut
@@ -128,7 +128,7 @@ def run(args):
     started = time.monotonic()
     rr, clauses, variables = build(ab)
     initial = len(clauses)
-    solver = Cadical153(bootstrap_with=clauses, with_proof=True)
+    solver = Glucose42(bootstrap_with=clauses, with_proof=True)
     worker = NumericalWorker(); counts = Counter(); records = []; exhausted = False; pending = []
     try:
         while time.monotonic()-started < args.seconds:
@@ -168,15 +168,15 @@ def run(args):
             clauses.append(clause); solver.add_clause(clause); records.append(record)
         if exhausted:
             proof = solver.get_proof()
-            (folder/'unsat.drat.gz').write_bytes(gzip.compress(('\n'.join(proof)+'\n').encode(), mtime=0))
-        with gzip.open(folder/'formula.cnf.gz','wt') as stream:
+            (folder/'unsat.drat.gz').write_bytes(gzip.compress(('\n'.join(proof)+'\n').encode(), compresslevel=1, mtime=0))
+        with gzip.open(folder/'formula.cnf.gz','wt',compresslevel=1) as stream:
             stream.write(f'p cnf {variables} {len(clauses)}\n')
             for clause in clauses: stream.write(' '.join(map(str,clause))+' 0\n')
-        (folder/'cuts.json.gz').write_bytes(gzip.compress(json.dumps(records,separators=(',',':')).encode(),mtime=0))
+        (folder/'cuts.json.gz').write_bytes(gzip.compress(json.dumps(records,separators=(',',':')).encode(),compresslevel=1,mtime=0))
         summary = {'scope':'all uniform d=19 completions of this fixed cubic A-B support',
                    'ab_edges':ab,'rectangles':len(rr),'variables':variables,'initial_clauses':initial,
                    'final_clauses':len(clauses),'counts':dict(counts),'seconds_budget':args.seconds,
-                   'saturated_cover':True,
+                   'saturated_cover':True,'solver':'glucose42',
                    'elapsed_seconds':time.monotonic()-started,'solver_unsat':exhausted,
                    'independent_unsat_verified':False,'pending':pending,
                    'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
