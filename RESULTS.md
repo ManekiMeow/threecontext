@@ -2332,6 +2332,50 @@ A second round added Lemma 81's stronger covering constraints with `--scalar-cov
 inconclusive. These time limits are checked between bounded solver calls, so a call can slightly overrun
 its nominal wall-time budget.
 
+**Lemma 82 (scalar case: projectors linear in Y and Y², 15 Nov).** In the scalar-defect case put Z = Y². The
+orthogonal projections onto the eigenspaces of Y for the eigenvalues −1, 1/3 and 2/3 (ranks 11, 9, 9) are
+
+    P₋₁  = (9/20)(Z − Y) + I/10 − J/30,
+    P₁/₃ = (3/2)I + (3/10)J − (3/4)Y − (9/4)Z,
+    P₂/₃ = (6/5)Y + (9/5)Z − (3/5)I − (3/10)J.
+
+P₋₁ projects onto the 11-dimensional space of linear relations among the event vectors. Write ρ_x = Σ_y |Y_xy|²
+for the row norm of event x. Then:
+* (a) **ρ_x ∈ [1/2, 4/5]** for every event, because the projector diagonals lie in [0, 1].
+* (b) **Σ_y |Z_xy|² = (7/9)ρ_x + 4/9** for every event x. This is the diagonal of Y⁴ = (7/9)Y² + (2/9)(2J − Y).
+  * The row of Z vanishes on the neighbours of x. Its sums are 1 over the non-neighbours in each other context and
+    2 − ρ_x over the rest of x's own context.
+  * Cauchy–Schwarz then gives ρ_x ≤ 0.763 for a (3,3) event and ρ_x ≤ 0.705 for a (3,4) event. The lower bounds
+    are 2/3 and 7/12.
+* (c) With flat weights (every overlap 1/3 on three neighbours), (b) is exactly Proposition 37's gap: the 2-path
+  counts force Σ|Z_xy|² ≥ 44/81 against the required 42/81.
+  * Weighted rows can close this gap, but only by deviating from flat. The total squared deviation is exactly
+    Σ_{x,k} Σ_{y ∈ N_k(x)} |Y_xy − 1/d_k(x)|² = T/6, where T = t_AB + t_AC + t_BC ≤ 15.
+  * So every scalar realization is close to flat, and the obstruction is quantitative rather than integral.
+* (d) **Real realizations:** Y_AB⁻¹ = J − 9·Y_BC·Y_CA. Hence (Y_AB⁻¹)_ba = 1 on every A–B edge and on every pair
+  with no path b–C–a. In the complex case the correction is controlled by the imaginary parts of the triple products,
+  as in Lemma 80.
+
+*Proof.* Y1 = 2·1, and Y has the eigenvalues 2/3, 1/3, −1 on 1^⊥ (Lemma 78). The displayed matrices take the
+value 1 on their own eigenvalue and 0 on the other three, including y = 2 on 1, where J contributes 30. For (d),
+every aligned block has triple product −1/9, so 1/s_j = −9 t_j r_j. ∎
+
+`python search/e2scalar_projectors.py` checks the projector values exactly, the windows in (a)–(b) and the identity
+in (d) on random aligned data.
+
+**Computational status (15 Nov, bounded; no exclusions).**
+* *Whole-graph SAT.* The branch's encoding with Lemmas 80–81 found neither a model nor a refutation in 30 minutes
+  per profile on (1,1,1), (3,3,3) and (1,4,5) (CaDiCaL).
+* *Pair catalogue.* The rectangle method of Theorem 77 would fix the A–B support. But genbg counts 122,443,
+  3,319,312, 33,805,296 and 156,556,459 bipartite 10+10 graphs with degrees 3–4 and 30 + t edges for t = 1, 2, 3, 4,
+  before twin and antichain filtering. That is out of reach as stated.
+* *Lifted SDP.* A per-support test using Z ⪰ Y², the projectors of Lemma 82 as linear matrix inequalities and (b)
+  in convex form is implemented (`search/e2scalar_lifted_sdp.py`). It cannot be evaluated meaningfully until
+  candidate supports exist, because every 30-event support found so far already fails the plain theta test.
+
+Closing the scalar case therefore needs one of two things. Either a quantitative version of (c), showing that a
+deviation of total T/6 cannot close the 2-path gap at every vertex at once, or a much smaller support catalogue.
+
 ### 2.6 Which symmetries can a 30-event GHZ graph have? (new, 5 Nov)
 
 Dimension 19 forces exactly 30 events in contexts (10,10,10) (Theorem 31). Every statement in this section is about
