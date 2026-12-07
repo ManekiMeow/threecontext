@@ -7,9 +7,9 @@ they use. Statement numbers are global and were kept from earlier versions.
 | file | topic | statements | condensed in |
 |---|---|---|---|
 | [01-basic-bounds](01-basic-bounds.md) | Basic bounds: trace identity, per-event identity, nine-event contexts, rigid events | Theorems 1, 2, 5, 21; Lemma 3; Corollaries 6, 22 | RESULTS.md §1.2 and §2.1 |
-| [02-projection-bound](02-projection-bound.md) | The three-projection bound, 31 events in dimension 19, extremal realizations | Lemma 29; Corollary 30; Theorem 31; Propositions 83, 88; Theorem 84; Corollary 85; Lemmas 89–92 | RESULTS.md §1.2 |
+| [02-projection-bound](02-projection-bound.md) | The three-projection bound, 31 events in dimension 19, extremal realizations | Lemma 29; Corollary 30; Theorem 31; Propositions 83, 88; Theorem 84; Corollary 85; Lemmas 89–92; Theorem 93; Corollaries 94–95 | RESULTS.md §1.2 |
 | [03-dimension-19](03-dimension-19.md) | Geometry of dimension 19: shapes, the tail, isoclinic pairs | Corollary 32; Lemma 33; Proposition 34; Theorems 35, 36, 55, 58 | RESULTS.md §2.1 and §2.2 |
-| [04-support-structure](04-support-structure.md) | Support obstructions on thirty events | Proposition 39; Corollaries 40, 57b; Theorems 43, 44, 45, 52, 53, 56 | RESULTS.md §2.3 |
+| [04-support-structure](04-support-structure.md) | Support obstructions on 30–32 events | Propositions 39, 96; Corollaries 40, 57b; Theorems 43, 44, 45, 52, 53, 56 | RESULTS.md §2.3 |
 | [05-uniform-probabilities](05-uniform-probabilities.md) | Uniform probabilities | Proposition 37; Theorems 57, 77; Corollaries 57a, 77a; Lemma 76 | RESULTS.md §2.4 |
 | [06-near-rigidity](06-near-rigidity.md) | Near-rigidity budgets | Lemma 59; Corollary 60; Remark 61 | RESULTS.md §2.1 and §2.2 |
 | [07-transfer-aligned](07-transfer-aligned.md) | Transfer matrices, aligned triples and covariant configurations | Lemma 62; Propositions 63, 64 | RESULTS.md §2.2 |

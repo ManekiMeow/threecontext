@@ -4,7 +4,7 @@ Full proofs for [RESULTS.md](../RESULTS.md) §2.3. Statement numbers are global 
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Proposition 39; Corollaries 40, 57b; Theorems 43, 44, 45, 52, 53, 56.
+**Statements:** Propositions 39, 96; Corollaries 40, 57b; Theorems 43, 44, 45, 52, 53, 56.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -39,6 +39,33 @@ fixed: invariance would then give an original triangle. Hence all three blocks b
 nonempty. Each invariant block is a matching or K₂,₂. A K₂,₂ block, together with the other two nonempty blocks,
 would contain a triangle. All three blocks are therefore matchings; their union is a six-cycle or two triangles,
 and triangle-freeness leaves only the six-cycle. ∎
+
+**Proposition 96 (context contractions below 33 events).** In a positive-event realization with
+30–32 events, fix a context X. On X form a graph D joining distinct x,x′ when a length-three path
+x–y–z–x′ exists, with internal vertices in the other two contexts in either order. Then χ(D) ≥ 10,
+in every realization dimension. Consequently:
+
+* On a ten-event context every pair is joined in D, including in the unequal sub-33 partitions.
+* On an eleven-event context the missing edges of D form a subgraph of a star. In particular
+  two disjoint missing pairs or a missing triangle exclude the support.
+* On a twelve-event context a matching of three missing pairs, a missing four-clique, or a
+  missing triangle disjoint from a missing pair excludes the support. These three tests together
+  characterize χ(D) ≤ 9 on twelve vertices.
+
+*Proof.* Suppose X can be partitioned into at most nine independent sets of D. Since |X| ≥ 10,
+split classes until there are exactly nine. Merge each class by summing its state-weighted vectors
+as in Proposition 39. The squared norm of each sum is the sum of its members' positive
+probabilities. The normalized sums are mutually orthogonal and their span contains ψ.
+Any triangle in the quotient would use a Y–Z edge and two X-members of the same class,
+giving a forbidden path or an original triangle. The actual merged support is a subgraph of
+this quotient. A nine-event context therefore has a GHZ realization with the original other
+two context sizes. Theorem 5 requires both to be at least twelve, impossible with |X| ≥ 10
+and at most 32 original events.
+
+For eleven vertices, two disjoint missing pairs or a missing triangle save two colours.
+A pairwise intersecting family of edges with no triangle lies in a star. For twelve vertices,
+a partition into nine classes saves three colours, with non-singleton class sizes 4, 3+2,
+or 2+2+2. Each class must be a clique of missing edges. ∎
 
 **Corollary 40 (orbit-counting obstruction, strengthened at 22:00).** Let K be a group of automorphisms preserving
 each context of a thirty-event GHZ graph. If K has r orbits on context A, then it fixes at most **2ʳ−2** vertices

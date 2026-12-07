@@ -116,6 +116,10 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
   * Events with a common neighbourhood: at most 1 + dim Q_X of them (Lemma 91).
   * The trine Gram blocks M_XY satisfy M_AB M_BC = M_AC and M_XY M_XY* = I − P_X (Lemma 92). This is the complete
     system for the open (11,11,11) case.
+  * **Theorem 93 and Corollaries 94–95.** In a positive (11,11,11) realization in dimension 20, every context pair
+    has connected support. In each context at most one pair of events can have identical neighbourhoods toward either
+    other context. Over the reals, every context pair needs a negative overlap in positive-state phases, and at least
+    two contexts must contain a probability below 1/12. In particular the real flat case is impossible.
   * **Numerical evidence against (11,11,11).** A normal-form search with the binary edge condition (each cross Gram
     entry is 0 or exactly 3√(c_x c_y) + sector term) finds H33 in 16 of 80 starts and the d = 21 blow-ups in 4 of 40,
     but nothing in 125 starts for (11,11,11) (`search/extremal_binary.py`).
@@ -259,6 +263,9 @@ rank 9.
 
 Proofs: [04-support-structure](exclusions/04-support-structure.md).
 
+* **Proposition 96 (30–32 events, any dimension).** Within any context, join pairs linked by a three-step path
+  through the other contexts. This graph needs at least ten colours. In particular, on eleven events all missing
+  pairs must lie in a star. On twelve events three disjoint missing pairs already exclude the support.
 * **Proposition 39 (contraction).** Any two events of one context are joined by a path through the other two
   contexts. Neighbourhood maps are injective, context-preserving automorphisms act faithfully, and an involution
   moving one pair per context induces a 6-cycle. *Idea:* identifying vertices would give a GHZ graph with fewer than

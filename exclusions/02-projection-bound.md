@@ -5,7 +5,7 @@ Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESU
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
 **Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85; Proposition 88;
-Lemmas 89–92.
+Lemmas 89–92; Theorem 93; Corollaries 94–95.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -268,11 +268,76 @@ coefficients: given E, s and R satisfying it, the trine coordinates, and hence t
 regularly on each context would be a tri-Cayley graph over Z_11. The complete scan of §3.1 (all connection sets,
 q ≤ 12) found none in any dimension.
 
+**Theorem 93 (connected pair supports in the balanced equality case).** In a positive-probability
+(11,11,11) realization in dimension 20, the actual non-orthogonality graph between each pair of
+contexts is connected. The statement holds for complex event vectors.
+
+*Proof.* Suppose the X–Y pair is disconnected. For a component D, the partial expansions of ψ on its
+two sides give the same vector v_D (Theorem 43). These vectors are orthogonal, have positive squared
+norms m_D summing to one, and lie in the two-dimensional intersection of the spans. Thus there are
+exactly two components. Their normalized vectors form an orthonormal basis of the intersection.
+Write m for the mass of one component and s_i = √c_i, in positive-state phases. Between opposite
+sides of this component the intersection projector has entries s_i s_j/m. Subtracting the state
+projector gives the shared sector projector. Proposition 83's edge formula therefore makes the
+component cross Gram matrix G equal to L s_i s_j on its support, with L = 2 + 1/m. The state
+expansions give neighbour mass 1/L for every vertex on either side.
+
+By Proposition 83 the whole pair matrix has singular values 1 twice, 1/2 eight times and 0 once.
+Each component has one unit singular direction, its normalized state vector. Its squared Frobenius
+norm is L² times the sum of c_i c_j over edges, hence Lm = 1 + 2m. Thus its multiplicity k of
+singular value 1/2 is 8m. The two positive integers k sum to eight.
+
+Call a side full if its size is the component rank k+1. On a full side the diagonal of the pair
+Gram product is both L c_i (by neighbour mass) and 1/4 + 3c_i/(4m) (by the singular values).
+Hence every vertex there has mass m/(k+1), and the opposite vertices have integer degree
+4(k+1)/(k+4) = 4 − 12/(k+4). For 1 ≤ k ≤ 7 this forces k = 2.
+Each side of the entire pair has nullity one. If its two null directions (left and right) belonged
+to different components, both components would have a full side, giving k+k′ = 4. Thus both null
+directions lie in the same component. The other component has two full sides, k = 2, and is a
+connected 2-regular graph on 3+3 vertices, a six-cycle. Its mass is 1/4 and each vertex has mass 1/12.
+
+Let v denote its partial state. Since v − ψ/4 belongs to the X–Y sector, which is orthogonal to
+the third context Z, we have ⟨z|v⟩ = s_z/4 for every z. Thus z has a neighbour on each side of the
+six-cycle. The cycle is a complete bipartite graph minus a perfect matching. Triangle-freeness
+forces z to see precisely one missing matched pair. This partitions Z into three groups. For the
+X-vertex i of such a pair, the expansion of v on X gives ⟨z|i⟩ = s_z/(4s_i) in its group and zero
+outside. Expanding ψ on Z then gives group mass 4c_i = 1/3. Each group needs at least three events
+because c_z ≤ 1/9. As |Z| = 11, at least one group has just three, all saturated. By Theorem 21
+three saturated events require at least twelve events in each other context. This contradiction
+proves connectivity. ∎
+
+**Corollary 94 (negative overlaps and small probabilities for real realizations).** In the setting
+of Theorem 93, each pair whose cross Gram matrix is real in positive-state phases has a strictly
+negative overlap. On some edge ij of that pair,
+
+    (1/c_i − 9)(1/c_j − 9) > 9.
+
+In particular, a real realization needs a probability strictly below 1/12 in at least two contexts.
+This excludes the real flat distribution 1/11 and, more generally, two contexts both bounded below
+by 1/12 in a real realization.
+
+*Proof.* If the pair matrix G were nonnegative, the connected support would make GGᵀ irreducible:
+its positive entries connect same-side vertices at distance two. Its largest eigenvalue 1 would
+be simple by Perron–Frobenius, whereas the intersection gives multiplicity two. On a negative edge
+Proposition 83 requires the shared sector term to have magnitude strictly greater than 3s_i s_j.
+Its magnitude is at most √((1−9c_i)(1−9c_j)) by the sector norm identity. Squaring proves the
+bound. Every real context pair must consequently touch a context with an event below 1/12. ∎
+
+**Corollary 95 (at most one repeated neighbourhood pair per context).** Under Theorem 93's
+hypotheses, fix X. Among unordered pairs of X-events, at most one pair has identical neighbourhoods
+in Y or identical neighbourhoods in Z, counting a pair only once if both properties hold.
+
+*Proof.* Each pair supplies a nonzero state-orthogonal vector supported exactly on its two events
+in X-coordinates. Lemma 91 puts this vector in the two-dimensional sum of the sectors of X.
+Two distinct pairs give linearly independent vectors by their distinct supports, even if the
+equalities occur toward different contexts. They would span both sectors using at most four
+X-coordinates. The other seven or more X-events would have zero sector projection, hence
+probability 1/9. This contradicts Theorem 21. ∎
+
 **What this leaves.**
 * d = 20, 33 events: the (11, 11, 11) case. Every pair of contexts then shares a two-dimensional subspace
-  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Lemma 90 gives at least two deficient
-  events per context, Lemma 91 at most three events with a common neighbourhood, and Lemma 92 is the full system to
-  be solved. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
+  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Theorem 93 requires connected pair supports, and Corollaries 94–95 constrain signs,
+  probabilities and repeated neighbourhoods. Lemma 92 gives the remaining weighted system. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
   is not a blow-up of anything, since that would be a realization with 31 positive-probability events in dimension
   19, excluded by Theorem 31. So it would be a
   genuinely new extremal graph.
