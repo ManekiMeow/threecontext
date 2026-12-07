@@ -1,0 +1,38 @@
+{
+  "fourier_controls": {
+    "dft_audits": 20,
+    "independent_full_sdp_comparisons": 5,
+    "maximum_theta_difference": 5.105574407693325e-08,
+    "noninvariant_support_rejected": true,
+    "relabeling_invariance": true
+  },
+  "exact_interval_controls": [
+    "constant rectangle F(1/5,2/5)=1/10",
+    "rectangle [4/9,5/9]^2 maximum 2/27",
+    "context upper equality 1/5 is not itself excluded",
+    "all-one quotient excluded in first round"
+  ],
+  "independent_proof_controls": {
+    "valid_dual_and_merge_replayed": true,
+    "rejected_tampers": [
+      "diagonal",
+      "factor",
+      "residual_shift",
+      "stated_upper",
+      "edge_binding",
+      "integer_overflow"
+    ]
+  },
+  "discovery_environment": {
+    "python": "3.12",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "numpy": "2.3.5"
+  },
+  "verification_environment": "C++17 and Python standard library plus NumPy; no SDP solver required",
+  "theta_three_control": {
+    "graph": "ten disjoint triangles (SDP control, not a GHZ support)",
+    "theta_numeric": 3.000000035105681,
+    "false_exact_exclusion": false
+  }
+}

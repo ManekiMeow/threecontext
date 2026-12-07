@@ -1,0 +1,44 @@
+{
+  "excess_triple": [
+    3,
+    3,
+    3
+  ],
+  "profile_index": 8022,
+  "profile": [
+    [
+      0,
+      4,
+      3,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      3,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      3,
+      0,
+      3,
+      0
+    ]
+  ],
+  "variables": 18204,
+  "clauses": 67627,
+  "seconds_budget": 60.0,
+  "cnf_sha256": "7dc846ebe16545211d8c42690fb492023cc0f9f4cdea79857cee425e06ef5592",
+  "solver": "glucose42",
+  "scalar_cover": true,
+  "independent_unsat_verified": false,
+  "sat_status": null,
+  "elapsed_seconds": 61.38720836799985,
+  "solver_calls": 61
+}

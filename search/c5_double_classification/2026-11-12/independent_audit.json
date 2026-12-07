@@ -1,0 +1,9 @@
+{
+  "independent_labelled_set_equal": true,
+  "pair_blocks": 425,
+  "classes": 62891,
+  "after_degree": 19238416,
+  "after_regular": 19028784,
+  "after_sumset": 2993600,
+  "after_quotient_triangle": 2947616
+}

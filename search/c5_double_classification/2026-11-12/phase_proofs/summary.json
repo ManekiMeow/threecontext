@@ -1,0 +1,44 @@
+{
+  "certified": 31084,
+  "total": 31084,
+  "complete": true,
+  "proof_counts": {
+    "merge": 10192,
+    "dual": 20892
+  },
+  "best_numeric": {
+    "index": 27907,
+    "key": "112213122221",
+    "masks": [
+      1,
+      1,
+      12,
+      18,
+      1,
+      14,
+      1,
+      17,
+      18,
+      12,
+      3,
+      1
+    ],
+    "theta_numeric": 2.8998905864574893
+  },
+  "ranges": [
+    [
+      0,
+      10500
+    ],
+    [
+      10500,
+      21000
+    ],
+    [
+      21000,
+      31084
+    ]
+  ],
+  "pending_attempts": [],
+  "best_numeric_scope": "Retained reduced-solver primal scores only; full-dual fallbacks do not record a primal score."
+}

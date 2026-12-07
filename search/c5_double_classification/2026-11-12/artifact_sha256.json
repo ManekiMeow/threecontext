@@ -1,0 +1,17 @@
+{
+  "README.md": "be420fca18d3dbd91bdef4b087ea8df6af13b7e5b8f507704e0dcefdda7e35bb",
+  "census.json": "6842cebe090920492339456c39c6b49acd6c3842a9b9d81eafe36ceb9071a7dd",
+  "controls.json": "e5e5e9800ab16bea0fcc471edf3c0da16479bb35b00b48a7f9ac6fb222699a61",
+  "counts.json": "ee4cc0e7c7ab363232b74f1dd7820d18297102349e55e5429eaefb7af28b8e39",
+  "independent_audit.json": "b5ec59056fd015f2159ddb7b86bfa7f03a5af91c4591d6a5b9136cff1e562d9c",
+  "phase_counts.jsonl": "a99c3d6cc9e2aefdf6187a6bb31434641493e0297a82369ba57ca608872a7183",
+  "phase_proofs/proofs/00.jsonl.gz": "8c382f6292c80c2ea6b65aeee1b45896839656dee851749b9fcc2a5443f17b50",
+  "phase_proofs/proofs/01.jsonl.gz": "c71f849befc7385b6bb264b96be4b15bdab5a06c6cdd5c4f03624fe02acc27cb",
+  "phase_proofs/proofs/02.jsonl.gz": "0ce5f4f9abaeff41bd7d847235b7d4897a9fa959d82e043120712ee017a0a203",
+  "phase_proofs/summary.json": "134b7397e49ca911510f49fcefdbbbbe33d3e89b1684faccaee865f5d66e8cb5",
+  "phase_representatives.json.gz": "61e366ba3459877d15d8d02c454d3c8a31f740fe922514bdaad88be70eb3a640",
+  "quotients.txt.gz": "0dca082fc095926d3e6ab80b6a8b324d598663b84df20ee0d17e6ffda5937dda",
+  "refinement.json.gz": "6e5a669b77754cfc587ae6b4135f50b0e0bcd199fef60d68457b286561721f89",
+  "verification.json": "d00d181122cceaeab70868756ada7d29a1b7d16b95e7f021ba1ddccbd6bdb038",
+  "verification.log": "8312dd10540f15514092432675841b3dc259168156bfbe37cc1149b18ebc1b2b"
+}

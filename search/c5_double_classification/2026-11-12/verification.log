@@ -1,0 +1,67 @@
+Rebuilding the complete quotient census
+{
+  "independent_labelled_set_equal": true,
+  "pair_blocks": 425,
+  "classes": 62891,
+  "after_degree": 19238416,
+  "after_regular": 19028784,
+  "after_sumset": 2993600,
+  "after_quotient_triangle": 2947616
+}
+Replaying exact quotient exclusions
+{"audited": 10000, "unresolved": 0}
+{"audited": 20000, "unresolved": 0}
+{"audited": 30000, "unresolved": 0}
+{"audited": 40000, "unresolved": 0}
+{"audited": 50000, "unresolved": 0}
+{"audited": 60000, "unresolved": 146}
+{
+  "scope": "complete necessary block-count census; cyclic shifts and realizability unresolved",
+  "counts": {
+    "pair_blocks": 425,
+    "after_degree": 19238416,
+    "after_regular": 19028784,
+    "after_sumset": 2993600,
+    "after_quotient_triangle": 2947616,
+    "classes": 62891
+  },
+  "input_sha256": "419e79985372f1936e6edd37cd2f453019703a037ce8cbc0c58eca39aabc9a9e",
+  "labelled_orbit_sum": 2947616,
+  "probability_rounds": 10,
+  "probability_excluded": 62198,
+  "excluded_by_round": {
+    "1": 61506,
+    "2": 580,
+    "3": 92,
+    "4": 16,
+    "5": 2,
+    "6": 2
+  },
+  "unresolved_count": 693
+}
+{"verified_quotient_proofs": 181, "unresolved": 512}
+Rebuilding complete phase coverage in C++ and Python
+{"quotients": 50, "representatives": 1198}
+{"quotients": 100, "representatives": 1970}
+{"quotients": 150, "representatives": 5288}
+{"quotients": 200, "representatives": 7199}
+{"quotients": 250, "representatives": 8842}
+{"quotients": 300, "representatives": 9539}
+{"quotients": 350, "representatives": 10765}
+{"quotients": 400, "representatives": 22374}
+{"quotients": 450, "representatives": 26354}
+{"quotients": 500, "representatives": 30999}
+{"quotients": 512, "representatives": 31084, "all_cpp_counts_match": true}
+Replaying all graph-bound certificates with both verifiers
+{"verified": 31084, "complete": true, "worst_exact_upper": "598932314483/200000000000"}
+{
+  "independently_verified": 31084,
+  "total": 31084,
+  "complete": true,
+  "proof_counts": {
+    "merge": 10192,
+    "dual": 20892
+  },
+  "largest_dual_upper": "598932314483/200000000000"
+}
+All coverage stages and exact certificates verified.

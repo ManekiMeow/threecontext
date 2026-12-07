@@ -1,0 +1,6189 @@
+{
+  "format": "uniform30-cubic-exclusion-v1",
+  "catalog_count": 1165,
+  "catalog_sha256": "30d64519291628d4e5fe05590fc41c78cfef2a1344c3acca7409c625985ae195",
+  "generator": "nauty 2.8.8: genbg -d3 -D3 10 10",
+  "drat_checker": "marijnheule/drat-trim 2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "scope": "uniform thirty-event realizations with a cubic actual pair support; all dimensions; arbitrary complex weights",
+  "counts": {
+    "twins": 494,
+    "unsat": 671,
+    "cuts": 283,
+    "theta_dual": 275,
+    "uniform_independent11": 8
+  },
+  "largest_exact_theta_bound": "716514154733/250000000000",
+  "largest_bound_case": 407,
+  "connected_batch_elapsed_seconds": 1678.5428848029997,
+  "connected_batch_workers": 3,
+  "fresh_case_budget_seconds": 60,
+  "connected_case_count": 667,
+  "disconnected_case_count": 4,
+  "dimension19_cut_retry_old_indices": [
+    390
+  ],
+  "profiles_with_cubic_pair": 154,
+  "remaining_degree_profile_classes": 8700,
+  "next_pair_count": {
+    "degrees": "three or four, 31 edges, connected, parts distinguished",
+    "count": 122190
+  },
+  "records": {
+    "0": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "1": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "2": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "3": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "4": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "5": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "6": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "7": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "8": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "9": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "10": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "11": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "12": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "13": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "14": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        11
+      ]
+    },
+    "15": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "16": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "17": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "18": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "19": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "20": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "21": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "22": {
+      "kind": "unsat",
+      "folder": "cases/0022"
+    },
+    "23": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "24": {
+      "kind": "unsat",
+      "folder": "cases/0024"
+    },
+    "25": {
+      "kind": "unsat",
+      "folder": "cases/0025"
+    },
+    "26": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "27": {
+      "kind": "unsat",
+      "folder": "cases/0027"
+    },
+    "28": {
+      "kind": "unsat",
+      "folder": "cases/0028"
+    },
+    "29": {
+      "kind": "unsat",
+      "folder": "cases/0029"
+    },
+    "30": {
+      "kind": "unsat",
+      "folder": "cases/0030"
+    },
+    "31": {
+      "kind": "unsat",
+      "folder": "cases/0031"
+    },
+    "32": {
+      "kind": "unsat",
+      "folder": "cases/0032"
+    },
+    "33": {
+      "kind": "unsat",
+      "folder": "cases/0033"
+    },
+    "34": {
+      "kind": "unsat",
+      "folder": "cases/0034"
+    },
+    "35": {
+      "kind": "unsat",
+      "folder": "cases/0035"
+    },
+    "36": {
+      "kind": "unsat",
+      "folder": "cases/0036"
+    },
+    "37": {
+      "kind": "unsat",
+      "folder": "cases/0037"
+    },
+    "38": {
+      "kind": "unsat",
+      "folder": "cases/0038"
+    },
+    "39": {
+      "kind": "unsat",
+      "folder": "cases/0039"
+    },
+    "40": {
+      "kind": "unsat",
+      "folder": "cases/0040"
+    },
+    "41": {
+      "kind": "unsat",
+      "folder": "cases/0041"
+    },
+    "42": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "43": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "44": {
+      "kind": "unsat",
+      "folder": "cases/0044"
+    },
+    "45": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "46": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "47": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "48": {
+      "kind": "unsat",
+      "folder": "cases/0048"
+    },
+    "49": {
+      "kind": "unsat",
+      "folder": "cases/0049"
+    },
+    "50": {
+      "kind": "unsat",
+      "folder": "cases/0050"
+    },
+    "51": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "52": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "53": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "54": {
+      "kind": "unsat",
+      "folder": "cases/0054"
+    },
+    "55": {
+      "kind": "unsat",
+      "folder": "cases/0055"
+    },
+    "56": {
+      "kind": "unsat",
+      "folder": "cases/0056"
+    },
+    "57": {
+      "kind": "unsat",
+      "folder": "cases/0057"
+    },
+    "58": {
+      "kind": "unsat",
+      "folder": "cases/0058"
+    },
+    "59": {
+      "kind": "unsat",
+      "folder": "cases/0059"
+    },
+    "60": {
+      "kind": "unsat",
+      "folder": "cases/0060"
+    },
+    "61": {
+      "kind": "unsat",
+      "folder": "cases/0061"
+    },
+    "62": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "63": {
+      "kind": "unsat",
+      "folder": "cases/0063"
+    },
+    "64": {
+      "kind": "unsat",
+      "folder": "cases/0064"
+    },
+    "65": {
+      "kind": "unsat",
+      "folder": "cases/0065"
+    },
+    "66": {
+      "kind": "unsat",
+      "folder": "cases/0066"
+    },
+    "67": {
+      "kind": "unsat",
+      "folder": "cases/0067"
+    },
+    "68": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "69": {
+      "kind": "unsat",
+      "folder": "cases/0069"
+    },
+    "70": {
+      "kind": "unsat",
+      "folder": "cases/0070"
+    },
+    "71": {
+      "kind": "unsat",
+      "folder": "cases/0071"
+    },
+    "72": {
+      "kind": "unsat",
+      "folder": "cases/0072"
+    },
+    "73": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        18
+      ]
+    },
+    "74": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "75": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "76": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "77": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "78": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "79": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "80": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "81": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "82": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "83": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "84": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "85": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "86": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "87": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "88": {
+      "kind": "unsat",
+      "folder": "cases/0088"
+    },
+    "89": {
+      "kind": "unsat",
+      "folder": "cases/0089"
+    },
+    "90": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "91": {
+      "kind": "unsat",
+      "folder": "cases/0091"
+    },
+    "92": {
+      "kind": "unsat",
+      "folder": "cases/0092"
+    },
+    "93": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "94": {
+      "kind": "unsat",
+      "folder": "cases/0094"
+    },
+    "95": {
+      "kind": "unsat",
+      "folder": "cases/0095"
+    },
+    "96": {
+      "kind": "unsat",
+      "folder": "cases/0096"
+    },
+    "97": {
+      "kind": "unsat",
+      "folder": "cases/0097"
+    },
+    "98": {
+      "kind": "unsat",
+      "folder": "cases/0098"
+    },
+    "99": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "100": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "101": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "102": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "103": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "104": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "105": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "106": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "107": {
+      "kind": "unsat",
+      "folder": "cases/0107"
+    },
+    "108": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "109": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "110": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "111": {
+      "kind": "unsat",
+      "folder": "cases/0111"
+    },
+    "112": {
+      "kind": "unsat",
+      "folder": "cases/0112"
+    },
+    "113": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "114": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "115": {
+      "kind": "unsat",
+      "folder": "cases/0115"
+    },
+    "116": {
+      "kind": "unsat",
+      "folder": "cases/0116"
+    },
+    "117": {
+      "kind": "unsat",
+      "folder": "cases/0117"
+    },
+    "118": {
+      "kind": "unsat",
+      "folder": "cases/0118"
+    },
+    "119": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "120": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "121": {
+      "kind": "unsat",
+      "folder": "cases/0121"
+    },
+    "122": {
+      "kind": "unsat",
+      "folder": "cases/0122"
+    },
+    "123": {
+      "kind": "unsat",
+      "folder": "cases/0123"
+    },
+    "124": {
+      "kind": "unsat",
+      "folder": "cases/0124"
+    },
+    "125": {
+      "kind": "unsat",
+      "folder": "cases/0125"
+    },
+    "126": {
+      "kind": "unsat",
+      "folder": "cases/0126"
+    },
+    "127": {
+      "kind": "unsat",
+      "folder": "cases/0127"
+    },
+    "128": {
+      "kind": "unsat",
+      "folder": "cases/0128"
+    },
+    "129": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "130": {
+      "kind": "unsat",
+      "folder": "cases/0130"
+    },
+    "131": {
+      "kind": "unsat",
+      "folder": "cases/0131"
+    },
+    "132": {
+      "kind": "unsat",
+      "folder": "cases/0132"
+    },
+    "133": {
+      "kind": "unsat",
+      "folder": "cases/0133"
+    },
+    "134": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "135": {
+      "kind": "unsat",
+      "folder": "cases/0135"
+    },
+    "136": {
+      "kind": "unsat",
+      "folder": "cases/0136"
+    },
+    "137": {
+      "kind": "unsat",
+      "folder": "cases/0137"
+    },
+    "138": {
+      "kind": "unsat",
+      "folder": "cases/0138"
+    },
+    "139": {
+      "kind": "unsat",
+      "folder": "cases/0139"
+    },
+    "140": {
+      "kind": "unsat",
+      "folder": "cases/0140"
+    },
+    "141": {
+      "kind": "unsat",
+      "folder": "cases/0141"
+    },
+    "142": {
+      "kind": "unsat",
+      "folder": "cases/0142"
+    },
+    "143": {
+      "kind": "unsat",
+      "folder": "cases/0143"
+    },
+    "144": {
+      "kind": "unsat",
+      "folder": "cases/0144"
+    },
+    "145": {
+      "kind": "unsat",
+      "folder": "cases/0145"
+    },
+    "146": {
+      "kind": "unsat",
+      "folder": "cases/0146"
+    },
+    "147": {
+      "kind": "unsat",
+      "folder": "cases/0147"
+    },
+    "148": {
+      "kind": "unsat",
+      "folder": "cases/0148"
+    },
+    "149": {
+      "kind": "unsat",
+      "folder": "cases/0149"
+    },
+    "150": {
+      "kind": "unsat",
+      "folder": "cases/0150"
+    },
+    "151": {
+      "kind": "unsat",
+      "folder": "cases/0151"
+    },
+    "152": {
+      "kind": "unsat",
+      "folder": "cases/0152"
+    },
+    "153": {
+      "kind": "unsat",
+      "folder": "cases/0153"
+    },
+    "154": {
+      "kind": "unsat",
+      "folder": "cases/0154"
+    },
+    "155": {
+      "kind": "unsat",
+      "folder": "cases/0155"
+    },
+    "156": {
+      "kind": "unsat",
+      "folder": "cases/0156"
+    },
+    "157": {
+      "kind": "unsat",
+      "folder": "cases/0157"
+    },
+    "158": {
+      "kind": "unsat",
+      "folder": "cases/0158"
+    },
+    "159": {
+      "kind": "unsat",
+      "folder": "cases/0159"
+    },
+    "160": {
+      "kind": "unsat",
+      "folder": "cases/0160"
+    },
+    "161": {
+      "kind": "unsat",
+      "folder": "cases/0161"
+    },
+    "162": {
+      "kind": "unsat",
+      "folder": "cases/0162"
+    },
+    "163": {
+      "kind": "unsat",
+      "folder": "cases/0163"
+    },
+    "164": {
+      "kind": "unsat",
+      "folder": "cases/0164"
+    },
+    "165": {
+      "kind": "unsat",
+      "folder": "cases/0165"
+    },
+    "166": {
+      "kind": "unsat",
+      "folder": "cases/0166"
+    },
+    "167": {
+      "kind": "unsat",
+      "folder": "cases/0167"
+    },
+    "168": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "169": {
+      "kind": "unsat",
+      "folder": "cases/0169"
+    },
+    "170": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "171": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "172": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "173": {
+      "kind": "unsat",
+      "folder": "cases/0173"
+    },
+    "174": {
+      "kind": "unsat",
+      "folder": "cases/0174"
+    },
+    "175": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "176": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "177": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "178": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "179": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "180": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "181": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "182": {
+      "kind": "unsat",
+      "folder": "cases/0182"
+    },
+    "183": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "184": {
+      "kind": "unsat",
+      "folder": "cases/0184"
+    },
+    "185": {
+      "kind": "unsat",
+      "folder": "cases/0185"
+    },
+    "186": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "187": {
+      "kind": "unsat",
+      "folder": "cases/0187"
+    },
+    "188": {
+      "kind": "unsat",
+      "folder": "cases/0188"
+    },
+    "189": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "190": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "191": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "192": {
+      "kind": "unsat",
+      "folder": "cases/0192"
+    },
+    "193": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "194": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "195": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "196": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "197": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "198": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "199": {
+      "kind": "unsat",
+      "folder": "cases/0199"
+    },
+    "200": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "201": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "202": {
+      "kind": "unsat",
+      "folder": "cases/0202"
+    },
+    "203": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "204": {
+      "kind": "unsat",
+      "folder": "cases/0204"
+    },
+    "205": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "206": {
+      "kind": "unsat",
+      "folder": "cases/0206"
+    },
+    "207": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "208": {
+      "kind": "unsat",
+      "folder": "cases/0208"
+    },
+    "209": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "210": {
+      "kind": "unsat",
+      "folder": "cases/0210"
+    },
+    "211": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "212": {
+      "kind": "unsat",
+      "folder": "cases/0212"
+    },
+    "213": {
+      "kind": "unsat",
+      "folder": "cases/0213"
+    },
+    "214": {
+      "kind": "unsat",
+      "folder": "cases/0214"
+    },
+    "215": {
+      "kind": "unsat",
+      "folder": "cases/0215"
+    },
+    "216": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "217": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "218": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "219": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "220": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "221": {
+      "kind": "unsat",
+      "folder": "cases/0221"
+    },
+    "222": {
+      "kind": "unsat",
+      "folder": "cases/0222"
+    },
+    "223": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "224": {
+      "kind": "unsat",
+      "folder": "cases/0224"
+    },
+    "225": {
+      "kind": "unsat",
+      "folder": "cases/0225"
+    },
+    "226": {
+      "kind": "unsat",
+      "folder": "cases/0226"
+    },
+    "227": {
+      "kind": "unsat",
+      "folder": "cases/0227"
+    },
+    "228": {
+      "kind": "unsat",
+      "folder": "cases/0228"
+    },
+    "229": {
+      "kind": "unsat",
+      "folder": "cases/0229"
+    },
+    "230": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "231": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "232": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "233": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "234": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "235": {
+      "kind": "unsat",
+      "folder": "cases/0235"
+    },
+    "236": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "237": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "238": {
+      "kind": "unsat",
+      "folder": "cases/0238"
+    },
+    "239": {
+      "kind": "unsat",
+      "folder": "cases/0239"
+    },
+    "240": {
+      "kind": "unsat",
+      "folder": "cases/0240"
+    },
+    "241": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "242": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "243": {
+      "kind": "unsat",
+      "folder": "cases/0243"
+    },
+    "244": {
+      "kind": "unsat",
+      "folder": "cases/0244"
+    },
+    "245": {
+      "kind": "unsat",
+      "folder": "cases/0245"
+    },
+    "246": {
+      "kind": "unsat",
+      "folder": "cases/0246"
+    },
+    "247": {
+      "kind": "unsat",
+      "folder": "cases/0247"
+    },
+    "248": {
+      "kind": "unsat",
+      "folder": "cases/0248"
+    },
+    "249": {
+      "kind": "unsat",
+      "folder": "cases/0249"
+    },
+    "250": {
+      "kind": "unsat",
+      "folder": "cases/0250"
+    },
+    "251": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "252": {
+      "kind": "unsat",
+      "folder": "cases/0252"
+    },
+    "253": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "254": {
+      "kind": "unsat",
+      "folder": "cases/0254"
+    },
+    "255": {
+      "kind": "unsat",
+      "folder": "cases/0255"
+    },
+    "256": {
+      "kind": "unsat",
+      "folder": "cases/0256"
+    },
+    "257": {
+      "kind": "unsat",
+      "folder": "cases/0257"
+    },
+    "258": {
+      "kind": "unsat",
+      "folder": "cases/0258"
+    },
+    "259": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        17
+      ]
+    },
+    "260": {
+      "kind": "unsat",
+      "folder": "cases/0260"
+    },
+    "261": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "262": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        17
+      ]
+    },
+    "263": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        17
+      ]
+    },
+    "264": {
+      "kind": "unsat",
+      "folder": "cases/0264"
+    },
+    "265": {
+      "kind": "unsat",
+      "folder": "cases/0265"
+    },
+    "266": {
+      "kind": "unsat",
+      "folder": "cases/0266"
+    },
+    "267": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "268": {
+      "kind": "unsat",
+      "folder": "cases/0268"
+    },
+    "269": {
+      "kind": "unsat",
+      "folder": "cases/0269"
+    },
+    "270": {
+      "kind": "unsat",
+      "folder": "cases/0270"
+    },
+    "271": {
+      "kind": "unsat",
+      "folder": "cases/0271"
+    },
+    "272": {
+      "kind": "unsat",
+      "folder": "cases/0272"
+    },
+    "273": {
+      "kind": "unsat",
+      "folder": "cases/0273"
+    },
+    "274": {
+      "kind": "unsat",
+      "folder": "cases/0274"
+    },
+    "275": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "276": {
+      "kind": "unsat",
+      "folder": "cases/0276"
+    },
+    "277": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "278": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "279": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "280": {
+      "kind": "unsat",
+      "folder": "cases/0280"
+    },
+    "281": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "282": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "283": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "284": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "285": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "286": {
+      "kind": "unsat",
+      "folder": "cases/0286"
+    },
+    "287": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "288": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "289": {
+      "kind": "unsat",
+      "folder": "cases/0289"
+    },
+    "290": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "291": {
+      "kind": "unsat",
+      "folder": "cases/0291"
+    },
+    "292": {
+      "kind": "unsat",
+      "folder": "cases/0292"
+    },
+    "293": {
+      "kind": "unsat",
+      "folder": "cases/0293"
+    },
+    "294": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "295": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "296": {
+      "kind": "unsat",
+      "folder": "cases/0296"
+    },
+    "297": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "298": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "299": {
+      "kind": "unsat",
+      "folder": "cases/0299"
+    },
+    "300": {
+      "kind": "unsat",
+      "folder": "cases/0300"
+    },
+    "301": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "302": {
+      "kind": "unsat",
+      "folder": "cases/0302"
+    },
+    "303": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "304": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "305": {
+      "kind": "unsat",
+      "folder": "cases/0305"
+    },
+    "306": {
+      "kind": "unsat",
+      "folder": "cases/0306"
+    },
+    "307": {
+      "kind": "unsat",
+      "folder": "cases/0307"
+    },
+    "308": {
+      "kind": "unsat",
+      "folder": "cases/0308"
+    },
+    "309": {
+      "kind": "unsat",
+      "folder": "cases/0309"
+    },
+    "310": {
+      "kind": "unsat",
+      "folder": "cases/0310"
+    },
+    "311": {
+      "kind": "unsat",
+      "folder": "cases/0311"
+    },
+    "312": {
+      "kind": "unsat",
+      "folder": "cases/0312"
+    },
+    "313": {
+      "kind": "unsat",
+      "folder": "cases/0313"
+    },
+    "314": {
+      "kind": "unsat",
+      "folder": "cases/0314"
+    },
+    "315": {
+      "kind": "unsat",
+      "folder": "cases/0315"
+    },
+    "316": {
+      "kind": "unsat",
+      "folder": "cases/0316"
+    },
+    "317": {
+      "kind": "unsat",
+      "folder": "cases/0317"
+    },
+    "318": {
+      "kind": "unsat",
+      "folder": "cases/0318"
+    },
+    "319": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "320": {
+      "kind": "unsat",
+      "folder": "cases/0320"
+    },
+    "321": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "322": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "323": {
+      "kind": "unsat",
+      "folder": "cases/0323"
+    },
+    "324": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "325": {
+      "kind": "unsat",
+      "folder": "cases/0325"
+    },
+    "326": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "327": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "328": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "329": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "330": {
+      "kind": "unsat",
+      "folder": "cases/0330"
+    },
+    "331": {
+      "kind": "unsat",
+      "folder": "cases/0331"
+    },
+    "332": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "333": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "334": {
+      "kind": "unsat",
+      "folder": "cases/0334"
+    },
+    "335": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "336": {
+      "kind": "twins",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "337": {
+      "kind": "unsat",
+      "folder": "cases/0337"
+    },
+    "338": {
+      "kind": "unsat",
+      "folder": "cases/0338"
+    },
+    "339": {
+      "kind": "unsat",
+      "folder": "cases/0339"
+    },
+    "340": {
+      "kind": "unsat",
+      "folder": "cases/0340"
+    },
+    "341": {
+      "kind": "unsat",
+      "folder": "cases/0341"
+    },
+    "342": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "343": {
+      "kind": "unsat",
+      "folder": "cases/0343"
+    },
+    "344": {
+      "kind": "unsat",
+      "folder": "cases/0344"
+    },
+    "345": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "346": {
+      "kind": "unsat",
+      "folder": "cases/0346"
+    },
+    "347": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "348": {
+      "kind": "unsat",
+      "folder": "cases/0348"
+    },
+    "349": {
+      "kind": "unsat",
+      "folder": "cases/0349"
+    },
+    "350": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "351": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "352": {
+      "kind": "unsat",
+      "folder": "cases/0352"
+    },
+    "353": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "354": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "355": {
+      "kind": "unsat",
+      "folder": "cases/0355"
+    },
+    "356": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "357": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "358": {
+      "kind": "unsat",
+      "folder": "cases/0358"
+    },
+    "359": {
+      "kind": "unsat",
+      "folder": "cases/0359"
+    },
+    "360": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "361": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "362": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "363": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "364": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "365": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "366": {
+      "kind": "unsat",
+      "folder": "cases/0366"
+    },
+    "367": {
+      "kind": "unsat",
+      "folder": "cases/0367"
+    },
+    "368": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "369": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "370": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "371": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "372": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "373": {
+      "kind": "unsat",
+      "folder": "cases/0373"
+    },
+    "374": {
+      "kind": "unsat",
+      "folder": "cases/0374"
+    },
+    "375": {
+      "kind": "unsat",
+      "folder": "cases/0375"
+    },
+    "376": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "377": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "378": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "379": {
+      "kind": "unsat",
+      "folder": "cases/0379"
+    },
+    "380": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "381": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "382": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "383": {
+      "kind": "unsat",
+      "folder": "cases/0383"
+    },
+    "384": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "385": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "386": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "387": {
+      "kind": "unsat",
+      "folder": "cases/0387"
+    },
+    "388": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "389": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "390": {
+      "kind": "unsat",
+      "folder": "cases/0390"
+    },
+    "391": {
+      "kind": "unsat",
+      "folder": "cases/0391"
+    },
+    "392": {
+      "kind": "unsat",
+      "folder": "cases/0392"
+    },
+    "393": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "394": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "395": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "396": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "397": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "398": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "399": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "400": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "401": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "402": {
+      "kind": "unsat",
+      "folder": "cases/0402"
+    },
+    "403": {
+      "kind": "unsat",
+      "folder": "cases/0403"
+    },
+    "404": {
+      "kind": "unsat",
+      "folder": "cases/0404"
+    },
+    "405": {
+      "kind": "unsat",
+      "folder": "cases/0405"
+    },
+    "406": {
+      "kind": "unsat",
+      "folder": "cases/0406"
+    },
+    "407": {
+      "kind": "unsat",
+      "folder": "cases/0407"
+    },
+    "408": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "409": {
+      "kind": "unsat",
+      "folder": "cases/0409"
+    },
+    "410": {
+      "kind": "unsat",
+      "folder": "cases/0410"
+    },
+    "411": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "412": {
+      "kind": "unsat",
+      "folder": "cases/0412"
+    },
+    "413": {
+      "kind": "unsat",
+      "folder": "cases/0413"
+    },
+    "414": {
+      "kind": "unsat",
+      "folder": "cases/0414"
+    },
+    "415": {
+      "kind": "unsat",
+      "folder": "cases/0415"
+    },
+    "416": {
+      "kind": "unsat",
+      "folder": "cases/0416"
+    },
+    "417": {
+      "kind": "unsat",
+      "folder": "cases/0417"
+    },
+    "418": {
+      "kind": "unsat",
+      "folder": "cases/0418"
+    },
+    "419": {
+      "kind": "unsat",
+      "folder": "cases/0419"
+    },
+    "420": {
+      "kind": "unsat",
+      "folder": "cases/0420"
+    },
+    "421": {
+      "kind": "unsat",
+      "folder": "cases/0421"
+    },
+    "422": {
+      "kind": "unsat",
+      "folder": "cases/0422"
+    },
+    "423": {
+      "kind": "unsat",
+      "folder": "cases/0423"
+    },
+    "424": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        19
+      ]
+    },
+    "425": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        14
+      ]
+    },
+    "426": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        14
+      ]
+    },
+    "427": {
+      "kind": "unsat",
+      "folder": "cases/0427"
+    },
+    "428": {
+      "kind": "unsat",
+      "folder": "cases/0428"
+    },
+    "429": {
+      "kind": "unsat",
+      "folder": "cases/0429"
+    },
+    "430": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "431": {
+      "kind": "unsat",
+      "folder": "cases/0431"
+    },
+    "432": {
+      "kind": "unsat",
+      "folder": "cases/0432"
+    },
+    "433": {
+      "kind": "unsat",
+      "folder": "cases/0433"
+    },
+    "434": {
+      "kind": "unsat",
+      "folder": "cases/0434"
+    },
+    "435": {
+      "kind": "unsat",
+      "folder": "cases/0435"
+    },
+    "436": {
+      "kind": "unsat",
+      "folder": "cases/0436"
+    },
+    "437": {
+      "kind": "unsat",
+      "folder": "cases/0437"
+    },
+    "438": {
+      "kind": "unsat",
+      "folder": "cases/0438"
+    },
+    "439": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        18
+      ]
+    },
+    "440": {
+      "kind": "unsat",
+      "folder": "cases/0440"
+    },
+    "441": {
+      "kind": "unsat",
+      "folder": "cases/0441"
+    },
+    "442": {
+      "kind": "unsat",
+      "folder": "cases/0442"
+    },
+    "443": {
+      "kind": "unsat",
+      "folder": "cases/0443"
+    },
+    "444": {
+      "kind": "unsat",
+      "folder": "cases/0444"
+    },
+    "445": {
+      "kind": "unsat",
+      "folder": "cases/0445"
+    },
+    "446": {
+      "kind": "unsat",
+      "folder": "cases/0446"
+    },
+    "447": {
+      "kind": "unsat",
+      "folder": "cases/0447"
+    },
+    "448": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        18
+      ]
+    },
+    "449": {
+      "kind": "unsat",
+      "folder": "cases/0449"
+    },
+    "450": {
+      "kind": "unsat",
+      "folder": "cases/0450"
+    },
+    "451": {
+      "kind": "unsat",
+      "folder": "cases/0451"
+    },
+    "452": {
+      "kind": "unsat",
+      "folder": "cases/0452"
+    },
+    "453": {
+      "kind": "unsat",
+      "folder": "cases/0453"
+    },
+    "454": {
+      "kind": "unsat",
+      "folder": "cases/0454"
+    },
+    "455": {
+      "kind": "unsat",
+      "folder": "cases/0455"
+    },
+    "456": {
+      "kind": "unsat",
+      "folder": "cases/0456"
+    },
+    "457": {
+      "kind": "unsat",
+      "folder": "cases/0457"
+    },
+    "458": {
+      "kind": "unsat",
+      "folder": "cases/0458"
+    },
+    "459": {
+      "kind": "unsat",
+      "folder": "cases/0459"
+    },
+    "460": {
+      "kind": "unsat",
+      "folder": "cases/0460"
+    },
+    "461": {
+      "kind": "unsat",
+      "folder": "cases/0461"
+    },
+    "462": {
+      "kind": "unsat",
+      "folder": "cases/0462"
+    },
+    "463": {
+      "kind": "unsat",
+      "folder": "cases/0463"
+    },
+    "464": {
+      "kind": "unsat",
+      "folder": "cases/0464"
+    },
+    "465": {
+      "kind": "unsat",
+      "folder": "cases/0465"
+    },
+    "466": {
+      "kind": "unsat",
+      "folder": "cases/0466"
+    },
+    "467": {
+      "kind": "unsat",
+      "folder": "cases/0467"
+    },
+    "468": {
+      "kind": "unsat",
+      "folder": "cases/0468"
+    },
+    "469": {
+      "kind": "unsat",
+      "folder": "cases/0469"
+    },
+    "470": {
+      "kind": "unsat",
+      "folder": "cases/0470"
+    },
+    "471": {
+      "kind": "unsat",
+      "folder": "cases/0471"
+    },
+    "472": {
+      "kind": "unsat",
+      "folder": "cases/0472"
+    },
+    "473": {
+      "kind": "unsat",
+      "folder": "cases/0473"
+    },
+    "474": {
+      "kind": "unsat",
+      "folder": "cases/0474"
+    },
+    "475": {
+      "kind": "unsat",
+      "folder": "cases/0475"
+    },
+    "476": {
+      "kind": "unsat",
+      "folder": "cases/0476"
+    },
+    "477": {
+      "kind": "unsat",
+      "folder": "cases/0477"
+    },
+    "478": {
+      "kind": "unsat",
+      "folder": "cases/0478"
+    },
+    "479": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        17
+      ]
+    },
+    "480": {
+      "kind": "unsat",
+      "folder": "cases/0480"
+    },
+    "481": {
+      "kind": "unsat",
+      "folder": "cases/0481"
+    },
+    "482": {
+      "kind": "unsat",
+      "folder": "cases/0482"
+    },
+    "483": {
+      "kind": "unsat",
+      "folder": "cases/0483"
+    },
+    "484": {
+      "kind": "unsat",
+      "folder": "cases/0484"
+    },
+    "485": {
+      "kind": "unsat",
+      "folder": "cases/0485"
+    },
+    "486": {
+      "kind": "unsat",
+      "folder": "cases/0486"
+    },
+    "487": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "488": {
+      "kind": "unsat",
+      "folder": "cases/0488"
+    },
+    "489": {
+      "kind": "unsat",
+      "folder": "cases/0489"
+    },
+    "490": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "491": {
+      "kind": "unsat",
+      "folder": "cases/0491"
+    },
+    "492": {
+      "kind": "unsat",
+      "folder": "cases/0492"
+    },
+    "493": {
+      "kind": "unsat",
+      "folder": "cases/0493"
+    },
+    "494": {
+      "kind": "unsat",
+      "folder": "cases/0494"
+    },
+    "495": {
+      "kind": "unsat",
+      "folder": "cases/0495"
+    },
+    "496": {
+      "kind": "unsat",
+      "folder": "cases/0496"
+    },
+    "497": {
+      "kind": "unsat",
+      "folder": "cases/0497"
+    },
+    "498": {
+      "kind": "unsat",
+      "folder": "cases/0498"
+    },
+    "499": {
+      "kind": "unsat",
+      "folder": "cases/0499"
+    },
+    "500": {
+      "kind": "unsat",
+      "folder": "cases/0500"
+    },
+    "501": {
+      "kind": "unsat",
+      "folder": "cases/0501"
+    },
+    "502": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "503": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "504": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "505": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "506": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "507": {
+      "kind": "unsat",
+      "folder": "cases/0507"
+    },
+    "508": {
+      "kind": "unsat",
+      "folder": "cases/0508"
+    },
+    "509": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "510": {
+      "kind": "unsat",
+      "folder": "cases/0510"
+    },
+    "511": {
+      "kind": "unsat",
+      "folder": "cases/0511"
+    },
+    "512": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "513": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "514": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "515": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "516": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "517": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "518": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "519": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "520": {
+      "kind": "unsat",
+      "folder": "cases/0520"
+    },
+    "521": {
+      "kind": "unsat",
+      "folder": "cases/0521"
+    },
+    "522": {
+      "kind": "unsat",
+      "folder": "cases/0522"
+    },
+    "523": {
+      "kind": "unsat",
+      "folder": "cases/0523"
+    },
+    "524": {
+      "kind": "unsat",
+      "folder": "cases/0524"
+    },
+    "525": {
+      "kind": "unsat",
+      "folder": "cases/0525"
+    },
+    "526": {
+      "kind": "unsat",
+      "folder": "cases/0526"
+    },
+    "527": {
+      "kind": "unsat",
+      "folder": "cases/0527"
+    },
+    "528": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "529": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "530": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "531": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "532": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "533": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "534": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "535": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "536": {
+      "kind": "unsat",
+      "folder": "cases/0536"
+    },
+    "537": {
+      "kind": "unsat",
+      "folder": "cases/0537"
+    },
+    "538": {
+      "kind": "unsat",
+      "folder": "cases/0538"
+    },
+    "539": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        18
+      ]
+    },
+    "540": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "541": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "542": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "543": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "544": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "545": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "546": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "547": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "548": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "549": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "550": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "551": {
+      "kind": "unsat",
+      "folder": "cases/0551"
+    },
+    "552": {
+      "kind": "unsat",
+      "folder": "cases/0552"
+    },
+    "553": {
+      "kind": "unsat",
+      "folder": "cases/0553"
+    },
+    "554": {
+      "kind": "unsat",
+      "folder": "cases/0554"
+    },
+    "555": {
+      "kind": "unsat",
+      "folder": "cases/0555"
+    },
+    "556": {
+      "kind": "unsat",
+      "folder": "cases/0556"
+    },
+    "557": {
+      "kind": "unsat",
+      "folder": "cases/0557"
+    },
+    "558": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "559": {
+      "kind": "unsat",
+      "folder": "cases/0559"
+    },
+    "560": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "561": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "562": {
+      "kind": "unsat",
+      "folder": "cases/0562"
+    },
+    "563": {
+      "kind": "unsat",
+      "folder": "cases/0563"
+    },
+    "564": {
+      "kind": "unsat",
+      "folder": "cases/0564"
+    },
+    "565": {
+      "kind": "unsat",
+      "folder": "cases/0565"
+    },
+    "566": {
+      "kind": "unsat",
+      "folder": "cases/0566"
+    },
+    "567": {
+      "kind": "unsat",
+      "folder": "cases/0567"
+    },
+    "568": {
+      "kind": "unsat",
+      "folder": "cases/0568"
+    },
+    "569": {
+      "kind": "unsat",
+      "folder": "cases/0569"
+    },
+    "570": {
+      "kind": "unsat",
+      "folder": "cases/0570"
+    },
+    "571": {
+      "kind": "unsat",
+      "folder": "cases/0571"
+    },
+    "572": {
+      "kind": "unsat",
+      "folder": "cases/0572"
+    },
+    "573": {
+      "kind": "unsat",
+      "folder": "cases/0573"
+    },
+    "574": {
+      "kind": "unsat",
+      "folder": "cases/0574"
+    },
+    "575": {
+      "kind": "unsat",
+      "folder": "cases/0575"
+    },
+    "576": {
+      "kind": "unsat",
+      "folder": "cases/0576"
+    },
+    "577": {
+      "kind": "unsat",
+      "folder": "cases/0577"
+    },
+    "578": {
+      "kind": "unsat",
+      "folder": "cases/0578"
+    },
+    "579": {
+      "kind": "unsat",
+      "folder": "cases/0579"
+    },
+    "580": {
+      "kind": "unsat",
+      "folder": "cases/0580"
+    },
+    "581": {
+      "kind": "unsat",
+      "folder": "cases/0581"
+    },
+    "582": {
+      "kind": "unsat",
+      "folder": "cases/0582"
+    },
+    "583": {
+      "kind": "unsat",
+      "folder": "cases/0583"
+    },
+    "584": {
+      "kind": "unsat",
+      "folder": "cases/0584"
+    },
+    "585": {
+      "kind": "unsat",
+      "folder": "cases/0585"
+    },
+    "586": {
+      "kind": "unsat",
+      "folder": "cases/0586"
+    },
+    "587": {
+      "kind": "unsat",
+      "folder": "cases/0587"
+    },
+    "588": {
+      "kind": "unsat",
+      "folder": "cases/0588"
+    },
+    "589": {
+      "kind": "unsat",
+      "folder": "cases/0589"
+    },
+    "590": {
+      "kind": "unsat",
+      "folder": "cases/0590"
+    },
+    "591": {
+      "kind": "unsat",
+      "folder": "cases/0591"
+    },
+    "592": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "593": {
+      "kind": "unsat",
+      "folder": "cases/0593"
+    },
+    "594": {
+      "kind": "unsat",
+      "folder": "cases/0594"
+    },
+    "595": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "596": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "597": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "598": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "599": {
+      "kind": "unsat",
+      "folder": "cases/0599"
+    },
+    "600": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "601": {
+      "kind": "unsat",
+      "folder": "cases/0601"
+    },
+    "602": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "603": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "604": {
+      "kind": "unsat",
+      "folder": "cases/0604"
+    },
+    "605": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "606": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "607": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "608": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "609": {
+      "kind": "unsat",
+      "folder": "cases/0609"
+    },
+    "610": {
+      "kind": "unsat",
+      "folder": "cases/0610"
+    },
+    "611": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "612": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "613": {
+      "kind": "unsat",
+      "folder": "cases/0613"
+    },
+    "614": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "615": {
+      "kind": "unsat",
+      "folder": "cases/0615"
+    },
+    "616": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "617": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "618": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "619": {
+      "kind": "unsat",
+      "folder": "cases/0619"
+    },
+    "620": {
+      "kind": "unsat",
+      "folder": "cases/0620"
+    },
+    "621": {
+      "kind": "unsat",
+      "folder": "cases/0621"
+    },
+    "622": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "623": {
+      "kind": "unsat",
+      "folder": "cases/0623"
+    },
+    "624": {
+      "kind": "unsat",
+      "folder": "cases/0624"
+    },
+    "625": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "626": {
+      "kind": "unsat",
+      "folder": "cases/0626"
+    },
+    "627": {
+      "kind": "unsat",
+      "folder": "cases/0627"
+    },
+    "628": {
+      "kind": "unsat",
+      "folder": "cases/0628"
+    },
+    "629": {
+      "kind": "unsat",
+      "folder": "cases/0629"
+    },
+    "630": {
+      "kind": "unsat",
+      "folder": "cases/0630"
+    },
+    "631": {
+      "kind": "unsat",
+      "folder": "cases/0631"
+    },
+    "632": {
+      "kind": "unsat",
+      "folder": "cases/0632"
+    },
+    "633": {
+      "kind": "unsat",
+      "folder": "cases/0633"
+    },
+    "634": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "635": {
+      "kind": "unsat",
+      "folder": "cases/0635"
+    },
+    "636": {
+      "kind": "unsat",
+      "folder": "cases/0636"
+    },
+    "637": {
+      "kind": "unsat",
+      "folder": "cases/0637"
+    },
+    "638": {
+      "kind": "unsat",
+      "folder": "cases/0638"
+    },
+    "639": {
+      "kind": "unsat",
+      "folder": "cases/0639"
+    },
+    "640": {
+      "kind": "unsat",
+      "folder": "cases/0640"
+    },
+    "641": {
+      "kind": "unsat",
+      "folder": "cases/0641"
+    },
+    "642": {
+      "kind": "unsat",
+      "folder": "cases/0642"
+    },
+    "643": {
+      "kind": "unsat",
+      "folder": "cases/0643"
+    },
+    "644": {
+      "kind": "unsat",
+      "folder": "cases/0644"
+    },
+    "645": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "646": {
+      "kind": "unsat",
+      "folder": "cases/0646"
+    },
+    "647": {
+      "kind": "unsat",
+      "folder": "cases/0647"
+    },
+    "648": {
+      "kind": "unsat",
+      "folder": "cases/0648"
+    },
+    "649": {
+      "kind": "unsat",
+      "folder": "cases/0649"
+    },
+    "650": {
+      "kind": "unsat",
+      "folder": "cases/0650"
+    },
+    "651": {
+      "kind": "unsat",
+      "folder": "cases/0651"
+    },
+    "652": {
+      "kind": "unsat",
+      "folder": "cases/0652"
+    },
+    "653": {
+      "kind": "unsat",
+      "folder": "cases/0653"
+    },
+    "654": {
+      "kind": "unsat",
+      "folder": "cases/0654"
+    },
+    "655": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "656": {
+      "kind": "unsat",
+      "folder": "cases/0656"
+    },
+    "657": {
+      "kind": "unsat",
+      "folder": "cases/0657"
+    },
+    "658": {
+      "kind": "unsat",
+      "folder": "cases/0658"
+    },
+    "659": {
+      "kind": "unsat",
+      "folder": "cases/0659"
+    },
+    "660": {
+      "kind": "unsat",
+      "folder": "cases/0660"
+    },
+    "661": {
+      "kind": "unsat",
+      "folder": "cases/0661"
+    },
+    "662": {
+      "kind": "unsat",
+      "folder": "cases/0662"
+    },
+    "663": {
+      "kind": "unsat",
+      "folder": "cases/0663"
+    },
+    "664": {
+      "kind": "unsat",
+      "folder": "cases/0664"
+    },
+    "665": {
+      "kind": "unsat",
+      "folder": "cases/0665"
+    },
+    "666": {
+      "kind": "unsat",
+      "folder": "cases/0666"
+    },
+    "667": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "668": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "669": {
+      "kind": "unsat",
+      "folder": "cases/0669"
+    },
+    "670": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "671": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "672": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "673": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "674": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "675": {
+      "kind": "unsat",
+      "folder": "cases/0675"
+    },
+    "676": {
+      "kind": "unsat",
+      "folder": "cases/0676"
+    },
+    "677": {
+      "kind": "unsat",
+      "folder": "cases/0677"
+    },
+    "678": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "679": {
+      "kind": "unsat",
+      "folder": "cases/0679"
+    },
+    "680": {
+      "kind": "unsat",
+      "folder": "cases/0680"
+    },
+    "681": {
+      "kind": "unsat",
+      "folder": "cases/0681"
+    },
+    "682": {
+      "kind": "unsat",
+      "folder": "cases/0682"
+    },
+    "683": {
+      "kind": "unsat",
+      "folder": "cases/0683"
+    },
+    "684": {
+      "kind": "unsat",
+      "folder": "cases/0684"
+    },
+    "685": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "686": {
+      "kind": "unsat",
+      "folder": "cases/0686"
+    },
+    "687": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "688": {
+      "kind": "unsat",
+      "folder": "cases/0688"
+    },
+    "689": {
+      "kind": "unsat",
+      "folder": "cases/0689"
+    },
+    "690": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "691": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "692": {
+      "kind": "unsat",
+      "folder": "cases/0692"
+    },
+    "693": {
+      "kind": "unsat",
+      "folder": "cases/0693"
+    },
+    "694": {
+      "kind": "unsat",
+      "folder": "cases/0694"
+    },
+    "695": {
+      "kind": "unsat",
+      "folder": "cases/0695"
+    },
+    "696": {
+      "kind": "unsat",
+      "folder": "cases/0696"
+    },
+    "697": {
+      "kind": "unsat",
+      "folder": "cases/0697"
+    },
+    "698": {
+      "kind": "unsat",
+      "folder": "cases/0698"
+    },
+    "699": {
+      "kind": "unsat",
+      "folder": "cases/0699"
+    },
+    "700": {
+      "kind": "unsat",
+      "folder": "cases/0700"
+    },
+    "701": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "702": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "703": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "704": {
+      "kind": "unsat",
+      "folder": "cases/0704"
+    },
+    "705": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "706": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "707": {
+      "kind": "unsat",
+      "folder": "cases/0707"
+    },
+    "708": {
+      "kind": "unsat",
+      "folder": "cases/0708"
+    },
+    "709": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "710": {
+      "kind": "unsat",
+      "folder": "cases/0710"
+    },
+    "711": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        18
+      ]
+    },
+    "712": {
+      "kind": "unsat",
+      "folder": "cases/0712"
+    },
+    "713": {
+      "kind": "unsat",
+      "folder": "cases/0713"
+    },
+    "714": {
+      "kind": "unsat",
+      "folder": "cases/0714"
+    },
+    "715": {
+      "kind": "unsat",
+      "folder": "cases/0715"
+    },
+    "716": {
+      "kind": "unsat",
+      "folder": "cases/0716"
+    },
+    "717": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "718": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "719": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "720": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "721": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "722": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "723": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "724": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "725": {
+      "kind": "unsat",
+      "folder": "cases/0725"
+    },
+    "726": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "727": {
+      "kind": "unsat",
+      "folder": "cases/0727"
+    },
+    "728": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "729": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "730": {
+      "kind": "unsat",
+      "folder": "cases/0730"
+    },
+    "731": {
+      "kind": "unsat",
+      "folder": "cases/0731"
+    },
+    "732": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "733": {
+      "kind": "twins",
+      "vertices": [
+        14,
+        19
+      ]
+    },
+    "734": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "735": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "736": {
+      "kind": "unsat",
+      "folder": "cases/0736"
+    },
+    "737": {
+      "kind": "unsat",
+      "folder": "cases/0737"
+    },
+    "738": {
+      "kind": "unsat",
+      "folder": "cases/0738"
+    },
+    "739": {
+      "kind": "unsat",
+      "folder": "cases/0739"
+    },
+    "740": {
+      "kind": "unsat",
+      "folder": "cases/0740"
+    },
+    "741": {
+      "kind": "unsat",
+      "folder": "cases/0741"
+    },
+    "742": {
+      "kind": "unsat",
+      "folder": "cases/0742"
+    },
+    "743": {
+      "kind": "unsat",
+      "folder": "cases/0743"
+    },
+    "744": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "745": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "746": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "747": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "748": {
+      "kind": "unsat",
+      "folder": "cases/0748"
+    },
+    "749": {
+      "kind": "unsat",
+      "folder": "cases/0749"
+    },
+    "750": {
+      "kind": "unsat",
+      "folder": "cases/0750"
+    },
+    "751": {
+      "kind": "unsat",
+      "folder": "cases/0751"
+    },
+    "752": {
+      "kind": "unsat",
+      "folder": "cases/0752"
+    },
+    "753": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        18
+      ]
+    },
+    "754": {
+      "kind": "unsat",
+      "folder": "cases/0754"
+    },
+    "755": {
+      "kind": "unsat",
+      "folder": "cases/0755"
+    },
+    "756": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "757": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "758": {
+      "kind": "unsat",
+      "folder": "cases/0758"
+    },
+    "759": {
+      "kind": "unsat",
+      "folder": "cases/0759"
+    },
+    "760": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "761": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        18
+      ]
+    },
+    "762": {
+      "kind": "unsat",
+      "folder": "cases/0762"
+    },
+    "763": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "764": {
+      "kind": "unsat",
+      "folder": "cases/0764"
+    },
+    "765": {
+      "kind": "twins",
+      "vertices": [
+        5,
+        6
+      ]
+    },
+    "766": {
+      "kind": "unsat",
+      "folder": "cases/0766"
+    },
+    "767": {
+      "kind": "unsat",
+      "folder": "cases/0767"
+    },
+    "768": {
+      "kind": "unsat",
+      "folder": "cases/0768"
+    },
+    "769": {
+      "kind": "unsat",
+      "folder": "cases/0769"
+    },
+    "770": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "771": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        18
+      ]
+    },
+    "772": {
+      "kind": "unsat",
+      "folder": "cases/0772"
+    },
+    "773": {
+      "kind": "unsat",
+      "folder": "cases/0773"
+    },
+    "774": {
+      "kind": "unsat",
+      "folder": "cases/0774"
+    },
+    "775": {
+      "kind": "unsat",
+      "folder": "cases/0775"
+    },
+    "776": {
+      "kind": "unsat",
+      "folder": "cases/0776"
+    },
+    "777": {
+      "kind": "unsat",
+      "folder": "cases/0777"
+    },
+    "778": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "779": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        18
+      ]
+    },
+    "780": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "781": {
+      "kind": "unsat",
+      "folder": "cases/0781"
+    },
+    "782": {
+      "kind": "unsat",
+      "folder": "cases/0782"
+    },
+    "783": {
+      "kind": "unsat",
+      "folder": "cases/0783"
+    },
+    "784": {
+      "kind": "unsat",
+      "folder": "cases/0784"
+    },
+    "785": {
+      "kind": "unsat",
+      "folder": "cases/0785"
+    },
+    "786": {
+      "kind": "unsat",
+      "folder": "cases/0786"
+    },
+    "787": {
+      "kind": "unsat",
+      "folder": "cases/0787"
+    },
+    "788": {
+      "kind": "unsat",
+      "folder": "cases/0788"
+    },
+    "789": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "790": {
+      "kind": "unsat",
+      "folder": "cases/0790"
+    },
+    "791": {
+      "kind": "unsat",
+      "folder": "cases/0791"
+    },
+    "792": {
+      "kind": "unsat",
+      "folder": "cases/0792"
+    },
+    "793": {
+      "kind": "unsat",
+      "folder": "cases/0793"
+    },
+    "794": {
+      "kind": "unsat",
+      "folder": "cases/0794"
+    },
+    "795": {
+      "kind": "unsat",
+      "folder": "cases/0795"
+    },
+    "796": {
+      "kind": "unsat",
+      "folder": "cases/0796"
+    },
+    "797": {
+      "kind": "unsat",
+      "folder": "cases/0797"
+    },
+    "798": {
+      "kind": "unsat",
+      "folder": "cases/0798"
+    },
+    "799": {
+      "kind": "unsat",
+      "folder": "cases/0799"
+    },
+    "800": {
+      "kind": "unsat",
+      "folder": "cases/0800"
+    },
+    "801": {
+      "kind": "unsat",
+      "folder": "cases/0801"
+    },
+    "802": {
+      "kind": "unsat",
+      "folder": "cases/0802"
+    },
+    "803": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "804": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "805": {
+      "kind": "unsat",
+      "folder": "cases/0805"
+    },
+    "806": {
+      "kind": "unsat",
+      "folder": "cases/0806"
+    },
+    "807": {
+      "kind": "unsat",
+      "folder": "cases/0807"
+    },
+    "808": {
+      "kind": "unsat",
+      "folder": "cases/0808"
+    },
+    "809": {
+      "kind": "unsat",
+      "folder": "cases/0809"
+    },
+    "810": {
+      "kind": "unsat",
+      "folder": "cases/0810"
+    },
+    "811": {
+      "kind": "unsat",
+      "folder": "cases/0811"
+    },
+    "812": {
+      "kind": "unsat",
+      "folder": "cases/0812"
+    },
+    "813": {
+      "kind": "unsat",
+      "folder": "cases/0813"
+    },
+    "814": {
+      "kind": "unsat",
+      "folder": "cases/0814"
+    },
+    "815": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "816": {
+      "kind": "unsat",
+      "folder": "cases/0816"
+    },
+    "817": {
+      "kind": "unsat",
+      "folder": "cases/0817"
+    },
+    "818": {
+      "kind": "unsat",
+      "folder": "cases/0818"
+    },
+    "819": {
+      "kind": "unsat",
+      "folder": "cases/0819"
+    },
+    "820": {
+      "kind": "unsat",
+      "folder": "cases/0820"
+    },
+    "821": {
+      "kind": "unsat",
+      "folder": "cases/0821"
+    },
+    "822": {
+      "kind": "unsat",
+      "folder": "cases/0822"
+    },
+    "823": {
+      "kind": "unsat",
+      "folder": "cases/0823"
+    },
+    "824": {
+      "kind": "unsat",
+      "folder": "cases/0824"
+    },
+    "825": {
+      "kind": "unsat",
+      "folder": "cases/0825"
+    },
+    "826": {
+      "kind": "unsat",
+      "folder": "cases/0826"
+    },
+    "827": {
+      "kind": "unsat",
+      "folder": "cases/0827"
+    },
+    "828": {
+      "kind": "unsat",
+      "folder": "cases/0828"
+    },
+    "829": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "830": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "831": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "832": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "833": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "834": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "835": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "836": {
+      "kind": "twins",
+      "vertices": [
+        8,
+        9
+      ]
+    },
+    "837": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "838": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "839": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "840": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "841": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "842": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "843": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "844": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "845": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "846": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "847": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "848": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "849": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "850": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "851": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "852": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "853": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "854": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "855": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "856": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "857": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "858": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "859": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "860": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "861": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "862": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "863": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "864": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "865": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "866": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "867": {
+      "kind": "unsat",
+      "folder": "cases/0867"
+    },
+    "868": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "869": {
+      "kind": "unsat",
+      "folder": "cases/0869"
+    },
+    "870": {
+      "kind": "unsat",
+      "folder": "cases/0870"
+    },
+    "871": {
+      "kind": "unsat",
+      "folder": "cases/0871"
+    },
+    "872": {
+      "kind": "unsat",
+      "folder": "cases/0872"
+    },
+    "873": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "874": {
+      "kind": "unsat",
+      "folder": "cases/0874"
+    },
+    "875": {
+      "kind": "twins",
+      "vertices": [
+        13,
+        19
+      ]
+    },
+    "876": {
+      "kind": "unsat",
+      "folder": "cases/0876"
+    },
+    "877": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "878": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "879": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "880": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "881": {
+      "kind": "unsat",
+      "folder": "cases/0881"
+    },
+    "882": {
+      "kind": "unsat",
+      "folder": "cases/0882"
+    },
+    "883": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        19
+      ]
+    },
+    "884": {
+      "kind": "twins",
+      "vertices": [
+        16,
+        18
+      ]
+    },
+    "885": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        19
+      ]
+    },
+    "886": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        19
+      ]
+    },
+    "887": {
+      "kind": "unsat",
+      "folder": "cases/0887"
+    },
+    "888": {
+      "kind": "unsat",
+      "folder": "cases/0888"
+    },
+    "889": {
+      "kind": "unsat",
+      "folder": "cases/0889"
+    },
+    "890": {
+      "kind": "unsat",
+      "folder": "cases/0890"
+    },
+    "891": {
+      "kind": "unsat",
+      "folder": "cases/0891"
+    },
+    "892": {
+      "kind": "unsat",
+      "folder": "cases/0892"
+    },
+    "893": {
+      "kind": "unsat",
+      "folder": "cases/0893"
+    },
+    "894": {
+      "kind": "unsat",
+      "folder": "cases/0894"
+    },
+    "895": {
+      "kind": "unsat",
+      "folder": "cases/0895"
+    },
+    "896": {
+      "kind": "unsat",
+      "folder": "cases/0896"
+    },
+    "897": {
+      "kind": "unsat",
+      "folder": "cases/0897"
+    },
+    "898": {
+      "kind": "unsat",
+      "folder": "cases/0898"
+    },
+    "899": {
+      "kind": "unsat",
+      "folder": "cases/0899"
+    },
+    "900": {
+      "kind": "unsat",
+      "folder": "cases/0900"
+    },
+    "901": {
+      "kind": "unsat",
+      "folder": "cases/0901"
+    },
+    "902": {
+      "kind": "unsat",
+      "folder": "cases/0902"
+    },
+    "903": {
+      "kind": "unsat",
+      "folder": "cases/0903"
+    },
+    "904": {
+      "kind": "unsat",
+      "folder": "cases/0904"
+    },
+    "905": {
+      "kind": "unsat",
+      "folder": "cases/0905"
+    },
+    "906": {
+      "kind": "unsat",
+      "folder": "cases/0906"
+    },
+    "907": {
+      "kind": "unsat",
+      "folder": "cases/0907"
+    },
+    "908": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "909": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "910": {
+      "kind": "unsat",
+      "folder": "cases/0910"
+    },
+    "911": {
+      "kind": "unsat",
+      "folder": "cases/0911"
+    },
+    "912": {
+      "kind": "unsat",
+      "folder": "cases/0912"
+    },
+    "913": {
+      "kind": "unsat",
+      "folder": "cases/0913"
+    },
+    "914": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "915": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "916": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "917": {
+      "kind": "twins",
+      "vertices": [
+        3,
+        4
+      ]
+    },
+    "918": {
+      "kind": "unsat",
+      "folder": "cases/0918"
+    },
+    "919": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "920": {
+      "kind": "unsat",
+      "folder": "cases/0920"
+    },
+    "921": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "922": {
+      "kind": "unsat",
+      "folder": "cases/0922"
+    },
+    "923": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "924": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "925": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "926": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "927": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "928": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "929": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "930": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "931": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "932": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "933": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "934": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "935": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "936": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "937": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "938": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "939": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "940": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "941": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "942": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "943": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "944": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "945": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "946": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "947": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "948": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "949": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "950": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "951": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "952": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "953": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "954": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "955": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "956": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "957": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "958": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "959": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "960": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "961": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "962": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "963": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "964": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "965": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "966": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "967": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "968": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "969": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "970": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "971": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "972": {
+      "kind": "twins",
+      "vertices": [
+        10,
+        14
+      ]
+    },
+    "973": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "974": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "975": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "976": {
+      "kind": "unsat",
+      "folder": "cases/0976"
+    },
+    "977": {
+      "kind": "unsat",
+      "folder": "cases/0977"
+    },
+    "978": {
+      "kind": "unsat",
+      "folder": "cases/0978"
+    },
+    "979": {
+      "kind": "unsat",
+      "folder": "cases/0979"
+    },
+    "980": {
+      "kind": "unsat",
+      "folder": "cases/0980"
+    },
+    "981": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "982": {
+      "kind": "unsat",
+      "folder": "cases/0982"
+    },
+    "983": {
+      "kind": "unsat",
+      "folder": "cases/0983"
+    },
+    "984": {
+      "kind": "unsat",
+      "folder": "cases/0984"
+    },
+    "985": {
+      "kind": "unsat",
+      "folder": "cases/0985"
+    },
+    "986": {
+      "kind": "unsat",
+      "folder": "cases/0986"
+    },
+    "987": {
+      "kind": "unsat",
+      "folder": "cases/0987"
+    },
+    "988": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        18
+      ]
+    },
+    "989": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        18
+      ]
+    },
+    "990": {
+      "kind": "unsat",
+      "folder": "cases/0990"
+    },
+    "991": {
+      "kind": "unsat",
+      "folder": "cases/0991"
+    },
+    "992": {
+      "kind": "unsat",
+      "folder": "cases/0992"
+    },
+    "993": {
+      "kind": "unsat",
+      "folder": "cases/0993"
+    },
+    "994": {
+      "kind": "unsat",
+      "folder": "cases/0994"
+    },
+    "995": {
+      "kind": "unsat",
+      "folder": "cases/0995"
+    },
+    "996": {
+      "kind": "unsat",
+      "folder": "cases/0996"
+    },
+    "997": {
+      "kind": "unsat",
+      "folder": "cases/0997"
+    },
+    "998": {
+      "kind": "unsat",
+      "folder": "cases/0998"
+    },
+    "999": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        18
+      ]
+    },
+    "1000": {
+      "kind": "unsat",
+      "folder": "cases/1000"
+    },
+    "1001": {
+      "kind": "unsat",
+      "folder": "cases/1001"
+    },
+    "1002": {
+      "kind": "unsat",
+      "folder": "cases/1002"
+    },
+    "1003": {
+      "kind": "unsat",
+      "folder": "cases/1003"
+    },
+    "1004": {
+      "kind": "unsat",
+      "folder": "cases/1004"
+    },
+    "1005": {
+      "kind": "unsat",
+      "folder": "cases/1005"
+    },
+    "1006": {
+      "kind": "unsat",
+      "folder": "cases/1006"
+    },
+    "1007": {
+      "kind": "unsat",
+      "folder": "cases/1007"
+    },
+    "1008": {
+      "kind": "unsat",
+      "folder": "cases/1008"
+    },
+    "1009": {
+      "kind": "unsat",
+      "folder": "cases/1009"
+    },
+    "1010": {
+      "kind": "unsat",
+      "folder": "cases/1010"
+    },
+    "1011": {
+      "kind": "unsat",
+      "folder": "cases/1011"
+    },
+    "1012": {
+      "kind": "unsat",
+      "folder": "cases/1012"
+    },
+    "1013": {
+      "kind": "unsat",
+      "folder": "cases/1013"
+    },
+    "1014": {
+      "kind": "unsat",
+      "folder": "cases/1014"
+    },
+    "1015": {
+      "kind": "unsat",
+      "folder": "cases/1015"
+    },
+    "1016": {
+      "kind": "unsat",
+      "folder": "cases/1016"
+    },
+    "1017": {
+      "kind": "unsat",
+      "folder": "cases/1017"
+    },
+    "1018": {
+      "kind": "unsat",
+      "folder": "cases/1018"
+    },
+    "1019": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1020": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1021": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1022": {
+      "kind": "unsat",
+      "folder": "cases/1022"
+    },
+    "1023": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1024": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1025": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1026": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1027": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1028": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1029": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1030": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1031": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1032": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1033": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1034": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1035": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1036": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1037": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1038": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1039": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1040": {
+      "kind": "unsat",
+      "folder": "cases/1040"
+    },
+    "1041": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1042": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1043": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1044": {
+      "kind": "unsat",
+      "folder": "cases/1044"
+    },
+    "1045": {
+      "kind": "unsat",
+      "folder": "cases/1045"
+    },
+    "1046": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1047": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1048": {
+      "kind": "unsat",
+      "folder": "cases/1048"
+    },
+    "1049": {
+      "kind": "unsat",
+      "folder": "cases/1049"
+    },
+    "1050": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        19
+      ]
+    },
+    "1051": {
+      "kind": "unsat",
+      "folder": "cases/1051"
+    },
+    "1052": {
+      "kind": "unsat",
+      "folder": "cases/1052"
+    },
+    "1053": {
+      "kind": "unsat",
+      "folder": "cases/1053"
+    },
+    "1054": {
+      "kind": "unsat",
+      "folder": "cases/1054"
+    },
+    "1055": {
+      "kind": "unsat",
+      "folder": "cases/1055"
+    },
+    "1056": {
+      "kind": "unsat",
+      "folder": "cases/1056"
+    },
+    "1057": {
+      "kind": "unsat",
+      "folder": "cases/1057"
+    },
+    "1058": {
+      "kind": "unsat",
+      "folder": "cases/1058"
+    },
+    "1059": {
+      "kind": "unsat",
+      "folder": "cases/1059"
+    },
+    "1060": {
+      "kind": "unsat",
+      "folder": "cases/1060"
+    },
+    "1061": {
+      "kind": "unsat",
+      "folder": "cases/1061"
+    },
+    "1062": {
+      "kind": "unsat",
+      "folder": "cases/1062"
+    },
+    "1063": {
+      "kind": "unsat",
+      "folder": "cases/1063"
+    },
+    "1064": {
+      "kind": "unsat",
+      "folder": "cases/1064"
+    },
+    "1065": {
+      "kind": "unsat",
+      "folder": "cases/1065"
+    },
+    "1066": {
+      "kind": "unsat",
+      "folder": "cases/1066"
+    },
+    "1067": {
+      "kind": "unsat",
+      "folder": "cases/1067"
+    },
+    "1068": {
+      "kind": "unsat",
+      "folder": "cases/1068"
+    },
+    "1069": {
+      "kind": "unsat",
+      "folder": "cases/1069"
+    },
+    "1070": {
+      "kind": "unsat",
+      "folder": "cases/1070"
+    },
+    "1071": {
+      "kind": "twins",
+      "vertices": [
+        15,
+        18
+      ]
+    },
+    "1072": {
+      "kind": "unsat",
+      "folder": "cases/1072"
+    },
+    "1073": {
+      "kind": "unsat",
+      "folder": "cases/1073"
+    },
+    "1074": {
+      "kind": "unsat",
+      "folder": "cases/1074"
+    },
+    "1075": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1076": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1077": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1078": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1079": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "1080": {
+      "kind": "unsat",
+      "folder": "cases/1080"
+    },
+    "1081": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1082": {
+      "kind": "unsat",
+      "folder": "cases/1082"
+    },
+    "1083": {
+      "kind": "unsat",
+      "folder": "cases/1083"
+    },
+    "1084": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1085": {
+      "kind": "unsat",
+      "folder": "cases/1085"
+    },
+    "1086": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1087": {
+      "kind": "unsat",
+      "folder": "cases/1087"
+    },
+    "1088": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1089": {
+      "kind": "unsat",
+      "folder": "cases/1089"
+    },
+    "1090": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1091": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1092": {
+      "kind": "unsat",
+      "folder": "cases/1092"
+    },
+    "1093": {
+      "kind": "unsat",
+      "folder": "cases/1093"
+    },
+    "1094": {
+      "kind": "unsat",
+      "folder": "cases/1094"
+    },
+    "1095": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1096": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        15
+      ]
+    },
+    "1097": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1098": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "1099": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "1100": {
+      "kind": "twins",
+      "vertices": [
+        6,
+        7
+      ]
+    },
+    "1101": {
+      "kind": "unsat",
+      "folder": "cases/1101"
+    },
+    "1102": {
+      "kind": "twins",
+      "vertices": [
+        12,
+        18
+      ]
+    },
+    "1103": {
+      "kind": "unsat",
+      "folder": "cases/1103"
+    },
+    "1104": {
+      "kind": "unsat",
+      "folder": "cases/1104"
+    },
+    "1105": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1106": {
+      "kind": "unsat",
+      "folder": "cases/1106"
+    },
+    "1107": {
+      "kind": "unsat",
+      "folder": "cases/1107"
+    },
+    "1108": {
+      "kind": "unsat",
+      "folder": "cases/1108"
+    },
+    "1109": {
+      "kind": "unsat",
+      "folder": "cases/1109"
+    },
+    "1110": {
+      "kind": "unsat",
+      "folder": "cases/1110"
+    },
+    "1111": {
+      "kind": "unsat",
+      "folder": "cases/1111"
+    },
+    "1112": {
+      "kind": "unsat",
+      "folder": "cases/1112"
+    },
+    "1113": {
+      "kind": "unsat",
+      "folder": "cases/1113"
+    },
+    "1114": {
+      "kind": "unsat",
+      "folder": "cases/1114"
+    },
+    "1115": {
+      "kind": "unsat",
+      "folder": "cases/1115"
+    },
+    "1116": {
+      "kind": "unsat",
+      "folder": "cases/1116"
+    },
+    "1117": {
+      "kind": "unsat",
+      "folder": "cases/1117"
+    },
+    "1118": {
+      "kind": "unsat",
+      "folder": "cases/1118"
+    },
+    "1119": {
+      "kind": "unsat",
+      "folder": "cases/1119"
+    },
+    "1120": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1121": {
+      "kind": "twins",
+      "vertices": [
+        11,
+        15
+      ]
+    },
+    "1122": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1123": {
+      "kind": "unsat",
+      "folder": "cases/1123"
+    },
+    "1124": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1125": {
+      "kind": "unsat",
+      "folder": "cases/1125"
+    },
+    "1126": {
+      "kind": "unsat",
+      "folder": "cases/1126"
+    },
+    "1127": {
+      "kind": "twins",
+      "vertices": [
+        7,
+        8
+      ]
+    },
+    "1128": {
+      "kind": "unsat",
+      "folder": "cases/1128"
+    },
+    "1129": {
+      "kind": "unsat",
+      "folder": "cases/1129"
+    },
+    "1130": {
+      "kind": "unsat",
+      "folder": "cases/1130"
+    },
+    "1131": {
+      "kind": "unsat",
+      "folder": "cases/1131"
+    },
+    "1132": {
+      "kind": "unsat",
+      "folder": "cases/1132"
+    },
+    "1133": {
+      "kind": "unsat",
+      "folder": "cases/1133"
+    },
+    "1134": {
+      "kind": "unsat",
+      "folder": "cases/1134"
+    },
+    "1135": {
+      "kind": "unsat",
+      "folder": "cases/1135"
+    },
+    "1136": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1137": {
+      "kind": "unsat",
+      "folder": "cases/1137"
+    },
+    "1138": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1139": {
+      "kind": "unsat",
+      "folder": "cases/1139"
+    },
+    "1140": {
+      "kind": "unsat",
+      "folder": "cases/1140"
+    },
+    "1141": {
+      "kind": "unsat",
+      "folder": "cases/1141"
+    },
+    "1142": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1143": {
+      "kind": "unsat",
+      "folder": "cases/1143"
+    },
+    "1144": {
+      "kind": "unsat",
+      "folder": "cases/1144"
+    },
+    "1145": {
+      "kind": "unsat",
+      "folder": "cases/1145"
+    },
+    "1146": {
+      "kind": "unsat",
+      "folder": "cases/1146"
+    },
+    "1147": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1148": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1149": {
+      "kind": "unsat",
+      "folder": "cases/1149"
+    },
+    "1150": {
+      "kind": "unsat",
+      "folder": "cases/1150"
+    },
+    "1151": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1152": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1153": {
+      "kind": "unsat",
+      "folder": "cases/1153"
+    },
+    "1154": {
+      "kind": "unsat",
+      "folder": "cases/1154"
+    },
+    "1155": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1156": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1157": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1158": {
+      "kind": "unsat",
+      "folder": "cases/1158"
+    },
+    "1159": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1160": {
+      "kind": "unsat",
+      "folder": "cases/1160"
+    },
+    "1161": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1162": {
+      "kind": "twins",
+      "vertices": [
+        4,
+        5
+      ]
+    },
+    "1163": {
+      "kind": "twins",
+      "vertices": [
+        1,
+        2
+      ]
+    },
+    "1164": {
+      "kind": "unsat",
+      "folder": "cases/1164"
+    }
+  },
+  "reused_pilot_old_indices": [
+    22,
+    119,
+    216,
+    320,
+    424,
+    503,
+    604,
+    682,
+    781,
+    898,
+    1040,
+    1139
+  ]
+}

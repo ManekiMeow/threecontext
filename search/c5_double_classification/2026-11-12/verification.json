@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "quotient_classes": 62891,
+  "independent_labelled_quotients": 2947616,
+  "interval_exclusions": 62198,
+  "additional_quotient_certificates": 181,
+  "phase_quotients": 512,
+  "translation_normalized_assignments": 122796,
+  "phase_representatives": 31084,
+  "proof_counts": {
+    "merge": 10192,
+    "dual": 20892
+  },
+  "largest_dual_upper": "598932314483/200000000000",
+  "independent_full_proof_replay": true,
+  "command": "python search/c5_double_verify_all.py"
+}

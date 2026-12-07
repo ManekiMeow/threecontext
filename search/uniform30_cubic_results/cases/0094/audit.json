@@ -1,0 +1,10 @@
+{
+  "cuts_verified": 2,
+  "exact_theta_bounds": [
+    "349183439747/125000000000",
+    "698366730541/250000000000"
+  ],
+  "cnf_sha256": "dac86d62fc87cea12584bd9157876ed47d39a7653bd50d430962f16bbb6fe014",
+  "independent_unsat_verified": true,
+  "proof_sha256": "e08c505e7eff4021d973b98ddcd0ef06dc2259a2cf7d50fcf3e7e91d700d5490"
+}
