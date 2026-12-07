@@ -9,3 +9,5 @@
     blow-up x1 (contexts [10, 12, 13]): n = 35, d = 21, 2d - 7 = 35, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 3.0e-02, spectrum of W = {-1.0: 14, 0.5: 16, 1.0: 4, 2.0: 1}
     blow-up x2 (contexts [11, 13, 13]): n = 37, d = 22, 2d - 7 = 37, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 3.0e-02, spectrum of W = {-1.0: 15, 0.5: 16, 1.0: 5, 2.0: 1}
     blow-up x3 (contexts [11, 14, 14]): n = 39, d = 23, 2d - 7 = 39, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 1.9e-02, spectrum of W = {-1.0: 16, 0.5: 16, 1.0: 6, 2.0: 1}
+(e) Lemma 92 on H33: M_XY = 2(ss^T + R) o (J - E) - 4 ss^T o E satisfies M_AB M_BC = M_AC, M_XY M_XY^T = I - P_X
+    max errors ['2.7e-15', '3.7e-15', '6.3e-15', '3.8e-15', '3.6e-15']

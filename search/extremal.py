@@ -9,6 +9,7 @@
 (d) Edge blow-ups (Proposition 88): for an edge u ~ v, replace g_u by a g_u + b e, -b g_u + a e and g_v by
     c g_v + d e, -d g_v + c e.  All probabilities stay positive.  Checked for d = 21, 22, 23; the first blow-up
     (a point and a C-line through it) has contexts (10, 12, 13), the shape forced by Theorem 84.
+(e) Lemma 92 (the trine cocycle) on H33.
 
 usage: python3 search/extremal.py      (seconds)
 """
@@ -104,3 +105,25 @@ for k, (u, v) in enumerate(todo):
     for w, new in ((u, m), (v, m + 1)):
         next(I for I in ctx if w in I).append(new)
     check(vecs, ctx, f"blow-up x{k + 1} (contexts {[len(I) for I in ctx]})")
+
+print("(e) Lemma 92 on H33: M_XY = 2(ss^T + R) o (J - E) - 4 ss^T o E satisfies M_AB M_BC = M_AC, M_XY M_XY^T = I - P_X")
+G, H, nP, nL = gram(3, 4)
+n = len(G)
+vecs = realize(G)
+F = vecs @ vecs.T                                   # frame operator in the 20-dim span
+w, Vf = np.linalg.eigh(F)
+Q = Vf[:, np.abs(w - 2) < 1e-6]
+R = (vecs.T @ Q) @ (Q.T @ vecs)
+s = np.sqrt(np.abs(vecs.T @ Vf[:, np.argmax(w)]) ** 2)
+E = (np.abs(G) > 1e-9) & ~np.eye(n, dtype=bool)
+ctx = [list(range(nP)), list(range(nP, nP + nL)), list(range(nP + nL, n))]
+S = np.outer(s, s)
+Mf = 2 * (S + R) * (~E) - 4 * S * E
+blk = lambda X, Y: Mf[np.ix_(ctx[X], ctx[Y])]
+errs = [np.abs(blk(0, 1) @ blk(1, 2) - blk(0, 2)).max(), np.abs(blk(1, 0) @ blk(0, 2) - blk(1, 2)).max()]
+for X in range(3):
+    Y = (X + 1) % 3
+    I = ctx[X]
+    PX = np.outer(s[I], s[I]) + R[np.ix_(I, I)]
+    errs.append(np.abs(blk(X, Y) @ blk(X, Y).T - (np.eye(len(I)) - PX)).max())
+print(f"    max errors {['%.1e' % e for e in errs]}")

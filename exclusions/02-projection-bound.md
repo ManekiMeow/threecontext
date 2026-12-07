@@ -5,7 +5,7 @@ Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESU
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
 **Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85; Proposition 88;
-Lemmas 89, 90.
+Lemmas 89–92.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -235,10 +235,44 @@ event of Y. ∎
 
 H33 attains Lemma 90 with its nine points.
 
+**Lemma 91 (modules).** In an extremal realization, let S be a set of events of context X with a common
+neighbourhood in one other context Y (every y ∈ Y is adjacent to all of S or to none). Then every combination
+h = Σ_{x∈S} a_x g_x with ⟨ψ|h⟩ = 0 lies in the pair sectors Q_XY ⊕ Q_XZ. Hence |S| ≤ 1 + dim Q_X.
+
+*Proof.* As for Lemma 89: for y adjacent to all of S the edge formula gives ⟨y|h⟩ = 3√c_y ⟨ψ|h⟩ + ⟨y|Q_XY h⟩
+= ⟨y|Q_XY h⟩, and ⟨y|h⟩ = 0 otherwise. So (1/4)‖t_h‖² + ‖Q_XY h‖² = ‖Π_Y h‖² ≤ ‖Q_XY h‖², and t_h = 0. The
+combinations span |S| − 1 dimensions. ∎
+
+Lemma 89 is the case |S| = 2. In H33 the points (dim Q_A = 0) have pairwise distinct neighbourhoods in each line
+context. **In an (11, 11, 11) realization, at most three events of a context share their neighbourhood in another
+context.**
+
+**Lemma 92 (the trine cocycle).** In an extremal realization, write s = (√c_i), R = (⟨Qg_i|Qg_j⟩) (rank ≤ x + y + z,
+with R_ii = 1 − 9c_i), E for the adjacency matrix, and for contexts X ≠ Y
+
+    M_XY = 2 (ss^T + R) ∘ (J − E) − 4 ss^T ∘ E      (restricted to X × Y),
+
+the Gram block U_X*U_Y of the trine coordinates. Then, for all distinct X, Y, Z,
+
+    M_XY M_YZ = M_XZ,    M_XY M_XY* = I − P_X,
+
+where P_X is the projection onto span(s_X, sector coefficients of X) (rank 1 + dim Q_X).
+
+*Proof.* The edge formula and the orthogonality of non-adjacent events give the entries of U_X*U_Y, as in the
+consequences of Proposition 83. U_Y has orthonormal rows, so U_Y U_Y* = I_8, and U_X*U_X = I − P_X because
+[s; U; sector rows] is unitary on each context. ∎
+
+Lemma 92 is the whole system for an extremal realization in terms of the graph, the probabilities and the sector
+coefficients: given E, s and R satisfying it, the trine coordinates, and hence the realization, can be rebuilt.
+`search/extremal.py`, part (e), checks it on H33 to 10⁻¹⁴. A symmetric (11, 11, 11) example with Z_11 acting
+regularly on each context would be a tri-Cayley graph over Z_11. The complete scan of §3.1 (all connection sets,
+q ≤ 12) found none in any dimension.
+
 **What this leaves.**
 * d = 20, 33 events: the (11, 11, 11) case. Every pair of contexts then shares a two-dimensional subspace
   span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Lemma 90 gives at least two deficient
-  events per context. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
+  events per context, Lemma 91 at most three events with a common neighbourhood, and Lemma 92 is the full system to
+  be solved. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
   is not a blow-up of anything, since that would be a realization with 31 positive-probability events in dimension
   19, excluded by Theorem 31. So it would be a
   genuinely new extremal graph.
@@ -253,5 +287,5 @@ H33 attains Lemma 90 with its nine points.
 
 **Reproduction.** `python3 search/extremal.py` (log `search/extremal.log`). It checks the multiplicity algebra of
 Proposition 83 and that p(W) = 0 holds exactly for H33, and it builds and checks the degenerate examples for d = 21, 22
-and 23 and the edge blow-ups of Proposition 88. Theorem 84, Corollary 85 and Lemmas 89–90 are proved above without
-computation.
+and 23, the edge blow-ups of Proposition 88 and Lemma 92 on H33. Theorem 84, Corollary 85 and Lemmas 89–92 are
+proved above without computation.

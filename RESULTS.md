@@ -108,11 +108,14 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
   one other context B, which then needs ≥ 12 events, so d ≥ 21. *Idea:* any two of the nine probability classes of
   C have common B-mass 1/12, and each B-event covers only three pairs; with 12 events this is AG(2,3) again. Hence
   **a 33-event realization in dimension 20 is H33 or has contexts (11,11,11)** with three one-dimensional sectors.
-* **Proposition 88, Lemmas 89–90 (new).**
+* **Proposition 88, Lemmas 89–92 (new).**
   * Edge blow-ups: double both ends of an edge using one new dimension. These give extremal realizations with
     **all probabilities positive in every d ≥ 21**. The first one has the (10,12,13) shape forced by Theorem 84.
   * The difference vector of a twin pair lies in the pair sectors (Lemma 89).
   * A context has at most nine saturated events (Lemma 90).
+  * Events with a common neighbourhood: at most 1 + dim Q_X of them (Lemma 91).
+  * The trine Gram blocks M_XY satisfy M_AB M_BC = M_AC and M_XY M_XY* = I − P_X (Lemma 92). This is the complete
+    system for the open (11,11,11) case.
   * So the real question is whether every extremal graph is a blow-up of H33. An (11,11,11) example with all
     probabilities positive cannot be a blow-up, since un-blowing it would give 31 positive-probability events in
     d = 19, which Theorem 31 excludes.
@@ -1930,7 +1933,7 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
   of the remark on H36 and H37).
 * `search/projection_bound.py`: symbolic checks for Lemma 29, Corollary 30 and Theorem 31 (d ≥ 19).
 * `search/extremal.py`, log `search/extremal.log`: Proposition 83 (multiplicity algebra, p(W) = 0 for H33), the
-  degenerate extremal examples and the edge blow-ups (Proposition 88) in d = 21–23.
+  degenerate extremal examples and the edge blow-ups (Proposition 88) in d = 21–23, Lemma 92 on H33.
 * `search/self_test.py`, log `search/self_test.log`: Theorem 86 and Proposition 87 (exact uniqueness of the theta
   optimum, exact strict-complementarity certificate, robust constants, numerical worst cases).
 * `search/projection_d19.py`: §1.2–2.2 numerical checks: H33's equality structure, the two dimension-19 shapes of
