@@ -279,13 +279,27 @@ q ≤ 12) found none in any dimension.
 * Is every extremal realization obtained from H33 by edge blow-ups and zero-probability paddings? In dimension 20
   this is the (11, 11, 11) question. In dimension 21, Theorem 84 and Lemma 89 show that a ten-event context always
   carries a twin pair whose difference vector is the sector vector q_AC.
-* Continuous searches in the normal form did not rediscover H33, so they say nothing about (11, 11, 11). Three were
-  tried and not kept:
-  * the penalty Σ G_ab² G_bc² G_ca² from six random starts;
-  * a smoothed ℓ¹ penalty on the cross Gram, which collapses onto one event;
-  * the same with Lemma 3 imposed, which stalls at about 160 edges and 150–250 triangles.
+* **Numerical evidence against (11, 11, 11)** (`search/extremal_binary.py`, log `search/extremal_binary.log`). By the
+  edge formula, every cross Gram entry in the normal form is either 0 or exactly K_xy = 3√(c_x c_y) + ⟨Qx|Q_kl|Qy⟩. The
+  search minimises Σ |G|² |G − K|² over three orthogonal matrices from random starts. A zero with no triangles is an
+  exact extremal realization.
 
-**Reproduction.** `python3 search/extremal.py` (log `search/extremal.log`). It checks the multiplicity algebra of
+  | sectors | contexts | d | starts | exact solutions |
+  |---|---|---|---|---|
+  | (0, 0, 3) | (9, 12, 12) | 20 | 80 | 16, all H33 (96 edges) |
+  | (0, 1, 3) | (10, 12, 13) | 21 | 40 | 4, with the 110 edges of an edge blow-up of H33 |
+  | (1, 1, 1) | (11, 11, 11) | 20 | 125 | **0**, every run stuck at f ≈ 0.020 (dense, about 360 edges) |
+  | (2, 1, 0) | (12, 11, 10) | 20 | 25 | 0 (impossible by Corollary 85) |
+
+  With the less symmetric blow-ups found in 10% of starts, 0 of 125 would have probability about 0.9¹²⁵ ≈ 2·10⁻⁶ if
+  the (11, 11, 11) basins were comparable. This is evidence, not a proof: a solution with a very small basin is not
+  excluded. Three earlier penalties failed even on H33 and were not kept: Σ G_ab² G_bc² G_ca²; a smoothed ℓ¹ penalty,
+  which collapses onto one event; and the same with Lemma 3 imposed.
+* Lemma 92 adds nothing beyond the spectral identity. Expanding M_AB M_BC = M_AC with the orthonormality relations gives
+  back W² + W/2 − I/2 = (3/2)ss^T + R/2, so the system is exactly "spectrum of H33 plus a triangle-free support".
+
+**Reproduction.** `python3 search/extremal.py` (log `search/extremal.log`); the searches above with
+`python3 search/extremal_binary.py x y z starts seed`. It checks the multiplicity algebra of
 Proposition 83 and that p(W) = 0 holds exactly for H33, and it builds and checks the degenerate examples for d = 21, 22
 and 23, the edge blow-ups of Proposition 88 and Lemma 92 on H33. Theorem 84, Corollary 85 and Lemmas 89–92 are
 proved above without computation.

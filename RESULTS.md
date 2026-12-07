@@ -116,6 +116,9 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
   * Events with a common neighbourhood: at most 1 + dim Q_X of them (Lemma 91).
   * The trine Gram blocks M_XY satisfy M_AB M_BC = M_AC and M_XY M_XY* = I − P_X (Lemma 92). This is the complete
     system for the open (11,11,11) case.
+  * **Numerical evidence against (11,11,11).** A normal-form search with the binary edge condition (each cross Gram
+    entry is 0 or exactly 3√(c_x c_y) + sector term) finds H33 in 16 of 80 starts and the d = 21 blow-ups in 4 of 40,
+    but nothing in 125 starts for (11,11,11) (`search/extremal_binary.py`).
   * So the real question is whether every extremal graph is a blow-up of H33. An (11,11,11) example with all
     probabilities positive cannot be a blow-up, since un-blowing it would give 31 positive-probability events in
     d = 19, which Theorem 31 excludes.
@@ -124,7 +127,8 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
 * Excluding dimension 19 means excluding every (10,10,10) support with ϑ(H̄) = 3 whose realization has rank 19. A
   negative answer for all (10,10,10) supports would give n_min ≥ 31 as well. §2 collects everything known about that
   case.
-* In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 85).
+* In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 85), for which a calibrated
+  search found nothing.
 * The partitions (10,10,11), (10,10,12) and (10,11,11) need dimension ≥ 20. So 31 or 32 events would improve the
   event record, not the dimension record.
 
@@ -369,7 +373,8 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
 
 * A dimension-19 realization needs a (10,10,10) support with ϑ(H̄) = 3 that meets every constraint above.
-* Extremal side: a 33-event realization in dimension 20 with contexts (11,11,11) (Corollary 85). Is every extremal graph a blow-up of H33 (Proposition 88)?
+* Extremal side: a 33-event realization in dimension 20 with contexts (11,11,11) (Corollary 85; numerically not found
+  in 125 starts of a search that finds H33 in 20% of starts). Is every extremal graph a blow-up of H33 (Proposition 88)?
 * Open sub-cases: non-uniform probabilities with one or two isoclinic pairs; non-aligned triples; uniform
   probabilities (8,700 degree profiles); the scalar case (55 profiles).
 * **Searches (not proofs).** The best 30-event support found has ϑ = 2.93747 (exact bound 2.9385). The overnight
@@ -1934,6 +1939,8 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
 * `search/projection_bound.py`: symbolic checks for Lemma 29, Corollary 30 and Theorem 31 (d ≥ 19).
 * `search/extremal.py`, log `search/extremal.log`: Proposition 83 (multiplicity algebra, p(W) = 0 for H33), the
   degenerate extremal examples and the edge blow-ups (Proposition 88) in d = 21–23, Lemma 92 on H33.
+* `search/extremal_binary.py`, log `search/extremal_binary.log`: normal-form search with the binary edge condition
+  (calibration on H33 and the d = 21 blow-ups; no (11,11,11) solution).
 * `search/self_test.py`, log `search/self_test.log`: Theorem 86 and Proposition 87 (exact uniqueness of the theta
   optimum, exact strict-complementarity certificate, robust constants, numerical worst cases).
 * `search/projection_d19.py`: §1.2–2.2 numerical checks: H33's equality structure, the two dimension-19 shapes of
