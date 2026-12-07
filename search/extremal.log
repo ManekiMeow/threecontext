@@ -5,3 +5,7 @@
     padded x1: n = 35, d = 21, 2d - 7 = 35, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 6.8e-31, spectrum of W = {-1.0: 14, 0.5: 16, 1.0: 4, 2.0: 1}
     padded x2: n = 37, d = 22, 2d - 7 = 37, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 3.6e-33, spectrum of W = {-1.0: 15, 0.5: 16, 1.0: 5, 2.0: 1}
     padded x3: n = 39, d = 23, 2d - 7 = 39, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 1.1e-32, spectrum of W = {-1.0: 16, 0.5: 16, 1.0: 6, 2.0: 1}
+(d) edge blow-ups of H33 (all probabilities positive)
+    blow-up x1 (contexts [10, 12, 13]): n = 35, d = 21, 2d - 7 = 35, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 3.0e-02, spectrum of W = {-1.0: 14, 0.5: 16, 1.0: 4, 2.0: 1}
+    blow-up x2 (contexts [11, 13, 13]): n = 37, d = 22, 2d - 7 = 37, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 3.0e-02, spectrum of W = {-1.0: 15, 0.5: 16, 1.0: 5, 2.0: 1}
+    blow-up x3 (contexts [11, 14, 14]): n = 39, d = 23, 2d - 7 = 39, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 1.9e-02, spectrum of W = {-1.0: 16, 0.5: 16, 1.0: 6, 2.0: 1}

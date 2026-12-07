@@ -17,7 +17,7 @@ exclusivity graph is `G = complement(H)`. A three-context GHZ paradox is the sam
 Because `theta(Hbar) <= chi(H) = 3`, only the inequality `theta(Hbar) >= 3` needs a certificate.
 
 **Layout (reorganised 7 Dec 2026).**
-* §1: **H33 and the minimality bounds**, the main results.
+* §1: **H33, the minimality bounds and self-testing**, the main results.
 * §2: **exclusions**. Every proved obstruction appears there in condensed form: statement and idea of proof. The full
   proofs, their checks and the computation files they use are in [`exclusions/`](exclusions/README.md).
 * §3: the other three-context GHZ examples found (tri-Cayley graphs, H36, H37, the Z13 graph, Perkel, the affine
@@ -32,8 +32,8 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1–2 below
 
 | question | result |
 |---|---|
-| (1) smaller graph than Perkel (57 vertices) | **H33: 33 events, dimension 20** (exact; §1.1). Built from the affine plane AG(2,3): the 9 points form one context and two copies of the 12 lines the other two. Its realization is unique, so dimension 20 is forced, real or complex. It came from the equality case of Theorem 5, not from a search. Previous records: the 36-vertex tri-Cayley graph H36 (dimension 26) and Perkel (57 vertices, dimension 37); see §3. |
-| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 31). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 85). Whether 30–32 events or dimension 19 are possible is open. |
+| (1) smaller graph than Perkel (57 vertices) | **H33: 33 events, dimension 20** (exact; §1.1). Built from the affine plane AG(2,3): the 9 points form one context and two copies of the 12 lines the other two. Its realization is unique, so dimension 20 is forced, real or complex. It came from the equality case of Theorem 5, not from a search. **H33 self-tests its realization** (Theorem 86), robustly with error O(√ε) and an explicit constant (Proposition 87; §1.3). Previous records: the 36-vertex tri-Cayley graph H36 (dimension 26) and Perkel (57 vertices, dimension 37); see §3. |
+| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 31). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 85). In every d ≥ 21 it is attained by edge blow-ups of H33 (Proposition 88). Whether 30–32 events or dimension 19 are possible is open. |
 | (3) exclusions | §2 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 35–36); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 67, 75); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 55, 77). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemmas 78–82). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 38, Proposition 37). |
 | (4) other examples | §3. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
 | (5) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 30; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 31, §4.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 4.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 4.8, Theorem 15). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 4.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 19). Attempts to build a KS set on H33 in d = 20 all fail, and the structure behind this (four 5-dimensional class blocks, a duality W, a 10000-ray orbit of GHZ states) is in Section 4.11. **Symmetric families (Section 4.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 4.12–4.13):**
@@ -45,7 +45,7 @@ Whether these conditions (K4-free, ϑ = 3 at every ray, ϑ(G) = 4, the flat spec
 
 ---
 
-## 1. H33 and the minimality bounds
+## 1. H33, the minimality bounds and self-testing
 
 ### 1.1 H33: the 33-vertex graph from the affine plane AG(2,3)
 
@@ -108,6 +108,14 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
   one other context B, which then needs ≥ 12 events, so d ≥ 21. *Idea:* any two of the nine probability classes of
   C have common B-mass 1/12, and each B-event covers only three pairs; with 12 events this is AG(2,3) again. Hence
   **a 33-event realization in dimension 20 is H33 or has contexts (11,11,11)** with three one-dimensional sectors.
+* **Proposition 88, Lemmas 89–90 (new).**
+  * Edge blow-ups: double both ends of an edge using one new dimension. These give extremal realizations with
+    **all probabilities positive in every d ≥ 21**. The first one has the (10,12,13) shape forced by Theorem 84.
+  * The difference vector of a twin pair lies in the pair sectors (Lemma 89).
+  * A context has at most nine saturated events (Lemma 90).
+  * So the real question is whether every extremal graph is a blow-up of H33. An (11,11,11) example with all
+    probabilities positive cannot be a blow-up, since un-blowing it would give 31 positive-probability events in
+    d = 19, which Theorem 31 excludes.
 
 **Where minimality stands.** **n_min ∈ [30, 33] and d_min ∈ [19, 20]**, and H33 attains both upper ends.
 * Excluding dimension 19 means excluding every (10,10,10) support with ϑ(H̄) = 3 whose realization has rank 19. A
@@ -116,6 +124,64 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
 * In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 85).
 * The partitions (10,10,11), (10,10,12) and (10,11,11) need dimension ≥ 20. So 31 or 32 events would improve the
   event record, not the dimension record.
+
+### 1.3 Self-testing with H33 (new, 7 Dec 2026)
+
+Full checks: `search/self_test.py` (log `search/self_test.log`). This is the graph-theoretic self-testing of Bharti
+et al. (PRL 122, 250403, 2019), applied to the GHZ paradox.
+
+**Setting.**
+* A quantum realization of the 33 events is a state ρ on any Hilbert space and projections P_i of any rank, with
+  P_iP_j = 0 whenever i ≠ j are non-adjacent in H33. In particular, the projections within each context are
+  orthogonal.
+* No assumption is made on the dimension, the ranks or purity. The exclusivity relations are assumed, as in all
+  contextuality-based self-testing.
+* Purify ρ to ψ. Then the Gram matrix X of (ψ, P_1ψ, …, P_33ψ) is feasible for the theta SDP of H̄33: X_00 = 1,
+  X_ii = X_0i, X_ij = 0 on the 432 exclusive pairs, X ⪰ 0. Its objective is the GHZ sum Σ_i ⟨ψ|P_i|ψ⟩ ≤ 3.
+
+**Theorem 86 (H33 self-tests its realization).** Suppose Σ_i ⟨ψ|P_i|ψ⟩ = 3. Then X equals the ideal Gram matrix X*,
+which is rational:
+* ⟨ψ|P_i|ψ⟩ = 1/9 for points and 1/12 for lines;
+* ⟨ψ|P_aP_ℓ|ψ⟩ = 1/36 on incident point–line pairs;
+* ⟨ψ|P_bP_c|ψ⟩ = 1/24 on distinct parallel line pairs.
+
+Hence span{P_iψ} is 20-dimensional, and some isometry maps ψ and the vectors P_iψ onto the ideal ψ and √c_i g_i.
+
+*Proof.* There are two independent proofs.
+1. *Via Theorem 5.* Normalizing the nonzero P_iψ gives a GHZ realization of a spanning subgraph of H33. Lemma 3 forces
+   all nine points to be present. Theorem 5 then forces all 24 lines and the whole graph H33, whose realization is
+   unique.
+2. *Exact computation.* Take the certificate Z of Proposition 87, with ker Z = range X*. Any optimal X has
+   ⟨Z, X⟩ = 0, so range X ⊆ range X*. With U an integer basis of range X*, the map M ↦ A(UMU^T) on symmetric
+   20 × 20 matrices has full rank 210 modulo the prime 2147483629, so the optimal face is the single point X*. ∎
+
+**Proposition 87 (robust self-testing, explicit constant).**
+* *The certificate.* There is an Aut(H33)-invariant rational dual matrix Z. Its free orbital parameters are 12/23 on
+  pairs of copies of the same line and 19/46 on intersecting B–C pairs. It satisfies Z X* = 0 and ⟨Z, X⟩ = 3 − Σ_i X_ii
+  for every feasible X.
+* *Its spectrum.* The characteristic polynomial is λ^20 (23λ − 33)^12 (23λ² − 432λ + 1518). So Z ⪰ 0, its rank is 14
+  = 34 − rank X* (strict complementarity, exact), and its smallest nonzero eigenvalue is λ = 33/23.
+* *The bound.* If Σ_i ⟨ψ|P_i|ψ⟩ ≥ 3 − ε, then
+  `‖X − X*‖_F ≤ (1 + ‖A‖/σ)(√(8ε/λ) + ε/λ) ≤ 22.95 √ε + 6.77 ε`.
+  Here ‖A‖ = √(3/2) is the norm of the constraint map, and σ = 0.1405 is its smallest singular value on the face.
+
+*Proof.* Let K = ker X* and R = range X*.
+1. ε ≥ ⟨Z, X⟩ ≥ λ tr X_KK.
+2. ‖X_RK‖_F² ≤ tr X_RR · tr X_KK ≤ 4ε/λ.
+3. X_RR − X* is supported on R and has A(X_RR − X*) = −A(X_RK + X_KR + X_KK). So its norm is at most ‖A‖/σ times
+   that of the right-hand side. ∎
+
+**Numbers and consequences.**
+* *The true worst case.* Exact SDPs at ε = 10⁻² to 10⁻⁵ give much smaller deviations, and the order √ε is attained:
+  * every probability lies within 0.52√ε of 1/9 or 1/12;
+  * every point–line entry lies within 0.14√ε of its ideal value;
+  * every line–line entry lies within 0.24√ε.
+* *Vector level.* By Powers–Størmer, Σ_i ‖x_i − x_i*‖² ≤ ‖X − X*‖_1 for suitable representatives. So the states P_iψ
+  are certified up to an isometry and an error O(ε^(1/4)).
+* *For experiments.* A measured GHZ sum of three bases of at least 3 − ε certifies the whole 20-dimensional
+  configuration and all 33 event probabilities. KCBS-type self-tests certify only a qutrit. The white-noise
+  threshold of H33 is 1/(3 − 33/20) = 20/27 ≈ 0.741, against 37/54 ≈ 0.685 for Perkel. Self-testing was not checked
+  for Perkel or H36.
 
 ---
 
@@ -300,7 +366,7 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
 
 * A dimension-19 realization needs a (10,10,10) support with ϑ(H̄) = 3 that meets every constraint above.
-* Extremal side (Corollary 85): a 33-event realization in dimension 20 with contexts (11,11,11), and extremal realizations with all probabilities positive in d ≥ 21.
+* Extremal side: a 33-event realization in dimension 20 with contexts (11,11,11) (Corollary 85). Is every extremal graph a blow-up of H33 (Proposition 88)?
 * Open sub-cases: non-uniform probabilities with one or two isoclinic pairs; non-aligned triples; uniform
   probabilities (8,700 degree profiles); the scalar case (55 profiles).
 * **Searches (not proofs).** The best 30-event support found has ϑ = 2.93747 (exact bound 2.9385). The overnight
@@ -1863,8 +1929,10 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
 * `search/rigid_events.py`, `search/rigid_events.log`: Theorem 21 (exact LP, MILP, sharpness in H33, the identity
   of the remark on H36 and H37).
 * `search/projection_bound.py`: symbolic checks for Lemma 29, Corollary 30 and Theorem 31 (d ≥ 19).
-* `search/extremal.py`, log `search/extremal.log`: Proposition 83 (multiplicity algebra, p(W) = 0 for H33) and the
-  degenerate extremal examples in d = 21–23.
+* `search/extremal.py`, log `search/extremal.log`: Proposition 83 (multiplicity algebra, p(W) = 0 for H33), the
+  degenerate extremal examples and the edge blow-ups (Proposition 88) in d = 21–23.
+* `search/self_test.py`, log `search/self_test.log`: Theorem 86 and Proposition 87 (exact uniqueness of the theta
+  optimum, exact strict-complementarity certificate, robust constants, numerical worst cases).
 * `search/projection_d19.py`: §1.2–2.2 numerical checks: H33's equality structure, the two dimension-19 shapes of
   Lemma 33, and (`--adversarial`) an adversarial test of Lemma 29.
 * `search/tail_obstruction.py`, `search/construction30_isoclinic.py`: exact algebra for Theorems 35–36, excluding

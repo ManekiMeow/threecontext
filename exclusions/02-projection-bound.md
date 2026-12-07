@@ -4,7 +4,8 @@ Full proofs for [RESULTS.md](../RESULTS.md) §1.2. Statement numbers are global 
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85.
+**Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85; Proposition 88;
+Lemmas 89, 90.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -160,7 +161,8 @@ t = 10p + q, so n = 27p + 2q; with p = 1 this is 4. (4 ⇒ 5) is clear. ∎
 *Degenerate extremal realizations exist in every dimension d ≥ 20* (`search/extremal.py`, part (c)). Split a point p
 of H33 into p′ = a g_p + b e and p″ = −b g_p + a e, with e a new unit vector and a² + b² = 1, and add e to one line
 context. The graph stays triangle-free, θ stays 3, n grows by 2 and d by 1. But e has probability 0. So the meaningful
-question is whether there are extremal realizations **with all probabilities positive** other than H33.
+question is whether there are extremal realizations **with all probabilities positive** other than H33. Proposition 88
+below answers this too, so the right notion of a genuinely new extremal graph is a *twin-free* one.
 
 **Theorem 84 (ten-event contexts).** In an extremal realization let C be a context with 10 events. Then exactly one
 other context B has S_B ∩ S_C = ℂψ, and B has at least 12 events of positive probability. If it has exactly 12, they
@@ -199,15 +201,57 @@ then H33 by Theorem 5, or contexts (11, 11, 11) with three one-dimensional pair 
 *Proof.* x + y + z = 3. Sectors (3, 0, 0) give (12, 12, 9). Sectors (2, 1, 0) give (12, 11, 10), whose ten-event
 context would need d ≥ 21 by Theorem 84. Sectors (1, 1, 1) give (11, 11, 11). ∎
 
+**Proposition 88 (edge blow-ups).** Let u ~ v be an edge between contexts X and Y of a realization, and e a unit
+vector orthogonal to everything. Replace g_u by a g_u + b e and −b̄ g_u + ā e, and g_v by c g_v + d e and
+−d̄ g_v + c̄ e (|a|² + |b|² = |c|² + |d|² = 1, all four coefficients nonzero, generic). The result is a realization with
+n + 2 events in dimension d + 1, in which u and v are each replaced by two twins (same context, same neighbourhood) and
+the four new events span a K_{2,2}. It is still triangle-free (blowing up vertices into independent twins cannot create
+a triangle), θ is still 3, and all probabilities stay positive. So **extremal realizations with all probabilities
+positive exist in every dimension d ≥ 20**: blow-ups of H33. The first blow-up of a point and a C-line through it has
+contexts (10, 12, 13), exactly the shape that Theorem 84 forces (`search/extremal.py`, part (d)). ∎
+
+**Lemma 89 (twins in extremal realizations).** Let u′, u″ be twins of positive probability in context X of an
+extremal realization, s = √(c_u′ + c_u″), and h = (√c_u″ g_u′ − √c_u′ g_u″)/s, the direction of the twin pair that is
+orthogonal to ψ. Then h lies in the pair sectors Q_XY ⊕ Q_XZ: it has no trine component. For an event y of Y outside the
+common neighbourhood, ⟨y|Q_XY h⟩ = 0. The merged vector g = (√c_u′ g_u′ + √c_u″ g_u″)/s satisfies ‖Qg‖² = 1 − 9s².
+
+*Proof.* For y ∈ Y outside the neighbourhood, ⟨y|h⟩ = 0. For y inside it, the edge formula for u′ and for u″ gives
+⟨y|h⟩ = ⟨y|Q_XY h⟩, since the 3√(c c_y) terms cancel. Hence ‖Π_Y h‖² = Σ_y |⟨y|h⟩|² ≤ ‖Q_XY h‖². But Π_Y acts on S_X as
+1 on ψ, as a contraction by 1/2 on the trine part and as 1 on Q_XY, so ‖Π_Y h‖² = (1/4)‖t_h‖² + ‖Q_XY h‖². So t_h = 0,
+with equality in the inequality. The last claim adds ‖Qg_u′‖² + ‖Qg_u″‖² = 2 − 9s² (Lemma 3) over the orthonormal
+change of basis (g_u′, g_u″) → (g, h). ∎
+
+In a blow-up, h = e for both twin pairs. In Theorem 84, h = q_AC.
+
+**Lemma 90 (at most nine saturated events per context).** In an extremal realization, the saturated events of a context
+X (probability 1/9) number at most 9. With exactly 9, every positive event of each other context Y is adjacent to
+exactly three of them.
+
+*Proof.* A saturated x has Qg_x = 0, so its edge weights into Y are 3√(c_x c_y), and as in Theorem 84 its
+Y-neighbourhood N_x has Y-mass 1/3, while two saturated x, x′ have common Y-mass 1/12. In L²(Y, c) the indicators
+1_{N_x} and the constant 1 therefore have Gram matrix [[1, 1/3],[1/3, I/4 + J/12]]. Its Schur complement
+I/4 − J/36 is PSD only for k ≤ 9 saturated events. For k = 9 it is singular, so Σ_x 1_{N_x} = 3 on every positive
+event of Y. ∎
+
+H33 attains Lemma 90 with its nine points.
+
 **What this leaves.**
 * d = 20, 33 events: the (11, 11, 11) case. Every pair of contexts then shares a two-dimensional subspace
-  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply.
-* d = 21, 35 events with a ten-event context: contexts (13, 12, 10), and the 22 events of B ∪ C carry the point–line
-  incidence of H33 with one point split into twins. The degenerate example above has this shape; whether one exists
-  with all probabilities positive is open.
-* A continuous search in the normal form (three orthogonal matrices, penalty Σ G_ab² G_bc² G_ca²) did not rediscover
-  H33 from six random starts, so it says nothing about (11, 11, 11). It was not kept.
+  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Lemma 90 gives at least two deficient
+  events per context. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
+  is not a blow-up of anything, since that would be a realization with 31 positive-probability events in dimension
+  19, excluded by Theorem 31. So it would be a
+  genuinely new extremal graph.
+* Is every extremal realization obtained from H33 by edge blow-ups and zero-probability paddings? In dimension 20
+  this is the (11, 11, 11) question. In dimension 21, Theorem 84 and Lemma 89 show that a ten-event context always
+  carries a twin pair whose difference vector is the sector vector q_AC.
+* Continuous searches in the normal form did not rediscover H33, so they say nothing about (11, 11, 11). Three were
+  tried and not kept:
+  * the penalty Σ G_ab² G_bc² G_ca² from six random starts;
+  * a smoothed ℓ¹ penalty on the cross Gram, which collapses onto one event;
+  * the same with Lemma 3 imposed, which stalls at about 160 edges and 150–250 triangles.
 
 **Reproduction.** `python3 search/extremal.py` (log `search/extremal.log`). It checks the multiplicity algebra of
 Proposition 83 and that p(W) = 0 holds exactly for H33, and it builds and checks the degenerate examples for d = 21, 22
-and 23. Theorem 84 and Corollary 85 are proved above without computation.
+and 23 and the edge blow-ups of Proposition 88. Theorem 84, Corollary 85 and Lemmas 89–90 are proved above without
+computation.

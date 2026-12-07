@@ -6,6 +6,9 @@
 (c) Degenerate extremal realizations exist in every dimension d >= 20: split a point p of H33 into
     p' = a g_p + b e, p'' = -b g_p + a e (e a new unit vector) and add e to a line context.  n grows by 2, d by 1,
     the graph stays triangle-free and theta = 3, but e has probability 0.  Checked numerically for d = 21, 22, 23.
+(d) Edge blow-ups (Proposition 88): for an edge u ~ v, replace g_u by a g_u + b e, -b g_u + a e and g_v by
+    c g_v + d e, -d g_v + c e.  All probabilities stay positive.  Checked for d = 21, 22, 23; the first blow-up
+    (a point and a C-line through it) has contexts (10, 12, 13), the shape forced by Theorem 84.
 
 usage: python3 search/extremal.py      (seconds)
 """
@@ -81,3 +84,23 @@ for k in range(3):
     ctx[0].append(m)
     ctx[1].append(m + 1)
     check(vecs, ctx, f"padded x{k + 1}")
+
+
+print("(d) edge blow-ups of H33 (all probabilities positive)")
+vecs = realize(G)
+ctx = [list(range(nP)), list(range(nP, nP + nL)), list(range(nP + nL, n))]
+Gm = vecs.T @ vecs
+todo = [(0, next(j for j in ctx[2] if abs(Gm[0, j]) > 1e-9)),          # point 0 and a C-line through it
+        (1, next(j for j in ctx[1] if abs(Gm[1, j]) > 1e-9)),          # point 1 and a B-line through it
+        (ctx[1][0], next(j for j in ctx[2] if abs(Gm[ctx[1][0], j]) > 1e-9))]   # a B-C edge
+for k, (u, v) in enumerate(todo):
+    D, m = vecs.shape
+    vecs = np.vstack([vecs, np.zeros((1, m))])
+    e = np.zeros(D + 1)
+    e[-1] = 1
+    gu, gv = vecs[:, u].copy(), vecs[:, v].copy()
+    vecs[:, u], vecs[:, v] = 0.6 * gu + 0.8 * e, 0.8 * gv + 0.6 * e
+    vecs = np.hstack([vecs, (-0.8 * gu + 0.6 * e)[:, None], (-0.6 * gv + 0.8 * e)[:, None]])
+    for w, new in ((u, m), (v, m + 1)):
+        next(I for I in ctx if w in I).append(new)
+    check(vecs, ctx, f"blow-up x{k + 1} (contexts {[len(I) for I in ctx]})")

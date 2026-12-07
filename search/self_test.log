@@ -1,0 +1,11 @@
+(a) X*: value 3, rank 20, exclusive pairs 432, PSD True
+(b) uniqueness: rank of M -> A(U M U^T) mod 2147483629 = 210 of 210 (injective: the optimum is unique)
+(c) Z X* = 0 leaves 2 free parameter(s) [BC_same, BC_int]; t = 3
+    rational choice {BC_same: 12/23, BC_int: 19/46}: Z X* = 0 exactly; eigenvalues min -2.43e-15, rank 14, lambda = smallest nonzero = 1.434783  (exact char. poly. check below)
+    char. poly. of Z = lambda**20*(23*lambda - 33)**12*(23*lambda**2 - 432*lambda + 1518)/504036361936467383
+    ||A|| = 1.2247, sigma = 0.1405, lambda = 1.4348:  ||X - X*||_F <= 22.95 sqrt(eps) + 6.77 eps
+(d) worst-case |X_ij - X*_ij| at value 3 - eps (numerical SDP), divided by sqrt(eps):
+    eps = 1e-02: c_point 0.563, c_line 0.558, point-line edge 0.186, B-C edge 0.284
+    eps = 1e-03: c_point 0.529, c_line 0.516, point-line edge 0.148, B-C edge 0.248
+    eps = 1e-04: c_point 0.518, c_line 0.502, point-line edge 0.140, B-C edge 0.238
+    eps = 1e-05: c_point 0.515, c_line 0.508, point-line edge 0.138, B-C edge 0.235
