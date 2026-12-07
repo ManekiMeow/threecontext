@@ -33,7 +33,7 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1–2 below
 | question | result |
 |---|---|
 | (1) smaller graph than Perkel (57 vertices) | **H33: 33 events, dimension 20** (exact; §1.1). Built from the affine plane AG(2,3): the 9 points form one context and two copies of the 12 lines the other two. Its realization is unique, so dimension 20 is forced, real or complex. It came from the equality case of Theorem 5, not from a search. Previous records: the 36-vertex tri-Cayley graph H36 (dimension 26) and Perkel (57 vertices, dimension 37); see §3. |
-| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 31). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Whether 30–32 events or dimension 19 are possible is open. |
+| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 6). The projection bound **n ≤ 2d − 7** (Corollary 30) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 31). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 85). Whether 30–32 events or dimension 19 are possible is open. |
 | (3) exclusions | §2 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 35–36); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 67, 75); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 55, 77). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemmas 78–82). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 38, Proposition 37). |
 | (4) other examples | §3. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
 | (5) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 30; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 31, §4.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 4.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 4.8, Theorem 15). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 4.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 19). Attempts to build a KS set on H33 in d = 20 all fail, and the structure behind this (four 5-dimensional class blocks, a duality W, a 10000-ray orbit of GHZ states) is in Section 4.11. **Symmetric families (Section 4.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 4.12–4.13):**
@@ -99,11 +99,21 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
 * **Theorem 31 (dimension 19 forces 30 events).** Equality in Lemma 29 gives eight trine blocks and pair sectors;
   31 events would make two size-10 contexts with twin deficient events, and an integrality mismatch 1/12 against a
   multiple of 1/9. So d = 19 needs exactly 30 events in contexts (10,10,10).
+* **Proposition 83 (extremal realizations, n = 2d − 7; new).** Equality forces the normal form ℂψ ⊕ eight trine
+  blocks ⊕ pair sectors Q_12, Q_13, Q_23 of total dimension d − 17. Equivalently W = G − I has spectrum
+  2, 1^(d−17), (1/2)^16, (−1)^(d−7), or W⁴ − (5/2)W³ + (5/2)W − I = 0. So an extremal realization is a choice of
+  bases of three fixed subspaces, and on every edge the normalized trine components meet at inner product −1/2.
+  Degenerate extremal examples (with a zero-probability event) exist in every d ≥ 20.
+* **Theorem 84 and Corollary 85 (new).** In an extremal realization, a 10-event context C shares no pair sector with
+  one other context B, which then needs ≥ 12 events, so d ≥ 21. *Idea:* any two of the nine probability classes of
+  C have common B-mass 1/12, and each B-event covers only three pairs; with 12 events this is AG(2,3) again. Hence
+  **a 33-event realization in dimension 20 is H33 or has contexts (11,11,11)** with three one-dimensional sectors.
 
 **Where minimality stands.** **n_min ∈ [30, 33] and d_min ∈ [19, 20]**, and H33 attains both upper ends.
 * Excluding dimension 19 means excluding every (10,10,10) support with ϑ(H̄) = 3 whose realization has rank 19. A
   negative answer for all (10,10,10) supports would give n_min ≥ 31 as well. §2 collects everything known about that
   case.
+* In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 85).
 * The partitions (10,10,11), (10,10,12) and (10,11,11) need dimension ≥ 20. So 31 or 32 events would improve the
   event record, not the dimension record.
 
@@ -290,6 +300,7 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
 
 * A dimension-19 realization needs a (10,10,10) support with ϑ(H̄) = 3 that meets every constraint above.
+* Extremal side (Corollary 85): a 33-event realization in dimension 20 with contexts (11,11,11), and extremal realizations with all probabilities positive in d ≥ 21.
 * Open sub-cases: non-uniform probabilities with one or two isoclinic pairs; non-aligned triples; uniform
   probabilities (8,700 degree profiles); the scalar case (55 profiles).
 * **Searches (not proofs).** The best 30-event support found has ϑ = 2.93747 (exact bound 2.9385). The overnight
@@ -1852,6 +1863,8 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
 * `search/rigid_events.py`, `search/rigid_events.log`: Theorem 21 (exact LP, MILP, sharpness in H33, the identity
   of the remark on H36 and H37).
 * `search/projection_bound.py`: symbolic checks for Lemma 29, Corollary 30 and Theorem 31 (d ≥ 19).
+* `search/extremal.py`, log `search/extremal.log`: Proposition 83 (multiplicity algebra, p(W) = 0 for H33) and the
+  degenerate extremal examples in d = 21–23.
 * `search/projection_d19.py`: §1.2–2.2 numerical checks: H33's equality structure, the two dimension-19 shapes of
   Lemma 33, and (`--adversarial`) an adversarial test of Lemma 29.
 * `search/tail_obstruction.py`, `search/construction30_isoclinic.py`: exact algebra for Theorems 35–36, excluding

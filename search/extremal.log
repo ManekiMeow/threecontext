@@ -1,0 +1,7 @@
+(a) tr W = tr W^3 = 0:  r = 16*p, t = 10*p + q, n = 27*p + 2*q;  p = 1: n = 2*q + 27, d = n - t = q + 17
+(b) H33: p(W) = 0 exactly: True | tr W, tr W^3: 0 0
+(c) padding H33 (a = 0.6, b = 0.8)
+    H33: n = 33, d = 20, 2d - 7 = 33, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 8.3e-02, spectrum of W = {-1.0: 13, 0.5: 16, 1.0: 3, 2.0: 1}
+    padded x1: n = 35, d = 21, 2d - 7 = 35, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 6.8e-31, spectrum of W = {-1.0: 14, 0.5: 16, 1.0: 4, 2.0: 1}
+    padded x2: n = 37, d = 22, 2d - 7 = 37, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 3.6e-33, spectrum of W = {-1.0: 15, 0.5: 16, 1.0: 5, 2.0: 1}
+    padded x3: n = 39, d = 23, 2d - 7 = 39, triangles = 0, top eigenvalue of G = 3.000000, context masses = [1.0, 1.0, 1.0], min probability = 1.1e-32, spectrum of W = {-1.0: 16, 0.5: 16, 1.0: 6, 2.0: 1}

@@ -1,13 +1,14 @@
-# The three-projection bound and 31 events in dimension 19
+# The three-projection bound, 31 events in dimension 19, and extremal realizations
 
 Full proofs for [RESULTS.md](../RESULTS.md) §1.2. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Lemma 29; Corollary 30; Theorem 31.
+**Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85.
 
 **Computation files used** (paths cited in the proofs below):
 
+* `search/extremal.py` (log `search/extremal.log`)
 * `search/gap_search.py`
 * `search/gap_search_results.json`
 * `search/projection_bound.py`
@@ -119,3 +120,94 @@ Three seeds and 150 mutations per seed were run for each partition (1800 mutatio
 The last column comes from rational dual certificates verified by `dualcert.exact_upper`, reproduced with
 `python search/gap_search.py --verify --output search/gap_search_results.json`. It excludes those four individual
 graphs. **Failure to find θ = 3 in these runs does not exclude any of the four size partitions.**
+
+## Extremal realizations: n = 2d − 7 (new, 7 Dec 2026)
+
+Call a realization **extremal** if n = 2d − 7, i.e. equality holds in Corollary 30. Zero-probability events are
+allowed below unless stated otherwise. H33 is extremal (n = 33, d = 20). Write x, y, z for the dimensions of the pair
+sectors Q_12, Q_13, Q_23 (one-dimensional blocks of Lemma 29 on which exactly two contexts are 1).
+
+**Proposition 83 (normal form and spectrum of extremal realizations).** Let ψ be unique (the eigenvalue 3 of G is
+simple). Then the following are equivalent.
+
+1. n = 2d − 7.
+2. The span decomposes orthogonally as ℂψ ⊕ (eight trine blocks) ⊕ Q_12 ⊕ Q_13 ⊕ Q_23. On each trine block the
+   three contexts are rank-one projections summing to (3/2)I; Q_kl ⊂ S_k ∩ S_l is orthogonal to the third context;
+   x + y + z = d − 17, and the contexts have 9 + x + y, 9 + x + z and 9 + y + z events.
+3. The frame operator is F = (3/2)I + (3/2)|ψ⟩⟨ψ| + (1/2)Q, with Q the projection onto the pair sectors.
+4. W = G − I has spectrum 2^1, 1^(d−17), (1/2)^16, (−1)^(d−7).
+5. W⁴ − (5/2)W³ + (5/2)W − I = 0.
+
+*Proof.* (1 ⇒ 2) is the equality structure of Lemma 29 in Corollary 30: tr(A_1A_2A_3) = −1 needs exactly eight trine
+blocks (−1/8 each), and the remaining one-dimensional blocks carry exactly two of the A_k; counting ranks gives the
+context sizes. (2 ⇒ 3): F is 3 on ψ, 3/2 on the trine blocks and 2 on the pair sectors. (3 ⇒ 4): G = g*g and F = gg*
+have the same nonzero spectrum, with multiplicities 1, d − 17, 16, and G has n − d = d − 7 zero eigenvalues.
+(4 ⇒ 1): the multiplicities add up to 2d − 7. (5 ⇒ 4): tr W = 0, and tr W³ = 0 because W is supported on a
+triangle-free tripartite graph. If 2, 1, 1/2, −1 have multiplicities p, q, r, t, these two traces give r = 16p and
+t = 10p + q, so n = 27p + 2q; with p = 1 this is 4. (4 ⇒ 5) is clear. ∎
+
+*Consequences.*
+* For fixed (x, y, z) the triple of context spans is unique up to unitary equivalence. An extremal realization is
+  therefore the same thing as a choice of orthonormal bases of three fixed subspaces whose cross non-orthogonality
+  graph is triangle-free. In d = 20 every extremal realization is cospectral with H33.
+* **Edge formula.** For an edge b ~ c between contexts k and l, triangle-freeness gives ⟨g_b|F|g_c⟩ = 2⟨g_b|g_c⟩
+  (as in Theorem 31, step 2), so ⟨g_b|g_c⟩ = 3√(c_b c_c) + ⟨g_b|Q_kl|g_c⟩.
+* **Trine coordinates.** Model the trine blocks as ℂ⁸ ⊗ ℝ² with unit vectors e_1 + e_2 + e_3 = 0, and write
+  g_i = √c_i ψ + u_i ⊗ e_k + (sector part) for i in context k. Lemma 3 reads ‖Qg_i‖² = 1 − 9c_i, so ‖u_i‖² = 8c_i,
+  and the u_i of one context form a Parseval frame of ℂ⁸. Comparing with the edge formula, ⟨u_b|u_c⟩ = −4√(c_b c_c)
+  on every cross edge: **the normalized trine components of adjacent events have inner product exactly −1/2.**
+
+*Degenerate extremal realizations exist in every dimension d ≥ 20* (`search/extremal.py`, part (c)). Split a point p
+of H33 into p′ = a g_p + b e and p″ = −b g_p + a e, with e a new unit vector and a² + b² = 1, and add e to one line
+context. The graph stays triangle-free, θ stays 3, n grows by 2 and d by 1. But e has probability 0. So the meaningful
+question is whether there are extremal realizations **with all probabilities positive** other than H33.
+
+**Theorem 84 (ten-event contexts).** In an extremal realization let C be a context with 10 events. Then exactly one
+other context B has S_B ∩ S_C = ℂψ, and B has at least 12 events of positive probability. If it has exactly 12, they
+all have probability 1/12. In that case C has exactly two deficient events of positive probability, with combined
+probability 1/9 and identical B-neighbourhoods, and the B-neighbourhoods are the 12 lines of AG(2,3) on the nine
+classes of C (the twins counted as one). In particular d ≥ 21.
+
+*Proof.*
+1. |C| = 9 + (dimensions of its two sectors) = 10, so one sector of C is 0 and the other is 1. Let B be the context of
+   the zero sector and A the third. Then S_B ∩ S_C = ℂψ, and S_C = ψ ⊕ T_C ⊕ Q_AC with dim Q_AC = 1.
+2. With Q_BC = 0 the edge formula gives ⟨g_b|g_c⟩ = 3√(c_b c_c) on B–C edges. Zero-probability events therefore have
+   no B–C edges. Expanding ψ in the other context: the C-neighbourhood of a positive B-event has C-mass 1/3, and the
+   B-neighbourhood of a positive C-event has B-mass 1/3.
+3. Π_B acts on ψ, T_C and Q_AC as 1, 1/4 and 0. Let c, c′ ∈ C be distinct, both of positive probability, c saturated
+   (c_c = 1/9, so Qg_c = 0). Then ⟨g_c|Π_B|g_c′⟩ = (3/4)√(c_c c_c′). By step 2 the same entry is
+   9√(c_c c_c′) Σ_{b ∈ N(c) ∩ N(c′)} c_b. So their common B-neighbourhood has B-mass exactly 1/12.
+4. The deficits δ_c = 1/9 − c_c ≥ 0 (Lemma 3) add up to 1/9. A set of k C-events of mass 1/3 has deficit (k − 3)/9,
+   so a B-neighbourhood consists of three saturated events, or of four events containing every deficient event.
+   * If some C-event has probability 0, it carries the whole deficit, the other nine are saturated, and it has no
+     B-neighbours.
+   * Otherwise there are m ≥ 2 deficient events (one would carry deficit 1/9 and probability 0). By step 2 each has a
+     B-neighbour, so they all have the same B-neighbourhood. Their columns in the B × C overlap matrix,
+     3√c_c (√c_b [b ∈ N(c)])_b, are then proportional. That matrix has rank dim Π_B S_C = 9 (ψ and the eight trine
+     blocks), so 9 ≤ (10 − m) + 1 and m = 2.
+   Either way the positive C-events fall into nine classes of mass 1/9 (the saturated events, and the twin pair if
+   m = 2), and every positive B-event is adjacent to exactly three classes.
+5. By step 3 (for the twin class, take c saturated and c′ a twin), any two classes have a common B-neighbourhood of
+   mass 1/12 > 0. So each of the C(9,2) = 36 pairs of classes is covered by a positive B-event, and each such event
+   covers C(3,2) = 3 pairs. Hence there are at least 12 positive B-events. With exactly 12, each pair is covered once,
+   so every B-event has mass 1/12 and the neighbourhoods form a Steiner triple system on 9 points, which is AG(2,3).
+   Finally |B| = 9 + dim Q_AB ≥ 12 gives d = 17 + dim Q_AB + 1 ≥ 21. ∎
+
+**Corollary 85 (dimension 20).** An extremal realization in dimension 20 (33 events) has contexts (9, 12, 12), and is
+then H33 by Theorem 5, or contexts (11, 11, 11) with three one-dimensional pair sectors.
+
+*Proof.* x + y + z = 3. Sectors (3, 0, 0) give (12, 12, 9). Sectors (2, 1, 0) give (12, 11, 10), whose ten-event
+context would need d ≥ 21 by Theorem 84. Sectors (1, 1, 1) give (11, 11, 11). ∎
+
+**What this leaves.**
+* d = 20, 33 events: the (11, 11, 11) case. Every pair of contexts then shares a two-dimensional subspace
+  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply.
+* d = 21, 35 events with a ten-event context: contexts (13, 12, 10), and the 22 events of B ∪ C carry the point–line
+  incidence of H33 with one point split into twins. The degenerate example above has this shape; whether one exists
+  with all probabilities positive is open.
+* A continuous search in the normal form (three orthogonal matrices, penalty Σ G_ab² G_bc² G_ca²) did not rediscover
+  H33 from six random starts, so it says nothing about (11, 11, 11). It was not kept.
+
+**Reproduction.** `python3 search/extremal.py` (log `search/extremal.log`). It checks the multiplicity algebra of
+Proposition 83 and that p(W) = 0 holds exactly for H33, and it builds and checks the degenerate examples for d = 21, 22
+and 23. Theorem 84 and Corollary 85 are proved above without computation.
