@@ -8,7 +8,7 @@ standard name: it is not Perkel or any other named graph, so this folder uses th
 * Edges (non-orthogonal pairs): a point and a line are adjacent if the point lies on the line; a B-line and a
   C-line are adjacent if they are distinct and parallel.
 
-The realization is unique up to unitaries (RESULTS.md Theorem 5) and lives in R^20.
+The realization is unique up to unitaries (RESULTS.md Theorem 1.2) and lives in R^20.
 
 ## Convention (as in `Perkel/`)
 

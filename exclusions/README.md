@@ -2,27 +2,28 @@
 
 Condensed statements are in [RESULTS.md §3](../RESULTS.md#3-exclusions) (the minimality chain and extremal realizations are in §1.2–1.3).
 Each file below contains the full proofs, their reproduction commands and a list of the computation files
-they use. Statement numbers are global and were kept from earlier versions.
+they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#statement-numbers) for the old ones.
 
 | file | topic | statements | condensed in |
 |---|---|---|---|
-| [01-basic-bounds](01-basic-bounds.md) | Basic bounds: trace identity, per-event identity, nine-event contexts, rigid events | Theorems 1, 2, 5, 21; Lemma 3; Corollaries 6, 22 | RESULTS.md §1.2 and §3.1 |
-| [02-projection-bound](02-projection-bound.md) | The three-projection bound, 31 events in dimension 19, extremal realizations | Lemma 29; Corollary 30; Theorem 31; Propositions 83, 88; Theorem 84; Corollary 85; Lemmas 89–92; Theorem 93; Corollaries 94–95; Proposition 97 | RESULTS.md §1.2–1.3 |
-| [03-dimension-19](03-dimension-19.md) | Geometry of dimension 19: shapes, the tail, isoclinic pairs | Corollary 32; Lemma 33; Proposition 34; Theorems 35, 36, 55, 58 | RESULTS.md §3.1 and §3.2 |
-| [04-support-structure](04-support-structure.md) | Support obstructions on 30–32 events | Propositions 39, 96; Corollaries 40, 57b; Theorems 43, 44, 45, 52, 53, 56 | RESULTS.md §3.3 |
-| [05-uniform-probabilities](05-uniform-probabilities.md) | Uniform probabilities | Proposition 37; Theorems 57, 77; Corollaries 57a, 77a; Lemma 76 | RESULTS.md §3.4 |
-| [06-near-rigidity](06-near-rigidity.md) | Near-rigidity budgets | Lemma 59; Corollary 60; Remark 61 | RESULTS.md §3.1 and §3.2 |
-| [07-transfer-aligned](07-transfer-aligned.md) | Transfer matrices, aligned triples and covariant configurations | Lemma 62; Propositions 63, 64 | RESULTS.md §3.2 |
-| [08-scalar-defect](08-scalar-defect.md) | The scalar-defect case (E² scalar) | Lemmas 78, 80, 81, 82; Theorem 79 | RESULTS.md §3.5 |
-| [09-symmetry](09-symmetry.md) | Symmetric supports | Propositions 41, 46, 49; Theorems 42, 47, 48, 50, 51, 54, 65, 67, 75; Lemma 66 | RESULTS.md §3.6 |
-| [10-linear-incidence](10-linear-incidence.md) | Balanced linear-incidence constructions on thirty events | Theorem 38 | RESULTS.md §3.7 |
-| [11-dimension-duality](11-dimension-duality.md) | Upper bounds on the dimension (vector colourings, inertia, strict complementarity) | Propositions 68, 70, 72; Corollary 69; Lemmas 71, 73 | RESULTS.md §3.8 |
+| [01-basic-bounds](01-basic-bounds.md) | Basic bounds: trace identity, per-event identity, nine-event contexts, rigid events | Lemma 1.1, Theorem 1.2, Corollary 1.3, Theorem 3.1 | RESULTS.md §1.2 and §3.1 |
+| [02-projection-bound](02-projection-bound.md) | The three-projection bound, 31 events in dimension 19, extremal realizations | Lemma 1.4, Corollary 1.5, Theorem 1.6, Proposition 1.7, Theorem 1.8, Corollary 1.9, Proposition 1.10, Lemma 1.11, Theorem 1.12, Corollary 1.13, Corollary 1.14, Proposition 1.15 | RESULTS.md §1.2–1.3 |
+| [03-dimension-19](03-dimension-19.md) | Geometry of dimension 19: shapes, the tail, isoclinic pairs | Corollary 3.2, Lemma 3.5, Proposition 3.6, Theorem 3.7, Theorem 3.8, Theorem 3.9, Theorem 3.10 | RESULTS.md §3.1 and §3.2 |
+| [04-support-structure](04-support-structure.md) | Support obstructions on 30–32 events | Proposition 3.14, Proposition 3.13, Corollary 3.15, Theorem 3.16, Theorem 3.17, Theorem 3.18, Theorem 3.19, Theorem 3.20, Theorem 3.21, Corollary 3.22 | RESULTS.md §3.3 |
+| [05-uniform-probabilities](05-uniform-probabilities.md) | Uniform probabilities | Proposition 3.23, Theorem 3.24, Lemma 3.26, Theorem 3.27, Corollary 3.28, Corollary 3.25 | RESULTS.md §3.4 |
+| [06-near-rigidity](06-near-rigidity.md) | Near-rigidity budgets | Lemma 3.3, Corollary 3.4 | RESULTS.md §3.1 and §3.2 |
+| [07-transfer-aligned](07-transfer-aligned.md) | Transfer matrices, aligned triples and covariant configurations | Lemma 3.11, Proposition 3.12 | RESULTS.md §3.2 |
+| [08-scalar-defect](08-scalar-defect.md) | The scalar-defect case (E² scalar) | Lemma 3.29, Theorem 3.30, Lemma 3.31, Lemma 3.32, Lemma 3.33 | RESULTS.md §3.5 |
+| [09-symmetry](09-symmetry.md) | Symmetric supports | Proposition 3.37, Theorem 3.38, Theorem 3.39, Theorem 3.40, Theorem 3.41, Theorem 3.42, Lemma 3.34, Theorem 3.35, Theorem 3.36 | RESULTS.md §3.6 |
+| [10-linear-incidence](10-linear-incidence.md) | Balanced linear-incidence constructions on thirty events | Theorem 3.43 | RESULTS.md §3.7 |
+| [11-dimension-duality](11-dimension-duality.md) | Upper bounds on the dimension (vector colourings, inertia, strict complementarity) | Proposition 3.44, Corollary 3.45, Proposition 3.46, Lemma 3.47, Proposition 3.48, Lemma 3.49 | RESULTS.md §3.8 |
 | [12-search-campaigns](12-search-campaigns.md) | Bounded searches and checkpoint reviews (no global exclusions) | none (search logs; individual graphs are excluded by exact certificates) | RESULTS.md §3.9 |
 
 ## Old section numbers
 
 The proofs were moved verbatim from RESULTS.md as it stood before 7 December 2026, so they still cite its
-section numbers. So do the docstrings of the scripts in `search/` and `ks/` and the files in `briefings/`.
+section numbers. So do the docstrings of the scripts in `search/` and `ks/` and the files in `briefings/`, which also
+use the old statement numbers ([below](#statement-numbers)).
 This table maps them to the current layout (on 8 December an applications section became §2, shifting the
 exclusions to §3, the examples to §4 and the four-context part to §5):
 
@@ -31,12 +32,85 @@ exclusions to §3, the examples to §4 and the four-context part to §5):
 | §1.1–1.6, 1.8, 1.9 (examples) | RESULTS.md §4.1–4.8 |
 | §1.7 (H33) | RESULTS.md §1.1 |
 | §1.10 (linear incidence, campaigns, many exclusion theorems) | exclusions/04, 05, 09, 10, 12 and RESULTS.md §3.3–3.7 |
-| §2 (opening: Theorems 1–6, 21, 22) | exclusions/01; RESULTS.md §1.2, §3.1 |
-| §2.1 (Lemma 29 – Theorem 31) | exclusions/02; RESULTS.md §1.2 |
+| §2 (opening: basic bounds, rigid events) | exclusions/01; RESULTS.md §1.2, §3.1 |
+| §2.1 (Lemma 1.4 – Theorem 1.6) | exclusions/02; RESULTS.md §1.2 |
 | §2.2 (dimension-19 shapes) | exclusions/03; RESULTS.md §3.2 |
-| §2.3 (Theorems 35–36, Proposition 37) | exclusions/03, 05; RESULTS.md §3.2, §3.4 |
+| §2.3 (Theorems 3.7–3.8, Proposition 3.23) | exclusions/03, 05; RESULTS.md §3.2, §3.4 |
 | §2.4 (near-rigidity budgets) | exclusions/06; RESULTS.md §3.1 |
 | §2.5 (transfer, aligned, symmetric constructions, scalar case) | exclusions/07, 08, 09, 12; RESULTS.md §3.2, §3.5, §3.6 |
 | §2.6 (symmetry) | exclusions/09; RESULTS.md §3.6 |
 | §2.7 (upper bounds on d) | exclusions/11; RESULTS.md §3.8 |
 | §3.1–3.16 (four-context KS sets) | RESULTS.md §5.1–5.16 |
+
+## Statement numbers
+
+On 8 December 2026 the statements were renumbered by section in reading order of RESULTS.md (Theorem 3.5 is the
+fifth numbered statement of §3), and fourteen statements were retired. Before that, numbers were global and
+chronological. The scripts in `search/` and `ks/`, their logs, `search/*.md` and `briefings/` still use the old
+numbers; this table translates them. Number 4 was never used, to avoid a clash with the paper's Theorem 4.
+
+| old | now | old | now |
+|---|---|---|---|
+| 3 | Lemma 1.1 | 51 | Theorem 3.42 |
+| 5 | Theorem 1.2 | 52 | Theorem 3.19 |
+| 6 | Corollary 1.3 | 53 | Theorem 3.20 |
+| 7 | Lemma 5.1 | 55 | Theorem 3.9 |
+| 8 | Lemma 5.2 | 56 | Theorem 3.21 |
+| 9 | Corollary 5.3 | 57 | Theorem 3.24 |
+| 10 | Lemma 5.4 | 57a | Corollary 3.25 |
+| 11 | Lemma 5.5 | 57b | Corollary 3.22 |
+| 12 | Lemma 5.6 | 58 | Theorem 3.10 |
+| 12a | Corollary 5.7 | 59 | Lemma 3.3 |
+| 13 | Theorem 5.8 | 60 | Corollary 3.4 |
+| 14 | Lemma 5.9 | 62 | Lemma 3.11 |
+| 15 | Theorem 5.10 | 63 | Proposition 3.12 |
+| 16 | Theorem 5.11 | 66 | Lemma 3.34 |
+| 17 | Theorem 5.12 | 67 | Theorem 3.35 |
+| 18 | Proposition 5.13 | 68 | Proposition 3.44 |
+| 19 | Theorem 5.14 | 69 | Corollary 3.45 |
+| 21 | Theorem 3.1 | 70 | Proposition 3.46 |
+| 23 | Lemma 5.15 | 71 | Lemma 3.47 |
+| 24 | Theorem 5.16 | 72 | Proposition 3.48 |
+| 25 | Proposition 5.17 | 73 | Lemma 3.49 |
+| 26 | Corollary 5.18 | 74 | Proposition 5.21 |
+| 27 | Proposition 5.20 | 75 | Theorem 3.36 |
+| 28 | Theorem 5.19 | 76 | Lemma 3.26 |
+| 29 | Lemma 1.4 | 77 | Theorem 3.27 |
+| 30 | Corollary 1.5 | 77a | Corollary 3.28 |
+| 31 | Theorem 1.6 | 78 | Lemma 3.29 |
+| 32 | Corollary 3.2 | 79 | Theorem 3.30 |
+| 33 | Lemma 3.5 | 80 | Lemma 3.31 |
+| 34 | Proposition 3.6 | 81 | Lemma 3.32 |
+| 35 | Theorem 3.7 | 82 | Lemma 3.33 |
+| 36 | Theorem 3.8 | 83 | Proposition 1.7 |
+| 37 | Proposition 3.23 | 84 | Theorem 1.8 |
+| 38 | Theorem 3.43 | 85 | Corollary 1.9 |
+| 39 | Proposition 3.14 | 86 | Theorem 2.1 |
+| 40 | Corollary 3.15 | 87 | Proposition 2.2 |
+| 41 | Proposition 3.37 | 88 | Proposition 1.10 |
+| 42 | Theorem 3.38 | 91 | Lemma 1.11 |
+| 43 | Theorem 3.16 | 93 | Theorem 1.12 |
+| 44 | Theorem 3.17 | 94 | Corollary 1.13 |
+| 45 | Theorem 3.18 | 95 | Corollary 1.14 |
+| 47 | Theorem 3.39 | 96 | Proposition 3.13 |
+| 48 | Theorem 3.40 | 97 | Proposition 1.15 |
+| 50 | Theorem 3.41 | | |
+
+Retired statements:
+
+| old | statement | what happened |
+|---|---|---|
+| Theorem 1 | n ≥ 27, d ≥ 17 | The trace identity is now the summed form of Lemma 1.1; d ≥ 17 is superseded by Corollary 1.3. |
+| Theorem 2 | n = 27 is impossible | Superseded by Corollary 1.3 (n ≥ 30). |
+| Corollary 12b | local symmetry form of Corollary 5.7 | Not used; removed. |
+| Lemma 20 | state-averaging test | Merged into Lemma 5.6 (the same test, with its duality). |
+| Corollary 22 | rigid events below 33 events | The exact part is superseded by Corollary 3.2; the compactness (stability) part is an unnumbered remark in [01](01-basic-bounds.md). |
+| Proposition 46 | one excluded six-orbit C5 quotient | Superseded by Theorem 3.36; the record moved to [12](12-search-campaigns.md). |
+| Proposition 49 | iterated probability budgets | A pruning rule; moved, unnumbered, to [12](12-search-campaigns.md). |
+| Theorem 54 | phase exclusions for nine C5 quotients | Superseded by Theorem 3.36; the record moved to [12](12-search-campaigns.md). |
+| Remark 61 | structure in the generic shape | Perfect matchings and the bound \|N_l(x)\| + \|N_m(x)\| ≤ 10 follow from Theorem 3.19 in every dimension; the 35-edge bound for an isoclinic pair is after Theorem 3.10 in [03](03-dimension-19.md); the transfer form stays, unnumbered, in [06](06-near-rigidity.md). |
+| Proposition 64 | covariant configurations | Superseded by Theorem 3.35; a summary stays in [07](07-transfer-aligned.md). |
+| Theorem 65 | six symmetric 30-event families | Included in Theorem 3.35; a note stays in [09](09-symmetry.md). |
+| Lemma 89 | twins in extremal realizations | Merged into Lemma 1.11 (the case of two events). |
+| Lemma 90 | at most nine saturated events per context | The bound is immediate (ten events of probability 1/9 exceed 1); with nine saturated events the context has nine events of positive probability, the case of Theorem 1.2. Removed. |
+| Lemma 92 | the trine cocycle | A restatement of the spectral identity of Proposition 1.7; kept, unnumbered, in [02](02-projection-bound.md). |

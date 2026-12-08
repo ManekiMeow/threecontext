@@ -1,10 +1,12 @@
 # Support obstructions on thirty events
 
-Full proofs for [RESULTS.md](../RESULTS.md) §3.3. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.3.
+Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Propositions 39, 96; Corollaries 40, 57b; Theorems 43, 44, 45, 52, 53, 56.
+**Statements:** Proposition 3.14, Proposition 3.13, Corollary 3.15, Theorem 3.16, Theorem 3.17, Theorem 3.18, Theorem
+3.19, Theorem 3.20, Theorem 3.21, Corollary 3.22.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -17,7 +19,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/overnight30_disjoint_reviews/2026-11-05T0000/`
 
 ---
-**Proposition 39 (event contraction and a weak involution).** In a thirty-event GHZ support graph, every two
+**Proposition 3.14 (event contraction and a weak involution).** In a thirty-event GHZ support graph, every two
 vertices in the same context are endpoints of a length-three path whose internal vertices lie in the other two
 contexts. More generally, no nontrivial identification of vertices within contexts can have a triangle-free
 quotient. Each pair-support adjacency matrix therefore has distinct rows and columns, and the group of
@@ -27,7 +29,7 @@ in each context and fixes all other vertices, its six moved vertices must induce
 *Proof:* use the state-weighted vectors `f_i = √c_i g_i`, whose sum in each context is ψ. Replace each identified
 group by the sum of its vectors. Within-context orthogonality preserves both the total squared norm and the
 context sums, and an absent quotient edge still imposes orthogonality. Thus a triangle-free quotient would be
-a GHZ graph on fewer than thirty vertices, contrary to Corollary 6. Identifying just u,v can create a triangle
+a GHZ graph on fewer than thirty vertices, contrary to Corollary 1.3. Identifying just u,v can create a triangle
 only from a path `u–b–c–v` through the other contexts, proving the first assertion.
 
 If u,v have identical neighborhoods in either other context, either orientation of such a path would close an
@@ -40,7 +42,7 @@ nonempty. Each invariant block is a matching or K₂,₂. A K₂,₂ block, toge
 would contain a triangle. All three blocks are therefore matchings; their union is a six-cycle or two triangles,
 and triangle-freeness leaves only the six-cycle. ∎
 
-**Proposition 96 (context contractions below 33 events).** In a positive-event realization with
+**Proposition 3.13 (context contractions below 33 events).** In a positive-event realization with
 30–32 events, fix a context X. On X form a graph D joining distinct x,x′ when a length-three path
 x–y–z–x′ exists, with internal vertices in the other two contexts in either order. Then χ(D) ≥ 10,
 in every realization dimension. Consequently:
@@ -54,12 +56,12 @@ in every realization dimension. Consequently:
 
 *Proof.* Suppose X can be partitioned into at most nine independent sets of D. Since |X| ≥ 10,
 split classes until there are exactly nine. Merge each class by summing its state-weighted vectors
-as in Proposition 39. The squared norm of each sum is the sum of its members' positive
+as in Proposition 3.14. The squared norm of each sum is the sum of its members' positive
 probabilities. The normalized sums are mutually orthogonal and their span contains ψ.
 Any triangle in the quotient would use a Y–Z edge and two X-members of the same class,
 giving a forbidden path or an original triangle. The actual merged support is a subgraph of
 this quotient. A nine-event context therefore has a GHZ realization with the original other
-two context sizes. Theorem 5 requires both to be at least twelve, impossible with |X| ≥ 10
+two context sizes. Theorem 1.2 requires both to be at least twelve, impossible with |X| ≥ 10
 and at most 32 original events.
 
 For eleven vertices, two disjoint missing pairs or a missing triangle save two colours.
@@ -67,7 +69,7 @@ A pairwise intersecting family of edges with no triangle lies in a star. For twe
 a partition into nine classes saves three colours, with non-singleton class sizes 4, 3+2,
 or 2+2+2. Each class must be a clique of missing edges. ∎
 
-**Corollary 40 (orbit-counting obstruction, strengthened at 22:00).** Let K be a group of automorphisms preserving
+**Corollary 3.15 (orbit-counting obstruction, strengthened at 22:00).** Let K be a group of automorphisms preserving
 each context of a thirty-event GHZ graph. If K has r orbits on context A, then it fixes at most **2ʳ−2** vertices
 in any other context B. More generally, B embeds equivariantly into the nonempty proper subsets of A.
 In particular, no such graph admits a C₅ action with orbit decompositions **(5,5), (5,1,1,1,1,1),
@@ -75,7 +77,7 @@ In particular, no such graph admits a C₅ action with orbit decompositions **(5
 
 *Proof:* every event has a neighbor in each other context. Its A-neighborhood cannot equal all of A: a neighbor
 in the third context would then miss A entirely by triangle-freeness. The neighborhood map is therefore an
-equivariant map into nonempty proper subsets, and Proposition 39 makes it injective. A K-fixed vertex has a
+equivariant map into nonempty proper subsets, and Proposition 3.14 makes it injective. A K-fixed vertex has a
 neighborhood that is a union of K-orbits, with only 2ʳ−2 nonempty proper choices. The stated C₅ action would
 give five fixed B-vertices but only two such neighborhoods. ∎
 
@@ -86,7 +88,7 @@ among pairs of equal permutation order: `(10) → (5,2,2,1)`, `(10) → (5,2,1,1
 neighborhood-injection test, not all impossible symmetry types.
 
 
-**Theorem 43 (pair-component bridge constraints).** Let (X,Y) be a component of the support between two
+**Theorem 3.16 (pair-component bridge constraints).** Let (X,Y) be a component of the support between two
 contexts, and let W consist of third-context vertices with neighbors in both X and Y. In any positive-event
 GHZ realization,
 
@@ -105,7 +107,7 @@ A complete bipartite component has W empty by triangle-freeness, which is imposs
 events, `c(X) ≥ (|X|−1)/9`, whereas a nonempty W of size at most |X|−1 has `c(W) < |W|/9`; the empty case
 is already excluded. Exchange X,Y for the other cardinality bound. ∎
 
-**Theorem 44 (degree probability budget).** For each event let q≤r be its numbers of neighbors in the two
+**Theorem 3.17 (degree probability budget).** For each event let q≤r be its numbers of neighbors in the two
 other contexts. Under the necessary conditions q≥1 and q+r≤10, put `a=(r−1)/9`, `b=(q−1)/9` and
 
     U(q,r) = 1/9,                                      if a ≤ 1/3;
@@ -118,21 +120,21 @@ uniform-probability assumption.
 *Proof:* a proper neighborhood of size r has probability greater than (r−1)/9, because its complement has
 10−r events, each below 1/9. Maximize the three-sector harmonic bound over the relaxed closed lower bounds
 α≥a, β≥b. Strict convexity of `1/α+1/β+1/(1−α−β)` gives the three cases above: equal thirds, then
-`(a,(1−a)/2,(1−a)/2)`, then `(a,b,1−a−b)`. In the first case Corollary 32 gives c_i<U. In the other cases an
+`(a,(1−a)/2,(1−a)/2)`, then `(a,b,1−a−b)`. In the first case Corollary 3.2 gives c_i<U. In the other cases an
 active lower bound is strictly exceeded by the actual neighborhood mass, so again c_i<U. Sum over a context. ∎
 
 This rejects the former screened asymmetric seed with numerical θ≈2.8876788: its A-context budget is exactly
 **313/315 < 1**. The current C₅-double leader passes. `search/event30_orbit_degree.py` verifies the exact rational
 bounds; summing over an automorphism orbit also yields necessary orbit-degree restrictions.
 
-**Theorem 45 (regular pair-support restrictions).** In a thirty-event GHZ graph, if the supports A–B and A–C
+**Theorem 3.18 (regular pair-support restrictions).** In a thirty-event GHZ graph, if the supports A–B and A–C
 are q- and r-regular bipartite graphs, then `(q,r)` is one of **(3,3), (3,4), (4,3)**. When all three pair supports are regular,
 their degree triple is `(3,3,3)` or a permutation of `(3,3,4)`. Probabilities and complex overlaps remain free.
 
 *Proof:* write `F(α,β,ρ)=1/(1/α+1/β+1/ρ)`. It is strictly concave on the positive probability simplex: the
 variational formula `F=min_{s+t+u=1}(αs²+βt²+ρu²)` gives concavity, and equality requires proportional sector
 vectors, hence identical vectors on the simplex. Regularity gives `Σ_A α=q`, `Σ_A β=r` and q+r<10, so Jensen yields
-`1 ≤ 10F(q/10,r/10,1−(q+r)/10)`. Integer enumeration leaves the six pairs of Proposition 37. For (2,4),
+`1 ≤ 10F(q/10,r/10,1−(q+r)/10)`. Integer enumeration leaves the six pairs of Proposition 3.23. For (2,4),
 (4,2) and (4,4), equality forces c_a=1/10 and sector masses q/10,r/10,1−(q+r)/10 at every A-event.
 
 It suffices to exclude (2,4) and (4,4). Put E=Π_B, G=Π_C, `ρ=1−(q+r)/10`, `s=1+(q/10)/ρ`,
@@ -153,19 +155,23 @@ since each c_b<1/9. But the q-regular B-side supplies only `10·binom(q,2)` comm
 the exact fractions, the incidence contradictions and the remaining degree triples.
 
 
-**Theorem 52 (perfect matchings in every pair support).** Every bipartite pair support of a thirty-event GHZ
+**Theorem 3.19 (perfect matchings in every pair support).** Every bipartite pair support of a thirty-event GHZ
 graph has a perfect matching, in every realization dimension.
 
 *Proof:* let S be a nonempty subset of context A, and let N(S) be its allowed neighbors in context B.
 Write P_S and P_N for the projections onto these orthonormal subsets. Since ψ belongs to the span of B and S
 is orthogonal to B\\N(S), `P_S ψ = P_S P_N ψ`, hence `c(S) ≤ c(N(S))`. Suppose `|N(S)| ≤ |S|−1`.
-For `1 ≤ |S| ≤ 9`, normalization and Corollary 32 give
+For `1 ≤ |S| ≤ 9`, normalization and Corollary 3.2 give
 `c(S) > (|S|−1)/9 ≥ c(N(S))`. If `|S|=10`, then `c(S)=1` while `c(N(S))<1`. Both are contradictions.
 Hall's theorem supplies a perfect matching. This argument permits allowed edges with zero actual overlap
 and complex realizations. It does not imply that the pair support is connected; connectivity remains a
 dimension-19 restriction. `python search/event30_hall.py` checks the certificate and boundary cases. ∎
 
-**Theorem 53 (probability bounds for disjoint neighborhoods).** Let U be m events in one context of any
+*Consequence.* For an event x of context A, N_B(x) × N_C(x) is a zero block of the B–C support (triangle-freeness).
+A 10×10 support with a perfect matching has no zero block with p + q > 10 (Frobenius–König), so
+|N_B(x)| + |N_C(x)| ≤ 10.
+
+**Theorem 3.20 (probability bounds for disjoint neighborhoods).** Let U be m events in one context of any
 three-context GHZ realization. If their neighborhoods in another context are pairwise disjoint, their total
 probability is strictly less than the following rational bound:
 
@@ -176,7 +182,7 @@ probability is strictly less than the following rational bound:
 These bounds allow unequal event probabilities, complex vectors and arbitrary realization dimension.
 In particular, a thirty-event support cannot contain six such events. It also cannot partition a context
 into such subsets of sizes (5,5), (5,4,1), or (5,3,2), allowing a different other context for each subset.
-Singletons use the strict bound 1/9 from Corollary 32.
+Singletons use the strict bound 1/9 from Corollary 3.2.
 
 *Proof:* choose event phases with positive state overlaps and put `X_i=√c_i g_i`, `P_i=E X_i`, `Q_i=F X_i`,
 where E,F project onto the other two context spans. Their Gram matrix together with ψ is positive semidefinite.
@@ -201,7 +207,7 @@ Six events in a ten-event context have mass greater than 5/9, contradicting 21/4
 over the stated context partitions gives respectively 15/16, 1411/1440, and 1, with strict inequality. ∎
 
 
-**Theorem 56 (strict weighted-degree bounds and one-sided regularity).** For every ordered pair of contexts
+**Theorem 3.21 (strict weighted-degree bounds and one-sided regularity).** For every ordered pair of contexts
 A,B in a thirty-event GHZ graph,
 
     2 < Σ_{b∈B} c_b |N_A(b)| < 5.
@@ -235,7 +241,7 @@ Since d̄>2, e≥20. `python search/event30_one_sided_regular.py self-test` chec
 arithmetic, projection identity and certificate controls. ∎
 
 
-**Corollary 57b (closed small neighborhoods, arbitrary probabilities).** Let S be a subset of the thirty
+**Corollary 3.22 (closed small neighborhoods, arbitrary probabilities).** Let S be a subset of the thirty
 events containing an entire context. Suppose each v∈S has at most two allowed neighbors in some other
 context, and that its whole allowed neighborhood in that context lies in S. Then the support has no GHZ
 realization, in any dimension and over complex vectors.
@@ -247,7 +253,7 @@ For each A event, equality forces its chosen small neighborhood to consist of ex
 of probability 1/10, with sector masses (1/5,2/5,2/5). Probabilities elsewhere need not be uniform.
 
 Write I_B,I_C for the probability masses in intersections of two A events' B and C neighborhoods.
-The same Cauchy-equality expansion used in Theorem 57 gives `3I_small+I_large=1/5` for equal small-side
+The same Cauchy-equality expansion used in Theorem 3.24 gives `3I_small+I_large=1/5` for equal small-side
 orientations. Since I_small is a multiple of 1/10, it must vanish. Opposite orientations give
 `3I_B+4I_C=2/5` and `4I_B+3I_C=2/5`, hence I_B=I_C=2/35. Each intersection lies inside one of the
 two-element small neighborhoods, so its mass is a multiple of 1/10, a contradiction. Thus all ten A events

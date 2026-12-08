@@ -1,10 +1,11 @@
 # Balanced linear-incidence constructions on thirty events
 
-Full proofs for [RESULTS.md](../RESULTS.md) §3.7. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.7.
+Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Theorem 38.
+**Statements:** Theorem 3.43.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -22,7 +23,7 @@ ten three-point lines, three lines through each point, and at most one line thro
 Let A be the points and B,C two copies of its lines. Join points to incident lines and B-lines to disjoint C-lines.
 The resulting H has 30 vertices, is triangle-free and 6-regular, with three neighbours per other context.
 
-**Theorem 38 (computer-assisted, exact certificates).** Every graph in this family satisfies
+**Theorem 3.43 (computer-assisted, exact certificates).** Every graph in this family satisfies
 **θ(complement(H)) ≤ 11/4 < 3**. None is a three-context GHZ graph in any dimension, over ℝ or ℂ, regardless of
 probabilities or overlap weights. Here B and C must be copies of the **same** labelled line system.
 
@@ -82,4 +83,4 @@ The nonlinear family is not exhausted or excluded. Its saved certificates can be
 Requiring distinct lines loses no 30-event GHZ example in this construction. Duplicate lines within B or C would
 be nonadjacent vertices with identical neighbourhoods. In a primal theta Gram representation, replace their two
 orthogonal vectors by their sum. This preserves positivity, trace, objective and every prescribed zero, producing
-a triangle-free, three-colourable graph on 29 events with theta 3, contrary to Corollary 6.
+a triangle-free, three-colourable graph on 29 events with theta 3, contrary to Corollary 1.3.

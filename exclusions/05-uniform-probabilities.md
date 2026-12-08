@@ -1,10 +1,11 @@
 # Uniform probabilities
 
-Full proofs for [RESULTS.md](../RESULTS.md) §3.4. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.4.
+Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Proposition 37; Theorems 57, 77; Corollaries 57a, 77a; Lemma 76.
+**Statements:** Proposition 3.23, Theorem 3.24, Lemma 3.26, Theorem 3.27, Corollary 3.28, Corollary 3.25.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -20,11 +21,11 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/uniform30_cubic_verify.py`
 
 ---
-**Proposition 37 (uniform 30-event constraints and an unweighted obstruction).** Suppose all thirty events have
+**Proposition 3.23 (uniform 30-event constraints and an unweighted obstruction).** Suppose all thirty events have
 probability 1/10. These statements do not assume dimension 19.
 
 * Each event's numbers of neighbours in the two other contexts belong to
-  **(2,4), (3,3), (3,4), (4,2), (4,3), (4,4)**. Indeed Lemma 14 becomes
+  **(2,4), (3,3), (3,4), (4,2), (4,3), (4,4)**. Indeed Lemma 5.9 becomes
   `1/k + 1/l + 1/(10−k−l) ≤ 1`, with positive integer k,l and k+l < 10. The displayed list is exhaustive.
   Types (2,4), (4,2), and (4,4) saturate the inequality and force overlap exactly 1/k toward a context containing
   k neighbours, after positive-state rephasing. Thus an edge between two saturated vertices cannot have endpoint
@@ -82,17 +83,17 @@ python search/event30_uniform_search.py --verify --output search/event30_uniform
 ```
 
 *Checked here (4 Nov, second pass).*
-* Theorems 35 and 36 and the connectivity condition were checked line by line, including:
+* Theorems 3.7 and 3.8 and the connectivity condition were checked line by line, including:
   * the row identities and the |N| ≤ 3 step;
   * the bipartite D-graph and the RS = 1 contradiction;
   * the odd-rank argument forcing W = −I;
   * the design integrality k(k − 1)/9.
-* Proposition 37 was checked line by line, including the A³ = 7A − 6I + 6J counting.
+* Proposition 3.23 was checked line by line, including the A³ = 7A − 6I + 6J counting.
 * `tail_obstruction.py`, `construction30_isoclinic.py`, `event30_hoffman.py` and both certificate checkers of §1.10
   run cleanly.
 
 
-**Theorem 57 (uniform contexts force zero rectangles).** In a thirty-event three-context GHZ realization,
+**Theorem 3.24 (uniform contexts force zero rectangles).** In a thirty-event three-context GHZ realization,
 if every event in contexts A and B has probability 1/10, some three A events and three B events have no
 allowed cross-edge. Equivalently, the allowed A–B support has a 3×3 zero rectangle. This holds in every
 dimension, for complex realizations, and even when some allowed edges have zero actual overlap.
@@ -116,10 +117,10 @@ but at most five pairwise disjoint two-element sets fit in a ten-event context. 
 context all have type (2,4), all have type (4,2), or consist of a single (4,4) event. Indeed two (4,4) events
 would require `3(s+t)=8`; a (2,4) event and a (4,4) event would require `6s+3t=8`, also impossible, and the
 reflected case is identical. The degree-two events have disjoint neighborhoods on their small side. Four
-would have total probability 2/5, contradicting Theorem 53's strict four-event bound. Thus each context has
+would have total probability 2/5, contradicting Theorem 3.20's strict four-event bound. Thus each context has
 at most three degree-two events in total. These are conditional uniform-probability restrictions.
 
-**Lemma 76 (saturated events cover both other contexts).** In a fully uniform thirty-event realization,
+**Lemma 3.26 (saturated events cover both other contexts).** In a fully uniform thirty-event realization,
 let c have saturated degree type (k,l) ∈ {(2,4),(4,2),(4,4)} toward A,B, and put S=N_A(c), T=N_B(c).
 Then `N_AB(T)=A\S` and `N_AB(S)=B\T`. In particular its empty rectangle S×T is maximal on both sides.
 This holds in every dimension and for complex overlaps.
@@ -134,17 +135,17 @@ Thus x has a neighbour in T. Triangle-freeness forbids neighbours of T in S, pro
 Exchange A and B, using their equal vector sums, for the second. The outside overlap sums are respectively
 (1/2,1/3), (1/3,1/2), and (2/3,2/3) for the three listed types. ∎
 
-**Theorem 77 (no cubic pair with uniform probabilities, 13 Nov).** In a thirty-event three-context GHZ
+**Theorem 3.27 (no cubic pair with uniform probabilities, 13 Nov).** In a thirty-event three-context GHZ
 realization with every event probability 1/10, the actual nonorthogonality support between any two contexts
 cannot be a 3-regular bipartite graph. This holds in **every dimension**, with arbitrary complex overlap
 weights and without any graph or vector symmetry assumption.
 
 *Computer-assisted proof.* Fix the putative cubic A–B support. nauty's bicoloured graph generator gives
 **1,165** pair supports, including disconnected ones. **494** have identical neighbourhoods in one part and
-are excluded by Proposition 39. For each of the remaining **671**, a C-event is an empty rectangle S×T of
-one of Proposition 37's six degree types. Distinct C-events have distinct rectangles by Proposition 39.
+are excluded by Proposition 3.14. For each of the remaining **671**, a C-event is an empty rectangle S×T of
+one of Proposition 3.23's six degree types. Distinct C-events have distinct rectangles by Proposition 3.14.
 Select ten rectangles, enforcing the A/B degrees toward C (three or four), the uniform saturation constraints
-of Theorem 57, the length-three paths of Proposition 39, Corollary 60's covering bounds, and Lemma 76.
+of Theorem 3.24, the length-three paths of Proposition 3.14, Corollary 3.4's covering bounds, and Lemma 3.26.
 Every condition used at this stage holds in all dimensions.
 
 A SAT solver enumerates these choices, learning only graph-bound exact exclusions: **8 independent-set
@@ -155,9 +156,9 @@ that case was rerun without them and all 72 models received exact theta certific
 **no dimension-specific cuts** and includes the four twin-free disconnected pair cases. Thus the exhaustive
 exclusion applies in every dimension. ∎
 
-**Corollary 77a.** Under these uniform-probability assumptions, at least two of the three actual pair supports
-are irregular. Indeed Theorem 45 permits two regular pair supports only when at least one is cubic, now
-excluded. In particular this rules out the fully regular weighted case, extending Proposition 37 beyond its
+**Corollary 3.28.** Under these uniform-probability assumptions, at least two of the three actual pair supports
+are irregular. Indeed Theorem 3.18 permits two regular pair supports only when at least one is cubic, now
+excluded. In particular this rules out the fully regular weighted case, extending Proposition 3.23 beyond its
 unweighted Hoffman ansatz.
 
 The catalog, graph-bound certificates, independent SAT audit records and reproduction instructions are in
@@ -170,7 +171,7 @@ This closes **154 of the 8,854 necessary degree-profile classes**, leaving 8,700
 alone are still not excluded; the remaining pair supports can be irregular. The global bounds remain
 **30 ≤ n_min ≤ 33 and 19 ≤ d_min ≤ 20**.
 
-**Corollary 57a (isoclinic closed-Petersen pairs, every dimension).** A thirty-event GHZ realization cannot
+**Corollary 3.25 (isoclinic closed-Petersen pairs, every dimension).** A thirty-event GHZ realization cannot
 have an isoclinic reduced pair whose allowed pair support is `I+P`, with P having Petersen parameters
 (10,3,0,1), even with initially nonuniform probabilities.
 
@@ -185,8 +186,8 @@ identities to the three off-diagonal columns of row i gives `c_i=√(d_j d_k)` f
 Their probabilities therefore all equal c_i. The six-regular complement of P is connected, so all A and B
 probabilities become 1/10. The entries used here are forced nonzero; allowed diagonal zeros do not affect
 the argument. Any three closed P-neighborhoods cover at least eight vertices, by the intersection parameters
-(as in Theorem 55). Thus `I+P` has no 3×3 zero rectangle, contradicting Theorem 57. ∎
+(as in Theorem 3.9). Thus `I+P` has no 3×3 zero rectangle, contradicting Theorem 3.24. ∎
 
 `python search/event30_uniform_rectangle.py` checks every saturated-type compatibility case, the optional
 strict moment bound, probability-equality propagation and all 120 Petersen neighborhood triples. The main
-rectangle proof and Corollary 57a are analytic and do not depend on an SDP certificate or a dimension bound.
+rectangle proof and Corollary 3.25 are analytic and do not depend on an SDP certificate or a dimension bound.

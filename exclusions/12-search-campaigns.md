@@ -1,6 +1,7 @@
 # Bounded searches and checkpoint reviews (no global exclusions)
 
-Full proofs for [RESULTS.md](../RESULTS.md) §3.9. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.9.
+Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -37,7 +38,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 **Weak-symmetry construction campaign (4–5 Nov, in progress).** The next search allows eleven C₂, C₃ and C₅
 actions with several orbits or fixed points, and a separate unrestricted asymmetric population search. Event
 probabilities and overlap weights are free. Exact recoloring witnesses, disconnected supports and false twins
-prune candidates; pair perfect matchings are now required globally by Theorem 52, while pair connectivity
+prune candidates; pair perfect matchings are now required globally by Theorem 3.19, while pair connectivity
 remains a separate dimension-19 restriction. A first
 asymmetric seed with numerical θ ≈ 2.9122785 is already excluded by an explicit proper coloring of sizes
 (9,10,11), and is retained only as a mutation seed. No new realization or global exclusion is claimed.
@@ -54,7 +55,7 @@ scores were skipped at the deadline. The best graph has 97 edges and numerical �
 the contraction and configured coloring screens, and its six moved vertices induce C₆. Its B–C support has five
 components, excluding dimension 19; no θ = 3 realization is claimed. The saved pool is in
 `search/overnight30_intersection_runs/prototype_seed1/`, and the continuing SAT worker uses its best graph as a seed.
-Theorem 43 subsequently excludes this graph in every dimension: its B–C support contains the isolated edges
+Theorem 3.16 subsequently excludes this graph in every dimension: its B–C support contains the isolated edges
 `[10]–[21]` and `[11]–[20]`, each a complete bipartite component with no possible third-context bridge.
 
 **22:00 checkpoint review (4 Nov, bounded).** The completed pools contain 69,112 scored records representing
@@ -114,7 +115,7 @@ representative bindings and a standard-library verifier are in
 isomorphism mappings. Twenty selected representatives have exact exclusions; these selected-set counts are
 not a full-pool isomorphism census.
 
-The population search's historical leader improved to numerical θ ≈ **2.9166384145**, but Theorem 53 excludes
+The population search's historical leader improved to numerical θ ≈ **2.9166384145**, but Theorem 3.20 excludes
 it directly: context B splits into two five-event sets, one with disjoint A-neighborhoods and the other with
 disjoint C-neighborhoods, giving total probability at most **15/16 < 1**. The worker retired it and retained its
 full graph and certificate. Its full automorphism group has order two, while its context-preserving group is
@@ -161,7 +162,7 @@ and remains an excluded mutation guide. The historical maximum 2.9166384145 and 
 exclusion are preserved. Both substantive numerical failures in the new chunks are independently excluded;
 six deadline skips are normal budget endings.
 
-Corollary 57b has produced **281 verified dominance cuts** in natural symmetry runs. Of these, 241 use
+Corollary 3.22 has produced **281 verified dominance cuts** in natural symmetry runs. Of these, 241 use
 proper closed subsets of 23–29 vertices; forty use all thirty vertices. All saved witnesses and their SAT
 clauses replay exactly. The immutable review `search/overnight30_reviews/2026-11-05T0200/` is pinned to
 experiment commit `3536304`. Its standard-library verifier checks 21 local certificates, three isomorphism
@@ -242,18 +243,19 @@ The checks are `python search/overnight30_c5.py --self-test` and
 * (10,10,10), 30 events: best ϑ = 2.93747 after about 10⁴ supports, with exact upper bound 5877/2000 = 2.9385
   (`search/best30_support.json`).
   * It is a 94-edge irregular support.
-  * It passes the 3-path screen of Proposition 39 (Section 1.10, merged from `research/ghz-gaps-four-context`:
+  * It passes the 3-path screen of Proposition 3.14 (Section 1.10, merged from `research/ghz-gaps-four-context`:
     any two events of a context are joined by a path through the other two contexts).
   * Its A–B support is disconnected, so it is not a dimension-19 candidate.
   * For comparison, that branch's overnight campaign (about 7·10⁴ scored supports by 22:00) reports 2.9123 as its
     best asymmetric value.
-* Z5-invariant supports (two orbits per context, a family containing every family of Theorem 65 and allowing two
+* Z5-invariant supports (two orbits per context, a family containing the six symmetric families excluded directly in
+  [09](09-symmetry.md) and allowing two
   probability values per context): two independent runs stop at ϑ = 2.913434. This matches, to all printed digits,
   the best "C5-double" support of that campaign (2.9134341612, exact bound 1821/625). It is not the family maximum,
   however: the exhaustive F20 screen of Section 2.6 finds a C5-double support with ϑ = 2.91609 (exact bound 2.9171).
 * Calibration at (12,12,12), where GHZ graphs exist: it reached ϑ = 2.999988 on a 130-edge graph. That graph is not
   itself a GHZ graph: two solvers agree that ϑ < 3, and all 36 weights are positive.
-* Calibration at (9,12,12), where H33 is the unique answer (Theorem 5): it stalled at 2.9451.
+* Calibration at (9,12,12), where H33 is the unique answer (Theorem 1.2): it stalled at 2.9451.
 
 Final values of the overnight runs (4–5 Nov). Each run was stopped at the end of the session, before its time budget.
 
@@ -269,3 +271,127 @@ Final values of the overnight runs (4–5 Nov). Each run was stopped at the end 
 The rewiring moves did not rediscover H33 either. So the search does not find rare graphs, and its silence at 30
 events is weak evidence that no 30-event GHZ graph exists, not a proof. Restricting to dimension-19-eligible supports
 lowers the best value from 2.937 to 2.908.
+
+
+## C₅ quotient campaign, 4–5 November (superseded by Theorem 3.36)
+
+Theorem 3.36 ([09](09-symmetry.md)) excludes every context-preserving automorphism with two 5-cycles on each context.
+The partial exclusions below came first. They are kept as a record of the methods, which are valid in general (the
+iterated budgets need no symmetry at all), and of their files.
+
+**An excluded six-orbit quotient.** No thirty-event GHZ graph has a context-preserving symmetry
+group with two five-vertex orbits per context and the following quotient of neighbor counts, in order
+`A₀,A₁,B₀,B₁,C₀,C₁`, up to permuting contexts and their orbits:
+
+    Q = [0 0 1 3 1 2]
+        [0 0 1 1 3 1]
+        [1 1 0 0 1 3]
+        [3 1 0 0 1 1]
+        [1 3 1 1 0 0]
+        [2 1 3 1 0 0].
+
+*Proof:* average a state-weighted Gram matrix over the group. This preserves positivity, support zeros and
+context-completeness equations, although its rank may increase. Thus any realization would give one with
+per-event orbit probabilities `(x,1/5−x,y,1/5−y,z,1/5−z)`. The A-neighborhood mass at B₀ and C-neighborhood
+mass at B₁ are both 1/5. Since h(1/5)=1/10, both B-orbit probabilities are at most 1/10 and hence equal it.
+Equality requires the other neighborhood masses to be 2/5. These are `3/5−2z` at B₀ and `1/5+2x` at B₁,
+forcing x=y=z=1/10. An A₁–B₁ edge then joins saturated degree types (2,4) and (4,2); Proposition 3.23 requires
+its overlap to be both 1/2 and 1/4. Contradiction. This excludes all supports with this quotient, independently
+of their cyclic shifts. It does not assert that the original, unsymmetrized probabilities were uniform. ∎
+
+The 95-edge C₅-double numerical leader has this quotient, giving a second exact exclusion independent of its
+rational SDP dual. `python search/event30_c5_quotient.py` checks the quotient arithmetic and the saved leader.
+
+**Iterated probability budgets.** Strict event upper bounds can be propagated without
+symmetry assumptions. Initially put U_i=1/9. For any proper nonempty neighborhood N in another context J,
+its probability mass lies in the strict interval
+
+    max(0, 1−Σ_{j∈J\N} U_j) < c(N) < min(1, Σ_{j∈N} U_j).
+
+For each event, maximize the three-sector harmonic bound over the closed rectangle defined by its two
+neighborhood intervals, intersected with α+β≤1. Replace U_i by the smaller of its old value and this maximum,
+optionally rounded upward to a rational grid. Every updated event bound remains strict. An empty strict
+sector domain or a context sum ΣU_i≤1 is therefore an exact obstruction.
+
+*Proof:* interval bounds follow from the strict event bounds and context normalization. The harmonic function
+has its only positive interior stationary point at `(α,β)=(1/3,1/3)`; on a rectangle edge its other coordinate
+is optimized by clamping half the remaining mass to the permitted interval. The simplex boundary has value
+zero. Thus all maxima are rational. A maximum below 1/9 activates a strict rectangle bound and cannot be
+attained; a maximum of 1/9 is strict by Corollary 3.2. Upward rounding and synchronous iteration preserve the
+strict inequalities. ∎
+
+Three rounds add sixteen exact exclusions among the 125 selected representatives from the 23:00 review.
+The strongest newly excluded support has numerical θ≈2.90776942: its second-round B-context budget is
+**993319/1000000 < 1**. In a deterministic sample of 96 archived supports, the test adds 46 exclusions to the
+previous fast screen in 0.92 seconds. Exact transcripts and their standard-library verifier are in
+`search/overnight30_probability_reviews/2026-11-04T2300/`; passing a bounded number of rounds proves nothing
+about realizability. Both workers now apply three rounds.
+
+**Exact orbit-probability certificates.** For actual automorphism orbits, average the state-weighted Gram
+matrix and let x_i be the per-event probability on orbit i of size m_i. For arbitrary rational s+t+u=1,
+the variational form of the harmonic bound gives the valid linear inequality
+
+    x_i ≤ s²α_i + t²β_i + u²(1−α_i−β_i).
+
+The neighborhood masses are linear forms determined by the quotient. Together with context normalization
+and `(m_i−1)/(9m_i) ≤ x_i ≤ 1/9`, these inequalities yield exact rational Farkas certificates. Numerical
+linear programming only discovers multipliers; verification checks the rational linear combination directly.
+An equitable partition without a supporting automorphism group does not justify this argument.
+
+The published C₅ pool contains 25,675 scored records and 5,273 quotient classes under context permutations
+and orbit swaps. Among the 150 highest-scoring quotient representatives, 126 have these exact exclusions;
+108 passed the preceding fast screen. Each certificate excludes every cyclic-phase choice with that quotient.
+The 150 representative graphs' actual automorphisms and all 126 proofs are checked by
+`python search/overnight30_quotient_reviews/2026-11-04T2300/verify.py`. Together with the six-orbit quotient above, the
+certificates produce 5,640 forbidden quotient signatures in the C₅ SAT worker. Its deterministic exact-count
+encoding and resumed cuts were checked independently. These are selected-class exclusions, not a proof
+against the entire C₅ family.
+
+Exact equality propagation adds four further quotient-class exclusions. A constant neighborhood mass α gives
+x_i≤h(α); equality of a context probability budget fixes both orbit probabilities. Attaining h(α) fixes the
+other sector mass, and attaining the full harmonic bound forces each incident overlap to be
+`√(x_i x_j)/α`. Adjacent saturated orbits must therefore have equal neighborhood masses toward one another.
+Rational affine elimination exposes contradictions even when some other orbit probabilities remain free.
+Five saved transcripts reproduce the six-orbit exclusion and exclude four additional classes, bringing the total to
+**131 of the 150 selected classes**, with nineteen unresolved. Their actual C₅ graph fixtures and exact
+derivations verify with `python search/overnight30_saturation_reviews/2026-11-04T2300/verify.py`.
+The combined worker catalog excludes **5,756** quotient signatures; the asymmetric worker also recognizes
+these verified exclusions when evaluating mutation guides.
+
+**Complete phase exclusions for nine C₅ quotients.** No thirty-event GHZ support has the standard
+C₅ action with two five-orbits per context and any of the nine quotients indexed below in the immutable
+`search/overnight30_quotient_reviews/2026-11-04T2300/summary.json` catalog. All cyclic phase choices are covered;
+no symmetry or uniformity of the realizing vectors is assumed.
+
+| Quotient index | Triangle-free assignments after translation normalization | Representatives after common units |
+|---|---:|---:|
+| 1 | 330 | 83 |
+| 3 | 20 | 6 |
+| 11 | 60 | 16 |
+| 14 | 2448 | 612 |
+| 75 | 408 | 102 |
+| 103 | 960 | 240 |
+| 107 | 96 | 24 |
+| 124 | 816 | 204 |
+| 147 | 162 | 41 |
+
+*Proof:* label each five-orbit by ℤ₅. A cross-block is specified by a shift subset D_ab of size Q_ab.
+For every triple of orbit nodes in different contexts, triangle-freeness is exactly
+`(D_ab+D_bc) ∩ D_ac = ∅`. Choose a spanning tree of nonempty proper cross-blocks. Translation acts freely
+on every nonempty proper subset of ℤ₅, so its least translate uniquely fixes each tree-edge phase and thus
+all five relative orbit translations. Five of the quotients admit singleton-block trees; the other four use
+arbitrary proper subsets. Enumerate the normalized shift subsets, pruning only completed triangle constraints,
+then identify common nonzero multipliers, renormalizing the tree after multiplication. These transformations
+are graph isomorphisms. Independent residue-set enumerations reproduce all **5300** normalized assignments
+and **1328** representatives; these counts do not assert pairwise graph nonisomorphism.
+
+Every representative has an exact rational theta-dual certificate. The largest certified upper bound is
+`2991515946933/10^12 = 2.991515946933 < 3`. Thus all phases of all nine displayed quotients are excluded.
+The complete manifests, source-catalog hash bindings, graph-bound certificates and independent coverage
+checks are in `search/overnight30_phase_reviews/2026-11-05T0000/` and
+`search/overnight30_general_phase_reviews/2026-11-05T0000/`; their helpers are
+`event30_c5_phases.py` and `event30_c5_general_phases.py`. ∎
+
+Combining these nine finite exclusions with the earlier 131 quotient exclusions and ten new rational
+orbit-probability certificates from Theorem 3.20 excludes **all 150 previously selected C₅ quotient classes**.
+This is a complete result for that selected catalog, not for all C₅ supports or all (10,10,10) graphs.

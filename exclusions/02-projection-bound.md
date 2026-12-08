@@ -1,11 +1,12 @@
 # The three-projection bound, 31 events in dimension 19, and extremal realizations
 
-Full proofs for [RESULTS.md](../RESULTS.md) §1.2 and §1.3. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §1.2 and §1.3.
+Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
-**Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85; Proposition 88;
-Lemmas 89–92; Theorem 93; Corollaries 94–95; Proposition 97.
+**Statements:** Lemma 1.4, Corollary 1.5, Theorem 1.6, Proposition 1.7, Theorem 1.8, Corollary 1.9, Proposition 1.10,
+Lemma 1.11, Theorem 1.12, Corollary 1.13, Corollary 1.14, Proposition 1.15.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -17,7 +18,7 @@ Lemmas 89–92; Theorem 93; Corollaries 94–95; Proposition 97.
 ---
 ## A stronger dimension bound from three projections (former §2.1)
 
-*From the branch `research/ghz-gaps-four-context`. It was checked here by hand, by an adversarial numerical test of Lemma 29 (all rank
+*From the branch `research/ghz-gaps-four-context`. It was checked here by hand, by an adversarial numerical test of Lemma 1.4 (all rank
 triples in D ≤ 6, 70 cases, 12 L-BFGS starts each: smallest slack 0, never negative), and on the H33 realization
 (slack 0, ranks (8, 11, 11) in D = 19, E with eigenvalue 1/2 of multiplicity 3, and B–C principal cosines 1⁴ and (1/2)⁸).*
 
@@ -25,7 +26,7 @@ All statements in this subsection hold over **ℂ**, with no assumption of unifo
 or uniqueness of the realization. Write d for the dimension of the span of the event vectors. The bound on n
 below holds even with zero-probability events; delete those events before applying the subsequent case analysis.
 
-**Lemma 29 (three-projection trace inequality).** For orthogonal projections A, B, C on a D-dimensional space,
+**Lemma 1.4 (three-projection trace inequality).** For orthogonal projections A, B, C on a D-dimensional space,
 
     8 Re tr(ABC) ≥ rank A + rank B + rank C − 2D.
 
@@ -51,22 +52,22 @@ Indeed, on a nontrivial block equality requires t = 1/2 and A the negative eigen
 On the joint eigenspaces, (b,c) = (0,0) cannot attain equality; the other cases force A = 1 − bc.
 These minimizing eigenspaces are unique (no zero eigenvalues at equality), so A cannot mix the blocks.
 
-**Corollary 30 (n ≤ 2d − 7, hence d ≥ 19).** Remove the common state ψ from the three context projections:
+**Corollary 1.5 (n ≤ 2d − 7, hence d ≥ 19).** Remove the common state ψ from the three context projections:
 on `ψ⊥`, let `A_k = Π_k − |ψ⟩⟨ψ|`. Their ranks are `|I_k| − 1`, the ambient dimension is d − 1, and
 
     tr(A_1 A_2 A_3) = tr(Π_1 Π_2 Π_3) − 1 = −1.
 
-Lemma 29 gives `−8 ≥ (n − 3) − 2(d − 1)`, or **n ≤ 2d − 7**. Combining this with n ≥ 30 excludes d = 18.
+Lemma 1.4 gives `−8 ≥ (n − 3) − 2(d − 1)`, or **n ≤ 2d − 7**. Combining this with n ≥ 30 excludes d = 18.
 H33 attains equality, with n = 33 and d = 20. No assumption that the common state is unique is needed. ∎
 
 The same decomposition also gives **d ≥ max_k |I_k| + 8**: each nontrivial block of `(A_2A_3 + A_3A_2)/2`
 has one negative eigenvalue at least −1/8, so trace −1 needs at least eight blocks. Their number is at most
 `(d−1) − max(rank A_2, rank A_3)`. Permute the contexts. H33 attains this bound too.
 
-**Theorem 31 (31 positive-probability events in d = 19 are impossible).** Suppose such a realization exists,
+**Theorem 1.6 (31 positive-probability events in d = 19 are impossible).** Suppose such a realization exists,
 with all 31 probabilities positive.
 
-1. Equality in Lemma 29 gives exactly eight trine blocks, because their traces must add to −1. Together with ψ
+1. Equality in Lemma 1.4 gives exactly eight trine blocks, because their traces must add to −1. Together with ψ
    they account for 17 dimensions and rank 9 in each context. The two remaining dimensions belong to pair-intersection
    sectors. If their dimensions are x,y,z for pairs (1,2), (1,3), (2,3), then
 
@@ -93,7 +94,7 @@ with all 31 probabilities positive.
    total deficit 1/9 require at least two. Hence there are exactly two deficient events, of combined probability 1/9,
    and eight saturated events of probability 1/9. The same holds in B.
 
-4. Choose two distinct saturated B-events b,b′. Lemma 3 gives Qg_b = Qg_b′ = 0. The trine decomposition then gives
+4. Choose two distinct saturated B-events b,b′. Lemma 1.1 gives Qg_b = Qg_b′ = 0. The trine decomposition then gives
    `⟨g_b|Π_C|g_b′⟩ = (1/4)⟨g_b|g_b′⟩ + (3/4)√(c_b c_b′) = 1/12`.
    On the other hand the edge formula in step 2 gives this entry as
    `9√(c_b c_b′) Σ_{c∈N_C(b)∩N_C(b′)} c_c`, whose prefactor is 1.
@@ -124,11 +125,11 @@ graphs. **Failure to find θ = 3 in these runs does not exclude any of the four 
 
 ## Extremal realizations: n = 2d − 7
 
-Call a realization **extremal** if n = 2d − 7, i.e. equality holds in Corollary 30. Zero-probability events are
+Call a realization **extremal** if n = 2d − 7, i.e. equality holds in Corollary 1.5. Zero-probability events are
 allowed below unless stated otherwise. H33 is extremal (n = 33, d = 20). Write x, y, z for the dimensions of the pair
-sectors Q_12, Q_13, Q_23 (one-dimensional blocks of Lemma 29 on which exactly two contexts are 1).
+sectors Q_12, Q_13, Q_23 (one-dimensional blocks of Lemma 1.4 on which exactly two contexts are 1).
 
-**Proposition 83 (normal form and spectrum of extremal realizations).** Let ψ be unique (the eigenvalue 3 of G is
+**Proposition 1.7 (normal form and spectrum of extremal realizations).** Let ψ be unique (the eigenvalue 3 of G is
 simple). Then the following are equivalent.
 
 1. n = 2d − 7.
@@ -139,7 +140,7 @@ simple). Then the following are equivalent.
 4. W = G − I has spectrum 2^1, 1^(d−17), (1/2)^16, (−1)^(d−7).
 5. W⁴ − (5/2)W³ + (5/2)W − I = 0.
 
-*Proof.* (1 ⇒ 2) is the equality structure of Lemma 29 in Corollary 30: tr(A_1A_2A_3) = −1 needs exactly eight trine
+*Proof.* (1 ⇒ 2) is the equality structure of Lemma 1.4 in Corollary 1.5: tr(A_1A_2A_3) = −1 needs exactly eight trine
 blocks (−1/8 each), and the remaining one-dimensional blocks carry exactly two of the A_k; counting ranks gives the
 context sizes. (2 ⇒ 3): F is 3 on ψ, 3/2 on the trine blocks and 2 on the pair sectors. (3 ⇒ 4): G = g*g and F = gg*
 have the same nonzero spectrum, with multiplicities 1, d − 17, 16, and G has n − d = d − 7 zero eigenvalues.
@@ -152,19 +153,19 @@ t = 10p + q, so n = 27p + 2q; with p = 1 this is 4. (4 ⇒ 5) is clear. ∎
   therefore the same thing as a choice of orthonormal bases of three fixed subspaces whose cross non-orthogonality
   graph is triangle-free. In d = 20 every extremal realization is cospectral with H33.
 * **Edge formula.** For an edge b ~ c between contexts k and l, triangle-freeness gives ⟨g_b|F|g_c⟩ = 2⟨g_b|g_c⟩
-  (as in Theorem 31, step 2), so ⟨g_b|g_c⟩ = 3√(c_b c_c) + ⟨g_b|Q_kl|g_c⟩.
+  (as in Theorem 1.6, step 2), so ⟨g_b|g_c⟩ = 3√(c_b c_c) + ⟨g_b|Q_kl|g_c⟩.
 * **Trine coordinates.** Model the trine blocks as ℂ⁸ ⊗ ℝ² with unit vectors e_1 + e_2 + e_3 = 0, and write
-  g_i = √c_i ψ + u_i ⊗ e_k + (sector part) for i in context k. Lemma 3 reads ‖Qg_i‖² = 1 − 9c_i, so ‖u_i‖² = 8c_i,
+  g_i = √c_i ψ + u_i ⊗ e_k + (sector part) for i in context k. Lemma 1.1 reads ‖Qg_i‖² = 1 − 9c_i, so ‖u_i‖² = 8c_i,
   and the u_i of one context form a Parseval frame of ℂ⁸. Comparing with the edge formula, ⟨u_b|u_c⟩ = −4√(c_b c_c)
   on every cross edge: **the normalized trine components of adjacent events have inner product exactly −1/2.**
 
 *Degenerate extremal realizations exist in every dimension d ≥ 20* (`search/extremal.py`, part (c)). Split a point p
 of H33 into p′ = a g_p + b e and p″ = −b g_p + a e, with e a new unit vector and a² + b² = 1, and add e to one line
 context. The graph stays triangle-free, θ stays 3, n grows by 2 and d by 1. But e has probability 0. So the meaningful
-question is whether there are extremal realizations **with all probabilities positive** other than H33. Proposition 88
+question is whether there are extremal realizations **with all probabilities positive** other than H33. Proposition 1.10
 below answers this too, so the right notion of a genuinely new extremal graph is a *twin-free* one.
 
-**Theorem 84 (ten-event contexts).** In an extremal realization let C be a context with 10 events. Then exactly one
+**Theorem 1.8 (ten-event contexts).** In an extremal realization let C be a context with 10 events. Then exactly one
 other context B has S_B ∩ S_C = ℂψ, and B has at least 12 events of positive probability. If it has exactly 12, they
 all have probability 1/12. In that case C has exactly two deficient events of positive probability, with combined
 probability 1/9 and identical B-neighbourhoods, and the B-neighbourhoods are the 12 lines of AG(2,3) on the nine
@@ -179,7 +180,7 @@ classes of C (the twins counted as one). In particular d ≥ 21.
 3. Π_B acts on ψ, T_C and Q_AC as 1, 1/4 and 0. Let c, c′ ∈ C be distinct, both of positive probability, c saturated
    (c_c = 1/9, so Qg_c = 0). Then ⟨g_c|Π_B|g_c′⟩ = (3/4)√(c_c c_c′). By step 2 the same entry is
    9√(c_c c_c′) Σ_{b ∈ N(c) ∩ N(c′)} c_b. So their common B-neighbourhood has B-mass exactly 1/12.
-4. The deficits δ_c = 1/9 − c_c ≥ 0 (Lemma 3) add up to 1/9. A set of k C-events of mass 1/3 has deficit (k − 3)/9,
+4. The deficits δ_c = 1/9 − c_c ≥ 0 (Lemma 1.1) add up to 1/9. A set of k C-events of mass 1/3 has deficit (k − 3)/9,
    so a B-neighbourhood consists of three saturated events, or of four events containing every deficient event.
    * If some C-event has probability 0, it carries the whole deficit, the other nine are saturated, and it has no
      B-neighbours.
@@ -195,60 +196,41 @@ classes of C (the twins counted as one). In particular d ≥ 21.
    so every B-event has mass 1/12 and the neighbourhoods form a Steiner triple system on 9 points, which is AG(2,3).
    Finally |B| = 9 + dim Q_AB ≥ 12 gives d = 17 + dim Q_AB + 1 ≥ 21. ∎
 
-**Corollary 85 (dimension 20).** An extremal realization in dimension 20 (33 events) has contexts (9, 12, 12), and is
-then H33 by Theorem 5, or contexts (11, 11, 11) with three one-dimensional pair sectors.
+**Corollary 1.9 (dimension 20).** An extremal realization in dimension 20 (33 events) has contexts (9, 12, 12), and is
+then H33 by Theorem 1.2, or contexts (11, 11, 11) with three one-dimensional pair sectors.
 
 *Proof.* x + y + z = 3. Sectors (3, 0, 0) give (12, 12, 9). Sectors (2, 1, 0) give (12, 11, 10), whose ten-event
-context would need d ≥ 21 by Theorem 84. Sectors (1, 1, 1) give (11, 11, 11). ∎
+context would need d ≥ 21 by Theorem 1.8. Sectors (1, 1, 1) give (11, 11, 11). ∎
 
-**Proposition 88 (edge blow-ups).** Let u ~ v be an edge between contexts X and Y of a realization, and e a unit
+**Proposition 1.10 (edge blow-ups).** Let u ~ v be an edge between contexts X and Y of a realization, and e a unit
 vector orthogonal to everything. Replace g_u by a g_u + b e and −b̄ g_u + ā e, and g_v by c g_v + d e and
 −d̄ g_v + c̄ e (|a|² + |b|² = |c|² + |d|² = 1, all four coefficients nonzero, generic). The result is a realization with
 n + 2 events in dimension d + 1, in which u and v are each replaced by two twins (same context, same neighbourhood) and
 the four new events span a K_{2,2}. It is still triangle-free (blowing up vertices into independent twins cannot create
 a triangle), θ is still 3, and all probabilities stay positive. So **extremal realizations with all probabilities
 positive exist in every dimension d ≥ 20**: blow-ups of H33. The first blow-up of a point and a C-line through it has
-contexts (10, 12, 13), exactly the shape that Theorem 84 forces (`search/extremal.py`, part (d)). ∎
+contexts (10, 12, 13), exactly the shape that Theorem 1.8 forces (`search/extremal.py`, part (d)). ∎
 
-**Lemma 89 (twins in extremal realizations).** Let u′, u″ be twins of positive probability in context X of an
-extremal realization, s = √(c_u′ + c_u″), and h = (√c_u″ g_u′ − √c_u′ g_u″)/s, the direction of the twin pair that is
-orthogonal to ψ. Then h lies in the pair sectors Q_XY ⊕ Q_XZ: it has no trine component. For an event y of Y outside the
-common neighbourhood, ⟨y|Q_XY h⟩ = 0. The merged vector g = (√c_u′ g_u′ + √c_u″ g_u″)/s satisfies ‖Qg‖² = 1 − 9s².
-
-*Proof.* For y ∈ Y outside the neighbourhood, ⟨y|h⟩ = 0. For y inside it, the edge formula for u′ and for u″ gives
-⟨y|h⟩ = ⟨y|Q_XY h⟩, since the 3√(c c_y) terms cancel. Hence ‖Π_Y h‖² = Σ_y |⟨y|h⟩|² ≤ ‖Q_XY h‖². But Π_Y acts on S_X as
-1 on ψ, as a contraction by 1/2 on the trine part and as 1 on Q_XY, so ‖Π_Y h‖² = (1/4)‖t_h‖² + ‖Q_XY h‖². So t_h = 0,
-with equality in the inequality. The last claim adds ‖Qg_u′‖² + ‖Qg_u″‖² = 2 − 9s² (Lemma 3) over the orthonormal
-change of basis (g_u′, g_u″) → (g, h). ∎
-
-In a blow-up, h = e for both twin pairs. In Theorem 84, h = q_AC.
-
-**Lemma 90 (at most nine saturated events per context).** In an extremal realization, the saturated events of a context
-X (probability 1/9) number at most 9. With exactly 9, every positive event of each other context Y is adjacent to
-exactly three of them.
-
-*Proof.* A saturated x has Qg_x = 0, so its edge weights into Y are 3√(c_x c_y), and as in Theorem 84 its
-Y-neighbourhood N_x has Y-mass 1/3, while two saturated x, x′ have common Y-mass 1/12. In L²(Y, c) the indicators
-1_{N_x} and the constant 1 therefore have Gram matrix [[1, 1/3],[1/3, I/4 + J/12]]. Its Schur complement
-I/4 − J/36 is PSD only for k ≤ 9 saturated events. For k = 9 it is singular, so Σ_x 1_{N_x} = 3 on every positive
-event of Y. ∎
-
-H33 attains Lemma 90 with its nine points.
-
-**Lemma 91 (modules).** In an extremal realization, let S be a set of events of context X with a common
+**Lemma 1.11 (modules).** In an extremal realization, let S be a set of events of context X with a common
 neighbourhood in one other context Y (every y ∈ Y is adjacent to all of S or to none). Then every combination
-h = Σ_{x∈S} a_x g_x with ⟨ψ|h⟩ = 0 lies in the pair sectors Q_XY ⊕ Q_XZ. Hence |S| ≤ 1 + dim Q_X.
+h = Σ_{x∈S} a_x g_x with ⟨ψ|h⟩ = 0 lies in the pair sectors Q_XY ⊕ Q_XZ, and ⟨y|Q_XY h⟩ = 0 for every y ∈ Y outside
+the common neighbourhood. Hence |S| ≤ 1 + dim Q_X. For twins u′, u″ of positive probability (|S| = 2) put
+s = √(c_u′ + c_u″). The unit vector h = (√c_u″ g_u′ − √c_u′ g_u″)/s then has no trine component, and the merged vector
+g = (√c_u′ g_u′ + √c_u″ g_u″)/s satisfies ‖Qg‖² = 1 − 9s².
 
-*Proof.* As for Lemma 89: for y adjacent to all of S the edge formula gives ⟨y|h⟩ = 3√c_y ⟨ψ|h⟩ + ⟨y|Q_XY h⟩
-= ⟨y|Q_XY h⟩, and ⟨y|h⟩ = 0 otherwise. So (1/4)‖t_h‖² + ‖Q_XY h‖² = ‖Π_Y h‖² ≤ ‖Q_XY h‖², and t_h = 0. The
-combinations span |S| − 1 dimensions. ∎
+*Proof.* For y ∈ Y adjacent to all of S the edge formula gives ⟨y|h⟩ = 3√c_y ⟨ψ|h⟩ + ⟨y|Q_XY h⟩ = ⟨y|Q_XY h⟩,
+and ⟨y|h⟩ = 0 otherwise. Hence ‖Π_Y h‖² = Σ_y |⟨y|h⟩|² ≤ ‖Q_XY h‖². But Π_Y acts on S_X as 1 on ψ, as a
+contraction by 1/2 on the trine part and as 1 on Q_XY, so ‖Π_Y h‖² = (1/4)‖t_h‖² + ‖Q_XY h‖². So t_h = 0, with
+equality in the inequality, which puts Q_XY h in the span of the common neighbourhood. The combinations span |S| − 1
+dimensions. For twins, add ‖Qg_u′‖² + ‖Qg_u″‖² = 2 − 9s² (Lemma 1.1) over the orthonormal change of basis
+(g_u′, g_u″) → (g, h). ∎
 
-Lemma 89 is the case |S| = 2. In H33 the points (dim Q_A = 0) have pairwise distinct neighbourhoods in each line
-context. **In an (11, 11, 11) realization, at most three events of a context share their neighbourhood in another
-context.**
+In a blow-up, h = e for both twin pairs. In Theorem 1.8, h = q_AC. In H33 the points (dim Q_A = 0) have pairwise
+distinct neighbourhoods in each line context. **In an (11, 11, 11) realization, at most three events of a context
+share their neighbourhood in another context.**
 
-**Lemma 92 (the trine cocycle).** In an extremal realization, write s = (√c_i), R = (⟨Qg_i|Qg_j⟩) (rank ≤ x + y + z,
-with R_ii = 1 − 9c_i), E for the adjacency matrix, and for contexts X ≠ Y
+**The trine cocycle.** In an extremal realization, write s = (√c_i), R = (⟨Qg_i|Qg_j⟩) (rank ≤ x + y + z, with
+R_ii = 1 − 9c_i), E for the adjacency matrix, and for contexts X ≠ Y
 
     M_XY = 2 (ss^T + R) ∘ (J − E) − 4 ss^T ∘ E      (restricted to X × Y),
 
@@ -256,33 +238,33 @@ the Gram block U_X*U_Y of the trine coordinates. Then, for all distinct X, Y, Z,
 
     M_XY M_YZ = M_XZ,    M_XY M_XY* = I − P_X,
 
-where P_X is the projection onto span(s_X, sector coefficients of X) (rank 1 + dim Q_X).
+where P_X is the projection onto span(s_X, sector coefficients of X) (rank 1 + dim Q_X). Indeed, the edge formula and
+the orthogonality of non-adjacent events give the entries of U_X*U_Y, as in the consequences of Proposition 1.7; U_Y
+has orthonormal rows, so U_Y U_Y* = I_8, and U_X*U_X = I − P_X because [s; U; sector rows] is unitary on each context.
 
-*Proof.* The edge formula and the orthogonality of non-adjacent events give the entries of U_X*U_Y, as in the
-consequences of Proposition 83. U_Y has orthonormal rows, so U_Y U_Y* = I_8, and U_X*U_X = I − P_X because
-[s; U; sector rows] is unitary on each context. ∎
+This is the whole system for an extremal realization in terms of the graph, the probabilities and the sector
+coefficients: given E, s and R satisfying it, the trine coordinates, and hence the realization, can be rebuilt. It
+adds nothing beyond the spectral identity of Proposition 1.7: expanding M_AB M_BC = M_AC with the orthonormality
+relations gives back W² + W/2 − I/2 = (3/2)ss^T + R/2, so the system is exactly "spectrum of H33 plus a
+triangle-free support". `search/extremal.py`, part (e), checks it on H33 to 10⁻¹⁴. A symmetric (11, 11, 11) example
+with Z_11 acting regularly on each context would be a tri-Cayley graph over Z_11. The complete scan of §3.1 (all
+connection sets, q ≤ 12) found none in any dimension.
 
-Lemma 92 is the whole system for an extremal realization in terms of the graph, the probabilities and the sector
-coefficients: given E, s and R satisfying it, the trine coordinates, and hence the realization, can be rebuilt.
-`search/extremal.py`, part (e), checks it on H33 to 10⁻¹⁴. A symmetric (11, 11, 11) example with Z_11 acting
-regularly on each context would be a tri-Cayley graph over Z_11. The complete scan of §3.1 (all connection sets,
-q ≤ 12) found none in any dimension.
-
-**Theorem 93 (connected pair supports in the balanced equality case).** In a positive-probability
+**Theorem 1.12 (connected pair supports in the balanced equality case).** In a positive-probability
 (11,11,11) realization in dimension 20, the actual non-orthogonality graph between each pair of
 contexts is connected. The statement holds for complex event vectors.
 
 *Proof.* Suppose the X–Y pair is disconnected. For a component D, the partial expansions of ψ on its
-two sides give the same vector v_D (Theorem 43). These vectors are orthogonal, have positive squared
+two sides give the same vector v_D (Theorem 3.16). These vectors are orthogonal, have positive squared
 norms m_D summing to one, and lie in the two-dimensional intersection of the spans. Thus there are
 exactly two components. Their normalized vectors form an orthonormal basis of the intersection.
 Write m for the mass of one component and s_i = √c_i, in positive-state phases. Between opposite
 sides of this component the intersection projector has entries s_i s_j/m. Subtracting the state
-projector gives the shared sector projector. Proposition 83's edge formula therefore makes the
+projector gives the shared sector projector. Proposition 1.7's edge formula therefore makes the
 component cross Gram matrix G equal to L s_i s_j on its support, with L = 2 + 1/m. The state
 expansions give neighbour mass 1/L for every vertex on either side.
 
-By Proposition 83 the whole pair matrix has singular values 1 twice, 1/2 eight times and 0 once.
+By Proposition 1.7 the whole pair matrix has singular values 1 twice, 1/2 eight times and 0 once.
 Each component has one unit singular direction, its normalized state vector. Its squared Frobenius
 norm is L² times the sum of c_i c_j over edges, hence Lm = 1 + 2m. Thus its multiplicity k of
 singular value 1/2 is 8m. The two positive integers k sum to eight.
@@ -302,12 +284,12 @@ six-cycle. The cycle is a complete bipartite graph minus a perfect matching. Tri
 forces z to see precisely one missing matched pair. This partitions Z into three groups. For the
 X-vertex i of such a pair, the expansion of v on X gives ⟨z|i⟩ = s_z/(4s_i) in its group and zero
 outside. Expanding ψ on Z then gives group mass 4c_i = 1/3. Each group needs at least three events
-because c_z ≤ 1/9. As |Z| = 11, at least one group has just three, all saturated. By Theorem 21
+because c_z ≤ 1/9. As |Z| = 11, at least one group has just three, all saturated. By Theorem 3.1
 three saturated events require at least twelve events in each other context. This contradiction
 proves connectivity. ∎
 
-**Corollary 94 (negative overlaps and small probabilities for real realizations).** In the setting
-of Theorem 93, each pair whose cross Gram matrix is real in positive-state phases has a strictly
+**Corollary 1.13 (negative overlaps and small probabilities for real realizations).** In the setting
+of Theorem 1.12, each pair whose cross Gram matrix is real in positive-state phases has a strictly
 negative overlap. On some edge ij of that pair,
 
     (1/c_i − 9)(1/c_j − 9) > 9.
@@ -319,22 +301,22 @@ by 1/12 in a real realization.
 *Proof.* If the pair matrix G were nonnegative, the connected support would make GGᵀ irreducible:
 its positive entries connect same-side vertices at distance two. Its largest eigenvalue 1 would
 be simple by Perron–Frobenius, whereas the intersection gives multiplicity two. On a negative edge
-Proposition 83 requires the shared sector term to have magnitude strictly greater than 3s_i s_j.
+Proposition 1.7 requires the shared sector term to have magnitude strictly greater than 3s_i s_j.
 Its magnitude is at most √((1−9c_i)(1−9c_j)) by the sector norm identity. Squaring proves the
 bound. Every real context pair must consequently touch a context with an event below 1/12. ∎
 
-**Corollary 95 (at most one repeated neighbourhood pair per context).** Under Theorem 93's
+**Corollary 1.14 (at most one repeated neighbourhood pair per context).** Under Theorem 1.12's
 hypotheses, fix X. Among unordered pairs of X-events, at most one pair has identical neighbourhoods
 in Y or identical neighbourhoods in Z, counting a pair only once if both properties hold.
 
 *Proof.* Each pair supplies a nonzero state-orthogonal vector supported exactly on its two events
-in X-coordinates. Lemma 91 puts this vector in the two-dimensional sum of the sectors of X.
+in X-coordinates. Lemma 1.11 puts this vector in the two-dimensional sum of the sectors of X.
 Two distinct pairs give linearly independent vectors by their distinct supports, even if the
 equalities occur toward different contexts. They would span both sectors using at most four
 X-coordinates. The other seven or more X-events would have zero sector projection, hence
-probability 1/9. This contradicts Theorem 21. ∎
+probability 1/9. This contradicts Theorem 3.1. ∎
 
-**Proposition 97 (one-dimensional pair sectors).** Take an extremal realization in positive-state phases,
+**Proposition 1.15 (one-dimensional pair sectors).** Take an extremal realization in positive-state phases,
 s_x = ⟨ψ|g_x⟩ > 0. Let X, Y be contexts whose pair sector is spanned by one unit vector q, and write
 α_x = ⟨q|g_x⟩ for x ∈ X and β_y = ⟨q|g_y⟩ for y ∈ Y.
 
@@ -352,12 +334,12 @@ x ≠ x′ have disjoint Y-neighbourhoods, then 3(s_x s_x′ + α_x ᾱ_x′) = 
 disjoint Y-neighbourhoods. Either |S| ≤ 3, or two events of S have the same coordinates (s, α, α′). Such a pair has
 ‖Π_Y g‖² = 1/4 and probability in [1/16, 1/12].
 
-(d) *Rank-two identity (any extremal realization).* With K = 3ss^T + R as in Lemma 92,
+(d) *Rank-two identity (any extremal realization).* With K = 3ss^T + R (s and R as in the trine cocycle),
 
     G_XZ + 2 G_XY G_YZ = K_XZ    for distinct X, Y, Z.
 
 Here G_XZ lives on the X–Z edges and G_XY G_YZ on the X–Z non-edges, by triangle-freeness. Equivalently,
-W² + W/2 = (I + K)/2, so the system of Lemma 92 says that "edges, plus twice the two-step paths" has rank two.
+W² + W/2 = (I + K)/2, so the trine cocycle says that "edges, plus twice the two-step paths" has rank two.
 
 *Proof.*
 1. (a) Expand ψ and q in the basis of Y and pair each with g_x, using the edge formula. With μ = Σ_{y∈N_Y(x)} s_y β_y:
@@ -372,7 +354,7 @@ W² + W/2 = (I + K)/2, so the system of Lemma 92 says that "edges, plus twice th
    * e″ ≤ Σ_{x,y} |α_x|²|β_y|² = 1 gives e ≤ 1/3.
    * Equality e = 1/4 forces ᾱ_x β_y = (e′/e) s_x s_y = s_x s_y on every edge. Then G_XY = 4 s s^T ∘ E is entrywise
      positive on its support. With connected support, Perron–Frobenius makes its largest singular value simple. But
-     S_X ∩ S_Y = span(ψ, q) gives the singular value 1 twice (Proposition 83).
+     S_X ∩ S_Y = span(ψ, q) gives the singular value 1 twice (Proposition 1.7).
 3. (c) Pairing the rows x, x′ of G_XY G_XY* = I/4 + (3/4)(ss^T + αα*) − (1/4)α′α′* gives the identity, because
    the left side vanishes when N_Y(x) ∩ N_Y(x′) = ∅. So the vectors v_x = (s_x, α_x, α′_x), x ∈ S, are pairwise
    orthogonal for the form diag(3, 3, −1) of signature (2, 1).
@@ -382,35 +364,35 @@ W² + W/2 = (I + K)/2, so the system of Lemma 92 says that "edges, plus twice th
    * A null vector orthogonal to two independent non-null ones lies in their orthogonal complement. That complement is
      a non-degenerate line, so it contains no null vector.
    * Hence |S| ≥ 4 forces two proportional vectors, v_x′ = λ v_x with λ = s_x′/s_x > 0. Write
-     ζ_x = (α_x, α′_x)/s_x. Lemma 3 reads 1 − 9c_x = |α_x|² + |α′_x|², so c_x = 1/(9 + ‖ζ_x‖²). Proportional vectors
+     ζ_x = (α_x, α′_x)/s_x. Lemma 1.1 reads 1 − 9c_x = |α_x|² + |α′_x|², so c_x = 1/(9 + ‖ζ_x‖²). Proportional vectors
      have the same ζ, hence c_x = c_x′ and λ = 1.
    * Two equal vectors are orthogonal only if they are null, which means ‖Π_Y g_x‖² = 3c_x + |α_x|² = 1/4. With
      |α_x|² + |α′_x|² = 1 − 9c_x this is |α_x|² = (1 − 12c_x)/4 ≥ 0, so c_x ≤ 1/12.
    * Their trine parts satisfy ⟨u_x|u_x′⟩ = −(1 − 8c_x) and ‖u_x‖² = 8c_x, so c_x ≥ 1/16.
-4. (d) This is the off-diagonal block of the spectral identity (W + I)(W − I/2) = (3/2)ss^T + R/2 of Proposition 83,
+4. (d) This is the off-diagonal block of the spectral identity (W + I)(W − I/2) = (3/2)ss^T + R/2 of Proposition 1.7,
    using R_XZ = Σ ⟨Qg_x|Qg_z⟩ and the edge formula. ∎
 
-In an (11,11,11) realization all three pairs have one-dimensional sectors, and Theorem 93 makes them connected. So
+In an (11,11,11) realization all three pairs have one-dimensional sectors, and Theorem 1.12 makes them connected. So
 **every event has mass at most 1/3 toward each other context, and every pair has edge mass strictly between 1/4 and
 1/3** (H33's line–line pair, with its three-dimensional sector, has only 1/6). These conditions do not close the case
 alone. The tri-Cayley pattern over Z_11 with connection set {1, 2, 3} in every pair is triangle-free, has uniform
 masses 3/11 ≤ 1/3 and edge mass 3/11 > 1/4, and is excluded only by the separate scan of §3.1. The remaining
 obstruction therefore has to come from the trine part, i.e. the eight singular values 1/2. `search/extremal_pair.py`
-checks (a), (b) and (d) to 10⁻¹⁵ on the (10, 12, 13) blow-up of Proposition 88, whose A–C sector is one-dimensional.
+checks (a), (b) and (d) to 10⁻¹⁵ on the (10, 12, 13) blow-up of Proposition 1.10, whose A–C sector is one-dimensional.
 There e = 1/3 is attained.
 
 **What this leaves.**
 * d = 20, 33 events: the (11, 11, 11) case. Every pair of contexts then shares a two-dimensional subspace
-  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Theorem 93 requires connected pair supports,
-  Corollaries 94–95 constrain signs, probabilities and repeated neighbourhoods, and Proposition 97 bounds neighbourhood
-  masses by 1/3 and pair edge masses to (1/4, 1/3]. Lemma 92 gives the remaining weighted system. Every identity that
+  span(ψ, q_kl), and the counting argument of Theorem 1.8 does not apply. Theorem 1.12 requires connected pair supports,
+  Corollaries 1.13–1.14 constrain signs, probabilities and repeated neighbourhoods, and Proposition 1.15 bounds neighbourhood
+  masses by 1/3 and pair edge masses to (1/4, 1/3]. The trine cocycle gives the remaining weighted system. Every identity that
   is linear in the neighbourhood measures turns out to be a consequence of the spectral identity. So a closure has to
   use inequalities that involve the trine part, the eight singular values 1/2 of each pair. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
   is not a blow-up of anything, since that would be a realization with 31 positive-probability events in dimension
-  19, excluded by Theorem 31. So it would be a
+  19, excluded by Theorem 1.6. So it would be a
   genuinely new extremal graph.
 * Is every extremal realization obtained from H33 by edge blow-ups and zero-probability paddings? In dimension 20
-  this is the (11, 11, 11) question. In dimension 21, Theorem 84 and Lemma 89 show that a ten-event context always
+  this is the (11, 11, 11) question. In dimension 21, Theorem 1.8 and Lemma 1.11 show that a ten-event context always
   carries a twin pair whose difference vector is the sector vector q_AC.
 * **Numerical evidence against (11, 11, 11)** (`search/extremal_binary.py`, log `search/extremal_binary.log`). By the
   edge formula, every cross Gram entry in the normal form is either 0 or exactly K_xy = 3√(c_x c_y) + ⟨Qx|Q_kl|Qy⟩. The
@@ -422,7 +404,7 @@ There e = 1/3 is attained.
   | (0, 0, 3) | (9, 12, 12) | 20 | 80 | 16, all H33 (96 edges) |
   | (0, 1, 3) | (10, 12, 13) | 21 | 40 | 4, with the 110 edges of an edge blow-up of H33 |
   | (1, 1, 1) | (11, 11, 11) | 20 | 125 | **0**, every run stuck at f ≈ 0.020 (dense, about 360 edges) |
-  | (2, 1, 0) | (12, 11, 10) | 20 | 25 | 0 (impossible by Corollary 85) |
+  | (2, 1, 0) | (12, 11, 10) | 20 | 25 | 0 (impossible by Corollary 1.9) |
   | (0, 0, 3), complex | (9, 12, 12) | 20 | 20 | 3, all H33 |
   | (1, 1, 1), complex | (11, 11, 11) | 20 | 40 | **0**, every run stuck at f ≈ 0.020 |
 
@@ -431,12 +413,10 @@ There e = 1/3 is attained.
   excluded. The complex rows use unitary bases (`search/extremal_binary_complex.py`, log
   `search/extremal_binary_complex.log`).
   Three earlier penalties failed even on H33 and were not kept: Σ G_ab² G_bc² G_ca²; a smoothed ℓ¹ penalty,
-  which collapses onto one event; and the same with Lemma 3 imposed.
-* Lemma 92 adds nothing beyond the spectral identity. Expanding M_AB M_BC = M_AC with the orthonormality relations gives
-  back W² + W/2 − I/2 = (3/2)ss^T + R/2, so the system is exactly "spectrum of H33 plus a triangle-free support".
+  which collapses onto one event; and the same with Lemma 1.1 imposed.
 
 **Reproduction.** `python3 search/extremal.py` (log `search/extremal.log`); the searches above with
 `python3 search/extremal_binary.py x y z starts seed`. It checks the multiplicity algebra of
-Proposition 83 and that p(W) = 0 holds exactly for H33, and it builds and checks the degenerate examples for d = 21, 22
-and 23, the edge blow-ups of Proposition 88 and Lemma 92 on H33. Theorem 84, Corollary 85 and Lemmas 89–92 are
+Proposition 1.7 and that p(W) = 0 holds exactly for H33, and it builds and checks the degenerate examples for d = 21, 22
+and 23, the edge blow-ups of Proposition 1.10 and the trine cocycle on H33. Theorem 1.8, Corollary 1.9 and Lemma 1.11 are
 proved above without computation.
