@@ -45,7 +45,7 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1 and §3 b
 * e = 4 gives exactly ten skeletons passing the conditions of §5.13 (Theorem 5.19; p = 97 to 457, 388 to 1828 rays).
 * e = 5 gives 19 and e = 6 at least 111.
 
-These conditions do not suffice for exact-support realizability: Proposition 5.22 excludes the p = 97 pattern for arbitrary complex overlaps. No realization was found numerically, but the searches are only weak evidence (Section 5.14). Flat realizations are excluded for p = 97 by a counting proof (Proposition 5.20). **KS-uncolourable skeletons without a realization exist** (Section 5.14, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.15. **Proposition 5.21 (§5.15)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.16), so it does not exclude that candidate either. Section 5.17 gives the parity construction target and the local colouring criterion (Proposition 5.23, Corollary 5.24 and Proposition 5.25). |
+These conditions do not suffice for exact-support realizability: Proposition 5.22 excludes the p = 97 pattern for arbitrary complex overlaps. No realization was found numerically, but the searches are only weak evidence (Section 5.14). Flat realizations are excluded for p = 97 by a counting proof (Proposition 5.20). **KS-uncolourable skeletons without a realization exist** (Section 5.14, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.15. **Proposition 5.21 (§5.15)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.16), so it does not exclude that candidate either. Section 5.17 gives the parity construction target and the local colouring criterion (Proposition 5.23, Corollary 5.24 and Proposition 5.25). Section 5.18 shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29. |
 
 ---
 
@@ -820,7 +820,7 @@ gives a state-dependent contextual point p(w) ∉ STAB(G_w)** for the other thre
 
 **What an impossibility proof still needs.** A single ray cannot give the contradiction: the GHZ graphs are
 maximally contextual for one state. The argument has to combine all rays, e.g. show p(w) ∈ STAB(G_w) for at least one
-w, using Σ_{w∈B₄} p(w)_r = 1 for every r.
+w, using Σ_{w∈B₄} p(w)_r = 1 for every r. Proposition 5.26 gives a counterexample to this universal pure-root suggestion.
 
 ### 5.5 Orthogonal GHZ states for completed GHZ contexts (exact MILP)
 
@@ -2056,12 +2056,151 @@ conditional distributions on the allowed X–Z edges. Allowing the two transport
 exactly the rooted triple-coupling problem of §5.4 by disintegration. A proof that some root of
 every configuration admits such transports would settle nonexistence. Pairwise Hall inequalities
 alone do not give that result: a GHZ neighbourhood admits both pair transports and has no triangle.
-This identifies where a four-basis identity would have to enter. The perfect-graph special case
+Proposition 5.26 below disproves that universal rooted transport conjecture. The perfect-graph special case
 gives another screen: if the *orthogonality* graph of one rooted neighbourhood is perfect,
 its stable-set polytope is described by nonnegativity and clique inequalities, which the Born
 weights satisfy by Bessel. Each part has mass one, so a stable-set decomposition chooses one ray
 per part almost surely. Thus every root of a KS example must have an imperfect neighbourhood.
 
+
+### 5.18 How far can colouring through one ray go?
+
+The sufficient condition in §5.4 asks for a distribution on nonorthogonal transversals through w with the
+one-ray marginals of the pure state w. Call this a Born coupling at w. A colouring through w only asks for
+one transversal meeting all internal bases. The suggestion after Proposition 5.25 that *some* ray of
+every four bases admits a Born coupling is false, even for an irreducible union of real bases in which
+*every* ray belongs to a colouring.
+
+**Proposition 5.26 (no Born coupling at any root).** There exist four disjoint real orthonormal bases in
+dimension 1296 with no Born coupling at any covering ray. Their K4s admit a distribution with uniform
+one-ray marginals. They have no nontrivial common coordinate subspace. The dimension is an upper bound
+for this counterexample construction.
+
+*Proof.* First build three bases of a real three-dimensional space H. With ψ the unit vertical vector,
+put five unit rays v_j at height h = 5^(−1/4) and azimuth 4πj/5. Consecutive rays of this pentagon are
+orthogonal, since (1−h²)cos(4π/5)+h² = 0. Pairwise nonorthogonal selections therefore contain at most
+two pentagon rays, but their total Born probability in state ψ is √5. Complete (v_0,v_1), (v_2,v_3),
+and (v_4) separately to bases C_0,C_1,C_2. They can be taken disjoint and with no ray parallel to ψ:
+any three pentagon rays are independent, their only orthogonalities are consecutive pairs, and the last
+two completion vectors can avoid finitely many lines. This is the elementary KCBS pentagon obstruction.
+
+1. **One whole basis of bad roots.** Double H as H₁ ⊕ H₂ and double each C_i block-diagonally. In
+   ψ-perp take three planar unit vectors t_j making angles of 120°. The fourth basis W consists of
+   f_j = (√(2/3)t_j, ψ/√3) and g_j = (ψ/√3, √(2/3)t_j). Within each triple the negative trine overlap
+   cancels 1/3, and between triples the supports in each summand are orthogonal. Rotate the trine in its
+   plane so no t_j is orthogonal to any C_i ray. Only finitely many angles are forbidden. Thus every f_j
+   sees every ray in H₁, and every g_j sees every ray in H₂.
+
+   Any compatible triple from the three doubled bases lies entirely in one summand. In a hypothetical
+   Born coupling at f_j the H₂ triples must have total mass 1/3, from any one basis marginal. Their
+   expected count of H₂ pentagon rays is at most 2/3, whereas the required marginals give √5/3.
+   The same contradiction holds for g_j using H₁. In particular these failures have an explicit
+   linear witness even though each root has compatible triples.
+
+2. **Uniform marginals do work.** Choose a summand uniformly. In its three bases one can sample a
+   compatible triple with uniform marginals: sample y uniformly from C_1, then use the two-context
+   Hall coupling of §5.4 between C_0 and C_2 in state y. Both sampled rays see y, and averaging over a
+   complete basis y gives uniform marginals in C_0 and C_2. Independently sample a uniform f_j for
+   an H₁ triple, or a uniform g_j for an H₂ triple. This is a K4 distribution with probability 1/6
+   on every ray of each doubled basis and W.
+
+3. **Make every root bad.** Write D_0,D_1,D_2,D_3 for the four six-dimensional bases, D_3 = W.
+   On four tensor factors use the four complete product bases B_k = ⊗_{r=0}³ D_{(k+r) mod 4}.
+   For any root w in B_k, one factor of w is a W-ray. A Born coupling at w would project in that factor
+   to a Born coupling at the W-ray: product overlaps multiply, and summing a product Born marginal over
+   the other coordinates preserves the chosen marginal. Step 1 forbids this. Conversely four independent
+   samples from step 2, with their settings cyclically relabelled, give uniform marginals on the product
+   K4s. Lemma 5.6 gives a colouring almost surely, including any internal bases of the product union.
+   Each ray has positive marginal, so every ray occurs in some such colouring. Distinct product bases
+   have no shared ray since their local factors come from disjoint bases.
+
+4. **Splitting cannot remove the example.** In six dimensions W has connected bipartite support with
+   each doubled C_i: all f's see all H₁ rays, all g's see all H₂ rays, and some C_i ray in each summand
+   sees ψ. Fix a product basis and one coordinate. Choose another setting whose pair in that coordinate
+   consists of W and a doubled basis. Even-length walks back to the original setting can now connect
+   any two values of that coordinate, holding the others fixed at every return step: in each other
+   coordinate step out to any neighbour and back. Varying one coordinate at a time connects the whole
+   product basis. All remaining covering rays have neighbours there. The support union is connected,
+   precluding the common coordinate split of Lemma 5.4. ∎
+
+`python ks/rooted_coupling_control.py` cross-checks the small factor numerically (180 K4s for the
+specified real bases), the six pentagon witness gaps, and uniform marginal feasibility. The proof uses
+exact counts and trigonometric identities and does not enumerate product transversals.
+
+**Proposition 5.27 (rooted certificates using the blockers).** Keep the internal bases meeting at
+least three covers (Lemma 5.5). Further discard any basis assigned positive weight in a fractional
+partition of the union by contained bases: nonnegative weights λ_D with Σ_{D containing r} λ_D = 1
+at every ray. Indeed Σ_D λ_D = 4 by counting incidences, and every K4 T satisfies
+Σ_D λ_D |T ∩ D| = 4. Each intersection has size at most one, so T hits every positively weighted
+basis. One may discard bases certified by different fractional partitions simultaneously. In
+particular, **three disjoint contained bases are always redundant**: the remaining d rays have
+projector sum 4I−3I = I and hence form a fourth orthonormal basis. These four give a partition.
+Call the retained bases blockers. Keeping extra bases without testing fractional partitions is safe.
+
+Fix a ray w and let F consist of the retained blockers missing w.
+
+* If a ray a from another cover meets every member of F (belongs to each) and |⟨a,w⟩| > 1/3, there is
+  a colouring through w and a. Indeed Lemma 5.9 extends the pair to a K4, which already hits every
+  active basis. If F is empty, the existence of any K4 through w suffices; this is automatic for d ≤ 18
+  by Corollary 1.5 applied to a triangle-free neighbourhood.
+* More generally choose X,Y,Z for the three remaining bases, and use any distribution on (x,y,z)
+  with the Born marginals of w supported on x∼y and y∼z. At least one such distribution exists
+  by the two Hall transports in Proposition 5.25. There is a colouring through w if
+
+      E[ 1_{x ⟂ z} (1 + #{D in F : x and z both belong to D}) ] < 1.
+
+  For D in F the expected number of hits by x,y,z is one: the fourth-cover rays of D have weight zero
+  in w. The number of hits lies in {0,1,2}, and two hits are possible only from x,z. Therefore
+  Pr(miss D) = Pr(x,z both in D). A union bound over misses and the event x ⟂ z gives the result.
+  Duplicate rooted remnants need only be counted once. This test permits some incompatible endpoint
+  pairs and keeps the contributions of bases that actually require hitting. It gives a sufficient
+  upper-bound test for an explicit transport; failure of a chosen transport proves nothing.
+
+**Corollary 5.28 (few active bases).** A four-cover KS example needs at least four retained
+blockers in dimensions 6–8, and at least three in dimension 9, even after the redundancy removal
+in Proposition 5.27. More generally, in dimensions 6–8 every ray misses at least two retained blockers.
+
+*Proof.* For d ≤ 8 a ray w missing exactly one retained blocker D has squared overlap at least 1/d > 1/9
+with some ray of D. Proposition 5.27 applies. A ray missing none also extends to a colouring.
+With at most two retained blockers these facts give a colouring. With three, either two intersect
+and a shared ray misses at most one, or all three are disjoint and every K4 hits them by Proposition
+5.27. A K4 exists in these dimensions.
+
+For d = 9 and two disjoint retained blockers D,E, choose a cover met by both (each meets at least three
+covers). A ray w of D in that cover is orthogonal to at least one ray of E in the same cover.
+Consequently E has at most eight positive probabilities in w and some squared overlap exceeds 1/9.
+The pair hits both bases. If D and E intersect, use a shared ray. Zero or one active basis is covered
+by choosing any root in it when present. ∎
+
+**Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
+vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any
+internal rows already known to be hit by every K4, including those discarded in Proposition 5.27.
+Write k for the dimension added to U₀ by all remaining basis rows. A four-cover KS example needs
+k ≥ 4 in d = 6–8 and k ≥ 3 in d = 9. In particular its rank-one ray projectors must span a real
+space of dimension at most 4d−7 and 4d−6, respectively.
+
+*Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
+every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
+these k rows, and therefore annihilates every basis row. Apply the proof of Corollary 5.28 just to
+the chosen bases. For example, with three generators in d ≤ 8 a ray shared by two allows the third
+to be hit by Lemma 5.9. Three disjoint generators are already hit by every K4. This reasoning does
+not limit the total number of internal bases.
+
+The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension
+dim U₀ + k, and hence contributes dim U₀ + k − 1 kernel dimensions. Since the four disjoint cover
+rows are independent, the projector rank is at most 4d−3−k. This incidence bound applies with
+internal blockers, including where the K4-free hypothesis of Proposition 5.21 is unavailable.
+For an actual dimension-six candidate, a projector rank of at least 18 suffices to rule out KS
+without listing its K4s. ∎
+
+**Implication for the existence problem.** A proof of universal colourability can still look for a
+root that extends while satisfying the actual blockers, or a state and a K4 mixture as in Lemma 5.6.
+It cannot require exact Born marginals at a covering root of every irreducible input. For d = 6 the
+new incidence and overlap tests apply to the asymmetric, non-parity cases as well as the parity
+normal form of Corollary 5.24. Transitive and Pauli cases already have the separate reductions of
+Corollary 5.7 and Theorem 5.8. The K4-free route has no transversal to extend; there the local GHZ,
+rank, symmetry and phase obstructions in §§5.14–5.17 retain their original scope. The four-cover
+KS existence question remains open.
 
 ## Files
 
