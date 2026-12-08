@@ -119,3 +119,7 @@ completion rows are almost equally tight.
 
 Compared with the Cholesky realization in `H33.npz` (L∞ = √3/2 ≈ 0.866), the coefficients of U_B and U_C use
 about 2.5 times more of a fixed-point range.
+
+[One-way communication and shared randomness](communication.md) gives the exact message costs for
+the 33 ray preparations and three basis queries, together with a linear witness and a reproducible
+21-message classical protocol.
