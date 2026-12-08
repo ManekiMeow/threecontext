@@ -40,7 +40,7 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1 and §3 b
 | (3) applications | §2. **H33 self-tests its realization** (Theorem 2.1), robustly with error O(√ε) and an explicit constant (Proposition 2.2). **One-way communication:** sampling the H33 statistics needs exactly 33 classical values with private coins, 21 with shared randomness, and a 20-dimensional quantum message ([`H33/communication.md`](H33/communication.md)). |
 | (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
-| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.8, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.14). For H33, generic completions are colourable for every fourth basis containing ψ. In d = 20 a basis blocking a K4 through a parallel line pair must contain ψ and at least eight other fourth-basis rays (§5.1). Sections 5.2–5.5 exclude further structured completions. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.3). Section 5.11 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.12–5.13):**
+| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.8, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.14). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.31). Proposition 5.30 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.3). Section 5.11 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.12–5.13):**
 * e = 2 and e = 3 give no example for any p (Theorem 5.16, Corollary 5.18).
 * e = 4 gives exactly ten skeletons passing the conditions of §5.13 (Theorem 5.19; p = 97 to 457, 388 to 1828 rays).
 * e = 5 gives 19 and e = 6 at least 111.
@@ -705,7 +705,8 @@ The B₂- and B₃-rays of E therefore occupy orthogonal coefficient spaces in �
 dimension m. Orthogonality restricts its B₁-rays to R plus the remaining 8 − m coefficient
 dimensions along ε. Thus E uses at most m + (3 + 8 − m) = 11 rays from the first three covers.
 At least nine come from B₄, including ψ. By Lemma 5.5 it must also use added rays from at
-least two different original covers to block a K4.
+least two different original covers to block a K4. Proposition 5.30 classifies all these bases
+simultaneously, and Theorem 5.31 shows that each parallel pair has a colouring.
 
 **Generic completions are colourable for every fourth basis containing ψ.** Suppose every ray
 added to one of B₁, B₂, B₃ is non-orthogonal to every ray in the other two. Any basis containing
@@ -734,8 +735,8 @@ the best unions contain 16 internal bases but still have ≥ 162 KS colourings.
   and every ray meets at least 30 others (Corollaries 1.3 and 1.5). Internal bases are allowed.
   H33 itself needs D ≥ 20 and forces K4s (Theorem 5.14).
 * **Route B (all K4s blocked).** Every K4 must miss an internal basis meeting at least three
-  covers. The general lower bound is D ≥ 6 (Theorem 5.10). H33 gives a more restrictive
-  construction problem in D ≥ 20 because all 24 parallel pairs must be accounted for.
+  covers. The general lower bound is D ≥ 6 (Theorem 5.10). With an H33 neighbourhood one
+  needs D ≥ 21 by Theorem 5.31, as well as a blocker for every K4 through a parallel pair.
 
 **Refinement: when does a KS set contain a GHZ graph?** Let V be covered by B_1, …, B_4 and take w ∈ B_4.
 * The rays non-orthogonal to w lie in B_1, B_2, B_3, and each restricted context has probability 1 in state w.
@@ -958,7 +959,7 @@ one of the 24 distinct parallel pairs. At least three rays are marked in each ba
 three are marked in either basis, the union has a KS colouring. Thus **an H33-based KS example
 would need at least four marked rays in each basis**. Any orthogonal family of GHZ states for the three completed H33 contexts
 has size at most D − 3, even if it omits ψ. In D = 20 this gives at most 17 for arbitrary
-completions and at most 16 GHZ roots in the chosen fourth basis of a KS example.
+completions. Theorem 5.31 settles colourability when the fourth basis contains ψ.
 
 *Proof.* Count in B₄ first, and let E project onto its marked rays. Fix a parallel pair b,c
 in the real-positive H33 gauge and put δ = ⟨b,Ec⟩. Let P project onto their common neighbours
@@ -1394,10 +1395,10 @@ ray is non-orthogonal to D rays:
 
 ### 5.11 Building a four-context KS set from H33 (attempt)
 
-Template (§5.1): put ψ in B₄. Complete the contexts of H33 to bases: B₁ = points + A′, B₂ = B-lines + B′,
-B₃ = C-lines + C′. Then ψ is forced to 0, and every other ray of B₄ must also be forced to 0. Everything below is
-reproduced by `ks/h33_attempt.py` (log `ks/h33_attempt.log`, about 30 s). Sections 5.1–5.5
-give analytic exclusions for entire families containing several of these examples.
+The template of §5.1 puts ψ in B₄ and completes the points and both line contexts of H33
+to the other three bases. Theorem 5.31 proves that every such completion is colourable in
+dimension 20. The geometric model and earlier experiments below are reproduced by
+`ks/h33_attempt.py` (log `ks/h33_attempt.log`).
 
 **Theorem 5.14 (H33 cannot be used in Route A).** Let B₁, …, B₄ be orthonormal bases of ℂ^D (any D). Suppose some ray w
 has a neighbourhood whose non-orthogonality graph is H33. Then the union contains K4s, so the K4-free route is closed.
@@ -1456,15 +1457,9 @@ largest weight of K4 mixtures through y; NCF(y) = 1 means y can carry the 1 of B
   (`ks/h33ctx.py`, smoothed search, checked on ψ itself). So the per-ray test alone does not rule out d = 20.
 * The failure is structural. With block-diagonal B₂, B₃, a K4 must take its B₂- and B₃-rays from the same V_i. The
   only internal bases inside B₂ ∪ B₃ are the 14 "block switches", and those meet only two covering bases.
-* What a construction in d = 20 still needs:
-  * neither the point basis nor the fourth basis may have enough rays in R to span even one of the four vectors P_R uᵢ (§5.2);
-  * internal bases to block every parallel-pair K4, each such blocker containing ψ, at least eight further B₄-rays, and added rays from at least two of the other covers (§5.1);
-  * failure of the state-averaging test (Lemma 5.6) for every state.
-* This is not an impossibility proof. Completions in special position are not exhausted.
-* Next steps:
-  * a universal state ρ for Lemma 5.6, which would close d = 20;
-  * larger D, reusing the GHZ web of the orbit;
-  * for Route A, other graphs with cross overlaps at most 1/3, such as H36, H39 and Perkel.
+* Section 5.19 explains why every completion in this dimension admits a colouring, including
+  choices mixing the four class subspaces and containing genuine internal blockers. Higher-dimensional
+  H33 lifts with the original span mixed into extra directions remain open.
 
 ### 5.12 Families of K4-free four-colourable graphs (overnight search)
 
@@ -2362,6 +2357,120 @@ Corollary 5.7 and Theorem 5.8. The K4-free route has no transversal to extend; t
 rank, symmetry and phase obstructions in §§5.14–5.17 retain their original scope. The four-cover
 KS existence question remains open.
 
+### 5.19 All dimension-20 H33 completions with the GHZ ray in the fourth basis
+
+Complete the nine points A and the two twelve-line contexts B,C of H33 to B₁,B₂,B₃ in
+ℂ²⁰. Let B₄ be any orthonormal basis containing ψ. **Every such union is KS-colourable.**
+For disjoint covering bases, each of the 24 distinct parallel B–C line pairs occurs in a
+colouring that hits every contained basis. We prove the disjoint case below. Shared covering
+rays already give a colouring by §5.4.
+
+Write A′, B′, C′ for the 11, 8, 8 added rays. Use unit representatives and write Pᵥ for
+the rank-one projector of a ray v.
+The sum of their 27 projectors satisfies
+
+    L = Σ_{v ∈ A′ ∪ B′ ∪ C′} Pᵥ = 3I − (Π_A + Π_B + Π_C) ≤ (3/2)I.
+
+Indeed the H33 event frame operator Π_A + Π_B + Π_C has eigenvalues 3, 2 and 3/2 on its
+20-dimensional span (§1.1). Thus if two orthonormal subsets of the added rays have no ray in common, the sum of their
+span projectors is bounded by (3/2)I.
+
+**Proposition 5.30 (classification of the contained bases through ψ).** There is a unique
+largest orthonormal set S of added rays that can replace a subset of B₄ in a basis through ψ.
+Put W = span S and Y = B₄ ∩ W. Then S and Y are two bases of W. Form the bipartite graph on
+S and Y with edges for nonzero overlap. Every contained basis through ψ keeps B₄ outside W.
+In each connected component it takes either the whole S-side or the whole Y-side. Every such
+choice gives a basis. With h components this gives exactly 2ʰ bases through ψ, with h ≤ 5.
+
+*Proof.* For a contained basis E through ψ, its rays outside B₄ are added rays because all
+original events have positive probability at ψ. Denote this subset by S_E. Its span is the
+orthogonal complement of span(E ∩ B₄), so it is spanned by a subset of B₄. In particular
+the projectors onto span S_E and span S_F commute for any two bases E,F through ψ.
+
+Remove the rays common to S_E and S_F from both sets. The residual span projectors still
+commute, since the common-ray projection is a subprojection of both original projections.
+The two residual sets are disjoint, so the sum of their projectors is bounded by (3/2)I.
+The product of two commuting projections projects onto the intersection of their ranges.
+A nonzero intersection would give eigenvalue 2 in the sum, so the residual ranges are orthogonal. This proves that the union S of *all* S_E is orthonormal.
+Its span W is a sum of B₄-coordinate subspaces and hence is itself B₄-coordinate. In particular
+
+    E⋆ = S ∪ (B₄ ∖ Y)
+
+is a contained basis through ψ, so the union defining S is attained in a single basis.
+The bound |S| ≤ 11 follows from §5.1 applied to E⋆. Equivalently, if G is the Gram matrix of
+the 27 unit added rays, 3I − 2G has rank 11 by the spectrum above. Its principal submatrix on
+S is the identity.
+
+For a given cover this also tests any proposed subset J of B₄ ∖ {ψ}. Collect all added rays
+whose B₄-support lies in J. The replacement exists exactly when those rays form an orthonormal
+basis of span J. Indeed if a proper subset already supplied that basis, an additional collected
+ray v would satisfy ⟨v,Lv⟩ ≥ ⟨v,(P_{span J} + Pᵥ)v⟩ = 2.
+
+Within W the two bases have the same span on each connected component, since rays in distinct
+components are orthogonal and each side spans W. Choosing a common coordinate subspace in the
+two bases selects precisely a union of components. This proves both directions of the
+classification. A component with just one ray on the S-side would consist of a shared covering
+ray. Thus each uses at least two of the at most eleven S-rays. ∎
+
+In particular a K4 (a pairwise non-orthogonal transversal of the covers) hits every basis
+through ψ **iff it hits E⋆**. If it hits E⋆ on B₄ outside W, that ray is kept in every choice.
+If it hits E⋆ at v ∈ S, its B₄-ray sees v and therefore lies in the same component. One of
+these two rays is kept in every choice.
+
+**Theorem 5.31 (each parallel pair extends to a KS colouring).** For any disjoint covers in
+the dimension-20 H33 template, fix distinct parallel lines b ∈ B and c ∈ C. Some colouring
+assigns 1 to both.
+
+*Proof.* By §5.1 a basis missing ψ contains either all nine points or a choice of one entire
+line copy in each parallel class. A basis of the first kind meets only B₁ and B₄ and is hit
+by every K4 (Lemma 5.5). A basis of the second kind contains b or c. By Proposition 5.30 it
+therefore suffices to find a K4 through b,c that hits E⋆.
+
+Take their common non-orthogonal neighbours X in B₁ and Y₄ in B₄. Every x ∈ X is an added
+point-basis ray, since no point lies on both parallel lines. Membership in E⋆ gives the split
+
+    X₀ = X ∩ S,       X₁ = X ∖ S,
+    Y₀ = Y₄ ∖ W,      Y₁ = Y₄ ∩ W.
+
+An edge from X to Y₄ gives a K4 through b,c. It hits E⋆ exactly when one endpoint belongs
+to X₀ or Y₀. Suppose there is no such edge. Then X₀ ⊥ Y₄ and Y₀ ⊥ X. Let P project onto
+span(X₀ ∪ Y₀). These are exactly the common neighbours in E⋆, since the selected B′-rays
+are orthogonal to b and the selected C′-rays are orthogonal to c. Expanding the inner product
+in E⋆ gives ⟨b,Pc⟩ = ⟨b,c⟩. Expanding in B₁ and B₄ and adding gives
+
+    ⟨b,Hc⟩ = ⟨b,c⟩,       H = P_{span X₁} + P_{span Y₁}.
+
+Indeed the two removed contributions from X₀ and Y₀ sum to ⟨b,Pc⟩. The assumed orthogonalities
+and the orthogonality within each cover give HP = 0. Also span Y₁ ⊆ W and X₁,S are disjoint
+subsets of the added rays, each orthonormal. Therefore
+
+    0 ≤ H ≤ P_{span X₁} + P_W ≤ L ≤ (3/2)I.
+
+Put u = (I − P)b, v = (I − P)c and s = |⟨b,c⟩|. We have u ⊥ v because ⟨b,Pc⟩ = ⟨b,c⟩.
+Cauchy–Schwarz gives ‖u‖‖v‖ + ‖Pb‖‖Pc‖ ≤ 1 and ‖Pb‖‖Pc‖ ≥ s. Centering H at (3/4)I now gives
+
+    s = |⟨u,Hv⟩| = |⟨u,(H − (3/4)I)v⟩| ≤ (3/4)‖u‖‖v‖ ≤ (3/4)(1 − s).
+
+Blocking all K4s through the pair would thus require s ≤ 3/7. H33 has s = 1/2, a contradiction.
+Select the four rays of a surviving K4 and assign 0 elsewhere. Every contained basis is hit,
+and pairwise non-orthogonality ensures that it is hit exactly once. ∎
+
+**Scope.** A disjoint cover admits at least 24 distinct colourings, one per line pair. In any
+dimension-20 four-cover KS example, a ray with a triangle-free neighbourhood must see at least
+ten rays of each other basis. Indeed nine in one would force twelve in each of the other two by
+Theorem 1.2 and Corollary 1.5, hence an H33 neighbourhood and a colouring. If all four bases in a larger space split along the original
+20-dimensional span and its complement, the colouring on that span extends by zero (Lemma 5.4).
+A higher-dimensional H33-rooted KS example would therefore need a basis mixing the two subspaces. On those extra directions L has eigenvalue 3,
+so the frame estimate used here is specific to the minimal realization dimension.
+
+**Exact check with genuine blockers.** In the example of `ks/h33_blockers.py`, all five
+components can be switched independently, and switching each one alone blocks some parallel-pair
+K4. The example attains both 32 bases through ψ and nine B₄-rays in E⋆. Direct enumeration
+with integer inner products finds 49 contained bases. Of the 358 K4s through parallel pairs,
+46 miss a basis and 312 are colourings. Every pair has between 12 and 14 colourings. The checker
+compares hitting E⋆ with hitting all 49 bases for every one of these K4s. Neither B₁ nor B₄
+has a ray in the three-dimensional space R of §5.2.
+
 ## Files
 
 * [`exclusions/`](exclusions/README.md): full proofs of §3, one file per topic, each listing the
@@ -2459,6 +2568,7 @@ KS existence question remains open.
 * `ks/smalld_cegar.py`: second, independent encoding (selection variables, lazy completion/span clauses).
 * `ks/smalld_soundness.py`: the geometric clauses hold for patterns of real configurations; `ks/smalld_d5.log`: run log.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.10 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
+* `ks/h33_blockers.py` checks Proposition 5.30 and Theorem 5.31 on an exact example with five independent switches and blocked parallel-pair K4s.
 * `ks/h33_completion_checks.py` checks the H33 basis selections, the nine-neighbour bound and its local example, and the Gram identities in §§5.1–5.5.
 * `ks/h33_attempt.py`, `ks/h33_attempt.log`: §5.11 driver (Theorem 5.14 check, structure, all attempts). Modules:
   `ks/h33model.py` (explicit coordinates), `ks/h33ctx.py` (NCF and contextual-state search), `ks/h33design.py`
