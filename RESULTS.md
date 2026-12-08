@@ -40,7 +40,7 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1 and §3 b
 | (3) applications | §2. **H33 self-tests its realization** (Theorem 2.1), robustly with error O(√ε) and an explicit constant (Proposition 2.2). **One-way communication:** sampling the H33 statistics needs exactly 33 classical values with private coins, 21 with shared randomness, and a 20-dimensional quantum message ([`H33/communication.md`](H33/communication.md)). |
 | (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
-| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.8, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.14). Attempts to build a KS set on H33 in d = 20 all fail, and the structure behind this (four 5-dimensional class blocks, a duality W, a 10000-ray orbit of GHZ states) is in Section 5.11. **Symmetric families (Section 5.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.12–5.13):**
+| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.8, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.14). For H33, generic completions are colourable for every fourth basis containing ψ. In d = 20 a basis blocking a K4 through a parallel line pair must contain ψ and at least eight other fourth-basis rays (§5.1). Sections 5.2–5.5 exclude further structured completions. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.3). Section 5.11 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.12–5.13):**
 * e = 2 and e = 3 give no example for any p (Theorem 5.16, Corollary 5.18).
 * e = 4 gives exactly ten skeletons passing the conditions of §5.13 (Theorem 5.19; p = 97 to 457, 388 to 1828 rays).
 * e = 5 gives 19 and e = 6 at least 111.
@@ -668,50 +668,74 @@ also recovers the paper's Theorem 4: shared vectors between bases are impossible
 
 ### 5.1 Gadgets inside the four covering bases: what is possible
 
-**Gadget lemma.** Take a three-context GHZ paradox (ψ; I_1, I_2, I_3) and complete each I_k to an orthonormal
-basis B_k. In any KS colouring of any set containing B_1, B_2, B_3, f(ψ) = 0. Proof: if f(ψ) = 1, every ray
-orthogonal to ψ is 0, so the 1 of B_k lies in I_k. Those three rays are pairwise non-orthogonal, which is a triangle in H.
-So each new GHZ graph (H36, H37, H39, Perkel) is a "**0-gadget for ψ that uses only 3 bases**". A four-context KS set is
-then exactly a fourth basis B_4 all of whose rays are forced to 0, using only the internal bases of the union.
+**H33 as a three-basis gadget.** Write A for the nine points, B and C for the two copies of the
+twelve lines, and ψ for the state of §1.1. Complete A, B and C to bases B₁, B₂ and B₃ of ℂᴰ,
+D ≥ 20, and put ψ in B₄. We consider disjoint covers, as any shared ray already gives a colouring
+(§5.4). In a KS colouring, assigning 1 to ψ would force the choices in the first three bases to be
+a point and two distinct parallel lines through it. Thus ψ is forced to 0 for every completion.
+The same argument works for any three-context GHZ graph. What distinguishes H33 is the overlap
+1/2 between each of its 24 ordered pairs of distinct parallel B- and C-lines. Lemma 5.9 extends
+each pair to a K4, a pairwise non-orthogonal transversal of the four bases. These are at least
+24 distinct K4s. Each uses an added ray of B₁ and a ray of B₄ other than ψ.
 
-**Linking lemma (internal bases inside 4 bases).** Let B' ⊂ B_1 ∪ … ∪ B_4 be an orthonormal basis different from the B_k.
-Then its pieces A_k = B' ∩ B_k span mutually orthogonal subspaces. In the two-basis case, W = span(A_k) = span(B_l \ A_l)
-is spanned by subsets of **both** B_k and B_l. Each such common coordinate subspace W yields exactly two new bases,
-and the classical constraint is only "B_k has its 1 inside W iff B_l does".
+**Which internal bases can block these K4s?** Every basis in the union contains ψ, all nine points,
+or three lines from one copy in each of the four parallel classes (the choice of copy can vary by
+class). These are mutually exclusive possibilities. To see this, evaluate the basis in state ψ.
+Apart from ψ itself, only the original points and lines have positive probability. If k points and
+l lines occur then 4k + 3l = 36. For k = 6 the three remaining points support at most one line,
+with two copies. For k = 3 collinear points, only the two parallel lines disjoint from them are
+available. Three noncollinear points leave one line free in each of three directions and none in
+the fourth, giving at most six copies. Both cases fall short. For k = 0 every direction must
+contribute three lines. Taking both copies in one direction allows only two lines there, the two
+copies of the same line. This gives exactly 16 possible line selections, plus A. The 16 are
+possible original-ray selections, independent of whether the rest of a particular cover completes them.
 
-**Measured on the actual constructions** (`ks/ghzgeom.py`, `ks/ghz_gadget.py`, `ks/ghz_gadget2.py`):
-* For H36 (d = 26): S_k ∩ S_l = span(ψ) exactly and dim (S_k + S_l)^⊥ = 3.
-* For Perkel (d = 37): S_k ∩ S_l = span(ψ) and (S_k + S_l)^⊥ = 0.
-* So the three GHZ contexts share **no** common coordinate subspace other than through ψ, and the only available links
-  are B_4 ↔ B_k via S_k or S_k^⊥.
-* Completing H36 with every link we could create gives 90–104 rays and 4–6 internal bases. The union is
-  **KS-colourable** (SAT). A surviving colouring puts its B_4-one on a ray orthogonal to ψ; nothing forces those rays to 0.
-* Conclusion: one GHZ gadget plus links forces only ψ. Each of the other d − 1 rays of B_4 needs its own forcing
-  mechanism, and that mechanism must reuse the same three bases.
+Every K4 through a distinct parallel pair hits all 16 line selections. In D = 20 even a basis
+containing A cannot block it. Indeed the point–line incidence matrix divided by √12 has a single
+singular value equal to 1 (its product with its adjoint is (3I + J)/12, with J the all-ones matrix). Thus the point span and either
+line span intersect in ℂψ and together span dimension 9 + 12 − 1 = 20. No added B₂- or B₃-ray
+can be orthogonal to all of A. A basis containing A therefore uses only B₁ and B₄, and every K4
+hits it by Lemma 5.5. **In dimension 20 a blocker for any of the 24 pairs' K4s must contain ψ.**
 
-**Symmetric lifting = unimodular phase problem (lemma).** Suppose an abelian group G with |G| = D permutes all four
-bases regularly, so the Gram matrix is G-invariant. Then each Fourier block of W is a 4×4 matrix with zero diagonal and
-W² = 2W + 3I. This forces it to be 4|v⟩⟨v| − I with |v_a| = 1/2. So every basis is a G-orbit of a Fourier-flat vector with
-phase function u_a, and rays (a, g), (b, h) are non-orthogonal iff h − g ∈ T_ab = supp FT(ū_a u_b).
-* **Quadratic phases (stabilizer bases) never give a K4-free set.** The supports are cosets β_b − β_a + R_ab, so
-  x_a = β_a is always a K4. This is why Pauli/Mermin-type constructions need a fifth context.
-* **Cubic phases** over Z₂ⁿ, n = 5…8 (`ks/covariant4.py`, hill climbing on the exact K4 count): best K4 counts per vertex
-  were 24, 96, 204, 214 (one search per n). None reached 0. A K4-free solution must also satisfy Σ_a |T_a4| ≥ 28 and
-  D ≥ 17 (§1.2), which rules out n ≤ 4 and most of n = 5.
+Such a blocking basis E must also contain **at least eight of the other 19 rays of B₄**.
+In the coordinates of §5.11 write the 20-space as U ⊕ (ℂ⁸ ⊗ ℂ²), where U is the four-dimensional
+span of the class sums and R = U ∩ ψ⊥. The three spaces of added rays are respectively
+R ⊕ (ℂ⁸ ⊗ ε), ℂ⁸ ⊗ β and ℂ⁸ ⊗ γ. The three directions ε, β, γ have nonzero pairwise overlaps.
+The B₂- and B₃-rays of E therefore occupy orthogonal coefficient spaces in ℂ⁸, of total
+dimension m. Orthogonality restricts its B₁-rays to R plus the remaining 8 − m coefficient
+dimensions along ε. Thus E uses at most m + (3 + 8 − m) = 11 rays from the first three covers.
+At least nine come from B₄, including ψ. By Lemma 5.5 it must also use added rays from at
+least two different original covers to block a K4.
+
+**Generic completions are colourable for every fourth basis containing ψ.** Suppose every ray
+added to one of B₁, B₂, B₃ is non-orthogonal to every ray in the other two. Any basis containing
+an added ray then meets at most two covers and is redundant by Lemma 5.5. Of the remaining bases,
+one containing ψ is just B₄, one containing A uses at most B₁ and B₄, and a line selection is
+already hit. Thus every K4 through a distinct parallel pair is a colouring, in every D ≥ 20.
+The hypothesis holds on an open set of full measure for independently Haar-chosen completions.
+Each original ray has squared projection strictly below one on the other context spans (1/4,
+1/3 or 1/2). For any two of the three complementary projectors, the trace of their product is
+D − 18 > 0 by the Gram entries in §1.1. Hence none of the finitely many overlaps required to be
+nonzero vanishes identically. For comparison, the smallest such moduli in the stored real
+`H33_alt.npz` and `H33_alt_balanced.npz` are both approximately 0.000420 (floating-point data).
+
+Earlier linked completions of H36 also admitted colourings in the tested cases
+(`ks/ghzgeom.py`, `ks/ghz_gadget.py`, `ks/ghz_gadget2.py`). In general a basis assembled from
+two covers corresponds to a common coordinate subspace and its orthogonal complement. Its
+colouring constraint follows from pairwise non-orthogonality alone (Lemma 5.5).
 
 **Alphabet search, d = 6** (`ks/alphabet6.py`, `ks/ks4search.py`). All 1365 rays with entries in {0, 1, ω, ω²} and
 their 1609 bases. Local search over 4-tuples of bases, counting all internal bases and KS colourings exactly by SAT:
 the best unions contain 16 internal bases but still have ≥ 162 KS colourings.
 
 **Two routes, two different dimension regimes.**
-* **Route A: four bases are the only contexts (K4-free).** Every ray's neighbourhood is a three-context GHZ paradox.
-  So d ≥ 17 and each ray is non-orthogonal to ≥ 28 others, **also over ℂ**: the trace identity uses only Hermitian
-  projectors, and every term of tr(Π₁Π₂Π₃) vanishes. Every construction built from the GHZ graphs lies here or uses
-  them as gadgets, which also needs d ≥ 17.
-* **Route B: internal bases block the K4s.** KS demands *exactly* one 1 in every basis of the set. This is stronger
-  than exclusivity, so neighbourhoods need not be GHZ paradoxes, and the bounds above do not apply. The only bound
-  known here is d ≥ 5 (|V| ≤ 4d against known minimal KS sizes). Small-dimensional attempts (d = 6–8 alphabets) belong
-  to this route and need small Cabello-type gadgets, not GHZ graphs.
+
+* **Route A (K4-free).** Every ray's neighbourhood is a three-context GHZ paradox, so D ≥ 19
+  and every ray meets at least 30 others (Corollaries 1.3 and 1.5). Internal bases are allowed.
+  H33 itself needs D ≥ 20 and forces K4s (Theorem 5.14).
+* **Route B (all K4s blocked).** Every K4 must miss an internal basis meeting at least three
+  covers. The general lower bound is D ≥ 6 (Theorem 5.10). H33 gives a more restrictive
+  construction problem in D ≥ 20 because all 24 parallel pairs must be accounted for.
 
 **Refinement: when does a KS set contain a GHZ graph?** Let V be covered by B_1, …, B_4 and take w ∈ B_4.
 * The rays non-orthogonal to w lie in B_1, B_2, B_3, and each restricted context has probability 1 in state w.
@@ -727,29 +751,105 @@ the best unions contain 16 internal bases but still have ≥ 162 KS colourings.
 
 ### 5.2 Reversing the Xu–Chen–Gühne reduction (arXiv:2001.07656)
 
-XCG turn a KS set into a GHZ-type proof. Take a ray ψ as the state and delete ψ and all rays orthogonal to it. The
-remnants of the bases become *equality* contexts. Their GHZ-type proofs are more general than three-context GHZ graphs: their
-minimal 10-event proof (from the 18-ray CEG set) has clique cover 4, α = 3, θ = 3.5 (`ks/xcg10.py`).
+Take ψ as the state, delete ψ and the rays orthogonal to it, and require exactly one 1 in the
+remnant of every contained basis missing ψ. This is the Xu–Chen–Gühne (XCG) reduction. For H33
+the positive rays are precisely A, B and C. Its three cover equations alone are infeasible for
+a classical assignment, by the point and parallel lines argument of §5.1. XCG also admits
+proofs using more equality constraints, such as the 10-event reduction of the 18-ray CEG set
+(`ks/xcg10.py`).
 
-**Reverse-XCG criterion (proved).** S = B_1 ∪ … ∪ B_4 is KS **iff** for every u ∈ B_4 the XCG reduction of S at u is
-classically infeasible. Proof: every KS colouring has exactly one 1 in B_4, and its restriction solves the reduction at
-that ray. Conversely, a solution at u extends by f(u) = 1 and f = 0 on rays orthogonal to u.
-* A GHZ graph (H36, H37, H39, Perkel) supplies the certificate at u = ψ.
-* Reversing the reduction means supplying d − 1 further certificates, one for each u ∈ B_4 \ ψ, inside the same three
-  bases. Route 1 gets them as symmetry images; Route 2 gets them from equality-type certificates built from
-  internal bases.
+**Reverse-XCG criterion.** The union is KS iff the reduction is infeasible at every ray y of B₄.
+A colouring restricts to a solution at its chosen y. Conversely, extend a reduced solution by
+assigning 1 to y and 0 to all rays orthogonal to y. In H33, ψ supplies one certificate. At a
+fourth-basis ray in a parallel-pair K4 the three cover equations have a classical solution, so
+a certificate there must use internal bases. Section 5.5 bounds how many such rays are unavoidable.
 
-**Abelian Route 1 with our graphs is blocked by cosets.** In a G-covariant construction, ψ's neighbours in B_k sit at
-positions T_k ⊂ G with |⟨ψ|·⟩|² = 1/m each (uniform for H36, H39, Perkel). This requires a unimodular phase function
-whose Fourier transform has constant modulus on T_k ("plateaued").
-* If T_k = c_k + H is a coset of a subgroup, the neighbourhood Gram matrix depends only on H. It then has rank ≤ m
-  (12, 13, 19), below the GHZ bound 17 and the rigid ranks 26 / 37 / 37. So this case is **impossible (proved)**.
-* Non-coset plateaued supports: in Z_D (D = 26–48), random 12-element supports never admit such a function (residual
-  ≥ 1; `ks/flatsupport.py`); only subgroup supports do. Non-coset plateaued functions do exist over Z₂ⁿ (Boolean
-  plateaued functions), but there the support sizes are powers of 4, not 12, 13 or 19.
-* The non-uniform example H37 (rank ≥ 32) is not covered by this argument.
+**A family excluded even with specially chosen line completions.** For parallel class i let uᵢ
+be the normalized sum of its three B-lines, also the normalized sum of its three C-lines.
+The uᵢ are orthonormal, ψ = (Σᵢ uᵢ)/2, and the two line spans intersect in U = span{uᵢ}.
+Put R = U ∩ ψ⊥. If R is spanned by rays of the point basis B₁, the completed union has a KS
+colouring for **every** completion of B and C and every B₄ containing ψ, in any D ≥ 20.
+It suffices that, for just one class i, the projection of uᵢ onto R belongs to the span
+of the B₁-rays lying in R. The same sufficient condition holds with B₄ in place of B₁.
 
-### 5.3 Route 1 with non-abelian symmetry, and with H37
+*Proof.* First consider a K4 (a,b,c,y) through a distinct parallel pair b,c. It is a colouring if
+a or y belongs to U. It hits every line selection by §5.1. In a basis E of either remaining type
+(ψ or A), all B₂- and B₃-rays are added rays, orthogonal to U. If the K4 missed E, expand
+⟨a,y⟩ in E. Terms from B₁ vanish against a and terms from B₄ vanish against y. The other terms
+vanish against whichever of a,y belongs to U, contradicting ⟨a,y⟩ ≠ 0.
+
+Fix a class i satisfying the hypothesis. Its six lines span a five-dimensional Vᵢ (§5.11).
+If y sees no distinct parallel pair in this class and ⟨uᵢ,y⟩ ≠ 0, the class sum forces y to see
+at least one line of each copy. It can therefore see only the two copies of the same line.
+The other four lines are independent (their Gram eigenvalues are 1/2 and 3/2, each twice).
+Their orthogonal complement in Vᵢ is the direction of the projection of any point on that line.
+The projection has norm 1/2 and overlap 1/6 with uᵢ (§5.11). Consequently such a y satisfies
+9|⟨uᵢ,y⟩|² ≤ ‖P_{Vᵢ}y‖², also true when ⟨uᵢ,y⟩ = 0.
+
+Sum over B₄ other than ψ. The left side sums to 9(1 − 1/4) = 27/4 and the right to 5 − 1/4 = 19/4.
+Some y violates the inequality and hence sees a distinct parallel pair b,c in class i.
+Since y ⊥ ψ, ⟨P_R uᵢ,y⟩ = ⟨uᵢ,y⟩ ≠ 0. Expanding P_R uᵢ in the stipulated B₁-rays gives an
+a ∈ R with both ⟨a,y⟩ and ⟨a,uᵢ⟩ nonzero. Such an a sees every line of class i because the
+projection of each line onto U is uᵢ/√3. The four rays give the required colouring.
+
+For the B₄ version, sum instead over the added rays of B₁, all orthogonal to ψ. The nine points
+each contribute 1/36 to the uᵢ weight and 1/4 to the Vᵢ weight, so the two totals in the same
+inequality are 27/4 and 11/4. Some added ray a sees a parallel pair and has ⟨a,uᵢ⟩ ≠ 0.
+Expanding P_R uᵢ using the B₄-rays in R now supplies y. ∎
+
+### 5.3 H33, nine-neighbour supports and covariant constructions
+
+**Even transitivity on the fourth basis is impossible for this H33 lift.** The root ψ lies in
+no K4. Each distinct parallel line pair lies in a K4 by Theorem 5.14, so some other ray of B₄
+does lie in one. These two types cannot share an orbit under any symmetry preserving B₄ and
+the other covering bases as a family. This rules out a transitive fourth basis even if the group
+is non-abelian, the other three actions are intransitive, or internal bases are allowed. The
+10,000-ray orbit in §5.11 moves between different choices of bases and does not provide that
+transitivity for a fixed cover.
+
+**A restriction on other K4-free candidates, without a symmetry assumption.** Suppose a root
+has nine neighbours in one basis and twelve or thirteen in a second. It must have **at least
+36 neighbours in the third**, so D ≥ 44 by Corollary 1.5. In particular **a K4-free four-cover
+in dimensions 19–21 must have at least ten neighbours per other basis**. Indeed in these
+dimensions each local context has size at most D − 8 ≤ 13, while Theorem 1.2 gives at least
+twelve in each of the other contexts whenever one has nine.
+
+*Proof.* Write A for the nine neighbours and B for the twelve or thirteen. Write pₓ for the
+Born weight at the root and choose phases so the root amplitudes are positive. Theorem 1.2
+gives three facts for either of the other contexts. Each ray sees a triple of A, its overlap
+with each of those points equals √pₓ, and each point pair has total covering weight 1/12.
+For twelve B-rays these triples are the affine lines, each of weight 1/12. For thirteen
+B-rays there are 39 pair incidences covering 36 pairs, so repeated pairs account for at most
+six incidences (a pair of multiplicity m ≥ 2 costs m − 1 excess incidences). Every ray of
+weight below 1/12 has all three of its pairs repeated. There must be at least two such rays,
+since a repeated pair occurs, and at most two by the six-incidence bound. They have the same
+triple and their weights sum to 1/12. The twelve distinct triples again form the affine plane.
+
+In each B-line bundle replace the rays by the unit vector proportional to their weighted sum
+Σ_b √p_b b. The twelve new rays are orthonormal, still span the root, and have overlap 1/√12
+with each of their incident points. The resulting three contexts remain triangle-free because
+an original B-ray meeting a C-ray's point triple is orthogonal to that C-ray. At most one
+B-line has been replaced by a combination of two rays.
+
+Fix an original C-ray c with point triple T. For a point a outside T, the identity
+(Π_B + Π_C)a = (a + ψ)/2 from Theorem 1.2, applied to the compressed contexts, gives
+
+    Σ_{b through a, b disjoint from T} ⟨c,b⟩ = √(3p_c).
+
+Here b runs over the twelve compressed lines. A noncollinear T leaves three disjoint-from-T
+lines, each with a point belonging to it alone and each meeting the other two. The equations
+at the singly covered and doubly covered points are incompatible. This can also be checked
+on T = {(0,0),(1,0),(0,1)} by affine symmetry. Thus T is a line and both of its parallels
+have overlap √(3p_c) with c. At least one of those two parallels is an original, unsplit B-ray.
+Lemma 5.9 caps that overlap at 1/3 in a K4-free cover, so p_c ≤ 1/27. The C-rays on *each*
+line T have total weight 1/12 by the point-pair equation. Each line needs at least three
+C-rays, proving the bound. ∎
+
+The count 36 is attainable for the **local** overlap conditions when B has twelve rays.
+Replace each C-line by three orthonormal rays whose normalized sum is the original line,
+using two private orthogonal dimensions per line. Each new ray has probability 1/36 and
+overlap 1/(2√3) on the old parallel edges. This gives a three-context GHZ neighbourhood in
+dimension 44 with every cross overlap at most 1/3. Extending it to four K4-free bases remains open.
 
 **General covariant setting.** Let a group Γ (|Γ| = D) act regularly on all four bases. Then B_4 = {δ_g} and
 B_k = {λ_g b_k} with b_k a unitary element of ℂ[Γ]. The union is KS iff the neighbourhood of δ_e is
@@ -758,20 +858,28 @@ triangle-free. ψ = δ_e's class-k neighbours are λ_g b_k with b_k(g⁻¹) ≠ 
 **Commuting-span obstruction (proved).** In any three-context GHZ paradox the context spans S_k cannot pairwise
 commute. Otherwise F = Π₁+Π₂+Π₃ is diagonal with eigenvalues in {0,1,2,3}, and Σ f(f−1)(f−2) = 6·#{f = 3} ≥ 6 > 0,
 contradicting the trace identity.
-* **Consequence for Route 1, any group (abelian or not):** if the neighbour positions of each class are cosets of
+* **Consequence for covariant Route A.** If the neighbour positions of each class are cosets of
   subgroups (b_k supported on a coset), the spans S_k are coordinate subspaces ℂ[·] of ℂ[Γ]. These commute, so the
-  construction is **impossible**. This strengthens the abelian result of §5.2.
-* **Our four graphs:**
-  * H36, H39 and Perkel have S_k ∩ S_l = span ψ (`ks/intersections.py`).
-  * H37 has context sizes 12, 13, 12, which forces trivial subgroup intersections.
-  * Their natural placements (tri-Cayley over Z₂×Z₆, Z₁₃, Z₁₉, i.e. each class on a coset or a coset minus a point)
-    collapse every class into one ℂ[H] of dimension ≤ 19, so they are excluded.
-* Route 1 therefore needs **non-coset supports** for the b_k. Unitarity of b_k with support on a prescribed
-  12–13-element set is then a "perfect sequence" condition, Σ_x b̄(x) b(xg) = 0 for all g ≠ e. Random supports never
-  satisfy it (cf. `ks/flatsupport.py`), so targeted embeddings of H37 need structured non-coset supports. This is
-  open.
+  construction is **impossible**. This applies to abelian and non-abelian regular actions alike.
+* For H33 the two line spans intersect in dimension four. In each parallel class the B–C
+  cross Gram is (J − I)/2, with singular values 1, 1/2, 1/2. The principal angles of 60°
+  give a direct witness of noncommutation. Even just the B- and C-supports cannot both be cosets. The fourth-basis orbit argument above also excludes non-coset
+  transitive lifts of H33.
+* For comparison, H36, H39 and Perkel have pairwise intersection ℂψ
+  (`ks/intersections.py`). Their known realizations obey the 1/3 cross-overlap bound, so the
+  H33 parallel-pair argument leaves them open for Route A. Non-coset group-algebra unitaries
+  must have zero autocorrelation off the identity. The bounded support and non-abelian
+  searches (`ks/flatsupport.py` and below) concern such alternative constructions. H37 has
+  unequal context sizes and a nonunique realization (§4.3), so the modulus of one observed
+  overlap does not decide the corresponding lifting question.
 
-**Generic non-abelian search** (`ks/nonabelian4.py`). Exact unitarity is enforced via a Newton–Schulz polar factor of
+**Earlier abelian comparisons.** For a regular abelian action the basis seeds are Fourier-flat
+and the supports of the pairwise overlaps are the Fourier supports of the relative phase
+functions. Quadratic stabilizer phases always admit a K4 (Theorem 5.8). For cubic phases
+on ℤ₂ⁿ, n = 5, 6, 7, 8, the search in `ks/covariant4.py` found minimum counts per vertex
+of 24, 96, 204 and 214 in the respective runs.
+
+**Generic non-abelian search** (`ks/nonabelian4.py`). The numerical search uses a Newton–Schulz polar factor of
 the convolution operator, and the smooth K4 count of the whole covariant 4-partite structure is minimized. Groups:
 SL(2,3), S₄, D₁₂ (24), D₁₃ (26), Heis₂₇, S₃×S₃, A₄×Z₃ (36), Z₁₃⋊Z₃ (39, the symmetry of the Z₁₃ graphs), Z₇⋊Z₃×Z₂ (42),
 S₄×Z₂ (48), Z₁₉⋊Z₃ (57, Perkel's symmetry) and A₅ (60).
@@ -822,22 +930,59 @@ gives a state-dependent contextual point p(w) ∉ STAB(G_w)** for the other thre
 maximally contextual for one state. The argument has to combine all rays, e.g. show p(w) ∈ STAB(G_w) for at least one
 w, using Σ_{w∈B₄} p(w)_r = 1 for every r. Proposition 5.26 gives a counterexample to this universal pure-root suggestion.
 
-### 5.5 Orthogonal GHZ states for completed GHZ contexts (exact MILP)
+### 5.5 Orthogonal GHZ states for completed H33 contexts
 
-Route A reformulated: three complete bases B₁, B₂, B₃ of ℂᵈ admit a fourth basis making a KS set iff there are
-d mutually orthogonal **GHZ states**, i.e. states whose support in B₁ ∪ B₂ ∪ B₃ is triangle-free.
-* A GHZ state is a point of ∩_k span(support in B_k); in all our examples this intersection is one-dimensional.
-* So GHZ states are isolated, and descent or greedy searches miss them. Both heuristics failed the positive
-  control (two block-diagonal copies of H36 have ≥ 2 orthogonal GHZ states), so their "1 found" results are void.
+For three fixed complete bases, call a ray a GHZ state if its positive support contains no
+pairwise non-orthogonal transversal triple. Route A asks for a full fourth orthonormal basis
+of such states. Two families of H33 completions admit an exact description of **all** their GHZ states.
 
-**Exact test** (`ks/ghzmilp.py`): a mixed-integer program over ψ ∈ ℂᵈ and binaries z_r (z_r = 1 ⇒ ⟨r|ψ⟩ = 0).
-* Constraints: every triangle has a zero ray; ψ ⊥ ψ₀; ⟨r*|ψ⟩ = 1, enumerated over r* ∈ B₁.
-* A unit GHZ state has some B₁-overlap ≥ 1/√d, so the big-M bound √d + 1 is safe and infeasibility for every r* is a proof.
-* It passes the positive control (finds the second GHZ state of 2 × H36).
-* Status codes: 0 = feasible, 2 = infeasible, 1 = time limit.
+* **Generic completions in any D ≥ 20.** Under the nonzero-overlap hypothesis of §5.1 the
+  unique GHZ ray is ψ. If a state sees an added ray x, expand the state's squared norm by
+  inserting the other two resolutions of the identity. Some nonzero term gives two mutually
+  non-orthogonal rays seen by the state. Both see x, giving a triangle. Thus a GHZ state
+  lies in all three original spans, whose intersection is ℂψ (§5.1).
+* **The block-pure completion in D = 20.** Use the coordinates of §5.11 (`ks/h33model.py`).
+  Complete A by any basis of R and the eight εₖ, B by the eight βₖ, and C by the eight γₖ.
+  The unique GHZ ray is again ψ. To see this, suppose a GHZ state y sees εₖ. In B₃ the
+  neighbours of εₖ are the three lines of its class and γₖ. All four see βₖ. Expanding
+  ⟨εₖ,y⟩ in B₃ gives a common neighbour of εₖ and y, so y must be orthogonal to βₖ.
+  Interchanging B and C gives y ⊥ γₖ as well. The two span the k-block, a contradiction.
+  Thus y has no ε-component. If y sees a point, that point sees both βₖ and γₖ for every k.
+  These two see each other, and a nonzero χₖ-component of y would see both. If y sees no point,
+  orthogonality to the point span already kills every χₖ-component. Either way y ∈ U.
+  If a basis ray r of R sees y, some class i has ⟨r,uᵢ⟩⟨uᵢ,y⟩ ≠ 0. Then r and any distinct
+  parallel B- and C-lines of class i give a supported triangle. Hence y ⊥ R and y ∝ ψ.
 
-Results for the realization dimension d, completing each I_k by an ONB of S_k^⊥. Completions are random
-(Haar), or symmetry-adapted (eigenvectors of the translation symmetry inside S_k^⊥):
+**A bound for every completion.** In each of B₁ and B₄, mark the rays in a K4 through at least
+one of the 24 distinct parallel pairs. At least three rays are marked in each basis. If exactly
+three are marked in either basis, the union has a KS colouring. Thus **an H33-based KS example
+would need at least four marked rays in each basis**. Any orthogonal family of GHZ states for the three completed H33 contexts
+has size at most D − 3, even if it omits ψ. In D = 20 this gives at most 17 for arbitrary
+completions and at most 16 GHZ roots in the chosen fourth basis of a KS example.
+
+*Proof.* Count in B₄ first, and let E project onto its marked rays. Fix a parallel pair b,c
+in the real-positive H33 gauge and put δ = ⟨b,Ec⟩. Let P project onto their common neighbours
+in B₁ and Q onto their *unmarked* common neighbours in B₄. P and Q have orthogonal ranges,
+since an edge between them would mark its B₄ endpoint. Thus I − P − Q is a projection. The
+three matrix elements between b and c of P, Q and I − P − Q are 1/2, 1/2 − δ and δ − 1/2,
+by expansion in the two bases. Their absolute values sum to at most one by Cauchy–Schwarz.
+Hence |1/2 − δ| ≤ 1/4 and Re δ ≥ 1/4.
+
+Let L, M be the projectors onto the original B- and C-line spans. Summing over the 24 pairs
+gives 6 ≤ tr E(LM + ML) ≤ 2 rank E, since LM is half the sum of |b⟩⟨c| over these pairs.
+For a unit v, ⟨v,(LM + ML)v⟩ = 2 Re ⟨Lv,Mv⟩ ≤ 2, with equality only on U. At rank three
+every marked ray therefore belongs to U and its parallel-pair K4 is a colouring by §5.2.
+Exchanging B₁ and B₄ gives the other count. For the family bound, extend any orthogonal GHZ
+family to a fourth basis, which may omit ψ or share rays with the first three. Mark a fourth-basis
+ray when it sees all three members of a transversal triangle containing a parallel pair. The
+same P,Q argument proves the count of three with this definition even for shared rays. Every
+GHZ state in the family is unmarked. ∎
+
+**Comparison with the larger graphs.** `ks/ghzmilp.py` enumerates normalizing rays r* in B₁,
+sets ⟨r*,y⟩ = 1 and y ⊥ ψ₀, and requires a zero overlap in every triangle. Some r* on a unit
+state has overlap at least 1/√d, so a component bound of √d + 1 suffices. The two-copy H36
+control recovers a second orthogonal GHZ state. The table records the solver outcomes for the
+specified floating-point completions (Haar or translation-adapted).
 
 | graph | d | completion | triangles | GHZ state ⊥ ψ₀? |
 |---|---|---|---|---|
@@ -848,9 +993,10 @@ Results for the realization dimension d, completing each I_k by an ONB of S_k^�
 | H39 | 37 | symmetric | 5088 | undecided: r* ∈ completion rays (18) infeasible; r* ∈ I₁ undecided (30-min MILP limit) |
 | Perkel | 37 | symmetric | 4122 | undecided: r* ∈ completion rays (18) infeasible; r* ∈ I₁ undecided (30-min MILP limit) |
 
-So for the decided cases the largest orthogonal GHZ family is exactly 1 (ψ₀ alone), far from the d needed. Normalising on a ray of I₁ makes the big-M MILP much harder; those cases need a stronger formulation (e.g. symmetry breaking or exact support enumeration). This is
-evidence for, not a proof of, an upper bound on orthogonal GHZ families. Remaining freedom: other completions,
-and embedding in a larger space D > d.
+The infeasible runs test whether the specified ψ₀ has an orthogonal GHZ partner. A family
+omitting ψ₀ is a separate question. The H33 uniqueness proofs above cover arbitrary complex
+states and use exact support identities. The affine-plane counts and local Gram calculations
+can be reproduced with `python ks/h33_completion_checks.py`.
 
 ### 5.6 Graph invariants alone cannot rule out four contexts
 
@@ -1250,7 +1396,8 @@ ray is non-orthogonal to D rays:
 
 Template (§5.1): put ψ in B₄. Complete the contexts of H33 to bases: B₁ = points + A′, B₂ = B-lines + B′,
 B₃ = C-lines + C′. Then ψ is forced to 0, and every other ray of B₄ must also be forced to 0. Everything below is
-reproduced by `ks/h33_attempt.py` (log `ks/h33_attempt.log`, about 30 s).
+reproduced by `ks/h33_attempt.py` (log `ks/h33_attempt.log`, about 30 s). Sections 5.1–5.5
+give analytic exclusions for entire families containing several of these examples.
 
 **Theorem 5.14 (H33 cannot be used in Route A).** Let B₁, …, B₄ be orthonormal bases of ℂ^D (any D). Suppose some ray w
 has a neighbourhood whose non-orthogonality graph is H33. Then the union contains K4s, so the K4-free route is closed.
@@ -1310,14 +1457,14 @@ largest weight of K4 mixtures through y; NCF(y) = 1 means y can carry the 1 of B
 * The failure is structural. With block-diagonal B₂, B₃, a K4 must take its B₂- and B₃-rays from the same V_i. The
   only internal bases inside B₂ ∪ B₃ are the 14 "block switches", and those meet only two covering bases.
 * What a construction in d = 20 still needs:
-  * completions that couple the four class subspaces;
-  * exact coincidences that create internal bases meeting 3–4 covering bases;
+  * neither the point basis nor the fourth basis may have enough rays in R to span even one of the four vectors P_R uᵢ (§5.2);
+  * internal bases to block every parallel-pair K4, each such blocker containing ψ, at least eight further B₄-rays, and added rays from at least two of the other covers (§5.1);
   * failure of the state-averaging test (Lemma 5.6) for every state.
 * This is not an impossibility proof. Completions in special position are not exhausted.
 * Next steps:
   * a universal state ρ for Lemma 5.6, which would close d = 20;
   * larger D, reusing the GHZ web of the orbit;
-  * for Route A, only graphs whose cross overlaps are at most 1/3 (H36, H39, Perkel) remain usable.
+  * for Route A, other graphs with cross overlaps at most 1/3, such as H36, H39 and Perkel.
 
 ### 5.12 Families of K4-free four-colourable graphs (overnight search)
 
@@ -2312,6 +2459,7 @@ KS existence question remains open.
 * `ks/smalld_cegar.py`: second, independent encoding (selection variables, lazy completion/span clauses).
 * `ks/smalld_soundness.py`: the geometric clauses hold for patterns of real configurations; `ks/smalld_d5.log`: run log.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.10 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
+* `ks/h33_completion_checks.py` checks the H33 basis selections, the nine-neighbour bound and its local example, and the Gram identities in §§5.1–5.5.
 * `ks/h33_attempt.py`, `ks/h33_attempt.log`: §5.11 driver (Theorem 5.14 check, structure, all attempts). Modules:
   `ks/h33model.py` (explicit coordinates), `ks/h33ctx.py` (NCF and contextual-state search), `ks/h33design.py`
   (block-aligned designs), `ks/h33dual.py` and `ks/h33w.py` (dual copies, the involution W), `ks/h33group.py`,
