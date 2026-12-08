@@ -1,4 +1,4 @@
-"""Self-testing with H33 (Theorem 86 and Proposition 87, RESULTS.md §1.3).
+"""Self-testing with H33 (Theorem 86 and Proposition 87, RESULTS.md §2.1).
 
 Theta SDP of the exclusivity graph Hbar of H33 (index 0 = the state, 1..33 = events):
     max sum_i X_ii   s.t.  X_00 = 1,  X_ii = X_0i,  X_ij = 0 for exclusive (orthogonal) pairs,  X >= 0.

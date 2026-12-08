@@ -1,6 +1,6 @@
 # Uniform probabilities
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.4. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.4. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 

@@ -1,6 +1,6 @@
 # The three-projection bound, 31 events in dimension 19, and extremal realizations
 
-Full proofs for [RESULTS.md](../RESULTS.md) §1.2. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §1.2 and §1.3. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -15,7 +15,7 @@ Lemmas 89–92; Theorem 93; Corollaries 94–95; Proposition 97.
 * `search/projection_bound.py`
 
 ---
-## A stronger dimension bound from three projections (new, 4 Nov) (former §2.1)
+## A stronger dimension bound from three projections (former §2.1)
 
 *From the branch `research/ghz-gaps-four-context`. It was checked here by hand, by an adversarial numerical test of Lemma 29 (all rank
 triples in D ≤ 6, 70 cases, 12 L-BFGS starts each: smallest slack 0, never negative), and on the H33 realization
@@ -122,7 +122,7 @@ The last column comes from rational dual certificates verified by `dualcert.exac
 `python search/gap_search.py --verify --output search/gap_search_results.json`. It excludes those four individual
 graphs. **Failure to find θ = 3 in these runs does not exclude any of the four size partitions.**
 
-## Extremal realizations: n = 2d − 7 (new, 7 Dec 2026)
+## Extremal realizations: n = 2d − 7
 
 Call a realization **extremal** if n = 2d − 7, i.e. equality holds in Corollary 30. Zero-probability events are
 allowed below unless stated otherwise. H33 is extremal (n = 33, d = 20). Write x, y, z for the dimensions of the pair

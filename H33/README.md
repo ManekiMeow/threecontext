@@ -1,6 +1,6 @@
 # H33: quantum realizations
 
-H33 is the 33-vertex three-context GHZ graph built from the affine plane AG(2,3) (RESULTS.md §1.7). It has no
+H33 is the 33-vertex three-context GHZ graph built from the affine plane AG(2,3) (RESULTS.md §1.1). It has no
 standard name: it is not Perkel or any other named graph, so this folder uses the repository's own name.
 
 * **A**: the 9 points of AG(2,3) = Z3², labelled `A:xy`.

@@ -1,6 +1,6 @@
 # Transfer matrices, aligned triples and covariant configurations
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.2. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.2. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -12,7 +12,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/covariant_d19.py`
 
 ---
-## Route 1: transfer matrices, aligned triples and symmetric constructions (new, 4–5 Nov) (former §2.5)
+## Route 1: transfer matrices, aligned triples and symmetric constructions (former §2.5)
 
 This section follows route 1 above. It:
 * records the transfer structure behind Theorem 36 (Lemma 62);

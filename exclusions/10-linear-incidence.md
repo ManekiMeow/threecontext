@@ -1,6 +1,6 @@
 # Balanced linear-incidence constructions on thirty events
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.7. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.7. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -15,7 +15,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/construction30_nonlinear.py`
 
 ---
-## Testing a balanced incidence construction on thirty events (new, 4 Nov) (former §1.10)
+## Testing a balanced incidence construction on thirty events (former §1.10)
 
 A natural way to seek (10,10,10) is to replace H33's affine plane by a **linear 10₃ configuration**: ten points,
 ten three-point lines, three lines through each point, and at most one line through any pair of points.

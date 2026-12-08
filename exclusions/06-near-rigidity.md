@@ -1,6 +1,6 @@
 # Near-rigidity budgets
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.1 and §2.2. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.1 and §3.2. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -11,7 +11,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/ebudget_check.py`
 
 ---
-## Near-rigidity budgets (new, 4 Nov) (former §2.4)
+## Near-rigidity budgets (former §2.4)
 
 In H33 every event is "rigid" towards the others in a precise sense: Theorem 31's edge formula
 ⟨g_x|g_y⟩ = 3√(c_xc_y) holds where E vanishes. The operator E = F − (3/2)(1 + |ψ⟩⟨ψ|) measures the deviation, and

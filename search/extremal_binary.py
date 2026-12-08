@@ -6,7 +6,7 @@ edge formula every cross Gram entry G_xy must be either 0 (non-edge) or exactly 
 random orthogonal starts, and reports the support of G (|G| > 1e-4), its triangles and the probability range.
 A run with f ~ 1e-21, no triangles and orthogonality error ~ 1e-15 is an exact extremal GHZ realization.
 
-Calibration and results (RESULTS.md §1.2, exclusions/02-projection-bound.md, "Numerical evidence on (11,11,11)"):
+Calibration and results (RESULTS.md §1.3, exclusions/02-projection-bound.md, "Numerical evidence on (11,11,11)"):
 see search/extremal_binary.log.
 
 usage: python3 search/extremal_binary.py x y z starts seed     (sector dimensions; about 45 s per start for d = 20)

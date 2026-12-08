@@ -1,6 +1,6 @@
 # Symmetric supports
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.6. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.6. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -353,7 +353,7 @@ python3 search/transfer_d19.py
 ```
 
 
-## Which symmetries can a 30-event GHZ graph have? (new, 5 Nov) (former §2.6)
+## Which symmetries can a 30-event GHZ graph have? (former §2.6)
 
 Dimension 19 forces exactly 30 events in contexts (10,10,10) (Theorem 31). Every statement in this section is about
 the support graph alone, so it holds in every dimension, and in particular in dimension 19. Let K be the group of

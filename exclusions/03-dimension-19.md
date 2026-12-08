@@ -1,6 +1,6 @@
 # Geometry of dimension 19: shapes, the tail, isoclinic pairs
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.1 and §2.2. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.1 and §3.2. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -13,7 +13,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/projection_d19.py`
 
 ---
-## Towards d_min = 20: the dimension-19 case (4 Nov) (former §2.2)
+## Towards d_min = 20: the dimension-19 case (former §2.2)
 
 By Theorem 31, a realization in dimension 19 has n = 30 positive events in contexts (10,10,10), and Lemma 29 holds
 with slack exactly 1. This subsection classifies the remaining projection shapes. Section 2.3 now excludes the
@@ -109,7 +109,7 @@ small slack. n_min = 33 needs a combinatorial argument or an exhaustive search o
 containing ψ. Even in dimension 20 with sizes (9, 12, 12) it did not find H33 (14 starts, best 1.1·10⁻⁴), so its
 silence in dimension 19 carries no information.
 
-## Pointwise support obstructions for (10,10,10) (new, 4 Nov) (former §2.3)
+## Pointwise support obstructions for (10,10,10) (former §2.3)
 
 These results use the zeros of individual overlaps, beyond the trace constraints of Sections 2.1–2.2.
 Theorems 35–36 apply to complex realizations and allow arbitrary orthonormal event bases inside the context spans.

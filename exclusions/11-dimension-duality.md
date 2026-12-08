@@ -1,6 +1,6 @@
 # Upper bounds on the dimension (vector colourings, inertia, strict complementarity)
 
-Full proofs for [RESULTS.md](../RESULTS.md) §2.8. Statement numbers are global and unchanged.
+Full proofs for [RESULTS.md](../RESULTS.md) §3.8. Statement numbers are global and unchanged.
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
@@ -15,7 +15,7 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
 * `search/upper_bounds.py`
 
 ---
-## Upper bounds on the dimension (new, 8 Nov) (former §2.7)
+## Upper bounds on the dimension (former §2.7)
 
 Corollary 30 bounds d from below: d ≥ (N + 7)/2. This section bounds it from above. A realization spans
 d = dim(S_A + S_B + S_C) = rank G dimensions. An upper bound on d is therefore a lower bound on the nullity N − d,
