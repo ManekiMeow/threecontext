@@ -2189,7 +2189,76 @@ and 15 triple rays, so the nine orthogonal label classes have 54 incidences in t
 size at most six and therefore each is a basis. Counting ones on the nine labelled bases gives an
 odd number, whereas the four selected cover rays contribute four odd multiplicities with even sum.
 A solution of *any one* of these fixed-subspace problems would settle existence. Their exclusion
-would close only this dimension and this parity construction.
+would close only this dimension and this parity construction. Proposition 5.24a below excludes
+(3,0,0,0). The patterns (2,1,0,0) and (1,1,1,0) are open. The proof below starts from the fact
+that nine of the triples are forced to be product rays τ_j^⊥⊗g, so that every label contains
+exactly three of them. In (2,1,0,0) only the six triples of the two covers met by every plane are
+forced to be product rays, and in (1,1,1,0) only three, so the counting in step 1 fails.
+
+**Proposition 5.24a (the single-omission pattern is impossible).** In dimension six the
+nine-label construction of Corollary 5.24 has no solution in which all three trine planes omit
+the same covering basis.
+
+*Proof.* Call the omitted basis B₁ and the others B₂, B₃, B₄. Use the block description to write
+ℂ⁶ = ℂ²⊗ℂ³, with the trine τ₂, τ₃, τ₄ in the ℂ² factor (τ₂+τ₃+τ₄ = 0, ⟨τ_j,τ_k⟩ = −1/2). Then
+B₁ has no singletons. For j = 2, 3, 4 the three singletons of B_j are τ_j⊗f with f in an
+orthonormal basis F^j of ℂ³, and its three triples are τ_j^⊥⊗g with g in an orthonormal basis G^j.
+Call the latter *g-rays of colour j*. Since |⟨τ_j,τ_k⟩|, |⟨τ_j^⊥,τ_k^⊥⟩| and |⟨τ_j,τ_k^⊥⟩| are
+all nonzero for j ≠ k, two product rays of different colours are orthogonal iff their ℂ³ factors
+are. Write Λ(r) for the set of labels (selected bases) containing r. Two labels are never the same
+basis: deleting a repeated basis twice would leave a valid odd family of seven, against
+Proposition 5.23.
+
+1. *Each label L contains exactly three g-rays, and their ℂ³ factors form an orthonormal basis
+   T_L.* The ℂ³ factors of the colour-j rays of L span subspaces U_j^L, and these are mutually
+   orthogonal, so L has at most three g-rays. The nine g-rays have 27 incidences over nine labels,
+   which forces equality. Hence U_j^L is spanned by the colour-j part of T_L, and the singletons
+   of L of colour j are τ_j⊗f with f in a set F_L^j ⊂ U_j^L. The remaining rays of L lie in B₁ and
+   form an orthonormal basis of S_L = ⊕_j τ_j⊗(U_j^L ⊖ F_L^j). So L has 3 − |F_L| rays of B₁.
+2. *Weights.* Every c ∈ B₁ can be written c = Σ_j τ_j⊗u_j with mutually orthogonal u_j
+   (u_j ∈ U_j^L for any label L of c). Its reduced state on ℂ² is Σ_j w_j τ_jτ_j* with
+   w_j = ‖u_j‖². The three trine projectors are linearly independent, so the weights depend only
+   on c. Put J(c) = {j : w_j > 0}. If |J(c)| ≤ 2, the decomposition is unique, and u_j lies in
+   U_j^L for every L ∈ Λ(c). Because G^j is an orthonormal basis, u_j is then a combination of
+   colour-j g-rays whose label set is exactly Λ(c).
+3. *If c ∈ B₁ shares a label with every g-ray of colour j, then w_j = 1.* Indeed
+   ‖(τ_j^⊥*⊗I)c‖² = (3/4)(1 − w_j), and the hypothesis makes this vector zero.
+4. *|J(c)| ≤ 2.* If |J(c)| = 3, every label L of c has one g-ray of each colour and F_L = ∅, and
+   c = Σ_j a_j τ_j⊗g_j^L with all a_j ≠ 0. Expanding in the basis τ₂, τ₃ shows that two labels of
+   c sharing one g-ray share all three. They would then have the same S_L, hence the same rays of
+   B₁ and be the same basis. So the three labels of c use every g-ray, and step 3 gives
+   w₂ = w₃ = w₄ = 1, a contradiction.
+5. *No three g-rays have the same label set X.* Otherwise T_L is the same for the three labels
+   L ∈ X, and every B₁ ray in an X-label lies in the three-dimensional space ⊕_j τ_j⊗U_j and has
+   label set X by step 2. If there are k of them, each X-label has 3 − k singletons. The
+   singletons of the X-labels are orthonormal product rays in that space, so 3(3 − k) ≤ 3 and
+   k ≥ 2. For k = 3 the three labels coincide. For k = 2 each singleton spans the line orthogonal
+   to the two B₁ rays, so the three singletons coincide.
+6. *Rays with two weights come in pairs.* Let J(c) = {k,l} and X = Λ(c). By steps 2 and 5,
+   exactly one g-ray g of colour k and one g-ray g′ of colour l have label set X, and
+   c ∈ V_X = span{τ_k⊗g, τ_l⊗g′}. Let n be orthogonal to g and g′. For L ∈ X, T_L = {g, g′, t_L}
+   with t_L ∥ n.
+   - The B₁ rays with label set X lie in V_X. By step 2, any other B₁ ray in an X-label equals
+     τ_j⊗n with j the colour of t_L. Such rays of different colours are not orthogonal, so there
+     is at most one; call it q.
+   - The singletons of an X-label L are orthogonal to c, so they are parallel to τ_j⊗n with j the
+     colour of t_L. There is at most one per label, and different X-labels have singletons of
+     different colours.
+   - Write C_X for the B₁ rays with label set X. Step 1 gives 3 − |F_L| = |C_X| + [q ∈ L]. If
+     C_X = {c}, then every X-label contains q and Λ(q) = X, which is impossible since q ∉ V_X.
+     So C_X is an orthonormal basis of V_X. A product ray in V_X would force its partner to be a
+     product ray too, so both rays of C_X have two weights.
+   - Two X-labels containing q would have the same T_L and the same B₁ rays. So at most one
+     X-label contains q, and each of the others has exactly one singleton, parallel to n.
+7. *Conclusion.* Product rays in B₁ have orthonormal ℂ³ factors, so there are at most three of
+   them, and B₁ contains two or three pairs C_X. Their label sets are disjoint, because a common
+   label would contain four g-rays. If there are two pairs, the two product rays of B₁ are
+   orthogonal to V_{X₁}, so both have ℂ³ factor parallel to n_{X₁} and are not orthogonal. If
+   there are three pairs, q never exists. Then for each r the three X_r-labels contain τ_j⊗n_r
+   for j = 2, 3, 4, so each F^j consists of n₁, n₂, n₃, and each G^j contains a copy of every n_r.
+   Thus G^j = F^j for every j. The colour-j copy of n_r is t_L for the X_r-label L whose singleton
+   has colour j. It differs from g and g′ for every X, and from t_{L′} for every L′ ≠ L. So it
+   lies in L only, but every g-ray has three labels. ∎
 
 **Proposition 5.25 (a local gluing criterion, including internal bases).** Fix w in one covering
 basis. Name the other three X,Y,Z. For every y ∈ Y nonorthogonal to w, consider the two sets of
