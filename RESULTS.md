@@ -120,9 +120,16 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
     has connected support. In each context at most one pair of events can have identical neighbourhoods toward either
     other context. Over the reals, every context pair needs a negative overlap in positive-state phases, and at least
     two contexts must contain a probability below 1/12. In particular the real flat case is impossible.
+  * **Proposition 97 (new, 8 Dec 2026).** Across a one-dimensional pair sector, every neighbourhood has mass at most
+    1/3, with an exact formula, and the pair's edge mass Σ_{x~y} c_x c_y lies in [1/4, 1/3]. With connected support it
+    is strictly above 1/4: equality would make the pair matrix positive, and Perron–Frobenius forbids the double singular
+    value 1. In (11,11,11), a set of events with pairwise disjoint neighbourhoods in another context has at most three
+    members unless two of them have identical coordinates. Every extremal realization satisfies G_XZ + 2 G_XY G_YZ =
+    3 s s^T + R (rank two). These conditions do not close (11,11,11) on their own: the Z_11 pattern {1,2,3} passes them.
   * **Numerical evidence against (11,11,11).** A normal-form search with the binary edge condition (each cross Gram
     entry is 0 or exactly 3√(c_x c_y) + sector term) finds H33 in 16 of 80 starts and the d = 21 blow-ups in 4 of 40,
-    but nothing in 125 starts for (11,11,11) (`search/extremal_binary.py`).
+    but nothing in 125 starts for (11,11,11) (`search/extremal_binary.py`). With complex bases it finds H33 in 3 of
+    20 starts and nothing in 40 for (11,11,11) (`search/extremal_binary_complex.py`).
   * So the real question is whether every extremal graph is a blow-up of H33. An (11,11,11) example with all
     probabilities positive cannot be a blow-up, since un-blowing it would give 31 positive-probability events in
     d = 19, which Theorem 31 excludes.
@@ -381,7 +388,9 @@ Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
 
 * A dimension-19 realization needs a (10,10,10) support with ϑ(H̄) = 3 that meets every constraint above.
 * Extremal side: a 33-event realization in dimension 20 with contexts (11,11,11) (Corollary 85; numerically not found
-  in 125 starts of a search that finds H33 in 20% of starts). Is every extremal graph a blow-up of H33 (Proposition 88)?
+  in 165 real and complex starts of searches that find H33 in 15–20% of starts). Theorem 93, Corollaries 94–95 and
+  Proposition 97 constrain it, and every remaining linear identity follows from the spectral identity. A closure has to
+  use the trine part, the eight singular values 1/2 of each pair. Is every extremal graph a blow-up of H33 (Proposition 88)?
 * Open sub-cases: non-uniform probabilities with one or two isoclinic pairs; non-aligned triples; uniform
   probabilities (8,700 degree profiles); the scalar case (55 profiles).
 * **Searches (not proofs).** The best 30-event support found has ϑ = 2.93747 (exact bound 2.9385). The overnight
@@ -1948,6 +1957,8 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
   degenerate extremal examples and the edge blow-ups (Proposition 88) in d = 21–23, Lemma 92 on H33.
 * `search/extremal_binary.py`, log `search/extremal_binary.log`: normal-form search with the binary edge condition
   (calibration on H33 and the d = 21 blow-ups; no (11,11,11) solution).
+* `search/extremal_binary_complex.py`, log `search/extremal_binary_complex.log`: the same search with unitary bases.
+* `search/extremal_pair.py`, log `search/extremal_pair.log`: Proposition 97 (a), (b), (d) on the (10,12,13) blow-up.
 * `search/self_test.py`, log `search/self_test.log`: Theorem 86 and Proposition 87 (exact uniqueness of the theta
   optimum, exact strict-complementarity certificate, robust constants, numerical worst cases).
 * `search/projection_d19.py`: §1.2–2.2 numerical checks: H33's equality structure, the two dimension-19 shapes of

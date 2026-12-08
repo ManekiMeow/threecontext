@@ -5,7 +5,7 @@ Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESU
 reorganisation of 7 December 2026; [README.md](README.md) maps them to the current layout.
 
 **Statements:** Lemma 29; Corollary 30; Theorem 31; Proposition 83; Theorem 84; Corollary 85; Proposition 88;
-Lemmas 89–92; Theorem 93; Corollaries 94–95.
+Lemmas 89–92; Theorem 93; Corollaries 94–95; Proposition 97.
 
 **Computation files used** (paths cited in the proofs below):
 
@@ -334,10 +334,78 @@ equalities occur toward different contexts. They would span both sectors using a
 X-coordinates. The other seven or more X-events would have zero sector projection, hence
 probability 1/9. This contradicts Theorem 21. ∎
 
+**Proposition 97 (one-dimensional pair sectors).** Take an extremal realization in positive-state phases,
+s_x = ⟨ψ|g_x⟩ > 0. Let X, Y be contexts whose pair sector is spanned by one unit vector q, and write
+α_x = ⟨q|g_x⟩ for x ∈ X and β_y = ⟨q|g_y⟩ for y ∈ Y.
+
+(a) *Neighbourhood masses.* For x ∈ X put m_Y(x) = Σ_{y∈N_Y(x)} c_y and ν_x = Σ_{y∈N_Y(x)} |β_y|². Then
+
+    m_Y(x) = 1/3 − |α_x|² (1 − ν_x) / (9 c_x),        ν_x ≥ |α_x|² / (3c_x + |α_x|²).
+
+So **every neighbourhood across a one-dimensional sector has mass at most 1/3**, with equality iff α_x = 0 or ν_x = 1.
+
+(b) *Edge mass.* The edge mass e = Σ_{x~y} c_x c_y of the pair satisfies Σ_{x~y} |α_x|²|β_y|² = 9e − 2 and
+**1/4 ≤ e ≤ 1/3**. If the X–Y support is connected, then e > 1/4.
+
+(c) *Disjoint neighbourhoods, case (11,11,11).* Let α′_x be the coefficient of g_x on the other sector of X. If
+x ≠ x′ have disjoint Y-neighbourhoods, then 3(s_x s_x′ + α_x ᾱ_x′) = α′_x ᾱ′_x′. Take a set S of X-events with pairwise
+disjoint Y-neighbourhoods. Either |S| ≤ 3, or two events of S have the same coordinates (s, α, α′). Such a pair has
+‖Π_Y g‖² = 1/4 and probability in [1/16, 1/12].
+
+(d) *Rank-two identity (any extremal realization).* With K = 3ss^T + R as in Lemma 92,
+
+    G_XZ + 2 G_XY G_YZ = K_XZ    for distinct X, Y, Z.
+
+Here G_XZ lives on the X–Z edges and G_XY G_YZ on the X–Z non-edges, by triangle-freeness. Equivalently,
+W² + W/2 = (I + K)/2, so the system of Lemma 92 says that "edges, plus twice the two-step paths" has rank two.
+
+*Proof.*
+1. (a) Expand ψ and q in the basis of Y and pair each with g_x, using the edge formula. With μ = Σ_{y∈N_Y(x)} s_y β_y:
+
+       s_x = 3 s_x m_Y(x) + ᾱ_x μ,        ᾱ_x = 3 s_x μ̄ + ᾱ_x ν_x.
+
+   The second equation gives μ = α_x(1 − ν_x)/(3s_x), and the first then gives the mass formula. The Cauchy–Schwarz
+   inequality |μ|² ≤ m_Y(x) ν_x becomes |α_x|²(1 − ν_x) ≤ 3 c_x ν_x.
+2. (b) Multiply the two equations of step 1 by s_x and by α_x, and sum over x ∈ X. With e′ = Σ_{x~y} s_x s_y ᾱ_x β_y and
+   e″ = Σ_{x~y} |α_x|²|β_y|², this gives 1 = 3e + e′ and 1 = 3ē′ + e″. So e′ = 1 − 3e is real and e″ = 9e − 2.
+   * Cauchy–Schwarz over the edges gives (1 − 3e)² = |e′|² ≤ e e″ = e(9e − 2), that is, e ≥ 1/4.
+   * e″ ≤ Σ_{x,y} |α_x|²|β_y|² = 1 gives e ≤ 1/3.
+   * Equality e = 1/4 forces ᾱ_x β_y = (e′/e) s_x s_y = s_x s_y on every edge. Then G_XY = 4 s s^T ∘ E is entrywise
+     positive on its support. With connected support, Perron–Frobenius makes its largest singular value simple. But
+     S_X ∩ S_Y = span(ψ, q) gives the singular value 1 twice (Proposition 83).
+3. (c) Pairing the rows x, x′ of G_XY G_XY* = I/4 + (3/4)(ss^T + αα*) − (1/4)α′α′* gives the identity, because
+   the left side vanishes when N_Y(x) ∩ N_Y(x′) = ∅. So the vectors v_x = (s_x, α_x, α′_x), x ∈ S, are pairwise
+   orthogonal for the form diag(3, 3, −1) of signature (2, 1).
+   * Pairwise orthogonal non-null vectors are independent, so there are at most 3 of them.
+   * Two non-proportional orthogonal null vectors would span a totally isotropic plane, which signature (2, 1) does
+     not allow.
+   * A null vector orthogonal to two independent non-null ones lies in their orthogonal complement. That complement is
+     a non-degenerate line, so it contains no null vector.
+   * Hence |S| ≥ 4 forces two proportional vectors, v_x′ = λ v_x with λ = s_x′/s_x > 0. Write
+     ζ_x = (α_x, α′_x)/s_x. Lemma 3 reads 1 − 9c_x = |α_x|² + |α′_x|², so c_x = 1/(9 + ‖ζ_x‖²). Proportional vectors
+     have the same ζ, hence c_x = c_x′ and λ = 1.
+   * Two equal vectors are orthogonal only if they are null, which means ‖Π_Y g_x‖² = 3c_x + |α_x|² = 1/4. With
+     |α_x|² + |α′_x|² = 1 − 9c_x this is |α_x|² = (1 − 12c_x)/4 ≥ 0, so c_x ≤ 1/12.
+   * Their trine parts satisfy ⟨u_x|u_x′⟩ = −(1 − 8c_x) and ‖u_x‖² = 8c_x, so c_x ≥ 1/16.
+4. (d) This is the off-diagonal block of the spectral identity (W + I)(W − I/2) = (3/2)ss^T + R/2 of Proposition 83,
+   using R_XZ = Σ ⟨Qg_x|Qg_z⟩ and the edge formula. ∎
+
+In an (11,11,11) realization all three pairs have one-dimensional sectors, and Theorem 93 makes them connected. So
+**every event has mass at most 1/3 toward each other context, and every pair has edge mass strictly between 1/4 and
+1/3** (H33's line–line pair, with its three-dimensional sector, has only 1/6). These conditions do not close the case
+alone. The tri-Cayley pattern over Z_11 with connection set {1, 2, 3} in every pair is triangle-free, has uniform
+masses 3/11 ≤ 1/3 and edge mass 3/11 > 1/4, and is excluded only by the separate scan of §3.1. The remaining
+obstruction therefore has to come from the trine part, i.e. the eight singular values 1/2. `search/extremal_pair.py`
+checks (a), (b) and (d) to 10⁻¹⁵ on the (10, 12, 13) blow-up of Proposition 88, whose A–C sector is one-dimensional.
+There e = 1/3 is attained.
+
 **What this leaves.**
 * d = 20, 33 events: the (11, 11, 11) case. Every pair of contexts then shares a two-dimensional subspace
-  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Theorem 93 requires connected pair supports, and Corollaries 94–95 constrain signs,
-  probabilities and repeated neighbourhoods. Lemma 92 gives the remaining weighted system. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
+  span(ψ, q_kl), and the counting argument of Theorem 84 does not apply. Theorem 93 requires connected pair supports,
+  Corollaries 94–95 constrain signs, probabilities and repeated neighbourhoods, and Proposition 97 bounds neighbourhood
+  masses by 1/3 and pair edge masses to (1/4, 1/3]. Lemma 92 gives the remaining weighted system. Every identity that
+  is linear in the neighbourhood measures turns out to be a consequence of the spectral identity. So a closure has to
+  use inequalities that involve the trine part, the eight singular values 1/2 of each pair. If all its probabilities are positive, such a realization would be twin-free in the blow-up sense: it
   is not a blow-up of anything, since that would be a realization with 31 positive-probability events in dimension
   19, excluded by Theorem 31. So it would be a
   genuinely new extremal graph.
@@ -355,10 +423,14 @@ probability 1/9. This contradicts Theorem 21. ∎
   | (0, 1, 3) | (10, 12, 13) | 21 | 40 | 4, with the 110 edges of an edge blow-up of H33 |
   | (1, 1, 1) | (11, 11, 11) | 20 | 125 | **0**, every run stuck at f ≈ 0.020 (dense, about 360 edges) |
   | (2, 1, 0) | (12, 11, 10) | 20 | 25 | 0 (impossible by Corollary 85) |
+  | (0, 0, 3), complex | (9, 12, 12) | 20 | 20 | 3, all H33 |
+  | (1, 1, 1), complex | (11, 11, 11) | 20 | 40 | **0**, every run stuck at f ≈ 0.020 |
 
   With the less symmetric blow-ups found in 10% of starts, 0 of 125 would have probability about 0.9¹²⁵ ≈ 2·10⁻⁶ if
   the (11, 11, 11) basins were comparable. This is evidence, not a proof: a solution with a very small basin is not
-  excluded. Three earlier penalties failed even on H33 and were not kept: Σ G_ab² G_bc² G_ca²; a smoothed ℓ¹ penalty,
+  excluded. The complex rows use unitary bases (`search/extremal_binary_complex.py`, log
+  `search/extremal_binary_complex.log`).
+  Three earlier penalties failed even on H33 and were not kept: Σ G_ab² G_bc² G_ca²; a smoothed ℓ¹ penalty,
   which collapses onto one event; and the same with Lemma 3 imposed.
 * Lemma 92 adds nothing beyond the spectral identity. Expanding M_AB M_BC = M_AC with the orthonormality relations gives
   back W² + W/2 − I/2 = (3/2)ss^T + R/2, so the system is exactly "spectrum of H33 plus a triangle-free support".
