@@ -40,7 +40,7 @@ exclusions to §3, the examples to §4 and the four-context part to §5):
 | §2.5 (transfer, aligned, symmetric constructions, scalar case) | exclusions/07, 08, 09, 12; RESULTS.md §3.2, §3.5, §3.6 |
 | §2.6 (symmetry) | exclusions/09; RESULTS.md §3.6 |
 | §2.7 (upper bounds on d) | exclusions/11; RESULTS.md §3.8 |
-| §3.1–3.16 (four-context KS sets) | RESULTS.md §5.1–5.16 |
+| §3.1–3.16 (four-context KS sets) | RESULTS.md §5 |
 
 ## Statement numbers
 
@@ -48,6 +48,9 @@ On 8 December 2026 the statements were renumbered by section in reading order of
 fifth numbered statement of §3), and fourteen statements were retired. Before that, numbers were global and
 chronological. The scripts in `search/` and `ks/`, their logs, `search/*.md` and `briefings/` still use the old
 numbers; this table translates them. Number 4 was never used, to avoid a clash with the paper's Theorem 4.
+Later the same day §5 was reordered by route and renumbered again (the table shows the result): Theorem 5.14 became
+Theorem 5.30, statements 5.15–5.24 moved down by one, Proposition 5.30 and Theorem 5.31 became 5.31 and 5.32, and Proposition 5.24
+(the single-omission d = 6 pattern) is new.
 
 | old | now | old | now |
 |---|---|---|---|
@@ -67,14 +70,14 @@ numbers; this table translates them. Number 4 was never used, to avoid a clash w
 | 16 | Theorem 5.11 | 66 | Lemma 3.34 |
 | 17 | Theorem 5.12 | 67 | Theorem 3.35 |
 | 18 | Proposition 5.13 | 68 | Proposition 3.44 |
-| 19 | Theorem 5.14 | 69 | Corollary 3.45 |
+| 19 | Theorem 5.30 | 69 | Corollary 3.45 |
 | 21 | Theorem 3.1 | 70 | Proposition 3.46 |
-| 23 | Lemma 5.15 | 71 | Lemma 3.47 |
-| 24 | Theorem 5.16 | 72 | Proposition 3.48 |
-| 25 | Proposition 5.17 | 73 | Lemma 3.49 |
-| 26 | Corollary 5.18 | 74 | Proposition 5.21 |
-| 27 | Proposition 5.20 | 75 | Theorem 3.36 |
-| 28 | Theorem 5.19 | 76 | Lemma 3.26 |
+| 23 | Lemma 5.14 | 71 | Lemma 3.47 |
+| 24 | Theorem 5.15 | 72 | Proposition 3.48 |
+| 25 | Proposition 5.16 | 73 | Lemma 3.49 |
+| 26 | Corollary 5.17 | 74 | Proposition 5.20 |
+| 27 | Proposition 5.19 | 75 | Theorem 3.36 |
+| 28 | Theorem 5.18 | 76 | Lemma 3.26 |
 | 29 | Lemma 1.4 | 77 | Theorem 3.27 |
 | 30 | Corollary 1.5 | 77a | Corollary 3.28 |
 | 31 | Theorem 1.6 | 78 | Lemma 3.29 |

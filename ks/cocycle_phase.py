@@ -1,4 +1,4 @@
-"""Exact phase-cocycle screen for four bases with cyclic support masks (RESULTS.md, remark after Prop. 5.22).
+"""Exact phase-cocycle screen for four bases with cyclic support masks (RESULTS.md, remark after Prop. 5.21).
 
 Bases B_0..B_3 of C^p are indexed by Z_p, p odd, and U_kl = B_k^* B_l has its nonzero
 entries exactly at (i, i+s), s in S_kl.  Write D_kl(s) for the product over i of the

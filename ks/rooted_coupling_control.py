@@ -1,4 +1,4 @@
-"""Small numerical cross-check for the analytic counterexample in RESULTS §5.18.
+"""Small numerical cross-check for the analytic counterexample in RESULTS §5.13.
 
 Only the six-dimensional factor is constructed.  The 1296-dimensional
 conclusions follow by projection and tensoring in Proposition 5.26.

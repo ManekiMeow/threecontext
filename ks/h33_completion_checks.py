@@ -1,4 +1,4 @@
-"""Exact finite checks for the H33 completion arguments in RESULTS.md §§5.1–5.5.
+"""Exact finite checks for the H33 completion arguments in RESULTS.md §§5.15–5.18.
 
 Run from any directory. The graph and algebraic checks use no overlap tolerance.
 The final diagnostic reports overlap margins in the stored floating-point designs.
