@@ -29,7 +29,7 @@ module tb_axi;
     .clk(clk), .rst(rst), .c_req(c_req), .c_we(c_we), .c_addr(c_addr), .c_wdata(c_wdata), .c_rdata(c_rdata),
     .c_ack(c_ack));
   h33_core core (
-    .clk(clk), .rst(rst), .adc_in(14'sd0), .hold_pin(1'b0), .pll_locked(1'b1), .dac1(dac1), .dac2(dac2),
+    .clk(clk), .rst(rst), .adc_in(14'sd0), .adc_in2(14'sd0), .hold_pin(1'b0), .pll_locked(1'b1), .dac1(dac1), .dac2(dac2),
     .sync_o(sync_o), .hold_o(hold_o), .frame_o(frame_o), .bus_req(c_req), .bus_we(c_we), .bus_addr(c_addr),
     .bus_wdata(c_wdata), .bus_rdata(c_rdata), .bus_ack(c_ack));
 
@@ -75,7 +75,7 @@ module tb_axi;
   initial begin
     repeat (5) @(posedge aclk); aresetn = 1;
     repeat (5) @(posedge clk);  rst = 0;
-    axi_read(32'h000, 0);                    chk(rd[0], 32'h4833_0001, "ID");
+    axi_read(32'h000, 0);                    chk(rd[0], 32'h4833_0002, "ID");
     axi_write(32'h024, 32'd77, 0, 0);
     axi_read(32'h024, 0);                    chk(rd[0], 32'd77, "IN_DELAY after write");
     axi_write(32'h030, 32'h1111, 32'h2222, 1); // 2-beat burst: TPL_OUT[0], TPL_OUT[1]
@@ -91,7 +91,7 @@ module tb_axi;
     chk({31'd0, timeout_seen}, 1, "timeout flag");
     clk_en = 1;
     repeat (20) @(posedge aclk);
-    axi_read(32'h000, 0);                    chk(rd[0], 32'h4833_0001, "ID after the clock returns");
+    axi_read(32'h000, 0);                    chk(rd[0], 32'h4833_0002, "ID after the clock returns");
     axi_read(32'h024, 0);                    chk(rd[0], 32'd77, "IN_DELAY after the clock returns");
     if (fails) $display("AXI: %0d CHECK(S) FAILED", fails);
     else       $display("AXI: ALL CHECKS PASSED");

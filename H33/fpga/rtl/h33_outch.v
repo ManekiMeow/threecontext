@@ -1,6 +1,6 @@
 // One output channel (OUT1 or OUT2).
 //
-// Compose engine (started by eng_start, ~106 cycles): for the 100 data samples k = 5*j + s of a window,
+// Compose engine (started by eng_start, ~108 cycles): for the 100 data samples k = 5*j + s of a window,
 //   x_k = sat16( (amp_j * tpl[s]) >>> 15 )                       amplitude, +-32767 = full scale
 //   v_k = lut_en ? sign(x_k) * LUT[ min(|x_k| >> 2, 8191) ]       arcsin predistortion, 14-bit DAC code
 //               : x_k >>> 2
@@ -50,6 +50,10 @@ module h33_outch (
   reg  [1:0] wbank;                          // bank the engine writes
   assign busy = e_act;
 
+  // stage 0: amplitude and template selected (registered for 125 MHz)
+  reg               s0_v, s0_last;
+  reg        [6:0]  s0_k;
+  reg signed [15:0] s0_amp, s0_tpl;
   // stage 1: amplitude x template
   reg               s1_v, s1_last;
   reg        [6:0]  s1_k;
@@ -63,6 +67,11 @@ module h33_outch (
   wire        [15:0] s1_mag = s1_x[15] ? (~s1_x + 16'd1) : s1_x;      // |x|, 0..32768
   wire        [12:0] s1_idx = (s1_mag[15:2] > 14'd8191) ? 13'd8191 : s1_mag[14:2];
   wire        [12:0] lut_q;
+  // stage 2b: LUT output registered (for 125 MHz)
+  reg               t_v, t_last, t_neg;
+  reg        [6:0]  t_k;
+  reg signed [15:0] t_x;
+  reg        [12:0] t_lut;
   // stage 3: data sample, buffer write, running sum
   reg               s3_v, s3_last;
   reg        [6:0]  s3_k;
@@ -75,8 +84,8 @@ module h33_outch (
   reg signed [13:0] comp_back, comp_front;
   reg               ready, fvalid;
 
-  wire signed [13:0] lut_s = s2_neg ? -$signed({1'b0, lut_q}) : $signed({1'b0, lut_q});
-  wire signed [13:0] lin_s = s2_x >>> 2;
+  wire signed [13:0] lut_s = t_neg ? -$signed({1'b0, t_lut}) : $signed({1'b0, t_lut});
+  wire signed [13:0] lin_s = t_x >>> 2;
   wire signed [13:0] v_new = lut_en ? lut_s : lin_s;
 
   reg [18:0] recip;
@@ -107,6 +116,8 @@ module h33_outch (
   always @(posedge clk) begin
     if (rst) begin
       e_act <= 1'b0; e_j <= 5'd0; e_s <= 3'd0; e_k <= 7'd0;
+      s0_v <= 1'b0; s0_last <= 1'b0; s0_k <= 7'd0; s0_amp <= 16'sd0; s0_tpl <= 16'sd0;
+      t_v <= 1'b0; t_last <= 1'b0; t_neg <= 1'b0; t_k <= 7'd0; t_x <= 16'sd0; t_lut <= 13'd0;
       s1_v <= 1'b0; s1_last <= 1'b0; s1_k <= 7'd0; s1_p <= 32'sd0;
       s2_v <= 1'b0; s2_last <= 1'b0; s2_neg <= 1'b0; s2_k <= 7'd0; s2_x <= 16'sd0;
       s3_v <= 1'b0; s3_last <= 1'b0; s3_k <= 7'd0; s3_v14 <= 14'sd0; sum <= 21'sd0;
@@ -122,23 +133,36 @@ module h33_outch (
         if (e_s == 3'd4) begin e_s <= 3'd0; e_j <= e_j + 5'd1; end
         else e_s <= e_s + 3'd1;
       end
+      // stage 0
+      s0_v    <= e_act;
+      s0_last <= e_act && e_k == 7'd99;
+      s0_k    <= e_k;
+      s0_amp  <= amps[16*e_j +: 16];
+      s0_tpl  <= tpl[16*e_s +: 16];
       // stage 1
-      s1_v    <= e_act;
-      s1_last <= e_act && e_k == 7'd99;
-      s1_k    <= e_k;
-      s1_p    <= $signed(amps[16*e_j +: 16]) * $signed(tpl[16*e_s +: 16]);
+      s1_v    <= s0_v;
+      s1_last <= s0_last;
+      s1_k    <= s0_k;
+      s1_p    <= s0_amp * s0_tpl;
       // stage 2 (LUT read in flight)
       s2_v    <= s1_v;
       s2_last <= s1_last;
       s2_k    <= s1_k;
       s2_x    <= s1_x;
       s2_neg  <= s1_x[15];
+      // stage 2b
+      t_v     <= s2_v;
+      t_last  <= s2_last;
+      t_k     <= s2_k;
+      t_x     <= s2_x;
+      t_neg   <= s2_neg;
+      t_lut   <= lut_q;
       // stage 3
-      s3_v    <= s2_v;
-      s3_last <= s2_last;
-      s3_k    <= s2_k;
+      s3_v    <= t_v;
+      s3_last <= t_last;
+      s3_k    <= t_k;
       s3_v14  <= v_new;
-      if (s2_v) sum <= (s2_k == 7'd0) ? $signed({{7{v_new[13]}}, v_new}) : sum + $signed({{7{v_new[13]}}, v_new});
+      if (t_v) sum <= (t_k == 7'd0) ? $signed({{7{v_new[13]}}, v_new}) : sum + $signed({{7{v_new[13]}}, v_new});
       // compensation
       c1_v   <= s3_last;
       c1_sum <= sum;
@@ -165,9 +189,10 @@ module h33_outch (
   wire [6:0] wd = w - 7'd25;
   assign buf_raddr = {front, wd};
   wire [6:0] n5 = {4'd0, n_comp} * 7'd5;
-  wire signed [50:0] u_full = $signed({{37{q3_v[13]}}, q3_v}) + (m >>> 24);   // $signed: a concatenation is unsigned
-  wire signed [13:0] u = (u_full > 51'sd8191) ? 14'sd8191 : (u_full < -51'sd8192) ? -14'sd8192 : u_full[13:0];
-  wire               u_clip = (u_full > 51'sd8191) || (u_full < -51'sd8192);
+  // m >>> 24 lies in [-2^25, 2^25), so 27 bits hold the sum exactly ($signed: a concatenation is unsigned)
+  wire signed [26:0] u_full = $signed({{13{q3_v[13]}}, q3_v}) + $signed({m[49], m[49:24]});
+  wire signed [13:0] u = (u_full > 27'sd8191) ? 14'sd8191 : (u_full < -27'sd8192) ? -14'sd8192 : u_full[13:0];
+  wire               u_clip = (u_full > 27'sd8191) || (u_full < -27'sd8192);
 
   always @(posedge clk) begin
     if (rst) begin
@@ -186,8 +211,10 @@ module h33_outch (
       end else if (w_act) begin
         w <= (w == 7'd124) ? 7'd0 : w + 7'd1;
       end
-      // q1: select (the buffer address is combinational from w and front; the RAM output lines up with q2)
-      if (!w_act || win_start)          q1_sel <= 2'd0;
+      // q1: select (the buffer address is combinational from w and front; the RAM output lines up with q2).
+      // On a win_start cycle w, front and fvalid still belong to the old window, whose last sample (w = 124,
+      // data k = 99) is selected here like any other; the new window's state applies from the next cycle.
+      if (!w_act)                       q1_sel <= 2'd0;
       else if (!fvalid)                 q1_sel <= 2'd0;
       else if (w >= 7'd25)              q1_sel <= 2'd2;
       else if (comp_en && w < n5)       q1_sel <= 2'd1;
@@ -200,7 +227,9 @@ module h33_outch (
       m    <= acc * pre_k;
       q3_v <= q2_v;
       // q4: output
-      dac        <= neg ? ((u == -14'sd8192) ? 14'sd8191 : -u) : u;
+      // sign flip by inverting every bit (-u - 1): this mirrors the DAC's offset-binary code exactly about mid-scale
+      // (the DAC's zero lies half an LSB below code 0) and needs no carry chain after the adder (125 MHz timing)
+      dac        <= neg ? ~u : u;
       clip_pulse <= u_clip;
     end
   end

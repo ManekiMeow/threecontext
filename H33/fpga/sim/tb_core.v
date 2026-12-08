@@ -2,7 +2,9 @@
 // written by run_tb.py. With +optics the loop contains a model of the hardware between OUT1 and IN1: the 50 kHz
 // AC coupling of the modulator input (first-order high-pass, tau = 3.18 us) and the field of an intensity modulator
 // at null bias, E ~ sin(pi V / 2 Vpi) with Vpi = 3 V and DAC full scale 0.5 V, read out linearly by the homodyne.
-// Without +optics the loop is a plain digital wire. Commands:
+// Without +optics the loop is a plain digital wire. OUT2 is looped back into IN2 (plain wire, same delay), which
+// only the raw capture can see. +adc_off=<n> adds a DC offset of n codes to IN1 (saturated), as the ADC has one.
+// Commands:
 //   W <addr hex> <data hex>   register / memory write
 //   R <addr hex>              read; the result goes to reads.txt
 //   H <0|1>                   DIO1_P level
@@ -16,7 +18,12 @@ module tb_core;
   wire signed [13:0] dac1, dac2;
   wire sync_o, hold_o, frame_o;
   reg  signed [13:0] loop [0:LOOP-1];
-  wire signed [13:0] adc_in = loop[LOOP-1];
+  integer adc_dc = 0;
+  initial if (!$value$plusargs("adc_off=%d", adc_dc)) adc_dc = 0;
+  wire signed [15:0] adc_sum = loop[LOOP-1] + adc_dc;
+  wire signed [13:0] adc_in = (adc_sum > 16'sd8191) ? 14'sd8191 : (adc_sum < -16'sd8192) ? -14'sd8192 : adc_sum[13:0];
+  reg  signed [13:0] loop2 [0:LOOP-1];
+  wire signed [13:0] adc_in2 = loop2[LOOP-1];
   integer i;
   reg optics = 1'b0;
   initial optics = $test$plusargs("optics");
@@ -35,8 +42,10 @@ module tb_core;
       loop[0] <= dac1;
     end
     for (i = 1; i < LOOP; i = i + 1) loop[i] <= loop[i-1];
+    loop2[0] <= dac2;
+    for (i = 1; i < LOOP; i = i + 1) loop2[i] <= loop2[i-1];
   end
-  initial for (i = 0; i < LOOP; i = i + 1) loop[i] = 14'sd0;
+  initial for (i = 0; i < LOOP; i = i + 1) begin loop[i] = 14'sd0; loop2[i] = 14'sd0; end
 
   reg         req = 1'b0, we = 1'b0;
   reg  [19:0] addr = 20'd0;
@@ -44,7 +53,7 @@ module tb_core;
   wire [31:0] rdata;
   wire        ack;
   h33_core dut (
-    .clk(clk), .rst(rst), .adc_in(adc_in), .hold_pin(hold_pin), .pll_locked(1'b1),
+    .clk(clk), .rst(rst), .adc_in(adc_in), .adc_in2(adc_in2), .hold_pin(hold_pin), .pll_locked(1'b1),
     .dac1(dac1), .dac2(dac2), .sync_o(sync_o), .hold_o(hold_o), .frame_o(frame_o),
     .bus_req(req), .bus_we(we), .bus_addr(addr), .bus_wdata(wdata), .bus_rdata(rdata), .bus_ack(ack));
 

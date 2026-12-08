@@ -84,11 +84,11 @@ def build():
     return out
 
 
-def simulate(vvp, cmds, optics=False):
+def simulate(vvp, cmds, optics=False, plusargs=()):
     d = tempfile.mkdtemp(prefix="h33_tb_")
     with open(os.path.join(d, "cmds.txt"), "w") as f:
         f.write("\n".join(cmds) + "\n")
-    subprocess.run(["vvp", "-n", vvp] + (["+optics"] if optics else []), cwd=d, check=True,
+    subprocess.run(["vvp", "-n", vvp] + (["+optics"] if optics else []) + list(plusargs), cwd=d, check=True,
                    stdout=subprocess.DEVNULL)
     tr = np.loadtxt(os.path.join(d, "trace.txt"), dtype=np.int64)
     reads = {}
@@ -118,11 +118,11 @@ def series(tr, col, t0, n):
     return tr[i:i + n, col]
 
 
-def setup(lut=False, pre=False, ctx="B", prep="psi", n_comp=4):
+def setup(lut=False, pre=False, ctx="B", prep="psi", n_comp=4, tpl_out=None):
     rec = drv.Recorder()
     rp = drv.H33Pitaya(rec)
     rp.load_realization(os.path.join(H33, "H33_alt_balanced.npz"))
-    rp.set_timing(in_delay=25 + drv.PIPE + LOOP, out1_off=0)
+    rp.set_timing(in_delay=25 + drv.PIPE + LOOP, out1_off=0, tpl_out=tpl_out)
     rp.set_dc_balance(1, n_comp=n_comp, preemphasis_tau=3.18e-6 if pre else None)
     rp.set_dc_balance(2, n_comp=n_comp, preemphasis_tau=3.18e-6 if pre else None)
     luts = {}
@@ -236,6 +236,25 @@ def scenario(vvp, label, frames=14, optics=False, p_tol=2e-3, **kw):
     return rp, tr, reads, y
 
 
+def sign_test(vvp):
+    """dac1_neg / dac2_neg invert the output code bit by bit (-v - 1, a mirror about the DAC's mid-scale)."""
+    print("\n[DAC sign flip (dac1_neg, dac2_neg)]")
+    rp, rec, amps, luts = setup()
+    rp.set_signs(dac1_neg=True, dac2_neg=True)
+    rp.start()
+    tr, reads = simulate(vvp, writes(rec) + [f"C {125 * 10}"])
+    tpl = [drv.signed(rp.io.mem[drv.R["TPL_OUT"] + 4 * k], 16) for k in range(5)]
+    n_comp = rp.io.mem[drv.R["NCOMP"]] & 7
+    w1 = window(*compose(amps, tpl, None, n_comp), n_comp)
+    f0 = frame_starts(tr, 25)
+    got = series(tr, 1, f0[2] + rp.timing["out1_off"] + 6, 125 * 5)
+    check(got is not None and np.array_equal(got, np.tile(-w1 - 1, 5)),
+          "OUT1 with dac1_neg is the model inverted bit by bit (-v - 1), 5 windows")
+    gaps = [series(tr, 2, f + rp.timing["out2_off"] + 6 + 20, 5) for f in f0[2:7]]   # window samples 20..24: dark
+    check(all(g is not None and np.all(g == -1) for g in gaps),
+          "OUT2 with dac2_neg: the dark gap of each window (samples 20..24) plays -1, the mirror of 0")
+
+
 def hold_test(vvp):
     print("\n[hold on DIO1_P]")
     rp, rec, amps, luts = setup()
@@ -292,13 +311,117 @@ def raw_capture_test(vvp):
     rp.start()
     cmds = writes(rec) + ["C 400", "W %05x 00000301" % drv.R["CAP"], "C 800", "R %05x" % drv.R["CAP"]]
     cmds += ["R %05x" % (drv.RAW + (f << 9) + (k << 2)) for f in range(4) for k in range(125)]
+    # armed again while held: the old done flag must go at once and the capture wait for the release
+    cmds += ["H 1", "C 20", "W %05x 00000001" % drv.R["CAP"], "C 400", "R %05x" % drv.R["CAP"], "H 0", "C 300",
+             "R %05x" % drv.R["CAP"]]
     tr, reads = simulate(vvp, cmds)
-    check(reads[drv.R["CAP"]][-1] & 0b100, "raw capture: done flag set")
+    cap = reads[drv.R["CAP"]]
+    check(cap[0] & 0b100, "raw capture: done flag set")
+    check((cap[1] & 0b101) == 0b001, f"raw capture armed while held: pending, the old done flag cleared "
+          f"(CAP {cap[1]:#x})")
+    check((cap[2] & 0b101) == 0b100, f"raw capture armed while held: done after the release (CAP {cap[2]:#x})")
     raw = np.array([[drv.signed(reads[drv.RAW + (f << 9) + (k << 2)][-1], 14) for k in range(125)]
                     for f in range(4)])
     d = drv.H33Pitaya.onset(raw)
     want = 25 + drv.PIPE + LOOP
     check(d == want, f"raw capture: pulse onset at frame sample {d} (expected 25 + {drv.PIPE} + {LOOP} = {want})")
+
+
+def in_offset_test(vvp):
+    """IN_OFF is subtracted from IN1 before adc_neg, the raw capture and the bins: with the ADC's offset written to
+    IN_OFF, the raw capture and the ring's a are those of an ADC without offset, bit for bit (half-scale pulses,
+    so that the offset does not push a sample into the ADC's rails)."""
+    print("\n[IN1 offset register (IN_OFF)]")
+    DC = -186
+
+    def run(adc_off, in_off, neg=False):
+        rp, rec, amps, luts = setup(tpl_out=[0.5, 0.5, 0.5, 0.5, 0])   # half scale: no sample near the rails
+        rp.set_in_offset(in_off)
+        rp.set_signs(adc_neg=neg)
+        rp.start()
+        cmds = writes(rec) + ["C 600", "W %05x 00000301" % drv.R["CAP"], "C 800", "R %05x" % drv.R["IN_OFF"]]
+        cmds += ["R %05x" % (drv.RAW + (f << 9) + (k << 2)) for f in range(4) for k in range(125)]
+        cmds += ["R %05x" % (drv.RING_A + (sl << 7) + (i << 2)) for sl in range(2, 6) for i in range(20)]
+        tr, reads = simulate(vvp, cmds, plusargs=[f"+adc_off={adc_off}"])
+        raw = np.array([drv.signed(reads[drv.RAW + (f << 9) + (k << 2)][-1], 14) for f in range(4) for k in range(125)])
+        a = np.array([drv.signed(reads[drv.RING_A + (sl << 7) + (i << 2)][-1], 18) for sl in range(2, 6)
+                      for i in range(20)])
+        return raw, a, drv.signed(reads[drv.R["IN_OFF"]][-1], 14)
+
+    raw0, a0, _ = run(0, 0)
+    raw1, a1, _ = run(DC, 0)
+    raw2, a2, rb = run(DC, DC)
+    raw3, a3, _ = run(DC, DC, neg=True)
+    check(rb == DC, f"IN_OFF reads back {rb} (wrote {DC}, sign extended)")
+    check(np.array_equal(raw1, raw0 + DC) and not np.array_equal(a1, a0),
+          f"without IN_OFF the ADC offset ({DC}) is in every raw sample and changes a")
+    check(np.array_equal(raw2, raw0) and np.array_equal(a2, a0),
+          "with IN_OFF = the ADC offset: raw capture and ring a equal those without offset, bit for bit")
+    check(np.array_equal(raw3, -raw0), "with IN_OFF and adc_neg: the raw capture is -(adc - IN_OFF)")
+
+
+def raw_capture_in2_test(vvp):
+    print("\n[raw capture of IN2 (OUT2 looped back)]")
+    rp, rec, amps, luts = setup()
+    rp.start()
+    cmds = writes(rec) + ["C 600"]
+    n0 = len(rec.log)
+    rp._ctrl(raw_in2=True)
+    cmds += writes(rec)[n0:] + ["W %05x 00000301" % drv.R["CAP"], "C 800", "R %05x" % drv.R["CAP"],
+                                "R %05x" % drv.R["CTRL"]]
+    cmds += ["R %05x" % (drv.RAW + (f << 9) + (k << 2)) for f in range(4) for k in range(125)]
+    tr, reads = simulate(vvp, cmds)
+    check(reads[drv.R["CAP"]][-1] & 0b100, "raw IN2: done flag set")
+    check(reads[drv.R["CTRL"]][-1] >> 14 & 1, "raw IN2: CTRL bit 14 reads back")
+    raw = np.array([drv.signed(reads[drv.RAW + (f << 9) + (k << 2)][-1], 14) for f in range(4) for k in range(125)])
+    # raw sample k of a frame is OUT2 at frame time k - (LOOP + 1): find that alignment in the trace (OUT2 repeats
+    # every frame once y is steady, so several frame-spaced positions can match; all must be frame-aligned)
+    dac2, t = tr[:, 2], tr[:, 0]
+    f0 = set(frame_starts(tr, 25).tolist())
+    hits = [i for i in range(len(dac2) - len(raw)) if np.array_equal(dac2[i:i + len(raw)], raw)]
+    ok = len(hits) >= 1 and all((int(t[i]) + LOOP + 1) in f0 for i in hits)
+    check(np.abs(raw).max() > 0 and ok, f"raw IN2: 4 frames equal OUT2 delayed by LOOP + 1 = {LOOP + 1} samples, "
+          f"frame-aligned (max |x| {np.abs(raw).max()})")
+
+
+def ring_freeze_test(vvp):
+    """Two freezes with a run in between, as repeated capture() calls do: the ring must hold whole captures (y equal
+    to the MAC of a in every slot) and RING_CNT must point at the newest one, in order."""
+    print("\n[ring buffer: freeze, run, freeze again]")
+    rp, rec, amps, luts = setup(ctx="C")
+    rp.set_dc_balance(1, n_comp=4, enable=False)
+    rp.triangle(out1=True, out2=False, period_frames=4000, amplitude=0.5)   # a different OUT1 level every frame
+    rp.start()
+    cap, cnt = drv.R["CAP"], drv.R["RING_CNT"]
+    cmds = writes(rec) + [f"C {125 * 30}", "W %05x 00000002" % cap, "C 400", "R %05x" % cnt, "C 400",
+                          "R %05x" % cnt, "W %05x 00000000" % cap, f"C {125 * 20}", "W %05x 00000002" % cap,
+                          "C 400", "R %05x" % cnt]
+    for slot in range(64):
+        for i in range(20):
+            cmds += ["R %05x" % (drv.RING_A + (slot << 7) + (i << 2)), "R %05x" % (drv.RING_Y + (slot << 7) + (i << 2))]
+    tr, reads = simulate(vvp, cmds)
+    n1, n1b, n2 = reads[cnt]
+    check(n1 == n1b, f"ring: RING_CNT is stable while frozen ({n1}, {n1b})")
+    check(19 <= n2 - n1 <= 22, f"ring: {n2 - n1} captures written during the 20-frame run between the freezes")
+    A = {m: np.array([drv.signed(reads[drv.RING_A + ((m % 64) << 7) + (i << 2)][-1], 18) for i in range(20)])
+         for m in range(n2 - 64, n2)}
+    Y = {m: np.array([drv.signed(reads[drv.RING_Y + ((m % 64) << 7) + (i << 2)][-1], 16) for i in range(20)])
+         for m in range(n2 - 64, n2)}
+    C = np.round(rp.realization["bases"][rp.contexts["C"]] * 2.0 ** rp.slot_shift[rp.contexts["C"]]).astype(int)
+    bad = [m for m in A if not np.array_equal(Y[m], mac(C, A[m], rp.y_shift))]
+    check(not bad, f"ring: y = MAC(a) in all 64 slots (inconsistent ring indices: {bad[:6]})")
+    # order: match each of the newest captures to the logged frame whose looped-back OUT1 window it integrated
+    tpl_in = [drv.signed(rp.io.mem[drv.R["TPL_IN"] + 4 * k], 16) for k in range(5)]
+    model = {}
+    for j, f in enumerate(frame_starts(tr, 25)):
+        w = series(tr, 1, f + rp.timing["out1_off"] + 6, 125)
+        if w is not None:
+            model[tuple(integrate(w[25:], tpl_in, rp.a_shift))] = (int(f), j)
+    # (the newest capture is skipped: its OUT1 window spans the freeze write, when the trace is not logged)
+    hit = [model.get(tuple(A[m])) for m in range(n2 - 18, n2 - 1)]
+    times = [h[0] for h in hit if h is not None]
+    check(None not in hit and all(np.diff(times) == 125), f"ring: the 17 captures before the newest are the frames "
+          f"just before it, one per frame, oldest first ({sum(h is not None for h in hit)} of 17 matched)")
 
 
 def main():
@@ -312,8 +435,16 @@ def main():
     scenario(vvp, "psi, context A (identity)", ctx="A")
     scenario(vvp, "orthogonality test: prep B row 3, measure C", ctx="C", prep=("B", 3))
     scenario(vvp, "orthogonality test: prep B row 3, measure B", ctx="B", prep=("B", 3))
+    # full OUT template: every sample of a window carries data, including the last one (k = 99, played on the
+    # cycle the next window starts); alternating signs keep the compensation level in range
+    scenario(vvp, "full template (1,1,1,1,1), all 20 bins on", ctx="B", tpl_out=[1, 1, 1, 1, 1],
+             prep=[(-1) ** i * (1 - 0.03 * i) for i in range(20)])
+    sign_test(vvp)
     hold_test(vvp)
     raw_capture_test(vvp)
+    raw_capture_in2_test(vvp)
+    in_offset_test(vvp)
+    ring_freeze_test(vvp)
     triangle_test(vvp)
     print(f"\n{'ALL CHECKS PASSED' if not FAILS else f'{len(FAILS)} CHECK(S) FAILED'}")
     sys.exit(1 if FAILS else 0)

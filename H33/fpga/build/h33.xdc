@@ -1,9 +1,9 @@
 # Pin and timing constraints for h33_top on the Red Pitaya STEMlab 125-14 Gen 1 (xc7z010clg400-1).
 # Package pins copied from Red Pitaya's sdc/red_pitaya.xdc (RedPitaya/redpitaya-fpga), renamed to h33_top's ports.
 
-### ADC (IN1 = channel A; channel B = IN2 is not used yet)
+### ADC (IN1 = channel A; IN2 = channel B, raw capture only)
 set_property IOSTANDARD LVCMOS18 [get_ports {adc_dat_a_i[*] adc_dat_b_i[*]}]
-set_property IOB TRUE [get_ports {adc_dat_a_i[*]}]
+set_property IOB TRUE [get_ports {adc_dat_a_i[*] adc_dat_b_i[*]}]
 set_property PACKAGE_PIN V17 [get_ports {adc_dat_a_i[0]}]
 set_property PACKAGE_PIN U17 [get_ports {adc_dat_a_i[1]}]
 set_property PACKAGE_PIN Y17 [get_ports {adc_dat_a_i[2]}]
@@ -91,7 +91,7 @@ set_property PACKAGE_PIN J14 [get_ports {led_o[7]}]
 ### Clocks
 # ADC clock pins: 125 MHz (on this board from the external PLL locked to 10 MHz). The PLLE2 outputs are derived.
 create_clock -period 8.000 -name adc_clk [get_ports {adc_clk_i[1]}]
-set_input_delay -clock adc_clk 3.400 [get_ports {adc_dat_a_i[*]}]
+set_input_delay -clock adc_clk 3.400 [get_ports {adc_dat_a_i[*] adc_dat_b_i[*]}]
 
 # Register access (PS FCLK0, clk_fpga_0) and the ADC-derived clocks only meet in h33_axi_bridge, through a toggle
 # handshake with the request fields held stable: treat them as asynchronous.

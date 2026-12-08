@@ -3,7 +3,8 @@
 // Frame: 125 samples (1 us); bins of 5 samples (40 ns). See H33/fpga-design.md and H33/fpga/README.md.
 //   OUT1 plays the prep vector (or the triangle scan) in a 125-sample window starting at frame sample out1_off:
 //        samples 0..5*n_comp-1 compensation, up to 24 dark, 25..124 the 20 data bins.
-//   IN1  is integrated in 20 bins starting at frame sample in_delay -> a (18 bit) -> y = U a (16 bit).
+//   IN1  has IN_OFF subtracted (and is negated with adc_neg), then is integrated in 20 bins starting at frame
+//        sample in_delay -> a (18 bit) -> y = U a (16 bit).
 //   OUT2 plays y (or the triangle scan, or nothing in acquire mode) in a window starting at frame sample out2_off.
 //   DIO0_P (sync_o) is high for sync_width samples starting at frame sample sync_off.
 //   Hold (DIO1_P high, or the soft hold bit): OUT1 = OUT2 = 0, sync low, frame counter stopped at 0, all
@@ -16,6 +17,7 @@ module h33_core (
   input  wire               clk,
   input  wire               rst,
   input  wire signed [13:0] adc_in,      // IN1, two's complement
+  input  wire signed [13:0] adc_in2,     // IN2, two's complement (raw capture only, for tests)
   input  wire               hold_pin,    // DIO1_P, asynchronous
   input  wire               pll_locked,
   output reg  signed [13:0] dac1,        // OUT1, two's complement
@@ -31,13 +33,15 @@ module h33_core (
   output reg  [31:0]        bus_rdata,
   output reg                bus_ack
 );
-  localparam [31:0] ID = 32'h4833_0001;   // "H3" 0x0001
+  localparam [31:0] ID = 32'h4833_0002;   // "H3" 0x0002: with IN_OFF
 
   // ------------------------------------------------------------------ registers
   reg        soft_hold;
   reg [1:0]  mode;            // 0 run, 1 bypass, 2 acquire
   reg        tri_en1, tri_en2, comp1_en, comp2_en, pre1_en, pre2_en, lut1_en, lut2_en, adc_neg, dac1_neg, dac2_neg;
+  reg        raw_in2;         // raw capture source: 0 IN1 (after adc_neg, as integrated), 1 IN2 (as received)
   reg [6:0]  sync_off, sync_w, in_delay, out1_off, out2_off;
+  reg signed [13:0] in_off;   // IN1 offset (ADC codes), subtracted before adc_neg and the bins
   reg [15:0] tpl_out [0:4];
   reg [15:0] tpl_in  [0:4];
   reg [2:0]  ncomp1, ncomp2;
@@ -114,16 +118,31 @@ module h33_core (
   wire [319:0] amps2 = tri_en2 ? tri_vec : (mode == 2'd2) ? 320'd0 : y;
 
   // ------------------------------------------------------------------ input, matrix multiply
-  wire signed [13:0] x = adc_neg ? ((adc_in == -14'sd8192) ? 14'sd8191 : -adc_in) : adc_in;
-  reg  signed [13:0] x_r;
-  always @(posedge clk) x_r <= x;
+  // x = sat14(+-(adc_in - in_off)); with in_off = 0 this is adc_in, or -adc_in with -8192 -> 8191
+  wire signed [14:0] x_d = adc_neg ? ({in_off[13], in_off} - {adc_in[13], adc_in})
+                                   : ({adc_in[13], adc_in} - {in_off[13], in_off});
+  wire signed [13:0] x   = (x_d >  15'sd8191) ?  14'sd8191 :
+                           (x_d < -15'sd8192) ? -14'sd8192 : x_d[13:0];
+  reg  signed [13:0] x_r, x2_r;
+  always @(posedge clk) begin x_r <= x; x2_r <= adc_in2; end
 
+  // Ring buffer bookkeeping. The freeze acts on whole captures: a capture that starts while the freeze bit is clear
+  // gets the next ring number and writes all of its a and y, even if the freeze is set meanwhile; one that starts
+  // while it is set writes nothing and takes no number. So every slot holds a complete capture, and RING_CNT (the
+  // ring number + 1 of the newest complete capture) is still right after any sequence of freezes.
   wire cap_start = run && fcnt == in_delay;
-  reg  [1:0] ctx_lat;
-  reg  [5:0] cap_slot;
+  reg  [1:0]  ctx_lat;
+  reg  [5:0]  cap_slot;
+  reg         cap_wen;       // the current capture is written to the ring
+  reg  [31:0] cap_num;       // its ring number
+  reg  [31:0] ring_wp;       // ring numbers handed out so far
   always @(posedge clk) begin
-    if (rst) begin ctx_lat <= 2'd0; cap_slot <= 6'd0; cap_cnt <= 32'd0; end
-    else if (cap_start) begin ctx_lat <= ctx_slot; cap_slot <= cap_cnt[5:0]; cap_cnt <= cap_cnt + 32'd1; end
+    if (rst) begin
+      ctx_lat <= 2'd0; cap_slot <= 6'd0; cap_cnt <= 32'd0; cap_wen <= 1'b0; cap_num <= 32'd0; ring_wp <= 32'd0;
+    end else if (cap_start) begin
+      ctx_lat <= ctx_slot; cap_cnt <= cap_cnt + 32'd1; cap_wen <= !ring_freeze;
+      if (!ring_freeze) begin cap_slot <= ring_wp[5:0]; cap_num <= ring_wp; ring_wp <= ring_wp + 32'd1; end
+    end
   end
 
   wire               a_valid;
@@ -136,8 +155,8 @@ module h33_core (
 
   wire        y_valid;
   reg         st1, st1_we, st2;
-  reg  [19:0] b_addr;
-  reg  [31:0] b_wdata;
+  (* max_fanout = 40 *) reg  [19:0] b_addr;     // high fanout: let synthesis replicate them
+  (* max_fanout = 40 *) reg  [31:0] b_wdata;
   wire        wr = st1 && st1_we;
   wire [3:0]  region = b_addr[19:16];
   h33_mac u_mac (
@@ -176,12 +195,14 @@ module h33_core (
   reg  [4:0] yw;
   reg        yw_act;
   reg  [5:0] y_slot;
+  reg        y_wen;          // y_valid comes ~107 cycles after cap_start, before the next one: cap_* still apply
+  reg [31:0] y_num;
   wire [15:0] y_word = y[16*yw +: 16];
   always @(posedge clk) begin
     if (dp_rst) begin
-      yw <= 5'd0; yw_act <= 1'b0; y_slot <= 6'd0;
+      yw <= 5'd0; yw_act <= 1'b0; y_slot <= 6'd0; y_wen <= 1'b0; y_num <= 32'd0;
     end else if (y_valid) begin
-      yw <= 5'd0; yw_act <= 1'b1; y_slot <= cap_slot;
+      yw <= 5'd0; yw_act <= 1'b1; y_slot <= cap_slot; y_wen <= cap_wen; y_num <= cap_num;
     end else if (yw_act) begin
       if (yw == 5'd19) yw_act <= 1'b0;
       yw <= yw + 5'd1;
@@ -189,36 +210,43 @@ module h33_core (
   end
   always @(posedge clk) begin
     if (rst) ring_cnt <= 32'd0;
-    else if (yw_act && yw == 5'd19 && !ring_freeze) ring_cnt <= ring_cnt + 32'd1;
+    else if (yw_act && yw == 5'd19 && y_wen) ring_cnt <= y_num + 32'd1;
   end
   wire [17:0] ring_a_q;
   wire [15:0] ring_y_q;
   h33_sdpram #(.DW(18), .AW(11)) u_ring_a (
-    .clk(clk), .we(a_valid && !ring_freeze), .waddr({cap_slot, a_idx}), .wdata(a),
+    .clk(clk), .we(a_valid && cap_wen), .waddr({cap_slot, a_idx}), .wdata(a),
     .raddr(b_addr[12:2]), .rdata(ring_a_q));
   h33_sdpram #(.DW(16), .AW(11)) u_ring_y (
-    .clk(clk), .we(yw_act && !ring_freeze), .waddr({y_slot, yw}), .wdata(y_word),
+    .clk(clk), .we(yw_act && y_wen), .waddr({y_slot, yw}), .wdata(y_word),
     .raddr(b_addr[12:2]), .rdata(ring_y_q));
 
   // ------------------------------------------------------------------ raw ADC capture (up to 16 frames)
   reg        raw_arm, raw_busy, raw_done;
   reg  [3:0] raw_f;
-  wire       raw_we = raw_busy && run;
+  wire       raw_go = raw_arm && !raw_busy && frame_start;    // sample 0 of frame 0 is written in this cycle
+  wire       raw_we = (raw_busy && run) || raw_go;
   always @(posedge clk) begin
     if (rst) begin
       raw_busy <= 1'b0; raw_done <= 1'b0; raw_f <= 4'd0;
     end else begin
-      if (raw_arm && !raw_busy && frame_start) begin
+      if (raw_go) begin
         raw_busy <= 1'b1; raw_done <= 1'b0; raw_f <= 4'd0;
-      end else if (raw_busy && run && fcnt == 7'd124) begin
-        if (raw_f == raw_frames_m1) begin raw_busy <= 1'b0; raw_done <= 1'b1; end
-        raw_f <= raw_f + 4'd1;
+      end else begin
+        // armed: the previous capture's done flag goes at once, not when the new capture starts (held, that is
+        // never, and a driver polling for done would read the old data)
+        if (raw_arm) raw_done <= 1'b0;
+        if (raw_busy && run && fcnt == 7'd124) begin
+          if (raw_f == raw_frames_m1) begin raw_busy <= 1'b0; raw_done <= 1'b1; end
+          raw_f <= raw_f + 4'd1;
+        end
       end
     end
   end
   wire [13:0] raw_q;
   h33_sdpram #(.DW(14), .AW(11)) u_raw (
-    .clk(clk), .we(raw_we), .waddr({raw_f, fcnt}), .wdata(x_r), .raddr(b_addr[12:2]), .rdata(raw_q));
+    .clk(clk), .we(raw_we), .waddr({raw_go ? 4'd0 : raw_f, fcnt}), .wdata(raw_in2 ? x2_r : x_r), .raddr(b_addr[12:2]),
+    .rdata(raw_q));
 
   // ------------------------------------------------------------------ status counters
   always @(posedge clk) begin
@@ -250,8 +278,9 @@ module h33_core (
       st1 <= 1'b0; st1_we <= 1'b0; st2 <= 1'b0; bus_ack <= 1'b0; bus_rdata <= 32'd0;
       b_addr <= 20'd0; b_wdata <= 32'd0;
       soft_hold <= 1'b1; mode <= 2'd0;
-      {tri_en1, tri_en2, comp1_en, comp2_en, pre1_en, pre2_en, lut1_en, lut2_en, adc_neg, dac1_neg, dac2_neg} <= 11'd0;
-      sync_off <= 7'd25; sync_w <= 7'd8; in_delay <= 7'd25; out1_off <= 7'd0; out2_off <= 7'd0;
+      {tri_en1, tri_en2, comp1_en, comp2_en, pre1_en, pre2_en, lut1_en, lut2_en, adc_neg, dac1_neg, dac2_neg,
+       raw_in2} <= 12'd0;
+      sync_off <= 7'd25; sync_w <= 7'd8; in_delay <= 7'd25; out1_off <= 7'd0; out2_off <= 7'd0; in_off <= 14'sd0;
       for (k = 0; k < 5; k = k + 1) begin
         tpl_out[k] <= (k < 4) ? 16'h7fff : 16'h0000;
         tpl_in[k]  <= (k < 4) ? 16'h4000 : 16'h0000;
@@ -271,8 +300,8 @@ module h33_core (
       st2     <= st1 && !st1_we;
       if (wr && region == 4'h0) begin
         case (b_addr[7:2])
-          6'h01: {dac2_neg, dac1_neg, adc_neg, lut2_en, lut1_en, pre2_en, pre1_en, comp2_en, comp1_en, tri_en2, tri_en1,
-                  mode, soft_hold} <= b_wdata[13:0];
+          6'h01: {raw_in2, dac2_neg, dac1_neg, adc_neg, lut2_en, lut1_en, pre2_en, pre1_en, comp2_en, comp1_en,
+                  tri_en2, tri_en1, mode, soft_hold} <= b_wdata[14:0];
           6'h08: begin sync_off <= b_wdata[6:0]; sync_w <= b_wdata[14:8]; end
           6'h09: in_delay <= b_wdata[6:0];
           6'h0A: begin out1_off <= b_wdata[6:0]; out2_off <= b_wdata[14:8]; end
@@ -288,6 +317,7 @@ module h33_core (
           6'h1F: pre_leak <= b_wdata[4:0];
           6'h20: begin raw_arm <= b_wdata[0]; ring_freeze <= b_wdata[1]; raw_frames_m1 <= b_wdata[11:8]; end
           6'h22: cnt_clr <= b_wdata[0];
+          6'h24: in_off  <= b_wdata[13:0];
           default: ;
         endcase
       end
@@ -299,7 +329,7 @@ module h33_core (
         case (region)
           4'h0: case (b_addr[7:2])
                   6'h00: bus_rdata <= ID;
-                  6'h01: bus_rdata <= {18'd0, dac2_neg, dac1_neg, adc_neg, lut2_en, lut1_en, pre2_en, pre1_en,
+                  6'h01: bus_rdata <= {17'd0, raw_in2, dac2_neg, dac1_neg, adc_neg, lut2_en, lut1_en, pre2_en, pre1_en,
                                        comp2_en, comp1_en, tri_en2, tri_en1, mode, soft_hold};
                   6'h02: bus_rdata <= {28'd0, busy2, pll_locked, hold, hold_s};
                   6'h03: bus_rdata <= hold_cnt;
@@ -325,6 +355,7 @@ module h33_core (
                   6'h20: bus_rdata <= {20'd0, raw_frames_m1, 5'd0, raw_done, ring_freeze, raw_busy | raw_arm};
                   6'h21: bus_rdata <= ring_cnt;
                   6'h23: bus_rdata <= cap_cnt;
+                  6'h24: bus_rdata <= {{18{in_off[13]}}, in_off};
                   default: bus_rdata <= 32'd0;
                 endcase
           4'h2: bus_rdata <= (b_addr[6:2] < 5'd20) ? {16'd0, prep[b_addr[8:7]*20 + b_addr[6:2]]} : 32'd0;

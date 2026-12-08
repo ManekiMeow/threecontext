@@ -1,0 +1,89 @@
+Channel 1 sideband detection: leak = largest probability on an ideally dark event, dp = largest |p - p_th|
+over psi' and the 60 basis vectors in all 3 contexts; SNR = white-noise penalty against the pulse scheme.
+Nominal: ER 30 dB, full scale u = 0.262 rad (0.5 V into 50 Ohm, V_pi 3 V), arcsin table on, drive and detector 2nd-order 60 MHz, IM1 AC-coupled 50 kHz; side bias 0.3 rad
+
+Linearity, single bin from -FS to +FS (worst deviation from the line, % of FS):
+  pulse  table on  0.03 %   table off  1.19 %
+  side   table on  0.18 %   table off  0.86 %
+
+1. As calibrated (crosstalk, nonlinearity, AC coupling only)
+  case                                                          leak        dp     SNR
+  pulse: as calibrated                                      7.94e-08  2.57e-04   +0.0dB
+  pulse0: as calibrated                                     1.53e-06  8.56e-04  -10.3dB
+  side: as calibrated                                       2.68e-07  4.33e-04   -3.3dB
+
+2. IM1 bias drift after calibration (0.01 rad = 0.6 % of V_pi)
+  case                                                          leak        dp     SNR
+  pulse: bias moves 0.003 rad after calibration             4.42e-04  1.67e-02   +0.0dB
+  pulse0: bias moves 0.003 rad after calibration            1.42e-06  8.24e-04  -10.3dB
+  side: bias moves 0.003 rad after calibration              2.73e-07  4.36e-04   -3.3dB
+  pulse: bias moves 0.01 rad after calibration              4.52e-03  5.07e-02   +0.0dB
+  pulse0: bias moves 0.01 rad after calibration             2.23e-06  1.16e-03  -10.3dB
+  side: bias moves 0.01 rad after calibration               2.87e-07  4.44e-04   -3.3dB
+  pulse: bias moves 0.03 rad after calibration              2.88e-02  2.11e-01   +0.0dB
+  pulse0: bias moves 0.03 rad after calibration             9.91e-06  2.29e-03  -10.3dB
+  side: bias moves 0.03 rad after calibration               3.27e-07  4.68e-04   -3.3dB
+
+3. LO phase error after calibration
+  case                                                          leak        dp     SNR
+  pulse: LO phase off by 0.05 rad                           1.30e-04  9.24e-03   +0.0dB
+  pulse0: LO phase off by 0.05 rad                          1.58e-06  8.72e-04  -10.3dB
+  side: LO phase off by 0.05 rad                            2.65e-07  4.31e-04   -3.3dB
+  pulse: LO phase off by 0.1 rad                            5.22e-04  1.87e-02   +0.0dB
+  pulse0: LO phase off by 0.1 rad                           1.72e-06  8.89e-04  -10.3dB
+  side: LO phase off by 0.1 rad                             2.62e-07  4.29e-04   -3.3dB
+  pulse: LO phase off by 0.2 rad                            2.16e-03  3.86e-02   +0.0dB
+  pulse0: LO phase off by 0.2 rad                           2.35e-06  9.34e-04  -10.3dB
+  side: LO phase off by 0.2 rad                             2.56e-07  4.25e-04   -3.3dB
+
+4. Extinction ratio (LO phase 0.05 rad off after calibration)
+  case                                                          leak        dp     SNR
+  pulse: ER 15 dB, LO phase off by 0.05 rad                 4.17e-03  5.40e-02   +0.0dB
+  side: ER 15 dB, LO phase off by 0.05 rad                  4.65e-07  5.42e-04   -4.7dB
+  pulse: ER 20 dB, LO phase off by 0.05 rad                 1.31e-03  2.99e-02   +0.0dB
+  side: ER 20 dB, LO phase off by 0.05 rad                  3.15e-07  4.62e-04   -3.7dB
+  pulse: ER 30 dB, LO phase off by 0.05 rad                 1.30e-04  9.24e-03   +0.0dB
+  side: ER 30 dB, LO phase off by 0.05 rad                  2.65e-07  4.31e-04   -3.3dB
+  pulse: ER 40 dB, LO phase off by 0.05 rad                 1.33e-05  2.93e-03   +0.0dB
+  side: ER 40 dB, LO phase off by 0.05 rad                  2.61e-07  4.28e-04   -3.2dB
+
+5. Side scheme: choice of bias (carrier for the LO lock against signal)
+  case                                                          leak        dp     SNR
+  side: bias 0.10 rad, ER 20 dB, then +0.01, LO +0.05 rad   1.19e-07  3.02e-04   -6.0dB
+  side: bias 0.10 rad, ER 30 dB, then +0.01, LO +0.05 rad   9.26e-08  2.21e-04   -3.3dB
+  side: bias 0.20 rad, ER 20 dB, then +0.01, LO +0.05 rad   1.79e-07  3.70e-04   -4.0dB
+  side: bias 0.20 rad, ER 30 dB, then +0.01, LO +0.05 rad   1.28e-07  3.26e-04   -3.1dB
+  side: bias 0.30 rad, ER 20 dB, then +0.01, LO +0.05 rad   3.33e-07  4.72e-04   -3.7dB
+  side: bias 0.30 rad, ER 30 dB, then +0.01, LO +0.05 rad   2.83e-07  4.42e-04   -3.3dB
+  side: bias 0.50 rad, ER 20 dB, then +0.01, LO +0.05 rad   9.16e-07  7.26e-04   -4.2dB
+  side: bias 0.50 rad, ER 30 dB, then +0.01, LO +0.05 rad   8.63e-07  7.07e-04   -4.0dB
+  side: bias 0.79 rad, ER 20 dB, then +0.01, LO +0.05 rad   2.96e-06  1.24e-03   -6.0dB
+  side: bias 0.79 rad, ER 30 dB, then +0.01, LO +0.05 rad   2.90e-06  1.23e-03   -5.8dB
+
+   bias  carrier intensity  carrier/sideband phase (ER 20, 30 dB)  homodyne DC / FS signal
+   0.10     1.0 % of peak     +0.794, +0.308 rad                     0.38
+   0.20     3.9 % of peak     +0.479, +0.161 rad                     0.77
+   0.30     8.7 % of peak     +0.344, +0.112 rad                     1.18
+   0.50    23.0 % of peak     +0.236, +0.075 rad                     2.09
+   0.79    50.0 % of peak     +0.199, +0.063 rad                     3.82
+
+6. Analog bandwidth (drive and detector, each 2nd order)
+  case                                                          leak        dp     SNR
+  pulse: bandwidth 40 MHz                                   1.07e-07  2.92e-04   -0.1dB
+  side: bandwidth 40 MHz                                    1.84e-06  1.24e-03   -4.1dB
+  side, half-sample phase: bandwidth 40 MHz                 9.97e-07  7.77e-04   -3.6dB
+  pulse: bandwidth 60 MHz                                   7.94e-08  2.57e-04   +0.0dB
+  side: bandwidth 60 MHz                                    2.68e-07  4.33e-04   -3.3dB
+  side, half-sample phase: bandwidth 60 MHz                 1.11e-06  7.53e-04   -3.0dB
+  pulse: bandwidth 100 MHz                                  7.38e-08  2.28e-04   +0.5dB
+  side: bandwidth 100 MHz                                   6.45e-09  5.17e-05   -1.9dB
+  side, half-sample phase: bandwidth 100 MHz                5.38e-09  4.46e-05   -2.0dB
+
+7. Modulator chirp (common-mode phase)
+  case                                                          leak        dp     SNR
+  pulse: chirp 0.0, bias +0.01, LO +0.05 rad                3.27e-03  4.37e-02   +0.0dB
+  side: chirp 0.0, bias +0.01, LO +0.05 rad                 2.83e-07  4.42e-04   -3.3dB
+  pulse: chirp 0.1, bias +0.01, LO +0.05 rad                3.27e-03  4.37e-02   +0.0dB
+  side: chirp 0.1, bias +0.01, LO +0.05 rad                 3.09e-07  4.44e-04   -3.3dB
+  pulse: chirp 0.5, bias +0.01, LO +0.05 rad                3.31e-03  4.39e-02   +0.1dB
+  side: chirp 0.5, bias +0.01, LO +0.05 rad                 9.33e-07  7.76e-04   -3.3dB

@@ -52,6 +52,8 @@ module h33_axi_bridge (
   reg [2:0]  ack_sync;
   reg [10:0] tmo;
   reg [31:0] rhold;                 // clk domain, stable when ack_sync == req_tgl
+  reg [2:0]  req_sync;              // clk domain (declared here: ack_tgl is read in the aclk block below)
+  reg        ack_tgl, busy, lvl;    // clk domain
 
   assign awready = (state == S_IDLE);
   assign arready = (state == S_IDLE) && !awvalid;
@@ -113,8 +115,6 @@ module h33_axi_bridge (
   end
 
   // ---------------------------------------------------------------- clk domain
-  reg [2:0] req_sync;
-  reg       ack_tgl, busy, lvl;
   always @(posedge clk) begin
     if (rst) begin
       req_sync <= 3'd0; ack_tgl <= 1'b0; busy <= 1'b0; lvl <= 1'b0;

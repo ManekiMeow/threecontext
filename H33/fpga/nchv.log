@@ -1,0 +1,34 @@
+# h33_nchv.py on the Red Pitaya (build 6, ID 0x48330002), 8 Dec 2026: OUT1 -> IN1, OUT2 -> IN2 with 50 Ohm
+# terminations, LV inputs; ideal modulators and detector. Run 1: --xtalk; run 2: --xtalk; run 3: --xtalk
+# --xtalk-from nchv1.npz (the crosstalk calibration of run 1, reused). Raw results: out/nchv1-3.npz (not in git).
+
+== run 1: python3 h33_nchv.py --out nchv1.npz --xtalk
+H33: 33 events, 432 orthogonal pairs (edges of the exclusivity graph); NCHV bound 2, quantum 3
+IN1 offset -167.5 codes, in_delay 47, out_gain 0.5, a_shift 13, alpha 0.6084
+  as built, readout y  : S = 2.9909 (A 0.9993, B 0.9958, C 0.9958), D = 0.0124 (max order 0.0214; AA 0.0027, AB 0.0014, AC 0.0014, BB 0.0018, BC 0.0033, CC 0.0020), mean P(1|j,i=1) 0.032 %, max 0.59 %  ->  S - D = 2.9784
+  as built, readout in2: S = 2.9908 (A 0.9996, B 0.9959, C 0.9954), D = 0.0119 (max order 0.0204; AA 0.0019, AB 0.0014, AC 0.0013, BB 0.0019, BC 0.0033, CC 0.0021), mean P(1|j,i=1) 0.031 %, max 0.44 %  ->  S - D = 2.9789
+crosstalk OUT1 -> a: largest off-diagonal 0.0803, diagonal spread 0.0025; y -> IN2 bins: largest off-diagonal 0.0108, diagonal spread 0.0053
+  crosstalk-corrected, readout y  : S = 2.9999 (A 1.0000, B 1.0000, C 1.0000), D = 0.0003 (max order 0.0006; AA 0.0001, AB 0.0000, AC 0.0000, BB 0.0001, BC 0.0001, CC 0.0001), mean P(1|j,i=1) 0.001 %, max 0.01 %  ->  S - D = 2.9996
+  crosstalk-corrected, readout in2: S = 3.0000 (A 1.0000, B 1.0000, C 1.0000), D = 0.0002 (max order 0.0004; AA 0.0000, AB 0.0000, AC 0.0000, BB 0.0000, BC 0.0000, CC 0.0000), mean P(1|j,i=1) 0.001 %, max 0.01 %  ->  S - D = 2.9998
+raw results in nchv1.npz; the system is left held
+
+== run 2: python3 h33_nchv.py --out nchv2.npz --xtalk
+H33: 33 events, 432 orthogonal pairs (edges of the exclusivity graph); NCHV bound 2, quantum 3
+IN1 offset -170.3 codes, in_delay 47, out_gain 0.5, a_shift 13, alpha 0.6085
+  as built, readout y  : S = 2.9909 (A 0.9993, B 0.9958, C 0.9958), D = 0.0124 (max order 0.0213; AA 0.0026, AB 0.0014, AC 0.0013, BB 0.0018, BC 0.0033, CC 0.0020), mean P(1|j,i=1) 0.032 %, max 0.59 %  ->  S - D = 2.9785
+  as built, readout in2: S = 2.9908 (A 0.9996, B 0.9959, C 0.9954), D = 0.0119 (max order 0.0203; AA 0.0019, AB 0.0014, AC 0.0013, BB 0.0019, BC 0.0034, CC 0.0021), mean P(1|j,i=1) 0.031 %, max 0.41 %  ->  S - D = 2.9790
+crosstalk OUT1 -> a: largest off-diagonal 0.0804, diagonal spread 0.0029; y -> IN2 bins: largest off-diagonal 0.0104, diagonal spread 0.0043
+  crosstalk-corrected, readout y  : S = 2.9999 (A 1.0000, B 1.0000, C 1.0000), D = 0.0003 (max order 0.0006; AA 0.0000, AB 0.0000, AC 0.0000, BB 0.0001, BC 0.0001, CC 0.0001), mean P(1|j,i=1) 0.001 %, max 0.01 %  ->  S - D = 2.9996
+  crosstalk-corrected, readout in2: S = 3.0000 (A 1.0000, B 1.0000, C 1.0000), D = 0.0003 (max order 0.0004; AA 0.0001, AB 0.0000, AC 0.0000, BB 0.0000, BC 0.0001, CC 0.0000), mean P(1|j,i=1) 0.001 %, max 0.01 %  ->  S - D = 2.9997
+raw results in nchv2.npz; the system is left held
+
+== run 3: python3 h33_nchv.py --out nchv3.npz --xtalk --xtalk-from nchv1.npz
+H33: 33 events, 432 orthogonal pairs (edges of the exclusivity graph); NCHV bound 2, quantum 3
+IN1 offset -168.9 codes, in_delay 47, out_gain 0.5, a_shift 13, alpha 0.6086
+  as built, readout y  : S = 2.9909 (A 0.9993, B 0.9958, C 0.9958), D = 0.0124 (max order 0.0214; AA 0.0027, AB 0.0014, AC 0.0014, BB 0.0018, BC 0.0033, CC 0.0020), mean P(1|j,i=1) 0.032 %, max 0.59 %  ->  S - D = 2.9784
+  as built, readout in2: S = 2.9909 (A 0.9996, B 0.9960, C 0.9953), D = 0.0119 (max order 0.0203; AA 0.0019, AB 0.0014, AC 0.0013, BB 0.0019, BC 0.0034, CC 0.0021), mean P(1|j,i=1) 0.031 %, max 0.42 %  ->  S - D = 2.9790
+crosstalk matrices from nchv1.npz
+crosstalk OUT1 -> a: largest off-diagonal 0.0803, diagonal spread 0.0025; y -> IN2 bins: largest off-diagonal 0.0108, diagonal spread 0.0053
+  crosstalk-corrected, readout y  : S = 2.9999 (A 1.0000, B 1.0000, C 1.0000), D = 0.0003 (max order 0.0006; AA 0.0001, AB 0.0000, AC 0.0000, BB 0.0001, BC 0.0001, CC 0.0001), mean P(1|j,i=1) 0.001 %, max 0.01 %  ->  S - D = 2.9996
+  crosstalk-corrected, readout in2: S = 3.0000 (A 1.0000, B 1.0000, C 1.0000), D = 0.0002 (max order 0.0004; AA 0.0001, AB 0.0000, AC 0.0000, BB 0.0000, BC 0.0000, CC 0.0000), mean P(1|j,i=1) 0.001 %, max 0.01 %  ->  S - D = 2.9998
+raw results in nchv3.npz; the system is left held

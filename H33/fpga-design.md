@@ -368,6 +368,73 @@ n. It runs from −FS to +FS and back over a programmable number of frames.
 
 The **hold** (§2a) overrides every mode.
 
+## 3e. Option: channel 1 on a 25 MHz subcarrier (simulated 8 Dec, not decided)
+
+**Idea.**
+* **Drive.** IM1 is biased a little off null, by u = θ in field units (E ∝ sin u), so some carrier comes through.
+  Bin j carries one 25 MHz cycle of amplitude a_j: OUT1 plays a_j·sin(2πk/5), k = 0…4, so a 40 ns bin is exactly
+  one cycle.
+* **Lock.** The LO is locked to the carrier at the top of the fringe.
+* **Detection.** IN1 resolves the 25 MHz sideband in each bin with a zero-mean 5-tap matched filter.
+* **Linearity.** The sideband is 2 cos θ · J₁(m) ≈ cos θ · m (1 − m²/8), where m is the drive phase. It is
+  linear and signed for weak drive, whatever the carrier is.
+* **LO phase.** An LO phase error φ only scales every bin by cos φ ≈ 1 − φ²/2, which the normalization over
+  the bins removes.
+
+**What it buys.**
+* **The carrier no longer matters.** IM1's bias point and its drift, the leakage set by the extinction ratio,
+  and an LO phase error all reach the carrier or the slow baseline. The zero-mean taps reject both.
+  * The present pulse scheme is different: its matched filter has DC gain, so any slow offset in the measured
+    quadrature adds the same value to every bin. Such offsets are a bias drift, or the null leakage projected by
+    an LO phase error.
+* **Every bin has zero area.** OUT1 then needs no compensation pulses and no pre-emphasis, and an AC-coupled
+  homodyne detector is fine.
+* **The LO has a carrier to lock to.** The null-biased IM gives none.
+
+**Simulation** (`sideband_sim.py`, results in `sideband_sim.log`).
+* **Model.** Steady-state frames at 1 GS/s with:
+  * 2nd-order 60 MHz drive and detector bandwidths;
+  * IM1 AC-coupled at 50 kHz;
+  * an MZM with arm imbalance (ER) and chirp;
+  * a 14-bit DAC with the arcsin table.
+* **Calibration** is done as on the bench: an offset frame, the input taps, and a 20×20 crosstalk matrix.
+* **Test.** After calibration, the bias or the LO phase is moved. Then ψ′ and the 60 basis vectors are measured
+  at full scale.
+* **"Leak"** is the largest probability on an event that should be dark (compare 1/ER = 10⁻³ at 30 dB). SNR is
+  the white-noise penalty per bin against the pulse scheme.
+
+| after calibration | pulse (now) | pulse, zero-mean taps | subcarrier (θ = 0.3) |
+|---|---|---|---|
+| nothing changed | 8·10⁻⁸ | 2·10⁻⁶ | 3·10⁻⁷ |
+| IM1 bias moves 0.01 rad (0.6% of V_π) | 4.5·10⁻³ | 2·10⁻⁶ | 3·10⁻⁷ |
+| LO phase off by 0.1 rad (ER 30 dB) | 5·10⁻⁴ | 2·10⁻⁶ | 3·10⁻⁷ |
+| LO phase off by 0.05 rad, ER 20 dB | 1.3·10⁻³ | | 3·10⁻⁷ |
+| SNR per bin | 0 dB | −10 dB | −3.3 dB (−1.9 dB at 100 MHz) |
+
+**Results.**
+* **The subcarrier scheme stays below 10⁻⁶** for ER from 15 to 40 dB, bias drifts up to 0.03 rad, LO errors
+  up to 0.2 rad, and chirp up to 0.5.
+* **Bandwidth** sets the floor: 2·10⁻⁶ at 40 MHz, 6·10⁻⁹ at 100 MHz.
+* **Linearity.** Without a table, full scale is 0.86% compressed. The present arcsin table leaves 0.18%, because
+  the drive filter rounds the sine. A table fitted to the measured first harmonic would do better.
+
+**Choice of bias.**
+* **Lower limit.** Near null the carrier is mostly the imbalance leakage, which is in quadrature with the
+  sideband. The carrier-to-sideband phase is about δ(cot θ + tan θ), with δ = 10^(−ER/20).
+  * At θ = 0.1 and ER 20 dB that phase is 0.8 rad. The LO, locked to the carrier, then loses 3 dB of the signal.
+  * **θ ≈ 0.2–0.3 rad** suits ER ≥ 20 dB. The carrier is then 4–9% of the peak intensity, and the homodyne DC is
+    0.8–1.2× the full-scale signal, which needs headroom on a DC-coupled detector.
+* **Upper limit.** Larger θ costs SNR (cos θ) and raises the even-order leakage, to 3·10⁻⁶ at quadrature.
+
+**Costs and open points.**
+* **SNR.** About 3 dB less, because a sine cycle has 5/8 of the 4-sample pulse's energy at the same peak.
+* **LO lock.** The top of the fringe has no slope, so the lock needs a dither, or a lock to the maximum of the
+  demodulated sideband.
+* **Channel 2 is unchanged.** It uses direct detection at the SNSPD, so IM2's extinction ratio still sets its
+  dark-bin floor.
+* **No FPGA change is needed.** `TPL_OUT` and `TPL_IN` are signed registers, and the arcsin table works sample
+  by sample. A loopback trial is possible on the present image.
+
 ## 4. Python interface
 
 Python on the Red Pitaya's ARM processor writes FPGA registers and block RAM through `/dev/mem`. Optionally, a

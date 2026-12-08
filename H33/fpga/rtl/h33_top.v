@@ -1,6 +1,6 @@
 // Top level for the Red Pitaya STEMlab 125-14 Gen 1 (Zynq 7010), H33 experiment.
 // Pin names follow H33/fpga/build/h33.xdc (taken from Red Pitaya's sdc/red_pitaya.xdc).
-//   IN1  = ADC channel A,  OUT1 = DAC channel A,  OUT2 = DAC channel B,  IN2 unused.
+//   IN1  = ADC channel A,  OUT1 = DAC channel A,  OUT2 = DAC channel B,  IN2 = ADC channel B (raw capture only).
 //   DIO1_P (E1, exp_p_io[1]) = hold input,  DIO0_P (E1, exp_p_io[0]) = 1 MHz sync output.
 // Clocking as in Red Pitaya's design: the ADC clock pins (125 MHz, here from the external PLL) feed a PLLE2 that
 // makes the logic clock (125 MHz) and the DAC clocks (125 MHz, 250 MHz, 250 MHz -45 deg). Register access runs on
@@ -77,7 +77,7 @@ module h33_top (
   );
 
   // ------------------------------------------------------------------ clocks
-  wire adc_clk_in, clk_fb, pll_clk, pll_dac_1x, pll_dac_2x, pll_dac_2p, pll_locked;
+  wire adc_clk_in, clk_fb, clk_fb_buf, pll_clk, pll_dac_1x, pll_dac_2x, pll_dac_2p, pll_locked;
   wire clk, dac_clk_1x, dac_clk_2x, dac_clk_2p;
   IBUFDS i_clk (.I(adc_clk_i[1]), .IB(adc_clk_i[0]), .O(adc_clk_in));
   PLLE2_ADV #(
@@ -90,11 +90,15 @@ module h33_top (
     .CLKOUT4_DIVIDE(4), .CLKOUT5_DIVIDE(4),
     .CLKIN1_PERIOD(8.0), .REF_JITTER1(0.010)
   ) pll (
-    .CLKFBOUT(clk_fb), .CLKFBIN(clk_fb), .CLKIN1(adc_clk_in), .CLKIN2(1'b0), .CLKINSEL(1'b1),
+    .CLKFBOUT(clk_fb), .CLKFBIN(clk_fb_buf), .CLKIN1(adc_clk_in), .CLKIN2(1'b0), .CLKINSEL(1'b1),
     .CLKOUT0(pll_clk), .CLKOUT1(pll_dac_1x), .CLKOUT2(pll_dac_2x), .CLKOUT3(pll_dac_2p), .CLKOUT4(), .CLKOUT5(),
     .DADDR(7'h0), .DCLK(1'b0), .DEN(1'b0), .DI(16'h0), .DO(), .DRDY(), .DWE(1'b0),
     .LOCKED(pll_locked), .PWRDWN(1'b0), .RST(!frstn0)
   );
+  // Feedback through a BUFG, so that ZHOLD compensates the clock tree: the logic clock at the ADC input registers
+  // is then aligned with the ADC clock pins, and the ADC data (valid from ~3.4 ns after the edge) are sampled
+  // mid-eye. (Direct feedback left the clock ~4-6 ns late, on top of the data transition.)
+  BUFG bufg_fb     (.I(clk_fb),     .O(clk_fb_buf));
   BUFG bufg_clk    (.I(pll_clk),    .O(clk));
   BUFG bufg_dac_1x (.I(pll_dac_1x), .O(dac_clk_1x));
   BUFG bufg_dac_2x (.I(pll_dac_2x), .O(dac_clk_2x));
@@ -117,10 +121,11 @@ module h33_top (
   reg dac_rst;
   always @(posedge dac_clk_1x) dac_rst <= rst;
 
-  // ------------------------------------------------------------------ ADC (IN1), as in Red Pitaya's top
-  reg  [13:0] adc_raw;
-  always @(posedge clk) adc_raw <= adc_dat_a_i[15:2];
-  wire signed [13:0] adc_in = {adc_raw[13], ~adc_raw[12:0]};
+  // ------------------------------------------------------------------ ADC (IN1, IN2), as in Red Pitaya's top
+  reg  [13:0] adc_raw, adc_raw_b;
+  always @(posedge clk) begin adc_raw <= adc_dat_a_i[15:2]; adc_raw_b <= adc_dat_b_i[15:2]; end
+  wire signed [13:0] adc_in  = {adc_raw[13], ~adc_raw[12:0]};
+  wire signed [13:0] adc_in2 = {adc_raw_b[13], ~adc_raw_b[12:0]};
   ODDR i_adc_clk_p (.Q(adc_clk_o[0]), .D1(1'b1), .D2(1'b0), .C(clk), .CE(1'b1), .R(1'b0), .S(1'b0));
   ODDR i_adc_clk_n (.Q(adc_clk_o[1]), .D1(1'b0), .D2(1'b1), .C(clk), .CE(1'b1), .R(1'b0), .S(1'b0));
   assign adc_cdcs_o = 1'b1;
@@ -141,7 +146,7 @@ module h33_top (
     .clk(clk), .rst(rst), .c_req(c_req), .c_we(c_we), .c_addr(c_addr), .c_wdata(c_wdata),
     .c_rdata(c_rdata), .c_ack(c_ack));
   h33_core u_core (
-    .clk(clk), .rst(rst), .adc_in(adc_in), .hold_pin(dio1_p_i), .pll_locked(pll_locked),
+    .clk(clk), .rst(rst), .adc_in(adc_in), .adc_in2(adc_in2), .hold_pin(dio1_p_i), .pll_locked(pll_locked),
     .dac1(dac1), .dac2(dac2), .sync_o(sync), .hold_o(hold), .frame_o(frame_t),
     .bus_req(c_req), .bus_we(c_we), .bus_addr(c_addr), .bus_wdata(c_wdata), .bus_rdata(c_rdata), .bus_ack(c_ack));
   always @(posedge clk) dio0_p_o <= sync;
