@@ -1979,6 +1979,19 @@ Thus any realization respecting the p = 97 forbidden positions would have to del
 edges in **each** block. In particular it cannot preserve the stated affine action transitively
 on the allowed entries of each block, since a unitary has at least one nonzero entry.
 
+**Remark (the phase method is exhausted on the zoo).** The proof of Proposition 5.22 needs neither S = −S nor a
+single block. Let U_kl = B_k^*B_l have its nonzero entries exactly at (i, i+s), s ∈ S_kl, and let D_kl(s) be the
+product over i of their phases. Expand U_kl U_lm = U_km (with U_kk = I) entry by entry and multiply over i, as in the
+proof. A zero entry at offset t with exactly two paths s, s′ gives D_kl(s)D_lm(t−s) = −D_kl(s′)D_lm(t−s′). A
+nonzero entry with exactly one path gives D_km(t) = D_kl(s)D_lm(t−s). These form a linear system over ℝ/ℤ in the
+arguments of the D's. It is solvable iff no integer combination of the relations cancels every variable while using
+the two-path relations an odd number of times. `python ks/cocycle_phase.py ks/cayley4_candidate_*.json` decides this
+by unimodular row reduction (log `ks/cocycle_phase.log`). It reproduces the p = 97 obstruction with a three-relation
+certificate, and p = 97 is the only stored candidate for which the system is non-empty. In the other 19, every entry
+of every product U_kl U_lm that has a path has at least four (p = 191, e = 5), and elsewhere at least six. So there are
+no two-term cancellations and no forced single products, and no argument from short cancellations can exclude these
+supports. Excluding them would need bounds on the magnitudes, not phase parity.
+
 **Proposition 5.23 (parity needs at least nine bases after toggling the cover).** Fix four disjoint
 covering bases. Let L be an odd family of M bases in their union such that every ray occurs in an odd
 number m(r) of members of L. Then M ≥ 9. This formulation also covers a parity proof that uses only
