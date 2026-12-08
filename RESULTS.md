@@ -42,10 +42,10 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1 and §3 b
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
 | (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.15). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.7):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.8, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.10). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.14). Attempts to build a KS set on H33 in d = 20 all fail, and the structure behind this (four 5-dimensional class blocks, a duality W, a 10000-ray orbit of GHZ states) is in Section 5.11. **Symmetric families (Section 5.12, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.12–5.13):**
 * e = 2 and e = 3 give no example for any p (Theorem 5.16, Corollary 5.18).
-* e = 4 gives exactly ten skeletons passing every necessary condition we have (Theorem 5.19; p = 97 to 457, 388 to 1828 rays).
+* e = 4 gives exactly ten skeletons passing the conditions of §5.13 (Theorem 5.19; p = 97 to 457, 388 to 1828 rays).
 * e = 5 gives 19 and e = 6 at least 111.
 
-Whether these conditions (K4-free, ϑ = 3 at every ray, ϑ(G) = 4, the flat spectral signature) are sufficient is exactly the open realizability question. No realization was found numerically, but the searches are only weak evidence (Section 5.14). Flat realizations are excluded for p = 97 by a counting proof (Proposition 5.20). **KS-uncolourable skeletons without a realization exist** (Section 5.14, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.15. **Proposition 5.21 (§5.15)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.16), so it does not exclude that candidate either. The path forward is in Sections 5.8 and 5.14. |
+These conditions do not suffice for exact-support realizability: Proposition 5.22 excludes the p = 97 pattern for arbitrary complex overlaps. No realization was found numerically, but the searches are only weak evidence (Section 5.14). Flat realizations are excluded for p = 97 by a counting proof (Proposition 5.20). **KS-uncolourable skeletons without a realization exist** (Section 5.14, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.15. **Proposition 5.21 (§5.15)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.16), so it does not exclude that candidate either. Section 5.17 gives the parity construction target and the local colouring criterion (Proposition 5.23, Corollary 5.24 and Proposition 5.25). |
 
 ---
 
@@ -1016,10 +1016,10 @@ the three ‖·w‖². By AM–GM the smallest of the three products is at most 
 | Pauli eigenbases (Lagrangians) | impossible (Thm 13) | impossible (Thm 13) |
 | orthogonality graph | may be regular or vertex-transitive; never strongly regular (Thm 16) | never strongly regular, vertex-transitive (Thm 17) or doubly Hoffman-tight regular (Prop. 18) |
 
-Parity proofs are not excluded once internal bases are counted. With disjoint covering bases, each ray lies in
+Parity proofs are not excluded once internal bases are counted. For a parity proof using all four disjoint covering bases, each ray lies in
 1 + m(r) bases, where m(r) counts internal bases. A parity proof therefore needs every m(r) odd and an odd number M of
 internal bases. Double counting, Σ_r (1 + m(r)) = d(4 + M), then forces d even. Every ray lies in an internal basis, so
-M ≥ 4, i.e. M ≥ 5.
+M ≥ 4, i.e. M ≥ 5 by counting. Proposition 5.23 improves this to M ≥ 9.
 
 ### 5.8 Path forward
 
@@ -1490,9 +1490,7 @@ up to basis permutations and multipliers:
   with t common neighbours in some basis needs t ≥ √h. At p = 97, 137 and 157 this holds only just: t unit phases
   must sum to modulus √h, just below t.
 
-Taken together, these graphs pass every necessary condition in this file, local and global. Either some of these
-graphs are realizable (they would be the first four-context KS sets, the smallest in d = 97), or there is an
-obstruction we have not yet found, and then those conditions do not characterise four-context KS sets. The near-tightness
+These graphs pass the local and global tests used in this scan. Proposition 5.22 later excludes the exact p = 97 support. The near-tightness
 of the flat bound suggests looking first at flat realizations: complex weighing matrices W(p, h) with cyclotomic
 support.
 
@@ -1588,8 +1586,7 @@ up to multiplying by a generator:
     are circulant blocks, 0 is a fixed point, and it was checked against the dense SDP. At p = 37 and 41 this agrees
     with the SAT verdicts.
 
-**Theorem 5.19 (computer-assisted). F(p, 4) has exactly ten skeletons, up to isomorphism, that pass every necessary
-condition we have:** p = 97, 137, 157, 173, 193 (two), 281, 337, 353 and 457. The exact conditions are decided
+**Theorem 5.19 (computer-assisted). F(p, 4) has exactly ten skeletons, up to isomorphism, that pass the combinatorial and theta tests of this census:** p = 97, 137, 157, 173, 193 (two), 281, 337, 353 and 457. The exact conditions are decided
 exactly; ϑ = 3 is a numerical SDP value. The all-H₄ members are the most symmetric possible: all four bases are
 equivalent under graph automorphisms.
 
@@ -1611,8 +1608,7 @@ permutations together with multiplying by a generator.
     hundreds of thousands. Where only unions can meet (DEG): p = 19 is UNSAT in the SAT run; p = 31, 37 and 43
     are undecided.
 * So the multiplier families are empty for e ≤ 3, give ten skeletons for e = 4, and grow with e. All of these pass
-  every necessary condition of §1, §3 and §5. Whether those conditions are sufficient is the open realizability question
-  (§5.14).
+  the earlier screens used for the census. Proposition 5.22 shows that these conditions are insufficient for exact-support realizability.
 
 **Realizability: calibration first** (`ks/realize_search.py`).
 * The control is four bases of (ℂ²)⁶, basis k a Hadamard on a set Q_k of qubits with |Q_k Δ Q_l| = 4. It has
@@ -1675,8 +1671,7 @@ Flat realizations remain possible only for:
 
 `ks/flat_obstruction.py` checks this count for every u, every orthogonal pair x, x′ ∈ N(u) and every third basis; at
 u = (0, 0) alone there are 12 contradictions. The same count gives no contradiction at p = 137, where the phase bound is ±34° and cos 68° is too small; for p ≥ 157 the bound
-gives no information. Flatness was the natural guess from the spectrum (Proposition 5.13). **A realization of the
-p = 97 member would therefore have to be non-flat, and the general search finds none.**
+gives no information. Flatness was the natural guess from the spectrum (Proposition 5.13). Proposition 5.22 subsequently excludes non-flat realizations of the exact p = 97 support as well.
 
 **The rank-constrained hierarchy** (references/, `ks/rankhier.py`). Level 2 with PPT is implemented in the complex
 case: Eq. (40) of the paper with SEP relaxed to PPT, reduced by the U(k) symmetry of Eq. (25). The variables are
@@ -1715,7 +1710,7 @@ index permutations of one matrix, solved with SCS.
   certificates, but not a practical one here.
 
 **Next steps.**
-1. Decide the p = 97 member in general, or find a non-flat realization. The flat case is closed.
+1. For p = 97, decide whether any strict subpattern can be realized. Proposition 5.22 excludes its exact support.
 2. Extend Proposition 5.20 to p = 137, perhaps by combining several rays u, and to the all-H₄ members.
 3. e = 5, 6: run the scan up to p₀(e) = 31126 and 105841 (vectorised K4 test, feasible on a cluster).
 
@@ -1740,7 +1735,7 @@ Two questions prompted this section:
 The known KS sets use uneven overlaps (unequal event probabilities), so flatness was never required. Proposition 5.13
 made it the natural first guess, nothing more.
 
-**Status: the realizability of every zoo member is open.** For skeletons that pass the local test, the only
+**Status before the phase obstruction of §5.17.** Proposition 5.22 now rules out the exact p = 97 support. For skeletons that pass the local test, the only
 rigorous exclusions are:
 * flat realizations (Proposition 5.20 and t < √h);
 * d ≤ 18 (Corollary 1.5; 17 by Corollary 1.3 when this section was written). At d = 19 every local graph has
@@ -1793,7 +1788,7 @@ satisfies (K4), (DEG), (C2), (C4) and (TRI), and has ϑ < 3 at some basis:
 * The symmetric optimum (moduli 1/24, edge entries 1/360) satisfies the extra convex cuts from Lemma 1.1
   (probabilities ≤ 1/9) and Lemma 5.9 (|⟨c|c′⟩| ≤ 1/3).
 
-A proof for a zoo member must combine several neighbourhoods.
+The pair-block phase argument of §5.17 bypasses the local theta face at p = 97.
 
 **Small d.** By Corollary 1.3 (now Corollary 1.5, d ≤ 18), a skeleton with d ≤ 17 that passes the local test would be
 locally consistent yet unrealizable. There is none among small Cayley skeletons. Already the combinatorial encoding (K4, DEG, C2, C4, TRI,
@@ -1909,11 +1904,11 @@ below 2d − c_kl, even when every local test passes.
 * It is a single SDP. For the multiplier skeletons it reduces to five or six 4 × 4 blocks, by the Z_p ⋊ H_e
   symmetry of the analytic centre.
 * All 20 multiplier candidates of §5.12–5.13 (e = 4 and 5, p = 97 to 941) attain the generic largest rank 4d − 3
-  (`ks/projector_rank.py`, log `ks/projector_rank.log`). They pass the test, and their realizability stays open.
+  (`ks/projector_rank.py`, log `ks/projector_rank.log`). They pass the rank test, including the p = 97 exact support excluded by Proposition 5.22.
 
 ### 5.16 Coupling several neighbourhoods: a moment relaxation, and remarks on a general proof
 
-§5.14 ended with the remark that a proof for a zoo member must combine several neighbourhoods. This section does
+The numerical work in §5.14 suggested combining several neighbourhoods. This section does
 that with a convex relaxation. **It does not exclude the p = 97 candidate.**
 
 **The relaxation.** Take the vectors v_x = |x⟩ for all rays, and u_(w;x) = P_x|w⟩ for w in one fixed basis and x a
@@ -1938,7 +1933,7 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
   |⟨x|y⟩| ≤ 1/3.
 
 **Remarks on a general proof that Route A is impossible.** None was found. Three observations:
-1. *Any such proof must beat the zoo.* The 20 multiplier candidates pass every test we have: the combinatorial
+1. *Any such proof must beat the zoo.* The 20 multiplier candidates pass the earlier tests: the combinatorial
    conditions, the local ϑ tests, the global rank test (Proposition 5.21) and, for p = 97, the coupled relaxation
    above. Every one of these tests is convex or combinatorial. A general proof therefore needs information that
    convex relaxations of low order do not see, such as rank or algebraic identities (Proposition 5.20 is of that
@@ -1952,6 +1947,121 @@ neighbour of w. Their Gram matrix M is positive semidefinite.
    of the other bases. That is at least 4d(d + 7) real equations on fewer than 3d² real parameters (three
    unitaries). A solution would have to be non-generic. Sparse unitary structures of this kind do exist (tensor
    products, group-covariant bases), so this is not an obstruction by itself.
+
+### 5.17 Analytic obstructions and a construction target
+
+**Proposition 5.22 (an odd cycle of two-term cancellations).** Let U be a complex unitary with rows
+and columns indexed by an odd cyclic group of order p. Suppose its *actual* nonzero positions are
+exactly (i,i+s), s ∈ S, where S = −S. For each t ≠ 0 for which S ∩ (t+S) = {a,b}, join
+the antipodal classes [a] = {a,−a} and [b]. The resulting graph must be bipartite.
+
+*Proof.* Let z(i,s) be the unit phase of U at (i,i+s), and D_s its product over i.
+Orthogonality of rows i and i+t has exactly two nonzero terms. Their phases are opposite, so
+
+    z(i,a) conjugate(z(i+t,a−t)) = −z(i,b) conjugate(z(i+t,b−t)).
+
+The involution x ↦ t−x preserves the two-element intersection and has at most one fixed point
+since p is odd. It therefore interchanges a and b. Multiply the identity over all i. The minus
+sign survives because p is odd, and translation permutes the factors. Substituting a−t = −b and
+b−t = −a gives D_a D_{−a} = −D_b D_{−b}. These are nonzero phases indexed by antipodal classes.
+They must alternate on every walk, which rules out an odd cycle. U itself was never assumed
+translation invariant, real, flat, or drawn from a prescribed phase alphabet. ∎
+
+**Application to the p = 97 multiplier candidate.** For its 01 block, row separations 1, 35, 36
+give intersections {36,62}, {36,96}, {1,35} in ℤ₉₇, respectively. Their class pairs are
+[36]–[35], [36]–[1], [1]–[35]. This triangle contradicts Proposition 5.22. Even two of the
+proposed bases cannot have the specified transition support. The finite check
+`python ks/phase_cycle.py ks/cayley4_candidate_*.json` finds a triangle in each of this candidate's
+six pair blocks. Of the 20 stored patterns, two have no symmetric blocks to which this screen
+applies, and the other 17 give no further odd-cycle witness. If a realization is allowed to delete
+edges of the mask, a two-term identity can become 0 = 0 and the phase proof no longer applies.
+Thus any realization respecting the p = 97 forbidden positions would have to delete additional
+edges in **each** block. In particular it cannot preserve the stated affine action transitively
+on the allowed entries of each block, since a unitary has at least one nonzero entry.
+
+**Proposition 5.23 (parity needs at least nine bases after toggling the cover).** Fix four disjoint
+covering bases. Let L be an odd family of M bases in their union such that every ray occurs in an odd
+number m(r) of members of L. Then M ≥ 9. This formulation also covers a parity proof that uses only
+some covering bases: take the symmetric difference of its odd family of even-incidence bases with
+the four covering bases. For a parity proof including all four covers, M counts exactly the selected
+internal bases. The restriction below applies to parity proofs; general KS uncolourability has no
+such incidence hypothesis.
+
+*Proof.* Write P_r for the rank-one ray projectors. Summing the resolutions of the identity over L
+and subtracting the four cover resolutions gives
+
+    Σ_r ((m(r)−1)/2) P_r = ((M−4)/2) I.
+
+The left side is positive, so M ≥ 5. Every coefficient is a nonnegative integer bounded by the
+scalar on the right. For M = 5 this forces all coefficients to vanish, a contradiction. For M = 7
+the only positive coefficient is 1. Its rays occur in three members of L and their projectors sum
+to (3/2)I. Nonorthogonal rays have disjoint membership sets, since rays in a common basis are
+orthogonal. Three disjoint triples cannot fit in seven labels, so these rays have a triangle-free
+non-orthogonality graph. Their Gram matrix G satisfies G² = (3/2)G. On any nonzero off-diagonal
+entry, triangle-freeness gives (G²)_ij = 2G_ij from the two diagonal terms alone. Without any such
+entry G is the identity, also impossible. ∎
+
+**Corollary 5.24 (normal form for the nine-label parity construction).** If M = 9, every ray has
+membership size one or three. The singleton rays in the four covers span four subspaces with
+projections R_i whose sum is (3/2)I. Up to a unitary these subspaces split into d/2 orthogonal
+two-dimensional blocks. On each block three R_i select trine lines (pairwise overlap modulus 1/2)
+and the fourth vanishes. The individual rays can mix blocks inside their subspaces.
+
+*Proof.* A positive coefficient in Proposition 5.23's identity is now 1 or 2. A weight-two ray
+occurs five times. Any triangle through it in the positive-weight support would require at
+least 5+3+3 disjoint labels. On an edge ij through it, taking the ij matrix element of the
+identity gives (5/2)⟨i|j⟩ = (weight_i+weight_j)⟨i|j⟩, impossible by integrality. An isolated
+weight-two ray instead gives 5/2 = 2 on its diagonal. Thus only the triple rays carry weight;
+their projectors sum to (5/2)I. Subtracting from 4I gives the singleton identity.
+
+For the block description, take T from the external direct sum of the four singleton subspaces
+to the ambient space, summing their inclusions. Then TT* = (3/2)I, N = ker T has dimension d/2,
+and P_N = I − (2/3)T*T. Its compression to each summand is I/3. Hence J_i, defined by √3 P_N
+on summand i, is an isometry into N, and Σ_i J_i J_i* = 3I_N. The four complementary projections
+I_N − J_i J_i* sum to I_N, so their ranges are mutually orthogonal and split N. For each unit
+basis vector in the kth complementary range there are copies in exactly the three ranges
+J_i with i ≠ k. Their preimages, mapped by T, have diagonal Gram entries 1 and off-diagonal
+entries −1/2 by the formula for P_N. They span a trine plane. Distinct basis vectors give
+orthogonal planes, proving the assertion. ∎
+
+**Concrete construction problem.** In dimension six the normal form has only three trine planes.
+The counts of planes omitting each row, up to permutation, are (3,0,0,0), (2,1,0,0), or (1,1,1,0).
+In a row omitted from t planes, choose 3−t orthonormal singleton rays in its prescribed range and
+3+t orthonormal triple rays in its orthogonal complement. Give each singleton one label and each
+triple three distinct labels out of nine. Require that rays sharing a label be mutually orthogonal,
+with disjoint rays across the four covering bases. These conditions suffice: there are 9 singleton
+and 15 triple rays, so the nine orthogonal label classes have 54 incidences in total. Each has
+size at most six and therefore each is a basis. Counting ones on the nine labelled bases gives an
+odd number, whereas the four selected cover rays contribute four odd multiplicities with even sum.
+A solution of *any one* of these fixed-subspace problems would settle existence. Their exclusion
+would close only this dimension and this parity construction.
+
+**Proposition 5.25 (a local gluing criterion, including internal bases).** Fix w in one covering
+basis. Name the other three X,Y,Z. For every y ∈ Y nonorthogonal to w, consider the two sets of
+common neighbours of w,y in X and Z. If every cross pair between these two sets is nonorthogonal
+for every such y, there is a KS colouring choosing w. In particular a pair of covering bases with
+no cross orthogonalities rules out a KS set in every dimension.
+
+*Proof.* In state w the marginal probabilities on X,Y,Z each sum to one. The two-context
+transport argument of §5.4 gives couplings on X–Y and Y–Z, supported on nonorthogonal pairs:
+for any subset of one basis, its weight is at most the weight of its neighbours in the other,
+by Bessel's inequality. Sample y with its Born probability and sample x and z from the two
+conditional distributions given y. The hypothesis gives x nonorthogonal to z, so (w,x,y,z)
+is a K4 with the Born marginals of w. Lemma 5.6 makes it a colouring almost surely, including
+every internal basis. If a whole pair has no cross zeros, use it for X,Z. ∎
+
+For a general impossibility proof the promising extension is to allow a *coupled* choice of x,z
+at each y. For fixed two pair transports this is again a weighted Hall problem between their
+conditional distributions on the allowed X–Z edges. Allowing the two transports to vary gives
+exactly the rooted triple-coupling problem of §5.4 by disintegration. A proof that some root of
+every configuration admits such transports would settle nonexistence. Pairwise Hall inequalities
+alone do not give that result: a GHZ neighbourhood admits both pair transports and has no triangle.
+This identifies where a four-basis identity would have to enter. The perfect-graph special case
+gives another screen: if the *orthogonality* graph of one rooted neighbourhood is perfect,
+its stable-set polytope is described by nonnegativity and clique inequalities, which the Born
+weights satisfy by Bessel. Each part has mass one, so a stable-set decomposition chooses one ray
+per part almost surely. Thus every root of a KS example must have an imperfect neighbourhood.
+
 
 ## Files
 
