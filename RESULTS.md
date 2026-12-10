@@ -2460,6 +2460,74 @@ Collected from the sections above, with pointers to the tools.
     basis are sums of coordinate subspaces of others). Generic entries realize such a lattice, and KS-colourability is
     then a SAT question. Only lattice elements meeting at least three covers matter (Lemma 5.5).
 
+### 5.21 A general proof: thresholds, an exact identity, and what a proof must use
+
+**Status: no proof that four-context KS sets do not exist was found.** This section records the attempt. Every
+statement below is proved in a few lines here or checked by `ks/thresholds.py`; none of them excludes Route A or B.
+
+**(a) Four is the only undecided number of bases.** Call m orthonormal bases of C^d *clique-free* if no transversal
+is pairwise non-orthogonal. For m = 4 this is Route A.
+* m ≤ 3: never, by Σ⟨a|b⟩⟨b|c⟩⟨c|a⟩ = d.
+* m = 5: **yes**, in R^8. Take the five contexts of Mermin's pentagram with X and Z (four product bases and the joint
+  eigenbasis of XXX, XZZ, ZXZ, ZZX). Two rays of different contexts are non-orthogonal iff they agree on
+  the shared observable, so a clique would be a noncontextual assignment. Checked: 0 cliques; any four of the five
+  bases have 64.
+* m = 6: **yes**, in d = 4 (the three rows and three columns of the Peres–Mermin square). Any five of them have a clique.
+* Consequence: a proof of Route A must fail for five bases. It cannot rest on completeness identities, on counting, or
+  on any argument that reads the same for every m.
+* Three complete bases and one more ray can be clique-free: the three completed H33 contexts and ψ (d = 20, 61 rays;
+  checked, with real vectors). So the count "K4-free ⇒ at most 3d rays" is false, and a proof must use that the
+  fourth set is a complete basis.
+
+**(b) Route A as a case of Erdős's problem.** Let α(d,t) be the largest number of pairwise non-parallel vectors in
+R^d such that any t+1 of them contain an orthogonal pair. Then α(d,t) ≥ td, α(d,2) = 2d (Rosenfeld), and
+α(4,5) ≥ 24 (Füredi–Stanley; these are the six bases of the square). The union of four clique-free bases would give
+α(d,3) ≥ 4d. The examples in (a) give **α(8,4) ≥ 40 > 32** and **α(20,3) ≥ 61 > 60**, both with real vectors. A short
+literature search found only the cases t = 5 and large t (Alon–Szegedy) stated; whether the two values above are
+known was not settled. Balla, Letzter and Sudakov (arXiv:1905.01539, Theorem 8) bound the dimension of K_{t+1}-free
+sets from below by a power of n; as far as I read it this allows 4d vectors for t = 3, so it does not decide Route A.
+
+**(c) An exact identity for the K4 amplitude.** For any four orthonormal bases write
+C(a,b,c,d) = ⟨a|b⟩⟨b|c⟩⟨c|d⟩⟨d|a⟩, K = ΣC over transversals with a ~ c and b ~ d (only K4s contribute), and
+Sq = ΣC over transversals with a ⊥ c and b ⊥ d (induced four-cycles). Then
+
+    K = d + Sq.
+
+*Proof.* ΣC over all transversals is tr 1 = d. The part with a ⊥ c vanishes after summing over b and d, because
+Σ_b⟨a|b⟩⟨b|c⟩ = ⟨a|c⟩ = 0. The same holds for b ⊥ d. Inclusion–exclusion gives the claim. ∎
+* Edge form: for a ∈ B₁ and b ∈ B₂, Σ_{c~b, d~a}⟨a|c⟩⟨c|d⟩⟨d|b⟩ = ⟨a|b⟩ + ⟨a|Q₃ᵇQ₄ᵃ|b⟩, where Q_kˣ projects onto the
+  rays of B_k orthogonal to x. The left side runs over the K4s through a and b.
+* In a clique-free configuration Sq = −d for each of the three cyclic orders of the bases, and
+  ⟨a|Q₃ᵇQ₄ᵃ|b⟩ = −⟨a|b⟩ for every non-orthogonal pair. Cauchy–Schwarz then gives |⟨a|b⟩| ≤ ‖Q₃ᵇa‖·‖Q₄ᵃb‖; Lemma 5.9
+  (|⟨a|b⟩| ≤ 1/3) is the sharp bound for a single pair.
+* A K4 exists whenever the induced four-cycles of one cyclic order have Σ|C| < d.
+* Checked on sub-families of the pentagram and the square (K = 4 = 8 + Sq, K = 2 = 4 + Sq).
+* Remark on why no linear identity does more: a sum over transversals is fixed by completeness only if every ray enters once
+  as a ket and once as a bra. Such sums are products over disjoint cycles, and K4 has odd degrees.
+
+**(d) Both routes as exclusion problems.**
+* A K4 (x₁,…,x₄) is blocked by an internal basis iff there are projections E_k, diagonal in B_k, with ΣE_k = 1 and
+  E_k x_k = 0. Its Gram matrix is then a sum of four PSD matrices, the k-th with zero k-th row and column, and
+  P_{x₁} + P_{x₂} + P_{x₃} + P_{x₄} ≤ 3. A transversal with an orthogonal pair satisfies the same bound. So in a
+  four-context KS set Σ_k max_{x∈B_k}⟨x|ρ|x⟩ ≤ 3 for every state ρ.
+* Certificate for a colouring: a K4 T is a KS colouring if some Hermitian H has tr H > Σ_{x∈V∖T} max(0, ⟨x|H|x⟩).
+  For four mutually unbiased bases H = Σ_k P_{x_k} − c with 3/d ≤ c < 4/d works.
+* Route A says that every triangle of three covers is excluded by a coarse-graining of the fourth: in the coordinates
+  of B₄ the three vectors have no common nonzero coordinate.
+
+**(e) The parity mechanism is not available for four contexts.** A linear system over Z₂ with at most four equations
+has an operator solution (commuting ±1 observables within each equation) only if it has a classical one.
+*Proof for the main case.* Let every variable lie in two equations: UXY = c₁, UZW = c₂, XZV = c₃, YWV = c₄.
+Eliminating U and V gives XY = c₁c₂ZW and XZ = c₃c₄YW, hence ZY = cYZ with c = c₁c₂c₃c₄. If c = −1, then
+W = c₁c₂ZXY anticommutes with Y, although both lie in the fourth equation. Variables in three or four equations
+reduce to this case or to a triangle, where c₁c₂c₃ = (Y₁₃Y₂₃)² = 1. ∎ This is Arkhipov's planarity criterion for K4.
+So the parity mechanism of the pentagram and of the square has no analogue with four contexts.
+**Caveat.** H33 is a three-context paradox although binary systems on a triangle have none. Non-binary overlaps
+evade this argument already for three contexts and a state, so it gives no evidence for general bases.
+
+**What a proof of Route A must therefore do.** Use all four completeness relations, fail for five bases, and use
+more than one neighbourhood, since every single-ray condition found so far is satisfied by actual paradoxes.
+
 ## Files
 
 * [`exclusions/`](exclusions/README.md): full proofs of §3, one file per topic, each listing the
@@ -2514,6 +2582,8 @@ Collected from the sections above, with pointers to the tools.
   partitions and exact dual checks of the best saved graphs.
 * `ks/moment_coupling.py`, `ks/moment_coupling.log`: §5.10, the multi-neighbourhood moment relaxation (MUB
   control and the p = 97 candidate; about 5 minutes).
+* `ks/thresholds.py`: §5.21, the clique-free families of five and six bases, the identity K = d + Sq, and the 61
+  real vectors in R^20 (a few seconds).
 * `ks/projector_rank.py`, `ks/projector_rank.log`: §5.9, Proposition 5.20's global rank test on the 20 multiplier
   candidates (about a minute).
 * `ks/skeleton_certificate.py`, `ks/skeleton_d6_certificate.json`, `ks/shrikhande_blowup_certificate.json`:
