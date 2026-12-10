@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 TMP=${TMPDIR:-/tmp}
 PY=python3; "$PY" -c "import numpy" 2>/dev/null || PY=python    # (on Windows, python3 may be a Store stub)
-RTL="rtl/h33_core.v rtl/h33_in.v rtl/h33_mac.v rtl/h33_outch.v rtl/h33_sdpram.v rtl/h33_axi_bridge.v"
+RTL="rtl/h33_core.v rtl/h33_in.v rtl/h33_mac.v rtl/h33_outch.v rtl/h33_tag.v rtl/h33_sdpram.v rtl/h33_axi_bridge.v"
 echo "== lint (verilator)"
 verilator --lint-only -Wall -Wno-WIDTH -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-PINCONNECTEMPTY \
   -Wno-MULTIDRIVEN -Wno-SYNCASYNCNET --timing --top-module h33_top rtl/h33_top.v $RTL sim/stubs.v

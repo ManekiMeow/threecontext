@@ -40,7 +40,9 @@ confirmation; the numbered questions are at the end.
   outputs. They matter more if an RF driver is added later.
 * **Window offsets.** The optical delays are cut to length, so OUT2's window can start wherever the processing
   needs it to (§2b).
-* **Time tagger.** A Swabian time tagger with 8 channels (§3c).
+* **Time tagger.** Since 10 Dec the FPGA tags the SNSPD's clicks itself, on IN2, and a workstation reads the tags
+  over Ethernet (§3f). The external Swabian tagger and the 1 MHz sync it needed are no longer required; the sync
+  output stays in the image.
 * **Vivado 2024.2** (§4a).
 
 **Implementation (8 Nov):** the Verilog, Python driver, testbenches and Vivado 2024.2 build scripts are in
@@ -62,7 +64,7 @@ The interferometer is *simulated*: it is measured by homodyne detection, multipl
  laser ─▶ IM2 ◀──────────────────── OUT2 (20 output bins) ◀──────────┘
            └──▶ attenuator ─▶ SNSPD (click probability in bin j ∝ y_j²)
  125 MHz clock (PLL from 10 MHz) ─▶ ext. clock in     DIO1_P (E1) ◀─ hold     DIO0_P (E1) ─▶ 1 MHz sync
- IN2: idle for now
+ SNSPD pulses ─▶ IN2 (threshold + time tag per click) ─▶ tag ring ─▶ Ethernet ─▶ workstation     (§3f)
 ```
 
 * **Preparation (OUT1 → IM1).** OUT1 drives IM1 with one 20-bin pulse train per frame. The train is either
@@ -435,6 +437,50 @@ The **hold** (§2a) overrides every mode.
 * **No FPGA change is needed.** `TPL_OUT` and `TPL_IN` are signed registers, and the arcsin table works sample
   by sample. A loopback trial is possible on the present image.
 
+## 3f. Clicks on IN2: the FPGA as the time tagger (decided 10 Dec, build 9)
+
+**Idea.** IN2 was idle. The SNSPD's electrical pulses go there; the FPGA detects each pulse with a threshold and
+tags it with the time it already knows best, its own frame counter. A workstation reads the tags over the Red
+Pitaya's Ethernet port and does all the processing. No external time tagger, no sync signal and no clock to
+share: the tags are on the same 125 MHz grid as OUT1, OUT2 and IN1.
+
+**Is the ADC good enough?** It samples every 8 ns with about 50 MHz of analog bandwidth.
+
+* A pulse with a ~1 ns edge and a decay of 10 ns or more is smeared to an edge of about one sample, and at least
+  one sample lands well up the pulse. The input noise is about 5 codes RMS (0.6 mV on LV), so a pulse of 100 mV or
+  more is far above it. Very short pulses (a few ns) lose height in proportion: check the pulse heights the tags
+  report (below), and add a low-pass of 20–30 MHz in front if the smallest are too close to the threshold. A
+  discriminated (digital) output of the SNSPD driver, 8 ns or longer, works as well. An envelope detector is not
+  the right part: it is for RF bursts, and the pulse is already at baseband. What a too-short pulse needs is
+  stretching, and a low-pass does that.
+* LV range (±1 V), with a 50 Ω terminator at IN2 (the input itself is 1 MΩ).
+* The bins are 40 ns, so the 8 ns grid resolves 5 positions per bin. Each tag also carries the two samples around
+  the threshold crossing, so the workstation can interpolate the crossing within the sample (0.03 ns RMS on the
+  loopback's identical pulses; with a real detector the spread of pulse heights and its jitter set the figure) and
+  can see the pulse height, for example to move the threshold or to gate out a bin's edges.
+
+**Detection** (`rtl/h33_tag.v`). A click is the first sample at or above the threshold after a sample below the
+re-arm level (hysteresis, so noise on a slow tail does not click twice). An optional hold-off of 0–255 samples
+after a click blocks the detector's afterpulses or ringing. Polarity is selectable.
+
+**Tag.** Two 32-bit words: the frame number (25 bits) and the frame sample (0–124) of the first sample above the
+threshold, and the two samples around the crossing. The frame sample is the index a raw capture of IN2 gives the
+same sample, so the delay calibration works as for IN1: play one strong pulse in bin 0 and see where its clicks
+land (`rp.measure_tag_delay()`).
+
+**Readout.** The tags go into a ring of 8192 in block RAM. `h33_tags.py serve` on the board copies new tags to
+its standard output (read by the workstation through ssh, so only ssh has to pass the network) or to a TCP
+socket; `h33_tags.py receive` on the workstation decodes and histograms them. If the reader falls behind by
+more than the ring, the stream carries a marker with the number of tags lost, so a loss is never silent.
+
+**Rates.** The SNSPD's dead time is of the order of a bin, so the experiment wants well under one click per frame
+(1 µs): 10⁵ clicks per second are 0.8 MB/s on the wire. The readout on the board is the limit, not the Ethernet:
+at 10⁶ clicks per second (one in every frame) the board still read every tag and 10⁷ consecutive tags reached
+the workstation through ssh with none lost (`fpga/README.md`).
+
+**What is not there:** an FPGA-side histogram (the workstation makes it from the tags), and gating by bin in the
+FPGA (also left to the workstation, which has the sub-sample times).
+
 ## 4. Python interface
 
 Python on the Red Pitaya's ARM processor writes FPGA registers and block RAM through `/dev/mem`. Optionally, a
@@ -506,13 +552,14 @@ These are from Red Pitaya's documentation; check them against your board.
 * DC balance: compensation pulses before the data, with both free sign choices;
 * the pulse: 4 + 1 samples (32 ns);
 * arcsin and pre-emphasis included;
-* time tagger: a Swabian with 8 channels.
+* time tagger: the FPGA itself, on IN2 (§3f; until 10 Dec: a Swabian with 8 channels).
 
 **Still open (none of these block the start of the HDL):**
 
 1. **Coupling.** Where does the 50 kHz coupling sit (a bias-tee or the IM's RF port), and is it close to first
    order? This decides whether first-order pre-emphasis is enough (§2b).
-2. **Time tagger model.** Which Swabian model, and are its inputs fixed at 50 Ω? This decides the DIO0_P driver
-   (§3c).
+2. **SNSPD pulse.** What do the detector's pulses look like at IN2 (height, polarity, decay time), and does the
+   driver have a discriminated output? This decides whether a low-pass is needed in front of IN2 (§3f). (The
+   earlier question about the Swabian tagger's inputs is moot: the FPGA tags the clicks.)
 3. **Crosstalk.** Is a few percent of bin-to-bin crosstalk with 4 + 1 samples acceptable, given the calibration
    and the fallback to 3 + 2 samples (§2)?

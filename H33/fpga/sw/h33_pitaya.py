@@ -13,20 +13,26 @@ The register map is documented in H33/fpga/README.md and implemented in rtl/h33_
     rp.interferometer("B")
     rp.start()                                    # release the soft hold
     a, y = rp.capture(100)                        # last 100 frames of input amplitudes a and outputs y
+    rp.set_tagger(level=800)                      # IN2 = the SNSPD's pulses: time-tag every threshold crossing
+    tags, lost = rp.read_tags()                   # or stream them to a workstation: h33_tags.py
 
 Fixed point (all integer, see README): amplitudes are signed 16 bit with +-32767 = DAC full scale; ADC/DAC codes are
 signed 14 bit; a = 18 bit; matrix coefficients 18 bit, scaled by a power of two per matrix.
 """
 import math, mmap, os, struct, time
 import numpy as np
+import h33_tags
+from h33_tags import NTAGS
 
 BASE, SIZE = 0x4000_0000, 0x10_0000
 R = dict(ID=0x000, CTRL=0x004, STATUS=0x008, HOLD_CNT=0x00C, FRAME_CNT=0x010, CLIP1=0x014, CLIP2=0x018,
          LATE1=0x01C, SYNC=0x020, IN_DELAY=0x024, OUT_OFF=0x028, LATE2=0x02C, TPL_OUT=0x030, TPL_IN=0x044,
          NCOMP=0x058, SHIFTS=0x05C, TRI_LEVEL=0x060, SEL=0x064, TRI_STEP=0x06C, TRI_AMP=0x070, PRE_K1=0x074,
-         PRE_K2=0x078, PRE_LEAK=0x07C, CAP=0x080, RING_CNT=0x084, CNT_CLR=0x088, CAP_CNT=0x08C, IN_OFF=0x090)
+         PRE_K2=0x078, PRE_LEAK=0x07C, CAP=0x080, RING_CNT=0x084, CNT_CLR=0x088, CAP_CNT=0x08C, IN_OFF=0x090,
+         TAG_CTRL=0x094, TAG_THR=0x098, TAG_CNT=0x09C)
 MAT, PREP, LUT1, LUT2, RING_A, RING_Y, RAW = 0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x58000, 0x60000
-ID_VALUE = 0x4833_0002
+TAGS = 0x70000                   # ring of NTAGS click tags, 2 words each
+ID_VALUE = 0x4833_0003
 CTRL_BITS = dict(soft_hold=0, tri1=3, tri2=4, comp1=5, comp2=6, pre1=7, pre2=8, lut1=9, lut2=10, adc_neg=11,
                  dac1_neg=12, dac2_neg=13, raw_in2=14)
 MODES = dict(run=0, bypass=1, acquire=2)
@@ -50,6 +56,10 @@ class DevMem:
     def read32(self, addr):
         return struct.unpack("<I", self.m[addr:addr + 4])[0]
 
+    def read_block(self, addr, n):
+        """n consecutive 32-bit words in one copy (for memories whose reads have no side effect)."""
+        return np.frombuffer(self.m, dtype="<u4", count=n, offset=addr).copy()
+
 
 class Recorder:
     """Records register writes instead of touching hardware (used to drive the HDL testbench)."""
@@ -63,6 +73,9 @@ class Recorder:
 
     def read32(self, addr):
         return self.mem.get(addr, 0)
+
+    def read_block(self, addr, n):
+        return np.array([self.read32(addr + 4 * i) for i in range(n)], dtype=np.uint32)
 
 
 def s(v, bits):
@@ -93,6 +106,7 @@ class H33Pitaya:
         self.a_shift, self.alpha = 13, 0.5
         self.out_gain = 1.0                    # < 1 leaves DAC headroom for the pre-emphasis
         self.pre_on = {1: False, 2: False}
+        self._tag_rd = 0                       # number of the next tag to read (as TAG_CNT counts them)
 
     # ------------------------------------------------------------------ low level
     def w(self, name, value):
@@ -325,6 +339,97 @@ class H33Pitaya:
         if apply:
             self.set_in_offset(off)
         return off, float(raw.std())
+
+    # ------------------------------------------------------------------ click tagger on IN2
+    def set_tagger(self, level, rearm_level=None, baseline=0, negative=False, holdoff=0, enable=True, clear=True):
+        """Time-tag IN2: a click is the first sample at or above baseline + level (ADC codes) after a sample below
+        baseline + rearm_level (default level / 2); the `holdoff` samples (0..255) after a click cannot click.
+        negative=True is for negative-going pulses: level and rearm_level then count downwards from the baseline.
+        baseline is IN2's level without pulses, as a raw capture shows it (in2_baseline()). clear restarts the
+        tag count."""
+        if rearm_level is None:
+            rearm_level = level / 2
+        b = -baseline if negative else baseline
+        thr, rearm = int(round(b + level)), int(round(b + rearm_level))
+        if not (-8192 <= rearm <= 8191 and -8192 <= thr <= 8191 and 0 <= holdoff <= 255):
+            raise ValueError(f"tagger settings out of range: threshold {thr}, re-arm {rearm}, hold-off {holdoff}")
+        self.w("TAG_CTRL", 0)                                   # off while the levels change
+        self.w("TAG_THR", s(thr, 14) | (s(rearm, 14) << 16))
+        ctrl = (1 if enable else 0) | (2 if negative else 0) | (holdoff << 8)
+        if clear:
+            self.w("TAG_CTRL", ctrl | 4)
+            self._tag_rd = 0
+        else:
+            self.w("TAG_CTRL", ctrl)
+
+    def tagger_enable(self, on=True):
+        self.w("TAG_CTRL", (self.r("TAG_CTRL") & ~1) | (1 if on else 0))
+
+    def tagger_settings(self):
+        c, t = self.r("TAG_CTRL"), self.r("TAG_THR")
+        return dict(enabled=bool(c & 1), negative=bool(c & 2), holdoff=(c >> 8) & 0xFF, threshold=signed(t, 14),
+                    rearm=signed(t >> 16, 14), id=self.r("ID"), frame_samples=FRAME, sample_ns=T_SAMPLE * 1e9)
+
+    def tag_count(self):
+        """Clicks tagged since the count was last cleared (modulo 2^32)."""
+        return self.r("TAG_CNT")
+
+    def skip_tags(self):
+        """Forget the tags not read yet: the next read_tags starts with the clicks from now on."""
+        self._tag_rd = self.r("TAG_CNT")
+
+    def read_tag_words(self, guard=64):
+        """The tags written since the last call, as the ring's raw words (2 per tag, see h33_tags.py), and the
+        number of tags lost because the ring (NTAGS) was overwritten before they were read. Call it more often
+        than NTAGS / click rate."""
+        n = self.r("TAG_CNT")
+        new = (n - self._tag_rd) & 0xFFFF_FFFF
+        lost = 0
+        if new > NTAGS - guard:                       # the oldest ones are gone, or about to be overwritten
+            lost = new - (NTAGS - guard)
+            self._tag_rd = (self._tag_rd + lost) & 0xFFFF_FFFF
+            new -= lost
+        if new == 0:
+            return np.zeros(0, dtype=np.uint32), lost
+        first = self._tag_rd % NTAGS
+        k = min(new, NTAGS - first)
+        parts = [self.io.read_block(TAGS + (first << 3), 2 * k)]
+        if new > k:
+            parts.append(self.io.read_block(TAGS, 2 * (new - k)))
+        words = np.concatenate(parts)
+        over = ((self.r("TAG_CNT") - self._tag_rd) & 0xFFFF_FFFF) - NTAGS     # overwritten while they were read
+        if over > 0:
+            over = min(over + 1, new)
+            words, lost = words[2 * over:], lost + over
+        self._tag_rd = n
+        return words, lost
+
+    def read_tags(self):
+        """The clicks since the last call: a structured array (frame, sample, xa, xb; see h33_tags.py), and the
+        number of tags lost."""
+        words, lost = self.read_tag_words()
+        return h33_tags.decode(words)[0], lost
+
+    def in2_baseline(self, frames=16):
+        """Mean and RMS of IN2 over `frames` frames of a raw capture (meaningful as a baseline when no pulses
+        arrive, or when they are sparse)."""
+        raw = self.capture_raw(frames, ch=2).astype(float)
+        return float(np.median(raw)), float(raw.std())
+
+    def measure_tag_delay(self, seconds=0.05):
+        """Frame sample at which the clicks of output bin 0 start: read the tags of `seconds`, and return the most
+        frequent frame sample and the histogram over the 125 frame samples. Prepare one strong pulse in bin 0 of
+        OUT2 first (bypass mode and a single-bin preparation), so that almost all clicks belong to that bin."""
+        self.skip_tags()
+        hist = np.zeros(FRAME, dtype=np.int64)
+        t_end = time.time() + seconds
+        while time.time() < t_end:
+            tags, _ = self.read_tags()
+            hist += h33_tags.sample_histogram(tags)
+            time.sleep(1e-3)
+        if hist.sum() == 0:
+            raise RuntimeError("no clicks: check the threshold (set_tagger) and that the system is running")
+        return int(np.argmax(hist)), hist
 
     # ------------------------------------------------------------------ test waveform
     def triangle(self, out1=True, out2=False, period_frames=1000, amplitude=1.0):

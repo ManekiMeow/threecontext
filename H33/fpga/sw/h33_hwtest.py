@@ -26,12 +26,15 @@ table and the pre-emphasis run at LINEAR of full scale (--linear); full-scale fi
     range and a 4-sample pulse overshoots by ~30 %, so full scale clips the ADC. LINEAR = 0.5. A full-scale single
     sample (an 8 ns full swing) is itself slightly slew-limited: a model built from it misses psi by 5.7 %, one built
     at a quarter of full scale by 1.2 %, hence CH_AMP.
+The click tagger on IN2 (from ID 0x48330003) is tested with the same OUT2 -> IN2 cable: every OUT2 pulse above the
+threshold is a "click" at a known frame sample, which the tags must reproduce (see test_tagger).
 IN1's DC offset (about -186 codes on LV) is measured with OUT1 dark and written to IN_OFF before the tests that use
 IN1 (from ID 0x48330002); without it the offset enters every bin, because the input taps do not sum to zero.
 """
 import argparse, math, time
 import numpy as np
 import h33_pitaya as drv
+import h33_tags
 from h33_pitaya import H33Pitaya, NBINS, FRAME, FS_AMP
 
 RESULTS, DATA = [], {}
@@ -222,7 +225,8 @@ def test_identity(rp):
     good = True
     for name, val in (("IN_DELAY", 77), ("SYNC", 0x0A19), ("OUT_OFF", 0x3405), ("TRI_STEP", 0x1234),
                       ("TRI_AMP", 0x5A5A), ("PRE_K1", 0x2ABCD), ("PRE_K2", 0x15432), ("PRE_LEAK", 13),
-                      ("NCOMP", 0x0503), ("SHIFTS", 0x2A11), ("SEL", 0x0302), ("IN_OFF", 0x1F46)):
+                      ("NCOMP", 0x0503), ("SHIFTS", 0x2A11), ("SEL", 0x0302), ("IN_OFF", 0x1F46),
+                      ("TAG_THR", 0x12340ABC), ("TAG_CTRL", 0x2A02)):
         rp.w(name, val)
         got = rp.r(name)
         good &= check(got == val, f"{name} reads back {got:#x} (wrote {val:#x})")
@@ -235,7 +239,7 @@ def test_identity(rp):
     check(prep_ok, "prep vector slot 3 reads back")
     # back to the reset values that the setup below does not set again
     for name, val in (("TRI_STEP", 64), ("TRI_AMP", 32767), ("PRE_K1", 42196), ("PRE_K2", 42196), ("PRE_LEAK", 16),
-                      ("SEL", 0), ("IN_OFF", 0)):
+                      ("SEL", 0), ("IN_OFF", 0), ("TAG_CTRL", 0)):
         rp.w(name, val)
 
 
@@ -703,6 +707,113 @@ def test_corrections(rp, ch):
     rp.set_dc_balance(1, n_comp=4, preemphasis_tau=None)
 
 
+def _tag_burst(rp, seconds, **kw):
+    """Tags of a burst of about `seconds` with the tagger on, and the number lost (0 unless the ring overflowed)."""
+    rp.set_tagger(enable=False, **kw)
+    rp.tagger_enable(True)
+    time.sleep(seconds)
+    rp.tagger_enable(False)
+    n = rp.tag_count()
+    tags, lost = rp.read_tags()
+    return tags, lost, n
+
+
+def test_tagger(rp):
+    section("click tagger on IN2 (OUT2 -> IN2 as the click signal)")
+    restore(rp)
+    # one pulse per frame: bypass mode (y = a), a single-bin preparation
+    rp.mode("bypass")
+    rp.prepare(np.eye(NBINS)[3])
+    time.sleep(2e-3)
+    raw = rp.capture_raw(16, ch=2)
+    base = float(np.median(raw))
+    peak = float(raw.astype(float).mean(0).max())
+    level = (peak - base) / 2
+    thr, rearm = int(round(base + level)), int(round(base + level / 2))
+    emu = h33_tags.emulate(raw.ravel(), thr, rearm)
+    s_emu = sorted({i % FRAME for i, _, _ in emu})
+    info(f"one pulse per frame on OUT2 (bin 3): IN2 baseline {base:.0f}, peak {peak:.0f} codes; threshold {thr}, "
+         f"re-arm {rearm}; a raw capture of 16 frames crosses it at frame sample(s) {s_emu}, {len(emu)} times")
+    tags, lost, n = _tag_burst(rp, 2e-3, level=level, baseline=base)
+    DATA["tags_single"] = tags
+    fr = h33_tags.unwrap_frames(tags["frame"])
+    ok = (len(tags) > 500 and lost == 0 and n == len(tags) and len(s_emu) == 1
+          and np.all(tags["sample"] == s_emu[0]) and np.all(np.diff(fr) == 1))
+    check(ok, f"{len(tags)} tags (TAG_CNT {n}, {lost} lost): one per frame in consecutive frames, all at frame sample "
+          f"{sorted(set(tags['sample'].tolist()))} as in the raw capture")
+    check(bool(np.all(tags["xa"] < thr) and np.all(tags["xb"] >= thr)),
+          f"every tag's samples straddle the threshold: xa {tags['xa'].min()}..{tags['xa'].max()} < {thr} <= xb "
+          f"{tags['xb'].min()}..{tags['xb'].max()}")
+    tc = h33_tags.crossing_time(tags, thr)
+    info(f"interpolated crossing time: frame sample {tc.mean():.3f}, RMS {8 * tc.std():.2f} ns (sample grid 8 ns)")
+    # the ring read as one block equals word-by-word reads (the tagger is off, the ring is static)
+    blk = rp.io.read_block(drv.TAGS, 256)
+    one = np.array([rp.io.read32(drv.TAGS + 4 * i) for i in range(256)], dtype=np.uint32)
+    check(np.array_equal(blk, one), "block read of the tag ring equals word-by-word reads (256 words)")
+    # delay calibration as the experiment will do it: the most frequent frame sample of a single-bin pulse
+    rp.set_tagger(level=level, baseline=base)
+    d, hist = rp.measure_tag_delay(0.02)
+    rp.tagger_enable(False)
+    start2 = (d - 15) % FRAME
+    DATA["tag_delay_hist"], DATA["tag_start"] = hist, start2
+    check(d == s_emu[0] and hist[d] == hist.sum(), f"measure_tag_delay: bin 3 clicks at frame sample {d}, so bin 0 "
+          f"starts at frame sample {start2} (out2_off {rp.timing['out2_off']} + 25 + cable and converters)")
+    # hold-off longer than a frame: every second pulse
+    tags, lost, n = _tag_burst(rp, 2e-3, level=level, baseline=base, holdoff=200)
+    fr = h33_tags.unwrap_frames(tags["frame"])
+    check(len(tags) > 250 and lost == 0 and np.all(np.diff(fr) == 2),
+          f"hold-off 200 samples: a click in every second frame ({len(tags)} tags, frame steps "
+          f"{sorted(set(np.diff(fr).tolist()))})")
+    # throughput of the readout on the board: 1 click per frame = 1e6 per second
+    rp.set_tagger(level=level, baseline=base)
+    t0, got, lost_all = time.time(), 0, 0
+    while time.time() - t0 < 0.5:
+        w, l = rp.read_tag_words()
+        got += len(w) // 2; lost_all += l
+    dt = time.time() - t0
+    rp.tagger_enable(False)
+    DATA["tag_throughput"] = np.array([got / dt, lost_all / dt])
+    info(f"readout on the board at 1e6 clicks per second: {got / dt:.3g} tags per second read, {lost_all / dt:.3g} "
+         f"lost (ring of {drv.NTAGS})")
+    # psi in context B: several pulses per frame, both signs
+    restore(rp)
+    _out_scale(rp, LINEAR)
+    rp.interferometer("B"); rp.prepare("psi")
+    time.sleep(2e-3)
+    raw = rp.capture_raw(16, ch=2)
+    m = raw.astype(float).mean(0)
+    base = float(np.median(raw))
+    for neg in (False, True):
+        # threshold and re-arm level with the widest clearance from every sample of the mean frame: a sample near
+        # one of them would click, or re-arm, in some frames only (noise), and the comparison needs certainty
+        mp = (base - m) if neg else (m - base)                    # pulses positive-going, baseline 0
+        peak = mp.max()
+        level, rlevel, clear = max(((lv, rl, min(np.abs(mp - lv).min(), np.abs(mp - rl).min()))
+                                    for lv in np.linspace(0.3, 0.8, 26) * peak
+                                    for rl in np.linspace(0.1, 0.6, 26) * peak if rl < lv - 0.1 * peak),
+                                   key=lambda t: t[2])
+        b = -base if neg else base
+        thr, rearm = int(round(b + level)), int(round(b + rlevel))
+        per = [sorted(i % FRAME for i, _, _ in h33_tags.emulate(raw[f0:f0 + 3].ravel(), thr, rearm, negative=neg)
+                      if FRAME <= i < 2 * FRAME) for f0 in range(0, 14)]
+        want = per[0]
+        tags, lost, n = _tag_burst(rp, 3e-4, level=level, rearm_level=rlevel, baseline=base, negative=neg)
+        fr = h33_tags.unwrap_frames(tags["frame"])
+        full = (fr > fr[0]) & (fr < fr[-1])                       # the first and last frames are partial
+        nfr = int(fr[-1] - fr[0]) - 1
+        hist = h33_tags.sample_histogram(tags[full])
+        ok = (all(p == want for p in per) and len(want) >= 3 and lost == 0 and nfr > 50
+              and sorted(np.nonzero(hist)[0].tolist()) == want and np.all(hist[want] == nfr))
+        check(ok, f"psi in context B, {'negative' if neg else 'positive'} pulses, threshold {thr}, re-arm {rearm} "
+              f"({clear:.0f} codes clear of every sample): {len(want)} clicks in each of {nfr} frames, at frame "
+              f"samples {want} as in the raw capture" + ("" if ok else
+              f"; got {dict((int(i), int(hist[i])) for i in np.nonzero(hist)[0])}"))
+        DATA[f"tags_psi_{'neg' if neg else 'pos'}"] = tags
+    _out_scale(rp, 1.0)
+    rp.w("TAG_CTRL", 0)
+    restore(rp)
+
+
 def test_counters(rp):
     section("counters")
     st = rp.status()
@@ -738,6 +849,7 @@ def main(argv=None, backend=None):
     test_triangle(rp, ch1)
     test_linearity(rp, ch1)
     test_corrections(rp, ch1)
+    test_tagger(rp)
     rp.stop()
     np.savez(args.out, **{k: np.asarray(v) for k, v in DATA.items()})
     bad = [m for ok, m in RESULTS if not ok]

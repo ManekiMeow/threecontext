@@ -17,10 +17,11 @@ H33 = os.path.dirname(FPGA)
 sys.path.insert(0, os.path.join(FPGA, "sw"))
 sys.path.insert(0, H33)
 import h33_pitaya as drv
+import h33_tags
 import h33
 
 LOOP = 3
-RTL = [os.path.join(FPGA, "rtl", f) for f in ("h33_core.v", "h33_in.v", "h33_mac.v", "h33_outch.v", "h33_sdpram.v")]
+RTL = [os.path.join(FPGA, "rtl", f) for f in ("h33_core.v", "h33_in.v", "h33_mac.v", "h33_outch.v", "h33_tag.v", "h33_sdpram.v")]
 FAILS = []
 
 
@@ -360,6 +361,55 @@ def in_offset_test(vvp):
     check(np.array_equal(raw3, -raw0), "with IN_OFF and adc_neg: the raw capture is -(adc - IN_OFF)")
 
 
+def tagger_test(vvp):
+    """The IN2 click tagger against h33_tags.emulate, tag for tag: OUT2 (y of psi in context B, with its
+    compensation pulses) is looped back into IN2, so every pulse above the threshold is a click."""
+    print("\n[click tagger on IN2 (OUT2 looped back)]")
+    frames = 14
+    for label, kw in (("threshold 800, re-arm 300", dict(level=800, rearm_level=300)),
+                      ("negative pulses, threshold 600, re-arm 590", dict(level=600, rearm_level=590, negative=True)),
+                      ("threshold 300, re-arm 200, hold-off 7", dict(level=300, rearm_level=200, holdoff=7)),
+                      ("threshold 1, re-arm 1, hold-off 1", dict(level=1, rearm_level=1, holdoff=1))):
+        rp, rec, amps, luts = setup()
+        rp.set_tagger(**kw)
+        rp.start()
+        cmds = writes(rec) + [f"C {125 * frames}", "R %05x" % drv.R["TAG_CTRL"], "R %05x" % drv.R["TAG_THR"],
+                              "R %05x" % drv.R["TAG_CNT"]]
+        cmds += ["R %05x" % (drv.TAGS + (i << 2)) for i in range(2 * 400)]
+        tr, reads = simulate(vvp, cmds)
+        st = rp.tagger_settings()
+        f0 = frame_starts(tr, 25)
+        # IN2 at frame sample k of frame n is OUT2 at trace time f0[n] + k - (LOOP + 1); before the trace it is 0
+        t, dac2 = tr[:, 0], tr[:, 2]
+        first = int(f0[0])
+        idx = np.arange(first, int(t[-1]) + 1) - (LOOP + 1) - int(t[0])
+        x = np.where(idx >= 0, dac2[np.clip(idx, 0, len(dac2) - 1)], 0)
+        want = h33_tags.emulate(x, st["threshold"], st["rearm"], st["holdoff"], st["negative"])
+        n = reads[drv.R["TAG_CNT"]][-1]
+        words = np.array([reads[drv.TAGS + (i << 2)][-1] for i in range(2 * min(n, 400))], dtype=np.uint32)
+        tags, _ = h33_tags.decode(words)
+        # tags of the frames that were complete when TAG_CNT was read (the run goes on a little after the trace)
+        want = [w for w in want if w[0] < 125 * (frames - 1)]
+        got = [(int((f - 1) * 125 + s_), int(a), int(b)) for f, s_, a, b in tags[:len(want)]]
+        ctrl = reads[drv.R["TAG_CTRL"]][-1]
+        ok_regs = (ctrl & 3) == (1 | (2 if st["negative"] else 0)) and (ctrl >> 8) == st["holdoff"]
+        check(ok_regs and n >= len(want) > 20 and n <= 400 and got == want,
+              f"{label}: {len(want)} tags in {frames - 1} frames equal the model (frame, sample, xa, xb); "
+              f"TAG_CNT {n}, clicks per frame {len(want) / (frames - 1):.1f}")
+    # clear: the count restarts and the next tag goes to slot 0
+    rp, rec, amps, luts = setup()
+    rp.set_tagger(level=800, rearm_level=300)
+    rp.start()
+    cmds = writes(rec) + [f"C {125 * 8}", "R %05x" % drv.R["TAG_CNT"]]
+    n0 = len(rec.log)
+    rp.set_tagger(level=800, rearm_level=300, enable=False)
+    cmds += writes(rec)[n0:] + ["R %05x" % drv.R["TAG_CNT"], "C 300", "R %05x" % drv.R["TAG_CNT"]]
+    tr, reads = simulate(vvp, cmds)
+    c = reads[drv.R["TAG_CNT"]]
+    check(c[0] > 10 and c[1] == 0 and c[2] == 0, f"clear and disable: TAG_CNT {c[0]} -> {c[1]}, and no tags while "
+          f"disabled ({c[2]} after 300 cycles)")
+
+
 def raw_capture_in2_test(vvp):
     print("\n[raw capture of IN2 (OUT2 looped back)]")
     rp, rec, amps, luts = setup()
@@ -444,6 +494,7 @@ def main():
     raw_capture_test(vvp)
     raw_capture_in2_test(vvp)
     in_offset_test(vvp)
+    tagger_test(vvp)
     ring_freeze_test(vvp)
     triangle_test(vvp)
     print(f"\n{'ALL CHECKS PASSED' if not FAILS else f'{len(FAILS)} CHECK(S) FAILED'}")

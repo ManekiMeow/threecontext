@@ -24,7 +24,8 @@ module h33_mac (
   output reg                y_valid,
   output wire [319:0]       y          // {y[19], ..., y[0]}, signed 16 bit each
 );
-  reg               d1_v, d2_v, d3_v, d4_v, d5_v;
+  (* max_fanout = 40 *) reg d1_v, d2_v;     // clock enables of 20 coefficient registers and multipliers: replicate
+  reg               d3_v, d4_v, d5_v;
   reg        [4:0]  d1_i, d2_i, d3_i;
   reg signed [17:0] d1_a, d2_a;
   reg               d4_last, d5_last;

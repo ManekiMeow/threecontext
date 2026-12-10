@@ -30,7 +30,7 @@ The realization is unique up to unitaries (RESULTS.md Theorem 5) and lives in R^
 | `H33_alt_balanced.npz` | `H33_alt.npz` with its free signs chosen for the AC-coupled modulators. This is the file the FPGA loads. ψ′ = (1,−1,1,−1,−1,−1,1,1,1,0,…,0)/3, A is still exactly the identity, and the probabilities and L∞ are unchanged. It adds the arrays `coordinate_signs` and `row_signs`. |
 | `dc_balance.py`, `dc_balance.log` | Writes `H33_alt_balanced.npz` by exhaustive sign searches (see `fpga-design.md` §2b). Run `python3 H33/dc_balance.py`. |
 | `fpga-design.md` | Design notes for the Red Pitaya experiment: homodyne, FPGA, intensity modulators, SNSPD. |
-| `fpga/` | Verilog, Python driver, testbenches and Vivado build scripts for the Red Pitaya, the hardware test and the NCHV test on the loopback (see `fpga/README.md`). |
+| `fpga/` | Verilog, Python driver, testbenches and Vivado build scripts for the Red Pitaya, the hardware test, the NCHV test on the loopback, and the click tagger with its stream to a workstation (see `fpga/README.md`). |
 | `sideband_sim.py`, `sideband_sim.log` | Simulation of channel 1 on a 25 MHz subcarrier against the present pulse scheme (`fpga-design.md` §3e). Run `python3 H33/sideband_sim.py`. |
 | `TODO.md` | Open items after the hardware test. |
 

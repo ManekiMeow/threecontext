@@ -1,17 +1,16 @@
 # H33 experiment: to do
 
-Open items after the hardware tests of 7–8 Dec 2026 (`fpga/README.md`, "Hardware test": 43 of 43 checks pass on
-build 6, with 50 Ω terminations and LV inputs).
+Open items after the hardware tests of 7–10 Dec 2026 (`fpga/README.md`, "Hardware test": 52 of 52 checks pass on
+build 9, with 50 Ω terminations and LV inputs).
 
 ## FPGA, next build
 
-* **Timing margin.** Aim for a setup slack of at least **0.4 ns** (5% of the 8 ns clock); build 6 has +0.311 ns
-  (build 5: +0.212 ns; the difference is placement, not a fix).
-  The two worst paths, from `fpga/out/timing.rpt`:
-  * the prep vectors, kept in registers (`prep[0:79]`), through a 20-way mux into OUT1's template multiplier
-    (5 logic levels). Fix: keep them in block RAM, or register the mux output.
-  * `a` from the bin integrator to the 20 MAC multipliers and the ring buffer: no logic, 6.7 ns of routing (fanout).
-    Fix: replicate `a` (max_fanout) or add one pipeline stage.
+* **Timing margin.** Aim for a setup slack of at least **0.4 ns** (5% of the 8 ns clock); build 9 has +0.351 ns
+  (builds 5 and 6: +0.212 and +0.311 ns). Three fixes went into build 9: the prep vector is registered behind its
+  slot multiplexer, the bus address/data latch has no clock enable, and two MAC enables are replicated. The worst
+  paths now, all between 0.35 and 0.42 ns: bus data from the bridge into the core's latch, OUT2's bin multiplexer
+  into its template multiplier, `a` into the MAC multipliers, and `pre_leak` into OUT2's pre-emphasis.
+  Next candidates: a pipeline stage after the output channels' bin multiplexer, and replicating `a` (max_fanout).
 * **LUT use (45%).** 60% of it, about 4 800 LUTs, is the matrix multiply's 20 variable 48-bit shifts
   `acc >>> y_shift` with their saturation. One shared shifter and saturator after the accumulators would free most
   of it; that also helps the timing. The arcsin table is only 74 LUTs: it sits in block RAM.
@@ -31,7 +30,11 @@ build 6, with 50 Ω terminations and LV inputs).
   it with the modulators, homodyne and detector in place, where X and Y will differ.
 * **IM2 drive response (non-bypass test).** Measure OUT2 → IM2 with light: the transfer curve with the triangle
   scan, the arcsin table, the AC-coupling τ and the pre-emphasis, and the dark-bin leakage at the SNSPD.
-* **DIO.** Test DIO0_P (1 MHz sync out) and DIO1_P (hold in); skipped so far.
+* **SNSPD on IN2.** The click tagger is tested with OUT2 pulses only. With the detector: capture its pulse on IN2
+  (shape, height, polarity), decide whether it needs a 20–30 MHz low-pass or the driver's digital output (the pulse
+  must stay above threshold for ≥ 8 ns), set threshold, re-arm level and hold-off, and run `measure_tag_delay`.
+* **DIO.** Test DIO1_P (hold in); skipped so far. The 1 MHz sync on DIO0_P is no longer needed (the FPGA tags the
+  clicks itself) and is untested.
 
 ## Under consideration
 
@@ -43,6 +46,11 @@ build 6, with 50 Ω terminations and LV inputs).
 
 ## Done
 
+* 10 Dec, build 9: **click tagger on IN2** (`fpga/rtl/h33_tag.v`, `fpga/sw/h33_tags.py`, ID 0x48330003;
+  `fpga-design.md` §3f, `fpga/README.md` "Click tagger"). Threshold with re-arm level, polarity and hold-off; tags
+  of frame number, frame sample and the two samples at the crossing in a ring of 8192; streamed to a workstation
+  through ssh or TCP. Simulated tag for tag; hardware test 52 of 52 three times; 10⁷ tags at 10⁶ clicks per second
+  streamed without loss. The external time tagger and the sync signal are no longer needed.
 * 8 Dec: **NCHV test on the loopback with ideal modulators and detector** (`fpga/sw/h33_nchv.py`, `fpga/nchv.log`,
   `fpga/README.md` "NCHV test"): S − D = 2.978 as built and 2.9997 with the crosstalk calibration (U loaded as
   Y⁻¹ U X⁻¹), against the NCHV bound 2 and quantum 3, with D over all 432 orthogonal pairs. Three runs agree within
@@ -57,4 +65,4 @@ build 6, with 50 Ω terminations and LV inputs).
 
 ## Housekeeping
 
-* Commit the FPGA work of 7–8 Dec on branch H33 (not committed yet).
+* The FPGA work up to build 9 with the click tagger (10 Dec) is committed and pushed on branch H33.

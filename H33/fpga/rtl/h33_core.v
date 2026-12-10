@@ -6,7 +6,9 @@
 //   IN1  has IN_OFF subtracted (and is negated with adc_neg), then is integrated in 20 bins starting at frame
 //        sample in_delay -> a (18 bit) -> y = U a (16 bit).
 //   OUT2 plays y (or the triangle scan, or nothing in acquire mode) in a window starting at frame sample out2_off.
-//   DIO0_P (sync_o) is high for sync_width samples starting at frame sample sync_off.
+//   IN2  is the click input (an SNSPD): each threshold crossing is time-tagged with its frame number and frame
+//        sample and written to a ring of 8192 tags (h33_tag.v), for a workstation to read out and process.
+//   DIO0_P (sync_o) is high for sync_width samples starting at frame sample sync_off (not needed with the tagger).
 //   Hold (DIO1_P high, or the soft hold bit): OUT1 = OUT2 = 0, sync low, frame counter stopped at 0, all
 //   datapath state cleared. On release a new frame 0 starts. The soft hold bit is set at reset.
 //
@@ -33,7 +35,7 @@ module h33_core (
   output reg  [31:0]        bus_rdata,
   output reg                bus_ack
 );
-  localparam [31:0] ID = 32'h4833_0002;   // "H3" 0x0002: with IN_OFF
+  localparam [31:0] ID = 32'h4833_0003;   // "H3" 0x0003: with IN_OFF and the IN2 click tagger
 
   // ------------------------------------------------------------------ registers
   reg        soft_hold;
@@ -42,6 +44,9 @@ module h33_core (
   reg        raw_in2;         // raw capture source: 0 IN1 (after adc_neg, as integrated), 1 IN2 (as received)
   reg [6:0]  sync_off, sync_w, in_delay, out1_off, out2_off;
   reg signed [13:0] in_off;   // IN1 offset (ADC codes), subtracted before adc_neg and the bins
+  reg        tag_en, tag_neg, tag_clr;       // IN2 click tagger
+  reg [7:0]  tag_holdoff;
+  reg signed [13:0] tag_thr, tag_rearm;
   reg [15:0] tpl_out [0:4];
   reg [15:0] tpl_in  [0:4];
   reg [2:0]  ncomp1, ncomp2;
@@ -114,7 +119,12 @@ module h33_core (
       assign prep_vec[16*g +: 16] = prep[prep_slot*20 + g];
     end
   endgenerate
-  wire [319:0] amps1 = tri_en1 ? tri_vec : prep_vec;
+  // the selected prep vector is registered, so that the slot multiplexer is not in front of OUT1's template
+  // multiplier (timing). It changes only by software. The triangle level is not delayed: it changes at a frame
+  // start and bin 0 uses it at once.
+  reg  [319:0] prep_vec_r;
+  always @(posedge clk) prep_vec_r <= prep_vec;
+  wire [319:0] amps1 = tri_en1 ? tri_vec : prep_vec_r;
   wire [319:0] amps2 = tri_en2 ? tri_vec : (mode == 2'd2) ? 320'd0 : y;
 
   // ------------------------------------------------------------------ input, matrix multiply
@@ -248,6 +258,23 @@ module h33_core (
     .clk(clk), .we(raw_we), .waddr({raw_go ? 4'd0 : raw_f, fcnt}), .wdata(raw_in2 ? x2_r : x_r), .raddr(b_addr[12:2]),
     .rdata(raw_q));
 
+  // ------------------------------------------------------------------ click tagger on IN2
+  // tg_x at tg_s is raw-capture sample tg_s of IN2; one cycle after fcnt, frame_cnt is that frame's number for
+  // every sample of the frame, sample 0 included
+  reg  signed [13:0] tg_x;
+  reg         [6:0]  tg_s;
+  reg                tg_run;
+  always @(posedge clk) begin tg_x <= x2_r; tg_s <= fcnt; tg_run <= run; end
+  wire        tg_we;
+  wire [13:0] tg_waddr;
+  wire [31:0] tg_wdata, tag_cnt, tag_q;
+  h33_tag u_tag (
+    .clk(clk), .rst(rst), .en(tag_en && tg_run), .clr(tag_clr), .neg(tag_neg), .thr(tag_thr), .rearm(tag_rearm),
+    .holdoff(tag_holdoff), .x(tg_x), .s(tg_s), .frame(frame_cnt[24:0]),
+    .we(tg_we), .waddr(tg_waddr), .wdata(tg_wdata), .count(tag_cnt));
+  h33_sdpram #(.DW(32), .AW(14)) u_tags (
+    .clk(clk), .we(tg_we), .waddr(tg_waddr), .wdata(tg_wdata), .raddr(b_addr[15:2]), .rdata(tag_q));
+
   // ------------------------------------------------------------------ status counters
   always @(posedge clk) begin
     if (rst) begin
@@ -289,13 +316,18 @@ module h33_core (
       ctx_slot <= 2'd0; prep_slot <= 2'd0; tri_step <= 16'd64; tri_amp <= 16'd32767;
       pre_k1 <= 18'd42196; pre_k2 <= 18'd42196; pre_leak <= 5'd16;
       raw_frames_m1 <= 4'd0; ring_freeze <= 1'b0; raw_arm <= 1'b0; cnt_clr <= 1'b0;
+      tag_en <= 1'b0; tag_neg <= 1'b0; tag_clr <= 1'b0; tag_holdoff <= 8'd0;
+      tag_thr <= 14'sd1000; tag_rearm <= 14'sd500;
     end else begin
       cnt_clr <= 1'b0;
+      tag_clr <= 1'b0;
       if (raw_busy) raw_arm <= 1'b0;
       // stage 0: latch the request
       st1    <= bus_req;
       st1_we <= bus_we;
-      if (bus_req) begin b_addr <= bus_addr; b_wdata <= bus_wdata; end
+      // no clock enable: bus_addr and bus_wdata change only together with bus_req and then stay until the next
+      // request, so a plain delay holds the same values through the access (and bus_req has 52 x replicas less load)
+      b_addr <= bus_addr; b_wdata <= bus_wdata;
       // stage 1: writes (RAM write enables are decoded from st1 above); reads present their address
       st2     <= st1 && !st1_we;
       if (wr && region == 4'h0) begin
@@ -318,6 +350,9 @@ module h33_core (
           6'h20: begin raw_arm <= b_wdata[0]; ring_freeze <= b_wdata[1]; raw_frames_m1 <= b_wdata[11:8]; end
           6'h22: cnt_clr <= b_wdata[0];
           6'h24: in_off  <= b_wdata[13:0];
+          6'h25: begin tag_en <= b_wdata[0]; tag_neg <= b_wdata[1]; tag_clr <= b_wdata[2];
+                       tag_holdoff <= b_wdata[15:8]; end
+          6'h26: begin tag_thr <= b_wdata[13:0]; tag_rearm <= b_wdata[29:16]; end
           default: ;
         endcase
       end
@@ -356,11 +391,15 @@ module h33_core (
                   6'h21: bus_rdata <= ring_cnt;
                   6'h23: bus_rdata <= cap_cnt;
                   6'h24: bus_rdata <= {{18{in_off[13]}}, in_off};
+                  6'h25: bus_rdata <= {16'd0, tag_holdoff, 6'd0, tag_neg, tag_en};
+                  6'h26: bus_rdata <= {2'd0, tag_rearm, 2'd0, tag_thr};
+                  6'h27: bus_rdata <= tag_cnt;
                   default: bus_rdata <= 32'd0;
                 endcase
           4'h2: bus_rdata <= (b_addr[6:2] < 5'd20) ? {16'd0, prep[b_addr[8:7]*20 + b_addr[6:2]]} : 32'd0;
           4'h5: bus_rdata <= b_addr[15] ? {{16{ring_y_q[15]}}, ring_y_q} : {{14{ring_a_q[17]}}, ring_a_q};
           4'h6: bus_rdata <= {{18{raw_q[13]}}, raw_q};
+          4'h7: bus_rdata <= tag_q;
           default: bus_rdata <= 32'd0;
         endcase
       end
