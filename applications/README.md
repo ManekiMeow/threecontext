@@ -12,12 +12,12 @@ Notation as in `RESULTS.md`: `H` is the non-orthogonality graph, `G` its complem
 | Randomness, any three-context paradox | every outcome of every context has probability ≤ 1/9, so ≥ log₂9 ≈ 3.17 bits per round against quantum side information | proved (§1.2) |
 | Randomness, H33 | exactly log₂9 ≈ 3.17 bits (points) and log₂12 ≈ 3.58 bits (lines); KCBS in the same model gives 1.16 | computed (§1.3) |
 | Randomness, larger rigid graphs | H(4,3): 4 bits; Perkel: log₂19 ≈ 4.25 bits | computed (§1.3) |
-| Noise | H33 certifies randomness down to visibility 7/27 ≈ 0.26; KCBS stops at 0.585 | computed (§1.4) |
+| Noise | any violation S > 2 certifies some randomness; for H33 that is visibility above 7/27 ≈ 0.26, and no inequality does better; KCBS stops at 0.585 | proved (§1.4); the curves are computed |
 | Weak seeds | the quantum value equals the no-disturbance maximum, so arbitrarily weak setting randomness suffices, with three settings, the minimum possible | proved for ideal devices (§1.5) |
 | Dimension-bounded model of arXiv:2510.12761 | reduces to the model above when the orthogonality tests are perfect | proved for ideal devices (§1.6) |
 | Noise law | every three-context paradox in dimension d needs visibility > 7/(d+7); H33 and its blow-ups attain it | proved (§2.2) |
-| Dimension witness | n events of positive probability certify dimension ≥ (n+7)/2 from three settings | proved (§2.3) |
-| Communication | the classical bound is W = d + 1 in H33, H(4,3) and Perkel | computed (§2.5) |
+| Dimension witness | n nonzero events certify device dimension ≥ (n+7)/2 from three settings, for mixed states and any rank | proved (§2.3) |
+| Communication | the classical bound is W = d + 1 in H33, H(4,3), Perkel and every extremal realization | proved (§2.5) |
 | Stabilizer measurements | three stabilizer bases never give a three-context paradox, for any state | proved (§3.1) |
 
 ## 1. Semi-device-independent randomness
@@ -115,9 +115,14 @@ positivity condition of §4.7 of `RESULTS.md`.
 
 * The loss near v = 1 is of order √(1 − v), as for every self-test of this kind (§2.1 of `RESULTS.md`). At 1% noise H33 still
   certifies 2.6 to 2.8 bits, about three times the ideal KCBS value.
-* H33 certifies randomness for every v > 7/27. `python3 applications/noise.py` confirms by linear programming
-  that 7/27 is the exact visibility at which the noisy behaviour becomes noncontextual, so no other inequality on
-  the 33 events does better. With losses instead of noise the exact threshold is an efficiency of 2/3.
+* **Any violation gives randomness (proved).** If a conditional state returns one outcome of a context with
+  certainty, its other events of positive probability are neighbours of that event, which are pairwise exclusive,
+  so S ≤ 2. Hence S > 2 implies guessing probability below 1 in every context, for every three-context GHZ graph.
+* H33 therefore certifies randomness for every v > 7/27, and no other inequality on the 33 events does better
+  (proved; `python3 applications/noise.py` finds the same by linear programming). At v = 7/27 the behaviour is the
+  mixture of the 72 incident point–line pairs with weight 2/243 each and the 24 pairs of distinct parallel lines
+  of different copies with weight 11/648 each. With losses instead of noise the threshold is an efficiency of
+  2/3, with weights 1/108 and 1/72.
 * Knowing the full behaviour helps only a little, about 0.1 bit.
 
 ### 1.5 Weak seeds and the number of settings (proved for ideal devices)
@@ -216,8 +221,11 @@ For comparison, the same threshold for KCBS is 0.585, and tests that work on eve
 
 ### 2.3 A dimension witness (proved)
 
-In model E, if n events have positive probability and S = 3, the device's state and events span a space of
-dimension at least (n + 7)/2, and at least |I_k| + 8 for each context. A single measurement with N outcomes
+In model E, if n of the projections are nonzero and S = 3, the device's Hilbert space has dimension at least
+(n + 7)/2, and at least n_k + 8 for each context with n_k nonzero events. This holds for mixed states and any
+rank: with Π_k the sum of the projections of context k and Q the projection onto the intersection of their
+ranges (rank q ≥ 1), tr(Π₁Π₂Π₃) = 0, and Lemma 1.4 applied to Π_k − Q on the complement of Q gives
+2D ≥ Σ rank Π_k + 7q. A single measurement with N outcomes
 certifies dimension N. Three such measurements, with N events each, certify (3N + 7)/2.
 
 ### 2.4 Parallel repetition is exact (proved)
@@ -232,9 +240,11 @@ exponential for every v > 7/27.
 With one shared setting, the contexts Aᵏ, Bᵏ and Cᵏ alone form a three-context GHZ paradox with 9ᵏ + 2·12ᵏ events
 in dimension 20ᵏ: a triangle would need a triangle in every coordinate.
 
-### 2.5 The communication gap is always one (computed)
+### 2.5 The communication gap is always one (proved for the examples)
 
-W − d = −1 + ½ Σ (λ − 1)(2 − λ) over the eigenvalues λ ≠ 3 of F. Numerically the sum is 4 in each rigid example:
+W − d = −1 + ½ Σ (λ − 1)(2 − λ) over the eigenvalues λ of F on ψ⊥. The sum is 4 in each rigid example. For
+H(4,3) the spectrum is {3, 2², (5/3)⁹, (4/3)⁹, 1⁶} (§4.7 of `RESULTS.md`); for Perkel the Gram matrix is 1 + A/3
+and the eigenvalues on ψ⊥ are the roots of λ² − 3λ + 19/9 = 0, each with (λ − 1)(2 − λ) = 1/9 and multiplicity 18.
 
 | graph | d | W |
 |---|---|---|
@@ -243,7 +253,7 @@ W − d = −1 + ½ Σ (λ − 1)(2 − λ) over the eigenvalues λ ≠ 3 of F. 
 | Perkel | 37 | 38 |
 
 Equivalently Σ_{k<l} tr(Π_k Π_l) = n − d − 1. The same holds for every extremal realization, whose F has spectrum
-{3, 2^(d−17), (3/2)^16}. It fails for the non-rigid affine graphs, where W < d. I expect it to hold for every
+{3, 2^(d−17), (3/2)^16}. It fails for the non-rigid affine graphs, where W < d (H(4,4): W = 104/3, d = 43). I expect it to hold for every
 aligned triple (§3.2 of `RESULTS.md`) and have not proved it. Whether a (d + 1)-message protocol exists for
 H(4,3) and Perkel, as it does for H33, is open.
 
@@ -287,11 +297,10 @@ operations on qudits.
 
 ## 4. Suggested order of work
 
-1. Add Theorem A1, the table of §1.3 and the curve of §1.4 to the paper as a third application. It is the
-   strongest of the three and needs no new experiment design: generation rounds are direct detection.
+1. Done: Theorem A1, the table of §1.3 and the curve of §1.4 are the section "Certified randomness" of the PRA,
+   with a paragraph in the PRL. §2 and §3.1 are its section "Limits and scaling".
 2. Make §1.4 exact for H33 with dual certificates, as was done for the self-testing constant.
 3. Work out the robust form of Proposition A2, which decides whether a dimension-only claim is realistic.
-4. Decide whether Proposition A4 and Proposition A3 belong in the paper as remarks.
 
 ## Files
 
