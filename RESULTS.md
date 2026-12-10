@@ -156,6 +156,11 @@ equality n = 2d − 7 holds in Corollary 1.5. H33 is extremal.
 
 ## 2. Applications
 
+Further applications are in [`applications/README.md`](applications/README.md): certified randomness (every
+three-context paradox gives at least log₂9 bits per round; H33 gives 3.17 to 3.58, with three settings and
+arbitrarily weak seeds), the noise law v > 7/(d+7), a dimension witness, and a proof that three stabilizer bases
+never give a three-context paradox.
+
 ### 2.1 Self-testing with H33
 
 Full checks: `search/self_test.py` (log `search/self_test.log`). This is the graph-theoretic self-testing of Bharti
