@@ -37,7 +37,7 @@ with code in `ks3d/`. Its §7 explains why the spectral methods of §1 and §3 b
 |---|---|
 | (1) smaller graph than Perkel (57 vertices) | **H33: 33 events, dimension 20** (exact; §1.1). Built from the affine plane AG(2,3): the 9 points form one context and two copies of the 12 lines the other two. Its realization is unique, so dimension 20 is forced, real or complex. It came from the equality case of Theorem 1.2, not from a search. Previous records: the 36-vertex tri-Cayley graph H36 (dimension 26) and Perkel (57 vertices, dimension 37); see §4. |
 | (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 1.3). The projection bound **n ≤ 2d − 7** (Corollary 1.5) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 1.6). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 1.9; §1.3). In every d ≥ 21 it is attained by edge blow-ups of H33 (Proposition 1.10). Whether 30–32 events or dimension 19 are possible is open. |
-| (3) applications | §2. **H33 self-tests its realization** (Theorem 2.1), robustly with error O(√ε) and an explicit constant (Proposition 2.2). **One-way communication:** sampling the H33 statistics needs exactly 33 classical values with private coins, 21 with shared randomness, and a 20-dimensional quantum message ([`H33/communication.md`](H33/communication.md)). |
+| (3) applications | §2. H33 self-tests its realization (Theorem 2.1) with error O(√ε) and an explicit constant (Proposition 2.2). The three H33 measurements give an N-player parity game with quantum optimum (2 + √3)/4 and local optimum [1 + (2/3)^(N−1)]/2 (Theorem 2.3). Two H33 measurements implement the readouts for 2D hidden linear function circuits (Proposition 2.4). One copy admits exact one-way costs of 33 private-coin classical values, 21 public-coin classical values, and quantum dimension 20. The public-coin classical optimum for k copies is 21^k (Theorem 2.5). |
 | (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
 | (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.9). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.3, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.6–5.7):**
@@ -246,6 +246,30 @@ individually in the stored bases. There is no prior entanglement and no other co
 ρ_i → vρ_i + (1 − v)I/20 with ideal measurements, it certifies more than 20 classical values for v > 727/747 ≈ 97.3%.
 That is sufficient, not necessary. A physical test must enforce the message resource; a homodyne amplitude record can
 itself carry more than 20 values.
+
+### 2.3 Scalable games, circuits and communication with H33
+
+**Theorem 2.3 (three-question H33 parity game).** Give each of N ≥ 2 separated players one of the three H33
+contexts. They return +1 for any original event and −1 for any completion. On an entangled state encoded in
+one of the trine planes of Proposition 1.7, the optimal quantum winning probability is (2 + √3)/4 ≈ 93.30%
+when the sum of the questions is promised to have residue zero or one, and 7/8 in the version sampling all tuples. The optimal local
+winning probability with shared randomness is [1 + (2/3)^(N−1)]/2. Even arbitrary cooperation inside either side
+of a bipartition gives at most 5/6 when the sides share only classical randomness. A bounded-fan-in classical
+circuit exceeding 5/6 needs depth Ω(log N) after the questions arrive, allowing arbitrary wiring. The quantum
+strategy requires a shared cat state before the questions arrive. [Game, input distribution and proof](applications/scaling.md#1-a-parity-game-using-all-three-h33-measurements)
+
+**Proposition 2.4 (logical Pauli readout).** One B-line and the union of its two distinct parallel C-line partners
+give anticommuting binary observables on an explicit H33 plane. Preparing the B-line at every grid site, applying
+logical controlled-Z gates in four nearest-neighbour layers and reading B or C realizes the 2D hidden linear
+function task with certainty. The randomized bounded-fan-in classical depth is Ω(log n) for high worst-case
+success by the Bravyi–Gosset–König theorem. This construction includes state preparation and requires two-site
+entangling gates. [Encoding and circuit](applications/scaling.md#2-an-h33-readout-for-shallow-quantum-circuits)
+
+**Theorem 2.5 (exact product communication).** For k independent uses of the full 33-preparation table with
+separately chosen context queries, exactly 21^k classical message values are necessary and sufficient, even with an
+arbitrary joint encoder, joint decoder and unlimited shared randomness. A quantum message of dimension 20^k
+suffices, and the quantum trace bound scales as (33²/57)^k. The optimal fixed lengths at three copies are 14 classical
+bits and 13 qubits. [Message bound and experimental witness](applications/scaling.md#3-exact-communication-for-the-full-h33-table)
 
 ---
 

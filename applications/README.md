@@ -18,6 +18,9 @@ Notation as in `RESULTS.md`: `H` is the non-orthogonality graph, `G` its complem
 | Noise law | every three-context paradox in dimension d needs visibility > 7/(d+7); H33 and its blow-ups attain it | proved (§2.2) |
 | Dimension witness | n nonzero events certify device dimension ≥ (n+7)/2 from three settings, for mixed states and any rank | proved (§2.3) |
 | Communication | the classical bound is W = d + 1 in H33, H(4,3), Perkel and every extremal realization | proved (§2.5) |
+| Three H33 settings at each of N sites | parity game wins with probability (2 + √3)/4 under a promise or 7/8 with all tuples sampled, against a local optimum of [1 + (2/3)^(N−1)]/2 | [proved](scaling.md#1-a-parity-game-using-all-three-h33-measurements) |
+| Shallow circuits | a B-line and two C-lines implement the readouts of the 2D hidden linear function circuit | [proved](scaling.md#2-an-h33-readout-for-shallow-quantum-circuits) |
+| Communication with k H33 systems | exact public-coin classical cost 21^k message values, quantum dimension at most 20^k | [proved](scaling.md#3-exact-communication-for-the-full-h33-table) |
 | Stabilizer measurements | three stabilizer bases never give a three-context paradox, for any state | proved (§3.1) |
 
 ## 1. Semi-device-independent randomness
@@ -204,7 +207,9 @@ as in the ε-orthogonality of arXiv:2412.20126 or the commutator bound of arXiv:
 * The witness W of §2.2 of `RESULTS.md` equals (3n − tr F²)/2, where F is the frame operator. Since
   tr F² ≥ n²/d, W ≤ d·x(3 − x)/2 ≤ 9d/8 with x = n/d. The advantage measured by W is at most log₂(9/8) ≈ 0.17 bit.
 
-So a separation that grows with the system cannot be a ratio or a message length. The quantities below do grow.
+These bounds apply to one device with three queries. Giving each of k systems its own query permits 3^k joint
+settings. In this model H33 has an exponential ratio of Bell biases and a growing difference in fixed-length
+one-way communication costs. [Games, circuits and communication](scaling.md)
 
 ### 2.2 Noise tolerance tends to one (proved)
 

@@ -12,6 +12,11 @@ message**, including protocols with shared randomness. Both models have one use 
 channel and no prior shared entanglement or other communication. These statements concern exact
 sampling and message dimension. Both 20 and 21 round up to five in fixed-length binary encoding.
 
+For $k$ input labels and $k$ separately chosen context queries, the exact shared-randomness classical cost is
+$21^k$ message values even with joint encoding and decoding. Sending the product of the quantum states costs
+dimension $20^k$. The first whole-bit difference occurs at three copies, with optimal costs of 14 classical bits and
+13 qubits. [Product theorem and witness for imperfect data](../applications/scaling.md#3-exact-communication-for-the-full-h33-table)
+
 ## Private coins
 
 Write P for the 33-by-33 table of event columns, with each column taken from its own measurement.
