@@ -2478,14 +2478,36 @@ is pairwise non-orthogonal. For m = 4 this is Route A.
 * Three complete bases and one more ray can be clique-free: the three completed H33 contexts and ψ (d = 20, 61 rays;
   checked, with real vectors). So the count "K4-free ⇒ at most 3d rays" is false, and a proof must use that the
   fourth set is a complete basis.
+  The 21-ray set of Lisoněk et al. is a stronger counterexample to that count (21 > 18 in d = 6, see (b)).
 
-**(b) Route A as a case of Erdős's problem.** Let α(d,t) be the largest number of pairwise non-parallel vectors in
-R^d such that any t+1 of them contain an orthogonal pair. Then α(d,t) ≥ td, α(d,2) = 2d (Rosenfeld), and
-α(4,5) ≥ 24 (Füredi–Stanley; these are the six bases of the square). The union of four clique-free bases would give
-α(d,3) ≥ 4d. The examples in (a) give **α(8,4) ≥ 40 > 32** and **α(20,3) ≥ 61 > 60**, both with real vectors. A short
-literature search found only the cases t = 5 and large t (Alon–Szegedy) stated; whether the two values above are
-known was not settled. Balla, Letzter and Sudakov (arXiv:1905.01539, Theorem 8) bound the dimension of K_{t+1}-free
-sets from below by a power of n; as far as I read it this allows 4d vectors for t = 3, so it does not decide Route A.
+**(b) Route A as a case of Erdős's problem.** Let α(d,t) be the largest number of nonzero vectors in R^d such that any
+t+1 of them contain an orthogonal pair, and α_C(d,t) the same for C^d. Then α(d,t) ≥ td (t bases), and Erdős asked
+whether equality holds. Known: α(d,2) = 2d (Rosenfeld), α(2,t) = 2t and α(4,5) ≥ 24 from the F4 rays
+(Füredi–Stanley, Graphs Combin. 8, 391 (1992); these are Peres's 24 rays, and the six bases in their proof are the
+six contexts of the square). Füredi and Stanley also note α(d,s)+α(d,t) ≤ α(d,s+t) and α(d,t)+α(d',t) ≤ α(d+d',t), so
+equality fails for d ≥ 4, t ≥ 5; they leave t ≤ 4 and d ≤ 3. Upper bound for fixed t: O(d^{(t+1)/3}) (Balla, Letzter,
+Sudakov, arXiv:1905.01539), so O(d^{4/3}) for t = 3. Route A needs α_C(D,3) ≥ 4D.
+
+* **Regular KS sets.** Let V be a set of rays in C^d and 𝓑 a family of bases in V with every ray in exactly r of
+  them, such that no pairwise non-orthogonal set meets every member of 𝓑 (true for a KS set with 𝓑 = all its bases).
+  A pairwise non-orthogonal set S has r|S| ≤ |𝓑| with equality excluded, so |S| < |𝓑|/r = |V|/d. Hence
+  **α_C(d,t) ≥ |V| > td for t = ⌈|V|/d⌉ − 1.** With Rosenfeld's bound (which holds for complex vectors: tr G(G−1)(G−2) = 0
+  for a triangle-free Gram matrix, and x(x−1)(x−2) ≥ 2(x−2) for x ≥ 0) this also gives |V| > 3d, i.e. |𝓑| > 3r:
+  at least four disjoint bases, and at least seven bases if every ray lies in two.
+* Checked (`ks/thresholds.py`, Part 3): 21 rays in C^6 (Lisoněk et al., 7 bases, r = 2) give **α_C(6,3) ≥ 21 > 18**;
+  18 rays in R^4 (Cabello et al., 9 bases, r = 2) give **α(4,4) ≥ 18 > 16**; the 40 rays of the pentagram
+  (25 bases, r = 5) give **α(8,4) ≥ 40 > 32**; Peres's 24 rays (24 bases, r = 4) give α(4,5) ≥ 24.
+* Realification (v and iv in R^{2d}) gives 2α_C(d,t) ≤ α(2d,t), so **α(12,3) ≥ 42 > 36** (checked on all 4-sets).
+* Consequences: α(d,3) ≥ 3d + 6⌊d/12⌋, α(d,4) ≥ 4d + 8⌊d/8⌋, α(d,4) ≥ 4d+2 for d ≥ 4. So α(d,t) = td for all d
+  iff t ≤ 2. Open as far as I know: d = 3, and t = 3 with 4 ≤ d ≤ 11. Among the rays with coordinates in {0,±1} in
+  R^3 and R^4 no set beats 3d for t = 3 (integer program, optimal).
+* Three bases plus an orthonormal set Y of GHZ states give 3D + |Y| rays with an orthogonal pair among any four, and
+  conversely every member of such a Y is a GHZ state. Route A is |Y| = D. The 61 rays of (a) are |Y| = 1; as a bound
+  α(20,3) ≥ 61 is weaker than the 66 from the line above.
+* For Route A the link is one-directional. A bound α_C(D,3) < 4D would exclude it; the known bounds are 7D/2 from
+  below (6 | D) and O(D^{4/3}) from above. A set of 4D such rays need not be four bases.
+* I found no source for t = 3 or t = 4 (two web searches, Füredi–Stanley, Alon–Szegedy and
+  Balla–Letzter–Sudakov read), and none linking KS sets to this problem. This is not a proof that none exists.
 
 **(c) An exact identity for the K4 amplitude.** For any four orthonormal bases write
 C(a,b,c,d) = ⟨a|b⟩⟨b|c⟩⟨c|d⟩⟨d|a⟩, K = ΣC over transversals with a ~ c and b ~ d (only K4s contribute), and

@@ -6,6 +6,12 @@ Part 1 (exact supports, floating-point overlaps):
   * the identity K = D + Sq for the four-cycle amplitude on sub-families with many orthogonalities.
 Part 2: 61 real unit vectors in R^20 (three completed H33 contexts and the GHZ state) such that
   every four of them contain an orthogonal pair.
+Part 3 (Erdos's problem, alpha(d,t) = most vectors with an orthogonal pair among any t+1):
+  * KS sets in which every ray lies in the same number of bases (21 rays in C^6, 18 and 24 rays in R^4,
+    40 rays in R^8): number of bases, rays per basis count, largest set of pairwise non-orthogonal rays;
+  * the 42 real vectors in R^12 obtained from the 21 rays and their multiples by i;
+  * integer program: among the rays with coordinates in {0,+-1} in R^3 and R^4, the largest set with an
+    orthogonal pair among any four has 3d members (needs scipy; about half a minute).
 Run: python3 ks/thresholds.py
 """
 import numpy as np, itertools as it
@@ -99,3 +105,69 @@ for q in it.combinations(range(61),4):
 print('4-sets with no orthogonal pair:',bad)
 tri=sum(1 for a in range(20) for b in range(20,40) for c in range(40,60) if N[a,b] and N[b,c] and N[a,c])
 print('triangles among the three bases:',tri)
+
+# ---------------- Part 3: regular KS sets as nearly orthogonal sets ----------------
+def nonorth(R):
+    G=abs(R.conj()@R.T)>1e-9; np.fill_diagonal(G,False); return G
+def max_clique(G):
+    best=[0]
+    def ext(sz,cand):
+        best[0]=max(best[0],sz)
+        if sz+len(cand)<=best[0]: return
+        for i,v in enumerate(cand): ext(sz+1,[u for u in cand[i+1:] if G[v][u]])
+    ext(0,list(range(len(G)))); return best[0]
+def all_bases(R):
+    n,d=R.shape; O=~nonorth(R); np.fill_diagonal(O,False); res=[]
+    def ext(cl,cand):
+        if len(cl)==d: res.append(tuple(cl)); return
+        for i,v in enumerate(cand): ext(cl+[v],[u for u in cand[i+1:] if O[v][u]])
+    ext([],list(range(n))); return res
+def canon_rays(vs):
+    out=[]
+    for v in vs:
+        v=np.array(v,complex); v=v/np.linalg.norm(v)
+        if not any(abs(abs(np.vdot(u,v))-1)<1e-9 for u in out): out.append(v)
+    return np.array(out)
+def report(name,R):
+    n,d=R.shape; B=all_bases(R); deg=np.zeros(n,int)
+    for b in B:
+        for v in b: deg[v]+=1
+    w=max_clique(nonorth(R)); t=-(-n//d)-1
+    assert len(set(deg))==1 and w<=t and n>t*d
+    print(f'{name}: d={d} rays={n} bases={len(B)} r={deg[0]} largest pairwise non-orthogonal set={w}, so alpha({d},{t})>={n}>{t*d}')
+    return R
+om=np.exp(2j*np.pi/3); ch={'0':0,'1':1,'w':om,'W':om**2}
+B21=["100000 010000 001000 000100 000010 000001","100000 001111 0101wW 0110Ww 01wW01 01Ww10",
+     "010000 001111 1001Ww 1010wW 10Ww01 10wW10","001000 0101wW 1001Ww 110011 wW0101 Ww0110",
+     "000100 0110Ww 1010wW 110011 Ww1001 wW1010","000010 01wW01 10Ww01 wW0101 Ww1001 111100",
+     "000001 01Ww10 10wW10 Ww0110 wW1010 111100"]
+R21=report('21 rays (Lisonek et al.)',canon_rays([[ch[c] for c in v] for b in B21 for v in b.split()]))
+def parse(v):
+    out=[];i=0
+    while i<len(v):
+        if v[i]=='-': out.append(-int(v[i+1])); i+=2
+        else: out.append(int(v[i])); i+=1
+    return out
+B18=["0001 0010 1100 1-100","0001 0100 1010 10-10","1-11-1 1-1-11 1100 0011","1-11-1 1111 10-10 010-1","0010 0100 1001 100-1",
+     "1-1-11 1111 100-1 01-10","11-11 111-1 1-100 0011","11-11 -1111 1010 010-1","111-1 -1111 1001 01-10"]
+report('18 rays (Cabello et al.)',canon_rays([parse(v) for b in B18 for v in b.split()]))
+report('24 rays (Peres; F4)',canon_rays([v for v in it.product([0,1,-1],repeat=4) if sum(map(abs,v)) in (1,2,4)]))
+report('40 rays (pentagram)',canon_rays([b[:,j] for b in pent for j in range(8)]))
+X42=np.vstack([np.hstack([R21.real,R21.imag]),np.hstack([(1j*R21).real,(1j*R21).imag])])
+G42=nonorth(X42)
+assert np.linalg.matrix_rank(X42)==12 and abs(X42@X42.T-np.eye(42)).max()<1-1e-9
+print('42 real vectors in R^12: 4-sets with no orthogonal pair:',
+      sum(1 for q in it.combinations(range(42),4) if all(G42[a][b] for a,b in it.combinations(q,2))))
+try:
+    from scipy.optimize import milp, LinearConstraint, Bounds
+    from scipy.sparse import lil_matrix
+    for d in (3,4):
+        R=canon_rays([v for v in it.product([0,1,-1],repeat=d) if any(v)]); n=len(R); G=nonorth(R)
+        K4=[q for q in it.combinations(range(n),4) if all(G[a][b] for a,b in it.combinations(q,2))]
+        A=lil_matrix((len(K4),n))
+        for r_,q in enumerate(K4):
+            for v in q: A[r_,v]=1
+        res=milp(-np.ones(n),constraints=LinearConstraint(A.tocsr(),-np.inf,3),integrality=np.ones(n),bounds=Bounds(0,1))
+        print(f'rays with coordinates in {{0,+-1}} in R^{d}: {n} rays, largest set with an orthogonal pair among any four: {round(-res.fun)} (optimal: {res.status==0}); 3d={3*d}')
+except ImportError:
+    print('scipy not available: integer program skipped')
