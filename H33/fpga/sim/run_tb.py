@@ -6,9 +6,11 @@ Icarus Verilog testbench sim/tb_core.v, and checks:
   * the ring buffer: a against the model integrator, y against the model 18-bit MAC;
   * zero mean per window (compensation), probabilities y^2 / sum y^2 against |<b|psi>|^2;
   * sync position and width, hold behaviour, late counters.
-Usage: python3 H33/fpga/sim/run_tb.py            (needs iverilog; exits non-zero on any failure)
+Usage: python3 H33/fpga/sim/run_tb.py [test ...]    (exits non-zero on any failure; tests: see TESTS, default all)
+Simulator: Icarus Verilog if iverilog is on PATH, else Vivado's xsim (XILINX_VIVADO, or the default install
+folder); H33_SIM=iverilog or H33_SIM=xsim chooses.
 """
-import math, os, subprocess, sys, tempfile
+import math, os, shutil, subprocess, sys, tempfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,19 +80,60 @@ def mac(C, a, y_shift):
 
 
 # ---------------------------------------------------------------------------------------------- running
+def _vivado_bin():
+    for d in (os.environ.get("XILINX_VIVADO"), r"C:\Xilinx\Vivado\2024.2", "/tools/Xilinx/Vivado/2024.2"):
+        if d and os.path.isdir(os.path.join(d, "bin")):
+            return os.path.join(d, "bin")
+    return None
+
+
+def _xtool(name):
+    return os.path.join(_vivado_bin(), name + (".bat" if os.name == "nt" else ""))
+
+
 def build():
-    out = os.path.join(tempfile.gettempdir(), "h33_tb.vvp")
-    subprocess.run(["iverilog", "-g2012", f"-Ptb_core.LOOP={LOOP}", "-o", out, "-s", "tb_core",
-                    os.path.join(HERE, "tb_core.v")] + RTL, check=True)
-    return out
+    """Compile the testbench; returns (simulator, compiled design) for simulate()."""
+    sim = os.environ.get("H33_SIM") or ("iverilog" if shutil.which("iverilog") else "xsim")
+    tb = os.path.join(HERE, "tb_core.v")
+    if sim == "iverilog":
+        out = os.path.join(tempfile.gettempdir(), "h33_tb.vvp")
+        subprocess.run(["iverilog", "-g2012", f"-Ptb_core.LOOP={LOOP}", "-o", out, "-s", "tb_core", tb] + RTL,
+                       check=True)
+        return sim, out
+    if sim != "xsim" or _vivado_bin() is None:
+        sys.exit(f"no simulator: iverilog is not on PATH and Vivado's xsim was not found (H33_SIM={sim!r})")
+    d = os.path.join(tempfile.gettempdir(), "h33_xsim")
+    os.makedirs(d, exist_ok=True)
+    # (the options go through a file: the Windows .bat wrappers split arguments at '=')
+    with open(os.path.join(d, "xelab.opt"), "w") as f:
+        f.write(f"-generic_top LOOP={LOOP} -debug off -s h33_tb work.tb_core\n")
+    for tool, args in (("xvlog", [tb] + RTL), ("xelab", ["-f", "xelab.opt"])):
+        r = subprocess.run([_xtool(tool)] + args, cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if r.returncode:
+            sys.exit(f"{tool} failed:\n{r.stdout}")
+    print(f"(simulator: Vivado xsim, {_vivado_bin()})")
+    return sim, d
 
 
 def simulate(vvp, cmds, optics=False, plusargs=()):
-    d = tempfile.mkdtemp(prefix="h33_tb_")
+    sim, design = vvp
+    # xsim finds its compiled image only in the folder it was compiled in, so its runs take turns there
+    d = tempfile.mkdtemp(prefix="h33_tb_") if sim == "iverilog" else design
+    for f in ("trace.txt", "reads.txt"):
+        if os.path.exists(os.path.join(d, f)):
+            os.remove(os.path.join(d, f))
     with open(os.path.join(d, "cmds.txt"), "w") as f:
         f.write("\n".join(cmds) + "\n")
-    subprocess.run(["vvp", "-n", vvp] + (["+optics"] if optics else []) + list(plusargs), cwd=d, check=True,
-                   stdout=subprocess.DEVNULL)
+    args = (["+optics"] if optics else []) + list(plusargs)
+    if sim == "iverilog":
+        subprocess.run(["vvp", "-n", design] + args, cwd=d, check=True, stdout=subprocess.DEVNULL)
+    else:
+        with open(os.path.join(d, "xsim.opt"), "w") as f:              # (a file: the .bat splits at '=')
+            f.write("".join(f"--testplusarg {a.lstrip('+')}\n" for a in args))
+        r = subprocess.run([_xtool("xsim"), "h33_tb", "-R", "-f", "xsim.opt"], cwd=d, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if r.returncode or "ERROR:" in r.stdout:
+            sys.exit(f"xsim failed:\n{r.stdout}")
     tr = np.loadtxt(os.path.join(d, "trace.txt"), dtype=np.int64)
     reads = {}
     with open(os.path.join(d, "reads.txt")) as f:
@@ -361,6 +404,20 @@ def in_offset_test(vvp):
     check(np.array_equal(raw3, -raw0), "with IN_OFF and adc_neg: the raw capture is -(adc - IN_OFF)")
 
 
+def _in2_stream(tr):
+    """IN2 from the first frame start on, as the tagger sees it: OUT2 delayed by LOOP + 1 (0 before the trace)."""
+    f0 = frame_starts(tr, 25)
+    t, dac2 = tr[:, 0], tr[:, 2]
+    idx = np.arange(int(f0[0]), int(t[-1]) + 1) - (LOOP + 1) - int(t[0])
+    return np.where(idx >= 0, dac2[np.clip(idx, 0, len(dac2) - 1)], 0)
+
+
+def _tag_tuple(t_):
+    """A decoded tag as emulate() gives it: (index from the first frame start, xa, xb, xc, xd, xp, xe)."""
+    return (int((int(t_["frame"]) - 1) * 125 + int(t_["sample"])),) + tuple(
+        int(t_[k]) for k in ("xa", "xb", "xc", "xd", "xp", "xe"))
+
+
 def tagger_test(vvp):
     """The IN2 click tagger against h33_tags.emulate, tag for tag: OUT2 (y of psi in context B, with its
     compensation pulses) is looped back into IN2, so every pulse above the threshold is a click."""
@@ -375,27 +432,26 @@ def tagger_test(vvp):
         rp.start()
         cmds = writes(rec) + [f"C {125 * frames}", "R %05x" % drv.R["TAG_CTRL"], "R %05x" % drv.R["TAG_THR"],
                               "R %05x" % drv.R["TAG_CNT"]]
-        cmds += ["R %05x" % (drv.TAGS + (i << 2)) for i in range(2 * 400)]
+        cmds += ["R %05x" % (drv.TAGS + (i << 2)) for i in range(drv.TAG_WORDS * 400)]
         tr, reads = simulate(vvp, cmds)
         st = rp.tagger_settings()
-        f0 = frame_starts(tr, 25)
         # IN2 at frame sample k of frame n is OUT2 at trace time f0[n] + k - (LOOP + 1); before the trace it is 0
-        t, dac2 = tr[:, 0], tr[:, 2]
-        first = int(f0[0])
-        idx = np.arange(first, int(t[-1]) + 1) - (LOOP + 1) - int(t[0])
-        x = np.where(idx >= 0, dac2[np.clip(idx, 0, len(dac2) - 1)], 0)
+        x = _in2_stream(tr)
         want = h33_tags.emulate(x, st["threshold"], st["rearm"], st["holdoff"], st["negative"])
         n = reads[drv.R["TAG_CNT"]][-1]
-        words = np.array([reads[drv.TAGS + (i << 2)][-1] for i in range(2 * min(n, 400))], dtype=np.uint32)
+        words = np.array([reads[drv.TAGS + (i << 2)][-1] for i in range(drv.TAG_WORDS * min(n, 400))],
+                         dtype=np.uint32)
         tags, _ = h33_tags.decode(words)
         # tags of the frames that were complete when TAG_CNT was read (the run goes on a little after the trace)
         want = [w for w in want if w[0] < 125 * (frames - 1)]
-        got = [(int((f - 1) * 125 + s_), int(a), int(b)) for f, s_, a, b in tags[:len(want)]]
+        got = [_tag_tuple(t_) for t_ in tags[:len(want)]]
         ctrl = reads[drv.R["TAG_CTRL"]][-1]
         ok_regs = (ctrl & 3) == (1 | (2 if st["negative"] else 0)) and (ctrl >> 8) == st["holdoff"]
+        bad = [k for k, (g, w) in enumerate(zip(got, want)) if g != w]
         check(ok_regs and n >= len(want) > 20 and n <= 400 and got == want,
-              f"{label}: {len(want)} tags in {frames - 1} frames equal the model (frame, sample, xa, xb); "
-              f"TAG_CNT {n}, clicks per frame {len(want) / (frames - 1):.1f}")
+              f"{label}: {len(want)} tags in {frames - 1} frames equal the model (frame, sample, xa, xb, xc, xd, "
+              f"xp, xe); TAG_CNT {n}, clicks per frame {len(want) / (frames - 1):.1f}"
+              + ("" if not bad else f"; first difference at tag {bad[0]}: {got[bad[0]]} != {want[bad[0]]}"))
     # clear: the count restarts and the next tag goes to slot 0
     rp, rec, amps, luts = setup()
     rp.set_tagger(level=800, rearm_level=300)
@@ -408,6 +464,47 @@ def tagger_test(vvp):
     c = reads[drv.R["TAG_CNT"]]
     check(c[0] > 10 and c[1] == 0 and c[2] == 0, f"clear and disable: TAG_CNT {c[0]} -> {c[1]}, and no tags while "
           f"disabled ({c[2]} after 300 cycles)")
+    tagger_ring_test(vvp)
+
+
+def tagger_ring_test(vvp, frames=None):
+    """More than a ringful of tags, many of them 2 samples apart (the smallest spacing: one tag's second write is
+    followed at once by the next tag's first): the slots on both sides of 0x80000 (slots 4095, 4096: the ring's two
+    address regions) and the wrap from slot 8191 to slot 0 hold the model's tags. OUT2's template alternates in
+    sign sample by sample, so that with threshold = re-arm level = 1 every other sample can click."""
+    kw = dict(level=1, rearm_level=1, holdoff=0)
+    rp, rec, amps, luts = setup(tpl_out=[1, -1, 1, -0.5, 1])      # (the input gain needs sum(tpl_out[:4]) != 0)
+    rp.set_tagger(**kw)
+    rp.start()
+    st = rp.tagger_settings()
+    if frames is None:      # clicks per frame of this setting, from the model on a short run
+        tr, _ = simulate(vvp, writes(rec) + [f"C {125 * 8}"])
+        x = _in2_stream(tr)
+        cpf = sum(1 for w in h33_tags.emulate(x, st["threshold"], st["rearm"], st["holdoff"]) if 500 <= w[0] < 875) / 3
+        frames = int(math.ceil((h33_tags.NTAGS + 300) / cpf)) + 4
+    slots = [0, 1, 2, 4094, 4095, 4096, 4097, 8190, 8191]
+    # stop before the reads, so that the ring stays as the trace left it
+    cmds = writes(rec) + [f"C {125 * frames}", "W %05x 00000000" % drv.R["TAG_CTRL"], "R %05x" % drv.R["TAG_CNT"]]
+    cmds += ["R %05x" % (drv.TAGS + 16 * k + 4 * w) for k in slots for w in range(drv.TAG_WORDS)]
+    tr, reads = simulate(vvp, cmds)
+    n = reads[drv.R["TAG_CNT"]][-1]
+    want = h33_tags.emulate(_in2_stream(tr), st["threshold"], st["rearm"], st["holdoff"])
+    ok, msg = True, []
+    for k in slots:
+        m = k + h33_tags.NTAGS * ((n - 1 - k) // h33_tags.NTAGS)       # the newest tag in slot k
+        w = np.array([reads[drv.TAGS + 16 * k + 4 * j][-1] for j in range(drv.TAG_WORDS)], dtype=np.uint32)
+        got = _tag_tuple(h33_tags.decode(w)[0][0])
+        good = m < len(want) and got == want[m]
+        ok &= good
+        if not good:
+            msg.append(f"slot {k} (tag {m}): {got} != {want[m] if m < len(want) else None}")
+    gaps = np.diff([w[0] for w in want])
+    gap, n2 = int(gaps.min()), int((gaps == 2).sum())
+    # (the clicks of the few cycles between the end of the trace and the disabling write are not in the model)
+    check(ok and len(want) <= n <= len(want) + 4 and n > h33_tags.NTAGS + 2 and gap == 2 and n2 > 1000,
+          f"ring of {h33_tags.NTAGS} after {n} tags ({frames} frames, {n / frames:.1f} clicks per frame, {n2} of them "
+          f"2 samples after the one before): slots {slots} (0x80000 between 4095 and 4096, the wrap after 8191) hold "
+          f"the model's tags (TAG_CNT {n}, model {len(want)} in the trace)" + ("" if ok else "; " + "; ".join(msg[:3])))
 
 
 def raw_capture_in2_test(vvp):
@@ -474,8 +571,27 @@ def ring_freeze_test(vvp):
           f"just before it, one per frame, oldest first ({sum(h is not None for h in hit)} of 17 matched)")
 
 
+TESTS = ("scenarios", "sign", "hold", "raw", "raw_in2", "in_offset", "tagger", "ring_freeze", "triangle")
+
+
 def main():
+    which = sys.argv[1:] or TESTS
+    unknown = [w for w in which if w not in TESTS]
+    if unknown:
+        sys.exit(f"unknown test(s) {unknown}; tests: {', '.join(TESTS)}")
     vvp = build()
+    if "scenarios" in which:
+        scenarios(vvp)
+    for name, fn in (("sign", sign_test), ("hold", hold_test), ("raw", raw_capture_test),
+                     ("raw_in2", raw_capture_in2_test), ("in_offset", in_offset_test), ("tagger", tagger_test),
+                     ("ring_freeze", ring_freeze_test), ("triangle", triangle_test)):
+        if name in which:
+            fn(vvp)
+    print(f"\n{'ALL CHECKS PASSED' if not FAILS else f'{len(FAILS)} CHECK(S) FAILED'}")
+    sys.exit(1 if FAILS else 0)
+
+
+def scenarios(vvp):
     scenario(vvp, "psi, context B, LUT off, pre-emphasis off", ctx="B")
     scenario(vvp, "psi, context C, arcsin LUT + pre-emphasis (digital loop)", ctx="C", lut=True, pre=True,
              p_tol=None)
@@ -489,16 +605,6 @@ def main():
     # cycle the next window starts); alternating signs keep the compensation level in range
     scenario(vvp, "full template (1,1,1,1,1), all 20 bins on", ctx="B", tpl_out=[1, 1, 1, 1, 1],
              prep=[(-1) ** i * (1 - 0.03 * i) for i in range(20)])
-    sign_test(vvp)
-    hold_test(vvp)
-    raw_capture_test(vvp)
-    raw_capture_in2_test(vvp)
-    in_offset_test(vvp)
-    tagger_test(vvp)
-    ring_freeze_test(vvp)
-    triangle_test(vvp)
-    print(f"\n{'ALL CHECKS PASSED' if not FAILS else f'{len(FAILS)} CHECK(S) FAILED'}")
-    sys.exit(1 if FAILS else 0)
 
 
 if __name__ == "__main__":

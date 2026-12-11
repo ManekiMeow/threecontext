@@ -26,8 +26,9 @@ table and the pre-emphasis run at LINEAR of full scale (--linear); full-scale fi
     range and a 4-sample pulse overshoots by ~30 %, so full scale clips the ADC. LINEAR = 0.5. A full-scale single
     sample (an 8 ns full swing) is itself slightly slew-limited: a model built from it misses psi by 5.7 %, one built
     at a quarter of full scale by 1.2 %, hence CH_AMP.
-The click tagger on IN2 (from ID 0x48330003) is tested with the same OUT2 -> IN2 cable: every OUT2 pulse above the
-threshold is a "click" at a known frame sample, which the tags must reproduce (see test_tagger).
+The click tagger on IN2 (from ID 0x48330003; tags of 4 words with the samples xp..xe from ID 0x48330004) is tested
+with the same OUT2 -> IN2 cable: every OUT2 pulse above the threshold is a "click" at a known frame sample, which the
+tags must reproduce, and the six samples of each tag must be the raw capture's samples around it (see test_tagger).
 IN1's DC offset (about -186 codes on LV) is measured with OUT1 dark and written to IN_OFF before the tests that use
 IN1 (from ID 0x48330002); without it the offset enters every bin, because the input taps do not sum to zero.
 """
@@ -731,7 +732,7 @@ def test_tagger(rp):
     level = (peak - base) / 2
     thr, rearm = int(round(base + level)), int(round(base + level / 2))
     emu = h33_tags.emulate(raw.ravel(), thr, rearm)
-    s_emu = sorted({i % FRAME for i, _, _ in emu})
+    s_emu = sorted({e[0] % FRAME for e in emu})
     info(f"one pulse per frame on OUT2 (bin 3): IN2 baseline {base:.0f}, peak {peak:.0f} codes; threshold {thr}, "
          f"re-arm {rearm}; a raw capture of 16 frames crosses it at frame sample(s) {s_emu}, {len(emu)} times")
     tags, lost, n = _tag_burst(rp, 2e-3, level=level, baseline=base)
@@ -746,6 +747,24 @@ def test_tagger(rp):
           f"{tags['xb'].min()}..{tags['xb'].max()}")
     tc = h33_tags.crossing_time(tags, thr)
     info(f"interpolated crossing time: frame sample {tc.mean():.3f}, RMS {8 * tc.std():.2f} ns (sample grid 8 ns)")
+    # words 1-3: the six samples xp xa [xb] xc xd xe of every tag are the raw capture's samples around the crossing
+    # (the pulse is the same in every frame, so they agree within the ADC noise)
+    if len(s_emu) == 1 and len(tags):
+        mean = raw.astype(float).mean(0)
+        dev = {k: float(np.abs(np.median(tags[k]) - mean[(s_emu[0] + h33_tags.SAMPLE_POS[k]) % FRAME]))
+               for k in h33_tags.SAMPLE_POS}
+        spread = max(float(tags[k].astype(float).std()) for k in h33_tags.SAMPLE_POS)
+        tol = max(8.0, 0.03 * (peak - base))
+        DATA["tag_samples_dev"] = np.array(list(dev.values()))
+        check(max(dev.values()) < tol and spread < tol,
+              "tag words 1-3: xp, xa, xb, xc, xd, xe equal the raw capture at frame samples s-2 .. s+3 (median "
+              "deviation " + ", ".join(f"{k} {v:.1f}" for k, v in dev.items()) + f" codes; spread {spread:.1f}; "
+              f"tolerance {tol:.0f})")
+        tf, amp, res = h33_tags.fit_time(tags, template=(8.0 * np.arange(-3, 8), np.r_[0.0, mean[
+            [(s_emu[0] + k) % FRAME for k in range(-2, 8)]] - base]))
+        info(f"template fit with the raw capture's own pulse as the template (8 ns grid): frame sample "
+             f"{np.nanmean(tf):.3f}, RMS {8 * np.nanstd(tf):.3f} ns, amplitude {np.nanmedian(amp):.0f} codes "
+             f"(a loopback pulse comes at the same phase every frame, so this is the noise only)")
     # the ring read as one block equals word-by-word reads (the tagger is off, the ring is static)
     blk = rp.io.read_block(drv.TAGS, 256)
     one = np.array([rp.io.read32(drv.TAGS + 4 * i) for i in range(256)], dtype=np.uint32)
@@ -769,12 +788,23 @@ def test_tagger(rp):
     t0, got, lost_all = time.time(), 0, 0
     while time.time() - t0 < 0.5:
         w, l = rp.read_tag_words()
-        got += len(w) // 2; lost_all += l
+        got += len(w) // drv.TAG_WORDS; lost_all += l
     dt = time.time() - t0
     rp.tagger_enable(False)
     DATA["tag_throughput"] = np.array([got / dt, lost_all / dt])
     info(f"readout on the board at 1e6 clicks per second: {got / dt:.3g} tags per second read, {lost_all / dt:.3g} "
-         f"lost (ring of {drv.NTAGS})")
+         f"lost (ring of {drv.NTAGS}, {4 * drv.TAG_WORDS} bytes per tag)")
+    # the whole ring after that run (half a million clicks, one per frame): read in slot order from the oldest, its
+    # 8192 tags are consecutive frames, across 0x80000 (slots 4095 | 4096, the ring's second address region) too
+    n, s0 = rp.tag_count(), (s_emu[0] if s_emu else -1)
+    ring = h33_tags.decode(rp.io.read_block(drv.TAGS, drv.TAG_WORDS * drv.NTAGS))[0]
+    seq = np.roll(ring, -(n % drv.NTAGS))
+    steps = np.diff(h33_tags.unwrap_frames(seq["frame"]))
+    one = np.array([rp.io.read32(drv.TAGS + 16 * 4095 + 4 * i) for i in range(2 * drv.TAG_WORDS)], dtype=np.uint32)
+    check(n > drv.NTAGS and np.all(steps == 1) and np.all(seq["sample"] == s0)
+          and np.array_equal(one, h33_tags.encode(ring[4095:4097])),
+          f"whole ring after {n} tags: {drv.NTAGS} consecutive frames in slot order, all at frame sample {s0} "
+          f"(frame steps {sorted(set(steps.tolist()))}); slots 4095 and 4096 read word by word equal the block read")
     # psi in context B: several pulses per frame, both signs
     restore(rp)
     _out_scale(rp, LINEAR)
@@ -794,8 +824,8 @@ def test_tagger(rp):
                                    key=lambda t: t[2])
         b = -base if neg else base
         thr, rearm = int(round(b + level)), int(round(b + rlevel))
-        per = [sorted(i % FRAME for i, _, _ in h33_tags.emulate(raw[f0:f0 + 3].ravel(), thr, rearm, negative=neg)
-                      if FRAME <= i < 2 * FRAME) for f0 in range(0, 14)]
+        per = [sorted(e[0] % FRAME for e in h33_tags.emulate(raw[f0:f0 + 3].ravel(), thr, rearm, negative=neg)
+                      if FRAME <= e[0] < 2 * FRAME) for f0 in range(0, 14)]
         want = per[0]
         tags, lost, n = _tag_burst(rp, 3e-4, level=level, rearm_level=rlevel, baseline=base, negative=neg)
         fr = h33_tags.unwrap_frames(tags["frame"])

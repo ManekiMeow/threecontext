@@ -22,7 +22,7 @@ signed 14 bit; a = 18 bit; matrix coefficients 18 bit, scaled by a power of two 
 import math, mmap, os, struct, time
 import numpy as np
 import h33_tags
-from h33_tags import NTAGS
+from h33_tags import NTAGS, TAG_WORDS
 
 BASE, SIZE = 0x4000_0000, 0x10_0000
 R = dict(ID=0x000, CTRL=0x004, STATUS=0x008, HOLD_CNT=0x00C, FRAME_CNT=0x010, CLIP1=0x014, CLIP2=0x018,
@@ -31,8 +31,8 @@ R = dict(ID=0x000, CTRL=0x004, STATUS=0x008, HOLD_CNT=0x00C, FRAME_CNT=0x010, CL
          PRE_K2=0x078, PRE_LEAK=0x07C, CAP=0x080, RING_CNT=0x084, CNT_CLR=0x088, CAP_CNT=0x08C, IN_OFF=0x090,
          TAG_CTRL=0x094, TAG_THR=0x098, TAG_CNT=0x09C)
 MAT, PREP, LUT1, LUT2, RING_A, RING_Y, RAW = 0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x58000, 0x60000
-TAGS = 0x70000                   # ring of NTAGS click tags, 2 words each
-ID_VALUE = 0x4833_0003
+TAGS = 0x70000                   # ring of NTAGS click tags, TAG_WORDS words each (0x70000-0x8FFFF)
+ID_VALUE = 0x4833_0004
 CTRL_BITS = dict(soft_hold=0, tri1=3, tri2=4, comp1=5, comp2=6, pre1=7, pre2=8, lut1=9, lut2=10, adc_neg=11,
                  dac1_neg=12, dac2_neg=13, raw_in2=14)
 MODES = dict(run=0, bypass=1, acquire=2)
@@ -368,7 +368,8 @@ class H33Pitaya:
     def tagger_settings(self):
         c, t = self.r("TAG_CTRL"), self.r("TAG_THR")
         return dict(enabled=bool(c & 1), negative=bool(c & 2), holdoff=(c >> 8) & 0xFF, threshold=signed(t, 14),
-                    rearm=signed(t >> 16, 14), id=self.r("ID"), frame_samples=FRAME, sample_ns=T_SAMPLE * 1e9)
+                    rearm=signed(t >> 16, 14), id=self.r("ID"), frame_samples=FRAME, sample_ns=T_SAMPLE * 1e9,
+                    words_per_tag=TAG_WORDS)
 
     def tag_count(self):
         """Clicks tagged since the count was last cleared (modulo 2^32)."""
@@ -379,7 +380,7 @@ class H33Pitaya:
         self._tag_rd = self.r("TAG_CNT")
 
     def read_tag_words(self, guard=64):
-        """The tags written since the last call, as the ring's raw words (2 per tag, see h33_tags.py), and the
+        """The tags written since the last call, as the ring's raw words (TAG_WORDS per tag, see h33_tags.py), and the
         number of tags lost because the ring (NTAGS) was overwritten before they were read. Call it more often
         than NTAGS / click rate."""
         n = self.r("TAG_CNT")
@@ -393,20 +394,20 @@ class H33Pitaya:
             return np.zeros(0, dtype=np.uint32), lost
         first = self._tag_rd % NTAGS
         k = min(new, NTAGS - first)
-        parts = [self.io.read_block(TAGS + (first << 3), 2 * k)]
+        parts = [self.io.read_block(TAGS + 4 * TAG_WORDS * first, TAG_WORDS * k)]
         if new > k:
-            parts.append(self.io.read_block(TAGS, 2 * (new - k)))
+            parts.append(self.io.read_block(TAGS, TAG_WORDS * (new - k)))
         words = np.concatenate(parts)
         over = ((self.r("TAG_CNT") - self._tag_rd) & 0xFFFF_FFFF) - NTAGS     # overwritten while they were read
         if over > 0:
             over = min(over + 1, new)
-            words, lost = words[2 * over:], lost + over
+            words, lost = words[TAG_WORDS * over:], lost + over
         self._tag_rd = n
         return words, lost
 
     def read_tags(self):
-        """The clicks since the last call: a structured array (frame, sample, xa, xb; see h33_tags.py), and the
-        number of tags lost."""
+        """The clicks since the last call: a structured array (frame, sample and the samples xa, xb, xc, xd, xp, xe;
+        see h33_tags.py), and the number of tags lost."""
         words, lost = self.read_tag_words()
         return h33_tags.decode(words)[0], lost
 

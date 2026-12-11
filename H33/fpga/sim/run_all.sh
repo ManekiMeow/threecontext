@@ -1,6 +1,8 @@
 #!/bin/sh
-# Lint all RTL (Verilator), then run both testbenches (Icarus Verilog). Exits non-zero on any failure.
-# Needs: verilator, iverilog, python3 (or python) with numpy.
+# Lint all RTL (Verilator), then run both testbenches (Icarus Verilog) and the host-side tag test (numpy only).
+# Exits non-zero on any failure. Needs: verilator, iverilog, python3 (or python) with numpy.
+# Without verilator and iverilog (e.g. on Windows with Vivado): `python sim/run_tb.py` runs the core testbench in
+# Vivado's xsim, and `python sim/test_tag_fit.py` the host-side test (see README, Verification).
 set -e
 cd "$(dirname "$0")/.."
 TMP=${TMPDIR:-/tmp}
@@ -16,3 +18,5 @@ vvp -n "$TMP/h33_axi.vvp" | tee "$TMP/h33_axi.log"
 grep -q "ALL CHECKS PASSED" "$TMP/h33_axi.log"
 echo "== core datapath, loopback scenarios (iverilog + numpy model)"
 "$PY" sim/run_tb.py
+echo "== click tags on the host: template fit, formats, stream (numpy)"
+"$PY" sim/test_tag_fit.py

@@ -6,8 +6,9 @@
 //   IN1  has IN_OFF subtracted (and is negated with adc_neg), then is integrated in 20 bins starting at frame
 //        sample in_delay -> a (18 bit) -> y = U a (16 bit).
 //   OUT2 plays y (or the triangle scan, or nothing in acquire mode) in a window starting at frame sample out2_off.
-//   IN2  is the click input (an SNSPD): each threshold crossing is time-tagged with its frame number and frame
-//        sample and written to a ring of 8192 tags (h33_tag.v), for a workstation to read out and process.
+//   IN2  is the click input (an SNSPD): each threshold crossing is time-tagged with its frame number, frame
+//        sample and the six samples around it, and written to a ring of 8192 tags (h33_tag.v), for a workstation
+//        to read out and process.
 //   DIO0_P (sync_o) is high for sync_width samples starting at frame sample sync_off (not needed with the tagger).
 //   Hold (DIO1_P high, or the soft hold bit): OUT1 = OUT2 = 0, sync low, frame counter stopped at 0, all
 //   datapath state cleared. On release a new frame 0 starts. The soft hold bit is set at reset.
@@ -35,7 +36,7 @@ module h33_core (
   output reg  [31:0]        bus_rdata,
   output reg                bus_ack
 );
-  localparam [31:0] ID = 32'h4833_0003;   // "H3" 0x0003: with IN_OFF and the IN2 click tagger
+  localparam [31:0] ID = 32'h4833_0004;   // "H3" 0x0004: IN2 click tags of 4 words (0x0003: of 2 words)
 
   // ------------------------------------------------------------------ registers
   reg        soft_hold;
@@ -267,13 +268,20 @@ module h33_core (
   always @(posedge clk) begin tg_x <= x2_r; tg_s <= fcnt; tg_run <= run; end
   wire        tg_we;
   wire [13:0] tg_waddr;
-  wire [31:0] tg_wdata, tag_cnt, tag_q;
+  wire [63:0] tg_wdata;
+  wire [31:0] tag_cnt, tag_q0, tag_q1;
   h33_tag u_tag (
     .clk(clk), .rst(rst), .en(tag_en && tg_run), .clr(tag_clr), .neg(tag_neg), .thr(tag_thr), .rearm(tag_rearm),
     .holdoff(tag_holdoff), .x(tg_x), .s(tg_s), .frame(frame_cnt[24:0]),
     .we(tg_we), .waddr(tg_waddr), .wdata(tg_wdata), .count(tag_cnt));
-  h33_sdpram #(.DW(32), .AW(14)) u_tags (
-    .clk(clk), .we(tg_we), .waddr(tg_waddr), .wdata(tg_wdata), .raddr(b_addr[15:2]), .rdata(tag_q));
+  // The ring spans regions 7 and 8 (0x70000-0x8FFFF): tag n's word w is at 0x70000 + n<<4 + w<<2, so for
+  // b_addr in those regions, n = {b_addr[19], b_addr[15:4]} and w = b_addr[3:2]. Half 0 holds words 0 and 2,
+  // half 1 words 1 and 3 (h33_tag.v), at {n, w[1]}.
+  wire [13:0] tag_raddr = {b_addr[19], b_addr[15:3]};
+  h33_sdpram #(.DW(32), .AW(14)) u_tags0 (
+    .clk(clk), .we(tg_we), .waddr(tg_waddr), .wdata(tg_wdata[31:0]), .raddr(tag_raddr), .rdata(tag_q0));
+  h33_sdpram #(.DW(32), .AW(14)) u_tags1 (
+    .clk(clk), .we(tg_we), .waddr(tg_waddr), .wdata(tg_wdata[63:32]), .raddr(tag_raddr), .rdata(tag_q1));
 
   // ------------------------------------------------------------------ status counters
   always @(posedge clk) begin
@@ -399,7 +407,7 @@ module h33_core (
           4'h2: bus_rdata <= (b_addr[6:2] < 5'd20) ? {16'd0, prep[b_addr[8:7]*20 + b_addr[6:2]]} : 32'd0;
           4'h5: bus_rdata <= b_addr[15] ? {{16{ring_y_q[15]}}, ring_y_q} : {{14{ring_a_q[17]}}, ring_a_q};
           4'h6: bus_rdata <= {{18{raw_q[13]}}, raw_q};
-          4'h7: bus_rdata <= tag_q;
+          4'h7, 4'h8: bus_rdata <= b_addr[2] ? tag_q1 : tag_q0;
           default: bus_rdata <= 32'd0;
         endcase
       end

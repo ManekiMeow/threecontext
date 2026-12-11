@@ -6,8 +6,8 @@ H33. `../fpga-design.md` describes the experiment and the design decisions.
 | folder | contents |
 |---|---|
 | `rtl/` | `h33_top.v` (board pins, PLL, ADC/DAC interfaces, DIO), `h33_axi_bridge.v`, `h33_core.v` (frame timing, hold, sync, registers, capture), `h33_in.v` (bin integrator), `h33_mac.v` (20×20 multiply), `h33_outch.v` (output channel), `h33_tag.v` (click tagger on IN2), `h33_sdpram.v` |
-| `sw/` | `h33_pitaya.py`, the driver; `h33_hwtest.py`, the hardware test; `h33_nchv.py`, the NCHV inequality on the loopback (all OUT1 → IN1, OUT2 → IN2; they run on the Red Pitaya); `h33_tags.py`, the click tags: stream server for the board, receiver and decoder for a workstation |
-| `sim/` | testbenches and `run_all.sh` (lint plus all simulations) |
+| `sw/` | `h33_pitaya.py`, the driver; `h33_hwtest.py`, the hardware test; `h33_nchv.py`, the NCHV inequality on the loopback (all OUT1 → IN1, OUT2 → IN2; they run on the Red Pitaya); `h33_tags.py`, the click tags: stream server for the board, receiver, decoder and arrival-time fit for a workstation; `h33_template_x1.csv`, the fit's default pulse template |
+| `sim/` | testbenches, `test_tag_fit.py` (the tag decoder and fit on synthetic pulses) and `run_all.sh` (lint plus all simulations and tests) |
 | `build/` | `h33.xdc`, `system_bd.tcl`, `build.tcl`, `build.sh` (Vivado and bootgen), `deploy.sh` |
 
 ## Status
@@ -16,9 +16,14 @@ H33. `../fpga-design.md` describes the experiment and the design decisions.
 |---|---|
 | RTL | complete; Verilator lint is clean |
 | simulation | **all checks pass** (`sim/run_all.sh`, see below) |
-| Vivado build | **builds with Vivado 2024.2, timing met** (build 9, with IN_OFF and the click tagger: worst setup slack +0.351 ns, hold +0.010 ns); 46 % LUTs, 50 of 80 DSPs, 37 of 60 BRAM tiles |
-| hardware | **`sw/h33_hwtest.py`: 52 of 52 checks pass** (build 9, three runs in a row) on an unmodified STEMlab 125-14 (on-board clock), OUT1 → IN1 and OUT2 → IN2 cabled with 50 Ω terminations, LV inputs; DIO not tested (see [Hardware test](#hardware-test)) |
-| click tagger (IN2) | **tags match the model in simulation and the raw capture on hardware; 10⁷ consecutive tags streamed to a workstation at 10⁶ clicks per second, none lost** (see [Click tagger](#click-tagger-on-in2-snspd-readout)); not yet tried with a real SNSPD |
+| Vivado build | **builds with Vivado 2024.2, timing met**: build 10 (4-word tags, 11 Dec): worst setup slack +0.335 ns, hold +0.030 ns; 46 % LUTs, 50 of 80 DSPs, 52 of 60 BRAM tiles (the tag ring 32 instead of 16). Build 9 (2-word tags): +0.351 / +0.010 ns, 37 BRAM tiles |
+| hardware | **`sw/h33_hwtest.py`: 54 of 54 checks pass** (build 10, three runs in a row) on an unmodified STEMlab 125-14 (on-board clock), OUT1 → IN1 and OUT2 → IN2 cabled with 50 Ω terminations, LV inputs; DIO not tested (see [Hardware test](#hardware-test)) |
+| click tagger (IN2) | build 9 (2-word tags): **tags match the model in simulation and the raw capture on hardware; 10⁷ consecutive tags streamed to a workstation at 10⁶ clicks per second, none lost** (see [Click tagger](#click-tagger-on-in2-snspd-readout)); not yet tried with a real SNSPD |
+| 4-sample tags (IN2) | build 10 (ID 0x48330004, 11 Dec): tags of 4 words with xa, xb, xc, xd (and xp, xe) for a template fit of the arrival time. **Simulation passes** (tags equal the model in all six samples, also at the closest click spacing and across the whole ring); **the fit reaches 0.05 ns RMS on synthetic pulses** (linear interpolation 0.95–1.35 ns). **Hardware test passes:**
+<br>• each tag's six samples equal the raw capture;
+<br>• the whole ring reads back in order;
+<br>• the board reads 10⁶ tags/s without loss;
+<br>• the ssh stream carries 5·10⁵ tags/s without loss (see [Rates](#click-tagger-on-in2-snspd-readout)) |
 | NCHV inequality | **S − D = 2.978 as built, 2.9997 with the crosstalk calibration** (NCHV bound 2, quantum 3), on the same loopback with ideal modulators and detector (see [NCHV test](#nchv-test-ideal-modulators-and-detector)) |
 
 ## Build and load
@@ -119,7 +124,10 @@ the processing (`sw/h33_tags.py`). `../fpga-design.md` §3f has the reasoning.
 **Signal.** LV range (±1 V), a 50 Ω terminator at IN2. The ADC samples every 8 ns with about 50 MHz of bandwidth,
 so a pulse should stay above the threshold for 8 ns or more: an analog pulse with a decay of ≥ 10 ns, or the
 driver's discriminated output. For shorter pulses put a 20–30 MHz low-pass in front. Look at the real pulse first
-with `rp.capture_raw(16, ch=2)`.
+with `rp.capture_raw(16, ch=2)`. The peak-hold board (`../peakdet`, designed but not built or committed yet)
+stretches the SNSPD's 0.65 ns pulse to about 107 mV peak (94 mV after the Red Pitaya's front end), 16–18 ns FWHM and
+a 33 ns decay, on a 0.24 V baseline; the tag's four samples around the crossing let the workstation time that pulse
+to a fraction of a sample ([Arrival time](#arrival-time-of-a-click)).
 
 **Detection** (`rtl/h33_tag.v`), on every 8 ns sample x of IN2 (−x with the negative polarity):
 
@@ -128,16 +136,75 @@ with `rp.capture_raw(16, ch=2)`.
   clicks when it ends, if the signal is still above the threshold;
 * two clicks are at least 2 samples (16 ns) apart. Tagging runs only while the system runs (not in hold).
 
-**Tag**: two 32-bit words in a ring of 8192 tags (`0x70000`):
+**Tag** (build 10, ID 0x48330004): four 32-bit words in a ring of 8192 tags (`0x70000`–`0x8FFFF`, 16 bytes per
+tag). The samples are signed 14 bit, after the polarity flip. xb is the first sample at or above the threshold, and
+the other five are its neighbours, 8 ns apart: xp xa **xb** xc xd xe.
 
 | word | bits | |
 |---|---|---|
-| 0 | 6:0 | frame sample (0–124) of the first sample at or above the threshold: the index a raw capture of IN2 gives it |
+| 0 | 6:0 | frame sample (0–124) of xb: the index a raw capture of IN2 gives it |
 | 0 | 31:7 | frame number, the low 25 bits of FRAME_CNT in that frame (wraps every 33.5 s; `h33_tags.unwrap_frames`) |
-| 1 | 13:0 | xa: the sample before it (signed, after the polarity flip) |
-| 1 | 29:16 | xb: that first sample. The crossing is at sample − (xb − thr)/(xb − xa) (`h33_tags.crossing_time`); xb also shows the pulse height. xa ≥ threshold marks a click delayed by the hold-off |
+| 1 | 13:0 | xa, the sample before xb |
+| 1 | 29:16 | xb. The crossing is at sample − (xb − thr)/(xb − xa) (`h33_tags.crossing_time`). xa ≥ threshold marks a click delayed by the hold-off |
+| 2 | 13:0 | xc, the sample after xb |
+| 2 | 29:16 | xd, the sample after xc |
+| 3 | 13:0 | xp, the sample before xa: the baseline in front of the pulse (`fit_time` takes the baseline from its median) |
+| 3 | 29:16 | xe, the sample after xd |
 
-TAG_CNT counts the tags written; a reader keeps its own position and reads the new slots as one block.
+Bits 15:14 and 31:30 of words 1–3 are 0. Words 0 and 1 are the tag of build 9 (ID 0x48330003), which had only
+those two (8 bytes per tag). The FPGA writes a tag 3 samples after its click, once xe has arrived, as two 64-bit
+writes (words 0 and 1, then words 2 and 3) into two 32-bit halves of the ring, so it keeps up with clicks 2 samples
+apart. TAG_CNT counts the tags written; a reader keeps its own position and reads the new slots as one block.
+
+**Old captures and old software.** Tags of the 2-word format still parse: `decode(words, words_per_tag=2)` reads
+them, and the `Receiver` takes the record size from the stream's header (`words_per_tag`; a header without it, from
+an old server, means 2), so it reads old and new servers alike. Arrays saved by the old `receive` (`tags.npz` with
+frame, sample, xa, xb) load with `np.load` and work with `crossing_time`, `sample_histogram` and `bin_histogram`;
+`fit_time` refuses them with a message (it needs xc and xd). Decoded 2-word tags carry `NO_SAMPLE` (−32768) in xc,
+xd, xp and xe. On the board, image and software go together: `H33Pitaya()` checks the ID, so the new driver refuses
+build 9 and the old one refuses build 10; `build/deploy.sh` copies `h33_pitaya.py`, `h33_tags.py` and
+`h33_hwtest.py` with the image.
+
+### Arrival time of a click
+
+Three estimates, all in frame samples (8 ns):
+
+* `tags["sample"]`: the sample grid;
+* `crossing_time(tags, thr)`: the threshold crossing, interpolated linearly between xa and xb. The pulse's edge is
+  not straight over 8 ns, and a fixed threshold walks with the pulse height, so for the stretched pulses it is off
+  by 1–1.5 ns RMS. It needs only xa and xb, so it works on tags of either format;
+* `fit_time(tags, baseline=None, template=None, samples=("xa", "xb", "xc", "xd"))`: a least-squares fit of a pulse
+  template g (normalized to a peak of 1) to the samples, x_k = baseline + A·g(8 ns·(s + k − t)), with the amplitude
+  A and the time t free for every tag. It scans t on a grid (0.25 ns, then 0.01 ns around the best point, then a
+  parabola), over the span from where g reaches 1 % to 8 ns after its peak, which holds every threshold from 1 % to
+  100 % of the pulse height, so it finds the global minimum. It returns t, A (codes) and the RMS residual (codes;
+  large for a pile-up or a pulse unlike the template, a handle to reject those). About 10⁵ tags per second on a
+  workstation.
+  * **template**: by default `sw/h33_template_x1.csv`, column `v_rp_V`: the peak-hold board's simulated one-photon
+    pulse after the Red Pitaya's 60 MHz front end (copied from `../peakdet/sim/template_x1.csv`). Its t_ns = 0 is
+    the detector pulse, so t is the detector pulse's time plus a fixed delay (cable, converters), the same for every
+    click. Any other template can be given: a CSV path (`load_template(path, column)`) or (t_ns, v) arrays, e.g. the
+    mean pulse of real tags once the board exists;
+  * **baseline**: IN2 without a pulse, in codes after the polarity flip, a number or one per tag. None takes the
+    median of xp, which is the baseline as long as most pulses come alone;
+  * **samples**: any two or more of xp, xa, xb, xc, xd, xe.
+
+Synthetic test (`sim/test_tag_fit.py`): the default template on a 0.24 V baseline, 0.6 mV RMS noise, sampled every
+8 ns at a random phase, rounded to codes (8192 per volt), threshold 40 mV above the baseline; the tags come from
+`emulate` (the FPGA's decisions) through the 4-word format, 3000 pulses per case. RMS of the time error:
+
+| | linear xa–xb | template fit xa..xd |
+|---|---|---|
+| one-photon pulses (exactly the template) | 0.95 ns | **0.054 ns** |
+| pulse heights spread by 18 % RMS (the template scaled) | 1.35 ns | **0.058 ns** |
+| the peak-hold board's Monte Carlo (`../peakdet/sim/rpfit.py`) | 1.6 ns | 0.48 ns |
+
+The synthetic pulses have exactly the template's shape, so only the noise limits the fit (the fit to all six
+samples xp..xe gives 0.053 ns, no real gain). The board's Monte Carlo includes what the synthetic test leaves out,
+most likely chiefly this: the peak detector's pulse shape changes with the pulse height, while the fit uses one
+shape (the board's own noise costs only 0.03–0.09 ns at its output, `../peakdet/sim/mc.log`). That, not the 8 ns
+sampling, sets its 0.48 ns. A template measured with the real board (perhaps one per height range) is the way
+towards the synthetic figure.
 
 **On the board:**
 
@@ -146,29 +213,46 @@ base, noise = rp.in2_baseline()                   # IN2 without pulses (codes)
 rp.set_tagger(level=800, baseline=base)           # threshold base + 800, re-arm base + 400; negative=True, holdoff=N
 rp.mode("bypass"); rp.prepare(np.eye(20)[0])      # one strong pulse in output bin 0
 s0, hist = rp.measure_tag_delay()                 # frame sample of bin 0's clicks: bin j is s0 + 5 j .. s0 + 5 j + 4
-tags, lost = rp.read_tags()                       # frame, sample, xa, xb of the clicks since the last call
+tags, lost = rp.read_tags()                       # frame, sample, xa..xe of the clicks since the last call
 ```
 
-**On the workstation** (numpy only; copy `h33_tags.py`):
+**On the workstation** (numpy only; copy `h33_tags.py` and `h33_template_x1.csv`):
 
 ```
-python h33_tags.py receive --ssh root@rp-xxxxxx.local --seconds 5 --start S0 --out tags.npz
+python h33_tags.py receive --ssh root@rp-xxxxxx.local --seconds 5 --start S0 --out tags.npz [--fit]
+```
+
+```python
+import numpy as np, h33_tags
+tags = np.load("tags.npz")["tags"]
+t, amp, res = h33_tags.fit_time(tags)             # arrival times (frame samples), heights, residuals (codes)
 ```
 
 `--ssh` starts the stream on the board through ssh and reads it from the ssh connection, so only ssh has to pass
 the network and the board opens no port. With a TCP server instead: `python3 h33_tags.py serve` on the board, then
 `python h33_tags.py receive rp-xxxxxx.local` (port 5533; tested only with a client on the board itself, because
 the bench PC's security software passes nothing but ssh to the board). The stream is the tagger's settings as one
-line of JSON, then the raw tag words, with a keep-alive marker every 0.5 s while there are no clicks. If the reader on the board ever falls more than the ring behind, the stream carries a
-marker with the number of tags lost, and the receiver reports it. `h33_tags.py` also has `decode`,
+line of JSON (with `words_per_tag`), then the raw tag words, with a keep-alive marker every 0.5 s while there are no
+clicks. If the reader on the board ever falls more than the ring behind, the stream carries a marker with the
+number of tags lost, and the receiver reports it. A marker is one tag long: word 0 = 0xFFFFFFFF, word 1 = the
+number lost, the rest 0. `--fit` prints a summary of `fit_time` as well. `h33_tags.py` also has `decode`, `encode`,
 `sample_histogram`, `bin_histogram` (clicks per output bin, with a gate inside the bin) and `emulate` (the tagger's
-decisions on a sample stream, as the FPGA makes them).
+decisions on a sample stream, as the FPGA makes them, with all six samples of each tag).
 
 **Rates.** The SNSPD's dead time is about a bin, so the experiment runs well under one click per frame: 10⁵ clicks
-per second are 0.8 MB/s. Measured with one click in every frame (10⁶ per second, 8 MB/s): the board reads all of
-them, and 10⁷ consecutive tags (10 s) arrived at the workstation through ssh without one lost. The interpolated
-crossing time of the loopback's identical pulses scatters by 0.03 ns RMS; with a real detector its pulse-height
-spread and jitter set that figure.
+per second are 1.6 MB/s with 16-byte tags. Measured with build 9 (8-byte tags) and one click in every frame (10⁶
+per second, 8 MB/s): the board reads all of them, and 10⁷ consecutive tags (10 s) arrived at the workstation through
+ssh without one lost. Build 10 doubles the bytes, so 10⁶ clicks per second are 16 MB/s. Measured with build 10
+(11 Dec):
+- The board still reads 10⁶ tags per second without loss.
+- The ssh stream to the workstation carries about 6.2·10⁵ tags per second (10 MB/s). At 10⁶ clicks per second the
+  ring overflows, and the receiver reports the tags lost.
+- At 5·10⁵ clicks per second (hold-off 200, every second frame), 10⁷ consecutive tags (20 s) arrived without one
+  lost. That is five times what the experiment needs.
+
+The interpolated crossing time of
+the loopback's identical pulses scatters by 0.03 ns RMS; with a real detector its pulse-height spread and jitter set
+that figure.
 
 ## Register map
 
@@ -176,7 +260,7 @@ Byte offsets from `0x4000_0000`; every access is 32 bits.
 
 | offset | name | bits |
 |---|---|---|
-| 0x000 | ID (ro) | 0x48330003 (0x48330002: before the click tagger; 0x48330001: before IN_OFF) |
+| 0x000 | ID (ro) | 0x48330004 (0x48330003: click tags of 2 words; 0x48330002: before the click tagger; 0x48330001: before IN_OFF) |
 | 0x004 | CTRL | 0 soft_hold (1 at reset), 2:1 mode (0 run, 1 bypass y = a, 2 acquire), 3 tri1, 4 tri2, 5 comp1, 6 comp2, 7 pre1, 8 pre2, 9 lut1, 10 lut2, 11 adc_neg, 12 dac1_neg, 13 dac2_neg (output code inverted bit by bit, -v - 1: a mirror about the DAC mid-scale), 14 raw_in2 (raw capture source: 0 IN1 after IN_OFF and adc_neg, as integrated, 1 IN2 as received) |
 | 0x008 | STATUS (ro) | 0 DIO1_P, 1 hold active, 2 PLL locked, 3 OUT2 engine busy |
 | 0x00C, 0x010 | HOLD_CNT, FRAME_CNT (ro) | DIO1_P rising edges; frames |
@@ -205,11 +289,15 @@ Byte offsets from `0x4000_0000`; every access is 32 bits.
 | 0x30000, 0x40000 | arcsin LUT OUT1, OUT2 | + i<<2, i < 8192; 13 bit, write only |
 | 0x50000, 0x58000 | ring a, ring y (ro) | + slot<<7 + i<<2, 64 slots |
 | 0x60000 | raw capture of IN1 or IN2 (ro) | + frame<<9 + sample<<2, 16 frames × 125 (source: CTRL bit 14) |
-| 0x70000 | click tags (ro) | + slot<<3 + word<<2, 8192 slots. Word 0: 6:0 frame sample of the first sample ≥ threshold, 31:7 frame number (FRAME_CNT, low 25 bits). Word 1: 13:0 the sample before it, 29:16 that first sample |
+| 0x70000–0x8FFFF | click tags (ro) | + slot<<4 + word<<2, 8192 slots of 4 words (see [Click tagger](#click-tagger-on-in2-snspd-readout)). Word 0: 6:0 frame sample of xb (the first sample ≥ threshold), 31:7 frame number (FRAME_CNT, low 25 bits). Word 1: 13:0 xa, 29:16 xb. Word 2: 13:0 xc, 29:16 xd. Word 3: 13:0 xp, 29:16 xe. The ring fills two 64 KB regions (7 and 8) |
 
 ## Verification
 
-Run `sim/run_all.sh`. It needs `verilator`, `iverilog` (version 12 or 13), and Python with numpy.
+Run `sim/run_all.sh`. It needs `verilator`, `iverilog` (version 12 or 13), and Python with numpy. Without them
+(the Windows PC with Vivado), `python sim/run_tb.py [test ...]` runs the core testbench in Vivado's xsim instead
+(it picks iverilog when it is on PATH; `H33_SIM=xsim` or `iverilog` chooses), and `python sim/test_tag_fit.py` runs
+the host-side tag test; the AXI testbench compiles with `xvlog`/`xelab` as well. There is no lint without
+Verilator.
 
 * **Lint.** Verilator `-Wall` on the whole design, with behavioural stubs for the Xilinx primitives and the block
   design. Width warnings are switched off; each one was checked by hand.
@@ -233,8 +321,15 @@ Run `sim/run_all.sh`. It needs `verilator`, `iverilog` (version 12 or 13), and P
   capture, y = MAC(a), and RING_CNT points at the newest, in order) are tested as well, and so is IN_OFF: with an
   ADC offset injected in the testbench and the same value in IN_OFF, the raw capture and a equal those without
   offset bit for bit, also with adc_neg. The click tagger sees OUT2 looped back into IN2: its tags (frame, sample
-  and the two samples at the crossing) equal `h33_tags.emulate` tag for tag at four settings, among them negative
-  polarity, a hold-off that delays clicks, and the smallest spacing of two clicks; clearing and disabling work.
+  and all six samples xp..xe) equal `h33_tags.emulate` tag for tag at four settings, among them negative polarity
+  and a hold-off that delays clicks; clearing and disabling work. A longer run (build 10) writes more than a ringful
+  of tags, 6 100 of them 2 samples after the one before (OUT2's template alternates in sign, threshold = re-arm
+  level = 1): the slots on both sides of 0x80000 and across the wrap from 8191 to 0 hold the model's tags.
+* **Tags on the host (`test_tag_fit.py`, numpy only).** Synthetic stretched pulses through `emulate` and the 4-word
+  format: one tag per pulse, the template fit against linear interpolation (table in
+  [Arrival time](#arrival-time-of-a-click)), the fitted heights, the template as a parameter, 2-word tags and old
+  saved arrays (decode, `crossing_time`, `fit_time` refusing them), and the `Receiver` on a 4-word and an old
+  2-word stream over a local TCP connection, with markers and the data split anywhere.
 
 **Not covered by simulation:**
 
@@ -245,9 +340,23 @@ Run `sim/run_all.sh`. It needs `verilator`, `iverilog` (version 12 or 13), and P
 
 ## Hardware test
 
-`sw/h33_hwtest.py` runs on the board (see its docstring) with OUT1 cabled to IN1 and OUT2 to IN2. Result on an
-unmodified STEMlab 125-14, **50 Ω terminations and LV (±1 V) inputs, build 9 with IN_OFF and the click tagger
-(10 Dec): 52 of 52 checks pass**, in three runs in a row (`out/hwtest20.log`–`hwtest22.log`). Build 6 (no tagger)
+`sw/h33_hwtest.py` runs on the board (see its docstring) with OUT1 cabled to IN1 and OUT2 to IN2. For build 10
+(4-word tags) the test adds two checks to build 9's tagger checks:
+- each tag's six samples equal the raw capture's samples around the crossing;
+- after the throughput run, the whole ring holds 8192 consecutive frames in slot order. This covers both address
+  regions, and slots 4095 and 4096 read word by word equal the block read.
+
+It also prints a template fit that uses the loopback pulse as its own template.
+
+**Result for build 10 (11 Dec): 54 of 54 checks pass**, in three runs in a row (`out/hwtest23.log`–`hwtest25.log`).
+The bench is an unmodified STEMlab 125-14 with 50 Ω terminations and LV (±1 V) inputs.
+- The six samples of every tag are within 6 codes of the raw capture (tolerance 73).
+- The template fit scatters by 0.020–0.023 ns RMS on the loopback pulse. That is the noise alone, since the pulse
+  comes at the same phase in every frame.
+- The board reads 9.99·10⁵ tags per second with none lost.
+
+Build 9 (IN_OFF and the click tagger, 10 Dec) passed **52 of 52** on the same bench, in three runs in a row
+(`out/hwtest20.log`–`hwtest22.log`). Build 6 (no tagger)
 passed its 43 checks three times on the same bench (8 Dec, `out/hwtest15.log`–`hwtest17.log`), build 5 (no IN_OFF)
 its 41 (`out/hwtest11.log`–`hwtest13.log`), and once unterminated on HV (7 Dec, `out/hwtest4.log`); the HV figures
 are in brackets.
