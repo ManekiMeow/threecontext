@@ -418,9 +418,25 @@ Proofs: [09-symmetry](exclusions/09-symmetry.md). The realizing vectors need not
   (m, 1, …, 1) with m = 7, 8, 9 exists, so there is no element of order 7 or 9.
 * **Theorems 3.39, 3.40, 3.41 and 3.42.** No context has a nine-vertex orbit (Theorem 3.42). The proof goes through the
   C3×C3 cases: two nine-orbits and a fixed point (Theorem 3.39), three or two kernel lines (Theorems 3.40 and 3.41).
-* **Consequences.** Every vertex-transitive candidate is excluded, and an element of order 5 has exactly one 5-cycle
-  per context. What remains: C2, C3, C4 and single-5-cycle actions, automorphisms permuting contexts, and no symmetry
-  at all.
+* **Consequences.** Every vertex-transitive candidate whose automorphisms preserve the contexts is excluded, and an
+  element of order 5 has exactly one 5-cycle per context. What remains: C2, C3, C4 and single-5-cycle actions,
+  automorphisms permuting contexts, and no symmetry at all.
+* **Proposition 3.50 (rotating automorphism).** An automorphism of order 3 that rotates the contexts turns H into a
+  digraph D on one context without loops and directed triangles. The overlap matrix N between consecutive contexts has
+  numerical range in the triangle with vertices 1, ω, ω̄, and `tr N = tr N³ = 0`. So its other eigenvalues satisfy
+  `Σ (Re λ³ + 1/8) = (m − 9)/8` with nonnegative terms, where m is the context size. For m = 10 the slack is 1/8.
+* **Proposition 3.51 (swap family).** An involution that fixes A pointwise and exchanges B and C makes B = C a system
+  of blocks on A, with B–C edges only between disjoint blocks. The Gram matrix is positive iff
+  `2NᵀN − 1 ⪯ Ẑ ⪯ 1` for the normalized incidence and disjointness plans. This is H(q, r) with nets replaced by
+  arbitrary block systems.
+* **Searches in these two families (not proofs; `search/rotation30.py`, `search/swap30.py`).** Rotation family, 30
+  events: 11 of 12 annealing chains end at the same support with **ϑ = 2.916007**. The same search reaches ϑ = 3 in
+  both chains at 39 events, but misses H36 at 36 events (best 2.9947 in four chains), so it is not exhaustive. At 33
+  events with contexts (11,11,11) the best value is 2.940. Swap family: the search rediscovers H33 at (9,12,12) from a random start, and reaches at
+  most 2.866 at (10,10,10), (11,10,10), (12,10,10) and (10,11,11).
+* **Vertex-transitive graphs (exhaustive, numerical).** A scan over all transitive groups of degree 30 and 33 covers
+  the vertex-transitive graphs whose automorphisms do not preserve the contexts: the largest ϑ(H̄) is 2.845 and 2.836
+  (2.807 and 2.554 among 3-colourable graphs). See §4.1.
 
 ### 3.7 Constructions excluded wholesale
 
@@ -460,6 +476,9 @@ Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
   use the trine part, the eight singular values 1/2 of each pair. Is every extremal graph a blow-up of H33 (Proposition 1.10)?
 * Open sub-cases: non-uniform probabilities with one or two isoclinic pairs; non-aligned triples; uniform
   probabilities (8,700 degree profiles); the scalar case (55 profiles).
+* **Structured families (11 December).** Vertex-transitive graphs are excluded by an exhaustive numerical scan
+  (§4.1). Supports with a context-rotating automorphism of order 3 reach ϑ = 2.9160, and block systems with a
+  context-exchanging involution reach 2.866 (heuristic searches with positive controls, §3.6).
 * **Searches (not proofs).** The best 30-event support found has ϑ = 2.93747 (exact bound 2.9385). The overnight
   campaigns scored more than 10⁶ labelled supports, best ϑ ≈ 2.92, and every reviewed leader is excluded
   individually. The same searches failed to rediscover H33 at its own sizes, so their silence at 30 events is weak
@@ -495,7 +514,12 @@ this family, and smaller examples need larger connection sets.
 `θ(H) = n/θ(H̄) = n/3` forces `λ_min(A) ≤ −k/2` (Hoffman). Combined with Corollary 1.3 (n ≥ 30), the only VT orders below 36
 are 30 and 33. An exhaustive scan of **all** triangle-free Cayley graphs on Z30, D15, Z3×D5, Z5×S3 and Z33
 (`search/cayley_vt.py`, `search/cayvt.log`; best θ = 2.839) finds nothing. So **H36 is the smallest Cayley-graph
-example**. Non-Cayley vertex-transitive graphs of order 30 and 33 were not checked.
+example**. The non-Cayley graphs are covered as well: every vertex-transitive graph is a union of orbital classes of a
+transitive group, and `search/vt_enumerate.g` runs over all 5712 transitive groups of degree 30 and all 162 of degree 33
+(GAP library). This gives 52,053 labelled triangle-free graphs of degree at most 10 on 30 vertices and 1375 of degree at
+most 11 on 33 vertices; `search/vt_theta.py` finds the largest ϑ(H̄) = 2.8451 and 2.8355, on graphs that are not
+3-colourable, and 2.8067 and 2.5542 among the 3-colourable ones (`search/vt_theta.log`). So **H36 is the smallest
+vertex-transitive example** (numerical).
 
 ### 4.2 The 36-vertex graph (previous record)
 
@@ -2630,6 +2654,12 @@ more than one neighbourhood, since every single-ray condition found so far is sa
   with uniform probabilities, irregular supports and free overlap weights; exact check of its best saved graph.
 * `search/gap_search.py`, `search/gap_search_results.json`: bounded searches of the four missing event-size
   partitions and exact dual checks of the best saved graphs.
+* `search/vt_enumerate.g`, `search/vt_theta.py`, `search/vt_theta.log`: §4.1, every triangle-free vertex-transitive
+  graph on 30 and 33 vertices from the GAP library of transitive groups, with 3-colourability and ϑ(H̄) (needs GAP
+  with the transgrp package; about 15 minutes on four cores).
+* `search/rotation30.py`, `search/swap30.py`, `search/symmetric30.log`, `search/rotation30_best.json`: §3.6,
+  the reduced programs of Propositions 3.50–3.51 and the annealing searches in the rotation and swap families,
+  with their positive controls.
 * `ks/moment_coupling.py`, `ks/moment_coupling.log`: §5.10, the multi-neighbourhood moment relaxation (MUB
   control and the p = 97 candidate; about 5 minutes).
 * `ks/thresholds.py`: §5.21, the clique-free families of five and six bases, the identity K = d + Sq, and the 61

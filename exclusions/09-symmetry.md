@@ -346,3 +346,124 @@ both coverage stages and replay every certificate, without an SDP solver. Existi
   frontier paragraph here incorrectly listed them as open.
 * Automorphisms that permute contexts without a transitive action on all thirty vertices, and fully asymmetric
   graphs, are not settled by this theorem. The global bounds remain `30 <= n_min <= 33` and `19 <= d_min <= 20`.
+
+## Automorphisms that permute the contexts (11 December)
+
+The results above concern automorphisms that preserve every context. This section treats two families defined by an
+automorphism that permutes the contexts, and the vertex-transitive graphs. The proposition is exact. The scans are
+numerical: the vertex-transitive scan is exhaustive, the two family searches are heuristic and are recorded as
+searches, not as exclusions.
+
+**Proposition 3.50 (rotating automorphism).** Let H be a three-context GHZ graph with contexts of size m and an
+automorphism σ of order 3 with σ(A) = B, σ(B) = C, σ(C) = A. Label the vertices (x, k), x ∈ {1,…,m}, k ∈ Z₃, so that
+σ(x, k) = (x, k+1), and let D be the digraph on {1,…,m} with x → y iff (x,0) ~ (y,1).
+
+1. H is triangle-free iff D has no loop and no directed triangle. Adding the arc x → y (x ≠ y) keeps this property iff
+   D has no path y → z → x.
+2. H has a realization whose Gram matrix is σ-invariant. For it, let N_xy = ⟨g_(x,0)|g_(y,1)⟩. Then N is a real m×m
+   matrix supported on D with N√c = Nᵀ√c = √c, and
+   `1 + N + Nᵀ ⪰ 0`, `1 + ωN + ω̄Nᵀ ⪰ 0` (ω = e^{2πi/3}).
+   Equivalently, the numerical range of N lies in the triangle T with vertices 1, ω, ω̄, and N is the compression to
+   the span of A of an orthogonal U with U³ = 1 and Uψ = ψ. Conversely every such N on a digraph as in 1 gives a
+   realization.
+3. `tr N = tr N³ = 0`. Every z ∈ T has `Re z³ ≥ −1/8`, with equality only at the midpoints −1/2, −ω/2, −ω̄/2 of the
+   sides. Hence the m − 1 eigenvalues of N other than the eigenvalue 1 of √c satisfy
+   `Σ (Re λ³ + 1/8) = (m − 9)/8`, with every term nonnegative.
+
+*Proof.* 1. A triangle has one vertex in each context, (x,0), (y,1), (z,2), and its edges are the arcs x → y, y → z,
+z → x. Such a closed walk is a loop or a directed triangle. A new arc x → y can only be used once in a closed 3-walk
+without a loop, together with a path y → z → x.
+2. Average the optimal Lovász matrix X over ⟨σ⟩. Positivity, the support, the trace and the objective are preserved,
+so the average is optimal and is a realization with probabilities c_x independent of k. It is block-circulant with
+blocks C = diag(c), Y, Yᵀ, and Y = C^{1/2} N C^{1/2}. The context sums give the row and column sums of Y, i.e.
+N√c = Nᵀ√c = √c. The Fourier transform over Z₃ block-diagonalizes X into C + Y + Yᵀ and C + ωY + ω̄Yᵀ and its
+conjugate. After normalization by C^{−1/2} (all c_x > 0; drop events of probability zero), positivity says
+`Re(ω^{k}⟨v|N|v⟩) ≥ −1/2` for k = 0, 1, 2 and every unit v, and these three half-planes intersect in T. A σ-invariant
+Gram matrix defines an orthogonal U on the span of the events with U g_(x,k) = g_(x,k+1); it fixes
+ψ = Σ_x √c_x g_(x,k). Conversely the three positivity conditions make the block-circulant matrix positive
+semidefinite with largest eigenvalue 3 on the vector √c ⊗ (1,1,1).
+3. N_xx = 0 because D has no loop, and (N³)_xx = Σ N_xy N_yz N_zx = 0 because D has no closed 3-walk. Eigenvalues lie
+in the numerical range. For z = r e^{iθ} ∈ T with Re z³ < 0, let φ be the angle between z and the nearest midpoint
+direction; then |φ| < π/6, r ≤ 1/(2 cos φ) and Re z³ = −r³ cos 3φ ≥ −cos 3φ/(8 cos³φ) = −(4 − 3/cos²φ)/8 ≥ −1/8, with
+equality iff φ = 0 and r = 1/2. The eigenvalue 1 contributes 9/8 to Σ (Re λ³ + 1/8) = m/8. ∎
+
+For m = 9 all other eigenvalues would sit at the three midpoints. For m = 10 the total slack is 1/8, so the family is
+almost rigid: two exact spectra are {1, (−1/2)⁵, λ², λ̄²} with λ = 3/8 + 5i/(8√3), which forces d = 19, and
+{1, 0, (−1/2)⁴, (e^{±iπ/3}/2)²}, which forces d = 20; in both N is normal. For m = 13 the slack is 1/2.
+
+**Search in the rotation family (heuristic).** `search/rotation30.py` anneals over maximal digraphs (add an arc,
+break the directed triangles it creates, re-maximalize) and solves the reduced m×m Hermitian program of part 2 for
+each support. Results (`search/symmetric30.log`):
+
+| m (events) | chains × steps | best ϑ(H̄) per chain |
+|---|---|---|
+| 10 (30) | 12 × 20000 | 2.916007 in 11 chains, all with the same support up to isomorphism (32 arcs, 96 edges); 2.906164 in one |
+| 11 (33) | 6 × 20000 | 2.940102, 2.938537, 2.934601, 2.934600, 2.930760, 2.922676 |
+| 12 (36) | 4 × 20000 | 2.994678, 2.994676, 2.983086, 2.981444 |
+| 13 (39) | 2 × 20000 | 3.000000 in both (irregular supports with 50 arcs, 150 edges) |
+
+Every best support was re-solved with the full Lovász program on 3m vertices, with the same values. For m = 10 the
+optimal matrix has rank 20 and positive weights, and 2.916 lies between the C₅-double leader (2.913) and the best
+asymmetric support (2.937).
+
+How much this says: the search is not exhaustive. H36 belongs to the family for m = 12 (it has a context-rotating
+automorphism of order 3, found by a direct isomorphism search), and none of the four chains at m = 12 found it; they
+stop at 2.9947. At m = 13 both chains reach 3, on irregular supports that are not the tri-Cayley graphs of §4.4. So
+the search finds GHZ graphs where they are frequent and can miss an isolated, highly symmetric one. For m = 10 the
+most symmetric candidates, vertex-transitive and context-transitive supports, are excluded independently (below and
+Theorem 3.35). The agreement of eleven chains at m = 10 is evidence, not a proof, that the rotation family contains
+no thirty-event GHZ graph. For m = 11 the chains do not agree, and the best value is 2.940.
+
+**Proposition 3.51 (swap family).** Let H be a three-context GHZ graph with an involutive automorphism that fixes A
+pointwise and exchanges B and C. Identify each vertex of B with its neighbourhood in A, a nonempty *block*. Then the
+corresponding vertex of C has the same block, and a B-vertex and a C-vertex can only be adjacent if their blocks are
+disjoint. With plans Y (points × blocks, supported on the incidences, marginals c_A and c_B) and Z (blocks × blocks,
+symmetric, supported on adjacent pairs, marginals c_B), and the normalized matrices N = C_A^{−1/2} Y C_B^{−1/2},
+Ẑ = C_B^{−1/2} Z C_B^{−1/2}, the Gram matrix is positive semidefinite iff
+
+    2 NᵀN − 1 ⪯ Ẑ ⪯ 1.
+
+*Proof.* A B-vertex with block L and a C-vertex with block M and a common point would form a triangle. In the basis
+of symmetric and antisymmetric combinations of the two copies the invariant matrix X splits into
+[[C_A, √2 Y], [√2 Yᵀ, C_B + Z]] and C_B − Z. The Schur complement of the first is C_B + Z − 2YᵀC_A^{−1}Y. ∎
+
+For a net of order q with r classes, N = (incidence)/√(rq) and Ẑ = (parallel and distinct)/(q − 1). On vectors that
+sum to zero on every parallel class the condition is 2/r − 1 ≤ −1/(q − 1), i.e. r(q − 2) ≥ 2(q − 1), which is
+the condition of §4.7 for H(q,r). The swap family is therefore the generalization of H(q,r) from nets to arbitrary block
+systems, with "parallel" replaced by "disjoint". It contains the linear 10₃ constructions of Theorem 3.43.
+
+**Search in the swap family (heuristic).** `search/swap30.py` takes every pair of disjoint blocks as adjacent and
+anneals over incidence matrices. Results (`search/symmetric30.log`):
+
+| sizes (A; B = C) | chains × steps | best ϑ(H̄) per chain |
+|---|---|---|
+| (9; 12), control | 2 × 20000 | **3.000000** (twelve 3-point blocks, four through each point: H33 rediscovered), 2.933412 |
+| (10; 10), 30 events | 4 × 15000 | 2.866025, 2.831523, 2.827272, 2.822374 |
+| (11; 10), 31 events | 2 × 15000 | 2.866025, 2.830855 |
+| (12; 10), 32 events | 2 × 15000 | 2.866025, 2.850163 |
+| (10; 11), 32 events | 2 × 15000 | 2.843766, 2.832766 |
+
+The value 2.866025 = 2 + √3/2 occurs with one block that contains all or nearly all points. The chains do not agree
+with each other at 30–32 events, so these are lower bounds on the family maxima only; they are far below 3. Every
+best support was re-solved with the full Lovász program.
+
+**Vertex-transitive graphs with 30 and 33 vertices (exhaustive, numerical).** Theorems 3.35 and 3.36 exclude the
+vertex-transitive graphs whose automorphism group preserves the partition into contexts. The remaining ones are
+covered by a direct scan. Every vertex-transitive graph is a union of self-paired orbital classes of a transitive
+permutation group, so `search/vt_enumerate.g` runs over the GAP library of all transitive groups of the given degree
+(5712 groups of degree 30, 162 of degree 33) and lists every triangle-free union of degree at most n/3. The same
+script without the triangle-free filter reproduces the known numbers 14, 9, 22 and 74 of vertex-transitive graphs
+with 8, 9, 10 and 12 vertices. `search/vt_theta.py` then tests 3-colourability and solves the Lovász program for
+every distinct labelled graph (`search/vt_theta.log`):
+
+| n | labelled graphs | max ϑ(H̄) | 3-colourable | max ϑ(H̄) among them |
+|---|---|---|---|---|
+| 30 | 52053 | 2.845070 | 48603 | 2.806749 |
+| 33 | 1375 | 2.835521 | 1105 | 2.554161 |
+
+The overall maxima belong to graphs that are not 3-colourable. For n = 30 the maximum 2.8451 is attained by a
+7-regular graph that is not a Cayley graph: none of its labelled copies arises from a regular group, and the smallest
+transitive group that produces it has order 180. The largest value on the regular groups is 2.8393, in agreement with
+the earlier Cayley scan (`search/cayvt.log`), and for n = 33 the two scans agree at 2.8355. So **no
+vertex-transitive graph with fewer than 36 vertices is a three-context GHZ graph** (numerical, with margin 0.15),
+Cayley or not. H36 is vertex-transitive.

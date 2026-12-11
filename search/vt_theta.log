@@ -1,0 +1,20 @@
+n = 30: 52053 distinct labelled triangle-free vertex-transitive graphs, 48603 of them 3-colourable
+  largest theta(Hbar): 2.845070
+  largest theta(Hbar) among 3-colourable graphs: 2.806749
+  degree  2:    700 graphs, max theta 2.2361, 3-colourable    700, max theta 2.2361
+  degree  3:   1144 graphs, max theta 2.5000, 3-colourable   1144, max theta 2.5000
+  degree  4:   2716 graphs, max theta 2.5000, 3-colourable   2716, max theta 2.5000
+  degree  5:   5720 graphs, max theta 2.5993, 3-colourable   5716, max theta 2.5993
+  degree  6:   9802 graphs, max theta 2.7765, 3-colourable   9250, max theta 2.7765
+  degree  7:  11431 graphs, max theta 2.8451, 3-colourable   9805, max theta 2.8067
+  degree  8:   9975 graphs, max theta 2.8393, 3-colourable   8893, max theta 2.6971
+  degree  9:   6675 graphs, max theta 2.7420, 3-colourable   6489, max theta 2.6180
+  degree 10:   3890 graphs, max theta 2.6180, 3-colourable   3890, max theta 2.6180
+n = 33: 1375 distinct labelled triangle-free vertex-transitive graphs, 1105 of them 3-colourable
+  largest theta(Hbar): 2.835521
+  largest theta(Hbar) among 3-colourable graphs: 2.554161
+  degree  2:     50 graphs, max theta 2.0422, 3-colourable     50, max theta 2.0422
+  degree  4:    215 graphs, max theta 2.4082, 3-colourable    215, max theta 2.4082
+  degree  6:    500 graphs, max theta 2.5754, 3-colourable    435, max theta 2.5542
+  degree  8:    480 graphs, max theta 2.8355, 3-colourable    295, max theta 2.4082
+  degree 10:    130 graphs, max theta 2.7403, 3-colourable    110, max theta 2.4082
