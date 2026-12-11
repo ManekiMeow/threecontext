@@ -270,6 +270,10 @@ separately chosen context queries, exactly 21^k classical message values are nec
 arbitrary joint encoder, joint decoder and unlimited shared randomness. A quantum message of dimension 20^k
 suffices, and the quantum trace bound scales as (33²/57)^k. The optimal fixed lengths at three copies are 14 classical
 bits and 13 qubits. [Message bound and experimental witness](applications/scaling.md#3-exact-communication-for-the-full-h33-table)
+The proof does not use H33: for every realization, k copies need at least W^k classical values and quantum dimension
+at least (n²/tr F²)^k, with W the single-copy witness (28^k and 38^k for H(4,3) and the Perkel paradox; whether these
+are attained is open). With depolarizing noise of visibility v on each copy the imperfect-data witness is
+(15+6v)^k − 33^k[3^k − (2+p)^k], p = (1+19v)/20; at k = 3 it exceeds 2^13 only for v > 99.88% (97.3% for one copy).
 
 ---
 
