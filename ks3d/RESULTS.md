@@ -502,6 +502,20 @@ of $1/2$. Weighting the tests rules out the apparent saving when a single additi
 ray stops two tests. There is room for only one further pair of poles with alternatives
 on both sides.
 
+## 15. [Two curves suffice in the four-basis case](quarter-turn-poles.md)
+
+Theorem 15.1 removes the restriction on extra poles. In every real example through
+order 30 with $h_x=4$, the three squared overlaps $p_i$ in a pole-free basis must
+satisfy, up to relabelling,
+
+$
+p_1=1/2\quad\text{or}\quad 2p_1p_2=(1-p_1)(1-p_2).
+$
+
+The proof uses the freedom to choose between two quadrants at the new poles,
+then switches to $x=1$ to eliminate the last possible allocation of eleven rays.
+The two curves intersect at the Conway–Kochen shape.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
