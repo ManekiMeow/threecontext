@@ -723,6 +723,12 @@ class in the five-triple repeated word. Its two outer members are
 perpendicular and span the centre $x$. If there is just one such
 class, the middle contact in §37 is unique.
 
+## 41. [Bounding the number of missing contacts](pair-budget.md)
+
+There are at most two opposite contacts, necessarily adjacent if two.
+When all $K_i\le1$ at most three spacing contacts are missing. With
+two opposite contacts their positions reduce to two patterns.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
