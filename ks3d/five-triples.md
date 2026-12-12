@@ -102,6 +102,13 @@ Two tied selections in distinct pairs cannot be perpendicular, since
 then their span would contain $x$, making them each other's mates.
 This yields the contradiction.
 
+The [fixed check](check_five_survivors.py) uses the regular spacing
+and the fifteen heights above, together with $x$ and its ten poles.
+It finds 50 edges and ten bases on these 26 rays. In angular order
+starting with $L_0$ at index zero, the five selected rays besides
+$x$ are at positions $1,4,7,10,13$. The script also verifies the
+cyclic ratio and sine identities symbolically.
+
 Below order 31 both strict signs therefore need charges in §20,
 with only four places outside $x$, its ten mandatory poles and the
 fifteen survivors. A negative inner product needs a higher replacement

@@ -24,7 +24,11 @@ coverage logs. The bound of 25 is taken from their report. We have not replayed 
 **December work here.** Start with [§12](rooted-bases.md) for a local graph constraint
 valid at every vertex. [Theorem 17.1](four-basis-minimum.md) proves the **sharp minimum
 of 31 real rays if four bases survive at any vertex**. A smaller example would need
-at least five at every vertex. [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
+at least five at every vertex. At five survivors [Theorem 30.1](five-connected.md)
+requires the product equations to connect all five. The
+[fifteen angular tests](fifteen-tests.md) give further restrictions on circular
+orders with projection classes of size at most three.
+[§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
 by deleting a ray and moving the others while retaining the edges. These results leave
@@ -679,6 +683,7 @@ At the other extreme of the repeated word, the five contact ratios
 multiply to one. Four contacts would force equal spacing and an
 explicit colouring. At least two spacings need extra rays, with
 opposite signs of the inner products, out of a budget of four rays.
+The regular 26-ray configuration has exactly ten bases and is colourable.
 
 **Reproduce the fixed checks** from the repository root.
 
@@ -686,11 +691,13 @@ opposite signs of the inner products, out of a budget of four rays.
 python3 -m pip install networkx numpy scipy sympy python-sat
 python3 ks3d/check_structure.py
 python3 ks3d/check_quadrant_paths.py
+python3 ks3d/check_five_survivors.py
 python3 ks3d/verify.py ks3d/found_sets.json
 ```
 
-The script checks exact examples, integer certificates, local contact tables and
-colouring witnesses. The general arguments are mathematical proofs in the linked notes.
+These scripts check exact examples, symbolic identities, integer certificates,
+local contact tables and colouring witnesses. The general arguments are
+mathematical proofs in the linked notes.
 
 ## Related: the three-context GHZ problem
 
