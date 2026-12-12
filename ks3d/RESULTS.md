@@ -516,6 +516,13 @@ The proof uses the freedom to choose between two quadrants at the new poles,
 then switches to $x=1$ to eliminate the last possible allocation of eleven rays.
 The two curves intersect at the Conway–Kochen shape.
 
+## 16. [One curve suffices](unit-height.md)
+
+If a height is 1, the 19-ray core must already have the Conway–Kochen shape.
+Thus any remaining real example of order at most 30 with $h_x=4$ has a gap
+of $\pi/4$. The proof uses eight tests and the fact that selecting both
+lower members of two alternative pairs can repair a failed quadrant colouring.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
