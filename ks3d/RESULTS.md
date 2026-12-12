@@ -590,6 +590,14 @@ Finding just one colouring with a missing path gives a 010-colouring
 by reachability. Conjecture 24.2 combines this with the new local
 restrictions, without assuming the graph is KS.
 
+## 25. [Five survivors have no isolated vertex](no-isolated.md)
+
+Through order 30 the disconnected alternative in §23 can only be a
+three-vertex component and a half-turn pair. An isolated fifth basis
+would leave at most eight extra rays for the quarter-turn orbit. This
+can be ruled out using only tests at $x=0$, even when one orbit height
+exceeds one or an extra pole has no perpendicular partner.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
