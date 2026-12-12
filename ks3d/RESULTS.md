@@ -505,9 +505,9 @@ Theorem 15.1 removes the restriction on extra poles. In every real example throu
 order 30 with $h_x=4$, the three squared overlaps $p_i$ in a pole-free basis must
 satisfy, up to relabelling,
 
-$
+$$
 p_1=1/2\quad\text{or}\quad 2p_1p_2=(1-p_1)(1-p_2).
-$
+$$
 
 The proof uses the freedom to choose between two quadrants at the new poles,
 then switches to $x=1$ to eliminate the last possible allocation of eleven rays.
@@ -532,6 +532,15 @@ local constraint on the orthogonality graph. It leaves the global lower bound
 at 25. At $h_x=5$ the rotating quadrant permits just a quarter-turn of excess
 missed-basis measure. Bounding how these five sets of missed angles can overlap
 is a natural next step.
+
+## 18. [An obstruction at every frame](frame.md)
+
+In real dimension three, every orthogonal frame missing an axis from the set
+requires four bases whose nine overlaps with that frame are all nonzero.
+At $h_x=5$ the surviving bases contain at least thirteen different rays.
+A repeated ray forces a basis through $x$ whose other two members together
+contact all five surviving bases, split three and two. The note gives further
+tests on the full orthogonality graph.
 
 **Reproduce the fixed checks** from the repository root.
 
