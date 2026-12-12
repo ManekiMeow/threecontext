@@ -29,8 +29,8 @@ Statements are numbered by section in reading order: Theorem 3.5 is the fifth nu
 were renumbered on 8 December 2026. Scripts, logs and briefings still use the old global numbers, and
 [exclusions/README.md](exclusions/README.md#statement-numbers) has the concordance. The
 separate question of the **smallest KS set in dimension 3** is in [`ks3d/RESULTS.md`](ks3d/RESULTS.md).
-The reported bounds are [25, 31] for real rays and [24, 31] for complex rays. Sections 8–13 give
-structural obstructions, including a [sharp local bound on real bases](ks3d/rooted-bases.md)
+The reported bounds are [25, 31] for real rays and [24, 31] for complex rays. The new
+structural obstructions include a [sharp 31-ray bound if four bases survive at a ray](ks3d/four-basis-minimum.md)
 and [a 33-ray minimum for arbitrary phases at equal magnitudes](ks3d/phase-grids.md).
 
 ## Summary

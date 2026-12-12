@@ -1,4 +1,4 @@
-"""Reproduce the fixed examples and certificates of ks3d/RESULTS.md sections 8–13."""
+"""Reproduce fixed examples and certificates from the 3D KS research notes."""
 
 import json
 from collections import Counter, defaultdict
@@ -33,6 +33,44 @@ def check_plane_bounds():
     assert exceptional == {(3, 3, 3), (4, 2, 3)}
 
 
+def check_quadrant_endpoint(rays, edges, bases):
+    """Replay the four attempted extensions in section 17 at the sharp example."""
+    high, low, last = set(), set(), set()
+    u, v = 4, -1
+    missing = (2, 1, -1)
+    for _ in range(4):
+        chosen = set()
+        for i, (a, b, c) in enumerate(rays):
+            first, second = u*a + v*b, u*b - v*a
+            assert first*second or (a == b == 0)
+            if first*second > 0 and c*first >= 0:
+                chosen.add(i)
+        assert not any(set(e) <= chosen for e in edges)
+        assert sum(not chosen.intersection(t) for t in bases) == 1
+        chosen.add(rays.index(canon(missing)))
+        (conflict,) = [set(e) for e in edges if set(e) <= chosen]
+        blocker, = conflict - {rays.index(canon(missing))}
+        a, b, c = rays[blocker]
+        assert a*a + b*b == 1 and c*c == 4
+        mate = rays.index(canon((2*a, 2*b, -c//2)))
+        chosen.remove(blocker)
+        chosen.add(mate)
+        assert all(len(chosen.intersection(t)) == 1 for t in bases)
+        (conflict,) = [set(e) for e in edges if set(e) <= chosen]
+        residual, = conflict - {mate}
+        high.add(blocker)
+        low.add(mate)
+        last.add(residual)
+        u, v = -v, u
+        missing = (-missing[1], missing[0], missing[2])
+    assert len(high | low | last) == 12
+    core = {i for i, (a, b, c) in enumerate(rays) if not c or (not a and not b)}
+    for t in bases:
+        if all(rays[i][2] for i in t):
+            core.update(t)
+    assert set(range(31)) - core == high | low | last
+
+
 def check_conway_kochen():
     rays = list(map(tuple, json.loads((HERE / "found_sets.json").read_text())["min_height2"]))
     corners = [u for u in rays if all(abs(a) == 1 for a in u)]
@@ -48,6 +86,7 @@ def check_conway_kochen():
     assert set(plane) == {(1, -2, 0), (2, 1, 0)}
 
     edges, bases = structure(rays)
+    check_quadrant_endpoint(rays, edges, bases)
     graph = nx.Graph(edges)
     check_mixed_forest(graph)
     axes = tuple(i for i, u in enumerate(rays) if sum(x != 0 for x in u) == 1)

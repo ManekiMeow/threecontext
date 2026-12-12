@@ -22,8 +22,9 @@ coverage logs. The bound of 25 is taken from their report. We have not replayed 
 [certificates](https://github.com/BrianLi009/KS24).
 
 **December work here.** Start with [§12](rooted-bases.md) for a local graph constraint
-valid at every vertex, then [§13](four-bases.md) for what it says about a possible
-30-ray construction. [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
+valid at every vertex. [Theorem 17.1](four-basis-minimum.md) proves the **sharp minimum
+of 31 real rays if four bases survive at any vertex**. A smaller example would need
+at least five at every vertex. [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
 by deleting a ray and moving the others while retaining the edges. These results leave
@@ -68,7 +69,7 @@ Its restriction to the full completion is important.
 Sections 2–7 record the October experiments and their original costs. The idea is to
 fix a finite universe $V$ of rays with small coordinates and determine the smallest KS
 set contained in $V$. A lower bound in one universe applies only there. The December
-arguments in Sections 8–13 avoid enumeration of candidate graphs.
+arguments from Section 8 onwards avoid enumeration of candidate graphs.
 
 ## 3. Method (`ks3d/`)
 
@@ -488,11 +489,7 @@ A new 25-ray seed on one exceptional curve has ten bases and minimum degree thre
 It is **colourable**. No real extension to 30 rays can work without a fifth basis
 avoiding the neighbours of $x$. The proof compares products of horizontal overlaps.
 
-For a real record the two outstanding cases are the exceptional shapes at $h_x=4$ and
-the case $h_x\ge5$ at every vertex. In the first, the product constraints at both values
-of $x$ give equations on possible added directions. In the second, rotating the quadrant
-allows only a quarter-turn of total excess missed-basis measure at $h_x=5$. Bounding
-how those five sets of missed angles can overlap is a natural next step.
+Sections 14–17 below settle the exceptional shapes at $h_x=4$.
 
 ## 14. [Counting the cost of blocking the twelve tests](quarter-turn-count.md)
 
@@ -522,6 +519,19 @@ If a height is 1, the 19-ray core must already have the Conway–Kochen shape.
 Thus any remaining real example of order at most 30 with $h_x=4$ has a gap
 of $\pi/4$. The proof uses eight tests and the fact that selecting both
 lower members of two alternative pairs can repair a failed quadrant colouring.
+
+## 17. [Four surviving bases require 31 rays](four-basis-minimum.md)
+
+The last curve is excluded below 31. Four failed tests cost eight extra rays.
+Away from the Conway–Kochen shape, selecting $x$ then gives a colouring using
+one of two groups of four rays. At the endpoint switching to the low alternatives
+either gives a colouring or costs at least four more rays.
+
+Thus a smaller real KS set must satisfy $h_x\ge5$ at every vertex. This is a
+local constraint on the orthogonality graph. It leaves the global lower bound
+at 25. At $h_x=5$ the rotating quadrant permits just a quarter-turn of excess
+missed-basis measure. Bounding how these five sets of missed angles can overlap
+is a natural next step.
 
 **Reproduce the fixed checks** from the repository root.
 

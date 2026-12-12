@@ -94,8 +94,9 @@ misses all of them, as checked [exactly](check_structure.py). Thus the remaining
 lie on a finite union of curves and points.
 
 The Conway–Kochen point $(1/2,1/3,1/6)$ survives. The stored construction uses precisely
-twelve extra rays. It remains open whether an exceptional shape can work with eleven,
-and configurations with $h_x\ge5$ at every ray require a different argument.
+twelve extra rays. The later [Theorem 17.1](four-basis-minimum.md) rules out
+eleven even on the exceptional shapes. Configurations with $h_x\ge5$ at every
+ray require a different argument.
 
 ## The equally spaced case
 
