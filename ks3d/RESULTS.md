@@ -627,6 +627,19 @@ two. Their angular intervals force the three projection lines exactly.
 The remaining contacts would then require three pairwise opposite signs.
 Consequently a disconnected graph requires one repeated survivor ray.
 
+## 30. [Five surviving bases must be connected](five-connected.md)
+
+The repeated-ray case is also impossible. Two limiting quadrants
+force two contacts between the three bases. Blocking the choice of
+the repeated ray and its opposite projection then costs the last
+available ray and leaves a mandatory direction empty.
+
+Thus at **every** real centre with five survivors through order 30,
+the product equations must connect all five bases. This removes the
+half-turn exception in §23 for disconnected graphs. It leaves open
+connected configurations, including ones with a half-turn pair, and
+centres with six or more survivors.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
