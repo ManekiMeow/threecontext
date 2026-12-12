@@ -559,6 +559,21 @@ At a private centre this drops below $0.108$. Each positive spacing with
 nonorthogonal ends also requires additional rays in its angular interval.
 The proof gives a direct extension rule for choices spanning more than a quadrant.
 
+## 21. [A directed path test for any number of survivors](quadrant-implications.md)
+
+Set the centre to zero and keep directions in two opposite quadrants. Every
+survivor now has one or two eligible rays. The restrictions on this family
+of colourings reduce exactly to directed reachability. At every angle a
+KS set must have a path from a forced positive to a forced negative choice.
+
+## 22. [Eliminating the alternative heights](angular-products.md)
+
+Choosing a representative in each survivor gives a second test with only
+pairs at poles inside the paths. All internal heights cancel. At least three
+different pairs of survivor occurrences must satisfy genuine polynomial
+relations in the projection angles. The note also gives a weighted covering
+inequality. Several relations can impose the same restriction on the angles.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
