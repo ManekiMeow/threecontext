@@ -708,6 +708,13 @@ In the absence of both perpendicular opposite members and double
 replacements at negative spacings, five further direct contacts are
 forced, one for each non-neighbouring basis pair.
 
+## 39. [Flipping an extra pair at equality](outer-flip.md)
+
+In the same five-triple case, the equality scenario at the end of §38
+is impossible. Either an opposite pair is perpendicular, or some
+negative spacing requires replacing both ends. The latter possibility
+leaves at most three missing spacing contacts.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
