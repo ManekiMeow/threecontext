@@ -640,6 +640,15 @@ half-turn exception in §23 for disconnected graphs. It leaves open
 connected configurations, including ones with a half-turn pair, and
 centres with six or more survivors.
 
+## 31. [Fifteen tests and two disjoint counts](fifteen-tests.md)
+
+With no projection class of size four or five, every four consecutive
+directions give a compulsory test. The links needed for these tests
+are separate from direct contacts at angular spacings in §20. For a
+five-letter circular order repeated three times, a triple class is
+necessary. With $m_x=1$ this order requires at least thirteen linked
+occurrence pairs, of which at least three need internal alternatives.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
