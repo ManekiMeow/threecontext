@@ -649,6 +649,14 @@ five-letter circular order repeated three times, a triple class is
 necessary. With $m_x=1$ this order requires at least thirteen linked
 occurrence pairs, of which at least three need internal alternatives.
 
+## 32. [Interlacing forces an overlap sign](interlaced.md)
+
+For two interlaced real bases oriented towards the same centre,
+at most one of the three aligned inner products is nonpositive.
+For the repeated word with $m_x=1$ this forces exactly five poles,
+and two same-line occurrences whose squared overlaps sum to more
+than one. In particular one must exceed $1/2$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
