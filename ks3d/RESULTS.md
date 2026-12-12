@@ -700,6 +700,14 @@ block both selections and pay for the missing spacings. Thus three
 or four outer extras are necessary, and there is no room for a
 separate pair blocking the middle selection.
 
+## 38. [Counting direct contacts at the ten outer targets](outer-count.md)
+
+With five triple classes, two opposite outer members must be
+perpendicular or some outer line must carry a pair of two extra rays.
+In the absence of both perpendicular opposite members and double
+replacements at negative spacings, five further direct contacts are
+forced, one for each non-neighbouring basis pair.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
