@@ -673,6 +673,13 @@ two triple classes. With just one, the last two possible counts of
 bases through $x$ leave so few alternatives that the fifteen tests
 again give a contradiction.
 
+## 35. [A pentagon identity for five triple classes](five-triples.md)
+
+At the other extreme of the repeated word, the five contact ratios
+multiply to one. Four contacts would force equal spacing and an
+explicit colouring. At least two spacings need extra rays, with
+opposite signs of the inner products, out of a budget of four rays.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
