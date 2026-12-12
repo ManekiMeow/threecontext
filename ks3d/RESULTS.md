@@ -620,6 +620,13 @@ $(\sqrt5-1)/2$ or $\sqrt2-1$. In either case exactly four pairs of
 alternatives outside the survivors are required. Each contacts the
 half-turn pair and uses one of its three perpendicular projection lines.
 
+## 29. [Three disjoint survivors cannot complete the split](three-survivors.md)
+
+Each of three disjoint bases has a ray without contacts to the other
+two. Their angular intervals force the three projection lines exactly.
+The remaining contacts would then require three pairwise opposite signs.
+Consequently a disconnected graph requires one repeated survivor ray.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
