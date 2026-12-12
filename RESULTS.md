@@ -28,8 +28,10 @@ Because `theta(Hbar) <= chi(H) = 3`, only the inequality `theta(Hbar) >= 3` need
 Statements are numbered by section in reading order: Theorem 3.5 is the fifth numbered statement of §3. They
 were renumbered on 8 December 2026. Scripts, logs and briefings still use the old global numbers, and
 [exclusions/README.md](exclusions/README.md#statement-numbers) has the concordance. The
-separate question of the **smallest KS set in dimension 3** (bounds [24, 31]) is in [`ks3d/RESULTS.md`](ks3d/RESULTS.md),
-with code in `ks3d/`. Its §7 explains why the spectral methods of §1 and §3 below cannot work there.
+separate question of the **smallest KS set in dimension 3** is in [`ks3d/RESULTS.md`](ks3d/RESULTS.md).
+The reported bounds are [25, 31] for real rays and [24, 31] for complex rays. Sections 8–13 give
+structural obstructions, including a [sharp local bound on real bases](ks3d/rooted-bases.md)
+and [a 33-ray minimum for arbitrary phases at equal magnitudes](ks3d/phase-grids.md).
 
 ## Summary
 
@@ -622,7 +624,7 @@ H33 is the first member of an infinite family (`search/affine_ghz.py`, log `sear
 
 ### 4.8 Is there a link with the 3D KS problem?
 
-The two minimum problems have similar numbers: KS sets in ℝ³ need between 24 and 31 rays (`ks3d/RESULTS.md`), and
+The two minimum problems have similar numbers. KS sets in ℝ³ need between 25 and 31 rays ([bounds](ks3d/RESULTS.md)), and
 three-context GHZ graphs between 30 and 33 events. The numbers measure different things, and there is no reduction
 either way.
 

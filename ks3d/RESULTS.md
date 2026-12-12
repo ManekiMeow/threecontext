@@ -1,30 +1,38 @@
 # The smallest Kochen–Specker set in dimension 3
 
-Question: what is the minimum number of rays in a Kochen–Specker (KS) set in R^3?
+What is the minimum number of rays in a Kochen–Specker (KS) set in real or complex dimension three?
 
 Definition used throughout (the standard one in the SAT literature): a finite set S of rays is a
 KS set iff it has no 010-colouring, i.e. no map c: S -> {0,1} with no two orthogonal rays both 1
 and every orthogonal basis (orthogonal triple) inside S containing a ray coloured 1. Size = |S|.
 
-## 1. State of the art (checked October 2026)
+## 1. State of the art (12 December 2026)
 
 | bound | value | source |
 |---|---|---|
 | smallest known KS set | **31 rays** | Conway–Kochen (unpublished, reported in Peres, *Quantum Theory: Concepts and Methods*, 1993) |
-| proven lower bound | **24 rays** | Li, Bright, Ganesh, *A SAT Solver + Computer Algebra Attack on the Minimum Kochen–Specker Problem*, IJCAI-24 (arXiv:2306.13319), and independently Kirchweger, Peitl, Szeider, *Co-Certificate Learning with SAT Modulo Symmetries*, IJCAI-23 |
-| earlier lower bounds | 22 (Uijlen–Westerbaan 2016), 18 (Arends–Ouaknine–Wampler 2011) | |
+| real lower bound | **25 rays** | Li and Ganesh, [Climbing the SkyLadder](https://arxiv.org/abs/2611.35799), November 2026 preprint |
+| real and complex lower bound | **24 rays** | [Li, Bright and Ganesh](https://arxiv.org/abs/2306.13319), IJCAI-24. Independently for real rays, Kirchweger, Peitl and Szeider, *Co-Certificate Learning with SAT Modulo Symmetries*, IJCAI-23 |
+| earlier real lower bounds | 22 and 18 | [Uijlen and Westerbaan](https://github.com/bwesterb/ks/blob/master/paper/main.tex) and Arends, Ouaknine and Wampler |
 
-So the screenshot's "22" is out of date: the bound has been **24** since 2023, with a
-40 TiB proof certificate for order 23 (Li–Bright–Ganesh). Li–Bright–Ganesh also show 24 holds for
-complex rays. Szeider has estimated that pushing the bound to 25 with SAT modulo symmetries needs
-roughly 100–200 CPU-years. I found no claim of 25 or more as of this date (searches of arXiv
-listings via search engines; arxiv.org itself is not reachable from this environment). The
-true minimum is open, in **[24, 31]**.
+The reported intervals remain **[25, 31] over $\mathbb R$** and **[24, 31] over
+$\mathbb C$**. Li and Ganesh enumerate basis structures, with real-algebraic exclusions
+and Lean proofs of checker soundness. Their trusted base also includes execution and
+coverage logs. The bound of 25 is taken from their report. We have not replayed their
+[certificates](https://github.com/BrianLi009/KS24).
+
+**December work here.** Start with [§12](rooted-bases.md) for a local graph constraint
+valid at every vertex, then [§13](four-bases.md) for what it says about a possible
+30-ray construction. [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
+of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
+short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
+by deleting a ray and moving the others while retaining the edges. These results leave
+both unrestricted minima open.
 
 ### 1.1 Li, Bright, Trandafir, Cabello, Ganesh, arXiv:2604.19947 (April 2026)
 
-*SAT + nauty: orderly generation of small KS sets containing the smallest SI-C set.*
-Does not move the bounds (still [24, 31]). What it adds:
+[*SAT + nauty*](https://arxiv.org/abs/2604.19947) treats extensions of a particular set.
+Its restriction to the full completion is important.
 
 * Exhaustive result: up to 33 rays, Schütte's 33-ray set is the **only** KS set containing the
   complete 25-ray SI-C set (the cross-product closure of the 13-ray Yu–Oh set); 1,641 CPU-hours,
@@ -37,14 +45,30 @@ Does not move the bounds (still [24, 31]). What it adds:
   and partial graphs that cannot be embedded are cut immediately with small clauses.
 * Code: github.com/BrianLi009/SAT-nauty (reachable from this environment).
 
-## 2. What is realistic here
+### 1.2 What other recent results constrain
 
-This container has 4 cores. The exhaustive graph-enumeration route to 25 costs ~100 CPU-years, so
-it is out of reach. Instead this work attacks the problem from the **upper-bound side** on
-well-defined finite sub-problems: fix a natural universe V of rays (all rays with small
-coordinates over Z or Z[√d]) and determine **exactly** the smallest KS set contained in V. A
-result "min over V < 31" would be a new record; "min over V = 31" rules out a natural place where a
-smaller set could hide.
+* **Number of bases.** Cabello's [33 complex rays](https://arxiv.org/abs/2508.07335) use
+  14 complete bases, compared with Conway–Kochen's 17. Hsu's [25-ray argument](https://github.com/easyvibecoding/math/blob/main/research/real-ks-ten-bases/paper.tex)
+  bounds available contacts between bases. His [5 December manuscript](https://github.com/easyvibecoding/math/blob/main/research/ks-and-segment-continuation-2026-12-03/ks30/eleven-bases.tex)
+  gives at least **eleven bases at any real order**, via a shared random direction,
+  greedy conflict resolution and rank-five Gram bounds. The neighbourhood count in §12
+  measures a different quantity, the bases still present after removing one ray's neighbours.
+* **Coordinates and rigidity.** [Trandafir and Cabello](https://doi.org/10.1103/PhysRevA.111.052204)
+  treat rigidity of Conway–Kochen. [Kernaghan](https://github.com/michaelkernaghan/contextuality/blob/main/paper/v12_s1_intro.tex)
+  studies coordinate alphabets, including continuous complex parameters.
+  [Donahue](https://github.com/0thernes/kochen-specker-extremal-lab/blob/main/paper/ks-minimum.md)
+  gives finite certificates and enumerates minimizers in several grids. Theorems 8.1
+  and 10.1 explain two of these minima using projections and binary choices.
+* **Real versus complex obstructions.** A forbidden real subgraph can be valid in
+  complex dimension three. Compare [Siddique and Mian](https://arxiv.org/abs/2607.26413)
+  on real nonembeddability with the four explicit complex realizations in §9.
+
+## 2. Earlier finite coordinate experiments
+
+Sections 2–7 record the October experiments and their original costs. The idea is to
+fix a finite universe $V$ of rays with small coordinates and determine the smallest KS
+set contained in $V$. A lower bound in one universe applies only there. The December
+arguments in Sections 8–13 avoid enumeration of candidate graphs.
 
 ## 3. Method (`ks3d/`)
 
@@ -83,8 +107,8 @@ a 31-ray set and height 1 / Q(√2) reproduces Peres's 33-ray set.
 | a + b√3, a, b ∈ {-1,0,1} | 177 | 84 | KS sets exist, **none with ≤ 33 rays** (exact) | 2 min |
 
 The 31-ray sets found (`found_sets.json`) are uncolourable and vertex-critical by `verify.py`, with
-71 orthogonal pairs and 17 bases. They are presumably the Conway–Kochen set (not yet checked for
-isomorphism).
+71 orthogonal pairs and 17 bases. The height-two example is the Conway–Kochen pattern
+in [§10](corners.md).
 
 **Conclusion so far (exact, computer-assisted):** no KS set with fewer than 31 rays can be built
 from rays with integer coordinates of absolute value ≤ 4, from {0,±1,±√2}-type coordinates
@@ -94,15 +118,13 @@ a+b√2 with |a|,|b| ≤ 1, or from a+b√3 with |a|,|b| ≤ 1.
 does not touch the general problem: a smaller KS set could use rays with larger or other algebraic
 coordinates.
 
-## 5. Next steps
+## 5. Limits of the October runs
 
 * Height 5 and Q(√2) with |a| ≤ 2 are beyond the current master: the hitting-set SAT problem
   itself becomes hard. Needs case splitting on a fixed basis orbit plus parallel runs, or a
   stronger master (e.g. cuts from many diverse near-colourings up front).
-* Run each universe at T = 23..30 split by a fixed basis orbit to parallelise.
-* A different route that does touch the general problem: replicate the Li–Bright–Ganesh / SMS
-  orderly generation to 24 on this machine as a calibration, and estimate the cost of 25 with the
-  cube-and-conquer splitting; that number decides whether a cloud run is worth proposing.
+* Section 6 records timings of the older enumeration method. Li and Ganesh have since
+  changed the objects enumerated and resolved order 24 for real rays.
 
 ## Reproduce
 
@@ -170,7 +192,7 @@ solver runs with `--unembeddable-check 0` and reports such graphs for a post-che
 ### 6.2 Cost projection for "no KS set with ≤ 30 rays contains Yu–Oh"
 
 Measured growth per added ray: 20 → 21 about 30× (56 s → 2,168 s), 21 → 22 at least 18×.
-Orders ≤ 23 are already implied by the global bound 24, so the new content is orders 24–30, the
+At the time the global bound was 24, so the projection considered orders 24–30, the
 most expensive ones. Projecting order 30 alone from order 21 (2.2·10³ s) with a constant
 per-order factor r:
 
@@ -352,7 +374,7 @@ embedding, so the edge is added. If a 4-cycle appears, the graph is refuted.
 | Born SDP, distinct rays only | 0 of 17 |
 | Born SDP + forced-orthogonality propagation | **4 of 17**: `I?qa``eeO`, `` JsOH?`JH_i_ ``, `` Kko_GC`C?b`q ``, `` K`?KA@se_YCX `` |
 | degree-3 Born SDP + propagation | **8 of 17**: the four above and `` J@`ICC[Gv_? ``, `JRPCSGoAgJ_`, `KqCaC?[I_J?Z`, `` K`?LAQOP@KbK `` (three of the eight by forced equal rays) |
-| anything valid over ℂ | at most 13 of 17: the other 4 (`` J?GX?dH`f_? ``, `K_GTAQOP@KbK`, `` K_GP`GWBACoK ``, `Kt?G?DKOoqCo`) are embeddable in ℂ³ (numerical complex embeddings) |
+| exact paths and a basis identity (§9) | **13 of 17** over ℂ. Graphs 3, 8, 10 and 15 have [exact faithful complex embeddings](path-obstructions.md). |
 
 The degree-3 test (`born.py --degree3`, `born3.log`) adds Z_ijk = Re⟨i|j⟩⟨j|k⟩⟨k|i⟩, fully symmetric.
 * For each ray i, the Gram matrix of |i⟩ and the vectors Π_j|i⟩ is
@@ -397,7 +419,7 @@ are swapped:
 * No state is distinguished.
 * Ḡ is dense and full of triangles, so there is no trace identity.
 
-### 7.6 Consequences for the bounds [24, 31]
+### 7.6 Consequences for lower bounds
 
 * Spectral or SDP relaxations of degree ≤ 3 can never replace the colourability check of the SAT
   searches.
@@ -413,10 +435,80 @@ Files: `spectral.py` / `spectral.log` (Theorem 7.1 checks, tables), `nsdegree.py
 `unembeddable.py` / `unembeddable.log` / `mugs_recomputed.json` (order ≤ 10 recomputation, 533
 graphs at order 10; needs nauty's `geng` via `GENG=...`).
 
+## 8. [Equal magnitudes and arbitrary complex phases](phase-grids.md)
+
+If every ray of full support is flat in one common coordinate frame, the sharp minimum
+is **33**. The frame need not be included. Two-coordinate rays are unrestricted. For
+zero and $N$th roots of unity the exact number of minimum subsets is $3(N/6)^2$ when
+$6\mid N$, settling the all-multiples question in Donahue's manuscript. Otherwise there is
+no KS subset. A separate graph test applies even with arbitrary magnitudes. Around every
+basis through order 32, there must be a mixed triangle or an induced three-vertex path
+among the rays having no neighbour in that basis.
+
+## 9. [Path certificates in both fields](path-obstructions.md)
+
+On a path $a-b-c-d$ the squared overlaps satisfy $p_{ad}=(1-p_{ac})(1-p_{bd})>0$.
+Comparing paths with the same endpoints gives short cancellation certificates for 12
+of the 17 graphs in §7.4. One more follows by summing a projector identity. The other
+four have explicit complex realizations and separate real obstructions.
+
+## 10. [A sharp 31-ray family](corners.md)
+
+Fix a basis in the set. Among rays with all three overlaps nonzero, suppose every
+orthogonal pair has exactly one member unbiased to that basis. At least **31 rays** are
+necessary, with equality only at Conway–Kochen up to unitaries. Thus at every basis of
+a smaller KS set some such pair must be both biased or both unbiased.
+
+## 11. [Deletions and possible replacements](deletions.md)
+
+All 31 single deletions remain rigid over $\mathbb C$. At most two arbitrary additions
+to the entire height-two grid cannot give a sub-31 example, using the earlier height-four
+exclusion. The note also gives a different construction target, a colourable core on at
+most 27 rays with three forced ones admitting a common antidistinguishing basis.
+
+## 12. [A local bound at every ray](rooted-bases.md)
+
+Write $b$ for the number of bases and $m_v$ for the number containing $v$. Removing
+all neighbours of $x$ leaves
+
+$$
+h_x=b+m_x-\sum_{v\in N(x)}m_v
+$$
+
+bases. **Real rays require $h_x\ge4$**. Equality forces a specific 19-ray subconfiguration
+generated by quarter-turns, attained by Conway–Kochen. Complex rays require $h_x\ge2$
+through 45 rays. In both fields the exterior edges of mixed triangles around any basis
+form a forest.
+
+## 13. [The 19-ray core and a 25-ray construction attempt](four-bases.md)
+
+At $h_x=4$, twelve attempted colourings give a lower bound of 31 except on explicit
+algebraic curves in the two shape parameters. The equally spaced case needs at least 33.
+A new 25-ray seed on one exceptional curve has ten bases and minimum degree three.
+It is **colourable**. No real extension to 30 rays can work without a fifth basis
+avoiding the neighbours of $x$. The proof compares products of horizontal overlaps.
+
+For a real record the two outstanding cases are the exceptional shapes at $h_x=4$ and
+the case $h_x\ge5$ at every vertex. In the first, the product constraints at both values
+of $x$ give equations on possible added directions. In the second, rotating the quadrant
+allows only a quarter-turn of total excess missed-basis measure at $h_x=5$. Bounding
+how those five sets of missed angles can overlap is a natural next step.
+
+**Reproduce the fixed checks** from the repository root.
+
+```sh
+python3 -m pip install networkx numpy scipy sympy python-sat
+python3 ks3d/check_structure.py
+python3 ks3d/verify.py ks3d/found_sets.json
+```
+
+The script checks exact examples, integer certificates, local contact tables and
+colouring witnesses. The general arguments are mathematical proofs in the linked notes.
+
 ## Related: the three-context GHZ problem
 
-The minimum here, between 24 and 31 rays, resembles the three-context GHZ minimum of between 30 and 33 events in the
-main `RESULTS.md`. Section 1.9 there compares the two problems.
+The intervals above resemble the three-context GHZ minimum of between 30 and 33 events in the
+main `RESULTS.md`. Section 4.8 there compares the two problems.
 * There is no reduction either way: GHZ paradoxes need dimension ≥ 18.
 * Peres's 33 rays split 9 + 12 + 12 like H33, but with a different orthogonality pattern.
 * The real link of H33 is to *complex* dimension 3. H33 is the operator lift of the qutrit Hesse configuration, the
