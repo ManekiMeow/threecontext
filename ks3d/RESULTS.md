@@ -657,6 +657,15 @@ For the repeated word with $m_x=1$ this forces exactly five poles,
 and two same-line occurrences whose squared overlaps sum to more
 than one. In particular one must exceed $1/2$.
 
+## 33. [Excluding the repeated word at a private centre](repeated-word.md)
+
+The case left in §32 is impossible. For non-neighbouring bases,
+put the three most nearly opposite pairs on the diagonal of their
+transition matrix. Its off-diagonal entries are positive, so at most
+one diagonal entry can be nonnegative. Together with the charged-ray
+count this blocks at most fourteen of the fifteen tests. Thus the
+repeated word under the class-size restriction needs $m_x\ge2$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
