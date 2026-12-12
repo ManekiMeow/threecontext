@@ -613,6 +613,13 @@ all its test quadrants. This removes the unit-height alternative in §26.
 The remaining disconnected case has two equal overlaps and all three
 below $1/2$.
 
+## 28. [Two possible shapes for a disconnected graph](half-turn-shapes.md)
+
+The tied squared heights of the half-turn pair are forced to be
+$(\sqrt5-1)/2$ or $\sqrt2-1$. In either case exactly four pairs of
+alternatives outside the survivors are required. Each contacts the
+half-turn pair and uses one of its three perpendicular projection lines.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
