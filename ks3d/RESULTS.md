@@ -606,6 +606,13 @@ contacts to both opposite copies leaves at most four pairs of alternatives
 for the obstruction. For three different heights below one the product
 along the shortest chain is then too large.
 
+## 27. [Excluding a half probability in the half-turn pair](half-turn-unit.md)
+
+A group with height below $1/\sqrt2$ needs a chain that stays inside
+all its test quadrants. This removes the unit-height alternative in §26.
+The remaining disconnected case has two equal overlaps and all three
+below $1/2$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
