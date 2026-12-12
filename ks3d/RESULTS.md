@@ -598,6 +598,14 @@ would leave at most eight extra rays for the quarter-turn orbit. This
 can be ruled out using only tests at $x=0$, even when one orbit height
 exceeds one or an extra pole has no perpendicular partner.
 
+## 26. [A shape restriction on the half-turn pair](half-turn-contacts.md)
+
+In the remaining disconnected case the half-turn pair must have two
+equal squared overlaps with $x$ or one equal to $1/2$. Counting the
+contacts to both opposite copies leaves at most four pairs of alternatives
+for the obstruction. For three different heights below one the product
+along the shortest chain is then too large.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
