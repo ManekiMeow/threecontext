@@ -56,6 +56,10 @@ def check_gap_relations():
     for i in range(5):
         ratio = squares[3*i+2]*squares[(3*i+3) % 15]/X[i]**2
         assert sp.cancel(ratio - W[i-1]*W[(i+1) % 5]/W[i]**2) == 0
+        assert sp.cancel(squares[3*i]*squares[(3*i+5) % 15] - X[i]**2) == 0
+        middle_product = squares[3*i+1]*squares[(3*i+7) % 15]
+        assert sp.cancel(middle_product - Y[i]**2*Y[(i+2) % 5]*Y[(i+3) % 5] /
+                         (X[(i+2) % 5]*X[(i+4) % 5])) == 0
     A, B, C, D = sp.symbols("A B C D", real=True)
     E = sp.pi/2-A-B-C-D
     f = sp.sin

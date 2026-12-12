@@ -685,6 +685,13 @@ explicit colouring. At least two spacings need extra rays, with
 opposite signs of the inner products, out of a budget of four rays.
 The regular 26-ray configuration has exactly ten bases and is colourable.
 
+## 36. [Selecting all five middle members](middle-test.md)
+
+With five triple classes a gap must exceed 20 degrees. Either two
+middle members are perpendicular, or exactly two spacing contacts
+are missing and a pair of extra rays must block the middle selection.
+The note gives explicit gap equations for both possibilities.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
