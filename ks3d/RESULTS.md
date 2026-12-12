@@ -574,11 +574,20 @@ different pairs of survivor occurrences must satisfy genuine polynomial
 relations in the projection angles. The note also gives a weighted covering
 inequality. Several relations can impose the same restriction on the angles.
 
+## 23. [Connectivity or a half-turn pair](survivor-components.md)
+
+With five survivors the paths connecting them must give a connected graph
+unless two survivors differ by a half-turn about the central ray. The latter
+requires three classes of size at least three. In particular at a centre
+belonging to only one or two required bases, the product equations must
+connect all five survivors.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
 python3 -m pip install networkx numpy scipy sympy python-sat
 python3 ks3d/check_structure.py
+python3 ks3d/check_quadrant_paths.py
 python3 ks3d/verify.py ks3d/found_sets.json
 ```
 

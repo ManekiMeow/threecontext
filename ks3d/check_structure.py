@@ -49,7 +49,7 @@ def check_quadrant_endpoint(rays, edges, bases):
         assert sum(not chosen.intersection(t) for t in bases) == 1
         chosen.add(rays.index(canon(missing)))
         (conflict,) = [set(e) for e in edges if set(e) <= chosen]
-        blocker, = conflict - {rays.index(canon(missing))}
+        (blocker,) = conflict - {rays.index(canon(missing))}
         a, b, c = rays[blocker]
         assert a*a + b*b == 1 and c*c == 4
         mate = rays.index(canon((2*a, 2*b, -c//2)))
@@ -57,7 +57,7 @@ def check_quadrant_endpoint(rays, edges, bases):
         chosen.add(mate)
         assert all(len(chosen.intersection(t)) == 1 for t in bases)
         (conflict,) = [set(e) for e in edges if set(e) <= chosen]
-        residual, = conflict - {mate}
+        (residual,) = conflict - {mate}
         high.add(blocker)
         low.add(mate)
         last.add(residual)
