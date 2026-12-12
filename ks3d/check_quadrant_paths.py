@@ -7,7 +7,7 @@ sampling, or enumeration of basis choices is needed.
 import json
 from collections import Counter
 from fractions import Fraction
-from itertools import pairwise
+from itertools import combinations, pairwise
 from math import prod
 from pathlib import Path
 
@@ -118,6 +118,40 @@ def verify_product(rays, centre, path, choices):
     assert height_fourth(v)*height_fourth(w) == prod(factors)**2
 
 
+def check_six_paths(rays, graph, bases):
+    """Replay Proposition 24.1 on one generic orthogonal frame."""
+    frame = [(9, 5, 29), (6152, -2159, -1537), (58, 203, -53)]
+    assert all(not dot(a, b) for a, b in combinations(frame, 2))
+    colours = {}
+    for v, ray in enumerate(rays):
+        x, y, z = (dot(axis, ray) for axis in frame)
+        assert x*y*z
+        colours[v] = 2*int(x*y > 0) + int(x*z > 0)
+    assert all(colours[a] != colours[b] for a, b in graph.edges)
+    lengths = []
+    for first, second in combinations(range(4), 2):
+        eligible = {v for v in graph if colours[v] in (first, second)}
+        arcs = nx.DiGraph()
+        arcs.add_nodes_from(eligible)
+        for u, v in graph.subgraph(eligible).edges:
+            arcs.add_edge(*((u, v) if colours[u] == first else (v, u)))
+        forced = set()
+        for basis in bases:
+            choices = eligible.intersection(basis)
+            if len(choices) == 1:
+                forced.update(choices)
+            else:
+                u, v = choices
+                arcs.add_edges_from(((u, v), (v, u)))
+        sources = {v for v in forced if colours[v] == first}
+        distances = nx.multi_source_dijkstra_path_length(arcs, sources)
+        length = min(distances[v] for v in forced - sources if v in distances)
+        assert length % 2
+        lengths.append(length)
+    assert sum(lengths) <= graph.number_of_edges()
+    return lengths
+
+
 if __name__ == "__main__":
     data = json.loads(Path(__file__).with_name("found_sets.json").read_text())
     rays = [tuple(v) for v in data["min_height2"]]
@@ -133,3 +167,4 @@ if __name__ == "__main__":
     print("Centres:", len(rays), "  orientation cells:", sum(lengths.values()))
     print("Shortest forced path lengths:", dict(sorted(lengths.items())))
     print("Factors in exact products:", dict(sorted(products.items())))
+    print("Six colour-pair path lengths:", check_six_paths(rays, graph, bases))

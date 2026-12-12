@@ -582,6 +582,14 @@ requires three classes of size at least three. In particular at a centre
 belonging to only one or two required bases, the product equations must
 connect all five survivors.
 
+## 24. [A sufficient graph conjecture](four-colours.md)
+
+In every proper 4-colouring each of the six colour pairs must carry a
+particular odd path, with every second edge in a required triangle.
+Finding just one colouring with a missing path gives a 010-colouring
+by reachability. Conjecture 24.2 combines this with the new local
+restrictions, without assuming the graph is KS.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
