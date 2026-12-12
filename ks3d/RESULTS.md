@@ -692,6 +692,14 @@ middle members are perpendicular, or exactly two spacing contacts
 are missing and a pair of extra rays must block the middle selection.
 The note gives explicit gap equations for both possibilities.
 
+## 37. [The middle members must contain a perpendicular pair](outer-tests.md)
+
+Selecting the five first or the five last members of the classes
+eliminates the second alternative of §36. Two outer extras cannot
+block both selections and pay for the missing spacings. Thus three
+or four outer extras are necessary, and there is no room for a
+separate pair blocking the middle selection.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh

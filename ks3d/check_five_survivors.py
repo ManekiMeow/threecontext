@@ -1,4 +1,4 @@
-"""Exact identities and a fixed 26-ray example for sections 25–35.
+"""Exact identities and a fixed 26-ray example for sections 25–37.
 
 Run with python3 ks3d/check_five_survivors.py. The general exclusions are
 proofs in the notes. There is no search over incidence patterns here.
@@ -60,6 +60,10 @@ def check_gap_relations():
         middle_product = squares[3*i+1]*squares[(3*i+7) % 15]
         assert sp.cancel(middle_product - Y[i]**2*Y[(i+2) % 5]*Y[(i+3) % 5] /
                          (X[(i+2) % 5]*X[(i+4) % 5])) == 0
+        left_product = squares[3*i]*squares[(3*i+6) % 15]
+        right_product = squares[3*i+2]*squares[(3*i+8) % 15]
+        assert sp.cancel(left_product - X[i]*X[(i+2) % 5]*Y[i]/Y[(i+1) % 5]) == 0
+        assert sp.cancel(right_product - X[i-1]*X[(i+1) % 5]*Y[i]/Y[i-1]) == 0
     A, B, C, D = sp.symbols("A B C D", real=True)
     E = sp.pi/2-A-B-C-D
     f = sp.sin
