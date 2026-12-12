@@ -542,6 +542,14 @@ A repeated ray forces a basis through $x$ whose other two members together
 contact all five surviving bases, split three and two. The note gives further
 tests on the full orthogonality graph.
 
+## 19. [Removing redundant basis obligations](minimal-family.md)
+
+Keep all pair constraints, and require a minimal uncolourable family of bases.
+The four-basis exclusion still applies. At five survivors the required bases
+through the centre are **exactly** the repeated projection classes modulo a
+quarter-turn. In particular at least one class must repeat. Deleting any one
+required basis forces a selected mixed ray in each of its coordinate planes.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
