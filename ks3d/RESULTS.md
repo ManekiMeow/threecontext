@@ -550,6 +550,15 @@ through the centre are **exactly** the repeated projection classes modulo a
 quarter-turn. In particular at least one class must repeat. Deleting any one
 required basis forces a selected mixed ray in each of its coordinate planes.
 
+## 20. [Angular and ray budgets at five survivors](five-angles.md)
+
+The fifteen occurrences admit a circular order with fifteen nonnegative
+spacings summing to $\pi/2$. When no projection class reaches size four,
+some survivor has squared overlap with the centre at most $\sqrt5-2$.
+At a private centre this drops below $0.108$. Each positive spacing with
+nonorthogonal ends also requires additional rays in its angular interval.
+The proof gives a direct extension rule for choices spanning more than a quadrant.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
