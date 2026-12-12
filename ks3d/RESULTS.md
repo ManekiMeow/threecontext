@@ -715,6 +715,14 @@ is impossible. Either an opposite pair is perpendicular, or some
 negative spacing requires replacing both ends. The latter possibility
 leaves at most three missing spacing contacts.
 
+## 40. [A perpendicular pair with opposite projections is forced](opposite-contact.md)
+
+Two elementary sine inequalities limit a double replacement to two
+targets altogether. Combined with §39, this forces $K_i=1$ for some
+class in the five-triple repeated word. Its two outer members are
+perpendicular and span the centre $x$. If there is just one such
+class, the middle contact in §37 is unique.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
