@@ -494,6 +494,14 @@ of $x$ give equations on possible added directions. In the second, rotating the 
 allows only a quarter-turn of total excess missed-basis measure at $h_x=5$. Bounding
 how those five sets of missed angles can overlap is a natural next step.
 
+## 14. [Counting the cost of blocking the twelve tests](quarter-turn-count.md)
+
+For $h_x=4$ and no additional basis through $x$ with alternatives at both poles,
+a real example of order at most 30 must have a gap of $\pi/4$ or a squared overlap
+of $1/2$. Weighting the tests rules out the apparent saving when a single additional
+ray stops two tests. There is room for only one further pair of poles with alternatives
+on both sides.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
