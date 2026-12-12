@@ -666,6 +666,13 @@ one diagonal entry can be nonnegative. Together with the charged-ray
 count this blocks at most fourteen of the fifteen tests. Thus the
 repeated word under the class-size restriction needs $m_x\ge2$.
 
+## 34. [At least two triple classes](two-triples.md)
+
+The repeated word with classes of size at most three needs at least
+two triple classes. With just one, the last two possible counts of
+bases through $x$ leave so few alternatives that the fifteen tests
+again give a contradiction.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
