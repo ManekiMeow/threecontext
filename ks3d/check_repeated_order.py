@@ -1,4 +1,4 @@
-"""Fixed identities and cyclic tables in sections 48–58.
+"""Fixed identities and cyclic tables in sections 48–67.
 
 All rows checked here are given explicitly in the proofs. The arguments
 that these rows suffice are in the notes.
@@ -46,6 +46,63 @@ def check_products():
     numerator = F[11]**2*F[0]**2*F[12]*F[14]*F[7]*F[4]
     denominator = F[9]*F[2]*(X[11]*X[0]*X[4])**2
     assert sp.cancel(ratio - numerator/denominator) == 0
+    # Sections 61 and 64.
+    assert h2[0]*h2[1]*h2[4]*h2[5] == F[0]**2*F[1]*F[14]*F[4]*F[11]/(F[6]*F[9])
+    assert h2[0]*h2[9] == F[0]*F[4]*F[10]*F[9]/(F[14]*F[5])
+
+
+def layout_squares(starts):
+    """Use a single symbol for the sine of each consecutive sum of gaps."""
+    labels = dict(zip(starts, "ABCDEFG", strict=True))
+    F = [sp.Symbol("".join(labels.get((j+k) % 15, "") for k in range(5)))
+         for j in range(15)]
+    return [F[j-5]*F[j]/F[(j+5) % 15] for j in range(15)]
+
+
+def check_four_triples():
+    B, C, D, E, F = sp.symbols("B C D E F")
+    BC, CD, DE, EF, FG = sp.symbols("BC CD DE EF FG")
+    ABC, BCD, CDE, DEF, FGA, GAB, GABC = sp.symbols("ABC BCD CDE DEF FGA GAB GABC")
+    # Sections 62 and 63.
+    h = layout_squares([0, 1, 4, 7, 8, 11, 14])
+    k = {i: h[i-2]*h[i] for i in (4, 7, 11, 14)}
+    assert k[4] == C*GAB**2*CDE/(DEF*F)
+    assert k[7] == DE*ABC*DEF*C/(FG*GAB)
+    assert k[11] == F*CDE*FGA*DE/(GAB*BC)
+    assert k[14] == GAB**2*DEF*F/(C*CDE)
+    assert k[7]*k[14] == DE*ABC*DEF**2*GAB*F/(FG*CDE)
+    assert h[7]*h[8] == DEF*C*EF*CD/GAB**2
+    assert h[0]*h[1] == ABC*FG*BC*FGA/DE**2
+    assert h[3]/h[2] == CD*DEF/(EF*C)
+    assert h[2]*h[14] == GAB**2*C*F/(DEF*CDE)
+    # Eliminate tan C = sin s cos s using u = sin s and v = cos s.
+    u, v = sp.symbols("u v")
+    assert sp.rem(v**2*(v-u*u*v)-u*v-v*(v**4-u), u**2+v**2-1, u) == 0
+    assert sp.sqrt(3)/4 > sp.sqrt(2)-1
+    assert sp.sin(sp.pi/8)**2 > sp.sin(sp.pi/24)
+    # Sections 64 and 65.
+    h = layout_squares([0, 1, 2, 5, 8, 11, 14])
+    assert h[4]*h[9] == DE**2 and h[8]*h[13] == EF**2
+    assert h[6]*h[11] == E**2
+    assert h[6]*h[8] == E*BCD*EF*D/(FGA*GABC)
+    assert h[1]*h[2] == BCD*FGA*CD*GAB/(E*EF)
+    assert h[6]*h[8]*h[1]*h[2]/B**2 == BCD**2*CD*GAB*D/(B**2*GABC)
+
+
+def check_lists():
+    # Sections 62 and 64. Convert angular offsets to slots directly.
+    def targets(slot, direction):
+        return tuple((slot+4*direction*j) % 15 for j in (-2, 1, 6))
+
+    assert targets(4, 1) == (11, 8, 13)
+    assert targets(5, -1) == (13, 1, 11)
+    assert targets(5, 1) == (12, 9, 14)
+    assert targets(6, -1) == (14, 2, 12)
+    assert targets(11, 1) == (3, 0, 5)
+    assert targets(12, -1) == (5, 8, 3)
+    # Sections 66 and 67. A full lower ray can add only the middle residue.
+    for j in (0, 7, 11, 1, 5, 9):
+        assert targets(j, -1)[2] % 5 == targets(j+2, 1)[2] % 5 == (j+1) % 5
 
 
 def check_nine():
@@ -63,6 +120,12 @@ def check_nine():
         pairs = list(combinations(outside, 2))
         assert {(j, k) for j, k in pairs if (k-j) % 15 in (3, 12)} == threes
         sixes = {(j, k) for j, k in pairs if (k-j) % 15 in (6, 9)}
+        # Section 60. An isolated vertex, and no triple disjoint from a six.
+        assert set(outside) - {v for pair in threes for v in pair}
+        for a, b in combinations(threes, 2):
+            triple = set(a) | set(b)
+            if len(triple) == 3:
+                assert all(triple.intersection(pair) for pair in sixes)
         # Sections 53 and 58.
         for choices, expected in ((threes, after33), (sixes, after36)):
             leftovers = {tuple(sorted(set(outside)-set(a)-set(b)))
@@ -88,6 +151,8 @@ def check_angles():
 
 if __name__ == "__main__":
     check_products()
+    check_four_triples()
+    check_lists()
     check_nine()
     check_angles()
     print("Verified cyclic height products, six-target tables and angle identities.")
