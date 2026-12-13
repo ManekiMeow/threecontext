@@ -1015,6 +1015,13 @@ survivors, the extra rays pointing as middle members cannot
 block the other middle members. The proof compares the winding
 bound at $x=1$ to possible contacts at $x=0$.
 
+## 81. [Splits on both copies of one interval](both-copies.md)
+
+The same exclusion holds when both splits concern a single
+survivor, for the lines needed in the colouring argument. One
+ingredient is a version of §77 with one fixed choice. Forcing
+the middle member rules out a large angular interval.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
