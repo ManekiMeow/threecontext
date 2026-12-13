@@ -35,7 +35,9 @@ real counterexample. At the other extreme,
 [Theorem 101.1](short-minimum.md) excludes **all five
 bases having gaps $4,4,7$**. Thus at five survivors with
 these class sizes a smaller example needs both a four-step
-gap and a five-step gap, possibly in the same basis. The general
+gap and a five-step gap, possibly in the same basis. A
+[congruence on five columns](five-columns.md) leaves **at most
+eleven angular words** before assigning angles or contacts. The general
 [winding inequality](winding-pairs.md) works at any number
 of real survivors. The [maximum-choice test](maximum-choices.md)
 also works over the complex numbers.
@@ -1172,6 +1174,14 @@ obstruct five middle choices at $x=0$. This settles the
 two-pair conjecture for a putative record. In the case
 of five survivors with at most three occurrences per class
 there must be between seven and fourteen marked positions.
+
+## 102. [Classifying the remaining angular orders](five-columns.md)
+
+Column counts modulo three force exchanges in opposite
+directions, with one exceptional arrangement of three parallel
+triples. This leaves eleven possible words up to symmetry
+and only $7,9,11,13$ marked positions. The case with thirteen
+is one adjacent transposition in the repeated word.
 
 **Reproduce the fixed checks** from the repository root.
 
