@@ -991,6 +991,13 @@ horizontal projective circle. A product over the gaps between
 its lines bounds **both heights of every pair** in that component.
 This real obstruction works at any survivor count.
 
+## 78. [Five bases with gaps four, four, seven](five-short-bases.md)
+
+In the order with the fewest marked positions in §31 the winding
+bound forces interior cuts on at least two intervals. They cost
+at least five additional rays. Some consecutive bases must have
+a direct contact between their facing outer members.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
