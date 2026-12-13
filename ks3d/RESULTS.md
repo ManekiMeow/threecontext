@@ -1052,6 +1052,12 @@ two disjoint arcs each longer than half a quadrant. This
 rules out relying on a single double with two survivor mates
 whenever $k\ge2$.
 
+## 86. [Two splits on pairs of extras need nine rays](two-free-cuts.md)
+
+With $E=8$ one split must use an original middle member.
+The proof handles perpendicular split lines with no survivor
+on them and a second free pair at a middle member.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
