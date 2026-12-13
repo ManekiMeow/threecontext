@@ -1150,6 +1150,14 @@ splits at one survivor with the third at the other. The
 remaining three splits divide between the two copies of
 one interval as two plus one.
 
+## 99. [How much can a split affect the middle tests?](three-cut-angles.md)
+
+The split interval satisfies $33/20<\sec d<3$. At its
+middle residue the split pairs in the contradiction cannot
+contact another middle member. If all three pairs are free,
+two perpendicular split lines together can contact at most
+one other middle member.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
