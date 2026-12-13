@@ -1136,6 +1136,13 @@ can be joined at a common pole pair. Their remaining weights
 then multiply to a known value. With two splits this forces
 two different alternative pairs at the untranslated cut.
 
+## 97. [Exactly three splits are necessary](no-two-splits.md)
+
+The duplicate alternative pair required with two splits
+leaves at most five pole lines. Four cannot support the
+returning chain, and the fifth would force a contact step
+longer than a third of a turn on the projective circle.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
