@@ -757,6 +757,14 @@ Any basis with a four-step gap would have no middle member. The
 five middle members therefore force five equally spaced index triples.
 This removes the order assumption in §44.
 
+## 46. [A bound on double classes in the repeated order](repeated-budget.md)
+
+For classes of size at most three, charge the positive spacings
+to lower replacement rays and count blocking targets by alternative
+pair. With $d$ double classes and $z$ neighbouring basis pairs
+having three positive distance-four products this gives $3d+z\le7$.
+In particular $d\le2$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
