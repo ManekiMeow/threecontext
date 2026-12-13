@@ -894,6 +894,12 @@ opposite pairs. A full mark paired with a survivor would leave
 all three members of a particular basis needing extra blockers.
 There are only enough to cover two.
 
+## 66. [Three triples cannot use all six directions](three-triple-capacity.md)
+
+For three triples $z\le1$. At full capacity two particular
+bases would require three targets from two extra rays, and
+neither ray can serve both bases.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
