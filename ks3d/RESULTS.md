@@ -813,6 +813,13 @@ colouring. At 30 a double class requires exactly four triples
 and one singleton. This bound assumes five surviving bases in
 the repeated order and class sizes at most three.
 
+## 54. [The repeated order has no double class](no-doubles.md)
+
+The singleton and double would have to split a single triple.
+The product over the five group boundaries forces a lower replacement
+at a specific spacing. Selecting the five members of the same type
+as that replacement then gives a colouring.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
