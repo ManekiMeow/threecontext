@@ -1216,6 +1216,14 @@ a basis are unavailable then the third has probability
 above $1/2$. Two forced pairs also suffice to settle one
 case of prescribing a ray against six disjoint bases.
 
+## 107. [Four prescribed pairs and two full bases](two-full-bases.md)
+
+If every member of the two full bases extends separately
+through the four pairs spanning the prescribed ray, some
+two extend together. The key is that two different sinks
+of the implication graph would have to be the same common
+perpendicular.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
