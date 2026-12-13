@@ -887,6 +887,13 @@ common normals. Thus **every** remaining repeated order with
 classes of size at most three requires a triple whose two outer
 probabilities sum to more than one.
 
+## 65. [Four triples require a positive short-product row](no-zero-z.md)
+
+With four triples $z=0$ is now impossible even with positive
+opposite pairs. A full mark paired with a survivor would leave
+all three members of a particular basis needing extra blockers.
+There are only enough to cover two.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
