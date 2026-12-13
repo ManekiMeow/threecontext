@@ -1,4 +1,4 @@
-"""Exact identities and a fixed 26-ray example for sections 25–37.
+"""Exact identities and a fixed 26-ray example for sections 25–45.
 
 Run with python3 ks3d/check_five_survivors.py. The general exclusions are
 proofs in the notes. There is no search over incidence patterns here.
@@ -53,6 +53,10 @@ def check_gap_relations():
     gaps = [g for i in range(5) for g in (X[i], Y[i], Y[i])]
     squares = [g*gaps[(j+10) % 15]/gaps[(j+5) % 15] for j, g in enumerate(gaps)]
     W = [X[i]*Y[(i+2) % 5]/(Y[i-1]*Y[i]) for i in range(5)]
+    left, middle, right = (squares[j::3] for j in range(3))
+    K2 = [l*r for l, r in zip(left, right)]
+    T = sp.symbols("T:5", positive=True)
+    assert sp.cancel(sp.prod(K2) - sp.prod(X)**2) == 0
     for i in range(5):
         ratio = squares[3*i+2]*squares[(3*i+3) % 15]/X[i]**2
         assert sp.cancel(ratio - W[i-1]*W[(i+1) % 5]/W[i]**2) == 0
@@ -64,6 +68,23 @@ def check_gap_relations():
         right_product = squares[3*i+2]*squares[(3*i+8) % 15]
         assert sp.cancel(left_product - X[i]*X[(i+2) % 5]*Y[i]/Y[(i+1) % 5]) == 0
         assert sp.cancel(right_product - X[i-1]*X[(i+1) % 5]*Y[i]/Y[i-1]) == 0
+
+        # Sections 39–41. Recover all ratios from the indexed gap products.
+        assert sp.cancel(right[i]/left[i] - W[i-1]/W[i]) == 0
+        j, k, l, m = ((i+v) % 5 for v in range(1, 5))
+        assert sp.cancel(K2[i]*K2[j] - ratio*X[i]**4) == 0
+        assert sp.cancel(middle[k]*middle[m]*ratio - (Y[m]*Y[i]/X[i])**2) == 0
+        prefactor = X[i]**2/(Y[m]*Y[i])
+        assert sp.cancel(X[i]**2*right[k]*left[m] - prefactor*Y[k]**2*X[j]*X[m]) == 0
+        assert sp.cancel(X[i]**2*K2[l] - prefactor*X[l]*X[k]*Y[l]*Y[j]) == 0
+
+        # Sections 42 and 44. Check the ratios and both adjacent products.
+        s2 = right[j]*middle[k]/T[j]**2
+        t2 = left[m]*middle[l]/T[l]**2
+        assert sp.cancel(s2*K2[i] - (X[i]*Y[i]/T[j])**2) == 0
+        assert sp.cancel(t2*K2[i] - (X[m]*Y[l]/T[l])**2) == 0
+        assert sp.cancel(s2*K2[m] - X[i]*Y[m]*X[l]/Y[l]*(Y[k]/T[j])**2) == 0
+        assert sp.cancel(t2*K2[j] - X[m]*Y[m]*X[j]/Y[i]*(Y[j]/T[l])**2) == 0
     A, B, C, D = sp.symbols("A B C D", real=True)
     E = sp.pi/2-A-B-C-D
     f = sp.sin
