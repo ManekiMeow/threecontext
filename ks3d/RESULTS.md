@@ -949,6 +949,13 @@ than one. This closes the last exception to $f\le L$ in the
 coplanar-window count, even if some of the targets were already
 set aside.
 
+## 71. [Exactly one positive opposite pair](one-positive.md)
+
+Assign the targets lost from long pairs to their actual blockers.
+The pair budgets still hold, including at split charges.
+Thus $15\le18-2h-(L-f)$ and §64 forces **exactly one** positive
+opposite pair. This leaves at most one unit of slack.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
