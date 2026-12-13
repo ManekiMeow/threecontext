@@ -37,7 +37,10 @@ bases having gaps $4,4,7$**. Thus at five survivors with
 these class sizes a smaller example needs both a four-step
 gap and a five-step gap, possibly in the same basis. A
 [congruence on five columns](five-columns.md) leaves **at most
-eleven angular words** before assigning angles or contacts. The general
+eleven angular words** before assigning angles or contacts.
+[§111](large-columns.md) allows arbitrary class sizes and
+adds at most one word. Two shared rays force a tie ordering
+giving the repeated word. The general
 [winding inequality](winding-pairs.md) works at any number
 of real survivors. The [maximum-choice test](maximum-choices.md)
 also works over the complex numbers.
@@ -1246,6 +1249,13 @@ The length-three path through the shared pair and the
 forced direct contact require at least one of the two
 unavailable members to have probability above $1/9$.
 Its returning conflict uses at least three pairs.
+
+## 111. [Large projection classes and repeated rays](large-columns.md)
+
+The column argument works even for classes of size four
+or five. An actual shared ray can be put at a specific
+edge of a column path. Two shared rays leave just two
+separations of the two five-slot blocks.
 
 **Reproduce the fixed checks** from the repository root.
 
