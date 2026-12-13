@@ -858,6 +858,13 @@ nearer target's test forces a second pair to have an unused
 target. This excludes three triples and also leaves $z=0$
 with four triples. The strictly positive case is still open.
 
+## 61. [Only two placements of four triples at zero z](four-triple-cuts.md)
+
+Two nonpositive short pairs four slots apart require a prescribed
+two-gap sum to exceed the intervening five-gap sum. With four
+triples and $z=0$, the singleton slots are $0,1,2$ or $0,1,8$
+up to symmetry. The two charges meet four different triples.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
