@@ -28,10 +28,15 @@ Because `theta(Hbar) <= chi(H) = 3`, only the inequality `theta(Hbar) >= 3` need
 Statements are numbered by section in reading order: Theorem 3.5 is the fifth numbered statement of §3. They
 were renumbered on 8 December 2026. Scripts, logs and briefings still use the old global numbers, and
 [exclusions/README.md](exclusions/README.md#statement-numbers) has the concordance. The
-separate question of the **smallest KS set in dimension 3** is in [`ks3d/RESULTS.md`](ks3d/RESULTS.md).
+separate question of the **smallest KS set in dimension 3** has moved to
+[ManekiMeow/ks3d](https://github.com/ManekiMeow/ks3d/blob/main/RESULTS.md) (private).
+The [public snapshot][ks-bounds] includes the proofs and verification instructions.
 The reported bounds are [25, 31] for real rays and [24, 31] for complex rays. The new
-structural obstructions include a [sharp 31-ray bound if four bases survive at a ray](ks3d/four-basis-minimum.md)
-and [a 33-ray minimum for arbitrary phases at equal magnitudes](ks3d/phase-grids.md).
+structural obstructions include a [sharp 31-ray bound if four bases survive at a ray](https://github.com/ManekiMeow/threecontext/blob/50e43b8e33d8c429e3feaa0aff28e5fcb3a2bf59/ks3d/four-basis-minimum.md)
+and [a 33-ray minimum for arbitrary phases at equal magnitudes](https://github.com/ManekiMeow/threecontext/blob/50e43b8e33d8c429e3feaa0aff28e5fcb3a2bf59/ks3d/phase-grids.md).
+
+[ks-bounds]: https://github.com/ManekiMeow/threecontext/blob/50e43b8e33d8c429e3feaa0aff28e5fcb3a2bf59/ks3d/RESULTS.md
+[ks-spectra]: https://github.com/ManekiMeow/threecontext/blob/50e43b8e33d8c429e3feaa0aff28e5fcb3a2bf59/ks3d/RESULTS.md#7-graph-spectra-and-the-minimum-october-27-2026
 
 ## Summary
 
@@ -624,7 +629,7 @@ H33 is the first member of an infinite family (`search/affine_ghz.py`, log `sear
 
 ### 4.8 Is there a link with the 3D KS problem?
 
-The two minimum problems have similar numbers. KS sets in ℝ³ need between 25 and 31 rays ([bounds](ks3d/RESULTS.md)), and
+The two minimum problems have similar numbers. KS sets in ℝ³ need between 25 and 31 rays ([bounds][ks-bounds]), and
 three-context GHZ graphs between 30 and 33 events. The numbers measure different things, and there is no reduction
 either way.
 
@@ -661,7 +666,7 @@ Conclusion: no structural link between the two minimum problems was found, and n
 "3" is the qutrit's: it connects H33 with qutrit state-independent contextuality (Bengtsson–Blanchfield–Cabello,
 Yu–Oh type), not with the minimum KS set in ℝ³.
 
-The methods do not transfer either (`ks3d/RESULTS.md` §7). Here the classical contradiction is free (H is
+The methods do not transfer either ([3D KS results, §7][ks-spectra]). Here the classical contradiction is free (H is
 triangle-free) and the hard part is quantum realizability, which is what spectra measure. In 3D KS the roles are
 reversed: every spectral or degree-≤3 algebraic bound is satisfied by the rays themselves.
 
@@ -716,7 +721,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 
 **Background** (Lisoněk–Badziąg–Portillo–Cabello, PRA 89, 042101 (2014); Cabello, arXiv:2011.13790).
 * A four-context KS set has at most 4d rays. The smallest KS sets have 18 rays in d = 4 (proven minimal) and at least
-  24 in d = 3 (computer-assisted; see `ks3d/RESULTS.md`), so d ≥ 5. Lisoněk et al. list the vertex-transitive parity
+  24 in d = 3 ([computer-assisted bound][ks-bounds]), so d ≥ 5. Lisoněk et al. list the vertex-transitive parity
   candidates up to 31 rays: 18 (d = 4), 21 (d = 6), 26 (d = 4), 27 (d = 6) and 30 (d = 4). All but the 21-ray set
   violate |V| ≤ 4d.
 * The 21-ray, 7-basis set in d = 6 needs exactly 5 contexts (`ks/ks21.py`, exact arithmetic in Z[ω]). Its
