@@ -1294,6 +1294,13 @@ gives a complementary chain test. At separation seven,
 $\tan d\ge9/5$ forces a further pair of perpendicular
 poles supporting alternatives at both ends through order 30.
 
+## 117. [One free pair cannot stop both odd-line tests](odd-pair-count.md)
+
+Except on two explicit contact equations, the two tests
+require different pairs of extra rays. Conjecture 117.3
+asks whether two shared rays can be excluded altogether
+for a smaller real record.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
