@@ -1207,6 +1207,15 @@ directed triangle or four-cycle on the reduced pairs. The
 additional contacts needed for each cycle are explicit.
 This works for any deletion pattern over either field.
 
+## 106. [Ranking unavailable choices at one basis](ranked-returns.md)
+
+The largest internal probability on a returning conflict
+identifies a different pair for each unavailable member.
+For four pairs spanning a common ray, if two members of
+a basis are unavailable then the third has probability
+above $1/2$. Two forced pairs also suffice to settle one
+case of prescribing a ray against six disjoint bases.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
