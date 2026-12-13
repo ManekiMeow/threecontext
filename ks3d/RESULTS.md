@@ -27,7 +27,8 @@ of 31 real rays if four bases survive at any vertex**. A smaller example would n
 at least five at every vertex. At five survivors [Theorem 30.1](five-connected.md)
 requires the product equations to connect all five. The
 [fifteen angular tests](fifteen-tests.md) give further restrictions on circular
-orders with projection classes of size at most three.
+orders with projection classes of size at most three. For the repeated
+five-letter order [§44](no-five-triples.md) excludes five triple classes.
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
@@ -741,6 +742,14 @@ have strictly negative inner products when oriented towards $x$.
 Exactly one adjacent spacing is positive. The ten-target count
 must be tight. It fixes the number of negative spacings and middle
 contacts at one each, and forces another specific perpendicularity.
+
+## 44. [No five triple classes in the repeated order](no-five-triples.md)
+
+The contact required in §43 violates a strict product inequality.
+The same inequality gives a shorter proof from §40 by counting
+distinct outer targets. This closes the five-triple case of the
+repeated order. Under the class-size limit of three, the remaining
+numbers of triple classes are two, three and four.
 
 **Reproduce the fixed checks** from the repository root.
 
