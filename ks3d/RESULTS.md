@@ -1199,6 +1199,14 @@ three binary choices a cycle of implications or a square
 of orthogonalities would be necessary. At five disjoint
 survivors this forces at least two alternative pairs at poles.
 
+## 105. [Obstructions after deleting some options](five-restricted.md)
+
+Suppose each of five disjoint bases retains two or three
+options and at least one retains three. Failure requires a
+directed triangle or four-cycle on the reduced pairs. The
+additional contacts needed for each cycle are explicit.
+This works for any deletion pattern over either field.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
