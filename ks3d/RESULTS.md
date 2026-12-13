@@ -30,6 +30,7 @@ requires the product equations to connect all five. The
 orders with projection classes of size at most three. [§§44–45](triple-order.md)
 exclude five triple classes in **every** circular order. With class sizes
 at most three, the repeated order [needs at least 30 rays](no-repeated-29.md).
+At 30 [§59](only-frames.md) forces centre degree six or eight.
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
@@ -843,6 +844,12 @@ second product inequality forces one of three prescribed signs.
 The two possible counts of triple classes give separate contradictions
 when an unpaired pole is present. This still allows an extra pair of
 poles at one singleton.
+
+## 59. [Only the required poles remain](only-frames.md)
+
+The extra pole pair also gives a residue contradiction. A remaining
+repeated order needs 30 real rays and has centre degree six or
+eight, with precisely two neighbours for every triple class.
 
 **Reproduce the fixed checks** from the repository root.
 
