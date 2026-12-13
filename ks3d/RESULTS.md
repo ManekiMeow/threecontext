@@ -1115,6 +1115,13 @@ much of the projected circle. Thus two splits must belong
 to a single survivor. The other remaining case has three
 splits, since four would exceed the budget by §83.
 
+## 94. [Two chains must cross three copies](three-copies.md)
+
+Multiplying the costs of complementary cross choices forces
+a self-conflict through pole pairs, except possibly when all
+three splits are concentrated on one survivor. In all cases
+both survivor intervals satisfy $\cos d>1/3$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
