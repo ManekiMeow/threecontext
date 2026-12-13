@@ -1065,6 +1065,12 @@ another cut in its own interval. Two free pairs on perpendicular
 lines there cannot stop the all-middle choice. Their obstruction
 would require incompatible bounds on the angular cut.
 
+## 88. [Two allocations at eight rays](eight-spares.md)
+
+The large interval cannot supply a middle blocker. The
+remaining alternatives would need either a double with one
+mate and one free pair, or two free pairs at a paid spacing.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
