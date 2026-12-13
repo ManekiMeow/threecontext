@@ -970,6 +970,13 @@ basis simplify to a count of its middle occurrences. At least
 one mark in the unique positive triple must have a survivor
 or marked mate.
 
+## 74. [A saved full mark forces a loss](forced-long-loss.md)
+
+A strictly positive long pair across the opposite end cannot
+itself block that end. This uses up the last unit of slack.
+Exactly one full mark is saved, possibly with a saved half mark
+at the other end.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
