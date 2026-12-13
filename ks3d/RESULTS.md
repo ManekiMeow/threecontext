@@ -1077,6 +1077,13 @@ Three missing targets locate the large angle. The extra
 making the payment can then be selected with all five
 middle members. This leaves one allocation at $E=8$.
 
+## 90. [The eight-ray budget is impossible](no-eight.md)
+
+In the order with five short bases exactly three direct
+spacing contacts are required through order 30. They leave
+two paths and only one possible conflict between maximum
+choices by §79. The remaining budgets are $E=9,10$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
