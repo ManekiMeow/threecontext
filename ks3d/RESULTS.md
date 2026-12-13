@@ -29,7 +29,7 @@ requires the product equations to connect all five. The
 [fifteen angular tests](fifteen-tests.md) give further restrictions on circular
 orders with projection classes of size at most three. [§§44–45](triple-order.md)
 exclude five triple classes in **every** circular order. With class sizes
-at most three, the repeated order [needs at least 29 rays](weighted-targets.md).
+at most three, the repeated order [needs at least 30 rays](no-repeated-29.md).
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
@@ -805,6 +805,13 @@ pairs. This sign restriction has no ray cutoff.
 One duplicated endpoint permits just three cyclic patterns.
 None of their six remaining positions can split into three pairs
 at distance three, the separation needed by full marks in §50.
+
+## 53. [At least 30 real rays for the repeated order](no-repeated-29.md)
+
+The sole surviving pattern at 29 admits a flip that completes a
+colouring. At 30 a double class requires exactly four triples
+and one singleton. This bound assumes five surviving bases in
+the repeated order and class sizes at most three.
 
 **Reproduce the fixed checks** from the repository root.
 
