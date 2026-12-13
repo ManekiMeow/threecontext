@@ -1232,6 +1232,14 @@ if the four available members use different variables.
 The argument couples implication order to an overlap bound
 from a two-by-two minor, valid also for complex rays.
 
+## 109. [When the four requests share variables](shared-requests.md)
+
+With two choices available on each side and no forced pair,
+failure now requires one specific direct contact. The four
+requests use three variables, one in opposite senses.
+An implication between requests of the same basis forces
+the implied probability to exceed one half.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
