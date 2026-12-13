@@ -1257,6 +1257,13 @@ or five. An actual shared ray can be put at a specific
 edge of a column path. Two shared rays leave just two
 separations of the two five-slot blocks.
 
+## 112. [The tests that survive a large class](large-windows.md)
+
+A class of size four costs exactly one of the fifteen
+quadrant windows and a class of size five costs two.
+The spacing budget still applies at every spacing away
+from these classes, even if an interior ray is repeated.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
