@@ -31,12 +31,11 @@ orders with projection classes of size at most three. [§§44–45](triple-order
 exclude five triple classes in **every** circular order. With class sizes
 at most three, [Theorem 76.1](repeated-minimum.md) excludes the
 **entire repeated five-basis order** through 30 rays in a smallest
-real counterexample. Thus some surviving basis would need a gap
-of four angular index steps in this case. At the other extreme,
-if all five bases have gaps $4,4,7$, [§90](no-eight.md)
-requires exactly three direct spacing contacts, and
-[§92](one-per-path.md) reduces the obstruction for the
-outer pairs to two of the five bases. The general
+real counterexample. At the other extreme,
+[Theorem 101.1](short-minimum.md) excludes **all five
+bases having gaps $4,4,7$**. Thus at five survivors with
+these class sizes a smaller example needs both a four-step
+gap and a five-step gap, possibly in the same basis. The general
 [winding inequality](winding-pairs.md) works at any number
 of real survivors. The [maximum-choice test](maximum-choices.md)
 also works over the complex numbers.
@@ -1165,6 +1164,14 @@ implication paths gives a stronger inequality. The three
 split lines then supply no contacts in the component to
 other middle members. One more free pair at any of these
 poles still allows a colouring.
+
+## 101. [Excluding five short bases](short-minimum.md)
+
+The three splits required at $x=1$ leave too few rays to
+obstruct five middle choices at $x=0$. This settles the
+two-pair conjecture for a putative record. In the case
+of five survivors with at most three occurrences per class
+there must be between seven and fourteen marked positions.
 
 **Reproduce the fixed checks** from the repository root.
 

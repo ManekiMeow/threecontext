@@ -1,5 +1,8 @@
 # A sufficient two-pair conjecture for the order with five short bases
 
+**Update.** [Theorem 101.1](short-minimum.md) settles the conjecture
+for a putative record using the additional tests at $x=0$.
+
 In the setting of §§90–94, call an endpoint **available** if
 it extends through the pole pairs of $J$ alone. Write $A_i,A_j$
 for the available endpoints of the two survivor pairs in $J$.
