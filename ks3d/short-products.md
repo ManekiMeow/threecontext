@@ -22,8 +22,10 @@ Closure forces zero or three jumps of $-4$.
 
 As in §51 regroup the ten endpoint heights by basis. Pair each
 factor $F_j$ with a start $i$ in $j,\ldots,j+4$, so $F_j\ge X_i$.
-For all jumps of six the starts and the $F$ indices are both
-the multiples of three up to translation. Use $i=j$. Otherwise
+For all jumps of six translate the starts to the multiples of
+three. The endpoints then have residues 0 and 1 modulo three.
+The $F$ indices are the slots $j\equiv1\pmod 3$, since $j+5$
+has residue 0. Use $i=j+2$ modulo 15. Otherwise
 the two jumps of six are consecutive or have a single intervening
 jump on the shorter side. In both cases the requested matching is
 given in column order below.
