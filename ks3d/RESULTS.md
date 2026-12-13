@@ -729,6 +729,13 @@ There are at most two opposite contacts, necessarily adjacent if two.
 When all $K_i\le1$ at most three spacing contacts are missing. With
 two opposite contacts their positions reduce to two patterns.
 
+## 42. [Exactly one opposite contact](seven-contacts.md)
+
+The distance-seven products eliminate both patterns of §41 and also
+exclude a second class with strictly positive opposite inner product.
+Thus exactly one opposite pair is perpendicular, and the other four
+have strictly negative inner products when oriented towards $x$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
