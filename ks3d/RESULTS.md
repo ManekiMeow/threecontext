@@ -851,6 +851,13 @@ The extra pole pair also gives a residue contradiction. A remaining
 repeated order needs 30 real rays and has centre degree six or
 eight, with precisely two neighbours for every triple class.
 
+## 60. [Two targets require a second mate](second-mate.md)
+
+When all opposite products are nonpositive, a switch in the
+nearer target's test forces a second pair to have an unused
+target. This excludes three triples and also leaves $z=0$
+with four triples. The strictly positive case is still open.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
