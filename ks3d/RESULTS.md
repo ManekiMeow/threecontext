@@ -1289,6 +1289,7 @@ python3 ks3d/check_quadrant_paths.py
 python3 ks3d/check_five_survivors.py
 python3 ks3d/check_repeated_order.py
 python3 ks3d/check_short_bases.py
+python3 ks3d/check_extensions.py
 python3 ks3d/verify.py ks3d/found_sets.json
 ```
 
