@@ -1287,6 +1287,13 @@ tests force a pair of two extra rays away from both lines
 through the shared projections. Direct contacts alone
 would require opposite strict orders of the shared heights.
 
+## 116. [An angle bound from the two shared projections](even-lines.md)
+
+Choosing both shared rays and the remaining third ray
+gives a complementary chain test. At separation seven,
+$\tan d\ge9/5$ forces a further pair of perpendicular
+poles supporting alternatives at both ends through order 30.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh

@@ -7,9 +7,9 @@ the odd lines. A free pair is a required pair at a pole
 with neither member among the thirteen survivor rays.
 
 **Theorem 115.1.** Some free pair has projection line
-different from **both** even lines. More precisely an
-obstruction at one of two specified quadrants must use
-a free pair there or have a free pair active there.
+different from **both** even lines. In at least one of
+two specified quadrants an active free pair must supply
+a contact with the target.
 
 ## Two tests
 
