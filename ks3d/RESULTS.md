@@ -820,6 +820,12 @@ The product over the five group boundaries forces a lower replacement
 at a specific spacing. Selecting the five members of the same type
 as that replacement then gives a colouring.
 
+## 55. [One unpaired pole](one-unpaired.md)
+
+With an unpaired pole the last split-mark possibility violates
+a strict product inequality. Thus $h=0$ and at least three triple
+classes are needed in the repeated order.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
