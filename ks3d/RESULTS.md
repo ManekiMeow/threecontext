@@ -736,6 +736,12 @@ exclude a second class with strictly positive opposite inner product.
 Thus exactly one opposite pair is perpendicular, and the other four
 have strictly negative inner products when oriented towards $x$.
 
+## 43. [The two sides of the opposite contact](one-side.md)
+
+Exactly one adjacent spacing is positive. The ten-target count
+must be tight. It fixes the number of negative spacings and middle
+contacts at one each, and forces another specific perpendicularity.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
