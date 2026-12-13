@@ -826,6 +826,12 @@ With an unpaired pole the last split-mark possibility violates
 a strict product inequality. Thus $h=0$ and at least three triple
 classes are needed in the repeated order.
 
+## 56. [Exactly two triples are impossible](no-two-triples.md)
+
+Even a pair of poles at a singleton cannot support the required
+six marks with two triples. Its permitted targets have the wrong
+basis residues. Only three or four triples remain, with no doubles.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
