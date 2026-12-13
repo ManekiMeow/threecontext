@@ -1044,6 +1044,14 @@ target. The large interval of §83 has no possible location.
 Now $E\ge8$ and $D+3k\ge9$, leaving $(3,2),(1,3),(2,3)$
 in the order with five short bases.
 
+## 85. [The single double obstruction is independent of size](single-double.md)
+
+The central contact equations exclude original contacts at
+the same double. Covering both remaining sides would require
+two disjoint arcs each longer than half a quadrant. This
+rules out relying on a single double with two survivor mates
+whenever $k\ge2$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
