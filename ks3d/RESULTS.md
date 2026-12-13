@@ -1129,6 +1129,13 @@ through the pole pairs alone. Every cross choice of available
 endpoints needs a chain. The other endpoints need returning
 chains through the same list of at most six pole lines.
 
+## 96. [Joining two paths at one pole](paired-walks.md)
+
+The two paths starting from opposite choices of a survivor
+can be joined at a common pole pair. Their remaining weights
+then multiply to a known value. With two splits this forces
+two different alternative pairs at the untranslated cut.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
