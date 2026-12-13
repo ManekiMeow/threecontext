@@ -942,6 +942,13 @@ triple and a long pair whose endpoint requires a higher mate.
 Following those losses excludes $t=4,z=3$. The table in §68
 incorporates this exclusion.
 
+## 70. [Three consecutive triples and coplanar windows](consecutive-triples.md)
+
+The opposite height products at the two ends multiply to less
+than one. This closes the last exception to $f\le L$ in the
+coplanar-window count, even if some of the targets were already
+set aside.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
