@@ -1224,6 +1224,14 @@ two extend together. The key is that two different sinks
 of the implication graph would have to be the same common
 perpendicular.
 
+## 108. [Four different variables for four available members](separate-requests.md)
+
+For four pairs with no forced choices, two unavailable
+members, one in each full basis, cannot give an obstruction
+if the four available members use different variables.
+The argument couples implication order to an overlap bound
+from a two-by-two minor, valid also for complex rays.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
