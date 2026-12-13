@@ -1158,6 +1158,14 @@ contact another middle member. If all three pairs are free,
 two perpendicular split lines together can contact at most
 one other middle member.
 
+## 100. [A split pair containing the middle member](paired-middle.md)
+
+If the other two lines are perpendicular, joining two
+implication paths gives a stronger inequality. The three
+split lines then supply no contacts in the component to
+other middle members. One more free pair at any of these
+poles still allows a colouring.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
