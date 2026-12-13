@@ -20,14 +20,7 @@ exclusivity graph is `G = complement(H)`. A three-context GHZ paradox is the sam
 Because `theta(Hbar) <= chi(H) = 3`, only the inequality `theta(Hbar) >= 3` needs a certificate.
 
 **Scope of this file.** §1–2: three-context GHZ graphs (smaller examples than Perkel, lower bounds). §3: KS sets
-covered by four cliques (four contexts). The separate question of the **smallest KS set in dimension 3** has moved to
-[ManekiMeow/ks3d](https://github.com/ManekiMeow/ks3d/blob/main/RESULTS.md) (private).
-The [public snapshot][ks-bounds] gives reported bounds of [25, 31] for real rays and [24, 31] for complex rays.
-[Section 7][ks-spectra] explains why the spectral methods of §2 below cannot detect the 3D KS property
-and how the contradiction first shows at algebraic degree 4.
-
-[ks-bounds]: https://github.com/ManekiMeow/threecontext/blob/50e43b8e33d8c429e3feaa0aff28e5fcb3a2bf59/ks3d/RESULTS.md
-[ks-spectra]: https://github.com/ManekiMeow/threecontext/blob/50e43b8e33d8c429e3feaa0aff28e5fcb3a2bf59/ks3d/RESULTS.md#7-graph-spectra-and-the-minimum-october-27-2026
+covered by four cliques (four contexts).
 
 ## Summary
 
@@ -202,9 +195,9 @@ H33 is the first member of an infinite family (`search/affine_ghz.py`, log `sear
 
 ### 1.9 Is there a link with the 3D KS problem? (new)
 
-The two minimum problems have similar numbers. KS sets in ℝ³ need between 25 and 31 rays ([bounds][ks-bounds]), and
-three-context GHZ graphs between 30 and 33 events. The numbers measure different things, and there is no reduction
-either way.
+The two minimum problems have similar numbers. KS sets in ℝ³ need between 25 and 31 rays (25 reported by Li and
+Ganesh, arXiv:2611.35799; 31 from Conway–Kochen), and three-context GHZ graphs between 30 and 33 events. The numbers
+measure different things, and there is no reduction either way.
 
 * **Dimension separates them.**
   * A GHZ realization needs dimension ≥ 18 and contexts of ≥ 9 events (§2).
@@ -238,10 +231,6 @@ Conclusion: no structural link between the two minimum problems was found, and n
 (Conway–Kochen 31, Peres and Schütte 33) have cubic and octahedral structure, unrelated to the affine plane. The shared
 "3" is the qutrit's: it connects H33 with qutrit state-independent contextuality (Bengtsson–Blanchfield–Cabello,
 Yu–Oh type), not with the minimum KS set in ℝ³.
-
-The methods do not transfer either ([3D KS results, §7][ks-spectra]). Here the classical contradiction is free (H is
-triangle-free) and the hard part is quantum realizability, which is what spectra measure. In 3D KS the roles are
-reversed: every spectral or degree-≤3 algebraic bound is satisfied by the rays themselves.
 
 ### 1.10 Testing a balanced incidence construction on thirty events (new, 4 Nov)
 
@@ -2792,7 +2781,7 @@ also recovers the paper's Theorem 4: shared vectors between bases are impossible
 
 3. *Dimension constraints in the general setting.*
    * A 4-context KS set has |V| ≤ 4d rays.
-   * The smallest KS sets have 18 rays in d = 4 (proven minimal) and at least 24 rays in d = 3 ([computer-assisted lower bound][ks-bounds]). Both exceed 4d, so **d ≥ 5**.
+   * The smallest KS sets have 18 rays in d = 4 (proven minimal) and at least 24 rays in d = 3 (computer-assisted lower bound; Li–Bright–Ganesh, arXiv:2306.13319). Both exceed 4d, so **d ≥ 5**.
    * In d = 6 the only known KS set with ≤ 24 rays is the 21-ray set above, which needs 5 contexts.
    * Lisoněk et al. exhaustively list vertex-transitive "parity" candidates up to 31 vertices: 18 (d=4), 21 (d=6), 26 (d=4), 27 (d=6), 30 (d=4). Every one other than the 21-ray set violates |V| ≤ 4d.
 
