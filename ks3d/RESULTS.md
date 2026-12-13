@@ -1037,6 +1037,13 @@ splits cost at least eight rays. With just seven rays after
 the spacing payments, both sides of one double class must
 have their original members paired.
 
+## 84. [Two mates at a double are insufficient](double-mates.md)
+
+The central middle window forces both mates to contact one
+target. The large interval of §83 has no possible location.
+Now $E\ge8$ and $D+3k\ge9$, leaving $(3,2),(1,3),(2,3)$
+in the order with five short bases.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
