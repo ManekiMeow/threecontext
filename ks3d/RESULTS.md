@@ -33,7 +33,7 @@ at most three, the repeated order [needs at least 30 rays](no-repeated-29.md).
 At 30 [§59](only-frames.md) forces centre degree six or eight.
 [§64](no-nonpositive-order.md) forces some two opposite members
 of a projection class to have squared overlaps with the centre
-summing to **more than one**. [§§65–68](#68-five-charges-with-four-triples)
+summing to **more than one**. [§§65–69](#68-five-charges-with-four-triples)
 give the remaining sign cases.
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
@@ -925,17 +925,22 @@ from the survivor count $h_x$.
 |---:|---:|---:|---:|---|---|
 | 3 | 6 | 6 | 8 | 0 or 1 | at least 1 |
 | 4 | 3 | 8 | 6 | 1 or 2 | at least 1 |
-| 4 | 3 | 8 | 6 | 3 | 2 or 3 |
 
 **Next conjecture.** In the repeated order no strictly positive
 opposite pair is possible through 30. This would close this
-order by §64. At five charges the extra target required by §68
-has a prescribed location in another positive triple. Couple its
+order by §64. Extend the loss argument of §69 by coupling the
 height equation to the two spacings incident with the intervening
 singleton. For fewer charges the main issue is the additional
 freedom in the unmarked mates. Other circular orders, larger
 classes and centres with six or more survivors still need
 separate arguments for an unrestricted lower bound.
+
+## 69. [A full mark costs a long endpoint](lost-long-end.md)
+
+A lower blocker at one positive triple forces a second positive
+triple and a long pair whose endpoint requires a higher mate.
+Following those losses excludes $t=4,z=3$. The table in §68
+incorporates this exclusion.
 
 **Reproduce the fixed checks** from the repository root.
 
