@@ -1106,6 +1106,15 @@ in the doubly split interval gives an incompatible bound.
 Thus every such component uses exactly two of the five
 survivors, one on each path.
 
+## 93. [Two separate splits are impossible](distinct-splits.md)
+
+With one split per survivor all four cross choices would
+need contact chains. Two chains force the splits onto the
+middle copies. Then one required chain would traverse too
+much of the projected circle. Thus two splits must belong
+to a single survivor. The other remaining case has three
+splits, since four would exceed the budget by §83.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
