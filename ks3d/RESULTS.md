@@ -1058,6 +1058,13 @@ With $E=8$ one split must use an original middle member.
 The proof handles perpendicular split lines with no survivor
 on them and a second free pair at a middle member.
 
+## 87. [Two perpendicular lines in the large interval](complementary-cuts.md)
+
+At $E=8$ the survivor with a paired middle member needs
+another cut in its own interval. Two free pairs on perpendicular
+lines there cannot stop the all-middle choice. Their obstruction
+would require incompatible bounds on the angular cut.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
