@@ -793,6 +793,13 @@ At $n=29+d$ every opposite pair has nonpositive inner product.
 This forces four triple classes at order 29 and at least three
 when there is a double class at order 30.
 
+## 51. [Five nonnegative distance-seven pairs cannot be disjoint](no-seven-matching.md)
+
+In the repeated order the product of the ten endpoint heights
+admits two incompatible bounds from disjoint intervals of gaps.
+At most nine targets can be covered by nonnegative distance-seven
+pairs. This sign restriction has no ray cutoff.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
