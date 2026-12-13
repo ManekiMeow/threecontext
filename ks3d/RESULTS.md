@@ -765,6 +765,13 @@ pair. With $d$ double classes and $z$ neighbouring basis pairs
 having three positive distance-four products this gives $3d+z\le7$.
 In particular $d\le2$.
 
+## 47. [Two double classes are impossible](two-doubles.md)
+
+At two double classes, there is at most one unit of slack in §46.
+The last two pairs of alternatives would have to cover incompatible
+sets of basis residues. The repeated word with class sizes at most
+three therefore has at most one double class.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
