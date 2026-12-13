@@ -95,8 +95,71 @@ def check_winding_constants():
     assert 2130*27 > 980*9+10920*3+2450
 
 
+def check_two_pairs():
+    # Sections 94 and 96.
+    c, w, z = sp.symbols("c w z")
+    assert cos_bound(R(6, 5), False) > R(1, 3)
+    assert R(9, 8)*cos_bound(R(2, 5), True)**6 < R(7, 9)
+    assert sp.factor((1+c)**3-8*c) == (c-1)*(c**2+4*c-1)
+    assert (c**2+4*c-1).subs(c, R(1, 3)) > 0
+
+    # Section 97.
+    assert cos_bound(PI_LO/5, True)**5 < R(7, 20)
+    p = R(17, 40)
+    assert 4*p**2/(1+p)**2 > R(7, 20)
+    assert 1-p**2 > R(9, 10)**2 and cos_bound(R(9, 8), False) > p
+    assert R(19, 18)*cos_bound(R(9, 20), True)**5 < 1-2*p**2
+    assert R(27, 64)*R(9, 16) < R(1, 4)
+    assert cos_bound(2*PI_LO/15, True)**5/2 < R(7, 20)
+
+    # Section 98. Certify the log-convex bounds at their endpoints.
+    p, q = R(13, 25), R(543, 500)
+    assert R(5, 4)**3 < R(64, 27)
+    assert R(19, 13)**2*q < R(64, 27)
+    assert (1+p)*q**2/2 < 1
+    assert cos_bound(1, False) > p and q*cos_bound(R(1, 3), True)**3 < 1
+    assert R(7, 4)**2*q < 4 and R(7, 10)**2*q < 1-2*R(2, 5)**2
+    for endpoint, bound in ((R(1, 3), R(33, 32)), (p, q)):
+        assert (2*bound-1)**2*(1-endpoint**2) > 1
+        assert (1+endpoint)**3*bound**2 < 8*endpoint
+
+    # Section 99. Work with rational functions of the secant w.
+    lo, hi = R(33, 20), R(12, 5)
+    t, g = (w+1)/2, (2+1/w)/3
+    assert (t*w*g).subs(w, lo) < R(64, 27)
+    assert sp.cancel(18*w**2*(t*g**2-1)-(w-1)*(4*w**2-6*w-1)) == 0
+    assert 4*lo**2-6*lo-1 < 0
+    for endpoint in (lo, 3):
+        assert (4*(w**2-1)-t**2*(1+t*w)).subs(w, endpoint) > 0
+    assert (1-2/w**2-g**2).subs(w, hi) == R(5, 1296)
+    k = R(21, 10)
+    assert hi**2 > (k-1)**2*(hi**2-1)
+    poly = 4*k*(w-1)*(2*w+1+k*(w-1))-w*(2*w+1)**2
+    shifted = 1056+57755*z+26600*z**2-10000*z**3
+    assert sp.expand(2500*poly.subs(w, z+lo)-shifted) == 0
+    assert 26600 > 10000*(hi-lo)
+
+    # Sections 100 and 101.
+    assert sp.cancel(6*w**2*(1-2/w**2-t*g/w)-(4*w**2-3*w-13)) == 0
+    assert (4*w**2-3*w-13).subs(w, R(9, 4)) > 0
+    assert (t*w*g).subs(w, R(9, 4)) == R(143, 48)
+    V = (2*w+1)/12
+    assert (w-1-V).subs(w, lo) > 0
+    cert = 432*w**2*((w**2-1)*(1-(1+V)*g**2)+V**2)
+    rhs = 3*(3-7*z)**2+z**3*(324+44*z-32*z**2)
+    assert sp.cancel(cert.subs(w, z+1)-rhs) == 0
+    assert 324 > 32*2**2
+    assert (sp.sqrt(65)-4)/(9*sp.sqrt(2)) < R(48, 143)
+    assert R(2, 3)-R(2, 3)**3/6 > 1/lo
+    assert R(2, 3)**2/(16*cos_bound(R(2, 3), False)) < R(1, 28)
+    assert (t*w*g).subs(w, 3) == R(14, 3) and R(1, 28) < R(9, 196)
+    p = R(79, 100)
+    assert 1-1/lo**2 > p**2 and 2*p**3*(1+p) > 1
+
+
 if __name__ == "__main__":
     check_word()
     check_comparisons()
     check_winding_constants()
+    check_two_pairs()
     print("Verified the short-basis word, angle identities and winding bounds.")
