@@ -977,6 +977,12 @@ itself block that end. This uses up the last unit of slack.
 Exactly one full mark is saved, possibly with a saved half mark
 at the other end.
 
+## 75. [One saved direction is impossible](no-single-saving.md)
+
+Discarding both endpoints of the forced long pair forces the
+spare to cover three targets. Its coplanar window locates it
+at a specific triple, contradicting the counts in two bases.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
