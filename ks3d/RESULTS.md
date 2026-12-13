@@ -983,6 +983,14 @@ counterexample through order 30, five survivors with classes of
 size at most three must have a **nonrepeated** circular order.
 The linked note includes a guide to the proof.
 
+## 77. [A winding bound for choosing pairs](winding-pairs.md)
+
+At $x=1$ keep two choices in each survivor and both alternatives
+at every pole. An inconsistent component must wind around the
+horizontal projective circle. A product over the gaps between
+its lines bounds **both heights of every pair** in that component.
+This real obstruction works at any survivor count.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
