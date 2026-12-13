@@ -1143,6 +1143,13 @@ leaves at most five pole lines. Four cannot support the
 returning chain, and the fifth would force a contact step
 longer than a third of a turn on the projective circle.
 
+## 98. [All three splits concern one survivor](concentrated-splits.md)
+
+The return length bounds and the joined walks exclude two
+splits at one survivor with the third at the other. The
+remaining three splits divide between the two copies of
+one interval as two plus one.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
