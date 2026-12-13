@@ -956,6 +956,13 @@ The pair budgets still hold, including at split charges.
 Thus $15\le18-2h-(L-f)$ and §64 forces **exactly one** positive
 opposite pair. This leaves at most one unit of slack.
 
+## 72. [Only two charge counts remain](one-fewer-charge.md)
+
+When both marks at the positive triple save a mate, a new
+angle comparison lets the switch of §60 apply. The forced
+partition of targets is impossible. Thus $z=0$ for three
+triples and $z=1$ for four.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
