@@ -832,6 +832,12 @@ Even a pair of poles at a singleton cannot support the required
 six marks with two triples. Its permitted targets have the wrong
 basis residues. Only three or four triples remain, with no doubles.
 
+## 57. [Two distance-four product obstructions](short-products.md)
+
+Five nonpositive distance-four pairs must share an endpoint unless
+all classes are triples. For a singleton between two triples, a
+second product inequality forces one of three prescribed signs.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
