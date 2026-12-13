@@ -1122,6 +1122,13 @@ a self-conflict through pole pairs, except possibly when all
 three splits are concentrated on one survivor. In all cases
 both survivor intervals satisfy $\cos d>1/3$.
 
+## 95. [The two-pair conjecture](two-pair-target.md)
+
+Each survivor pair has at least one endpoint available
+through the pole pairs alone. Every cross choice of available
+endpoints needs a chain. The other endpoints need returning
+chains through the same list of at most six pole lines.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
