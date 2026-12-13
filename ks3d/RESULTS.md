@@ -772,6 +772,13 @@ The last two pairs of alternatives would have to cover incompatible
 sets of basis residues. The repeated word with class sizes at most
 three therefore has at most one double class.
 
+## 48. [Four coplanar consecutive rays](coplanar-windows.md)
+
+A mate of a survivor blocking three targets forces four consecutive
+rays into one plane. Trigonometric signs then restrict three pairs
+of bases to a path of three edges on the distance-seven cycle.
+Counting these paths bounds the number of such mates.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
