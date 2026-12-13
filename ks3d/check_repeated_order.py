@@ -1,4 +1,4 @@
-"""Fixed identities and cyclic tables in sections 48–67.
+"""Fixed identities and cyclic tables in sections 48–76.
 
 All rows checked here are given explicitly in the proofs. The arguments
 that these rows suffice are in the notes.
@@ -49,6 +49,14 @@ def check_products():
     # Sections 61 and 64.
     assert h2[0]*h2[1]*h2[4]*h2[5] == F[0]**2*F[1]*F[14]*F[4]*F[11]/(F[6]*F[9])
     assert h2[0]*h2[9] == F[0]*F[4]*F[10]*F[9]/(F[14]*F[5])
+    # Section 70. The unused internal gaps vanish at three consecutive triples.
+    zero = {0, 1, 3, 4, 6, 7}
+    assert interval(1, 5)-zero == interval(2, 5)-zero
+    for i, j in ((0, 13), (3, 5), (12, 11), (6, 7)):
+        assert interval(i, 5)-zero <= interval(j, 5)-zero
+    prod = h2[0]*h2[2]*h2[6]*h2[8]
+    expected = F[1]**2*F[10]*F[8]*F[0]*F[3]*F[12]*F[6]/(F[13]*F[5]*F[11]*F[7])
+    assert sp.cancel(prod.subs(F[2], F[1])-expected) == 0
 
 
 def layout_squares(starts):
@@ -149,10 +157,47 @@ def check_angles():
     assert sp.trigsimp(f(a+d)-f(a)*f(d)+s(a)*s(d)) == 0
 
 
+def check_final_cases():
+    # Section 72. Verify the forced steps in the last partition.
+    def partners(i, d):
+        return {(i-d) % 15, (i+d) % 15}
+
+    left = set(range(15)) - {13, 1, 4}
+    assert {i for i in left if i % 3 == 1} == {7, 10}
+    assert partners(7, 7) & left == {0, 14}
+    assert partners(10, 7) & left == {2, 3}
+    left -= {7, 14, 10, 3}
+    assert {(i, j) for i in left if i % 5 == 0
+            for j in partners(i, 7) & left if j % 5 == 2} == {(5, 12)}
+    left -= {5, 12}
+    for i, j in ((6, 0), (11, 2)):
+        assert not partners(i, 7) & left and partners(i, 6) & left == {j}
+    assert left - {6, 0, 11, 2} == {8, 9}
+
+    # Section 73. Check the linear identity without choosing any order.
+    b, z = sp.symbols("b:5"), sp.symbols("z:5")
+    q = [2-b[r]-b[r-1]+z[r] for r in range(5)]
+    for r in range(5):
+        capacity = q[(r+1) % 5]+q[r-2]+z[r]+z[r-1]
+        assert sp.expand(capacity-(4-sum(b)+sum(z)+b[r-1]-z[(r+2) % 5])) == 0
+    # Sections 75–76. Derive the contact lists from the angular offsets.
+    def slots(start, offsets):
+        return {(start+4*d) % 15 for d in offsets}
+
+    assert slots(12, (-1, 1, 2)) == {8, 1, 5}
+    assert slots(2, (6, 9)) == {11, 8}
+    assert slots(3, (6, 9)) == {9, 12}
+    assert slots(3, (-1, 1, 2)) == {14, 7, 11}
+    gaps = set(range(15)) - {j+d for j in (0, 3, 6, 9) for d in (0, 1)}
+    assert gaps == {2, 5, 8, 11, 12, 13, 14}
+    assert {j for j in gaps if j % 5 == 4} == {14}
+
+
 if __name__ == "__main__":
     check_products()
     check_four_triples()
     check_lists()
     check_nine()
     check_angles()
-    print("Verified cyclic height products, six-target tables and angle identities.")
+    check_final_cases()
+    print("Verified cyclic products, angle identities, target tables and final residue counts.")
