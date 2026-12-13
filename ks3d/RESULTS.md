@@ -1240,6 +1240,13 @@ requests use three variables, one in opposite senses.
 An implication between requests of the same basis forces
 the implied probability to exceed one half.
 
+## 110. [Two short returns are insufficient](longer-return.md)
+
+The length-three path through the shared pair and the
+forced direct contact require at least one of the two
+unavailable members to have probability above $1/9$.
+Its returning conflict uses at least three pairs.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
