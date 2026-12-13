@@ -32,7 +32,14 @@ exclude five triple classes in **every** circular order. With class sizes
 at most three, [Theorem 76.1](repeated-minimum.md) excludes the
 **entire repeated five-basis order** through 30 rays in a smallest
 real counterexample. Thus some surviving basis would need a gap
-of four angular index steps in this case.
+of four angular index steps in this case. At the other extreme,
+if all five bases have gaps $4,4,7$, [§90](no-eight.md)
+requires exactly three direct spacing contacts, and
+[§92](one-per-path.md) reduces the obstruction for the
+outer pairs to two of the five bases. The general
+[winding inequality](winding-pairs.md) works at any number
+of real survivors. The [maximum-choice test](maximum-choices.md)
+also works over the complex numbers.
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
@@ -1107,6 +1114,7 @@ python3 ks3d/check_structure.py
 python3 ks3d/check_quadrant_paths.py
 python3 ks3d/check_five_survivors.py
 python3 ks3d/check_repeated_order.py
+python3 ks3d/check_short_bases.py
 python3 ks3d/verify.py ks3d/found_sets.json
 ```
 
