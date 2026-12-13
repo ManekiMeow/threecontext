@@ -1264,6 +1264,14 @@ quadrant windows and a class of size five costs two.
 The spacing budget still applies at every spacing away
 from these classes, even if an interior ray is repeated.
 
+## 113. [A sharper count for maximum choices](maximum-refined.md)
+
+A returning chain cannot use a member of the very basis
+whose maximum started the chain. This improves §79 by
+one ray over both fields. At five real survivors through
+order 30 a distinct pair of maxima must conflict even if
+two rays repeat.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh

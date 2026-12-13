@@ -1,5 +1,9 @@
 # A conflict between distinct maximum choices
 
+[§113](maximum-refined.md) strengthens the threshold in
+Theorem 79.1 by one ray and handles two repetitions at
+five real survivors.
+
 This section works for real **and complex** dimension three until
 the application to §78. Use $x=1$ and the pairs at poles in
 [§12](rooted-bases.md). In each of $h$ surviving bases select
