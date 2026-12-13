@@ -29,12 +29,10 @@ requires the product equations to connect all five. The
 [fifteen angular tests](fifteen-tests.md) give further restrictions on circular
 orders with projection classes of size at most three. [§§44–45](triple-order.md)
 exclude five triple classes in **every** circular order. With class sizes
-at most three, the repeated order [needs at least 30 rays](no-repeated-29.md).
-At 30 [§59](only-frames.md) forces centre degree six or eight.
-[§64](no-nonpositive-order.md) forces some two opposite members
-of a projection class to have squared overlaps with the centre
-summing to **more than one**. [§§65–69](#68-five-charges-with-four-triples)
-give the remaining sign cases.
+at most three, [Theorem 76.1](repeated-minimum.md) excludes the
+**entire repeated five-basis order** through 30 rays in a smallest
+real counterexample. Thus some surviving basis would need a gap
+of four angular index steps in this case.
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
@@ -914,8 +912,8 @@ reach the last target of a particular basis.
 
 At four triples and $z=3$ all marks must be full. Two positive
 opposite classes must be separated by exactly one singleton.
-The following table collects **necessary conditions** from
-§§59–68 for a minimal real counterexample in the repeated
+The following table collects intermediate conditions from
+§§59–69 for a minimal real counterexample in the repeated
 order with all class sizes at most three. The centre has five
 survivors and the set has exactly 30 rays. The columns $h,z$
 are the sign counts from [§46](repeated-budget.md), distinct
@@ -926,14 +924,7 @@ from the survivor count $h_x$.
 | 3 | 6 | 6 | 8 | 0 or 1 | at least 1 |
 | 4 | 3 | 8 | 6 | 1 or 2 | at least 1 |
 
-**Next conjecture.** In the repeated order no strictly positive
-opposite pair is possible through 30. This would close this
-order by §64. Extend the loss argument of §69 by coupling the
-height equation to the two spacings incident with the intervening
-singleton. For fewer charges the main issue is the additional
-freedom in the unmarked mates. Other circular orders, larger
-classes and centres with six or more survivors still need
-separate arguments for an unrestricted lower bound.
+Sections 70–76 below exclude both rows.
 
 ## 69. [A full mark costs a long endpoint](lost-long-end.md)
 
@@ -982,6 +973,15 @@ at the other end.
 Discarding both endpoints of the forced long pair forces the
 spare to cover three targets. Its coplanar window locates it
 at a specific triple, contradicting the counts in two bases.
+
+## 76. [The repeated five-basis order is excluded](repeated-minimum.md)
+
+The last split forces four consecutive triples and locates the
+unique neighbouring basis pair with three positive short products.
+This makes the other saved mark impossible. In a smallest real
+counterexample through order 30, five survivors with classes of
+size at most three must have a **nonrepeated** circular order.
+The linked note includes a guide to the proof.
 
 **Reproduce the fixed checks** from the repository root.
 
