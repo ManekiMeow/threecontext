@@ -1022,6 +1022,13 @@ survivor, for the lines needed in the colouring argument. One
 ingredient is a version of §77 with one fixed choice. Forcing
 the middle member rules out a large angular interval.
 
+## 82. [At least seven rays beyond the spacing payments](seven-interior.md)
+
+For five bases with gaps $4,4,7$ the tests at $x=1$ and $x=0$
+together require $D+3k\ge8$. The only possible pairs of counts
+of double classes and direct spacing contacts through order 30
+are $(2,2),(3,2),(1,3),(2,3)$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
