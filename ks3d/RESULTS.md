@@ -40,7 +40,8 @@ gap and a five-step gap, possibly in the same basis. A
 eleven angular words** before assigning angles or contacts.
 [§111](large-columns.md) allows arbitrary class sizes and
 adds at most one word. Two shared rays force a tie ordering
-giving the repeated word. The general
+giving the repeated word and [at most four continuous
+parameters](two-shared.md). The general
 [winding inequality](winding-pairs.md) works at any number
 of real survivors. The [maximum-choice test](maximum-choices.md)
 also works over the complex numbers.
@@ -1271,6 +1272,13 @@ whose maximum started the chain. This improves §79 by
 one ray over both fields. At five real survivors through
 order 30 a distinct pair of maxima must conflict even if
 two rays repeat.
+
+## 114. [Four parameters for two shared rays](two-shared.md)
+
+Two shared rays reduce the survivors to two explicit
+families. Ratios of heights telescope in each family,
+fixing the angle between the two classes if all three
+consecutive steps among the remaining rays are direct.
 
 **Reproduce the fixed checks** from the repository root.
 
