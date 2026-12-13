@@ -865,6 +865,13 @@ two-gap sum to exceed the intervening five-gap sum. With four
 triples and $z=0$, the singleton slots are $0,1,2$ or $0,1,8$
 up to symmetry. The two charges meet four different triples.
 
+## 62. [A separated singleton forces nonpositive opposite pairs](separated-singleton.md)
+
+In the $0,1,8$ row of §61, height comparisons and the demand
+in two particular bases imply $h=0$. Neither mark can split.
+The last two extras are either a pair on a middle line or
+two mates of survivors.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
