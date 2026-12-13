@@ -1183,6 +1183,14 @@ triples. This leaves eleven possible words up to symmetry
 and only $7,9,11,13$ marked positions. The case with thirteen
 is one adjacent transposition in the repeated word.
 
+## 103. [Which pairs can stop two of the fifteen windows?](mixed-windows.md)
+
+Between interlaced bases only one of three opposite pairs
+can have nonnegative inner product. Between bases that do
+not interlace the two centres have strictly negative inner
+product. An original contact there can serve just one target,
+and along a path just one of the fifteen trials.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
