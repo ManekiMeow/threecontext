@@ -998,6 +998,15 @@ bound forces interior cuts on at least two intervals. They cost
 at least five additional rays. Some consecutive bases must have
 a direct contact between their facing outer members.
 
+## 79. [The maximum choices need different endpoints](maximum-choices.md)
+
+At $x=1$ choose a largest overlap in each survivor. A shortest
+conflict returning to the same choice would need
+$22+2h_x-c$ rays, where $c$ counts repeated occurrences.
+This works in both fields. In §78 at most three direct contacts
+are possible. With three, there is just one possible conflict
+pair among the maximum choices.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
