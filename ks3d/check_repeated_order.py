@@ -1,0 +1,93 @@
+"""Fixed identities and cyclic tables in sections 48–58.
+
+All rows checked here are given explicitly in the proofs. The arguments
+that these rows suffice are in the notes.
+"""
+
+from collections import Counter
+from itertools import combinations, product
+
+import sympy as sp
+
+
+def interval(i, length):
+    return {(i+j) % 15 for j in range(length)}
+
+
+def regroup(starts, step, indices, partners):
+    """Check the five F factors using the multiset of height indices."""
+    assert {i % 5 for i in starts} == set(range(5))
+    assert sorted(partners) == sorted(starts)
+    endpoints = lambda seq, d: Counter((i+j) % 15 for i in seq for j in (0, d))
+    assert endpoints(starts, step) == endpoints(indices, 5)
+    assert len(endpoints(starts, step)) == 10
+    for j, i in zip(indices, partners):
+        if step == 1:
+            assert i in interval(j, 5)
+        else:
+            remaining = set(range(15)) - interval(j, 5) - interval(i, 2)
+            assert len(remaining) == 8
+            assert any(interval(k, 3) <= remaining for k in remaining)
+
+
+def check_products():
+    # Section 51, long pairs.
+    thirds = [0, 3, 6, 9, 12]
+    regroup(thirds, 2, thirds, [12, 0, 3, 6, 9])
+    regroup([0, 12, 9, 1, 8], 2, [9, 10, 3, 11, 12], [0, 1, 12, 8, 9])
+    regroup([0, 12, 4, 1, 8], 2, [10, 1, 12, 3, 14], [0, 12, 4, 1, 8])
+    # Section 57, short pairs.
+    regroup(thirds, 1, [1, 4, 7, 10, 13], [3, 6, 9, 12, 0])
+    regroup([0, 6, 12, 8, 4], 1, [0, 1, 7, 8, 4], [0, 4, 8, 12, 6])
+    regroup([0, 6, 2, 8, 4], 1, [0, 1, 2, 3, 4], [0, 2, 4, 6, 8])
+    F, X = sp.symbols("F:15", positive=True), sp.symbols("X:15", positive=True)
+    h2 = [F[j-5]*F[j]/F[(j+5) % 15] for j in range(15)]
+    ratio = sp.prod(h2[j]*h2[j+1]/X[j]**2 for j in (11, 0, 4))
+    numerator = F[11]**2*F[0]**2*F[12]*F[14]*F[7]*F[4]
+    denominator = F[9]*F[2]*(X[11]*X[0]*X[4])**2
+    assert sp.cancel(ratio - numerator/denominator) == 0
+
+
+def check_nine():
+    # Section 52. Indices in the first column are in steps of four.
+    rows = [
+        ([0, 2, 9, 1, 8], [3, 5, 7, 9, 11, 13], set(), set(), set()),
+        ([0, 2, 9, 6, 3], [3, 4, 7, 10, 11, 13], {(4, 7), (7, 10), (10, 13)},
+         {(3, 11)}, {(3, 11)}),
+        ([0, 2, 14, 6, 3], [3, 6, 7, 10, 13, 14], {(3, 6), (7, 10), (10, 13)},
+         {(13, 14), (7, 14)}, {(10, 14)}),
+    ]
+    for starts, outside, threes, after33, after36 in rows:
+        covered = {(4*j+d) % 15 for j in starts for d in (0, 8)}
+        assert sorted(set(range(15)) - covered) == outside
+        pairs = list(combinations(outside, 2))
+        assert {(j, k) for j, k in pairs if (k-j) % 15 in (3, 12)} == threes
+        sixes = {(j, k) for j, k in pairs if (k-j) % 15 in (6, 9)}
+        # Sections 53 and 58.
+        for choices, expected in ((threes, after33), (sixes, after36)):
+            leftovers = {tuple(sorted(set(outside)-set(a)-set(b)))
+                         for a, b in product(threes, choices) if not set(a) & set(b)}
+            assert leftovers == expected
+    first = [{12, 1, 5}, {4, 8, 12}]
+    second = [{1, 5, 9}, {8, 12, 1}]
+    assert [(a, b) for a, b in product(first, second) if not a & b] == [(first[1], second[0])]
+
+
+def check_angles():
+    a, b, c, d = sp.symbols("a b c d", real=True)
+    s, f = sp.sin, sp.cos
+    # Section 48, subtract the height product and clear the denominator.
+    assert sp.trigsimp(f(c-a)*f(b)-f(a)*f(c-b)-s(c)*s(a-b)) == 0
+    # Sections 49–50, the two strict comparisons after clearing denominators.
+    assert sp.trigsimp(s(a+d)-s(a)*f(d)-f(a)*s(d)) == 0
+    assert sp.trigsimp(f(b)*s(a+d)-s(a)*f(b-d)-f(a+b)*s(d)) == 0
+    # Sections 55 and 58.
+    assert sp.trigsimp(f(b)*f(a+c)-s(b-a)*s(c)-f(a)*f(b+c)) == 0
+    assert sp.trigsimp(f(a+d)-f(a)*f(d)+s(a)*s(d)) == 0
+
+
+if __name__ == "__main__":
+    check_products()
+    check_nine()
+    check_angles()
+    print("Verified cyclic height products, six-target tables and angle identities.")
