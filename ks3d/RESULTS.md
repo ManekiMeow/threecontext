@@ -28,7 +28,8 @@ at least five at every vertex. At five survivors [Theorem 30.1](five-connected.m
 requires the product equations to connect all five. The
 [fifteen angular tests](fifteen-tests.md) give further restrictions on circular
 orders with projection classes of size at most three. [§§44–45](triple-order.md)
-exclude five triple classes in **every** circular order.
+exclude five triple classes in **every** circular order. With class sizes
+at most three, the repeated order [needs at least 29 rays](weighted-targets.md).
 [§8](phase-grids.md) and [§10](corners.md) prove restricted minima
 of 33 and 31 even with arbitrary complex phases. [§9](path-obstructions.md) gives
 short algebraic obstructions and [§11](deletions.md) rules out compressing Conway–Kochen
@@ -778,6 +779,13 @@ A mate of a survivor blocking three targets forces four consecutive
 rays into one plane. Trigonometric signs then restrict three pairs
 of bases to a path of three edges on the distance-seven cycle.
 Counting these paths bounds the number of such mates.
+
+## 49. [At least 29 rays for the repeated order](weighted-targets.md)
+
+In the repeated order with all class sizes at most three,
+$n\ge29+d+u$, where $d$ counts double classes and $u$ counts
+unpaired poles. Thus at 29 all poles are in required frames
+and there are no double classes. The unrestricted bound is unchanged.
 
 **Reproduce the fixed checks** from the repository root.
 
