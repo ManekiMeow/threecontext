@@ -1071,6 +1071,12 @@ The large interval cannot supply a middle blocker. The
 remaining alternatives would need either a double with one
 mate and one free pair, or two free pairs at a paid spacing.
 
+## 89. [No pair of poles at the paid spacing](paid-pole-pair.md)
+
+Three missing targets locate the large angle. The extra
+making the payment can then be selected with all five
+middle members. This leaves one allocation at $E=8$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
