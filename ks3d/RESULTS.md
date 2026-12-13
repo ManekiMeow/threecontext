@@ -1084,6 +1084,13 @@ spacing contacts are required through order 30. They leave
 two paths and only one possible conflict between maximum
 choices by §79. The remaining budgets are $E=9,10$.
 
+## 91. [At least two survivor pairs in the contradiction](two-active-bases.md)
+
+If just one survivor pair were involved, each endpoint
+would be individually impossible using only pairs at poles.
+The two self-implications and a trial fixing the third
+member rule this out, including when six pole lines are used.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
