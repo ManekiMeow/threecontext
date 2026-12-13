@@ -879,6 +879,14 @@ angle sums. In particular if $h=0$ only **four consecutive triples
 and three consecutive singletons** remain in the repeated order
 through 30. Here $h$ counts positive opposite pairs.
 
+## 64. [The repeated order forces a positive opposite pair](no-nonpositive-order.md)
+
+In the last $h=0$ layout two original contacts force a negative
+short product. The only possible replacements then give two
+common normals. Thus **every** remaining repeated order with
+classes of size at most three requires a triple whose two outer
+probabilities sum to more than one.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
