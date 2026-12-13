@@ -1091,6 +1091,14 @@ would be individually impossible using only pairs at poles.
 The two self-implications and a trial fixing the third
 member rule this out, including when six pole lines are used.
 
+## 92. [Exactly one survivor pair on each path](one-per-path.md)
+
+A direct contact within a contradictory component would
+require a large gap product. Pinning the middle member
+in the doubly split interval gives an incompatible bound.
+Thus every such component uses exactly two of the five
+survivors, one on each path.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
