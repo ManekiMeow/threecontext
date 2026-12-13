@@ -1007,6 +1007,14 @@ This works in both fields. In §78 at most three direct contacts
 are possible. With three, there is just one possible conflict
 pair among the maximum choices.
 
+## 80. [Two cuts and the middle members](two-interior-cuts.md)
+
+When at most six rays remain after the spacing costs in §78,
+exactly two intervals must split. If they concern different
+survivors, the extra rays pointing as middle members cannot
+block the other middle members. The proof compares the winding
+bound at $x=1$ to possible contacts at $x=0$.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
