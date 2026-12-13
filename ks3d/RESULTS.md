@@ -872,6 +872,13 @@ in two particular bases imply $h=0$. Neither mark can split.
 The last two extras are either a pair on a middle line or
 two mates of survivors.
 
+## 63. [The separated singleton is impossible at zero z](no-separated-singleton.md)
+
+The two spares would force coplanar triples with incompatible
+angle sums. In particular if $h=0$ only **four consecutive triples
+and three consecutive singletons** remain in the repeated order
+through 30. Here $h$ counts positive opposite pairs.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
