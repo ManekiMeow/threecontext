@@ -787,6 +787,12 @@ $n\ge29+d+u$, where $d$ counts double classes and $u$ counts
 unpaired poles. Thus at 29 all poles are in required frames
 and there are no double classes. The unrestricted bound is unchanged.
 
+## 50. [No positive opposite pair at the lower end](tight-signs.md)
+
+At $n=29+d$ every opposite pair has nonpositive inner product.
+This forces four triple classes at order 29 and at least three
+when there is a double class at order 30.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
