@@ -900,6 +900,12 @@ For three triples $z\le1$. At full capacity two particular
 bases would require three targets from two extra rays, and
 neither ray can serve both bases.
 
+## 67. [Four triples cannot mark all six extras](four-triple-capacity.md)
+
+For four triples $1\le z\le3$. Six lower replacements force
+three nonadjacent positive triples, whose middle residues cannot
+reach the last target of a particular basis.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
