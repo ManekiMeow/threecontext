@@ -1280,6 +1280,13 @@ families. Ratios of heights telescope in each family,
 fixing the angle between the two classes if all three
 consecutive steps among the remaining rays are direct.
 
+## 115. [A free pair away from two shared rays](odd-lines.md)
+
+At separation seven and $d\ge\pi/4$, two reflected quadrant
+tests force a pair of two extra rays away from both lines
+through the shared projections. Direct contacts alone
+would require opposite strict orders of the shared heights.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
