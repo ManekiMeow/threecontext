@@ -838,6 +838,12 @@ Five nonpositive distance-four pairs must share an endpoint unless
 all classes are triples. For a singleton between two triples, a
 second product inequality forces one of three prescribed signs.
 
+## 58. [The repeated order excludes unpaired poles](no-unpaired.md)
+
+The two possible counts of triple classes give separate contradictions
+when an unpaired pole is present. This still allows an extra pair of
+poles at one singleton.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
