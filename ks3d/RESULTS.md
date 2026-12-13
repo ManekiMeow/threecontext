@@ -1029,6 +1029,14 @@ together require $D+3k\ge8$. The only possible pairs of counts
 of double classes and direct spacing contacts through order 30
 are $(2,2),(3,2),(1,3),(2,3)$.
 
+## 83. [Only one split pair can use an original](one-middle-cut.md)
+
+A split pair containing a middle member requires an interval
+longer than a quarter of the projective circle. Thus three
+splits cost at least eight rays. With just seven rays after
+the spacing payments, both sides of one double class must
+have their original members paired.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
