@@ -1191,6 +1191,14 @@ not interlace the two centres have strictly negative inner
 product. An original contact there can serve just one target,
 and along a path just one of the fifteen trials.
 
+## 104. [Prescribing a ray against five disjoint bases](five-prescribed.md)
+
+In either field an independent transversal of five disjoint
+bases can include any prescribed ray. For the last case of
+three binary choices a cycle of implications or a square
+of orthogonalities would be necessary. At five disjoint
+survivors this forces at least two alternative pairs at poles.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
