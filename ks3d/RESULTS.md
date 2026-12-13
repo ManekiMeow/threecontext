@@ -800,6 +800,12 @@ admits two incompatible bounds from disjoint intervals of gaps.
 At most nine targets can be covered by nonnegative distance-seven
 pairs. This sign restriction has no ray cutoff.
 
+## 52. [The three orders at nine targets](nine-targets.md)
+
+One duplicated endpoint permits just three cyclic patterns.
+None of their six remaining positions can split into three pairs
+at distance three, the separation needed by full marks in §50.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
