@@ -963,6 +963,13 @@ angle comparison lets the switch of §60 apply. The forced
 partition of targets is impossible. Thus $z=0$ for three
 triples and $z=1$ for four.
 
+## 73. [Counting by the middle residues](middle-residues.md)
+
+The capacities supplied by the charged spacings in a given
+basis simplify to a count of its middle occurrences. At least
+one mark in the unique positive triple must have a survivor
+or marked mate.
+
 **Reproduce the fixed checks** from the repository root.
 
 ```sh
