@@ -1,0 +1,49 @@
+== python3 search/ray_labellings.py NAME STARTS   (columns: rays (per context) | orthogonal pairs | bases | dependencies | times found | 3-colourable | KS | SIC value)
+h33: n = 33, contexts (9, 12, 12), edges 96, triangles 0, theta = 3.00000000
+   optimal X: rank 20 (eigenvalues 3.8e-11 | 4.2e-02), kernel dimension 13
+   labellings found in 94 of 100 starts; rho = 13; n - 2 rho - 7 = 0
+    21 (9, 12, 12)   |   48 |   4 | 8 |   28 | False | False | 1.1111
+     9 (1, 4, 4)     |   12 |   4 | 4 |   66 | True  | False | 1.0000
+
+h36: n = 36, contexts (12, 12, 12), edges 144, triangles 0, theta = 3.00000000
+   optimal X: rank 26 (eigenvalues 4.1e-14 | 2.8e-02), kernel dimension 10
+   labellings found in 91 of 100 starts; rho = 4; n - 2 rho - 7 = 21
+     3 (3, 3, 3)     |    3 |   1 | 2 |   43 | True  | False | 1.0000
+     3 (1, 1, 1)     |    3 |   1 | 2 |   48 | True  | False | 1.0000
+
+h37: n = 37, contexts (12, 13, 12), edges 129, triangles 0, theta = 3.00000000
+   optimal X: rank 35 (eigenvalues -8.8e-13 | 6.4e-05), kernel dimension 2
+   labellings found in 20 of 20 starts; rho = 2; n - 2 rho - 7 = 26
+     3 (1, 1, 1)     |    3 |   1 | 2 |   20 | True  | False | 1.0000
+
+h39: n = 39, contexts (13, 13, 13), edges 130, triangles 0, theta = 3.00000000
+   optimal X: rank 37 (eigenvalues -1.5e-13 | 1.1e-03), kernel dimension 2
+   labellings found in 20 of 20 starts; rho = 2; n - 2 rho - 7 = 28
+     3 (1, 1, 1)     |    3 |   1 | 2 |   20 | True  | False | 1.0000
+
+h43: n = 40, contexts (16, 12, 12), edges 132, triangles 0, theta = 3.00000000
+   optimal X: rank 27 (eigenvalues 1.9e-14 | 2.1e-02), kernel dimension 13
+   labellings found in 60 of 60 starts; rho = 4; n - 2 rho - 7 = 25
+     7 (1, 3, 3)     |    9 |   3 | 4 |   60 | True  | False | 1.0000
+
+h44: n = 48, contexts (16, 16, 16), edges 176, triangles 0, theta = 3.00000000
+   optimal X: rank 43 (eigenvalues -6.9e-14 | 2.2e-03), kernel dimension 5
+   labellings found in 40 of 40 starts; rho = 5; n - 2 rho - 7 = 31
+     9 (1, 4, 4)     |   12 |   4 | 4 |   40 | True  | False | 1.0000
+
+h45: n = 56, contexts (16, 20, 20), edges 220, triangles 0, theta = 3.00000000
+   optimal X: rank 50 (eigenvalues -1.5e-13 | 3.2e-03), kernel dimension 6
+   labellings found in 40 of 40 starts; rho = 6; n - 2 rho - 7 = 37
+    11 (1, 5, 5)     |   15 |   5 | 4 |   40 | True  | False | 1.0000
+
+perkel: n = 57, contexts (19, 19, 19), edges 171, triangles 0, theta = 3.00000000
+   optimal X: rank 37 (eigenvalues 4.5e-13 | 2.0e-02), kernel dimension 20
+   labellings found in 80 of 80 starts; rho = 20; n - 2 rho - 7 = 10
+     3 (3, 3, 3)     |    3 |   1 | 2 |   77 | True  | False | 1.0000
+     3 (1, 1, 1)     |    3 |   1 | 2 |    3 | True  | False | 1.0000
+
+h56: n = 85, contexts (25, 30, 30), edges 420, triangles 0, theta = 3.00000000
+   optimal X: rank 78 (eigenvalues -2.1e-13 | 3.4e-03), kernel dimension 7
+   labellings found in 40 of 40 starts; rho = 7; n - 2 rho - 7 = 64
+    13 (1, 6, 6)     |   18 |   6 | 4 |   40 | True  | False | 1.0000
+

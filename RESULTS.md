@@ -706,6 +706,53 @@ reduction between the two minimum problems. But the two classes of graphs are re
     gives up to two. In Peres's set this allows degree 8 on the three axes, 6 on 24 rays and 4 on six rays. H33 has
     degrees 8 and 5.
 
+* **Ray labellings of the known paradoxes (numerical; `search/ray_labellings.py`, log `search/ray_labellings.log`).**
+  * *Method.* For every optimal Lovász solution X and every traceless Hermitian T, the vector (tr(T P_v))_v lies in
+    ker X. So P_v − 1/3 = M k_v with one real 8 × k matrix M, where the k_v are the rows of a basis of ker X and
+    k = n − rank X. The script solves for M from random starts and collects the dependencies.
+  * *What every labelling satisfies.* Σ_v c_v P_v = 1. At every event w the rays of its neighbours resolve the plane
+    orthogonal to its own ray, Σ_{v~w} ⟨g_v|ψ⟩⟨g_w|g_v⟩ P_v = ⟨g_w|ψ⟩(1 − P_w), so the neighbours carry at least two
+    rays. In every 4-cycle of H one diagonal pair has equal rays.
+  * *3-colourings.* Every proper 3-colouring is a labelling by one basis. So ψ lies in the span of every colour class
+    of every proper 3-colouring, and ρ ≥ ρ₃, the dimension of the span of the differences of colour-class indicator
+    vectors over all proper 3-colourings.
+
+    | graph | n | d | n − d | ρ | richest image in ℂ³ | contextual |
+    |---|---|---|---|---|---|---|
+    | H33 | 33 | 20 | 13 | 13 | 21 rays: Hesse SIC + MUB, 4 bases | yes, state-independent (10/9) |
+    | H36 | 36 | 26 | 10 | 4 | one basis (two kinds of 3-colouring) | no |
+    | H37 | 37 | 35 | 2 | 2 | one basis | no |
+    | H39 | 39 | 37 | 2 | 2 | one basis | no |
+    | H(4,3) | 40 | 27 | 13 | 4 | 7 rays: one ray and 3 bases of its plane | no |
+    | H(4,4) | 48 | 43 | 5 | 5 | 9 rays: one ray and 4 bases of its plane | no |
+    | H(4,5) | 56 | 50 | 6 | 6 | 11 rays: one ray and 5 bases of its plane | no |
+    | Perkel | 57 | 37 | 20 | 20 | one basis (many 3-colourings) | no |
+    | H(5,6) | 85 | 78 | 7 | 7 | 13 rays: one ray and 6 bases of its plane | no |
+
+  * d is the largest realization dimension (rank of the solver's X). "10/9" is the largest state-independent value
+    of Σ_i w_i P_i when the noncontextual bound is 1 (weights 1/9 on the SIC and 7/36 on the MUB vectors).
+  * **So a three-context paradox does not in general map to a contextual ray set in ℂ³.** The only guaranteed
+    image is one basis. Among the known paradoxes only H33 has a contextual image, and it is rigid: the Hesse
+    labelling is found in 28 of 100 starts, and 66 give the one-ray family.
+  * For n − d = 2 (H37, H39) the kernel is that of the 3-colouring, so there is provably no other labelling. For
+    H(4,4), H(4,5), H(5,6) the kernel vectors are constant on the points and on each parallel class of each copy, so
+    every labelling is the one-ray family. For H36, H(4,3) and the Perkel graph the statement is what the search
+    found.
+  * The Perkel graph has ρ = n − d = 20 from 3-colourings alone. H36 and H(4,3) have dependencies that no labelling
+    explains (ρ = 4 against 10 and 13).
+* **What ρ says about the number of events.** From d ≤ n − ρ and n ≤ 2d − 7 (Corollary 1.5): **n ≥ 2ρ + 7**.
+  * It does not improve n ≥ 30, because ρ can be 2 (H37, H39).
+  * It is tight only at H33 (33 = 2·13 + 7). The next smallest slack n − 2ρ − 7 in the table is 10 (Perkel).
+  * A paradox with 30 events has ρ ≤ 11, and one with 31 or 32 events has ρ ≤ 12. In particular the differences of
+    colour-class indicators over all its proper 3-colourings span at most that many dimensions.
+  * Equality n = 2ρ + 7 means that the realization is extremal (§1.3) and every dependency comes from a labelling.
+    In an extremal realization ker G has dimension d − 7 = 2 + 8 + (d − 17): the 3-colouring, the eight trine blocks
+    and the pair sectors of Proposition 1.7. The normalized trine components are unit vectors in dimension 8 with
+    inner product −1/2 on edges, so they are a dual optimum built from the realization itself.
+  * **In H33 the eight trine blocks are the Hesse labelling** (checked): the trine component of event v is
+    √(8c_v) · √(3/2)(P_v − 1/3). Whether the trine components of every extremal realization are rays of ℂ³ is open.
+    If so, the open (11,11,11) case would become a problem about 33 rays in ℂ³.
+
 Conclusion. The two minimum problems are not reducible to each other, and the numbers 30–33 and 25–31 measure different
 things. But the "3" is shared for a reason: ray labellings in dimension 3 are exactly the tight dual certificates of
 three-context paradoxes, and KS sets in dimension 3 are the ray sets with no classical counterpart. H33 is the one
@@ -2664,6 +2711,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `search/bounds30.py`, `search/bounds30.log`: the exact spectral table of Corollary 1.3 (largest n for each d).
 * `search/ks3d_link.py`, `search/ks3d_link.log`: §4.8 (H33 as a context-labelled ray set in ℂ³, its dual face, scans of
   the Hesse, Yu–Oh and Peres ray sets).
+* `search/ray_labellings.py`, `search/ray_labellings.log`: §4.8 (all ray labellings in ℂ³ of the known paradoxes, ρ).
 * `search/affine_ghz.py`, `search/affine_ghz.log`: §4.7–4.8 (the H(q, r) family, PSD criterion, dimensions;
   qudit phase-space dictionary for q = 3, 5, 7).
 * `search/construction30_configurations.py`, `search/construction30_configurations_certificates.json`: §3.7,
