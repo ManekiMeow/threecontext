@@ -1,0 +1,39 @@
+== python3 search/ks3d_link.py h33
+orthogonality graph of the 21 rays: edges 48  triangles 4 (the four MUB bases)
+H_L equals H33 = H(3,4) with the same labelling: True
+dim ker(Gram) = 13  | all labellings annihilated by Gram: True
+rank: 3-colouring 2  Hesse 8  both 10  with parallel classes 13
+
+== python3 search/ks3d_link.py scan hesse
+hesse: 21 rays, 48 orthogonal pairs, 4 bases, Kochen-Specker: False
+maximal triangle-free labellings: 50625, orbits under AGL(2,3) x S3: 84
+   theta = 3.000000  events 51  context sizes [21, 21, 9]
+   theta = 2.920700  events 50  context sizes [21, 19, 10]
+   theta = 2.906803  events 51  context sizes [20, 20, 11]
+   theta = 2.870074  events 51  context sizes [21, 18, 12]
+   theta = 2.855606  events 50  context sizes [12, 19, 19]
+   theta = 2.830436  events 49  context sizes [21, 17, 11]
+   theta = 2.830436  events 49  context sizes [19, 19, 11]
+   theta = 2.816882  events 50  context sizes [20, 18, 12]
+   shrunk 51 -> 33 events, contexts [12, 12, 9], theta = 3.000000
+
+== python3 search/ks3d_link.py scan yuoh
+yuoh: 13 rays, 24 orthogonal pairs, 4 bases, Kochen-Specker: False
+maximal triangle-free labellings: 3709 (all solved)
+   theta = 2.615128  events 30  context sizes [12, 9, 9]
+   theta = 2.615128  events 30  context sizes [9, 12, 9]
+   theta = 2.615128  events 30  context sizes [9, 9, 12]
+   theta = 2.615128  events 30  context sizes [9, 9, 12]
+   theta = 2.615128  events 30  context sizes [9, 12, 9]
+   theta = 2.615128  events 30  context sizes [9, 9, 12]
+   theta = 2.615128  events 30  context sizes [9, 12, 9]
+   theta = 2.615128  events 30  context sizes [12, 9, 9]
+
+== python3 search/ks3d_link.py kscheck peres cube
+peres 33 rays, 72 orthogonal pairs, 16 bases, Kochen-Specker: True
+cube 49 rays, 138 orthogonal pairs, 26 bases, Kochen-Specker: True
+
+== python3 search/ks3d_link.py anneal peres SEED STEPS (last line reached; chains 1 and 2 stopped by hand)
+seed 1: step 5500: current 2.556119 best 2.556120
+seed 2: step 4500: current 2.556119 best 2.556120
+seed 3: step 2200: current 2.556119 best 2.557087

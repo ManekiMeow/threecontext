@@ -652,10 +652,65 @@ measure different things, and there is no reduction either way.
   * Theorem 1.2 forces a context of exactly 9 events to be AG(2,3), the qutrit phase space.
   * So among phase-space constructions the qutrit is the smallest one with three contexts.
 
-Conclusion: no structural link between the two minimum problems was found, and none is forced. The real 3D KS sets
-(Conway–Kochen 31, Peres and Schütte 33) have cubic and octahedral structure, unrelated to the affine plane. The shared
-"3" is the qutrit's: it connects H33 with qutrit state-independent contextuality (Bengtsson–Blanchfield–Cabello,
-Yu–Oh type), not with the minimum KS set in ℝ³.
+**Graph-theoretic relations (15 December; `search/ks3d_link.py`, log `search/ks3d_link.log`).** There is still no
+reduction between the two minimum problems. But the two classes of graphs are related in three precise ways.
+
+* **Opposite ends of the Lovász sandwich at level 3.** For every graph ω ≤ ϑ̄ ≤ ξ ≤ χ. Here ϑ̄(G) = ϑ(Ḡ), and ξ(G)
+  is the smallest dimension in which the vertices can be labelled by rays with adjacent vertices orthogonal.
+  * A three-context GHZ graph H (edges = non-orthogonal events) has ω = 2 < ϑ̄ = ξ = χ = 3.
+  * The orthogonality graph O of a KS set in dimension 3 has ω = ϑ̄ = ξ = 3 < χ. A proper 3-colouring would give a KS
+    colouring, since each colour class meets every basis once. For real rays χ = 4.
+  * In the semidefinite program for ϑ̄ the roles are exchanged. For H the dual optimum is classical (the 3-colouring)
+    and the primal optimum is not (the paradox). For O the primal optimum is classical (one basis) and the dual optimum
+    is not (the rays).
+  * In the homomorphism order H → K₃ → O, both arrows are strict and ϑ̄ = 3 on all three graphs.
+* **Rays in dimension 3 are the dual certificates of a three-context paradox (exact).** Let (g_v, ψ) realize a GHZ
+  graph with b contexts. Let v ↦ P_v assign rank-one projectors on ℂ^m with P_vP_w = 0 on every edge. Then
+  ‖Σ_v ⟨g_v|ψ⟩ P_v ⊗ g_v − 1 ⊗ ψ‖² = m − b.
+  * *Proof.* Expand the square. ⟨g_v|g_w⟩ ≠ 0 with v ≠ w only on edges, where tr(P_vP_w) = 0. So the quadratic term is
+    Σ_v c_v = b. The cross term is −2b and the last term is m. ∎
+  * So m ≥ b: a paradox with b contexts has no ray labelling below dimension b. For three contexts and dimension 3
+    every ray labelling gives **Σ_v ⟨g_v|ψ⟩ P_v ⊗ g_v = 1 ⊗ ψ**.
+  * Each entry of this identity is a linear dependency among the g_v. If all ray labellings together give ρ
+    independent dependencies, then d ≤ n − ρ. With n ≤ 2d − 7 this gives ρ ≤ (n − 7)/2.
+  * The 3-colouring is the labelling by one basis. It gives ρ = 2, the statement that ψ lies in every context.
+  * **H33: all 13 = 33 − 20 dependencies come from ray labellings in ℂ³** (checked numerically): 2 from the
+    3-colouring, 8 from the Hesse labelling (points ↦ SIC vectors, both copies of a line ↦ its MUB vector), and 3 from
+    labellings that send all points to one ray and the lines of one parallel class to a rotated basis of the
+    orthogonal plane. So ρ = (n − 7)/2: H33 is extremal for ray labellings as well.
+  * A paradox with 30 events would have ρ ≤ 11.
+* **Context-labelled ray sets.** Let R be a set of rays in ℂ³ with orthogonality graph O, and let L assign to each
+  ray a subset of the contexts {0, 1, 2}. Let H_L be the subgraph of the categorical product O × K₃ induced on the
+  pairs (r, i) with i ∈ L(r).
+  * H_L is 3-partite and ϑ̄(H_L) ≤ 3. It is triangle-free iff no basis {u, v, w} of R has distinct representatives in
+    L(u), L(v), L(w).
+  * **H33 = H_L** for the 21 rays of the Hesse configuration, with L = {0} on the SIC and L = {1, 2} on the MUB vectors
+    (checked). The only bases are the four MUB bases, and their labels use two contexts.
+  * In this family two events of one context have at most one common neighbour in another context, since two rays of
+    ℂ³ have one common orthogonal ray. H36 is not in the family: each of its pair graphs has 48 edges, more than
+    the 45 that a 12 + 12 bipartite graph without 4-cycles can have.
+  * ϑ̄ is monotone in L, so only maximal labellings matter.
+
+    | ray set | rays | bases | KS | maximal labellings | largest ϑ̄ |
+    |---|---|---|---|---|---|
+    | Hesse SIC + MUB | 21 | 4 | no | 50,625 (84 orbits, all solved) | 3 in one orbit, then 2.9207 |
+    | Yu–Oh | 13 | 4 | no | 3709 (all solved) | 2.6151 |
+    | Peres | 33 | 16 | yes | annealing (heuristic), three chains | 2.5571 |
+
+  * The Hesse orbit with ϑ̄ = 3 has 51 events (SIC in all three contexts, MUB in two). Its third context has only the
+    nine SIC events. So every GHZ graph inside it is H33 (Theorem 1.2). **The Hesse rays carry H33 and no other
+    three-context GHZ graph.**
+  * Local constraint. Take an event of context 0 on a ray r. From each basis {r, w, w'} it has at most two neighbours:
+    one of w, w' in both other contexts, or both in the same context. An orthogonal ray outside the bases through r
+    gives up to two. In Peres's set this allows degree 8 on the three axes, 6 on 24 rays and 4 on six rays. H33 has
+    degrees 8 and 5.
+
+Conclusion. The two minimum problems are not reducible to each other, and the numbers 30–33 and 25–31 measure different
+things. But the "3" is shared for a reason: ray labellings in dimension 3 are exactly the tight dual certificates of
+three-context paradoxes, and KS sets in dimension 3 are the ray sets with no classical counterpart. H33 is the one
+graph found where the two meet: its dual certificates are all qutrit ray labellings, and its image in ℂ³ is the
+21-ray Hesse set, which is state-independently contextual but not KS. On the real KS sets tested, no labelling came
+close to a paradox.
 
 ---
 
@@ -2606,6 +2661,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
   3-colourings, and the uniqueness step of Theorem 1.2.
 * `search/vertex_identity.py`, `search/vertex_identity.log`: Lemma 1.1's identity and inequality on H33, H36, H37, H39.
 * `search/bounds30.py`, `search/bounds30.log`: the exact spectral table of Corollary 1.3 (largest n for each d).
+* `search/ks3d_link.py`, `search/ks3d_link.log`: §4.8 (H33 as a context-labelled ray set in ℂ³, its dual face, scans of
+  the Hesse, Yu–Oh and Peres ray sets).
 * `search/affine_ghz.py`, `search/affine_ghz.log`: §4.7–4.8 (the H(q, r) family, PSD criterion, dimensions;
   qudit phase-space dictionary for q = 3, 5, 7).
 * `search/construction30_configurations.py`, `search/construction30_configurations_certificates.json`: §3.7,
