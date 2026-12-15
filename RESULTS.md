@@ -696,6 +696,7 @@ reduction between the two minimum problems. But the two classes of graphs are re
     | Hesse SIC + MUB | 21 | 4 | no | 50,625 (84 orbits, all solved) | 3 in one orbit, then 2.9207 |
     | Yu–Oh | 13 | 4 | no | 3709 (all solved) | 2.6151 |
     | Peres | 33 | 16 | yes | annealing (heuristic), three chains | 2.5571 |
+    | 49 integer rays, largest coordinate 2 | 49 | 26 | yes | annealing (heuristic), three short chains, still rising | 2.6250 |
 
   * The Hesse orbit with ϑ̄ = 3 has 51 events (SIC in all three contexts, MUB in two). Its third context has only the
     nine SIC events. So every GHZ graph inside it is H33 (Theorem 1.2). **The Hesse rays carry H33 and no other

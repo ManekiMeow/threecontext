@@ -36,4 +36,9 @@ cube 49 rays, 138 orthogonal pairs, 26 bases, Kochen-Specker: True
 == python3 search/ks3d_link.py anneal peres SEED STEPS (last line reached; chains 1 and 2 stopped by hand)
 seed 1: step 5500: current 2.556119 best 2.556120
 seed 2: step 4500: current 2.556119 best 2.556120
-seed 3: step 2200: current 2.556119 best 2.557087
+seed 3: peres seed 3: best theta = 2.557087, events 69, contexts [22, 24, 23], triangle-free True
+
+== python3 search/ks3d_link.py anneal cube SEED 700 (seed 3 stopped by a time limit)
+cube seed 1: best theta = 2.609919, events 110, contexts [31, 43, 36], triangle-free True
+cube seed 2: best theta = 2.624967, events 100, contexts [36, 34, 30], triangle-free True
+seed 3: step 400: current 2.555156 best 2.562189
