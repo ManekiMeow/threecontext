@@ -145,7 +145,9 @@ equality n = 2d − 7 holds in Corollary 1.5. H33 is extremal.
 * **Numerical evidence against (11,11,11).** A normal-form search with the binary edge condition (each cross Gram
   entry is 0 or exactly 3√(c_x c_y) + sector term) finds H33 in 16 of 80 starts and the d = 21 blow-ups in 4 of 40,
   but nothing in 125 starts for (11,11,11) (`search/extremal_binary.py`). With complex bases it finds H33 in 3 of
-  20 starts and nothing in 40 for (11,11,11) (`search/extremal_binary_complex.py`).
+  20 starts and nothing in 40 for (11,11,11) (`search/extremal_binary_complex.py`). A search restricted to trine
+  components that are rays of ℂ³ finds H33 in 18 of 30 starts and nothing in 89 for (11,11,11) (§4.8,
+  `search/extremal_rays.py`).
 * So the real question is whether every extremal graph is a blow-up of H33. An (11,11,11) example with all
   probabilities positive cannot be a blow-up, since un-blowing it would give 31 positive-probability events in
   d = 19, which Theorem 1.6 excludes.
@@ -743,15 +745,78 @@ reduction between the two minimum problems. But the two classes of graphs are re
 * **What ρ says about the number of events.** From d ≤ n − ρ and n ≤ 2d − 7 (Corollary 1.5): **n ≥ 2ρ + 7**.
   * It does not improve n ≥ 30, because ρ can be 2 (H37, H39).
   * It is tight only at H33 (33 = 2·13 + 7). The next smallest slack n − 2ρ − 7 in the table is 10 (Perkel).
-  * A paradox with 30 events has ρ ≤ 11, and one with 31 or 32 events has ρ ≤ 12. In particular the differences of
-    colour-class indicators over all its proper 3-colourings span at most that many dimensions.
+  * A paradox with 30 or 31 events has ρ ≤ 11 (dimension 19 forces 30 events), and one with 32 events has ρ ≤ 12.
+    In particular the differences of colour-class indicators over all its proper 3-colourings span at most that
+    many dimensions.
   * Equality n = 2ρ + 7 means that the realization is extremal (§1.3) and every dependency comes from a labelling.
     In an extremal realization ker G has dimension d − 7 = 2 + 8 + (d − 17): the 3-colouring, the eight trine blocks
     and the pair sectors of Proposition 1.7. The normalized trine components are unit vectors in dimension 8 with
     inner product −1/2 on edges, so they are a dual optimum built from the realization itself.
   * **In H33 the eight trine blocks are the Hesse labelling** (checked): the trine component of event v is
     √(8c_v) · √(3/2)(P_v − 1/3). Whether the trine components of every extremal realization are rays of ℂ³ is open.
-    If so, the open (11,11,11) case would become a problem about 33 rays in ℂ³.
+    The (11,11,11) case is tested under this hypothesis below.
+
+**Can the bound on ρ give stronger obstructions? (15 December)** Not on its own.
+
+* n ≥ 2ρ + 7 is the projection bound n ≤ 2d − 7 read on the dual side (d ≤ n − ρ). It can only exclude a candidate
+  with many labellings: ρ ≥ 12 at 30 or 31 events (d = 19 forces 30 events, so 31 events need d ≥ 20), ρ ≥ 13 at 32.
+* The hard candidates have very few. The best 30-event support (ϑ̄ = 2.9375) has two proper 3-colourings, spanning
+  3 dimensions; the rotation-family support (2.9160) has one, spanning 2. The cap is 11.
+* The bound holds for every dual optimum, not only for ray labellings. In that form it is a dichotomy: if ϑ̄ < 3 there
+  is a strict vector 3-colouring of full rank n, and in a paradox every one has rank at most (n − 7)/2. This is
+  equivalent to the problem and does not shorten it.
+* A stronger obstruction would need a lower bound on ρ, that is a theorem forcing ray labellings to exist. The only
+  place where the realization supplies candidates is the extremal case (the eight trine blocks). In dimension 19
+  the 30 events are not extremal and no trine normal form is forced.
+
+**Ray form of an extremal realization (15 December; `search/extremal_rays.py`, log `search/extremal_rays.log`).**
+Call an extremal realization *of ray type* if its trine components are √(12c_v)(P_v − 1/3) for rank-one projectors
+P_v on ℂ³, as in H33. Blow-ups and degenerate splits of H33 are of ray type too: twins share a ray, and a
+zero-probability event has no trine component. No
+(11,11,11) realization is known, so the test is whether one of ray type exists.
+
+* *Formulas (exact).* Let x_vw = tr(P_vP_w) and let τ_v = s_v/√c_v be the sector coordinates of event v (taken real).
+  Then c_v = 1/(9 + |τ_v|²), and
+
+  | pair v, w | x_vw |
+  |---|---|
+  | same context | 1/4 − τ_v·τ_w/12 |
+  | different contexts, adjacent | 0, with G_vw = √(c_vc_w)(3 + τ_v·τ_w) |
+  | different contexts, not adjacent | 1/2 + τ_v·τ_w/6 |
+
+  (across contexts k, l only the coordinates in Q_kl enter). So the graph and the sector coordinates fix every
+  overlap of the rays. Equivalently each context is a weighted projective 2-design of ℂ³ with weights c_v.
+  Check on H33: τ = 0 on the SIC context (x = 1/4); on the two 12-event contexts τ is one of four tetrahedron
+  vectors of length √3, one per parallel class, which gives the overlaps 0, 1/3 and 1 of the Hesse rays.
+* *Consequences for ray type (exact).* Fix an event w and another context k with n_k events.
+  1. The neighbours of w in context k lie in the plane r_w^⊥, and Σ κ_v P_v = (1/2)(1 − P_w) with
+     κ_v = c_v(3 + τ_v·τ_w). In H33 these are a tetrahedron, a trine or a basis on the Bloch sphere.
+  2. With Bloch vectors n_v, the vectors √(6c_v)·(n_v, τ_v/√6, 1/√2) are orthonormal. Their sector and constant
+     parts have a Gram matrix M ≤ 1 of rank at most n_k − 8 and trace |N| − 6m, where m is the mass of the
+     neighbourhood N, and M ≥ 3√c√cᵀ. Hence m ≤ 1/3 and |N| ≤ n_k − 8 + 6m ≤ n_k − 6. **In (11,11,11) every event has between 2 and 5
+     neighbours in each other context**, and 5 forces mass 1/3 and coplanar Bloch vectors. In H33 the bound is
+     attained from the 12-event contexts to the SIC context (3 = 9 − 8 + 2).
+  3. The neighbourhoods of w in the two other contexts lie in the same plane and are not adjacent to each other.
+     Their Bloch vectors satisfy n_v·n_u = τ_v·τ_u/3, a matrix of rank at most dim Q. In (11,11,11) it has rank one.
+* *Search (numerical).* The script minimises the violation of these equations from random starts. An accepted
+  solution has residual below 10⁻¹⁴, no triangle and all probabilities positive; "converged" means residual below
+  10⁻¹².
+
+  | sector dimensions | contexts | starts | converged to a solution | result |
+  |---|---|---|---|---|
+  | (0,0,3) | (9,12,12) | 30 | 18 | H33 each time (96 edges, 21 rays) |
+  | (0,1,3) | (10,12,13) | 7 | 5 | each has an event of probability below 10⁻⁴ (22–23 rays); none accepted |
+  | (1,1,1) | (11,11,11) | 89 | 0 | no start below residual 0.05 |
+
+  Starts that fail end at the same kind of point in all three rows (residual 0.01 to 0.08, almost no cross entry
+  near zero).
+  So the search converges on two shapes that have solutions, including one with a one-dimensional sector, and never
+  on (11,11,11), not even to a solution with zero-probability events. This is evidence, not a proof, that **no
+  (11,11,11) realization of ray type exists**. It adds to the unrestricted searches of §1.3 and uses the same
+  normal form with fewer unknowns.
+* *Limits.* (a) The ray hypothesis itself has no independent support: every known extremal realization comes from
+  H33. (b) The search assumes real sector coordinates, as in H33. (c) The positive blow-ups were not hit in 7 starts
+  of the (10,12,13) shape; the search prefers the larger family with a zero-probability event.
 
 Conclusion. The two minimum problems are not reducible to each other, and the numbers 30–33 and 25–31 measure different
 things. But the "3" is shared for a reason: ray labellings in dimension 3 are exactly the tight dual certificates of
@@ -2734,6 +2799,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `search/extremal_binary.py`, log `search/extremal_binary.log`: normal-form search with the binary edge condition
   (calibration on H33 and the d = 21 blow-ups; no (11,11,11) solution).
 * `search/extremal_binary_complex.py`, log `search/extremal_binary_complex.log`: the same search with unitary bases.
+* `search/extremal_rays.py`, log `search/extremal_rays.log`: extremal search with trine components that are rays of
+  ℂ³ (§4.8; calibration on the H33 shape, no (11,11,11) solution).
 * `search/extremal_pair.py`, log `search/extremal_pair.log`: Proposition 1.15 (a), (b), (d) on the (10,12,13) blow-up.
 * `H33/communication.md`, `H33/communication.py`: §2.2 (exact message costs, witness, 21-value protocol with exact
   allocations).
