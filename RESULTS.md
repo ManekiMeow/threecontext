@@ -34,10 +34,10 @@ were renumbered on 8 December 2026. Scripts, logs and briefings still use the ol
 | question | result |
 |---|---|
 | (1) smaller graph than Perkel (57 vertices) | **H33: 33 events, dimension 20** (exact; §1.1). Built from the affine plane AG(2,3): the 9 points form one context and two copies of the 12 lines the other two. Its realization is unique, so dimension 20 is forced, real or complex. It came from the equality case of Theorem 1.2, not from a search. Previous records: the 36-vertex tri-Cayley graph H36 (dimension 26) and Perkel (57 vertices, dimension 37); see §4. |
-| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 1.3). The projection bound **n ≤ 2d − 7** (Corollary 1.5) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 1.6). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 1.9; §1.3). In every d ≥ 21 it is attained by edge blow-ups of H33 (Proposition 1.10). Whether 30–32 events or dimension 19 are possible is open. |
+| (2) minimality | **n_min ∈ [30, 33] and d_min ∈ [19, 20]** (exact; §1.2). Every three-context GHZ graph has at least 30 events (Corollary 1.3). The projection bound **n ≤ 2d − 7** (Corollary 1.5) rules out dimension 18, and its equality case shows that **dimension 19 forces exactly 30 events in contexts (10,10,10)** (Theorem 1.6). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 1.9; §1.3). In every d ≥ 21 it is attained by edge blow-ups of H33 (Proposition 1.10). Whether 30–32 events or dimension 19 are possible is open. Two contexts at a time (§3.10): a pair of contexts occurs in some GHZ graph iff one semidefinite program on its events has value 3 (Proposition 3.52); pairs of 10 and 11 or 11 and 11 events do occur (Proposition 3.57), so a proof of n_min = 33 must use all three contexts. Any two contexts satisfy dim(S_k ∩ S_l) ≤ min(\|I_k\|, \|I_l\|) − 8, with a local trine normal form at equality (Theorem 3.53); consequently **(10,10,12) needs d ≥ 21** (Corollary 3.56). |
 | (3) applications | §2. H33 self-tests its realization (Theorem 2.1) with error O(√ε) and an explicit constant (Proposition 2.2). The three H33 measurements give an N-player parity game with quantum optimum (2 + √3)/4 and local optimum [1 + (2/3)^(N−1)]/2 (Theorem 2.3). Two H33 measurements implement the readouts for 2D hidden linear function circuits (Proposition 2.4). One copy admits exact one-way costs of 33 private-coin classical values, 21 public-coin classical values, and quantum dimension 20. The public-coin classical optimum for k copies is 21^k (Theorem 2.5). |
-| (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). |
-| (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. |
+| (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). A dimension-19 realization would have: no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). In all four partitions below 33 events, every pair involving a 10-event context meets only in ψ (Corollary 3.56). |
+| (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. The pair reduction gives certified GHZ graphs with contexts (11,11,14) (36 events), (11,11,16) and (10,11,29) (§3.10). |
 | (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 30 rays in the other bases, and the dimension must be at least 19 (Corollary 1.5; the GHZ bound can never give more than 20, the dimension of H33). In dimension 19 the graph would be 76-vertex and 30-regular, with 10 neighbours per other basis (Theorem 1.6, §5.9). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.3, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.6–5.7):**
 * e = 2 and e = 3 give no example for any p (Theorem 5.15, Corollary 5.17).
 * e = 4 gives exactly ten skeletons passing the conditions of §5.7 (Theorem 5.18; p = 97 to 457, 388 to 1828 rays).
@@ -107,8 +107,10 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
   case.
 * In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 1.9), for which a calibrated
   search found nothing.
-* The partitions (10,10,11), (10,10,12) and (10,11,11) need dimension ≥ 20. So 31 or 32 events would improve the
-  event record, not the dimension record.
+* The partitions (10,10,11), (10,10,12) and (10,11,11) need dimension ≥ 20, and (10,10,12) needs d ≥ 21
+  (Corollary 3.56). So 31 or 32 events would improve the event record, not the dimension record.
+* Pair level (§3.10): every partition below 33 contains a (10,10) or a (10,11) pair of contexts. (10,11) and (11,11) pairs
+  occur in GHZ graphs (Proposition 3.57); no (10,10) pair is known to (Conjecture 3.58 would give d_min = 20).
 
 ### 1.3 Extremal realizations: n = 2d − 7
 
@@ -483,6 +485,47 @@ Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
   campaigns scored more than 10⁶ labelled supports, best ϑ ≈ 2.92, and every reviewed leader is excluded
   individually. The same searches failed to rediscover H33 at its own sizes, so their silence at 30 events is weak
   evidence only.
+* **Pair level (§3.10).** By Corollary 3.56 every pair involving a 10-event context meets only in ψ, so the
+  equality normal form of Theorem 3.53 is unavailable there. A stability version of Lemma 3.54 (common-neighbourhood
+  masses 1/12 up to an error below 1/12) would exclude (10,10,12) and probably (10,11,11). Conjecture 3.58 (no two
+  contexts of 10 events) would give d_min = 20.
+
+### 3.10 Two contexts at a time
+
+Proofs: [13-pair-reduction](exclusions/13-pair-reduction.md). Code: `search/pair_reduction.py`,
+`search/pair_intersection.py`, `search/pair_examples/`.
+
+* **Proposition 3.52 (pair reduction).** For a bipartite graph Γ on two contexts A, B, let H_Γ add one vertex per
+  maximal independent set of Γ. A GHZ graph H with H[A ∪ B] = Γ exists iff θ(complement H_Γ) = 3. *Idea:* sending each
+  third-context event to a maximal independent set containing its neighbourhood is a homomorphism H → H_Γ, and θ of
+  the complement is monotone under homomorphisms. The value is an SDP on |A| + |B| + 1 points with one small block per
+  maximal independent set. Excluding a pair size therefore means a strict vector colouring with κ > 1/2 of every
+  bipartite Γ in which every maximal independent set has a common "anti-vector".
+* **Theorem 3.53 (pair-intersection bound).** For two contexts X, Y and the third context Z,
+  Σ_j κ_j(1 − κ_j)(1 − ⟨m_j|Π_Z|m_j⟩) + Σ_j κ_j(1 + κ_j)⟨p_j|Π_Z|p_j⟩ + 2 tr(Π_Z P_cap) = Σ_j κ_j(1 − κ_j) − 2 over the
+  principal-angle blocks of (S_X, S_Y). Hence there are ≥ 8 blocks and **dim(S_X ∩ S_Y) ≤ min(|X|, |Y|) − 8**. At
+  equality the pair is eight trines with κ = 1/2 and Z contains every m_j and is orthogonal to every p_j and to the cap.
+  Per event, 9c + (weight outside ψ ⊕ M) ≤ 1. *Idea:* tr(Z'(X'Y' + Y'X')) = −2 in the two-subspace decomposition.
+* **Lemma 3.54 (ten-event counting).** If a 10-event context A and another context W satisfy
+  Π_AΠ_WΠ_A = P + (Π_A − P − qq†)/4 with q ⊥ S_W, E g_a ⊥ S_W, and E g_a = 0 ⇒ ⟨q|g_a⟩ = 0, then W has ≥ 12 events,
+  with equality only in the AG(2,3) pattern. *Idea:* Theorem 1.8's counting: overlaps 3s_as_w, common-neighbourhood
+  mass 1/12, nine classes, 36 pairs covered three at a time.
+* **Theorem 3.55 (equality cases).** If |X| ≤ |Y| and dim(S_X ∩ S_Y) = |X| − 8, then |X| = 10 forces ≥ 12 events in
+  the third context, and a third context of 10 events forces |X| ≥ 12. *Idea:* the equality normal form gives (H).
+* **Corollary 3.56.** A 10-event context A and a context with at most 11 events force S_A ∩ S_C = Cψ for the third
+  context C, so d ≥ |C| + 9. **(10,10,12) needs d ≥ 21.** In (10,10,10) and (10,10,11) all pairwise span intersections
+  are Cψ; in (10,11,11) the 10-event context meets both others only in ψ and dim(S_B ∩ S_C) ≤ 2 (= 2 if d = 20).
+* **Proposition 3.57 (computer-assisted, exact certificates).** There are GHZ graphs with contexts (10,11,29),
+  (11,11,16) and (11,11,14) (50, 38 and 36 events; realizations of dimension 48, 36 and 34), built on pieces of PG(2,3).
+  So 10+11 and 11+11 pairs occur, and no pair-level argument can exclude (10,11,11) or (11,11,11).
+* **Census (numerical).** Among pieces of PG(2,3): no (10,10) piece extends (best value 2.99450, a triangle and its sides
+  removed); one (10,11) piece, five of seven (11,11), four of six (10,12) and all three (11,12) pieces extend; among the
+  nine (9,12) pieces only AG(2,3) extends, as Theorem 1.2 requires.
+* **Conjecture 3.58.** Any two contexts have at least 21 events together. This would give d_min = 20 and leave only
+  (10,11,11) below 33 events.
+* Routes that do not close on their own (details in the file): the trace of the third context restricted to S_A + S_B
+  (its minimum over compatible third contexts is 10.3 for the example pairs, which need 14–29 events), single-event
+  bounds c ≤ D(R), Lemma 1.4 for contractions, and the spectral moments of F.
 
 ---
 
@@ -2798,6 +2841,12 @@ more than one neighbourhood, since every single-ray condition found so far is sa
   degenerate extremal examples and the edge blow-ups (Proposition 1.10) in d = 21–23, the trine cocycle on H33.
 * `search/extremal_binary.py`, log `search/extremal_binary.log`: normal-form search with the binary edge condition
   (calibration on H33 and the d = 21 blow-ups; no (11,11,11) solution).
+* `search/pair_reduction.py`, `search/pair_reduction.log`: §3.10 (pair SDP of Proposition 3.52 with H33 validation,
+  the PG(2,3) census, greedy elimination of third-context events).
+* `search/pair_intersection.py`: §3.10 (Theorem 3.53, its slack identities and the hypothesis of Lemma 3.54 on H33,
+  its edge blow-ups and the certified examples).
+* `search/pair_examples/`: exact certificates of Proposition 3.57 (`ghz_10_11_29.json`, `ghz_11_11_16.json`,
+  `ghz_11_11_14.json`), the exact verifier `verify_cert.py` and the certificate builder `exactcert.py`.
 * `search/extremal_binary_complex.py`, log `search/extremal_binary_complex.log`: the same search with unitary bases.
 * `search/extremal_rays.py`, log `search/extremal_rays.log`: extremal search with trine components that are rays of
   ℂ³ (§4.8; calibration on the H33 shape, no (11,11,11) solution).

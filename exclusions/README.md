@@ -18,6 +18,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [10-linear-incidence](10-linear-incidence.md) | Balanced linear-incidence constructions on thirty events | Theorem 3.43 | RESULTS.md §3.7 |
 | [11-dimension-duality](11-dimension-duality.md) | Upper bounds on the dimension (vector colourings, inertia, strict complementarity) | Proposition 3.44, Corollary 3.45, Proposition 3.46, Lemma 3.47, Proposition 3.48, Lemma 3.49 | RESULTS.md §3.8 |
 | [12-search-campaigns](12-search-campaigns.md) | Bounded searches and checkpoint reviews (no global exclusions) | none (search logs; individual graphs are excluded by exact certificates) | RESULTS.md §3.9 |
+| [13-pair-reduction](13-pair-reduction.md) | Two contexts at a time: pair reduction, pair-intersection bound, ten-event counting, new GHZ graphs | Proposition 3.52, Theorem 3.53, Lemma 3.54, Theorem 3.55, Corollary 3.56, Proposition 3.57, Conjecture 3.58 | RESULTS.md §3.10 |
 
 ## Old section numbers
 
