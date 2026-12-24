@@ -10,3 +10,163 @@ DEADLINE: 19:01:07 UTC 2026-12-24 (70 minutes working time)
   identity as negativity of T + T^* on L, u_a = zeta_a^* Omega_L zeta_a, edge/row/column/reality/Gram identities);
   (2) RK2-HALF: kernel vectors of E in one context give principal cosines 1/2 in the pair of the other two
   (Lemma 3.74(b) applied to any context) -> SEV-HALF8 sub-cases in (10,10,x); (3) generic sub-case; (4) n_t in {5,6}.
+
+### entry 2 (18:01 UTC) RK2-ID: rank-two calculus with seven planes (PROVED; checks check_rk2.py, 40 synthetic models)
+Setting: positive realization, A a 10-event context, Y, Z the others (any sizes), r = rank E|S_A = 2, n_t = 7.
+U = ker E cap A' = U_0 (dim 7), T_k = span(u_k, p_{u_k}) the seven common trine planes (Lemma 3.74(c)),
+R = (C psi + T_1 + ... + T_7)^perp, L = A' - U.
+(a) R reduces Pi_A, Pi_Y, Pi_Z; L = S_A cap R; X_R := S_X cap R has dim |X| - 8 (X = Y, Z); on R: Pi_A = P_L,
+    Pi_X = P_{X_R}, E_R := E|_R = P_L + P_{Y_R} + P_{Z_R} - 3/2.
+(b) (Gram, no defect) Pi_A Pi_X Pi_A = P + P_U/4 + M_X, M_X := P_L Pi_X P_L (2x2 on L). [kappa_X = P_U(Pi_X - Pi_Xc)P_L = 0]
+(c) (triple) T := P_L Pi_Y Pi_Z P_L has tr T = -1/8 (real), and G := P_L E^2 P_L = P_L/4 + T + T^*, tr G = 1/4,
+    G > 0 on L (rank two). Hence T + T^* is NEGATIVE DEFINITE on L with eigenvalues in (-1/4, 0) summing to -1/4:
+    -||l||^2/4 < Re<Pi_Y l|Pi_Z l> < 0 for every nonzero l in L (Pi_Y L, Pi_Z L 'almost orthogonal', obtuse).
+(d) (frame) zeta_a := P_L g_a: sum_a zeta_a zeta_a^* = 1_L, sum_a s_a zeta_a = 0, E g_a = E_R zeta_a and
+    u_a = 1 - 9c_a = zeta_a^* Omega_L zeta_a, Omega_L := 4G = 1_L + 4(T + T^*) (trace 1, eigenvalues eps_1 + eps_2 = 1,
+    both > 0). Equivalently, with rho_a = zeta_a/s_a:  c_a = 1/(9 + rho_a^* Omega_L rho_a).  a rigid <=> zeta_a = 0.
+(e) (edge) phi_x := 2 P_L E g_x = 2 P_L E_R theta_x (theta_x := P_R g_x in X_R) for x in X; <g_a|g_x> = 3 s_a s_x
+    + <zeta_a|phi_x> on edges a ~ x.
+(f) (row) J_X := 2 P_L E Pi_X P_L, J_Y = M_Y + 2T^*, J_Z = M_Z + 2T, and 2 P_L E Pi_X g_a = J_X zeta_a; for a in A
+    3c_a(1 - 3 f_X(a)) = zeta_a^* J_X zeta_a - sum_{x in N_X(a)} |<phi_x|zeta_a>|^2.
+(g) (column) for x in X, N = N_A(x), Lambda_N = sum_{a in N} zeta_a zeta_a^*:
+    3c_x(1 - 3 f_A(x)) = 2 theta_x^* E_R P_L theta_x - phi_x^* Lambda_N phi_x.
+(h) (reality) zeta_a^* T zeta_a is real for every a in A; theta_y^* (P_{Z_R} P_L - P_L P_{Z_R}) theta_y = 0 for y in Y
+    (and Y <-> Z).
+(i) (Gram) a != a' with N_X(a) cap N_X(a') empty: (3/4) s_a s_a' + zeta_a^* (M_X - 1/4) zeta_a' = 0.
+    Also H_Y + H_Z = P_L E P_L (H_X := M_X - 1/4), and pairs uncovered in both Y and Z have
+    zeta_a^* E zeta_a' = -(3/2) s_a s_a'.
+(j) (no (T3)) the rank-two analogue of (T3), Pi_X (2E - 1) P_L = 0, is IMPOSSIBLE: for X = Y it reads
+    Pi_Y Pi_Z L = 0, which gives T = 0 against tr T = -1/8 (likewise X = Z). So Lemma 3.68's column-sign mechanism
+    has no rank-two analogue with seven planes.
+PROOFS.
+(a) Lemma 3.74(c): T_k pairwise orthogonal, reduce the three projectors; T_k perp psi (3.74(a)); Pi_X psi = psi. So
+ C psi + sum T_k and R reduce them. S_A = C psi + U + L; U subset sum T_k; L perp psi, U, and L perp p_{u_k} because
+ Pi_A p_{u_k} = 0 (u_k in U_0) means p_{u_k} perp S_A. So L subset R. S_A cap R^perp contains C psi + U (dim 8),
+ S_A cap R contains L (dim 2), and S_A = (S_A cap R) + (S_A cap R^perp) as R reduces Pi_A: equalities. Each T_k meets S_X
+ in a line, so S_X cap R^perp = C psi + 7 lines and dim X_R = |X| - 8. psi perp R gives E_R.
+(b) S_A = C psi + U + L. Pi_X psi = psi; for u in U, Pi_X u in sum T_k and <u'|Pi_X u> = <u'|u>/4 (Lemma 3.74(b));
+ for l in L, Pi_X l in R (R reduces Pi_X), orthogonal to psi and U. So no cross terms.
+(c) Lemma 3.74(d) with r = 2. tr(Pi_A Pi_Z Pi_Y) = 0 too, so tr T is real. For l in L: El = (Pi_Y + Pi_Z - 1/2)l
+ (Pi_A l = l, Pl = 0) and (Pi_Y + Pi_Z - 1/2)^2 = Pi_Y Pi_Z + Pi_Z Pi_Y + 1/4: G = P_L/4 + T + T^*. r = 2 means E is
+ injective on L, so G > 0, and tr G = 1/2 - 1/4. Eigenvalues of T + T^* = (eigenvalues of G) - 1/4 lie in (-1/4, 0).
+(d) (g_a) ONB of S_A with L subset S_A perp psi; E vanishes on psi and U; Lemma 1.1: u_a = 4||E g_a||^2 = 4 zeta_a^* G zeta_a.
+(e) edge formula (step 1 of Lemma 3.54): <g_a|g_x> = 3 s_a s_x + 2<E g_a|g_x> = 3 s_a s_x + 2<zeta_a|E g_x> and
+ E g_x = E_R theta_x (E = 0 on the trine planes and on psi; R reduces E).
+(f) For g in S_A, Pi_X g = s psi + Pi_X(U-part) + Pi_X zeta; E psi = 0, E Pi_X(U-part) in sum T_k perp L, so
+ 2 P_L E Pi_X g = 2 P_L E_R P_{X_R} zeta = J_X zeta. J_Y = 2 P_L(P_Y + P_Z - 1/2)P_Y P_L = M_Y + 2 P_L P_Z P_Y P_L.
+ Row: expanding psi in the X-basis, s_a = 3 s_a f + <zeta_a|S1>, S1 = sum_{x in N} s_x phi_x; expanding V eta
+ (V := 2 Pi_X E P_L, eta in L) in the X-basis: <eta|J_X zeta_a> = <V eta|g_a> = sum_{x in N} <eta|phi_x>(3 s_x s_a
+ + <phi_x|zeta_a>); take eta = zeta_a and insert the first identity.
+(g) expand psi and P_L g_x = sum_a zeta_a <g_a|g_x> in the A-basis: s_x = 3 s_x f + <phi_x|S2>, S2 = sum_N s_a zeta_a;
+ P_L g_x = 3 s_x S2 + Lambda_N phi_x; take <phi_x| . >: <phi_x|P_L g_x> = 3 s_x <phi_x|S2> + phi^* Lambda phi, and
+ <phi_x|P_L g_x> = 2<g_x|E P_L g_x> = 2 theta_x^* E_R P_L theta_x.
+(h) the left sides of (f), (g) and the Lambda/sum terms are real; zeta^* J_Y zeta real <=> zeta^* T^* zeta real.
+ For theta in Y_R: theta^*[E_R, P_L]theta = theta^*[P_Z, P_L]theta.
+(i) <g_a|Pi_X|g_a'> = sum over common X-neighbours = 0; by (b) it is s s' + (0 - s s' - zeta^* zeta')/4 + zeta^* M_X zeta'.
+ Sum of (b) for Y and Z gives the second claim (F = Pi_A + Pi_Y + Pi_Z, <g_a|F|g_a'> = 0 when uncovered in both).
+(j) P_Y(2E_R - 1)l = P_Y(2P_Y + 2P_Z - 2)l = 2 P_Y P_Z l for l in L.
+CHECKS (check_rk2.py): 40 synthetic models (general random tails solving the triple constraint by Newton: (n,k) =
+ dim R, dim C_R in {(4,2),(5,2),(6,2),(5,3),(6,3),(6,4),(7,4)}, real and complex; and the (B,C) pair of the rank-one
+ seven-plane model synth_bc.py, x = 10, 11, 12, real/complex, minimal/wide): rank 2, n_t = 7 in all; (a)-(c), (f) J-form,
+ per-vector forms of (d), (f), (h): all errors <= 1.6e-14; T + T^* negative definite with eigenvalues in (-1/4, 0) in
+ all 40. Event-level statements (rows, columns, Gram, reality for events) are re-writings of the verified general
+ edge/row identities (SEV-GD, Lemma 3.59) and have no event-level instance (no realization with r = 2, n_t = 7).
+
+### entry 3 (18:06 UTC) RK2-HALF (general) and RK2-RED (trichotomy in (10,10,x)) (PROVED; checks in check_rk2.py)
+RK2-HALF. In any realization (any sizes), let X be a context, Y, Z the others, K_X = ker E cap X' (X' = S_X - psi).
+For w in K_X put p_w = (Pi_Y - Pi_Z)w. Then N_w = span(w, p_w) is a plane reducing Pi_Y and Pi_Z, on which they are
+the rank-one projectors onto y_w = (w/2 + p_w)/||w||, z_w = (w/2 - p_w)/||w|| (<y_w|z_w> = -1/2, y_w + z_w = w/||w||);
+orthogonal w, w' give orthogonal planes. Hence 1/2 is a principal cosine of (Y', Z') of multiplicity >= dim K_X.
+N_w is a common trine plane iff Pi_X p_w = 0.
+Proof. Lemma 3.74(b) uses only Ew = 0, w in X', so it holds for any context X: Pi_Y w = w/4 + p_w/2,
+Pi_Y p_w = (3/8)w + (3/4)p_w, ||p_w||^2 = (3/4)||w||^2, p_w perp psi, and the Z-formulas with -p_w. In the orthonormal
+basis (w, (2/sqrt3)p_w)/||w|| of N_w, Pi_Y = [[1/4, sqrt3/4],[sqrt3/4, 3/4]] = projector onto (1/2, sqrt3/2), Pi_Z the
+projector onto (1/2, -sqrt3/2). For orthonormal w, w' in K_X: <w|p_w'> = 0 (eigenvalues -1/2 and 1/2 of Pi_Y + Pi_Z - 1),
+<p_w|p_w'> = (3/4)<w|w'> = 0. So the y_{w_i} (resp. z_{w_i}) over an ONB of K_X are orthonormal vectors of Y' (Z') with
+Pi_Y Pi_Z y = Pi_Y(-z/2) = y/4: eigenvalue 1/4 of the compression of Pi_Z to Y' with multiplicity >= dim K_X.
+The last sentence: if Pi_X p_w = 0, the plane reduces Pi_X too (Pi_X w = w), and the three act as projectors onto lines
+at 60 degrees (Lemma 3.74(a)); conversely a common trine plane is killed by Pi_X off its X-line.
+Check: check_rk2.py prints dim(ker E cap X') and the multiplicity of 1/2 for all three pairs of all 40 models:
+mult >= dim K in all cases (bc models: dim K_Y = 8 for the rank-one context, mult(A',Z') = 8 = SEV-BC1).
+
+RK2-RED (trichotomy). Positive realization of (10,10,x), x in {10,11,12}; A a 10-event context with r_A = 2, n_t(A) = 7;
+B the other 10-event context, C the third (|C| = x); notation of entry 2, B_R = S_B cap R (dim 2), C_R (dim x - 8).
+(1) T_1..T_7 are common trine planes of B and of C; E = 0 on their B- and C-lines, so r_B <= 2, r_C <= x - 8,
+    dim(ker E cap B_R) = 2 - r_B, dim(ker E cap C_R) = x - 8 - r_C, and 7 <= n_t(B) <= 9 - r_B.
+(2) If r_B = 1: B is a rank-one 10-context with exactly seven planes (Theorem 3.76(a)) - the rank-one seven-plane case
+    of Proposition 3.78 with B in the role of A (and 3.78(f) is consistent: A then has rank two and seven planes).
+(3) If ker E cap C_R != 0: C has a near-trine plane N_w subset R (w in ker E cap C_R) that reduces Pi_A, Pi_B but NOT
+    Pi_C; 1/2 is a principal cosine of (A', B') of multiplicity >= 8, so SEV-HALF8 applies to (A,B) and to (B,A):
+    D_B^A and D_A^B are disconnected, (T2) of Lemma 3.68 holds for (A,B) and (B,A) with one line each, and some A-B
+    degree is >= 4. For x = 10 this case is exactly r_C = 1: C is rank one with seven planes (Prop. 3.78 for C).
+(4) Otherwise ('generic'): r_B = 2 and E is injective on C_R (r_C = x - 8); B is again rank two with n_t(B) = 7, and
+    for x = 10 all three contexts are rank two with the same seven planes and E injective on each 2-dim tail.
+Proof. (1) The T_k reduce all projectors and carry trines; Lemma 3.74(a): E = 0 on T_k. S_B = C psi + (7 lines) + B_R with
+ B_R = S_B cap R of dim 10 - 8 (entry 2(a) for B), and E reduces along R, so E|S_B has rank = rank of E on B_R; same
+ for C. Lemma 3.74(c) for B: every common trine plane meets S_B in a line of U_0(B), orthogonal planes in orthogonal
+ lines, so n_t(B) >= 7, and n_t(B) <= 9 - r_B. r_B >= 1 since tr Omega_B = 1 (Lemma 3.59).
+ (2) Theorem 3.76(a): a rank-one 10-context of (10,10,x) has exactly seven planes.
+ (3) ker E cap C' contains the seven trine C-lines and ker E cap C_R (orthogonal, as C_R subset R), so dim K_C >= 8 and
+ RK2-HALF gives multiplicity >= 8 = |A| - 2 for (A', B') (same principal cosines for (B', A')). S_A cap S_B = C psi
+ (Cor 3.56(3) for x = 10, 11; Cor 3.66(d) for x = 12). SEV-HALF8 (verified round 5) gives the claims. N_w does not reduce
+ Pi_C: otherwise it is a common trine plane (RK2-HALF, last sentence) meeting S_A in a line of N_w cap S_A subset
+ R cap S_A = L, while every common trine plane meets S_A in a line of U_0 subset U perp L (Lemma 3.74(c)).
+ For x = 10: r_C <= 2 - 1 = 1 and r_C >= 1 (tr Omega_C = 1).
+ (4) is the complement of (2) and (3); n_t(B) = 7 from (1) with r_B = 2; for x = 10, r_C = 2 and n_t(C) = 7 likewise.
+CONSEQUENCE. In (10,10,10): a 10-context with r = 2 and seven planes exists iff either the rank-one seven-plane case
+ occurs (for B or C) or all three contexts are rank two with the same seven common trine planes and E injective on
+ each tail. Excluding r = 2, n_t = 7 in (10,10,x) is therefore EQUIVALENT to excluding the rank-one seven-plane case
+ together with the generic case (4) [for x = 11, 12 plus case (3) with r_C >= 1 and a near-trine plane of C].
+
+### entry 4 (18:10 UTC) MB (matching bound) and LC (light cone): a substitute for GP8 in two dimensions (PROVED)
+Setting: any positive realization, A a context with |A| = 10, X another context (any size). Put
+Y_X := Pi_A Pi_X Pi_A - Pi_A/4 - (3/4)P (Hermitian, supported on A', eigenvalues kappa_j^2 - 1/4 over the nine principal
+cosines of (A', X'); kappa = 0 for an A-sector direction). For a != a': <g_a|Y_X|g_a'> = <g_a|Pi_X|g_a'> - (3/4)s_a s_a',
+which is -(3/4) s_a s_a' on every D_X-edge (no common X-neighbour). Let delta_a = 1/9 - c_a (sum_A delta = 1/9).
+(MB) If D_X contains a matching M with m edges, then
+     sum_j |kappa_j^2 - 1/4| = tr|Y_X| >= (3/2) sum_{aa' in M} sqrt(c_a c_a') >= (3/2)(m/9 - delta(V(M))) >= (m - 1)/6.
+     More generally tr|Y_X| >= (3/2) sum_e w_e sqrt(c_a c_a') for every fractional matching w of D_X.
+     Proof. k_a := <g_a||Y_X||g_a> >= 0 and sum_a k_a = tr(Pi_A |Y_X|) = tr|Y_X| (Y_X psi = 0, Y_X supported in S_A).
+     Writing Y_X = |Y|^{1/2} S |Y|^{1/2} with S = sign(Y_X) (||S|| <= 1, commuting), Cauchy-Schwarz gives
+     (3/4)s_a s_a' = |<g_a|Y_X|g_a'>| <= sqrt(k_a k_a') <= (k_a + k_a')/2 on D_X-edges. Sum over M (disjoint edges):
+     tr|Y_X| >= sum_M (k_a + k_a') >= (3/2) sum_M sqrt(c_a c_a'). sqrt(c c') >= min(c, c') = 1/9 - max(delta, delta')
+     >= 1/9 - delta_a - delta_a'; sum over M and use delta(V(M)) <= 1/9.
+     In the rank-two seven-plane case only the two tail cosines contribute: tr|Y_X| = |kappa_8^2 - 1/4| + |kappa_9^2 - 1/4|.
+(MB-) If all nine principal cosines of (A', X') are < 1/2 (in the seven-plane rank-two case: both tail cosines < 1/2,
+     i.e. H_X = M_X - 1/4 < 0), then tr|Y_X| = sum_j (1/4 - kappa_j^2) < 1/2 [two terms: < 1/2], so D_X has NO MATCHING
+     OF SIZE 4 (m - 1)/6 < 1/2.  [In rank one (GP8): nu < 1/4 => D_X has no edge at all if connected... GP8 is stronger
+     there; MB is the two-dimensional replacement.]
+(LC) (light cone) If all principal cosines of (A', X') are < 1/2, the form Q = <.|Y_X + (3/4)... wait: the form
+     Q(g, g') := <g|Pi_A Pi_X Pi_A - Pi_A/4|g'> on S_A has signature (1, 9) on C psi + A' (+3/4 on psi, kappa_j^2 - 1/4 < 0
+     on A'), Lorentzian. Q(g_a, g_a') = 0 on D_X-edges and Q(g_a, g_a) = ||Pi_X g_a||^2 - 1/4. Two timelike vectors are
+     never Q-orthogonal (reverse Cauchy-Schwarz), so the set T_X = {a : ||Pi_X g_a||^2 > 1/4} is INDEPENDENT in D_X
+     (every two events of T_X have a common X-neighbour), and an event with ||Pi_X g_a||^2 = 1/4 (null) is D_X-adjacent
+     only to spacelike events or to null events with g_a, g_a' proportional modulo ker Q.
+     Proof: for timelike e (Q(e) > 0) the Q-orthogonal complement of e is Q-negative definite (signature (1, n)), so
+     Q(e, e') = 0 with e' != 0 forces Q(e') < 0 unless e' in ker Q... [Y_X + (3/4)P has kernel only where kappa_j = 1/2,
+     and there Q vanishes identically; decompose e' = e'_0 + e'_1 with e'_0 in that kernel.]
+
+### entry 5 (18:16 UTC) RK2-DEG: degrees <= 3 force tr|Y_X| >= 1/2 (PROVED, general; any rank)
+THEOREM RK2-DEG. Positive realization of an open partition, A a 10-event context, X another context (any size).
+If |N_X(a)| <= 3 for all a in A and |N_A(x)| <= 3 for all x in X, then D_X (on A: a ~ a' iff N_X(a), N_X(a') disjoint)
+has a matching of size >= 4, and therefore (MB)
+    tr|Y_X| = sum_{j=1}^9 |kappa_j^2 - 1/4| >= 1/2      (kappa_j the principal cosines of (A', X')).
+[A perfect matching would give >= 2/3.] In the rank-two (or rank-one) seven-plane case only the two tail cosines
+contribute: |kappa_8^2 - 1/4| + |kappa_9^2 - 1/4| >= 1/2. Contrapositive: if tr|Y_X| < 1/2 (e.g. both tail cosines
+< 1/2, or both in (1/2, 1) with kappa_8^2 + kappa_9^2 < 1, or one-line pairs with nu < 3/4), some A-X degree is >= 4.
+Proof. (1) min degree of D_X >= 3: a shares an X-neighbour with at most sum_{x in N_X(a)} (|N_A(x)| - 1) <= 6 others.
+ (2) If D_X had no matching of size 4: Tutte-Berge gives S subset A with o(D_X - S) >= |S| + 4 (o = number of odd
+ components). A vertex in a component K of D_X - S has degree <= |K| - 1 + |S|, so |K| >= 4 - |S|. |S| = 0: >= 4 odd
+ components of size >= 5 (20 > 10); |S| = 1: >= 5 of size >= 3 (15 > 9); |S| = 2: >= 6 of odd size >= 3 (18 > 8);
+ |S| >= 4: |S| + 4 <= 10 - |S| fails. So |S| = 3, D_X - S is 7 isolated vertices, each D_X-adjacent to all of S.
+ (3) Then no x in X is adjacent to both an event of S and an event of A - S (such pairs are D_X-edges: disjoint
+ X-neighbourhoods). Every x has an A-neighbour (s_x = sum_a <g_x|g_a> s_a > 0). So the A-X support splits into the
+ two non-empty parts S + N_X(S) and (A - S) + N_X(A - S) with no edges between them: disconnected, against
+ Proposition 3.82(a) (S_A cap S_X = C psi by Corollary 3.62, so the support is connected). Hence a 4-matching exists.
+ (4) MB with m = 4: tr|Y_X| >= (3/2)(4/9 - 1/9) = 1/2.
+REMARKS. (i) For one-line pairs (SEV-HALF8: eight cosines 1/2 and kappa_9^2 = nu) RK2-DEG gives degree >= 4 unless
+ nu >= 3/4; GP8 gives it for all nu (stronger there). (ii) RK2-DEG is a genuinely two-dimensional replacement of GP8: it
+ needs no one-line structure, only the D_X-edge identity <g_a|Y_X|g_a'> = -(3/4)s_a s_a', Cauchy-Schwarz with |Y_X|,
+ the deficit budget sum_A delta = 1/9, Tutte-Berge and the connectivity of the support. (iii) Checks: check_mb.py
+ (18 (A,X) cases of the test realizations: D-edge identity 1.6e-15, sum_a k_a = tr|Y| 1.1e-15, Cauchy-Schwarz,
+ MB inequality with the maximum matching of D_X: all hold; mostly vacuous, D_X has <= 3 edges there).

@@ -8,16 +8,16 @@ update Section 7 intro and 'Open questions', header 'Statements' line, computati
 exclusions/README.md row 13, RESULTS.md rows (2),(4), section 3.10, 'Open' bullet, Files section.
 
 ## Progress
-- 17:58 Read CONTEXT2-6, exclusions/13 in full (Sections 1-9), exclusions/README.md, RESULTS.md §3.10, rows (2),(4), Files.
+- (approx.) Read CONTEXT2-6, exclusions/13 in full (Sections 1-9), exclusions/README.md, RESULTS.md §3.10, rows (2),(4), Files.
   Read round5_results.json attack:seven and verify:seven. Next: seven/NOTES.md, verify-seven/VERDICTS.md, then the
   eightplanes and aligned2 material, then Task 0 (proofreading Section 7 against round-4 sources).
-- 18:08 Read all round-5 sources: round5_results.json (attack:seven/eightplanes/aligned2 and verify:*), seven/NOTES.md,
+- (approx.) Read all round-5 sources: round5_results.json (attack:seven/eightplanes/aligned2 and verify:*), seven/NOTES.md,
   eightplanes/NOTES.md, aligned2/NOTES.md, verify-*/VERDICTS.md. All round-5 claims verified except: SEV-BC1 fixable gap
   (scope x in {10,11,12}; nu_BC in (0,1) from (S2)); EP-COLROW fixable gap (drop the clause 'sign step cannot hold';
   column sign undecided); EP-PHASE(c) notation (t = R-component P_R g); EP-DEGPHI add psi(9) = 120, n_y <= 9;
   EP-TAIL frame-form wording; AL2-ZB precision; AL2-1111-CLASS notation T_z = |tau_z|^2; EP-8 conjecture (open question only);
   SEV-ROW remark replaced. Next: Task 0 proofreading.
-- 18:17 TASK 0 (proofreading Section 7, 3.73-3.83, against round4_results.json statements and corrected statements,
+- 18:01 (date -u; the two earlier time stamps were estimates, replaced by 'approx.') TASK 0 (proofreading Section 7, 3.73-3.83, against round4_results.json statements and corrected statements,
   verify-*/VERDICTS.md, verify-twoten/claims.json). Checked: SECTOR (S1)-(S3) incl. the t_i formula; BLOCK-L1; R3-F6,
   TRINE, RK1-TRIPLE; RK1-ID (a)-(f) (row and column formulas re-derived: the written forms lam-bar<kappa|g_a> and
   phi-bar<v1|g_x> are the conjugates of the source forms, equal since real); RK1-CHAR corrected (block
