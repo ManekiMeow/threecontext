@@ -181,3 +181,65 @@ NEXT IDEAS: (1) seven planes in d = 19 (10,10,10): 4-dim tail, few parameters, G
  (3) generic eight-plane (10,11,11): combine the sector bounds |<yhat2|g_z>|^2 <= 1 - 9c_z, |<zhat2|g_y>|^2 <= 1 - 9c_y
  (twoten S2; yhat2, zhat2 are the sectors), the real tails, and 9c_y = 1 - |a_y|^2 - |b_y|^2 - 8 sqrt(nu_Y nu_Z) tau_Y t_y
  with a degree argument using |Y| = |Z| = 11.
+
+## entry 6 (11:35 UTC) (10,10,x), seven planes: the other 10-context B (PROVED; exact algebra, rank-one input only)
+Notation of (S6) (alpha, beta > 0 real, b_N = y_N, b' ; e_C := (P_C' - 1/2) b', ||e_C|| = 1/2).  For b in B write
+x_b = <b_N|g_b>, y_b = <b'|g_b>.  Put gamma := nu_B / beta = beta + 3 alpha^2/(4 beta).
+(S7) v2^B = sqrt3 alpha b_N + (beta - 3alpha^2/(4beta)) b'; E g_b = rho_b l + y_b e_C with rho_b = <v1|g_b> =
+     (sqrt3/2) alpha x_b + beta y_b; <l|e_C> = -(3/8)alpha^2/beta - beta/2 = -gamma/2; phi_b = <v2|g_b> = 2 rho_b - gamma y_b.
+(S8) PER-EVENT IDENTITY:  1 - 9 c_b = |phi_b|^2 + (1 - gamma^2) |y_b|^2   for every b in B.
+     Proof: Lemma 1.1, 4||E g_b||^2 = 4|rho|^2 + |y|^2 - 4 gamma Re(conj(rho) y) = |2rho - gamma y|^2 + (1 - gamma^2)|y|^2.
+(S9) gamma <= 1, i.e. nu_B <= beta = ||P_B' l_perp||  (stronger than sigma_AB >= 0 <=> beta >= nu_B^2).
+     Proof: ||v2||^2 = 3alpha^2 + (beta - 3alpha^2/(4beta))^2 = gamma^2 identically, and ||v2|| = 2||Pi_B h|| <= 2||h|| = 1.
+     (Summing (S8) over B is then the identity 1 = gamma^2 + 1 - gamma^2.)  Hence 1 - 9c_b >= |phi_b|^2 for all b.
+(S10) column for B:  3c_b(1 - 3 f_A(b)) = |phi_b|^2 (1/2 - U_b) + (gamma/2) phi_b conj(y_b),  U_b = sum_{N_A(b)} u_a,
+     and phi_b conj(y_b) is real (equivalently x_b conj(y_b) real: the B-tails are real up to phase).
+     Proof: col_X of (R5) with <v2|g_b><g_b|v1> = phi_b conj(rho_b), rho = (phi + gamma y)/2; reality from (R6).
+     [No sign: Lemma T's step "f_A(x) <= 1/3" would need |phi_b|^2(1/2 - U_b) + (gamma/2) phi_b conj(y_b) >= 0.]
+
+## entry 7 (11:40 UTC) GP8: LEMMA T WITHOUT (T3) -- the Gram-phase step alone (PROVED; check_gp8.py)
+GP8.  Let A be a 10-event context with (T1) E g = <l|g> h on S_A and (T2) Pi_A Pi_X Pi_A = P + (Pi_A - P - ll^*)/4 + nu ll^*
+for another context X (by (R3) this is exactly kappa_X = 0, i.e. eight common trine planes when Omega has rank one), all
+events positive, X of ANY size.  Let D_X be the graph on A with a ~ a' iff N_X(a) cap N_X(a') is empty.  If D_X is
+connected then nu = 1 (l in S_A cap S_X).
+Proof.  For a != a' the (a,a') entry of (T2) is <g_a|Pi_X|g_a'> = (3/4) s_a s_a' + (nu - 1/4) conj(lam_a) lam_a', and the
+left side is a sum over common X-neighbours, so on a D_X-edge conj(r_a) r_a' = -K, r = lam/s, K = 3/(4nu - 1)
+(nu = 1/4 would give 0 = (3/4) s_a s_a' on an edge: so D_X has no edge).  On a connected D_X with >= 2 vertices every
+r_a != 0.  If nu < 1/4 (K < 0) all r_a are positive multiples of one unit eta, and sum c_a r_a = sum s_a lam_a = <l|psi> = 0
+is impossible.  If nu > 1/4, r_a' is a negative multiple of r_a on every edge: D_X is bipartite, |r| = R on one side,
+S on the other (R S = K, connectedness), r = R eta resp. -S eta; sum c r = 0 gives R c_1 = S c_2 and
+1 = sum c |r|^2 = R(R c_1) + S(S c_2) = RS(c_1 + c_2) = RS, so K = 1, nu = 1.  QED
+[This is the last step of Lemma T; (T3) and |X| <= 11 enter Lemma T only through the degree bounds that make D_X connected.]
+COROLLARY.  In the eight-plane case (any open partition), D_Y and D_Z are both disconnected (nu_X < 1 by Cor 3.56/3.62).
+So the open eight-plane generic (10,11,11) case is: D_Y, D_Z disconnected, i.e. there are proper subsets S_Y, S_Z of A
+such that every pair in S_Y x (A - S_Y) has a common Y-neighbour (likewise for Z).
+Check (check_gp8.py): in all 14 (context, X) cases with rank-one Omega among the test realizations D_X has NO edge at all
+(every pair of A-events has a common X-neighbour, as in AG(2,3)); so GP8's hypothesis never holds there, consistently
+(nu = 0 for the 12-contexts, where connectedness would contradict GP8).  The matrix identity (T2) itself: check_rank1.py.
+
+# FINAL REPORT (supersedes the draft above; 11:45 UTC)
+SUMMARY.  Target (exclude rank-one Omega on a 10-event context of an open partition) NOT reached; sharpest results:
+ * RK1-8 + R3-NT: eight common trine planes are impossible in (10,10,10), (10,10,11), (10,10,12) (any d), so there a
+   rank-one 10-context has EXACTLY seven planes; in (10,11,11) eight planes force the generic tail
+   (Pi_Y Pi_Z l != 0 != Pi_Z Pi_Y l, Y_R = span(Pi_Y l, Pi_Y Pi_Z l), Z_R = span(Pi_Z l, Pi_Z Pi_Y l), d in {20,21,22},
+   real tails), and by GP8 both D_Y and D_Z disconnected.  (Note: eight common trine planes automatically give rank one.)
+ * GP8: Lemma T's Gram-phase step needs only (T1), (T2) and connectivity of D_X (no (T3), no size bound).
+ * Exact rank-one calculus for every number of planes (RK1-ID): triple identity, kappa-corrected Gram matrix and
+   row/column formulas, reality constraints, nu_Y + nu_Z <= 1; plane count n_t in {7,8} with a spectral criterion.
+ * Seven planes (RK1-7): explicit normal form of the two-block tail; Lemma T never applies; in (10,10,x) the other
+   10-context has rank exactly two with seven planes, alpha^2 <= 1/3, nu_B <= beta, and its events satisfy
+   1 - 9c_b = |phi_b|^2 + (1 - gamma^2)|<b'|g_b>|^2.  The seven-plane case is closed under splits / Y-Z blow-ups, so it
+   contains the images of rank-one 10-contexts of d = 19 (10,10,10) (4-dim tail there).
+ OPEN: (10,11,11) eight-plane generic tail; seven planes in all four partitions; rank 2 (only n_t in {5,6,7} and the
+ general triple identity).
+CLAIM IDS: R3-F6, R3-TRINE, RK1-TRIPLE, RK1-ID, RK1-CHAR, R3-NT, RK1-8, GP8, RK1-7, RK1-SPLIT (PROVED), RK1-CONJ (CONJECTURE).
+FILES: NOTES.md, check_rank1.py, check_gp8.py, synth7.py (this folder).
+
+## entry 8 (11:42 UTC) generic eight-plane (10,11,11): reduced column formula (PROVED, small) and stop
+With the phases of RK1-8(d),(e) (g_y tail = e^{i theta_y}(A_y yhat1 + B_y yhat2), A_y, B_y real), Phi_y := e^{-i theta_y} phi_y
+= sqrt(nu_Y) A_y + 2 sqrt(nu_Z) tau_Y B_y:
+  column:  3 c_y (1 - 3 f_A(y)) = Phi_y (sqrt(nu_Y) A_y - U_y Phi_y),
+  Lemma 1.1:  1 - 9c_y = (1 - 4 nu_Y) A_y^2 + B_y^2 + 4 sqrt(nu_Y) A_y Phi_y,
+  C^2 positivity (Lambda_N >= 0, Lambda_A - Lambda_N >= 0):  (sqrt(nu_Y) A_y - U_y Phi_y)^2 <= 9 c_y min(f U, (1-f)(1-U)).
+Lemma T's case is Phi = sqrt(nu_Y) A (tau_Y = 0), where the column is Phi^2(1 - U) >= 0.  No sign in general: the degree
+bound |N_A(y)| <= 3 (which GP8 needs to make D_Y connected) is the missing input.  Deadline approaching: stop here.

@@ -216,3 +216,42 @@ Wording note on UPWARD / entry 2(ii): "the bounds d >= |C| + 9 are attained exac
 (every (10,10,11) in d = 20 is a split) is neither claimed in claims.json nor proved (entry 6 F4/D12 only says that the
 case S_C cap J != 0 contains the splits).
 
+## Addendum 2 (11:35): sharper scope of NOGO
+<g|T|g> = 2c_g + <g|X'Y' + Y'X'|g> contains the probability; per event, with kappa(1-kappa) <= 1/4, the identity gives
+Thm 3.53(d)'s 9c_g + r_g <= 1, a per-event inequality on (c_g, overlaps) that the trace identity alone does not give.
+This does not contradict NOGO's precise content (a Fillmore basis of S_C satisfies all per-event identities, hence
+these inequalities, automatically), but it shows that "impose nothing beyond tr(Pi_C T) = 0" is true for the question
+"which subspaces S_C admit such a basis", not for "which probability/overlap data are allowed".  Verdict unchanged
+(correct in the precise reading); the sentence "any 9 x |C| overlap or majorization argument is vacuous by itself" is
+a heuristic, not a theorem.
+D3 (dead-end list) spot-checked: tr(Pi_A E^2) = |A|/4 + 2 Re tr(Pi_A Pi_B Pi_C) - 9/4 for any three projectors with psi
+in all spans, so Lemma 1.1 summed over a context <=> Re tr(Pi_A Pi_B Pi_C) = 0 (the trace condition): correct.
+
+# SUMMARY TABLE (written 11:35 UTC, before the 12:40 deadline; all twelve claims refereed)
+
+| claim | verdict | notes |
+|---|---|---|
+| SPLIT | correct | re-derived; 21 realizations x 3 contexts, complex a, b, errors <= 7e-15 |
+| UPWARD | correct | (c) conditional on a d = 19 realization; "attained exactly" = with equality |
+| MERGEQ | correct | Prop 3.13's contraction valid for any realization; multi-class contraction justified; merges tested |
+| SECTOR | correct | S1-S3 re-derived incl. phase-invariant t; S3 formula <= 1.3e-13; budgets and t_i <= 1/8 hold |
+| TRINE | correct | 2-line identity; tested on all kappa = 1/2 eigenspaces (<= 2e-15) |
+| NT | correct | all 6 steps re-derived; random abstract models (9.7e-15) and one-line-tail identities (1e-14); holds even with probability-0 C-events |
+| SC | correct | Ky Fan + NT; t = 0 rotation in the isoclinic case justified; (10,10,12) extensions correct |
+| CONN | fixable-gap | literal "any realization" false with probability-0 events (rlz degenerate: 2 components, k = 1); add "positive-event"; consequence unaffected |
+| HALL | correct | slip: c(S) > (|S|-|X|+9)/9 fails for S = X (trivial case); Koenig bound tested |
+| DEG1 | correct | identity <= 3e-15; bound not instantiated (no degree-one neighbourhoods) |
+| PARSEVAL | correct | all items re-derived; frame facts tested on the four J subset S_Z cases |
+| NOGO | correct | precise reading: existence of a zero-diagonal basis of S_C (Fillmore/Schur-Horn); not a statement about prescribed probabilities |
+
+Corrected statement for CONN: "In any realization, a pair support (X,Y) has at most dim(S_X cap S_Y) components carrying
+positive probability, and every isolated vertex has probability 0. Hence, in a positive-event realization of an open
+partition, every pair support involving a 10-event context is connected, in every dimension."
+Referee scripts (this folder): ref_checks.py (split sector trine kyfan conn hall deg1 parseval merge nogo),
+ref_tail.py, ref_nt_model.py, ref_fk.py; each runs in < 10 s with OMP_NUM_THREADS=1.
+
+## Addendum 3 (11:37): NT step 5 stress test
+Simpler form of the argument: every a in A shares a B-neighbour with at most 3 x 2 = 6 others, so D_B has minimum degree
+>= 3, components have >= 4 vertices, and the cross-pair count |S|(10-|S|) <= 20 excludes |S| in {4,5}.  Random test
+(scratchpad db_conn.py): 200000 random 10+10 bipartite graphs with all degrees <= 3: D_B always connected.
+Referee finished 11:37 UTC; verdicts final (table above).

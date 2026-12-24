@@ -132,3 +132,108 @@ C = sum_j kappa_j u_j u_j^*, K = P - C, C' = sum_j (1-kappa_j)/(2 kappa_j) u_j u
        equations (10) and the orthonormality of zeta_z = M_Z^{-1/2} eta_z (45) are 55 real conditions on the data
        (U_A, kappa) (45 + 8 real parameters, real case); the Y-side gives >= 55 more.  The aligned system is therefore
        heavily overdetermined for |Y|, |Z| <= 12 -- but dependent equations occur (as in H33), so this is guidance only.
+
+* [entry 3, addendum] Y-Z cross-degrees >= 2 as well (PROVED, any |Y|, |Z|, d).  If N_Y(z) = {y} then
+  Pi_Y g_z = <g_y|g_z> g_y and <psi|.> gives <g_y|g_z> = s_z/s_y, so g_y = (s_y/s_z) Pi_Y g_z; Pi_Y m_j = -lambda_j v_j
+  gives b_j = -(s_y/s_z) lambda_j c_j (the sector part of g_y is (s_y/s_z) P_Ysec q_z, irrelevant for (L)); (L) for y and
+  for z give sum_j kappa_j(1-kappa_j)(1-lambda_j^2)|c_j|^2 = 0, so all c_j = 0 and 2c_z = 0: impossible.  Symmetrically
+  N_Z(y) = {z} gives sum_j kappa_j(1-kappa_j)(1-lambda_j^2)|b_j|^2 = 0.  So all six cross-degrees are >= 2.
+  Remark: Theorem 3.53(d) for the pair (Y,Z) applied to an A-event is the identity X_aa + conj = 0, i.e. again (L):
+  all per-event identities collapse to (L); the content is in the zero patterns.
+
+* [entry 8] Isoclinic side remark (PROVED, not needed elsewhere): in the isoclinic aligned case (kappa = 2/3, c = 1/10,
+  Z-neighbourhoods N with eta_z proportional to s_N, f_N = 2/5) the orthonormality of zeta_z = M_Z^{-1/2} eta_z for two
+  Z-events with distinct neighbourhoods N, N' reads f f' + (2/(1-kappa))(<s_N|s_N'> - f f') = 0, i.e.
+  |N cap N'|/10 = f f' (1+kappa)/2 = 2/15, |N cap N'| = 4/3: not an integer.  So the isoclinic aligned case with |Z| = 10
+  dies at once by integrality (independently of the |Y| >= 45 argument of frame entry 4).
+
+* [entry 9] SELF-CONTAINED FORM OF THE A-Z PAIR FOR |Z| = 10 (PROVED identity; guidance for future work).
+  With H := sqrt(2) G_AZ (10 x 10), the triangle-free conditions through Y are equivalent to
+     H = B_Z o (H H^* H)      (H and H H^* H agree on the support of H),
+  H has singular values sqrt2 (vectors s_A, s_Z, positive) and sqrt(1-kappa_j) (j = 1..9), and (L) for A and Z as well
+  as sigma_AY = 0 follow from it (diagonal of K M_Z = X and Frobenius product).  In the isoclinic case H = B/(2 sqrt2)
+  with B 4-regular and B B^T = (8/3) I + (4/3) J: non-integral, as in entry 8.  General G: open.
+
+## FINAL REPORT (11:41 UTC)
+Proved (all in any dimension, A a 10-event context, (A,Y) nine blocks with sigma_AY = 0, Z third):
+ 1. SPLIT preserves alignment (Y- or Z-splits); maximal cases (|Y|,|Z|) = (10,12), (12,10), (11,11).       [entry 1]
+ 2. R3-AL: aligned calculus re-derived: coordinates, (L) 2c_x = sum kappa_j(1-kappa_j)|x_j|^2 for every event,
+    M_Z = (I+K)/2, M_Y = K^2, X = P - Q = M_Z + M_Y/2 - I/2, level sets (N_Z), (N_Y).                      [entry 2]
+ 3. All six cross-degrees >= 2.                                                                             [entry 3]
+ 4. General 3-path formula (any realization): X_ab = sum over z in N_Z(b)\N_Z(a) = sum over y in N_Y(a)\N_Y(b).
+ 5. POS: Re X_ab >= q_min (c_a+c_b)/(2 s_a s_b) > 0 for all a != b (q_min = min kappa_j(1-kappa_j)/2).  Hence
+    (P1) the N_Z(a) (resp. N_Y(a)), a in A, are ten distinct sets forming an antichain; (P2) every pair of A has a
+    common neighbour in Y or Z; (P3) every ordered pair of A is joined by 3-paths through Y,Z and Z,Y.     [entry 4]
+ 6. Neighbourhoods of Y-/Z-events: inclusion forces equality and parallel eta (S1); >= 10 distinct ones, multiplicity
+    excess <= |Z| - 10 (S2); positivity of X^(Y), X^(Z) for events with distinct A-neighbourhoods, Sperner for N_Z(y),
+    N_Y(z); covering of Y-pairs when |Y| = 10 (S3).                                                         [entry 5]
+ 7. Compact forms (F1) K Phi = -(B_Y o Phi), (F2) G = 2 B_Z o (G G^* G); isoclinic + |Z| = 10 non-integral.  [7, 8, 9]
+Checks: check1.py (3-path formula on 22 realizations x 6 orders <= 7e-16; synthetic aligned subspace identities
+<= 3e-16), check2.py (S18 boundary instances: X = P - Q, Q_aa = c_a, POS identity, Re X >= 0 with the single zero at
+the twin pair where w lies in ker Q = C q; control (10,11,29): X != P - Q).
+Open: the aligned case itself.  The new constraints (P1)-(P3), (S1)-(S3) are all satisfiable combinatorially (e.g.
+circulant incidences); a contradiction must use the metric data (entry 9's equation, or the explicit eta_z = s_z C_N^{-1} s_N
+with orthonormal main parts).  No bound on |Y|, |Z| beyond the earlier ones was obtained.
+
+* [entry 10] LORENTZIAN READING (PROVED observation; explains POS).  In the coordinates (psi, u_j) ~ (psi, v_j) ~
+  (psi, m_j) of C^10 let L := diag(1, -q_1, ..., -q_9) (trace 0 since sum q_j = 1).  (L) says that the coordinate
+  vectors of ALL events (A-events alpha_a, main parts of Y- and Z-events) are L-null with positive time component s_x.
+  The Gram of the A-basis for L is X = P - Q; POS is the reverse Cauchy-Schwarz inequality for two future null vectors
+  (Re <x|L|y> >= 0, equality iff parallel), made strict by orthonormality: parallel spatial parts would force
+  <v|Q|v> = 1 for a unit v perp psi, but Q <= 1/8.  For |Z| = 10 the Z-positivity of entry 5 is the same statement for
+  eta_z, which are K-null (K has signature (1,9)): X^(Z)_zz' = <eta_z|K|eta_z'> (X^(Z) = G^* K G).  So an aligned
+  configuration is: three (Parseval, with sectors) orthonormal families of future L-null vectors in C^10 whose mutual
+  Grams are alpha^* diag(1,kappa) beta (A-Y), alpha^* diag(1,lambda) gamma (A-Z), beta^* diag(1,-lambda) gamma (+ sector
+  term) (Y-Z), with triangle-free supports.  Lemma 1.1 and sigma = 0 are built in; the open content is the support
+  pattern.
+
+* [entry 11] THEOREM NI: NEAR-ISOCLINIC ALIGNED CONFIGURATIONS ARE EXCLUDED (PROVED; exact-fraction evaluation of the
+  explicit criteria in neariso.py).  Notation: kappa_- = min kappa_j, kappa_+ = max kappa_j, q_- = min q_j,
+  c_- := q_-/(1+q_-).
+  Ingredients (all re-derived here):
+   (i)  every a in A has c_a >= c_-  [(L): c_a = sum q_j |a_j|^2 >= q_- (1 - c_a)];
+   (ii) every Y-event has f_A(y) <= F_Y := (1-kappa_-)/(1+kappa_-) and every Z-event f_A(z) <= F_Z := kappa_+/(1+kappa_+)
+        [C' <= c'_+ (I - P), c'_+ = (1-kappa_-)/(2 kappa_-); on V_N, I - P compresses to I_N - s_N s_N^*, so
+        1 = s_N^* C'^{-1}_N s_N >= f/(c'_+(1-f)), f <= c'_+/(1+c'_+); same with C <= kappa_+ (I - P)]   (= R3 frame AL3);
+   (iii) cross-degrees >= 2 (entry 3);
+   (iv) (= R3 frame U3, re-derived) at a Y-uncovered pair (M_Y)_ab = 0, i.e. (C^2)_ab = -s_a s_b; the matrix
+        C^2 - t(I - P) has Frobenius norm^2 sum_j (kappa_j^2 - t)^2 and entry -(1-t) s_a s_b there, so
+        sum_{Y-uncovered pairs} c_a c_b <= B_Y := min_{t<1} sum_j (kappa_j^2 - t)^2 / (2(1-t)^2);
+        at a Z-uncovered pair C_ab = s_a s_b, entry of C - t(I-P) is (1+t) s_a s_b, so
+        sum_{Z-uncovered pairs} c_a c_b <= B_Z := min_{t>-1} sum_j (kappa_j - t)^2 / (2(1+t)^2).
+  Statement.  (Y) If F_Y < 3 c_- and (45 - |Y|) c_-^2 > B_Y, there is no aligned configuration.
+              (Z) If F_Z < 3 c_- and (45 - |Z|) c_-^2 > B_Z, there is no aligned configuration.
+  Proof of (Y): by (i)-(iii), 2 <= |N_A(y)| <= f_A(y)/c_- < 3, so every Y-event has exactly two A-neighbours and covers
+  exactly one pair of A; hence at least 45 - |Y| pairs are Y-uncovered and sum_{Y-unc} c_a c_b >= (45 - |Y|) c_-^2 > B_Y,
+  contradicting (iv).  (Z) is identical with Z-events.
+  Corollary (exact fractions, neariso.py; both criteria are monotone in delta):
+   * |Y| <= 12 and all kappa_j in [2/3 - 0.079, 2/3 + 0.079]: excluded  ((Y1) is the binding condition);
+   * |Z| <= 12 and all kappa_j in [1/3 - 0.049, 1/3 + 0.049]: excluded.
+   (Box bounds used: q_- >= q(2/3 + d) resp. q(1/3 - d); B_Y <= 9 d^2 (4/3 + d)^2 * 81/50 (t = 4/9);
+   B_Z <= 9 d^2 * 9/32 (t = 1/3).)  This is a stability version of frame entry 4 (isoclinic: |Y| >= 45).
+  NOT covered: the mixed family kappa_j in {1/3, 2/3} (any split): there q_j = 1/9 for all j, hence c = 1/10 for all
+  events of A, X_ab = 1/9 for every pair, Y-neighbourhoods have 2..5 and Z-neighbourhoods 3..4 A-events.
+  Addendum (extended version, same proof): if every Y-event has <= n A-neighbours (guaranteed when F_Y < (n+1) c_-),
+  Y covers <= |Y| C(n,2) pairs, so (45 - |Y| C(n,2)) c_-^2 > B_Y (with 45 - |Y| C(n,2) > 0) is again contradictory;
+  likewise for Z.  n = 3, |Y|, |Z| <= 12 leaves >= 9 uncovered pairs.  Exact-fraction scan (neariso.py, monotone in d):
+     |Y| <= 12:  all kappa_j in [2/3 - 0.079, 2/3 + 0.079]  excluded (n = 2; n = 3 gives only 0.052);
+     |Z| <= 12:  all kappa_j in [1/3 - 0.118, 1/3 + 0.118] = [0.215, 0.451]  excluded (n = 3; n = 2 gives 0.049).
+  Since every open-partition aligned configuration has |Y|, |Z| <= 12, both boxes are excluded in all four open
+  partitions.
+
+## FINAL REPORT v2 (11:42 UTC; supersedes the v1 summary above, which stays valid)
+PROVED (any dimension; A a 10-event context, (A,Y) nine blocks with sigma_AY = 0, Z third; status of each in entries):
+ * AL-SPLIT (entry 1): Y-/Z-splits preserve alignment; maximal cases (|Y|,|Z|) in {(10,12),(12,10),(11,11)}.
+ * R3-AL-CALC (entry 2): re-derivation of the round-3 aligned calculus incl. (L) for all events.
+ * AL-DEG2 (entry 3 + addendum): all six cross-degrees >= 2.
+ * GEN-3PATH (entry 4): general 3-path formula; X_ab = 0 under neighbourhood domination (checked on 22 realizations).
+ * AL-POS (entry 4): Re X_ab >= q_min (c_a+c_b)/(2 s_a s_b) > 0; (P1) Sperner without repetition for N_Y(a), N_Z(a);
+   (P2) every pair of A has a common neighbour in Y or Z; (P3) 3-paths for every ordered pair.  Lorentzian reading
+   (entry 10): reverse Cauchy-Schwarz for future null vectors of L = diag(1, -q_j).
+ * AL-SPERNER-YZ (entry 5): (S1)-(S3).
+ * AL-FORMS (entries 7, 9): K Phi = -(B_Y o Phi); G = 2 B_Z o (G G^* G).
+ * AL-NI (entry 11): near-isoclinic exclusion with explicit criteria; boxes |kappa_j - 2/3| <= 0.079 (|Y| <= 12) and
+   |kappa_j - 1/3| <= 0.118 (|Z| <= 12) excluded in all open partitions.
+ * AL-ISO-INT (entry 8): isoclinic + |Z| = 10 fails by integrality (|N cap N'| = 4/3).
+OPEN: the general aligned case; in particular the mixed family kappa_j in {1/3, 2/3} (c = 1/10, X = (10/9)P - I/9) and
+configurations near the two excluded boundaries kappa_9 -> 0 (S18) and kappa_9 -> 1 (cap, K2), where q_min -> 0.
