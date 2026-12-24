@@ -8,3 +8,25 @@ update Section 7 intro and 'Open questions', header 'Statements' line, computati
 exclusions/README.md row 13, RESULTS.md rows (2),(4), section 3.10, 'Open' bullet, Files section.
 
 ## Progress
+- 17:58 Read CONTEXT2-6, exclusions/13 in full (Sections 1-9), exclusions/README.md, RESULTS.md §3.10, rows (2),(4), Files.
+  Read round5_results.json attack:seven and verify:seven. Next: seven/NOTES.md, verify-seven/VERDICTS.md, then the
+  eightplanes and aligned2 material, then Task 0 (proofreading Section 7 against round-4 sources).
+- 18:08 Read all round-5 sources: round5_results.json (attack:seven/eightplanes/aligned2 and verify:*), seven/NOTES.md,
+  eightplanes/NOTES.md, aligned2/NOTES.md, verify-*/VERDICTS.md. All round-5 claims verified except: SEV-BC1 fixable gap
+  (scope x in {10,11,12}; nu_BC in (0,1) from (S2)); EP-COLROW fixable gap (drop the clause 'sign step cannot hold';
+  column sign undecided); EP-PHASE(c) notation (t = R-component P_R g); EP-DEGPHI add psi(9) = 120, n_y <= 9;
+  EP-TAIL frame-form wording; AL2-ZB precision; AL2-1111-CLASS notation T_z = |tau_z|^2; EP-8 conjecture (open question only);
+  SEV-ROW remark replaced. Next: Task 0 proofreading.
+- 18:17 TASK 0 (proofreading Section 7, 3.73-3.83, against round4_results.json statements and corrected statements,
+  verify-*/VERDICTS.md, verify-twoten/claims.json). Checked: SECTOR (S1)-(S3) incl. the t_i formula; BLOCK-L1; R3-F6,
+  TRINE, RK1-TRIPLE; RK1-ID (a)-(f) (row and column formulas re-derived: the written forms lam-bar<kappa|g_a> and
+  phi-bar<v1|g_x> are the conjugates of the source forms, equal since real); RK1-CHAR corrected (block
+  [[nu_Y, conj(k_Y)/2],[k_Y/2, 1/4]] in basis (l, m), multiplicity >= 8, 9 iff nu_Y = 1/4); RK1-8 (b)-(e); GP8; RK1-7
+  (S1)-(S10) with the corrected Z-signs; RK1-SPLIT; SC (t formula re-derived via Lemma 3.73(c) with Y = C, X = A, Z = B);
+  R3-AL-CALC, AL-FORMS (F2) corrected, AL-POS, GEN-3PATH, AL-SPERNER-YZ, AL-DEG2; R3-AL3, R3-U3, AL-NI (recomputed
+  F_Y = 0.259710, 3c_- = 0.259833, 33c_-^2 = 0.24755, B_Y <= 0.181505, F_Z = 0.310978, 4c_- = 0.31161, 9c_-^2 = 0.05462,
+  B_Z <= 0.035245: all as written); AL-ISO-INT; CONN corrected; HALL; HALL-H; R3-DEG1 corrected; DEG1-COUNT; DEG1-E
+  (exact form 2c/(1-c) is the referee's sharpening, verify-dim19 line 101/185); D19-DEG1.
+  ONE CHANGE: Proposition 3.82(b) said "(10,10,x)" without the source's restriction x in {10,11,12} (HALL in
+  verify-twoten/claims.json); its proof cites Corollary 3.2, which is stated for x <= 12. Added "x <= 12".
+  No other transcription error found.
