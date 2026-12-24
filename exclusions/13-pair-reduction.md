@@ -4,7 +4,8 @@ Full proofs for [RESULTS.md](../RESULTS.md) §3.10.
 Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 
 **Statements:** Proposition 3.52, Theorem 3.53, Lemma 3.54, Theorem 3.55, Corollary 3.56, Lemma 3.59, Theorem 3.60,
-Proposition 3.61, Corollary 3.62, Proposition 3.57, Conjecture 3.58.
+Proposition 3.61, Corollary 3.62, Lemma 3.63, Corollary 3.64, Lemma 3.65, Corollary 3.66, Proposition 3.67, Lemma 3.68,
+Lemma 3.69, Theorem 3.70, Theorem 3.71, Proposition 3.57, Conjecture 3.58, Proposition 3.72.
 
 **Computation files used:**
 
@@ -12,6 +13,11 @@ Proposition 3.61, Corollary 3.62, Proposition 3.57, Conjecture 3.58.
 * `search/pair_intersection.py` (checks of Theorem 3.53, Lemma 3.54's hypothesis and the slack identities)
 * `search/pair_examples/` (exact certificates of Proposition 3.57, `verify_cert.py`, `exactcert.py`)
 * `search/s18_patterns.py` (the finite pattern check in step 8 of Theorem 3.60, exact fractions)
+* `search/minimality_work/round3/twoten/split_check.py` (vertex splits and merges, Lemma 3.63)
+* `search/minimality_work/round3/verify-d20/` (referee checks of Section 6 and Proposition 3.72 on 21 test realizations
+  built by `rlz.py`: `verify_P.py` for Lemma 3.65 and Corollary 3.66, `verify_D1.py` for Proposition 3.67,
+  `verify_T.py` for Lemma 3.68 and Theorems 3.70–3.71, `verify_P1M.py` and `verify_D8.py` for Proposition 3.72 and the
+  (i-gen) identities; logs `*.log`)
 
 Notation as in [01-basic-bounds](01-basic-bounds.md): events g_x, state ψ, probabilities c_x = |⟨ψ|g_x⟩|², rephased so
 that s_x = ⟨g_x|ψ⟩ = √c_x; S_k = span of context k, Π_k its projector, P = ψψ†, F = Π_1 + Π_2 + Π_3,
@@ -196,9 +202,10 @@ d ≥ dim(S_A + S_C) = 10 + |C| − 1.
    and 3 would be its equality case with third context A of 10 events, so |B| ≥ 12 by Theorem 3.55(b). In dimension 20,
    dim(S_B + S_C) = 22 − dim(S_B ∩ S_C) ≤ 20 and dim(S_A + S_B) = 20. ∎
 
-So in all four open partitions every pair involving a 10-event context meets only in Cψ, i.e. it is in the
-regime σ ≤ 1/4 of Theorem 3.53(a) without the local normal form that Lemma 3.54 needs. Section 5 removes the
-remaining case with eight blocks: only nine blocks are left (Corollary 3.62).
+So in all four open partitions every pair involving a 10-event context meets only in Cψ (for the two 10-event contexts
+of (10,10,12) this needs Corollary 3.62 or 3.66(d)), i.e. it is in the regime σ ≤ 1/4 of Theorem 3.53(a) without the
+local normal form that Lemma 3.54 needs. Section 5 removes the remaining case with eight blocks: only nine blocks
+are left (Corollary 3.62).
 
 ## 5. Ten-event contexts: the frame, the eight-block case and the nine-block regime
 
@@ -313,7 +320,339 @@ it. Perturbation in σ alone fails: the nine-block family with σ = 0 still has 
 trine normal form, and the error terms of the edge formula are as large as its main terms. Near-rigidity alone fails
 too: the 10-event context of (10,11,29) has all u_a in [0.064, 0.136], next to an 11-event context.
 
-## 6. Which pairs extend
+## 6. Vertex splits, exact pairs and one-line tails; dimension 20
+
+This section reduces the open partitions to (10,10,12) and (10,11,11), shows that no pair of contexts of a realization
+with at most 32 events is exact (Π_ZEΠ_X = 0), and excludes eight common trine planes in dimension 20 except in one
+sub-case of (10,11,11). Notation as before: s_x = ⟨g_x|ψ⟩ = √c_x, f_Y(x) = Σ_{y∈N_Y(x)} c_y is the neighbourhood
+mass of x in the context Y, X_+ is the set of events of X of positive probability, and two events of one context are
+**twins** if they have the same neighbourhood. A partition is **realizable** if some realization with all
+probabilities positive, in some dimension, has these context sizes.
+
+**Lemma 3.63 (vertex splitting).** Let (g_x) be a realization in C^d, u an event of a context X, e a unit vector
+orthogonal to C^d, and a, b non-zero complex numbers with |a|² + |b|² = 1. Replace g_u by g_u′ = a g_u + b e and add
+g_u″ = −b̄ g_u + ā e to X. The result is a realization in dimension d + 1 in which X has one more event and the other
+contexts are unchanged; u′ and u″ are twins with the neighbourhood of u, c_u′ = |a|²c_u, c_u″ = |b|²c_u, and the new E
+is E ⊕ (−1/2) on C^d ⊕ Ce. Conversely, twins x′, x″ of one context with c_x′ + c_x″ > 0 can be merged into the single
+event g = (s_x′g_x′ + s_x″g_x″)/√(c_x′ + c_x″) of probability c_x′ + c_x″: this gives a realization with one event
+fewer in that context, the other contexts unchanged, in dimension at most d.
+
+*Proof.*
+1. *Split.* g_u′ and g_u″ are unit vectors with ⟨g_u′|g_u″⟩ = −āb̄ + b̄ā = 0, and both are orthogonal to the other
+   events of X, which are orthogonal to g_u and to e. Since g_u = ā g_u′ − b g_u″ and e = b̄ g_u′ + a g_u″, the new X
+   spans S_X ⊕ Ce ∋ ψ, and all events span C^d ⊕ Ce. For an event y of another context, ⟨g_y|g_u′⟩ = a⟨g_y|g_u⟩ and
+   ⟨g_y|g_u″⟩ = −b̄⟨g_y|g_u⟩, so u′ and u″ have the neighbourhood of u. They are not adjacent to each other, so a
+   triangle through one of them would be a triangle through u. As ψ ⊥ e, c_u′ = |a|²c_u and c_u″ = |b|²c_u. Finally
+   Π_X becomes Π_X + ee†, so F becomes F ⊕ 1, P is unchanged, and E becomes E ⊕ (1 − 3/2).
+2. *Merge.* g is a unit vector orthogonal to the other events of the context, ⟨g|ψ⟩ = √(c_x′ + c_x″) and
+   √(c_x′ + c_x″) g = s_x′g_x′ + s_x″g_x″, so ψ keeps its expansion Σ s_x g_x in the new context. g is orthogonal to
+   every event outside the common neighbourhood N of x′ and x″, and N is independent (else a triangle through x′), so no
+   triangle appears. The span does not grow. ∎
+
+Merging twins is the contraction of Propositions 3.13–3.14 for one pair: twins are joined by no path x′–y–z–x″ through
+the other contexts, since such a path would close the triangle x′yz.
+`search/minimality_work/round3/twoten/split_check.py` checks both operations on the seven test realizations (single,
+double and two-context splits with complex coefficients, and the merge back): errors ≤ 6·10⁻¹⁵, and each split adds
+exactly one eigenvalue −1/2 to E.
+
+**Corollary 3.64 (upward closure).** Splitting one event of the context that grows turns a realization of (10,10,10)
+into one of (10,10,11), and one of (10,10,11) into one of (10,10,12) or of (10,11,11), with one more dimension and all
+probabilities positive. Hence:
+1. n_min ≤ 32 iff (10,10,12) or (10,11,11) is realizable; n_min ≤ 31 iff (10,10,11) is realizable; n_min = 30 iff
+   (10,10,10) is realizable.
+2. (10,10,12) is not realizable iff in every realization with two 10-event contexts (all probabilities positive) the
+   third context has at least 13 events. Excluding (10,10,12) excludes (10,10,11), excluding (10,10,11) excludes
+   (10,10,10), and excluding (10,10,10) gives d_min = 20.
+3. The bounds d ≥ 20 for (10,10,11) and d ≥ 21 for (10,10,12) of Corollary 3.56 are attained by one and two splits of a
+   (10,10,10) realization in dimension 19, if there is one. So improving either bound by one would prove d_min = 20.
+4. A realization with the least possible number of events is twin-free. In a realization of (10,10,11), (10,10,12) or
+   (10,11,11) with all probabilities positive, no two events of a 10-event context are twins, and merging twins of an
+   11- or 12-event context gives a realization of a smaller open partition. So, once the smaller open partitions are
+   excluded, only twin-free realizations of a larger one remain to be excluded.
+
+*Proof.* The first sentence is Lemma 3.63.
+1. Take a realization of a GHZ graph with n ≤ 32 events and delete the events of probability 0 (ψ is orthogonal to
+   them, so the contexts stay orthonormal with ψ in their spans). By Lemma 1.1 every context keeps at least 9 events,
+   and a context with exactly 9 would force at least 12 in each other context (Theorem 1.2), i.e. 33 events. So the
+   partition is (10,10,10), (10,10,11), (10,10,12) or (10,11,11). At most two splits give (10,10,12) or (10,11,11);
+   if n ≤ 31 the partition is (10,10,10) or (10,10,11) and at most one split gives (10,10,11); if n = 30 it is
+   (10,10,10). The converse directions are clear.
+2. A (10,10,12) realization has two 10-event contexts and 12 events in the third. Conversely, if a realization with
+   two 10-event contexts has r ≤ 12 events in the third, then r ≥ 10 (r = 9 would force 12 events in the 10-event
+   contexts, Theorem 1.2), and 12 − r splits give (10,10,12). The chain of exclusions follows from the first sentence,
+   and the last step from Theorem 1.6: after deleting the events of probability 0, a realization in dimension 19 has
+   contexts (10,10,10), still in dimension 19 by Corollary 1.5.
+3. By the same deletion, a realization in dimension 19 gives a (10,10,10) realization in dimension 19. One split of a
+   C-event gives (10,10,11) in dimension 20 = |C| + 9, and a second one (10,10,12) in dimension 21 = |C| + 9. A proof of
+   d ≥ 21 for (10,10,11) or of d ≥ 22 for (10,10,12) would exclude these, hence dimension 19.
+4. If a realization with the least number of events had twins, both would have positive probability (an event of
+   probability 0 could be deleted), and Lemma 3.63 would merge them into a realization with one event fewer. In an open
+   partition every 10-event context has another context of at most 11 events beside it, so merging two of its events
+   would leave a 9-event context next to a context of fewer than 12 events, against Theorem 1.2. Merging twins of an 11-
+   or 12-event context gives (10,10,11) → (10,10,10), (10,10,12) → (10,10,11) or (10,11,11) → (10,10,11). ∎
+
+So every exclusion of a larger open partition excludes the smaller ones, and an argument for (10,10,11), (10,10,12) or
+(10,11,11) must survive the splits of a hypothetical dimension-19 realization: excluding any of them proves d_min = 20.
+The edge blow-up below gives (10,11,11) already in dimension 20.
+
+**Lemma 3.65 (exact pairs).** In any realization (probability 0 allowed), call two contexts X, Z an **exact pair** if
+Π_ZEΠ_X = 0, i.e. E S_X ⊥ S_Z; the condition is symmetric, as (Π_ZEΠ_X)† = Π_XEΠ_Z. Let (X, Z) be an exact pair and Y
+the third context. Then:
+(a) ⟨g_x|g_z⟩ = 3s_xs_z on every edge x ~ z (and 0 on the other X–Z pairs);
+(b) f_Z(x) = 1/3 for every x ∈ X_+, and f_X(z) = 1/3 for every z ∈ Z_+;
+(c) Σ_{z∈Z} c_z|N_{X_+}(z)| = |X_+|/3, and every z ∈ Z_+ has |N_{X_+}(z)| ≥ 3, with equality iff these three
+    neighbours are rigid;
+(d) if |X_+| ≤ 11, some z ∈ Z_+ has exactly three neighbours in X_+, all rigid; so X has at least three rigid events,
+    and by Theorem 3.1 each of Y and Z has at least 12 events of positive probability. The same holds with X and Z
+    exchanged.
+
+(c) and (d) only need f_Z(x) ≤ 1/3 for x ∈ X_+ and f_X(z) ≥ 1/3 for z ∈ Z_+ (one-sided version). **In a realization
+with at most 32 events of positive probability, no pair of contexts is exact.**
+
+*Proof.*
+1. (a) For an edge x ~ z no event of Y is adjacent to both, so ⟨g_x|Π_Y|g_z⟩ = 0 and ⟨g_x|F|g_z⟩ = 2⟨g_x|g_z⟩. With
+   F = 3/2 + (3/2)P + E this is the edge formula ⟨g_x|g_z⟩ = 3s_xs_z + 2⟨g_x|E|g_z⟩ (step 1 of Lemma 3.54), and
+   ⟨g_x|E|g_z⟩ = ⟨g_x|Π_XEΠ_Z|g_z⟩ = 0. Non-adjacent events are orthogonal.
+2. (b) Expanding ψ in the basis of Z, s_x = Σ_z ⟨g_x|g_z⟩s_z = 3s_xf_Z(x); divide by s_x > 0. Likewise for z ∈ Z_+,
+   expanding ψ in the basis of X.
+3. (c) Σ_z c_z|N_{X_+}(z)| = Σ_{x∈X_+} Σ_{z∈N_Z(x)} c_z = Σ_{x∈X_+} f_Z(x) = |X_+|/3. For z ∈ Z_+,
+   1/3 = f_X(z) = Σ_{x∈N_{X_+}(z)} c_x ≤ |N_{X_+}(z)|/9 by Lemma 1.1, with equality iff all these c_x equal 1/9.
+4. (d) As Σ_z c_z = 1, the c-weighted mean of |N_{X_+}(z)| over Z_+ is |X_+|/3 ≤ 11/3 < 4, so some z ∈ Z_+ has exactly
+   three neighbours in X_+, all rigid. Theorem 3.1 gives the rest (its counting only uses events of positive
+   probability). In the one-sided version step 3 gives Σ_z c_z|N_{X_+}(z)| ≤ |X_+|/3 and |N_{X_+}(z)| ≥ 3 in the same
+   way.
+5. With at most 32 events of positive probability, every context has at least 10 of them (Lemma 1.1 and Theorem 1.2),
+   so the two contexts of a pair have at most 22 together and one of them at most 11. If the pair were exact, (d) would
+   give at least 10 + 12 + 12 = 34 events of positive probability. ∎
+
+*Instances.* (i) In Lemma 3.54, hypothesis (H)(ii) says that (A, W) is exact, so (H)(ii) alone gives W (and V) at least
+12 events of positive probability. (ii) In Theorem 1.8 the realization is extremal, so E = Q/2 (Proposition 1.7), and
+for g ∈ S_C, Eg = (1/2)P_{Q_AC} g (Q_BC = 0, and Q_AB ⊥ S_C), which is orthogonal to S_B: (C, B) is exact, and |C| = 10
+gives at least 12 events of positive probability in B (and in A). (iii) The equality case of Theorem 3.53
+(Corollary 3.66). So Lemma 3.65 re-proves the inequality parts of Theorem 1.8, Lemma 3.54 and Theorem 3.55 by a double
+count, but not their descriptions of the equality case (the AG(2,3) pattern at 12 events).
+`search/minimality_work/round3/verify-d20/verify_P.py` (log `verify_P.log`) checks (a)–(d) on 21 test realizations,
+including degenerate ones with an event of probability 0 inside an exact pair: every exact pair
+(‖Π_ZEΠ_X‖ ≤ 6·10⁻¹⁵) has the exact edge formula and all masses 1/3 to 2·10⁻¹⁵, and all 28 predictions of (d) hold.
+
+**Corollary 3.66 (the equality case of Theorem 3.53 is an exact pair).** Let |X| ≤ |Y|, dim(S_X ∩ S_Y) = |X| − 8, and
+let Z be the third context. Then Eg_x = (1/2)P_cap g_x for every x ∈ X, so (X, Z) is an exact pair. Hence:
+(a) if |X_+| ≤ 11 (in particular if |X| ≤ 11), then Y and Z have at least 12 events of positive probability each, and X
+    has at least three rigid events;
+(b) if |Z_+| ≤ 11, then X and Y have at least 12 events of positive probability each;
+(c) two contexts with at most 11 events each satisfy dim(S_X ∩ S_Y) ≤ min(|X|, |Y|) − 9;
+(d) in particular any two 11-event contexts (for example in (11,11,11)) meet in dimension at most 2, in every
+    dimension, and the two 10-event contexts of (10,10,12) meet only in Cψ.
+
+*Proof.* By Theorem 3.53(c) there are eight blocks with κ_j = 1/2, X′ has no sector, and Π_Zm_j = m_j, Π_Zp_j = 0,
+Π_Z ⊥ cap. X′ has dimension |X| − 1 = (k − 1) + 8 and contains the cap and one u_j per block, so
+S_X = Cψ ⊕ cap ⊕ span(u_1, …, u_8). Now Eψ = 0. The cap lies in S_X ∩ S_Y and is orthogonal to S_Z, so F = 2 and
+E = 1/2 there. Each block plane is invariant under the three projections, which form a trine on it, so F = 3/2 and
+E = 0 there. Hence Eg_x = (1/2)P_cap g_x ∈ cap ⊥ S_Z. Lemma 3.65(d), applied to (X, Z) and to (Z, X), gives (a) and (b).
+(c): if |X| ≤ |Y| ≤ 11 and dim(S_X ∩ S_Y) = |X| − 8, (a) would give |Y| ≥ 12; with Theorem 3.53(b) the dimension is at
+most |X| − 9. (d) is (c) for two contexts of 11, resp. 10, events. ∎
+
+Corollary 3.66 contains the inequality parts of Theorem 3.55 ((a) with |X| = 10, (b) with |Z| = 10) and re-proves
+Corollary 3.56(1), (3), (4) without the counting of Lemma 3.54 (in 3.56(4), dimension 3 for the two 11-event contexts
+is excluded by (c)). Its statement on (10,10,12) is the last sentence of Corollary 3.62, here without Proposition 3.61;
+Corollary 3.56 does not give it. In the test realizations every equality pair of Theorem 3.53 has
+‖Eg_x − P_cap g_x/2‖ ≤ 3·10⁻¹⁵, including the new cases |X| = 11 (pair (11,14), third context 12) and |Z| = 11 (pair
+(12,14), third context 11) of a double blow-up; the only pairs with both sides at most 11 are the (10,11) and (11,11)
+pairs of the certified examples, all with k = 1 (`verify_P.py`).
+
+**Proposition 3.67 (blow-up reduction).** If there is a realization in dimension 19, then there is a realization with
+contexts (10,11,11) and all probabilities positive in dimension 20: blow up any B–C edge (Proposition 1.10). Its new
+direction e lies in S_B ∩ S_C and is orthogonal to S_A, and its pairs are: (A, B) nine blocks and the B-sector Ce,
+(A, C) nine blocks and the C-sector Ce, (B, C) nine blocks and the cap Ce. Hence a proof that (10,11,11) has no
+realization in dimension 20 would prove d_min = 20.
+
+*Proof.*
+1. By Theorem 1.6 and Corollary 1.5, deleting the events of probability 0 leaves a realization with contexts (10,10,10)
+   in dimension 19, all probabilities positive. Every event has a neighbour in each other context Y, since
+   s_x = Σ_{y∈Y} ⟨g_x|g_y⟩s_y ≠ 0. So there is an edge u ~ v with u ∈ B, v ∈ C.
+2. Take a unit vector e ⊥ C^19 and replace g_u by a g_u + b e and −b̄ g_u + ā e, and g_v by c g_v + d e and
+   −d̄ g_v + c̄ e, with |a|² + |b|² = |c|² + |d|² = 1 and all four coefficients non-zero. As in step 1 of
+   Lemma 3.63, the new B and C are orthonormal with spans S_B ⊕ Ce and S_C ⊕ Ce, both containing ψ; A is unchanged;
+   all events span C^20; the twins have the neighbourhoods of u, resp. v, among the old events; and the probabilities
+   |a|²c_u, … are positive. A triangle contains at most one twin of u and one of v. If it contains both, its third
+   vertex is a common neighbour of u and v in A, and uv was an edge: an old triangle. Otherwise it is an old triangle
+   through u or v. (A vanishing overlap between new events only removes an edge.) So this is a positive (10,11,11)
+   realization in dimension 20, and e = b̄ g_u′ + a g_u″ = d̄ g_v′ + c g_v″ lies in S_B ∩ S_C and is orthogonal to
+   S_A ⊂ C^19.
+3. *Pairs.* By Theorem 3.7 the original realization has shape (ii) of Lemma 3.5: each pair of A′, B′, C′ ⊂ C^19 ⊖ ψ
+   consists of nine blocks, without sectors or cap. The new reduced spaces are A′, B′ ⊕ Ce and C′ ⊕ Ce, with e
+   orthogonal to A′, B′ and C′. So every pair keeps its nine blocks, e is a B-sector of (A, B) and a C-sector of (A, C),
+   and (B′ ⊕ Ce) ∩ (C′ ⊕ Ce) = Ce: if b + αe = c + βe with b ∈ B′ and c ∈ C′, then b − c ∈ C^19 is a multiple of e, so
+   b = c ∈ B′ ∩ C′ = 0 and α = β. ∎
+
+Vertex splits (Corollary 3.64) give (10,11,11) from (10,10,10) only in dimension 21; the edge blow-up spends one new
+direction on two events. `search/minimality_work/round3/verify-d20/verify_D1.py` checks the pair structure on B–C
+blow-ups (complex coefficients) of H33 and of a point blow-up: all κ_j are unchanged, e enters the cap of (B, C) and the
+B- and C-sectors of (A, B), (A, C), and Π_Ae = 0.
+
+**Lemma 3.68 (one-line tail).** In a realization with all probabilities positive, let A be a context with 10 events, X
+another context with |X| ≤ 11, and Y the third context (of any size). Assume
+(T1) there are a unit vector l ∈ S_A ⊖ ψ and a vector h with Eg = ⟨l|g⟩h for every g ∈ S_A;
+(T2) Π_AΠ_XΠ_A = P + (1/4)(Π_A − P − ll†) + ν ll† for a real number ν;
+(T3) Π_X(2h − l) = 0.
+Then ν = 1, i.e. l ∈ S_A ∩ S_X. So (T1)–(T3) cannot hold when S_A ∩ S_X = Cψ. This is the case for every pair (A, X)
+with |A| = 10 and |X| ≤ 11 of every realization of an open partition: by Corollary 3.56(3), (4) in (10,10,10),
+(10,10,11) and (10,11,11), and by Corollary 3.66(d) for the two 10-event contexts of (10,10,12).
+
+*Proof.* Put λ_a = ⟨l|g_a⟩ for a ∈ A, v = 2Π_Xh, which equals Π_Xl by (T3), and φ_x = ⟨v|g_x⟩ for x ∈ X. Note
+|X| ≥ 10, since a 9-event context would force 12 events in A (Theorem 1.2).
+1. *Normalisation.* (g_a) is an orthonormal basis of S_A ∋ l, ψ, so Σ_a|λ_a|² = 1 and Σ_a s_aλ_a = ⟨l|ψ⟩ = 0. By (T1)
+   and Lemma 1.1, |λ_a|²‖h‖² = ‖Eg_a‖² = (1 − 9c_a)/4; summing over the 10 events of A gives ‖h‖² = 1/4. So
+   |λ_a|² = 1 − 9c_a, and a is rigid iff λ_a = 0.
+2. *Edge formula.* For an edge a ~ x, step 1 of Lemma 3.54 gives ⟨g_a|g_x⟩ = 3s_as_x + 2⟨Eg_a|g_x⟩
+   = 3s_as_x + 2λ̄_a⟨Π_Xh|g_x⟩ = 3s_as_x + λ̄_aφ_x. By (T2), Π_AΠ_XΠ_Al = νl, so
+   Σ_x|φ_x|² = ‖Π_Xl‖² = ⟨l|Π_AΠ_XΠ_A|l⟩ = ν and ⟨v|g_a⟩ = ⟨Π_AΠ_XΠ_Al|g_a⟩ = νλ_a.
+3. *Row and column signs.* Fix a ∈ A and put N = N_X(a), Σ_1 = Σ_{x∈N} s_xφ_x. Expanding in the basis of X,
+   s_a = ⟨g_a|ψ⟩ = 3s_af_X(a) + λ̄_aΣ_1 and νλ_a = ⟨v|g_a⟩ = 3s_aΣ_1 + λ_aΣ_{x∈N}|φ_x|². Multiplying the first identity
+   by 3s_a and inserting the second,
+   3c_a(1 − 3f_X(a)) = |λ_a|² Σ_{x∉N}|φ_x|² ≥ 0.
+   Fix x ∈ X and put N = N_A(x), Σ_2 = Σ_{a∈N} s_aλ_a. By (T3), ⟨l|g_x⟩ = ⟨Π_Xl|g_x⟩ = φ_x. Expanding in the basis of
+   A, s_x = ⟨g_x|ψ⟩ = 3s_xf_A(x) + φ̄_xΣ_2 and φ_x = ⟨l|g_x⟩ = 3s_xΣ_2 + φ_xΣ_{a∈N}|λ_a|². Hence
+   3c_x(1 − 3f_A(x)) = |φ_x|²(1 − Σ_{a∈N}|λ_a|²) ≥ 0.
+   So f_X(a) ≤ 1/3 and f_A(x) ≤ 1/3 for all a ∈ A, x ∈ X.
+4. *Degrees.* By Theorem 3.1, A has at most two rigid events (three would force 12 events in X) and X at most one (two
+   would force 11 events in A). The deficits δ = 1/9 − c sum to 1/9 over A and to (|X| − 9)/9 ≤ 2/9 over X, and k
+   events of total probability at most 1/3 carry deficit at least (k − 3)/9. By step 3 this applies to N_A(x) and
+   N_X(a). If such a set carries the whole deficit of its context, the events outside it are rigid. Hence:
+   (H1) |N_A(x)| ≤ 3 for every x ∈ X: five or more A-neighbours would carry deficit more than 1/9, and four would
+   carry all of it and leave six rigid events in A;
+   (H2) |N_X(a)| ≤ 3 if |X| = 10, by the same argument; if |X| = 11, then |N_X(a)| ≤ 4 (six or more neighbours would
+   carry deficit more than 2/9, and five would leave six rigid events in X), and |N_X(a)| = 4 means deficit at least
+   1/9 on N_X(a).
+5. *Connectivity.* Let D_X be the graph on A joining a and a′ when N_X(a) ∩ N_X(a′) = ∅. Suppose D_X has a component S
+   with s = |S| ≤ 5. The s(10 − s) pairs between S and A ∖ S have common X-neighbours, and by (H1) an event of X is a
+   common neighbour of at most two such pairs, so s(10 − s) ≤ 2|X|. Moreover every a ∈ S has a common X-neighbour with
+   each of the 10 − s events outside S, and reaches at most 2|N_X(a)| events through its X-neighbours.
+   * |X| = 11: s ≤ 3, so 7 ≤ 2|N_X(a)| and |N_X(a)| = 4 for every a ∈ S. s = 1 is impossible (9 > 8). If s ≥ 2, S
+     contains a D_X-edge aa′, whose two disjoint X-neighbourhoods carry deficit at least 2/9, all of X's deficit; then
+     the other three events of X are rigid, a contradiction.
+   * |X| = 10: s ≤ 2, and 8 ≤ 2|N_X(a)| ≤ 6 is impossible.
+   So D_X is connected, and every event of A lies on a D_X-edge.
+6. *Phases.* For a D_X-edge aa′, ⟨g_a|Π_X|g_a′⟩ = 0, while (T2) gives
+   ⟨g_a|Π_X|g_a′⟩ = (3/4)s_as_a′ + (ν − 1/4)λ̄_aλ_a′. So ν ≠ 1/4, and with r_a = λ_a/s_a and K = 3/(4ν − 1),
+   r̄_ar_a′ = −K on every D_X-edge; in particular every r_a ≠ 0. If K < 0, r has the same phase at both ends of every
+   edge, hence a single phase on A, and Σ_a c_ar_a = Σ_a s_aλ_a = 0 is impossible. If K > 0, the phase flips along
+   every edge, so D_X is bipartite with r = Rη on one side (probability mass P) and r = −Sη on the other (mass Q),
+   R, S > 0, |η| = 1, RS = K. Then Σ_a c_ar_a = 0 and Σ_a c_a|r_a|² = Σ_a|λ_a|² = 1 give PR = QS and
+   1 = PR² + QS² = RS(P + Q) = RS. So K = 1, i.e. ν = 1. ∎
+
+*Remarks.* (1) For ν = 0, (T2) and (T3) are the hypotheses (H)(i) and (H)(ii) of Lemma 3.54 with W = X and q = l
+(q ⊥ S_X because ‖Π_Xl‖² = ν = 0, and Eg_a = λ_ah with Π_Xh = Π_Xl/2 = 0), and (T1) implies (H)(iii) by step 1. So at
+ν = 0 the lemma is Lemma 3.54 under the additional rank-one hypothesis (T1). (T1) holds in the proof of
+Theorem 3.55(a) (there Eg_x = (1/2)⟨q|g_x⟩q), so for positive realizations Lemma 3.68 re-proves |Z| ≥ 12 there, by
+connectivity and phases instead of counting; Lemma 3.54 itself, without (T1), is not re-proved this way.
+(2) Lemma 3.68 gives a new proof of Theorem 3.7, including the tail endpoints that Theorem 3.7 leaves to
+Proposition 3.6. In shape (i) of Lemma 3.5 name the contexts so that ℓ_B ⊥ ℓ_C. Then E = 0 on ψ and on the eight trines,
+and E = ℓ_Aℓ_A† + ℓ_Bℓ_B† + ℓ_Cℓ_C† − 3/2 = ℓ_Aℓ_A† − 1/2 on the tail. So (T1) holds with l = ℓ_A and h = ℓ_A/2, (T3)
+holds for every X, and (T2) holds for X = B with ν = |⟨ℓ_A|ℓ_B⟩|² (Π_AΠ_BΠ_A is 1/4 on the trine lines of A). Lemma 3.68
+with |A| = |B| = 10 gives ℓ_A ∈ S_B, against S_A ∩ S_B = Cψ (Corollary 3.56(3)).
+(3) |X| ≤ 11 cannot be relaxed: the 10-event context of each point blow-up (10,12,13), and of the split (10,12,12) of a
+point of H33, satisfies (T1)–(T3) with ν = 0 for a 12-event X. In the blow-ups A has eight rigid events, some
+|N_A(x)| = 4 and D_X has no edges: exactly the steps that need |X| ≤ 11 fail.
+`search/minimality_work/round3/verify-d20/verify_T.py` (part 1) checks (T1)–(T3) and the identities of the proof on
+these realizations, to 10⁻¹⁴.
+
+**Lemma 3.69 (shape lemma for (10,11,11) in dimension 20).** Take a realization with contexts (10,11,11) in dimension
+20, all probabilities positive, A the 10-event context, W = ψ^⊥ and X′ = Π_X − P as in Section 2.
+(a) A′ ⊕ B′ = A′ ⊕ C′ = W (direct sums), B′ ∩ C′ = Cq for a unit vector q, and B′ + C′ = W.
+(b) Every pair of contexts has eight or nine blocks.
+(c) If some pair has eight blocks, the three projections have eight **common trine planes**: planes T_1, …, T_8 ⊂ W,
+    invariant under Π_A, Π_B and Π_C, on each of which the three act as projections onto real lines at 60° to each
+    other. Then W = T_1 ⊕ … ⊕ T_8 ⊕ T with dim T = 3, T is invariant, A′, B′, C′ restrict on T to the projectors onto a
+    line A_T = Cl and planes B_T, C_T with B_T ∩ C_T = Cq, and tr(A_TB_TC_T) = tr(A_TC_TB_T) = 0 (same letters for
+    the projectors).
+(d) In (c) choose an orthonormal basis e_1 = q, e_2, e_3 of T with B_T = span(e_1, e_2) and C_T = span(e_1, c),
+    c = g e_2 + h e_3, g ≥ 0, h > 0, g² + h² = 1, and write l = x_1e_1 + x_2e_2 + x_3e_3 and z = ⟨c|l⟩. Then the trace
+    condition reads |x_1|² + g x̄_2 z = 0.
+
+*Proof.*
+(a) By Corollary 3.56(4), S_A ∩ S_B = S_A ∩ S_C = Cψ, S_A + S_B = S_A + S_C = C^20 and dim(S_B ∩ S_C) = 2. So
+A′ ∩ B′ = 0 and dim A′ + dim B′ = 9 + 10 = 19 = dim W, i.e. A′ ⊕ B′ = W, and likewise for C. B′ ∩ C′ = (S_B ∩ S_C) ⊖ ψ
+is a line Cq, and dim(B′ + C′) = 10 + 10 − 1 = 19.
+(b) Theorem 3.53(a) gives at least eight blocks. A pair (A, X) has at most dim A′ = 9 blocks, and (B, C) at most
+dim B′ − dim(B′ ∩ C′) = 9, since B′ contains the cap and one u_j per block.
+(c) Eight blocks give Σ_j κ_j(1 − κ_j) ≥ 2 with eight terms of at most 1/4, so κ_j = 1/2 and σ = 0, and every term on
+the left of Theorem 3.53(a) vanishes: Π_Zm_j = m_j and Π_Zp_j = 0 for the third context Z (and Π_Z ⊥ cap). So each
+block plane is invariant under all three projections, which form a trine on it (step 4 of the proof of
+Theorem 3.53). The complement T of the eight planes in W is invariant, of dimension 19 − 16 = 3, and A′, B′, C′ have
+ranks 9 − 8 = 1, 10 − 8 = 2, 10 − 8 = 2 on it. On each plane B′ and C′ restrict to different lines, so
+B′ ∩ C′ = B_T ∩ C_T and q ∈ T. Triangle-freeness gives tr(A′B′C′) = tr(B′A′C′) = −1 (step 1 of the proof of
+Theorem 3.53). On a trine plane, with unit vectors a, b, c along the three lines, either order contributes
+⟨a|b⟩⟨b|c⟩⟨c|a⟩ = −1/8 (each overlap is ±1/2, and the product does not depend on the signs of a, b, c). The eight
+planes give −1, so the tail traces vanish.
+(d) Such a basis exists: B_T ∩ C_T = Ce_1 and B_T ≠ C_T, so a unit vector c ∈ C_T ⊖ e_1 is not a multiple of e_2;
+choose the phase of c so that g ≥ 0 and the phase of e_3 so that h > 0. Then
+B_TC_T = e_1e_1† + g e_2c†, so tr(A_TB_TC_T) = ⟨l|B_TC_T|l⟩ = |x_1|² + g x̄_2 z, and tr(A_TC_TB_T) is its complex
+conjugate. ∎
+
+**Theorem 3.70 ((10,11,11) in dimension 20).** In a realization with contexts (10,11,11) in dimension 20 and all
+probabilities positive, every pair of contexts has exactly nine blocks: (A, B) nine blocks and a one-dimensional
+B-sector, (A, C) nine blocks and a one-dimensional C-sector, (B, C) nine blocks and the cap Cq. If the three
+projections have eight common trine planes at all, then, in the coordinates of Lemma 3.69(d), x_1 = ⟨q|l⟩ ≠ 0 and g,
+x_2, z are non-zero; after rephasing all tail coordinates are real, with x_1, x_2 > 0 and z < 0. This sub-case, called
+**(i-gen)**, is open.
+
+*Proof.* By Lemma 3.69(b), (c), if no eight common trine planes exist, every pair has nine blocks. Suppose they exist.
+The eight planes are blocks of every pair, and the other blocks of a pair lie in T:
+* (A, B): l ∈ B_T is impossible (A′ ∩ B′ = 0). If l ⊥ B_T, i.e. x_1 = x_2 = 0, there is no block in T (l spans an
+  A-sector); otherwise there is one.
+* (A, C): no block in T iff l ⊥ C_T, i.e. x_1 = z = 0.
+* (B, C): B_T ∩ C_T = Ce_1 is the cap; there is one block (spanned by e_2 and c) iff g = ⟨e_2|c⟩ > 0, none iff g = 0.
+As |x_1|² = −g x̄_2 z, x_1 = 0 iff g x_2 z = 0 iff some pair has eight blocks. It remains to exclude x_1 = 0. Apply
+Lemma 3.68 to A and X ∈ {B, C}:
+* (T1): E = 0 on ψ and on the trine planes (F = 3/2 there), and T is E-invariant. S_A = Cψ ⊕ (the A-lines of the
+  planes) ⊕ Cl, so Eg = ⟨l|g⟩El for g ∈ S_A: (T1) with h = El = E_Tl.
+* (T2): Π_AΠ_XΠ_A is 1 on ψ, 1/4 on the A-lines of the planes (lines at 60°), and maps l to ⟨l|X_T|l⟩l. So (T2)
+  holds with ν = ν_X := ‖X_Tl‖².
+* (T3): on T, E_T = ll† + B_T + C_T − 3/2, so 2X_TE_Tl = X_Tl + 2X_TY_Tl for {X, Y} = {B, C}; (T3) for X holds iff
+  X_TY_Tl = 0. Now B_TC_Tl = x_1e_1 + g z e_2 and C_TB_Tl = x_1e_1 + g x_2 c.
+If x_1 = 0, then g x̄_2 z = 0: for g = 0 both vanish, for z = 0 take X = B, for x_2 = 0 take X = C. Lemma 3.68
+(|A| = 10, |X| = 11) then gives l ∈ S_A ∩ S_X with l ⊥ ψ, contradicting Corollary 3.56(4). So x_1 ≠ 0, and g, x_2, z
+≠ 0. Rephase l so that x_1 > 0, and e_2, e_3, c by a common phase so that x_2 > 0 (this keeps g, h ≥ 0); then
+z = −x_1²/(g x_2) < 0 and h x_3 = z − g x_2 is real. Finally, with nine blocks the dimension counts of
+Lemma 3.69(a) leave no A-sector, a one-dimensional B-sector (C-sector) for (A, B) (for (A, C)) and no joint complement,
+and for (B, C) the cap Cq and no sectors. ∎
+
+The nine-block case without common trine planes contains every blow-up of Proposition 3.67 (there q = e ⊥ S_A, so
+⟨q|l⟩ = 0 for every l ∈ S_A, and by the theorem there are no common trine planes), so it cannot be closed without
+settling dimension 19. `verify_T.py` (part 2) checks
+the tail formulas, (T1)–(T3) and the block, cap and sector counts on the projector model Cψ ⊕ eight trines ⊕ C³ with
+random complex tails in all four sub-cases (100 each, errors ≤ 10⁻¹⁵): in (i-gen) all pairs have nine blocks, and
+g = 0, x_1 = z = 0, x_1 = x_2 = 0 give eight blocks in (B, C), (A, C), (A, B) respectively.
+
+**Theorem 3.71 ((10,10,11) and (10,10,10) in dimension 20).** A realization with contexts (10,10,11) in dimension 20
+and all probabilities positive (A_1, A_2 the 10-event contexts, C the third) has no eight common trine planes, and
+every pair has exactly nine blocks: (A_1, A_2) nine blocks and a one-dimensional joint complement J, (A_i, C) nine
+blocks and a one-dimensional C-sector. A realization with contexts (10,10,10) in dimension 20 also has no eight common
+trine planes, and every pair has nine blocks.
+
+*Proof.* By Corollary 3.56(3) all three intersections are Cψ. For (A_1, A_2) with b blocks, 2b + 2(9 − b) + dim J = 19,
+so dim J = 1. For (A_i, C), the sectors have dimensions 9 − b and 10 − b and 2b + (9 − b) + (10 − b) = 19, so there is
+no joint complement. Theorem 3.53(a) gives b ≥ 8, and b ≤ 9; b = 8 gives eight common trine planes, as in
+Lemma 3.69(c). So it suffices to exclude eight common trine planes. If they exist, their complement T in W has
+dimension 3, and A_1, A_2, C restrict on T to lines Cl_1, Cl_2 and a plane C_T; the trace condition (as in
+Lemma 3.69(c)) is tr(A_{1,T}A_{2,T}C_T) = ⟨l_1|l_2⟩⟨l_2|C_Tl_1⟩ = 0. (T1) and (T2) hold for A = A_1 as in Theorem 3.70,
+with h = E_Tl_1 and E_T = l_1l_1† + l_2l_2† + C_T − 3/2.
+* If l_1 ⊥ l_2, take X = C (11 events): 2C_TE_Tl_1 = C_Tl_1 + 2⟨l_2|l_1⟩C_Tl_2 = C_Tl_1, which is (T3).
+* If ⟨l_2|C_Tl_1⟩ = 0, take X = A_2 (10 events): ⟨l_2|E_Tl_1⟩ = ⟨l_2|l_1⟩/2 + ⟨l_2|C_Tl_1⟩, so
+  2P_{l_2}E_Tl_1 = ⟨l_2|l_1⟩l_2 = P_{l_2}l_1, which is (T3).
+In both cases Lemma 3.68 gives l_1 ∈ S_{A_1} ∩ S_X with l_1 ⊥ ψ, contradicting Corollary 3.56(3).
+For (10,10,10) in dimension 20 the tail consists of three lines Cl_1, Cl_2, Cl_3 in T with
+⟨l_1|l_2⟩⟨l_2|l_3⟩⟨l_3|l_1⟩ = 0, so l_i ⊥ l_j for some i ≠ j. Let k be the third index; with A = A_i and X = A_k,
+⟨l_k|E_Tl_i⟩ = ⟨l_k|l_i⟩/2 + ⟨l_k|l_j⟩⟨l_j|l_i⟩ = ⟨l_k|l_i⟩/2, so 2P_{l_k}E_Tl_i = P_{l_k}l_i, and the same
+contradiction follows. ∎
+
+Splitting a C-event of a dimension-19 realization (Corollary 3.64) gives a (10,10,11) realization in dimension 20 of the
+remaining kind: nine blocks in every pair, and the new direction e spans J and lies in S_C, so it is the C-sector of
+both (A_1, C) and (A_2, C). `verify_T.py` (part 3) checks the (T3) computations on 300 random complex tails of each kind
+(errors ≤ 3·10⁻¹⁵). No test realization has these partitions in dimension 20.
+
+## 7. Which pairs extend
 
 **Proposition 3.57 (computer-assisted, exact certificates).** There are three-context GHZ graphs with contexts
 (10,11,29) (50 events), (11,11,16) (38 events) and (11,11,14) (36 events), all events of positive probability.
@@ -354,7 +693,42 @@ the third context is limited collectively, by mutual orthogonality.
 Theorem 1.2 this reads: a 9-event context forces 12, a 10-event context forces 11. It would give d_min = 20 and leave
 (10,11,11) as the only partition below 33 events.
 
-## 7. Smaller facts and routes that do not close
+## 8. Smaller facts and routes that do not close
+
+**Proposition 3.72 (3-path coupling and the cubic identity).** In any realization, in any dimension, let
+δ_x = 1/9 − c_x.
+(a) For events x ≠ x′ of one context X, with Y and Z the other contexts, put T_xx′ = ⟨g_x|Π_YΠ_Z + Π_ZΠ_Y|g_x′⟩, the
+    sum over the paths x–y–z–x′ and x–z–y–x′ (y ∈ Y, z ∈ Z) of the products of overlaps. Then
+    T_xx′ = ⟨Eg_x|Eg_x′⟩ + (9/4)s_xs_x′, hence |T_xx′ − (9/4)s_xs_x′| ≤ (9/4)√(δ_xδ_x′).
+(b) If no such path joins x and x′, then c_x + c_x′ ≤ 1/9.
+(c) Let G = I + Y be the Gram matrix of all events and s = (s_x). Then
+    M := (⟨Eg_x|Eg_y⟩)_{x,y} = I/4 − (3/4)Y + Y³ − (9/4)ss^T   (no Y² term).
+    Its diagonal is (9/4)δ_x (Lemma 1.1), and its 2 × 2 minors on one context are (a). For events a, b of different
+    contexts with Y_ab = (Y³)_ab = 0 (non-adjacent, no walk of length 3), c_a + c_b ≤ 1/9.
+
+*Proof.* With EP = PE = 0 and F = E + 3/2 + (3/2)P, (F − 1)(F − 2) = E² − 1/4 + (9/4)P. For g, g′ ∈ S_X,
+(F − 1)g = (Π_Y + Π_Z)g, so ⟨g|(F − 1)(F − 2)|g′⟩ = ⟨g|(Π_Y + Π_Z)² − (Π_Y + Π_Z)|g′⟩ = ⟨g|Π_YΠ_Z + Π_ZΠ_Y|g′⟩. For
+g = g_x, g′ = g_x′ this gives T_xx′ = ⟨Eg_x|Eg_x′⟩ − ⟨g_x|g_x′⟩/4 + (9/4)s_xs_x′ with ⟨g_x|g_x′⟩ = 0, and Cauchy–Schwarz
+with ‖Eg‖² = (1 − 9c)/4 = (9/4)δ (Lemma 1.1) gives (a). In (b), T_xx′ = 0, so c_xc_x′ ≤ δ_xδ_x′, i.e. c_x + c_x′ ≤ 1/9.
+(c) Fψ = 3ψ gives E = (F − 3/2)(1 − P) and E² = (F − 3/2)² − (9/4)P. With V the matrix whose columns are the g_x,
+V†F^kV = G^{k+1} and V†PV = ss^T, so M = p(G) − (9/4)ss^T with p(t) = t(t − 3/2)², and p(1 + y) = y³ − (3/4)y + 1/4.
+(Y³)_xx = 0 by triangle-freeness. Within X, Y_xx′ = 0 and (Y³)_xx′ = T_xx′ (a walk x–w–w′–x′ has w, w′ in the two other
+contexts). For a, b as stated, M_ab = −(9/4)s_as_b, and M ≥ 0 gives (81/16)c_ac_b ≤ (81/16)δ_aδ_b, i.e.
+c_a + c_b ≤ 1/9. ∎
+
+(b) also follows from the contraction argument of Propositions 3.13–3.14: merging x and x′ creates no triangle, and
+Lemma 1.1 applies to the merged event of probability c_x + c_x′. The new content is the quantitative form (a), whose
+error is of order δ, not √δ. M ≥ 0 carries no information beyond G ≥ 0: Gs = 3s and the spectrum of G lies
+in [0, 3], so M = p(G)(1 − ss^T/3) is positive semidefinite for every realization; all its information is in the zero
+pattern of Y and Y³. The same holds for every cubic f without y² term that is ≥ 0 on [−1, 2] ⊇ spec Y: the matrix
+f(Y) − (f(2)/3)ss^T is positive semidefinite, with diagonal f(0) − (f(2)/3)c_x. Such cubics form a cone with extreme
+rays f_r = (y − r)²(y + 2r) = y³ − 3r²y + 2r³, r ∈ [1/2, 2], and (2 − y)(1 + y)² (an extreme member has a double root in
+[−1, 2] or vanishes at both ends, and its roots sum to 0). M is f_{1/2}; for f_r the diagonal is 2r³ − κ_rc_x with
+κ_r = (2 − r)²(2 + 2r)/3, which vanishes at rigid events only for r = 1/2, and a pair a, b as in (c) gets
+c_a + c_b ≤ 2r³/κ_r = 3r³/((2 − r)²(1 + r)). This bound increases with r, so M gives the strongest one, 1/9.
+`search/minimality_work/round3/verify-d20/verify_P1M.py` checks (a) on 21 test realizations (attained by some pairs of
+H33 and of its blow-ups and splits, strict with margin at least 0.009 on the certified examples) and (c) to 2·10⁻¹⁵;
+pairs as in (c) occur only in the degenerate realizations with an event of probability 0, and satisfy the bound.
 
 * **Reflection form of Lemma 1.1.** For an event x of context k let Q_x be the projector onto
   span{g_y : y ∈ N_l(x)} ⊕ span{g_y : y ∈ N_m(x)} and R_x = 2Q_x − 1. Then (Π_l + Π_m)g_x = Q_x g_x, so
@@ -375,3 +749,14 @@ Theorem 1.2 this reads: a 9-event context forces 12, a 10-event context forces 1
 * **Spectral moments** (Σf = n − 3 and Σf(f − 3/2)² = (n − 27)/4 on ψ^⊥; the second is equivalent to
   Σf(f − 1)(f − 2) = 6 Re tr(A′B′C′) = −6) admit the spectrum {1, 2, 2, (3/2)^16} for n = 32, d = 20, so they alone
   exclude nothing.
+* **The sub-case (i-gen) of Theorem 3.70.** In the coordinates of Lemma 3.69(d), with v_1 = B_Tl, v_2 = 2B_TE_Tl,
+  ν_B = ‖v_1‖² (and likewise for C), Δ_X = ‖v_2‖² − ν_X and h = E_Tl, the following hold and close nothing:
+  x_1² ≤ 1/8 (Theorem 3.53(a) for (B, C), whose only non-trine block is span(e_2, c), gives 2x_1² ≤ g(1 − g));
+  Δ_B = 4x_1² + 4g²z², Δ_C = 4x_1² + 4g²x_2², and ‖v_2‖ ≤ 2‖h‖ = 1; the tail component of every B-event is real up to
+  one phase, and 1 − 9c_b = α² + β² + 2εαβ for its coordinates α, β along v_1/‖v_1‖ and the unit vector of the
+  B-sector of (A, B), with ε = 4x_1ν_B/x_2 ≤ 1; f_X(a) ≤ (2c_a + Δ_X(1 − 9c_a))/(6c_a + Δ_X(1 − 9c_a)) for a ∈ A
+  and X ∈ {B, C}; and 3c_a(2 − 3f_B(a) − 3f_C(a)) = |λ_a|²(ν_B + ν_C − 4‖Q_ah‖²), with Q_a the projector onto
+  span{g_y : y ∈ N_B(a) ∪ N_C(a)}, so f_B(a) + f_C(a) ≤ 2/3 when ν_B + ν_C ≥ 1. Proofs:
+  `search/minimality_work/round2/d20/NOTES.md` (entry 8) and the referee's re-derivation in
+  `search/minimality_work/round3/verify-d20/VERDICTS.md`; `verify_P1M.py` checks them on 20000 random tails and
+  `verify_D8.py` the last identity on the realizations with a one-line E-image.

@@ -48,7 +48,8 @@ class Real:
         self.D, self.n = self.V.shape; self.I = [np.where(self.ctx == t)[0] for t in range(3)]
         Pi = [self.V[:, I] @ self.V[:, I].conj().T for I in self.I]
         M = Pi[0] @ Pi[1] @ Pi[2] @ Pi[1] @ Pi[0]; psi = np.linalg.eigh((M + M.conj().T) / 2)[1][:, -1]
-        ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1).conj()[None, :]
+        # ov_x = <g_x|ψ>; g_x -> (ov_x/|ov_x|) g_x makes <g_x|ψ> = |ov_x| (conj(ov_x/|ov_x|)·ov_x), also for complex events
+        ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
         self.psi, self.c = psi, np.abs(self.V.conj().T @ psi) ** 2
         self.Pi = [self.V[:, I] @ self.V[:, I].conj().T for I in self.I]; self.P = np.outer(psi, psi.conj())
         self.E = sum(self.Pi) - 1.5 * np.eye(self.D) - 1.5 * self.P

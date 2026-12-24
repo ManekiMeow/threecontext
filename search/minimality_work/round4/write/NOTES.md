@@ -56,6 +56,31 @@ Decisions: Lemma 3.68 stated for positive realizations (as verified); Theorem 3.
 nu = |<l_A|l_B>|^2 < 1 by Cor 3.56(3) (referee's version); remark nu = 0 <=> (H)(i),(ii) with q = l, (T1) => (H)(iii).
 Row/column formulas written with <v|g_a>, <l|g_x> expansions (no conjugated sums).
 
-## 11:40 UTC  section 6 (3.63-3.71) written into exclusions/13; fixed wording (intro 'exact', remark (1) of 3.68,
+## 11:33 UTC  section 6 (3.63-3.71) written into exclusions/13; fixed wording (intro 'exact', remark (1) of 3.68,
 remark (3) restricted D_X/|N_A| claims to the blow-ups as in VERDICTS, blow-up remark after 3.70). Next: section 8
 (Prop 3.72, (i-gen) bullet), headers, README, RESULTS.
+
+## 11:44 UTC  final report
+
+Done:
+* exclusions/13-pair-reduction.md: new section 6 "Vertex splits, exact pairs and one-line tails; dimension 20" with
+  Lemma 3.63 (vertex splitting), Corollary 3.64 (upward closure), Lemma 3.65 (exact pairs), Corollary 3.66 (equality case
+  of Thm 3.53 is an exact pair), Proposition 3.67 (blow-up reduction), Lemma 3.68 (one-line tail, = Lemma T with the
+  referee's citation fix: Cor 3.56(3),(4) and Cor 3.66(d) for (A1,A2) of (10,10,12)), Lemma 3.69 (shape lemma),
+  Theorem 3.70 ((10,11,11) in d = 20, (i-gen) left open), Theorem 3.71 ((10,10,11), (10,10,10) in d = 20).
+  Old sections 6, 7 are now 7, 8. Section 8 starts with Proposition 3.72 (P1 + M identity, corrected cubic remark:
+  extreme rays (y - r)^2 (y + 2r), r in [1/2, 2], and (2 - y)(1 + y)^2; best cross bound 1/9 at r = 1/2) and ends with
+  an unnumbered (i-gen) bullet (D20-8). Header statements line and computation-file list updated.
+* Also corrected the closing sentence of section 4 (it claimed C psi for every pair with a 10-event context in all four
+  open partitions; for the two 10-event contexts of (10,10,12) this needs Cor 3.62 or 3.66(d)) -- same issue as the
+  referee's citation fix for Lemma T.
+* Replaced the double-struck C (which I had typed) by plain C, the file's convention.
+* exclusions/README.md row 13; RESULTS.md summary rows (2) and (4), section 3.10 code line, bullets for 3.63-3.71 after
+  3.62 and for 3.72 after Conjecture 3.58, routes bullet ((i-gen)), Files entry for search/minimality_work/ (rounds 1-4,
+  split_check.py, verify-d20 scripts).
+* search/pair_intersection.py: rephasing in class Real fixed (ov/|ov| instead of its conjugate); output unchanged on
+  the real test realizations (byte-identical), complex phases now give <g|psi> = sqrt(c) to 5e-17.
+Gaps: none found; every proof re-derived by hand. Numerical claims in the text are taken from the logs
+(verify_P/D1/T/P1M/D8 .log, split_check.py) and re-read before citing.
+Note: one read-only `git show HEAD:...` was used once to compare characters with the committed file (no git writes).
+§3.9 of RESULTS.md left unchanged.

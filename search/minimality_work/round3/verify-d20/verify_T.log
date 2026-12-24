@@ -1,0 +1,37 @@
+PART 1: Lemma T identities on realizations with a 10-event context of rank-1 E-image
+  blow-up point-C (10, 12, 13): A = ctx0, (T1) err 2.6e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 9.1e-15, sum s lam = 8.9e-18
+     X = ctx1 (|X| = 12): nu = 0.000000, (T2) err 4.8e-15, (T3) err 1.0e-16 | edge 1.3e-15 row 8.1e-16 col 1.1e-15 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 13): nu = 1.000000, (T2) err 4.4e-15, (T3) err 1.1e-16 | edge 1.3e-15 row 7.4e-16 col 1.1e-15 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+  blow-up point-B (10, 13, 12): A = ctx0, (T1) err 2.5e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 9.1e-15, sum s lam = 2.9e-17
+     X = ctx1 (|X| = 13): nu = 1.000000, (T2) err 4.4e-15, (T3) err 1.7e-16 | edge 1.4e-15 row 8.9e-16 col 1.1e-15 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 12): nu = 0.000000, (T2) err 4.1e-15, (T3) err 1.6e-16 | edge 1.3e-15 row 8.5e-16 col 1.1e-15 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+  certified (10,11,29): 10-context 0 has E-image rank 9 (Lemma T not applicable)
+  complex point-C (10,12,13): A = ctx0, (T1) err 2.6e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 1.0e-14, sum s lam = 3.8e-17
+     X = ctx1 (|X| = 12): nu = 0.000000, (T2) err 4.3e-15, (T3) err 1.5e-16 | edge 1.7e-15 row 9.6e-16 col 1.2e-15 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 13): nu = 1.000000, (T2) err 4.3e-15, (T3) err 1.7e-16 | edge 1.6e-15 row 8.9e-16 col 1.2e-15 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+  degen split point, e in C (10,12,13): A = ctx0, (T1) err 2.9e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 8.4e-15, sum s lam = 4.1e-17
+     X = ctx1 (|X| = 12): nu = 0.000000, (T2) err 5.4e-15, (T3) err 1.5e-16 | edge 1.2e-15 row 5.2e-16 col 8.3e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 13): nu = 1.000000, (T2) err 5.2e-15, (T3) err 9.0e-16 | edge 1.0e-15 row 4.4e-16 col 8.3e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+  degen split point, e in B (10,13,12): A = ctx0, (T1) err 2.9e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 8.4e-15, sum s lam = 4.1e-17
+     X = ctx1 (|X| = 13): nu = 1.000000, (T2) err 5.5e-15, (T3) err 9.0e-16 | edge 1.2e-15 row 5.2e-16 col 8.3e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 12): nu = 0.000000, (T2) err 5.2e-15, (T3) err 1.2e-16 | edge 1.0e-15 row 4.4e-16 col 8.3e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+  blow certified 10_11_29 on ctx1-ctx2: 10-context 0 has E-image rank 9 (Lemma T not applicable)
+  point split (10,12,12): A = ctx0, (T1) err 2.9e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 8.8e-15, sum s lam = 5.2e-18
+     X = ctx1 (|X| = 12): nu = 0.000000, (T2) err 5.4e-15, (T3) err 2.8e-17 | edge 1.2e-15 row 5.9e-16 col 9.4e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 12): nu = 0.000000, (T2) err 5.1e-15, (T3) err 3.2e-17 | edge 1.2e-15 row 5.2e-16 col 9.4e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 4, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+  point-C + B-line split (10,13,13): A = ctx0, (T1) err 2.8e-15, ||h||^2 = 0.250000, max| |lam|^2 - (1-9c) | = 8.4e-15, sum s lam = 3.7e-19
+     X = ctx1 (|X| = 13): nu = 0.000000, (T2) err 5.0e-15, (T3) err 2.8e-16 | edge 1.2e-15 row 6.3e-16 col 8.9e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+     X = ctx2 (|X| = 13): nu = 1.000000, (T2) err 4.7e-15, (T3) err 2.4e-16 | edge 1.0e-15 row 5.9e-16 col 8.9e-16 | max f_X(a) = 0.3333, max f_A(x) = 0.3333, max|N_A(x)| = 4, max|N_X(a)| = 5, D_X: 0 edges, 10 components, edge-identity err 0.0e+00
+PART 2a: (10,11,11) model psi + 8 trines + tail (q = e1, B_T = <e1,e2>, C_T = <e1,c>, A_T = <l>), random complex data
+   worst errors: {'T1': '6.6e-16', 'T2': '2.5e-16', 'T3eq': '9.7e-16', 'BC': '1.1e-16', 'CB': '8.3e-17', 'trace': '5.7e-17'} (T3eq = | ||Pi_X(2h-l)|| - 2||X_T Y_T l|| |)
+   i-gen (x1 != 0) : (blocks, cap, secA, secB) of (A,B), (A,C), (B,C); tr(A'B'C') = -1:
+         ((9, 0, 0, 1), (9, 0, 0, 1), (9, 1, 0, 0), np.True_)  x100
+   g = 0           : (blocks, cap, secA, secB) of (A,B), (A,C), (B,C); tr(A'B'C') = -1:
+         ((9, 0, 0, 1), (9, 0, 0, 1), (8, 1, 1, 1), np.True_)  x100
+   x1 = z = 0      : (blocks, cap, secA, secB) of (A,B), (A,C), (B,C); tr(A'B'C') = -1:
+         ((9, 0, 0, 1), (8, 0, 1, 2), (9, 1, 0, 0), np.True_)  x100
+   x1 = x2 = 0     : (blocks, cap, secA, secB) of (A,B), (A,C), (B,C); tr(A'B'C') = -1:
+         ((8, 0, 1, 2), (9, 0, 0, 1), (9, 1, 0, 0), np.True_)  x100
+PART 3: (10,10,11) model: A1_T = <l1>, A2_T = <l2>, C_T plane in C^3 with <l1|l2><l2|C_T l1> = 0; (10,10,10): three lines with zero triple product
+   (10,10,11): max ||Pi_X(2h - l1)|| over 300 tails = 2.6e-15, max |tr(A1'A2'C') + 1| = 4.8e-16
+   (10,10,10): max ||Pi_{A_k}(2h - l_i)|| over 300 tails = 1.5e-15
