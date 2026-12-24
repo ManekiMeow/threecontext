@@ -1,0 +1,5 @@
+{"type":"launched","inputSha256":"7198b29970fa8c60c728e3e450a65faf3fc27c554e17b464fc9a3675fec176ec"}
+{"type":"started","key":"v2:a0360ac51cf93d8c124e0f4f015b35502d2724d284774ba609e2037ab85ff422","agentId":"af230a165e3c973b8","label":"verify:d20","phase":"Attack"}
+{"type":"started","key":"v2:32c9e453e75ab01bd31c2bc7dd423981eb41a73c0dc35e3d1c5f79345f38f898","agentId":"a9270f48546ce16e9","label":"attack:frame","phase":"Attack"}
+{"type":"started","key":"v2:0196ac3595752bc0af3b5e369de7d27eefae194e04eeb1bbcc7a2f89216db93c","agentId":"ae735cf6b4526ef98","label":"attack:twoten","phase":"Attack"}
+{"type":"started","key":"v2:5ef35286764a1d0d8520308aa30fcbf5e09959e5c1b1c4303401705506d1e4f0","agentId":"a586e009c7d14ed26","label":"attack:dim19","phase":"Attack"}
