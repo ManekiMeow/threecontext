@@ -54,3 +54,28 @@ dimension +1 per split, spectrum of E gains exactly one eigenvalue -1/2); mergin
 original sizes and dimension (all errors <= 6e-15).  E.g. H33 split of a point gives (10,12,12) in d = 21 (an S18 pair).
 Caveat noted: pair_intersection.Real rephases events by conj(phase), which makes <g|psi> = ov^2/|ov| (not |ov|) for complex
 overlaps; harmless for the real test realizations, but use explicit overlaps for complex ones (done in merge()).
+
+## Entry 4: what is new in entry 2, and corollaries via Prop 3.13 (all PROVED, elementary)
+Literature check: LEMMA MERGE is a special case of Prop 3.13/3.14 (contraction of a class of events with no 3-path
+x-y-z-x' between them; twins have no such path).  A "degenerate split" of an H33 point appears in exclusions/02
+(with e added as a prob-0 event to keep n = 2d-7) and RESULTS calls twin-free graphs the meaningful ones; but the
+consequence for the OPEN PARTITIONS (upward closure, positive probabilities) is recorded nowhere.  New corollaries:
+ C1 (poset).  Realizability is upward closed under (10,10,10) < (10,10,11) < (10,10,12) and (10,10,11) < (10,11,11)
+    (split = +1 event in one context, +1 dimension).  Hence
+      n_min = 33  <=>  neither (10,10,12) nor (10,11,11) is realizable (in any dimension);
+      n_min <= 31 <=> (10,10,11) realizable;  n_min = 30 <=> (10,10,10) realizable;  d_min = 19 <=> (10,10,10) in d = 19.
+ C2 (merge-equivalences; D_X = graph on context X joining x, x' iff a 3-path x-y-z-x' through the other contexts).
+      (10,10,10) realizable <=> some (10,10,11) realization has a non-edge of D_C;
+      (10,10,11) realizable <=> some (10,10,12) realization has a non-edge of D_C
+                            <=> some (10,11,11) realization has a non-edge of D_B or D_C;
+      (10,10,10) realizable <=> some (10,10,12) realization has chi(D_C) <= 10 (two disjoint non-edges or an
+                                independent triple).
+    (=> : split; twins are D-non-adjacent.  <= : Prop 3.13 contraction of one (two) D-independent class(es); the
+    contexts stay >= 10 so Thm 1.2 is not violated; dimension does not increase.)
+ C3 (minimal counterexample).  If n_min < 33, every realization with n_min events is twin-free and has D_X complete
+    for all three contexts (else contract to n_min - 1 events).  For a 10-event context this was Prop 3.13 already;
+    the new part is the 11- and 12-event contexts (Prop 3.13 alone allows a star / a few missing pairs there).
+ C4 (sharpness modulo d = 19).  Cor 3.56's bounds d >= 20 for (10,10,11) and d >= 21 for (10,10,12) are attained by
+    single/double C-splits of a d = 19 (10,10,10); improving either by one excludes d = 19.
+Status of the direction's targets in this light: every one of them implies d_min = 20; the only parts of
+(10,10,11)/(10,10,12) not implied by smaller partitions are the D-complete (in particular twin-free) realizations.
