@@ -5,10 +5,10 @@ DEADLINE: 2026-12-24 14:45:18 UTC (70 minutes)
 
 ## Log
 
-### entry 1 (13:50 UTC) read CONTEXT2-5, exclusions/13 (3.52-3.72), round4/rank1/NOTES.md, verify:rank1 verdicts,
+### entry 1 (13:41 UTC) read CONTEXT2-5, exclusions/13 (3.52-3.72), round4/rank1/NOTES.md, verify:rank1 verdicts,
 twoten NT proof. Setting = RK1-7 normal form (notation of round4/rank1 entry 4/6; corrected (S3) signs for Z).
 
-### entry 2 (13:50 UTC) OBSERVATION (to be proved/checked): the pair (B,C) of (10,10,x) satisfies (T2) of Lemma 3.68
+### entry 2 (13:41 UTC) OBSERVATION (to be proved/checked): the pair (B,C) of (10,10,x) satisfies (T2) of Lemma 3.68
 with l_B = b' and nu_BC = ||P_C' b'||^2.  Pi_B Pi_C Pi_B = P + (Pi_B - P - b'b'^*)/4 + nu_BC b'b'^*.
 (Pi_B Pi_C y_N = y_N/4, Pi_B Pi_C b' = ||P_C' b'||^2 b', trines 1/4.)  So GP8 (which needs only a unit l in S_B - psi,
 (T2), positivity, connectivity of D_C^B) applies to (B,C): D_C^B is DISCONNECTED (else b' in S_B cap S_C).
@@ -77,3 +77,113 @@ seven planes); its algebra is GP8's (verified round 4) with (lam, l) replaced by
      contradiction.  So D_C^B is connected, contradicting (BC3).  Mass version: B and C are 10-contexts without rigid
      events (Cor 3.2 in (10,10,x)), and 4 events of such a context have mass > 1/3 (their deficit would be >= 1/9, the
      whole budget, leaving 6 rigid events), so f <= 1/3 gives degree <= 3.  QED
+
+### entry 7 (16:10 UTC) general form of the row defect (PROVED, general; check_rowid.py) and a remark on d = 19
+(GD) In ANY realization, for contexts X != Z:  Pi_X (Pi_Z E + E Pi_Z) Pi_X = Pi_X E^2 Pi_X + Pi_X Pi_Z Pi_X - Pi_X/4 - (3/4) P.
+     Proof: Pi_Z E + E Pi_Z = (Pi_Z Pi_X + Pi_X Pi_Z) + (Pi_Z Pi_Y + Pi_Y Pi_Z) - Pi_Z - 3P (expand E, use Pi_Z P = P);
+     compress to S_X: the X-terms give Pi_X Pi_Z Pi_X + Pi_X Pi_Z Pi_X, and Pi_X(Pi_Y Pi_Z + Pi_Z Pi_Y)Pi_X =
+     Pi_X(E^2 - 1/4 + (9/4)P)Pi_X (Prop 3.72's identity (F-1)(F-2) = E^2 - 1/4 + (9/4)P, compressed to S_X).
+     Hence the defect of the general row identity 3c_x(1-3f_Z(x)) = Delta(g_x) + 4 sum_{z notin N_Z(x)} |<g_z|E g_x>|^2 is
+       Delta(g) = ||E g||^2 + ||Pi_Z g||^2 - 1/4 - (3/4)|<psi|g>|^2 - 4||Pi_Z E g||^2   (g in S_X).
+     (Lemma 3.68 is the case Delta = 0; for (B,C) in the seven-plane case (BC1) gives ||Pi_C g_b||^2 = 1/4 + (3/4)c_b +
+     (nu_BC - 1/4)|y_b|^2 and Delta reduces to entry 6's formula.)  Caveat: the row identity itself is equivalent to the
+     edge formula (P_N Pi_Y g_x = 0 for N = N_Z(x)); all its content is in Delta.
+     Check (check_rowid.py): all 21 test realizations of rlz.py (incl. complex, split, degenerate), 1592 (event, context)
+     pairs: row identity 5.1e-15; operator identity (GD) on all ordered context pairs 3.6e-14.
+(R19) d = 19 (10,10,10), seven planes: R' = R - N has dimension 2 (RK1-SPLIT), and l_perp, b', c' in R' have the real
+     negative triple product -(3/8)alpha^2 (S2).  Rephasing b', c' so that <l_perp|b'>, <b'|c'> > 0 makes <c'|l_perp> < 0,
+     and then in a basis (l_perp/|l_perp|, f) of R' (f rephased) all three vectors have REAL coordinates (if
+     v = (cos a, sin a), sin a != 0, then <v|c'> real and <c'|l_perp> real force c' real).  So in d = 19 the whole
+     subspace configuration (psi, trines, N, R') is real; with the reality constraints (S5), (S10) every event's
+     R-component is real up to one phase per event.
+
+### entry 8 (16:11 UTC) frame route to a degree bound (DEAD END, quick)
+GF frame of C (rank two when |C| = 10): y_c in C (+) V_C, V_C = span(l, (P_B'-1/2)c'), tr Lambda_{N_C(b)} = |N_C(b)|,
+Lambda_N x_b = z_b.  Splitting Lambda_N = z z^*/(x^*z) + Lambda' (Lambda' x = 0, Lambda' <= D - zz^*/(x^*z) on x^perp) leaves
+a 2-dim complement, so the bound obtained is |N_C(b)| <= 10 - (6c_b - Delta_b)/(c_b + ||P_{V_C} g_b||^2), about 4 at best;
+Theorem 3.60's step-2 trick needs a 1-dim complement (rank one).  Degree <= 4 does not make D_C^B connected
+(floor(d^2/4) <= d - 1 fails at d = 4).  So no unconditional degree bound this way.
+
+# FINAL REPORT (direction seven; 16:12 UTC; working time so far about 34 of 70 minutes, pause 13:48-15:55 not counted)
+SUMMARY.  Target (exclude rank one with seven planes) NOT reached.  New results, all for (10,10,x) (A the rank-one
+10-context, B the other 10-context, C the third), any d:
+ * SEV-BC1: the pair (B,C) has a ONE-LINE Gram structure: Pi_B Pi_C Pi_B = P + (Pi_B - P - b'b'^*)/4 + nu_BC b'b'^*,
+   nu_BC = ||P_C'b'||^2, i.e. (T2) of Lemma 3.68 holds for (B,C) with l = b'; (B,C) has eight principal cosines 1/2
+   (seven common trines + the near-trine block) and a ninth = ||P_C'b'||.  If |C| = 10 also (C,B) has (T2) with l = c'.
+ * SEV-BC3: GP8 applies: the graph D_C^B (B-events with disjoint C-neighbourhoods) is DISCONNECTED; for |C| = 10 also
+   D_B^C.  So: there is a nonempty S in B, |S| <= 5, such that every b in S and b'' notin S have a common C-neighbour.
+ * SEV-DEG (conditional exclusion): the B-C graph has a vertex of degree >= 4; in (10,10,10) the neighbourhood masses
+   f_C(b) <= 1/3 (all b in B) and f_B(c) <= 1/3 (all c in C) cannot all hold.  Equivalently: rank one (seven planes) is
+   excluded in every (10,10,x) under the extra condition 'all B-C degrees <= 3'.
+ * SEV-EDGE, SEV-ROW: exact B-C edge formula and the (B,C) row defect Delta_b = (1-4nu_C)|lam_b|^2 - delta y_b lam_b,
+   which is indefinite: this is exactly why Lemma 3.68's 'f <= 1/3' step (and hence an unconditional exclusion) fails.
+ * SEV-GD (any realization): Pi_X(Pi_Z E + E Pi_Z)Pi_X = Pi_X E^2 Pi_X + Pi_X Pi_Z Pi_X - Pi_X/4 - (3/4)P, giving the row
+   defect in closed form; SEV-R19: in d = 19 (10,10,10) the seven-plane subspace configuration is real.
+OPEN: unconditional degree (or mass) bound for B-C; (10,11,11) (no one-line pair there: (Y,Z) has a 2-dim tail form);
+ d = 19 (10,10,10) seven-plane case itself.
+CLAIMS: SEV-BC1, SEV-BC3, SEV-EDGE, SEV-ROW, SEV-DEG, SEV-GD, SEV-R19 (all PROVED; entries 4, 6, 7).  Builds on verified
+ round-4 RK1-7 (incl. (S6)-(S10), fixed signs), GP8, RK1-8, R3-F6 and exclusions/13 Cor 3.56, Cor 3.62, Cor 3.2.
+CHECKS: check_bc.py (60 synthetic seven-plane configurations, |C| in {10,11,12}, d = 19 and wider, real and complex;
+ all subspace identities <= 7.4e-15); check_rowid.py (21 test realizations, 1592 event-context pairs, <= 5.1e-15; operator
+ identity <= 3.6e-14).  Event-level statements (BC3, DEG, reality) have no test instance: no realization with seven planes
+ is known (the GP8 algebra itself is verified in round 4).
+DEAD ENDS: (1) sign of the (B,C) row formula (Delta_b indefinite: no y^2 term); (2) frame (Lemma 3.59) degree bound for a
+ rank-two context: 2-dim complement gives |N| <= ~4, not 3; (3) degree <= 4 does not make D connected; (4) generalized GP8
+ for 2-dim forms (pairs (A,B), (B,A), (Y,Z) in (10,11,11)): no contradiction (vectors in R^2 can have positive
+ consecutive products and zero weighted sum); (5) the per-event slack identity of (B,C) at A-events is the trace identity
+ (rank one); (6) the 'general row identity' itself is equivalent to the edge formula (all content is in Delta);
+ (7) the isoclinic sub-case nu_BC = 1/4 is Theorem 3.10 at u = 1/2, which gives no contradiction.
+NEXT IDEAS: (a) bound B-C degrees using A: every b with |N_C(b)| >= 4 must satisfy the C-frame positivity with a
+ rank-two Omega_C and the A-frame relation Lambda_{N_A(b)}(s_b, phi_b) = (3s_b, lam_b) simultaneously; (b) exploit that
+ D_C^B and D_B^C are disconnected AND the Gram identity <g_b|Pi_C|g_b''> = (3/4)s s'' + (nu_BC - 1/4) conj(y_b)y_b'' on
+ COVERED pairs (single common neighbour: product of two edge formulas); (c) d = 19: real tail, G_BC = s s^T + kappa y gamma^*
+ + W/2 with W a rank-8 partial isometry and prescribed zeros.
+
+### entry 9 (16:13 UTC) precision fixes to the final report
+* SEV-BC1(c): the cosine 1/2 has multiplicity AT LEAST eight in (B',C'); exactly eight unless nu_BC = 1/4 (then nine:
+  (B,C) is isoclinic at 1/2, Theorem 3.10's u = 1/2 case).  0 < nu_BC < 1: nu_BC = 0 makes b' a B-sector of (B,C) with
+  eight blocks (Cor 3.62 applied to the 10-context B forbids it); nu_BC = 1 puts b' in (S_B cap S_C) - psi = 0
+  (Cor 3.56(1) with the 10-contexts B, A).
+* SEV-DEG uses: every event has a neighbour in each other context (positivity), C has >= 10 events, B has 10.
+* Event-level claims (BC3, DEG, reality of conj(y_b)lam_b) are not numerically testable: no realization with seven
+  planes is known; their algebra is GP8's (verified round 4) and the subspace identities they rest on are checked.
+
+### entry 10 (16:14 UTC) GENERAL FORM: EIGHT HALF-COSINES => ONE-LINE GRAM => D DISCONNECTED (PROVED)
+SEV-HALF8.  In a positive realization (any partition, any d), let B be a 10-event context and C another context with
+S_B cap S_C = C psi.  If the compression of Pi_C to B' = S_B - psi has eigenvalue 1/4 with multiplicity >= 8 (eight
+principal cosines of (B',C') equal to 1/2), then D_C^B is disconnected; if moreover every B-C degree is <= 3 and
+|C| >= 10, there is a contradiction (so such a pair forces a B-C degree >= 4).
+Proof.  Pi_B Pi_C Pi_B = P + P_B' Pi_C P_B' (Pi_C psi = psi kills the cross terms).  With W the 1/4-eigenspace (dim 8; if
+dim 9 take any 8-dim subspace) and l a unit vector spanning B' - W, P_B' Pi_C P_B' = (1/4)P_W + nu ll^*, which is (T2)
+of Lemma 3.68 for (B, C).  GP8 (verified round 4; uses only (T2), positivity, connectivity) gives nu = 1, i.e.
+l in (S_B cap S_C) - psi = 0, if D_C^B is connected.  The degree part is SEV-DEG's counting.  QED
+In the seven-plane rank-one case of (10,10,x) the hypothesis holds for (B,C) by SEV-BC1 (W = trine B-lines + C y_N,
+l = b'), and for (C,B) if |C| = 10.  (In (10,11,11) the seven-plane case gives only seven half-cosines in (A,Y), (A,Z)
+(RK1-CHAR fixed) and a two-dimensional complement in (Y,Z): SEV-HALF8 does not apply there.)
+
+# FINAL REPORT ADDENDUM (16:15 UTC; supersedes the claim list above)
+CLAIMS (all PROVED): SEV-BC1 (one-line Gram of (B,C), entry 4 + entry 9 fix), SEV-HALF8 (general: eight half-cosines in a
+pair with a 10-context => one-line Gram => D disconnected, entry 10), SEV-BC3 (D_C^B disconnected; D_B^C too if |C| = 10),
+SEV-EDGE (E on S_B, B-C edge formula), SEV-ROW (closed-form (B,C) row defect; indefinite), SEV-DEG (conditional exclusion:
+a B-C degree >= 4; (10,10,10): not all f <= 1/3), SEV-GD (general compressed identity for Pi_Z E + E Pi_Z), SEV-R19
+(d = 19 seven-plane configuration real).  Files: NOTES.md, synth_bc.py, check_bc.py, check_rowid.py (this folder).
+Status of the target: rank one with seven planes is excluded in all (10,10,x) under the single extra condition
+'every B-C degree <= 3' (B the other 10-context); unconditionally open, as are (10,11,11) and d = 19 itself.
+
+### entry 11 (16:16 UTC) SEV-HALF8 in general form (PROVED; same proof)
+Let B, C be contexts of a positive realization with |B|, |C| >= 10 and S_B cap S_C = C psi.  If 1/2 is a principal cosine
+of (S_B - psi, S_C - psi) of multiplicity >= |B| - 2 (= dim B' - 1), then (T2) holds for (B,C) with a unit l spanning the
+rest of B', D_C^B is disconnected (GP8: sum_b s_b <l|g_b> = 0, sum_b |<l|g_b>|^2 = 1 hold for any |B|), and some B-C
+degree is >= 4.  Counting for |B| = n >= 10: with all degrees <= 3, s(n-s) <= sum_c (deg_c - 1) <= 3n - |C| <= 3n - 10
+< 3(n-3), so s <= 2, and b in S must reach n - s >= 8 > 6 events.
+Remark: in the seven-plane case of (10,11,11) the pair (Y,Z) has eight half-cosines (7 trines + (y_N, -z_N)) in the
+10-dim Y'; SEV-HALF8 needs nine, i.e. applies in the sub-case where one of the two Y'-Z' cosines is also 1/2.
+
+### entry 12 (16:17 UTC) refinement of SEV-BC3 (PROVED) and stop
+D_C^B is exactly the graph of pairs with no common C-neighbour, and by (BC1) such a pair satisfies
+(nu_BC - 1/4) conj(y_b) y_b'' = -(3/4) s_b s_b''.  So: nu_BC = 1/4 => every two B-events have a common C-neighbour;
+otherwise, with r = y/s and K = 3/(4nu_BC - 1), D_C^B is contained in Z = {conj(r_b) r_b'' = -K}, a disjoint union of complete
+bipartite graphs between partner classes {r = rho}, {r = -K/conj(rho)} (and, if K < 0, cliques on classes with |rho|^2 = -K);
+events with y_b = 0 are covered with all others.  GP8 = 'D_C^B is not connected'.  Without an upper bound on B-C degrees
+these constraints are satisfiable combinatorially (AG(2,3)-type covers), so they cannot close the case alone.
+FINAL: the report above (FINAL REPORT + ADDENDUM + entries 9-12) is the final report of this direction.

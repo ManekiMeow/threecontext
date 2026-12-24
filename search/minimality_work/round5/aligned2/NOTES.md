@@ -117,3 +117,86 @@ DEADLINE: Thu Dec 24 14:45:18 UTC 2026 (70 min)
 * [entry 11] (11,11) MIXED, m = 1 EXCLUDED (PROVED, exact integer certificate count_mix.py).  n4 >= 10 - 2m = 8,
   class sizes n+, n- <= 5 (packing), and (3 - n+)(3 - n-) <= U(1) - 3 = -2: no (n+, n-) with n+ + n- >= 8 satisfies it
   (products 0, 1, 2, 0, 2, 4).  For m = 2..8 the counting leaves the class-size pairs listed in count_mix.log.
+
+* [entry 12, 16:12] MASS OF THE SIZE-4 Z-EVENTS (PROVED, mixed family, any |Z|) and (11,11) MIXED WITH m <= 2 EXCLUDED.
+  (a) MASS-F4.  For z in F4 put tau_z := q_z / x_z in Z'' (x_z = sqrt(10 c_z) > 0) and t_z := ||tau_z||^2.  By (L),
+      ||q_z||^2 = 1 - 10 c_z, so c_z = 1/(10(1 + t_z)); by (M-d) and <g_z|g_z'> = 0, <tau_z|tau_z'> = W_zz'/8 with
+      W = 4 - 3k in {4, 1, -2, -5, -8} (k = |N_A(z) cap N_A(z')|), so t_z t_z' >= W^2/64 >= 1/64 (Cauchy-Schwarz;
+      equality when dim Z'' = 1).  For p := t t' fixed, 1/(1+t) + 1/(1+t') <= 2/(1 + sqrt p) (one-variable calculus:
+      the only interior critical point t = sqrt p is a maximum for p < 1, end values 1), hence for every pair
+      1/(1+t_z) + 1/(1+t_z') <= 16/(8 + |W_zz'|) <= 16/9, and summing over pairs (each z in n4 - 1 pairs):
+         10 * Sum_{F4} c_z <= (1/(n4 - 1)) Sum_{pairs in F4} 16/(8 + |W_zz'|) <= (8/9) n4      (n4 >= 2).
+      With entry 8(c) (Sum_{F4} c_z >= 1 - m/5):  n4 >= (45/4)(1 - m/5)  (m = 1: 9, m = 2: 7, m = 3: 5, m = 4: 3).
+  (b) FIVE-PACKING LEMMA (elementary).  Four-subsets of a 10-set pairwise meeting in <= 1 point: at most 5; if 5, every
+      point lies in exactly two of them, and then no 4-set meets all five in >= 2 points (sum_i |N' cap N_i| =
+      sum_{p in N'} r_p = 8 < 10).  [Six: sum r_p = 24, sum C(r_p,2) >= 18 > 15; five: sum C(r_p,2) <= 10 with
+      sum r_p = 20 forces r_p = 2.]  So in (11,11) a class of size 5 forces the other class to be empty.
+  (c) (11,11) mixed, m in {1, 2}: EXCLUDED.  Exact evaluation (count_mix2.py) of: coverage (3-n+)(3-n-) <= U(m) - 3,
+      n+- <= 5 with (b), n4 >= max(3, 10 - 2m), and (a) with within-class |W| >= 1, cross-class |W| >= 2.
+      m = 1: no (n+, n-); m = 2: survivors of the coverage test with n4 >= 7 are (4,3) [mass bound 5.867 < 6 = 10 - 2m],
+      (5,2), (5,3) [killed by (b)].  For m = 3..8 the survivors are listed in count_mix2.log.
+  (d) Extra constraint for later (PROVED, any |Z| = 11): psi perp Z'' gives Sum_z s_z t_z = 0 (t_z = <e|g_z>), so
+      (1/10)(Sum_{F4} eps_z sqrt(t_z)/(1+t_z))^2 = |Sum_{size 3} s_z t_z|^2 <= X3 (n3 - 10 X3), X3 = Sum_{size 3} c_z.
+      For the single-class survivor (5,0), m = 3, both sides equal 20/81 exactly: the size-3 events would all have
+      t_z = mu s_z, i.e. equal probabilities c = 5/54 -- rigid, not yet contradictory.
+
+* [entry 13] DIMENSION CONSTRAINT ON SIZE-4 Z-NEIGHBOURHOODS; (11,11) MIXED WITH m in {7, 8} EXCLUDED (PROVED).
+  (a) By (M-b) every F4-nbhd N has 1_N in ker P1 (A-coordinates), and P1 s = 0 with s = 1/sqrt10: so 1 and all
+      1_N (N in F4) lie in ker P1, of dimension 10 - m.
+  (b) m = 8 (dim 2): 1_N - (2/5) 1 is parallel to one fixed vector for all F4-nbhds; comparing entries (values 3/5 and
+      -2/5) forces equal sets (complements impossible: 4 + 4 < 10).  So F4 has ONE distinct nbhd.
+      m = 7 (dim 3): if N1 != N2 are F4-nbhds, ker P1 = span(1, 1_N1, 1_N2); any further F4-nbhd is a union of atoms
+      of {N1 cap N2, N1\N2, N2\N1, rest} with indicator (a,b,c,d) satisfying a - b - c + d = 0 and size 4; the only
+      such sets are N1 and N2 (the others have size 0, 6 or 10).  So F4 has at most TWO distinct nbhds.
+  (c) Repeated nbhds: Sum_N (k_N - 1) <= |Z| - 10 (AL-SPERNER-YZ (S2)).  (11,11): n4 <= 1 + 1 = 2 (m = 8),
+      <= 2 + 1 = 3 (m = 7).  But n4 >= 3 (entry 8(d)), and n4 = 3 with <= 2 distinct nbhds contains a twin pair
+      (k = 4, opposite classes) and a third event; the m = 7 survivors of count_mix2 with n4 = 3 are only (3,0) (one class:
+      pairwise k <= 1, so three distinct nbhds) -- impossible; m = 8: n4 <= 2 < 3.  Hence (11,11) mixed: m in {7,8}
+      EXCLUDED; together with entry 12: (11,11) mixed survives only for m in {3,4,5,6}.
+  (d) (10,12) mixed, m = 7: at most two distinct F4-nbhds, n4 <= 4; coverage 45 - U(7) = 41 <= 12 - C(k,2) + 3(12 - n4)
+      forces n4 = 2 with two distinct nbhds meeting in <= 2 points.  Not excluded.  [For the K5-star configuration
+      ((5,0) in (11,11)), the five star vectors span 5 dimensions, so m <= 5 there.]
+
+* [entry 14, 16:15] (10,12) MIXED WITH m = 7 EXCLUDED (PROVED; exact certificate check_m7.py / check_m7.log).
+  By entry 13(b) F4 has at most two distinct nbhds; coverage (>= 45 - U(7) = 41 pairs from 12 Z-events of sizes 3, 4)
+  excludes twins and n4 in {3, 4} (<= 12 + 3(12 - n4) <= 39 or 6 + 30 = 36), so n4 = 2 with distinct N1, N2,
+  k = |N1 cap N2| <= 2 (12 - C(k,2) + 30 >= 41).  Then ker P1 = span(1, 1_N1, 1_N2) exactly (dimension 3 = 10 - m and
+  the three vectors are independent), so P1 = I - P_V is DETERMINED.  A Z-uncovered pair needs (P1)_ab = -1/2
+  ((M-c)).  Exact values: k = 0: off-diagonal entries of P1 in {-1/2, -1/4, 0}, -1/2 only for the pair inside
+  A \ (N1 u N2); the 32 pairs between N1, N2, rest would have to be covered by the 10 size-3 events (<= 30): impossible.
+  k = 1, 2: no entry equals -1/2, so Z covers all 45 pairs, but it covers <= 12 - C(k,2) + 30 <= 42: impossible.
+  [Hand computation: P_V = sum_atoms 1_al 1_al^T / n_al - w w^T/||w||^2 with w = (1/n_al)(1,-1,-1,1) on the atoms
+  (N1 cap N2, N1\N2, N2\N1, rest); matches the sympy values.]
+  STATUS OF THE MIXED PROFILE kappa in {1/3, 2/3} (m = #{kappa_j = 1/3}, 1 <= m <= 8):
+     (12,10): excluded for every m (MIX-Z10).   (11,11): excluded for m in {1,2,7,8}; open m in {3,4,5,6}.
+     (10,12): excluded for m in {7, 8}; open m in {1,...,6}.
+
+## FINAL REPORT (16:20 UTC; adjusted deadline 16:50 because of the 13:49-15:55 pause)
+Setting: A a 10-event context, (A,Y) aligned (nine blocks, sigma_AY = 0), Z third; maximal cases (|Y|,|Z|) in
+{(10,12),(12,10),(11,11)}.  Mixed profile = all kappa_j in {1/3, 2/3} (the family left open by AL-NI), m = #{kappa_j = 1/3}.
+PROVED (all in any dimension; entries in parentheses):
+ * AL2-DICH (1): the six bilinear edge/non-edge relations in block coordinates; eta-forms; <y|z> = eta_y^* K^{-1} eta_z + <r_y|q_z>.
+ * AL2-ZB (2): zero-block bounds |N_A(z)|+|N_Y(z)| <= |Y|, |N_A(y)|+|N_Z(y)| <= |Z|, |N_Y(a)|+|N_Z(a)| <= 12 ((10,12),(12,10)),
+   <= 13 ((11,11)).
+ * AL2-MIX (3): mixed profile: c_a = 1/10, closed forms of M_Z, M_Y, X = (10/9)P - I/9; Z-nbhds of size 3 or 4; a size-4
+   Z-nbhd has P1 1_N = 0 and eta_z = (5/2) s_z s_N; Z-uncovered <=> (P1)_ab = -1/2 (at most U(m) <= 5 such pairs);
+   zeta-Gram (5/8) s s'(6k-8) for two size-4 nbhds.
+ * AL2-MIX-Z10 (4): the mixed profile is impossible when |Z| = 10 -- case (12,10) of the mixed profile EXCLUDED.
+ * AL2-MIX-Y (7): Y-side: sizes 2..5, explicit eta at sizes 2 and 5, omega-Gram formulas; |Y| = 10 => at most one Y-event
+   with |N_A(y)| in {2,5}.
+ * AL2-MIX-F4 (8): |N_A(z)| = 4 <=> c^1_z = 0; size 3 => ||c^1_z||^2 >= 5c_z; n4 >= 10 - 2m; coverage n4 >= 2 (|Z|=12), >= 3 (|Z|=11).
+ * AL2-MASS-F4 (12a): 10 Sum_{F4} c_z <= (1/(n4-1)) Sum_pairs 16/(8+|4-3k|) <= (8/9) n4, hence n4 >= (45/4)(1 - m/5).
+ * AL2-1111-CLASS (9, 12b, 12d): in (11,11) the size-4 Z-events split into two sign classes (same class: meet in <= 1 point;
+   different: >= 2), |tau||tau'| = |4-3k|/8, class size <= 5, a 5-class forces the other class empty; psi-orthogonality bound.
+ * AL2-DIMV (13): 1 and all size-4 Z-nbhd indicators lie in ker P1 (dim 10 - m): <= 1 distinct nbhd for m = 8, <= 2 for m = 7.
+ * AL2-1111-MIX (11, 12c, 13c): (11,11) mixed EXCLUDED for m in {1, 2, 7, 8} (exact integer certificates count_mix*.py).
+ * AL2-1012-MIX (10, 14): (10,12) mixed: c_y = 1/10, (Y,A) aligned, common F4, Phi 1_{N_Y(z)} = 1_{N_A(z)}, m <= 7, and m = 7
+   EXCLUDED (P1 determined; exact certificate check_m7.py).
+ * AL2-LOWRANK (10e): T_Y = (5P - 3P1) G_AY, T_Z = (5P + P1) G_AZ have rank m + 1.
+OPEN: mixed profile in (11,11) for m in {3,4,5,6} and in (10,12) for m in {1,...,6}; the general (non-mixed) aligned case
+outside the AL-NI boxes in all three size cases.
+Checks: check_mix.py (entry-1 identities on 60 synthetic aligned models, 3e-16; mixed-model identities (M-b), (M-d), Y-side,
+<= 1e-14), check_pair.py (inequality of 12a), count_mix.py, count_mix2.py, check_m7.py (exact).
+ * Precision note for AL2-MASS-F4: for fixed p = t t', sup_t [1/(1+t) + 1/(1+t')] = 2/(1+sqrt p) if p <= 1 and = 1 if p >= 1;
+   since every pair has p >= W^2/64 with |W| <= 8, the pair bound 16/(8+|W|) (>= 1) is valid in all cases.
+ * Report returned 16:21 UTC.
