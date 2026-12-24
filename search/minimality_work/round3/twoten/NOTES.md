@@ -167,3 +167,93 @@ Notation: for contexts X != Y with third context Z, the Y-SECTOR of the pair (X,
  implies d_min = 20.  Order of difficulty: excl(10,10,12) => excl(10,10,11) => excl(10,10,10) <=> n_min > 30.
  Next: try to get one genuinely new constraint on twin-free (10,10,11) using the sector vectors (S1)-(S2) together with
  the zero pattern, testing every statement on (10,11,29) (its 11-context sector relative to the 10-context is 1-dim).
+
+## Entry 8 (IN PROGRESS, proof written, checks next): THEOREM SC (sector correlation) -- t = 0 is impossible
+Setting (10,10,11), any d: q_A, q_B unit spanning Q_C^A, Q_C^B; if q_A, q_B independent put
+  t := Re(<q_B|q_A><q_A|Pi_B Pi_A|q_B>) / (1 - |<q_A|q_B>|^2)   (phase-invariant form of c Re beta/(1-c^2)).
+CLAIM: q_A || q_B, or t > 0; and then sum of the 8 smallest (kappa_j - 1/2)^2 over the nine (A,B) blocks is <= 2t.
+Proof sketch: W := S_C minus (psi + V), V = span(q_A,q_B), dim W = 8; 4tr(P_W E^2) = 2 - (2 - 8t) = 8t (S3 + budget);
+on S_C cap psi^perp, E = T := Pi_A + Pi_B - 1/2, eigenvalues 1/2 +- kappa_j (blocks), -1/2 (J): Ky Fan.  t = 0 =>
+E W = 0 => W in span{m_j : kappa_j = 1/2} => (after rotating inside an isoclinic eigenspace) 8 COMMON TRINE PLANES
+span(u_j, v_j), w_j = u_j - v_j in S_C, <u_j|v_j> = 1/2, and V perp planes (q_A perp u_j, m_j; q_B perp v_j, m_j).
+TRINE LEMMA: then E u_j = E v_j = E w_j = 0.  So E g_a = lam_a E u_9 (lam_a = <u_9|g_a>), |lam_a|^2 = 1 - 9c_a,
+||E u_9|| = 1/2; trace condition tr(Pi_C Pi_A Pi_B) = 0 = 1 - 8/8 + kappa_9 <v_9|P_V|u_9> => <v_9|P_V|u_9> = 0 =>
+v2 := 2 P_{v_9} E u_9 = kappa_9 v_9 = v1 := P_{v_9} u_9.  Row/column formulas (d20 entry 2, re-derived here):
+3c_a(1-3f_B(a)) = |lam_a|^2(nu - sum_{N_B(a)} |phi_b|^2) >= 0, 3c_b(1-3f_A(b)) = |phi_b|^2(1 - sum_{N_A(b)}|lam_a|^2) >= 0,
+phi_b = <v1|g_b>, nu = kappa_9^2 => all A-B degrees <= 3 => D_B (disjoint B-neighbourhoods on A) connected =>
+Gram: conj(r_a) r_a' = -3/(4nu - 1) on D_B-edges, r = lam/s, sum c r = <psi|u_9> = 0, sum c|r|^2 = 1 => nu = 1
+(u_9 in S_B) or contradiction.  Same for (10,10,12) with dim(S_C cap J_AB) = 1.
+
+## Entry 9: THEOREM NT and THEOREM SC -- PROVED; checks passed (trine_check.py, kyfan_check.py, sector_check.py)
+Checks: (TR) tr(Pi_Z Pi_X Pi_Y) = 0 on all 7 examples (<= 4e-15); (TL) trine lemma on all 12 (example, Z) cases with
+E|_W = 0 (H33, blow-ups; <= 2.4e-15); (TAIL) one-line-tail formulas (lam, edge formula, row', col', Gram) on the
+10-contexts of blow-ups point-C/point-B (<= 9e-15); Ky Fan inequality on all 21 (example, Z) cases.
+THEOREM NT (no common trines).  In no realization of (10,10,10), (10,10,11), (10,10,12), in any dimension, do eight
+of the nine blocks of the (A,B) pair (A, B the 10-event contexts) form common trine planes, i.e. kappa_j = 1/2,
+m_j in S_C and p_j perp S_C for eight j.   [Independent, dimension-free proof of the 'no 8 common trines' part of the
+unverified D20-5; also covers (10,10,12).]
+THEOREM SC.  In every (10,10,11) realization either q_A || q_B (i.e. S_C cap J_AB != 0) or t > 0, where
+t = Re(<q_B|q_A><q_A|Pi_B Pi_A|q_B>)/(1 - |<q_A|q_B>|^2); moreover sum of the 8 smallest (kappa_j - 1/2)^2 <= 2t.
+In particular the two C-sectors are never orthogonal.  Same for (10,10,12) when dim(S_C cap J_AB) = 1 (t of the unique
+non-trivial principal pair of the two 2-dim C-sectors).  For (10,10,12) with S_C cap J_AB = 0: t_1 + t_2 >= 1/8, and
+equality forces seven common trine planes (not excluded: tails become 2-dimensional).
+Full proofs: see FINAL REPORT below (claims NT, SC, TRINE).
+
+# FINAL REPORT (direction: two ten-event contexts)
+SUMMARY.  (1) Vertex splitting (SPLIT) makes realizability upward closed: (10,10,10) => (10,10,11) => (10,10,12),
+(10,10,11) => (10,11,11), each split adding one event and one dimension.  So every target of this direction implies
+d_min = 20, the three targets collapse to one ("a (10,10) pair forces >= 13 third-context events" <=> excl(10,10,12)),
+and Cor 3.56's bounds are sharp modulo d = 19.  (2) New exact tools: the SECTOR LEMMA (E q = Pi_Z q - q/2 on
+S_Y cap S_X^perp, per-event bound, two-sector trace formula) and the TRINE LEMMA (E vanishes on common trine planes).
+(3) THEOREM NT: in (10,10,10), (10,10,11), (10,10,12), in every dimension, the pair of 10-event contexts never has
+eight common trine planes (dimension-free proof, re-deriving and generalizing the d20 row/column/Gram machinery;
+this independently proves the 'no 8 common trines' part of the unverified D20-5).  (4) THEOREM SC: in (10,10,11) the
+two one-dimensional C-sectors are either parallel (S_C meets J_AB) or strictly positively correlated (t > 0), and the
+(A,B) cosines satisfy sum of the 8 smallest (kappa_j - 1/2)^2 <= 2t; same for (10,10,12) when dim(S_C cap J_AB) = 1.
+No partition is excluded: the remaining (10,10,11) case contains all splits of d = 19, as it must.
+
+CLAIMS (all PROVED; checks are scripts in this folder, run with OMP_NUM_THREADS=1, each < 1 min)
+ SPLIT: Lemma SPLIT/MERGE (entry 2).  Checks: split_check.py (7 examples, errors <= 6e-15).
+ UPWARD: entry 2 (i)-(iv), entry 4 C1, C4, entry 7.  Checks: split_check.py (sizes, dimensions, E spectrum).
+ MERGEQ: entry 4 C2, C3 (via Prop 3.13).  Checks: split/merge round trip in split_check.py.
+ SECTOR: entry 5 (S1)-(S3).  Checks: sector_check.py, zbound_check.py (<= 4e-15; (10,11,29): sum t_i = 1, 4tr = 20).
+ TRINE: if u in S_X, v in S_Y (perp psi) are a principal pair with cosine 1/2 and w = u - v in S_Z with
+   S_Z minus Cw perp span(u,v), then Eu = Ev = Ew = 0.  Proof: Pi_Z u = w/2, Pi_Z v = -w/2, Pi_Y u = v/2, Pi_X v = u/2.
+   Checks: trine_check.py (12 cases, <= 2.4e-15).
+ NT: entry 9 statement.  Proof (A,B the 10-contexts; COR-OPEN: nine blocks u_j, v_j, kappa_j in (0,1); suppose
+   kappa_j = 1/2, m_j in S_C, p_j perp S_C for j <= 8; l = u_9, l' = v_9, kappa = <l|l'> > 0, C_T = S_C minus
+   (psi + span m_j), C_T perp planes 1..8):
+   1. TRINE: E = 0 on psi and planes 1..8, so E g_a = lam_a E l, lam_a = <l|g_a>.
+   2. Lemma 1.1 summed over A: 4||E l||^2 = 1, |lam_a|^2 = 1 - 9c_a > 0 (Cor 3.2).
+   3. Triangle-freeness: Pi_A g_c perp Pi_B g_c, so 0 = tr(Pi_C Pi_A Pi_B) = 1 - 8(1/8) + kappa<l'|P_{C_T}|l>, hence
+      <l'|P_{C_T}|l> = 0 and v2 := 2 Pi_B E l = (kappa + 2<l'|P_{C_T}|l>) l' = kappa l' = v1 := Pi_B l.
+   4. Edge formula: <g_a|g_b> = 3 s_a s_b + conj(lam_a) phi_b on A-B edges, phi_b = <v1|g_b>.  Expanding psi and v1 in B,
+      resp. psi and l in A: 3c_a(1 - 3f_B(a)) = |lam_a|^2(kappa^2 - sum_{N_B(a)} |phi_b|^2) >= 0 and
+      3c_b(1 - 3f_A(b)) = |phi_b|^2(1 - sum_{N_A(b)} |lam_a|^2) >= 0.  Four events of a 10-context without rigid events
+      weigh > 1/3, so all A-B degrees are <= 3.
+   5. D_B (a ~ a' iff disjoint B-neighbourhoods) is connected: a component S, |S| <= 5, needs |S|(10-|S|) <= 2*10
+      cross pairs => |S| <= 2, and then a in S reaches >= 8 events through <= 3*2 slots.
+   6. Pi_A Pi_B Pi_A = P + (1/4) sum_{j<=8} u_j u_j^* + kappa^2 l l^* gives, on D_B-edges,
+      conj(r_a) r_a' = -3/(4 kappa^2 - 1), r = lam/s (kappa = 1/2 impossible: no D_B edge).  kappa > 1/2: bipartite
+      sign pattern r = R eta | -S eta, RS = K; sum c r = <l|psi> = 0 and sum c |r|^2 = 1 force RS = 1, kappa = 1:
+      contradiction.  kappa < 1/2: one phase for all r_a, sum c r != 0: contradiction.
+   Checks: trine_check.py (TR, TL, and the one-line-tail formulas lam/edge/row/col/Gram on blow-ups, <= 9e-15).
+ SC: entry 9 statement.  Proof: W = S_C minus (psi + V), V = span(q_A,q_B), dim W = 8; SECTOR (S3) and the budget
+   4tr(Pi_C E^2) = 2 give 4tr(P_W E^2) = 8t >= 0; on S_C cap psi^perp, E = T = Pi_A + Pi_B - 1/2 (spectrum 1/2 +- kappa_j,
+   -1/2 on J); Ky Fan gives the inequality.  t = 0 => TW = 0 => W = span{m_j : kappa_j = 1/2} (8 of them; rotate inside
+   the eigenspace if all nine are 1/2); q_A perp m_j, u_j and q_B perp m_j, v_j => V perp planes => p_j perp S_C:
+   eight common trine planes, excluded by NT.  (10,10,12), dim V = 3: 4tr(P_V E^2) = 3 - 8t, same argument;
+   dim V = 4: 4tr(P_W E^2) = 8(t_1+t_2) - 1 >= 0.  Checks: kyfan_check.py (21 cases), sector_check.py, trine_check.py.
+ CONN (F1), HALL (F2), DEG1 (F3), PARSEVAL (F4): entry 6.  Checks: small_facts_check.py, nbhd_check.py,
+   final_checks.py (Hall inequality, neighbourhood chain, E l = -l/2 bound on (10,11,29)).
+ NOGO: per-event slack identities add nothing to the trace identity (Fillmore), entry 6 D2.
+DEAD ENDS: entry 6 D1-D9; plus (a) degree-one => near-rigid stability: the E-error is O(sqrt(deficit)), giving O(0.1)
+ errors in neighbourhood masses, too weak for Theorem 3.1's counting; (b) (10,10,12) with S_C cap J = 0 and
+ t_1 + t_2 = 1/8 gives only seven common trine planes with two-dimensional tails, where the row/column machinery
+ (one-line tails) does not apply; (c) the case q_A || q_B (S_C meets J) contains every split of a d = 19 realization,
+ so no argument can exclude it without excluding d = 19.
+NEXT IDEAS: (1) quantitative SC: turn the exact NT argument into a stability statement (t >= t0 > 0 explicit), since
+ all steps are identities with E-errors bounded by 4tr(P_W E^2) = 8t; (2) two-line-tail version of the row/column/Gram
+ machinery (Omega_A of rank 2) to close (10,10,12) with seven common trines; (3) Parseval case: frame vectors satisfy
+ c_c <= ||f_c||^2/9 with zero patterns -- the genuinely open core, equivalent in kind to d = 19; (4) degree-one bound
+ 1/24 as a new filter in Theorem 3.17-type budgets and in the pair-SDP census; (5) give NT to the D20-5 referee.
