@@ -1,0 +1,134 @@
+{
+ "summary": "Direction: two ten-event contexts, i.e. (10,10,10), (10,10,11), (10,10,12). No partition is excluded. Five results are proved and checked.\n\n(1) Vertex splitting (SPLIT) makes realizability upward closed: (10,10,10) => (10,10,11) => (10,10,12), and (10,10,11) => (10,11,11). Each split adds one event and one dimension. Consequences:\n- Every target of this direction implies d_min = 20.\n- The three targets collapse to one: \"every (10,10) pair forces at least 13 third-context events\" is equivalent to \"(10,10,12) is not realizable\".\n- The bounds of Cor 3.56 (d >= |C|+9) are sharp modulo d = 19.\n- A minimal counterexample is twin-free and D-complete.\n\n(2) New exact tools:\n- SECTOR lemma: E q = Pi_Z q - q/2 on S_Y cap S_X^perp; a per-event bound ||P_Q g_z||^2 <= 1 - 9c_z; and an exact two-sector trace formula 4tr(P_V E^2) = dim V - 8 sum t_i <= |Y| - 9.\n- TRINE lemma: E vanishes on common trine planes.\n\n(3) THEOREM NT: in (10,10,10), (10,10,11) and (10,10,12), in every dimension, the two 10-event contexts never have eight common trine planes. The proof is dimension-free. It re-derives and generalizes the row/column/Gram machinery of the round-2 d20 notes, and so gives an independent proof of the 'no 8 common trines' part of the unverified D20-5.\n\n(4) THEOREM SC: in (10,10,11), let q_A, q_B span the two one-dimensional C-sectors. Either q_A || q_B (S_C meets J_AB), or t = Re(<q_B|q_A><q_A|Pi_B Pi_A|q_B>)/(1-|<q_A|q_B>|^2) > 0. In the second case the (A,B) cosines satisfy: the sum of the 8 smallest (kappa_j - 1/2)^2 is <= 2t. In particular the C-sectors are never orthogonal. The same holds for (10,10,12) when dim(S_C cap J_AB) = 1.\n\n(5) Smaller facts:\n- Every pair support that involves a 10-event context is connected, in all dimensions.\n- Hall-type matchings hold in (10,10,x).\n- Degree-one bound: c_a <= c_b(1-9c_b)/(1-3c_b)^2 <= 1/24.\n- Parseval-frame reformulation of the case J subset S_C.\n\nThe case that remains open (S_C meets J_AB) contains every split of a d = 19 realization, as SPLIT says it must. Running log and final report: /home/user/threecontext/search/minimality_work/round3/twoten/NOTES.md. Check scripts are in the same folder.",
+ "claims": [
+  {
+   "id": "SPLIT",
+   "statement": "Lemma SPLIT. Let (g_x) be a realization in C^d, u an event of context X, e a unit vector orthogonal to C^d, and a, b nonzero complex numbers with |a|^2+|b|^2 = 1. Replace g_u by a g_u + b e and add -conj(b) g_u + conj(a) e to X. The result is a realization in dimension d+1 with |X|+1 events in X and all other contexts unchanged. The probabilities are |a|^2 c_u and |b|^2 c_u, the two new events are twins, and E_new = E (+) (-1/2). Conversely (MERGE, a special case of Prop 3.13), twins c', c'' merge into g = (s' g' + s'' g'')/sqrt(c'+c''), with dimension <= d.",
+   "status": "proved",
+   "proof": "The two new vectors are orthonormal and orthogonal to X minus u, because e is orthogonal to everything. g_u = conj(a) g_u' - b g_u'', so psi stays in span X. e = conj(b) g_u' + a g_u'' lies in the span, so the dimension is d+1. For y not adjacent to u, <g_y|g_u'> = a<g_y|g_u> = 0, and likewise for g_u''. So both new events have neighbourhood N(u), lie in one context, and create no triangle. Since span{g_u', g_u''} = span{g_u, e}, F_new = F + ee^*, and E_new = E (+) (-1/2) on C^d (+) Ce. Merge: the class {c', c''} has no 3-path between its members, so Prop 3.13 applies.",
+   "checks": "split_check.py on all 7 examples, with a single split, a double split in one context, and splits in two contexts, using complex coefficients. Unit norms, context orthonormality, context sums, 0 triangles and Lemma 1.1 all hold to 5e-15. The dimension grows by 1 per split, and the spectrum of E gains exactly one -1/2. Merging back restores the sizes and the dimension (errors <= 6e-15).",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/lib.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/split_check.py"
+   ]
+  },
+  {
+   "id": "UPWARD",
+   "statement": "(a) Realizability is upward closed under (10,10,10) < (10,10,11) < (10,10,12) and (10,10,11) < (10,11,11); each step adds +1 event and +1 dimension. (b) 'Every (10,10) pair forces a third context of >= 13 events' is equivalent to 'excl(10,10,12)'. Moreover excl(10,10,12) => excl(10,10,11) => excl(10,10,10) <=> n_min > 30, and excl(10,10,10) implies d_min = 20. Also n_min = 33 <=> neither (10,10,12) nor (10,11,11) is realizable. (c) Cor 3.56's bounds d >= 20 for (10,10,11) and d >= 21 for (10,10,12) are attained by single and double C-splits of a d = 19 (10,10,10) realization. Improving either bound by one therefore excludes d = 19. In particular, '(10,10,11) in d = 20' contains the d = 19 problem.",
+   "status": "proved",
+   "proof": "Apply SPLIT to a C-event (or to one B-event and one C-event). Positivity is preserved and the other contexts are unchanged. A (10,10,10) realization in d = 19 splits to (10,10,11) in d = 20 and to (10,10,12) in d = 21. These attain d = |C|+9.",
+   "checks": "split_check.py realizes the size and dimension changes on all examples. For example, H33 split at a point gives (10,12,12) in d = 21.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/split_check.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/NOTES.md"
+   ]
+  },
+  {
+   "id": "MERGEQ",
+   "statement": "Let D_X join x, x' in context X iff there is a 3-path x-y-z-x' through the other two contexts. Then: (10,10,10) is realizable <=> some (10,10,11) realization has a non-edge of D_C. (10,10,11) is realizable <=> some (10,10,12) realization has a non-edge of D_C <=> some (10,11,11) realization has a non-edge of D_B or D_C. (10,10,10) is realizable <=> some (10,10,12) realization has chi(D_C) <= 10. If n_min < 33, every realization with n_min events is twin-free and has D_X complete for all three contexts.",
+   "status": "proved",
+   "proof": "=>: by SPLIT, since twins are D-non-adjacent (a path c'-a-b-c'' would close a triangle c',a,b). <=: Prop 3.13 contracts a D-independent class into g = sum s_c g_c / sqrt(c(K)). The neighbourhood becomes the union of the class's neighbourhoods; it stays triangle-free by D-independence. The dimension does not increase. All contexts keep >= 10 events, so Thm 1.2 is not violated. For a minimal counterexample, a D non-edge would contract it to n_min - 1 events.",
+   "checks": "Logical consequence of SPLIT and the known Prop 3.13. The split/merge round trip is checked in split_check.py.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/NOTES.md"
+   ]
+  },
+  {
+   "id": "SECTOR",
+   "statement": "Let X != Y be contexts with third context Z, and Q = S_Y cap S_X^perp. (S1) For q in Q: E q = Pi_Z q - q/2; hence P_Q E^2 P_Q = P_Q/4, and <q|E g_z> = <q|g_z>/2 for every z in Z. (S2) ||P_Q g_z||^2 = 4||P_Q E g_z||^2 <= 1 - 9c_z for every z in Z. (S3) Let V = Q_Y^X + Q_Y^Z, with principal cosines c_i of the two sectors, principal pairs (a_i, b_i), beta_i = <a_i|Pi_Z Pi_X|b_i>, and t_i = c_i Re(beta_i)/(1-c_i^2) for c_i in (0,1). Then 4tr(P_V E^2) = dim V - 8 sum t_i <= |Y| - 9, and t_i <= 1/8.",
+   "status": "proved",
+   "proof": "(S1) psi lies in S_X, so Pq = 0; Pi_X q = 0 and Pi_Y q = q, so Fq = q + Pi_Z q. Then <Eq'|Eq> = <q'|Pi_Z|q> - <q'|Pi_Z|q> + <q'|q>/4. For z in Z, <g_z|Eq> = <g_z|q> - <g_z|q>/2. (S2) follows from (S1), Cauchy-Schwarz and Lemma 1.1. (S3) Ea = Pi_Z a - a/2 and Eb = Pi_X b - b/2. The cross terms vanish because Pi_X a = 0 = Pi_Z b, so <Ea|Eb> = beta + c/4. For G = [[1,c],[c,1]] one gets tr(G^-1 M) = (1/2 - 2c Re beta - c^2/2)/(1-c^2). Vectors in Q^X cap Q^Z have Ev = -v/2. The budget is Lemma 1.1 summed over Y, using P_V <= Pi_Y. For t_i <= 1/8: by interlacing, the 2x2 compression of 4E^2 has top eigenvalue >= <a|4E^2|a> = 1, so its trace 2 - 8t_i >= 1.",
+   "checks": "sector_check.py and zbound_check.py on all 7 examples: identities hold to <= 4e-15. (S2) is attained with equality in H33 and the blow-ups, and is strict in the certified examples. On (10,11,29), Y = 29-context: dim V = 28, nine t_i in [0.095, 0.121] with sum exactly 1, and 4tr = 20 = budget. On (11,11,16): 5.952 <= 7. On (11,11,14): 3.619 <= 5.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/sector_check.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/zbound_check.py"
+   ]
+  },
+  {
+   "id": "TRINE",
+   "statement": "In any realization, let u in S_X and v in S_Y (both orthogonal to psi) be unit vectors with Pi_Y u = v/2 and Pi_X v = u/2 (a principal pair with cosine 1/2). Suppose w = u - v lies in S_Z and S_Z minus Cw is orthogonal to span(u,v). Then Eu = Ev = Ew = 0.",
+   "status": "proved",
+   "proof": "||w||^2 = 2 - 2(1/2) = 1 and <w|u> = 1/2, <w|v> = -1/2, so Pi_Z u = w/2 and Pi_Z v = -w/2. Hence Eu = u + v/2 + w/2 - 3u/2 = (v + w - u)/2 = 0 and Ev = u/2 + v - w/2 - 3v/2 = (u - w - v)/2 = 0.",
+   "checks": "trine_check.py: in all 12 (example, Z) cases with E|_W = 0 (H33 and the three blow-ups), W lies in ker T, and u = 2Pi_X w, v = -2Pi_Y w are unit with <u|v> = 1/2, u - v = w and Eu = Ev = 0 (errors <= 2.4e-15).",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/trine_check.py"
+   ]
+  },
+  {
+   "id": "NT",
+   "statement": "In no realization of (10,10,10), (10,10,11) or (10,10,12), in any dimension, do eight of the nine principal-angle blocks of the pair (A,B) of 10-event contexts form common trine planes, i.e. kappa_j = 1/2, m_j = u_j - v_j in S_C and p_j orthogonal to S_C for eight j. This proves, in every dimension and also for (10,10,12), the 'no 8 common trines' part of the unverified D20-5.",
+   "status": "proved",
+   "proof": "COR-OPEN (verified) gives S_A cap S_B = C psi and nine blocks u_j, v_j with kappa_j in (0,1). Suppose the trine conditions hold for j <= 8. Put l = u_9, l' = v_9, kappa = <l|l'> > 0, and C_T = S_C minus (psi + span m_j). C_T is orthogonal to planes 1..8 because p_j is orthogonal to S_C.\n1. By TRINE, E = 0 on psi and on planes 1..8, so E g_a = lam_a E l with lam_a = <l|g_a>.\n2. Lemma 1.1 summed over A gives 4||El||^2 = 1, so |lam_a|^2 = 1 - 9c_a > 0 (Cor 3.2).\n3. Triangle-freeness gives Pi_A g_c orthogonal to Pi_B g_c, so 0 = tr(Pi_C Pi_A Pi_B) = 1 - 8(1/8) + kappa<l'|P_{C_T}|l>. Hence <l'|P_{C_T}|l> = 0 and v2 := 2Pi_B E l = (kappa + 2<l'|P_{C_T}|l>) l' = kappa l' = v1 := Pi_B l.\n4. Edge formula on A-B edges: <g_a|g_b> = 3s_a s_b + conj(lam_a) phi_b with phi_b = <v1|g_b>. Expanding psi and v1 in B, and psi and l in A: 3c_a(1-3f_B(a)) = |lam_a|^2(kappa^2 - sum_{N_B(a)}|phi_b|^2) >= 0 and 3c_b(1-3f_A(b)) = |phi_b|^2(1 - sum_{N_A(b)}|lam_a|^2) >= 0. Four events of a 10-event context with no rigid event weigh > 1/3, so every A-B degree is <= 3.\n5. D_B (a ~ a' iff the B-neighbourhoods are disjoint) is connected. A component S with |S| <= 5 needs |S|(10-|S|) <= 20 cross pairs, since each B-event serves <= 2. So |S| <= 2, but then a in S must reach >= 8 events through <= 6 slots.\n6. Pi_A Pi_B Pi_A = P + (1/4) sum_{j<=8} u_j u_j^* + kappa^2 l l^*. Hence, on D_B-edges, conj(r_a) r_a' = -3/(4kappa^2 - 1) with r = lam/s; kappa = 1/2 is impossible because D_B has edges. If kappa > 1/2, the sign alternates, D_B is bipartite, and r = R eta on one side and -S eta on the other with RS = K; then sum c r = <l|psi> = 0 and sum c|r|^2 = 1 force RS = 1, i.e. kappa = 1, a contradiction. If kappa < 1/2, all r_a have one phase and sum c r != 0, a contradiction.",
+   "checks": "trine_check.py: (TR) tr(Pi_Z Pi_X Pi_Y) = 0 on all 7 examples (<= 4e-15); (TL) trine lemma in 12 cases; (TAIL) on the 10-contexts of blow-ups point-C and point-B (one-line tail), |lam_a|^2 = 1-9c_a, the edge formula, both row and column formulas and the Gram formula hold to <= 9e-15. The final contradiction needs two 10-event contexts, so it cannot be instantiated on the examples. They are consistent with it: H33 and the blow-ups have 8 common trines but at most one 10-event context.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/trine_check.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/NOTES.md"
+   ]
+  },
+  {
+   "id": "SC",
+   "statement": "In every (10,10,11) realization (any d), let q_A, q_B be unit vectors spanning S_C cap S_A^perp and S_C cap S_B^perp. Either q_A || q_B (equivalently S_C cap J_AB != 0), or t := Re(<q_B|q_A><q_A|Pi_B Pi_A|q_B>)/(1-|<q_A|q_B>|^2) satisfies 0 < t <= 1/8 and the sum of the 8 smallest (kappa_j - 1/2)^2 over the nine (A,B) blocks is <= 2t. In particular q_A is never orthogonal to q_B. The same holds in (10,10,12) when dim(S_C cap J_AB) = 1, with t that of the unique non-trivial principal pair of the two 2-dim C-sectors. In (10,10,12) with S_C cap J_AB = 0: t_1 + t_2 >= 1/8, and equality forces seven common trine planes.",
+   "status": "proved",
+   "proof": "Let V = span(q_A, q_B) and W = S_C minus (psi + V), so dim W = 8. SECTOR (S3) gives 4tr(P_V E^2) = 2 - 8t. The budget is 4tr(Pi_C E^2) = 2 and E psi = 0, so 4tr(P_W E^2) = 8t >= 0. On S_C cap psi^perp, E = T := Pi_A + Pi_B - 1/2. The spectrum of T on psi^perp is 1/2 +- kappa_j on the blocks and -1/2 on J, so the smallest eigenvalues of T^2 are the (kappa_j - 1/2)^2 <= 1/4. Ky Fan then gives 2t = tr(P_W T^2) >= the sum of the 8 smallest.\nIf t = 0, then TW = 0 and W lies in span{m_j : kappa_j = 1/2}. So >= 8 of the kappa_j equal 1/2; if all nine do, rotate the principal vectors inside the isoclinic eigenspace. Then W = span(m_1..m_8). q_A is orthogonal to m_j (since q_A is orthogonal to W) and to u_j (since q_A is orthogonal to S_A), and q_B likewise to m_j and v_j. So V is orthogonal to planes 1..8, S_C = psi + span(m_j) + V, and p_j is orthogonal to S_C: eight common trine planes, excluded by NT. Hence t > 0.\n(10,10,12) with dim V = 3: 4tr(P_V E^2) = 3 - 8t (cosine 0 gives t = 0), W is 8-dim, and the argument is identical. With dim V = 4: 4tr(P_W E^2) = 8(t_1+t_2) - 1 >= 0 on a 7-dim W.",
+   "checks": "kyfan_check.py: the Ky Fan inequality 4*sum_{dim W smallest} lambda(T^2) <= 4tr(P_W E^2) = |Z| - 9 - 4tr(P_V E^2) holds on all 21 (example, Z) cases. Equality 0 = 0 occurs in H33 and the blow-ups (trine structure); there is room on the certified examples, e.g. (10,11,29), Z = 11-context: 0.316 <= 1. The ingredients are checked in sector_check.py and trine_check.py. No (10,10,11) instance exists to test the conclusion directly.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/kyfan_check.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/sector_check.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/trine_check.py"
+   ]
+  },
+  {
+   "id": "CONN",
+   "statement": "In any realization, a pair support (X,Y) has no isolated vertex and at most dim(S_X cap S_Y) components. Hence, in all four open partitions, every pair support involving a 10-event context is connected, in every dimension. exclusions/03-04 record this only for d = 19.",
+   "status": "proved",
+   "proof": "Take phases with <g|psi> = s > 0 (as in the proof of Thm 3.16). A component (X_i, Y_i) gives v_i = sum_{X_i} s_x g_x = sum_{Y_i} s_y g_y in S_X cap S_Y. These vectors are nonzero and pairwise orthogonal. An isolated x has g_x orthogonal to S_Y, which contains psi, so c_x = 0. Cor 3.62 gives S_X cap S_Y = C psi.",
+   "checks": "small_facts_check.py: components <= k on all 21 pairs of the examples (H33 12-12 pair: 4 = 4; (10,11,29): all 1), with no isolated vertices.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/small_facts_check.py"
+   ]
+  },
+  {
+   "id": "HALL",
+   "statement": "In any (10,10,x) realization (x = 10, 11, 12; any d): the A-B support has a perfect matching; for S subset of C, |N_A(S)| >= |S| - (|C| - 10); every C-event has |N_A(c)| + |N_B(c)| <= 10; and every A-event has |N_B(a)| + |N_C(a)| <= |C|.",
+   "status": "proved",
+   "proof": "Cor 3.2 (no rigid event in any context of (10,10,x)) gives c < 1/9 for every event. Since P_S psi = P_S P_{N(S)} psi, c(S) <= c(N(S)). Also c(S) > (|S| - |X| + 9)/9 for S subset of X, while c(N) < |N|/9; Hall's theorem follows. The degree bounds follow from Frobenius-Koenig applied to the zero block N_A(c) x N_B(c), as in exclusions/04.",
+   "checks": "final_checks.py (H): c(S) <= c(N_Y(S)) on 300 random subsets per context on all examples. Minimum slack is 0 (equality cases) in H33 and the blow-ups, and 0.025-0.055 in the certified examples.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/final_checks.py"
+   ]
+  },
+  {
+   "id": "DEG1",
+   "statement": "Neighbourhood equation: for every event a, every other context Y, R = N_Y(a) and y_R = sum_{b in R} g_b<g_b|psi>, we have 2<g_a|E|y_R> = <g_a|psi>(1 - 3c(R)). If R = {b}, then |<g_a|g_b>| = s_a/s_b and c_a <= c_b(1-9c_b)/(1-3c_b)^2 <= 1/24, with the maximum at c_b = 1/15. The harmonic/sector bound gives only 2/27.",
+   "status": "proved",
+   "proof": "Multiply the edge formula <g_a|g_b> = 3<g_a|psi><psi|g_b> + 2<g_a|E|g_b> by <g_b|psi> and sum over R, using <g_a|psi> = <g_a|y_R>. For R = {b}: |<g_a|E g_b>| <= ||E g_b|| = sqrt(1-9c_b)/2 by Lemma 1.1, so c_a(1-3c_b)^2 <= c_b(1-9c_b). The derivative of x(1-9x)/(1-3x)^2 is (1-15x)/(1-3x)^3.",
+   "checks": "nbhd_check.py: the identity holds to <= 3.2e-15 for all events and neighbourhoods. final_checks.py (N): the chain c_a(1-3c(R))^2 = 4|<g_a|E y_R>|^2 <= 4||E y_R||^2 holds on all examples. No example has a degree-one neighbourhood (minimum size 2 or 3), so the bound itself is vacuous there.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/nbhd_check.py",
+    "/home/user/threecontext/search/minimality_work/round3/twoten/final_checks.py"
+   ]
+  },
+  {
+   "id": "PARSEVAL",
+   "statement": "Let J = (S_A+S_B)^perp for a (10,10) pair. In general Q_C^A cap Q_C^B = S_C cap J, and J subset S_C <=> d = |C|+9 and Q_C^A = Q_C^B (then both equal J). If J subset S_C, then f_c = P_S g_c form a |C|-element Parseval frame of the 10-dim space S_C cap S. The f_c have the same A- and B-overlaps as the g_c, and each satisfies c_c <= ||f_c||^2/9. A redundancy vector (<g_c|j>)_c with support of size 2 makes two C-events twins, which merge back to d-1. The aligned case sigma_AB = 0 is a special case.",
+   "status": "proved",
+   "proof": "Q^A cap Q^B = S_C cap S_A^perp cap S_B^perp, and dim J = d-19 >= dim Q^A = |C|-10 (Cor 3.56). For j in J subset S_C, Ej = -j/2. So 1 - 9c_c = 4||E g_c||^2 >= ||P_J g_c||^2 = 1 - ||f_c||^2. sum_c f_c f_c^* = Pi_C - P_J. If the support has size 2, the two f_c are parallel, so the two events have proportional A- and B-overlaps, hence equal neighbourhoods. Aligned case: delta_j = pi_j = 0 gives m_j in S_C and p_j orthogonal to S_C; the events span C^d, so L = J.",
+   "checks": "final_checks.py (L): for L = S_Z cap J_XY (dim 9 in (10,11,29)), E l = -l/2 holds to 4e-15 and ||P_L g_z||^2 <= 1 - 9c_z holds with slack 0.26.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/final_checks.py"
+   ]
+  },
+  {
+   "id": "NOGO",
+   "statement": "For a fixed pair (A,B) with T = Pi_A Pi_B + Pi_B Pi_A, the per-event slack identities <g_c|T|g_c> = 0 (c in C) impose nothing beyond tr(Pi_C T) = 0 unless the zero pattern is used. So any 9 x |C| overlap or majorization argument along route (2) is vacuous by itself.",
+   "status": "proved",
+   "proof": "By Fillmore's theorem, a trace-zero operator Pi_C T Pi_C on S_C has an orthonormal basis with zero diagonal. By Schur-Horn, every diagonal majorized by the spectrum occurs.",
+   "checks": "Standard theorems. Consistent with the round-2 dead end that trace-level identities are satisfied by the projection model.",
+   "files": [
+    "/home/user/threecontext/search/minimality_work/round3/twoten/NOTES.md"
+   ]
+  }
+ ],
+ "dead_ends": "D1, routes (1) and (3), general frames on A and B: at full rank, sum y_a y_a^* = 9 (+) Omega_A is just a polar decomposition plus unit norms. It adds nothing beyond Lemma 1.1 and the edge formula. The 'coupled neighbourhood systems' on H[A u B] are exactly the neighbourhood equations of DEG1 for the two sides.\n\nD2, route (2), per-event slack identities and 9 x |C| majorization: vacuous without zero patterns, by Fillmore and Schur-Horn (claim NOGO).\n\nD3, an 'off-diagonal' identity from sum_{A u B} ||E g||^2 = 1/2: it reduces to a projector identity valid for any two subspaces. Separately, Lemma 1.1 summed over A u B is equivalent to the slack identity.\n\nD4, light cone / fixed-pair convex SDP without zero patterns: gives exactly sigma >= 0.\n\nD5, covering counts (Cor 3.4) and uncovered pairs: too weak with probabilities near 1/10.\n\nD6, isoclinic A-B pair (Thm 3.10, any d): gives per-event bounds but no bound on |C| beyond Cor 3.56.\n\nD7, aligned case sigma_AB = 0: of the same kind as the aligned d = 19 problem. A parameter count is only suggestive.\n\nD8, sector budget and per-event bound alone: they are trace-level or Cauchy-Schwarz consequences of Lemma 1.1, and all hold with room in the examples. They only bite when combined with the trine/zero-pattern argument (claim SC).\n\nD9, dimension reduction 20 -> 19: none exists except merging D non-edges (Prop 3.13). Twin-free, D-complete realizations are the irreducible core.\n\nD10, degree-one bound => near-rigid stability of Theorem 3.1: the E-error is O(sqrt(deficit)). With deficits around 1/192 this gives O(0.1) errors in neighbourhood masses, too large for Theorem 3.1's counting.\n\nD11, (10,10,12) with S_C cap J_AB = 0 and t_1 + t_2 = 1/8: this gives only seven common trine planes with two-dimensional tails, where the one-line-tail row/column/Gram machinery does not apply.\n\nD12, the case S_C cap J_AB != 0 (q_A || q_B, the Parseval case): it contains every split of a d = 19 realization, so it cannot be excluded without excluding d = 19 (by SPLIT).",
+ "next_ideas": "1. Quantitative SC. Every step of the NT argument is an exact identity, with E-errors controlled by 4tr(P_W E^2) = 8t. Perturb the trine lemma, the one-line tail, the row/column inequalities and the Gram relation to get an explicit t >= t0 > 0. This would bound the C-sector correlation of every non-Parseval (10,10,11) from below. Test the intermediate inequalities on (10,11,29) and (11,11,14/16), where E|_W != 0.\n\n2. Two-line tails. Generalize the row/column/Gram machinery to Omega_A of rank 2, which would close the (10,10,12) case with seven common trine planes (S_C cap J = 0, t_1 + t_2 = 1/8). After that, aim for quantitative versions.\n\n3. Parseval core (S_C cap J_AB != 0). Frame vectors f_c with Gram matrix I - omega omega^*, c_c <= ||f_c||^2/9, and the zero pattern. This is the genuinely open part, equivalent in kind to d = 19. One could look for an obstruction that uses full support of the redundancy vector omega, since support 2 means splits.\n\n4. Use the degree-one bound c <= 1/24 (versus 2/27) to sharpen U(1,r) in Theorem 3.17-type budgets and in the pair-SDP census (exclusions/13 section 5).\n\n5. Pass NT to the referee checking D20-5. It proves the 'no eight common trine planes' part in every dimension and for (10,10,12) as well. The trace condition <l'|C_T|l> = 0 is exactly d20's 'triangle condition on T'. In the nine-block regime, the alternative l perp l' cannot occur.\n\n6. Apply the sector Ky Fan inequality (kyfan_check.py) to (10,11,11) and (11,11,11). Wherever 4tr(P_W E^2) can be shown small, it forces near-trine structure."
+}
