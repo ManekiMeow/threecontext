@@ -26,3 +26,10 @@ update header, README row 13, RESULTS.md rows (2), (4), section 3.10, Files.
   Bullets in section 9 (smaller facts): GLOBAL-ID, PARSEVAL, MERGEQ, NOGO. Open questions only: RK1-CONJ, CONJ-DEG1-19.
 * 16:06 Session resumed after a pause (the harness paused the session; files unchanged since 11:43).
   The 14:55 deadline has passed; continuing at full speed and reporting the overrun in issues.
+* 16:26 exclusions/13: new section 7 (Lemma 3.73 - Proposition 3.83) inserted before 'Which pairs extend';
+  old sections 7, 8 renumbered 8, 9 (no other internal references to them existed); four bullets added to section 9
+  (global identity, Parseval frames, merging, Fillmore no-go); header Statements line and computation-file list updated;
+  pointer to section 7 at the end of section 5. Order changed from the 13:37 plan: 3.82 = connectivity/Hall (incl.
+  Lemma H), 3.83 = cross degree one (uses 3.82(c)). AL-DEG2 written with one uniform proof (the referee's argument
+  for cases (iii)-(vi) applies verbatim to (i)-(ii)). RK1-7 (S8)-(S10) column/u-identities and DEG1 (c)'s link to
+  Thm 3.17 left out (consolidation); gamma <= 1 kept with its short proof.

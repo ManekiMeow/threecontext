@@ -1,0 +1,27 @@
+configurations: 70
+tr(PA PB PC) and tr(PA PC PB)                           1.832e-15
+rank(E|S_A) != 1                                        0.000e+00
+|El|^2-1/4                                              9.992e-16
+S6 <b|P_C l_perp> + 3a^2/(8beta)                        1.194e-14
+BC1(a)                                                  4.998e-16
+min nu_BC                                               7.020e-03
+min 1-nu_BC                                             5.689e-02
+BC1(b)                                                  5.554e-16
+BC1(b) x=10 form                                        5.554e-16
+#cos 1/2 != 8 (nu_BC != 1/4)                            0.000e+00
+9th cos - sqrt(nu_BC)                                   1.332e-15
+#cos > 1e-9 != 9                                        0.000e+00
+S_B cap S_C != C psi (max cos)                          0.000e+00
+Gram (b,b'') entry                                      6.117e-16
+sum s_b y_b = 0, sum|y|^2 = 1                           1.332e-15
+EDGE: Eg = lam l + y e_C                                8.515e-16
+EDGE: lam = (r3/2)a x + beta y                          3.288e-16
+EDGE: <e_C|g_c> = <b'|g_c>/2                            4.347e-16
+EDGE: 2<Eg|g_c>                                         9.729e-16
+ROW: Delta(g) complex formula                           9.492e-16
+GD closed form = Re Delta(g)                            5.551e-16
+Re Delta = (1-4nuC)|lam|^2 - delta Re(conj y lam)       9.472e-16
+ROW: <g_c|Eg> formula                                   4.872e-16
+GD operator identity (synthetic)                        3.748e-16
+d=19 (x=10,k=2): max |Im tr(word)| = 3.990e-16 over 10 configs
+other tails: max |Im tr(word)| = 5.499e-16 (median 1.710e-16) over 60 configs
