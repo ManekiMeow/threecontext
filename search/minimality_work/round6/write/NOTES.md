@@ -30,3 +30,8 @@ exclusions/README.md row 13, RESULTS.md rows (2),(4), section 3.10, 'Open' bulle
   ONE CHANGE: Proposition 3.82(b) said "(10,10,x)" without the source's restriction x in {10,11,12} (HALL in
   verify-twoten/claims.json); its proof cites Corollary 3.2, which is stated for x <= 12. Added "x <= 12".
   No other transcription error found.
+
+## Resumed session
+- Resumed 18:35 UTC (Thu Dec 24 2026) after an external pause (usage limit). About 15 minutes of working time were used
+  before the pause, so the binding deadline (90 minutes of working time) is now 19:50 UTC.
+  State found: Task 0 done (one change); Task 1 not started in the files.

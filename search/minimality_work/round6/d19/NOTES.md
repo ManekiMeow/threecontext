@@ -48,3 +48,5 @@ CHECKS (check_z9.py): 12 synthetic d = 19 models (three generic 10-dim subspaces
  singular value <= 4.4e-16, 9th >= 1.3e-3, |Z s| <= 3.8e-16, adj(Z) = alpha s s^T to 9e-14 (relative), min |9x9 minor| > 0,
  GLOBAL-ID to 8.5e-13. Control d = 20: GLOBAL-ID fails (0.125).  (The zero-pattern statement (d) uses triangle-freeness:
  checked on test realizations below.)
+- 18:35 RESUMED after an external pause (18:09 -> 18:35 not counted). Working time used so far: 18 min.
+  NEW DEADLINE: 19:27 UTC.
