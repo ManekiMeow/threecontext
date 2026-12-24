@@ -1,0 +1,16 @@
+multipliers: ['-3579/5000', '-3579/5000', '-2197/2500', '7777/5000', '5817/5000', '5817/5000', '7777/5000', '476/125', '19041/5000', '19041/5000', '476/125', '2197/2500', '-2086/625', '6147/2500', '-2086/625', '-34229/5000', '-34229/5000', '-6']
+S positive definite (exact LDL^T): True  pivots: [0.177778, 0.28248, 0.002714, 0.000569, 0.0003, 8.8e-05, 4.5e-05]
+sign of the hypothesis multiplier lam_18: -6
+
+real	0m0.094s
+user	0m0.074s
+sys	0m0.020s
+pair              sum c <= 8/45  (total u >= 2/5 ): S > 0 exactly: True, min pivot 1.66e-04
+2-star chain      sum c <= 4/15  (total u >= 3/5 ): S > 0 exactly: True, min pivot 2.18e-03
+2-star out        sum c <= 4/15  (total u >= 3/5 ): S > 0 exactly: True, min pivot 5.45e-03
+triangle cyclic   sum c <= 1/4   (total u >= 3/4 ): S > 0 exactly: True, min pivot 6.72e-03
+triangle transit  sum c <= 1/4   (total u >= 3/4 ): S > 0 exactly: True, min pivot 2.68e-02
+
+real	0m0.096s
+user	0m0.096s
+sys	0m0.000s

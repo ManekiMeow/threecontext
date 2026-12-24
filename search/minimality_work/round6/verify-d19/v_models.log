@@ -1,0 +1,11 @@
+pair              max sum c = 0.177661  min total u = 0.4011  claimed bound sum c < 0.177778 | model: sum c = 0.177661, projections 2e-11, triangle terms 4e-12, arcs 2e-12, orthogonality 1e-13, max c 0.0888
+2-star chain      max sum c = 0.264829  min total u = 0.6165  claimed bound sum c < 0.266667 | model: sum c = 0.264829, projections 3e-11, triangle terms 5e-12, arcs 3e-12, orthogonality 1e-13, max c 0.1043
+2-star out        max sum c = 0.261409  min total u = 0.6473  claimed bound sum c < 0.266667 | model: sum c = 0.261409, projections 1e-11, triangle terms 5e-12, arcs 6e-13, orthogonality 1e-14, max c 0.1014
+triangle cyclic   max sum c = 0.245017  min total u = 0.7948  claimed bound sum c < 0.250000 | model: sum c = 0.245017, projections 1e-11, triangle terms 3e-12, arcs 2e-12, orthogonality 2e-14, max c 0.0817
+triangle transit  max sum c = 0.225575  min total u = 0.9698  claimed bound sum c < 0.250000 | model: sum c = 0.225575, projections 1e-11, triangle terms 3e-12, arcs 2e-12, orthogonality 4e-14, max c 0.0846
+in-star           max sum c = 0.261409  min total u = 0.6473  claimed bound sum c < 0.266667 | model: sum c = 0.261409, projections 1e-11, triangle terms 3e-12, arcs 2e-12, orthogonality 8e-14, max c 0.1014
+two disjoint      max sum c = 0.355321  min total u = 0.8021  claimed bound sum c < 0.355556 | model: sum c = 0.355321, projections 3e-12, triangle terms 7e-13, arcs 7e-13, orthogonality 4e-14, max c 0.0888
+K4 cyc+sink       max sum c = 0.280251  min total u = 1.4777  claimed bound sum c < 0.333333 | model: sum c = 0.280251, projections 2e-11, triangle terms 4e-12, arcs 3e-12, orthogonality 7e-14, max c 0.0757
+both orders       max sum c = 0.111111  min total u = 1.0000  claimed bound sum c < 0.111111 | model: sum c = 0.111111, projections 9e-15, triangle terms 8e-16, arcs 7e-16, orthogonality 1e-16, max c 0.0556
+3-star out        max sum c = 0.357000  min total u = 0.7870   | model: sum c = 0.357000, projections 1e-11, triangle terms 3e-12, arcs 2e-12, orthogonality 2e-13, max c 0.1072
+C4 cyc            max sum c = 0.295206  min total u = 1.3431   | model: sum c = 0.295206, projections 5e-13, triangle terms 9e-14, arcs 1e-13, orthogonality 8e-15, max c 0.0738

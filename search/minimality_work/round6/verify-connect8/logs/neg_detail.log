@@ -1,0 +1,13 @@
+blow-up point-C (10, 12, 13)               |X|=12 nu=0.000 |w|=6.2e-17  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+blow-up point-C (10, 12, 13)               |X|=13 nu=1.000 |w|=5.6e-17  negative edges 2  (PM) violations 8 (max 3.60e-01) [(9, 0, np.float64(-0.175), np.float64(0.0533), np.float64(0.36)), (0, 12, np.float64(-0.536), np.float64(0.03), np.float64(0.64))]
+blow-up point-B (10, 13, 12)               |X|=13 nu=1.000 |w|=1.7e-16  negative edges 2  (PM) violations 8 (max 3.60e-01) [(9, 0, np.float64(-0.175), np.float64(0.0533), np.float64(0.36)), (0, 12, np.float64(-0.536), np.float64(0.03), np.float64(0.64))]
+blow-up point-B (10, 13, 12)               |X|=12 nu=0.000 |w|=1.3e-16  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+complex point-C (10,12,13)                 |X|=12 nu=0.000 |w|=1.5e-16  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+complex point-C (10,12,13)                 |X|=13 nu=1.000 |w|=9.2e-16  negative edges 2  (PM) violations 9 (max 3.25e-01) [(9, 9, np.float64(-0.266), np.float64(0.0242), np.float64(0.25)), (0, 12, np.float64(-0.321), np.float64(0.0592), np.float64(0.75))]
+degen split point, e in C (10,12,13)       |X|=12 nu=0.000 |w|=1.3e-16  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+degen split point, e in B (10,13,12)       |X|=12 nu=0.000 |w|=1.2e-16  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+point split (10,12,12)                     |X|=12 nu=0.000 |w|=2.7e-17  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+point split (10,12,12)                     |X|=12 nu=0.000 |w|=2.8e-17  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+point-C + B-line split (10,13,13)          |X|=13 nu=0.000 |w|=6.2e-17  negative edges 0  (PM) violations 0 (max 0.00e+00) []
+point-C + B-line split (10,13,13)          |X|=13 nu=1.000 |w|=5.6e-17  negative edges 2  (PM) violations 8 (max 3.60e-01) [(9, 0, np.float64(-0.175), np.float64(0.0533), np.float64(0.36)), (0, 12, np.float64(-0.536), np.float64(0.03), np.float64(0.64))]
+exit 0

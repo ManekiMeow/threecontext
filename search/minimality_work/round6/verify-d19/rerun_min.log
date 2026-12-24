@@ -1,0 +1,11 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+cases (context, removed event): 90
+identities: {'sum u = 9c_a': '2.5e-14', 'S4 p_b formula': '2.1e-15', 'S4 sum r': '1.4e-15', 'S4 zeta': '8.9e-16', 'p_B(a)+p_C(a)': '1.1e-15', 'S2 trace identity': '1.1e-14'}
+inequalities, min slack: {'S1 integrality': '5.21e-03', 'S4 k_b >= 9 f': '-7.11e-15', 'S4 convexity': '8.10e-03', 'S4 sum c_b r_b': '1.14e-02', 'S2 trE9^2 <= eps/4': '-2.28e-15', 'S2 trD9^2 <= eps': '-9.10e-15', 'S3 d^2 <= u g': '-3.26e-15', 'S3 gamma upper': '-2.18e-15', 'S3 gamma^2': '-1.09e-15', '|e| bound': '-2.32e-15'}
+other contexts <= 10 events: need < 0 for eps < 0.027686 (c < 1/325.1); need at c = 1/300: 0.01130517319137878843536983154915753138789
+other contexts <= 11 events: need < 0 for eps < 0.008637 (c < 1/1042.1); need at c = 1/900: 0.008548093726841296795393651901431532094122
+
+real	0m0.229s
+user	0m0.213s
+sys	0m0.012s

@@ -1,0 +1,2 @@
+graphs on 6 vertices (degree-sorted labellings) with tau >= 3: 847  without a forbidden configuration: 0
+LP: minimal total u over sampled graphs with tau >= 3: 1.0000 (strict bounds => > this)   non-star graphs: minimal total u 0.7500

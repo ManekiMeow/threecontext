@@ -1,0 +1,43 @@
+omega0 = 1/180 : ALL OK
+      n>=5: 9D < m0 True
+      Rlo+81/Rlo < Lambda and Rlo > 9 True
+      small-t bound at Rmid=389 True
+      gap bound on [33.43,389]: max F 0.04246 < m0 0.04980 True
+      n=3: (2-U)/f >= sqrt(U) True
+      n=3: A f^2/36 < (m0-D R*)(3-U)(2-U)/81 True
+omega0 = 1/170 : ALL OK
+      n>=5: 9D < m0 True
+      Rlo+81/Rlo < Lambda and Rlo > 9 True
+      small-t bound at Rmid=432 True
+      gap bound on [30.46,432]: max F 0.04642 < m0 0.04870 True
+      n=3: (2-U)/f >= sqrt(U) True
+      n=3: A f^2/36 < (m0-D R*)(3-U)(2-U)/81 True
+omega0 = 1/165 : FAIL
+      n>=5: 9D < m0 True
+      Rlo+81/Rlo < Lambda and Rlo > 9 True
+      small-t bound at Rmid=458 True
+      gap bound on [28.95,458]: max F 0.04871 < m0 0.04810 False
+      n=3: (2-U)/f >= sqrt(U) True
+      n=3: A f^2/36 < (m0-D R*)(3-U)(2-U)/81 True
+omega0 = 1/160 : FAIL
+      n>=5: 9D < m0 True
+      Rlo+81/Rlo < Lambda and Rlo > 9 True
+      small-t bound at Rmid=488 True
+      gap bound on [27.43,488]: max F 0.05124 < m0 0.04747 False
+      n=3: (2-U)/f >= sqrt(U) True
+      n=3: A f^2/36 < (m0-D R*)(3-U)(2-U)/81 True
+omega0 = 1/155 : FAIL
+      n>=5: 9D < m0 True
+      Rlo+81/Rlo < Lambda and Rlo > 9 True
+      small-t bound at Rmid=524 True
+      gap bound on [25.88,524]: max F 0.05409 < m0 0.04679 False
+      n=3: (2-U)/f >= sqrt(U) True
+      n=3: A f^2/36 < (m0-D R*)(3-U)(2-U)/81 True
+omega0 = 1/150 : FAIL
+      n>=5: 9D < m0 True
+      Rlo+81/Rlo < Lambda and Rlo > 9 True
+      small-t bound at Rmid=566 True
+      gap bound on [24.31,566]: max F 0.05729 < m0 0.04607 False
+      n=3: (2-U)/f >= sqrt(U) True
+      n=3: A f^2/36 < (m0-D R*)(3-U)(2-U)/81 True
+exit 0

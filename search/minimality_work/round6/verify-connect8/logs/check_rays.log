@@ -1,0 +1,13 @@
+frame condition mismatches: 0 of 200000
+nu 0.001 K -3.012  sup of star size 2.9880
+nu 0.100 K -5.000  sup of star size 1.6364
+nu 0.200 K -15.000  sup of star size 0.9920
+nu 0.249 K -750.000  sup of star size 0.0407
+nu 0.251 K 750.000  sup of star size 0.0409
+nu 0.300 K 15.000  sup of star size 0.9945
+nu 0.400 K 5.000  sup of star size 3.0000
+nu 0.500 K 3.000  sup of star size 6.0000
+nu 0.600 K 2.143  sup of star size 7.7368
+nu 0.750 K 1.500  sup of star size 8.7273
+nu 0.900 K 1.154  sup of star size 8.9735
+exit 0

@@ -1,0 +1,4 @@
+C8-PMSUM: max of (12c-1)(1/4-nu) - |phi|^2 (claimed <= 0):
+  n=3: 6.537e-13 (336 feasible optima) at F=0.000 nu=0.052 c=0.08333
+  n=4: 3.089e-14 (335 feasible optima) at F=0.413 nu=0.162 c=0.09938
+  n=5: 2.068e-15 (283 feasible optima) at F=0.732 nu=0.033 c=0.10488

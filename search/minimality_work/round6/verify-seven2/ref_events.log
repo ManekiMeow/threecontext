@@ -1,0 +1,5 @@
+1. events with |Y|=10, n>=4: 68, max D 3.33e-16; not (n=4,U=1): 7, max D there -0.024724569010639318
+2. fake K_{3,5} bases exist for nu in [0.812, 0.950] (sampled); claimed necessary nu > 0.7770, with sum c r = 0 used: 0.8111
+   model instances (nu, #pairs with <b|Pi_C|b''> = 0, equal to K_{3,5}, ONB ok): [(np.float64(0.853), 15, True, True), (np.float64(0.868), 15, True, True), (np.float64(0.818), 15, True, True), (np.float64(0.874), 15, True, True), (np.float64(0.824), 15, True, True), (np.float64(0.907), 15, True, True), (np.float64(0.878), 15, True, True), (np.float64(0.831), 15, True, True), (np.float64(0.903), 15, True, True), (np.float64(0.875), 15, True, True)]
+3. exact-cover search: nodes 14834, decompositions of K_10 into 5 K_4 + 5 K_3: 0
+   counting chain on 487 random graphs (all X-degrees <= 4): violations 0
