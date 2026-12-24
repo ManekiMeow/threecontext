@@ -104,8 +104,8 @@ kappa_Y^2 <= 4 nu_Z(1-nu_Y-nu_Z)/(1-nu_Y) (C8-KAPPA). Still open: (PM) needs pos
 ## entry 7 (written 18:54 UTC) guidance results + PROVED per-event lemmas (robust Lemma 3.54 step c_z <= 1/12)
 GUIDANCE. Complex pair-level probe (pair_probe_cx.py): |Z| = 11: 518 runs, 0 solutions, best residual again 1.289e-4; |Z| = 12: 319 runs, 37 solutions,
 all nu = kappa = 0. Map of the real averaging certificate at maximal kappa (map_all.log): exists at (nuX, nuOther) = (.02,.02), (.03,.01), (.05,.02), (.1,.02),
-(.15,.02), (.15,.05), (.2,.02), (.2,.1), (.2,.2) and all nuX >= .2 tried; FAILS at (.05,.05), (.1,.05), (.1,.1), (.15,.15) (both contexts), so the
-real positive case is numerically closed except near nuY ~ nuZ in about [.04,.17]. COMPLEX events: the quadratic certificate FAILS already at (.5,.25)
+(.15,.02), (.15,.05), (.2,.02), (.2,.1), (.2,.2) and all nuX >= .2 tried; FAILS at (.05,.05), (.1,.05), (.1,.1), (.15,.15) (both contexts), and also at
+(.02,.1), (.05,.15). These are sampled points only, at the maximal (d = 20) kappa, with a local optimizer as oracle: evidence, not a closed region. COMPLEX events: the quadratic certificate FAILS already at (.5,.25)
 (lower bound 3.67 > 3): four neighbours with r_a pairwise at angle >= 90 deg in C evade (PM).
 Setting for the lemmas: H8, X in {Y,Z}, x in X, n = n_x, f = phi_x/s_x, r_a = lam_a/s_a, c_a = 1/(9+|r_a|^2).
 C8-F (no extra hypothesis). |phi_x|^2 <= u_x, i.e. |f|^2 <= 1/c_x - 9. Proof: phi_x = 2<h|g_x> = 2<El|g_x> = 2<l|E g_x>, |.| <= 2||E g_x|| = sqrt(u_x).
@@ -161,13 +161,13 @@ C8-PMSUM (CONDITIONAL: real pair with (PM)). If nu_X < 1/4 then kappa_X^2 >= 1/4
  A' = 1/4 - nu + phi^2 > 0; if phi^2 < (12c-1)(1/4-nu) then 9c - 3/4 > 9c phi^2/A', so the shifted reals v_i have pairwise negative products: impossible for
  three reals. So phi_x^2 >= (12 c_x - 1)(1/4 - nu) (trivial for n_x <= 2 by C8-TWO); sum over X: nu + kappa^2 >= (12 - 11)(1/4 - nu). QED
 
-Checks of entries 3, 7, 8, 9 (19:02-19:06 UTC): check_rays.py (frame condition of C8-RAYS against eigenvalues on random p, q, K, t; star sizes), check_three.py (sympy
+Checks of entries 3, 7, 8, 9 (19:01-19:03 UTC): check_rays.py (frame condition of C8-RAYS against eigenvalues on random p, q, K, t; star sizes), check_three.py (sympy
 identities of C8-THREE; 12e6 random triples: largest c allowed 0.0833325 < 1/12), check_robust.py (all constants of C8-ROBUST in interval arithmetic: m0 = 0.062709,
 Lambda = 150.50, t < 0.05668, 0.05754 + 0.00023 < m0; RPM == RPM' by sympy; RPM on 606 (pair, event) instances of the rlz.py rank-one cases, including
 nu = 1 with negative overlaps and the complex blow-up: max excess 2.4e-15; random search at omega = 1/600: no violating event).
 Entry times above were first written as guesses ahead of the clock; corrected to the file/clock times.
 
-## entry 10 (19:06 UTC) sharpening of C8-RAYS, and C8-NEG, C8-RIGID (PROVED)
+## entry 10 (written 19:04 UTC) sharpening of C8-RAYS, and C8-NEG, C8-RIGID (PROVED)
 * One edge (p = q = 1 in (ii)): 8*8 >= (1-K)^2, so a D_X-edge needs -7 <= K_X <= 9, i.e. nu_X <= 1/7 or nu_X >= 1/3: D_X IS EMPTY for 1/7 < nu_X < 1/3.
   A star with k >= 2 leaves needs k(8+(1-K)^2) < 72. So e(D_X) <= 2 for nu_X <= 1/7, 0 for 1/7 < nu_X < 1/3, <= 5 for 1/3 <= nu_X <= 1/2.
 * C8-NEG: an A-X edge with Re(3 + conj(r_a) f_x) <= 0 has 9 u_a u_x >= (1-u_a)(1-u_x), hence u_a + u_x >= 1/2 (|r_a||f_x| >= 3, |f_x|^2 <= 9u_x/(1-u_x) by C8-F).
@@ -177,7 +177,7 @@ Entry times above were first written as guesses ahead of the clock; corrected to
   in D_X, so its 4 neighbours cover nine events: sum (n_x - 1) >= 9.
 * COVER (final numbers): for nu_X <= 1/2, sum_{n_x >= 4}(C(n_x,2) - 3) >= 45 - 33 - e(D_X) >= 7 (>= 10 if nu_X <= 1/7, >= 12 if 1/7 < nu_X < 1/3).
 
-# FINAL REPORT (connect8; 19:08 UTC; revised deadline 19:25 UTC; about 53 min of working time)
+# FIRST VERSION OF THE FINAL REPORT (written 19:04 UTC; superseded by the FINAL REPORT at the end of this file)
 SUMMARY. The target (eight planes excluded in (10,11,11), d = 20, 21, 22) is NOT reached. H8 = positive (10,11,11) realization with eight common trine planes.
  1. The route "prove D_Y or D_Z connected" is closed for at least one context: nu_Y + nu_Z <= 1, and for nu_X <= 1/2 the graph D_X is empty or one star with <= 5
     leaves (C8-RAYS), so it is never connected in any H8 realization. H8 must be excluded by showing that 11 X-events cannot cover (nearly) all pairs of A.
@@ -192,3 +192,50 @@ DEAD ENDS: (1) connectivity of D_X for nu_X <= 1/2 (false there); (2) (PM) as a 
  degree-4 events with U_x ~ 0.4 satisfy C8-BUDGET.
 FILES: NOTES.md, check_c8.py, check_rays.py, check_three.py, check_robust.py (checks of proofs); pair_probe.py, pair_probe_cx.py, pm_probe.py, pm_probe2.py, lp_probe.py, lp_map.py, lp_rpm.py,
  beta_probe.py, p124_probe.py, omega_probe.py, neg_detail.py (guidance), logs *.log.
+
+## entry 11 (written 19:06 UTC) C8-ROBUST SHARPENED: omega_X = nu_X + kappa_X^2 > 1/170 (PROVED; supersedes the constant 1/600 of entry 9)
+Notation of entry 9; suppose omega <= 1/170 and c = c_x >= 1/11 for some x (exists, as sum_x c_x = 1 with 11 events). For i != j in N(x):
+  (1) A v_i.v_j <= -m + D(R_i+R_j),  A in [1/4 - 1/340, 1/4 + 1/170], m >= m0 = (9/11)(1 - omega0/(1/4 - omega0/2)) - 3/4 > 0.0487, d <= 0.3105, D <= 1/680.   (D = 0: contradiction at a
+      pair with v_i.v_j >= 0, and for n = 3 below as well.)
+ n <= 2: C8-TWO. n >= 5: as in entry 9 (9D < m0).
+ n = 4. u_1 >= u_2,u_3,u_4. For i,j in {2,3,4}: R_i+R_j <= 9, so v_i.v_j < 0: v_2,v_3,v_4 are nonzero, pairwise at angles > 90 deg, so the three gaps lie in (90,180). v_1 lies in one gap, between v_i and
+   v_j; k is the third index; angles theta_i + theta_j = gap < 180, so one of them is < 90, v_1.v_i > 0 say, and (1) gives R_1 + R_i >= m0/D >= 680 m0; with R_i <= 81/R_1 this gives
+   R_1 >= R_lo > 30.4. Let b_i = max(0, v_1.v_i) <= D(R_1+R_i)/A, eta_i = max(0, 90 - theta_i), sin eta_i = b_i/(|v_1||v_i|). The gap (i,j) is >= 180 - eta_i - eta_j, so the other two are
+   < 90 + eta_i + eta_j, and v_k.v_l >= -|v_k||v_l| (sin eta_i + sin eta_j) for l in {i,j} (sin(a+b) <= sin a + sin b; if a + b > 90 the bracket is >= 1). For l = the one with smaller |v_l|:
+   v_k.v_l >= -|v_k|(b_i + b_j)/|v_1|. With (1) at (k,l), R_i+R_j, R_k+R_l <= 81/R_1, sqrt(R_k) <= 9/sqrt(R_1) (total u of 2,3,4 is <= 1-u_1):
+   (2) m0 <= D [81/R_1 + (9/sqrt(R_1) + d)(2R_1 + 81/R_1)/(sqrt(R_1) - d)].
+   Interval arithmetic: the right side is <= 0.04642 on [R_lo, 432], a contradiction. For R_1 >= 432 the last step of entry 9 (two of v_2,v_3,v_4 at an angle <= 120 deg, t <= 9/441) is a contradiction.
+ n = 3. (C1) (complex): f sum c_i x_i = U/3, sum c_i y_i = 0 (f = 0 gives U = 0, d = 0, v = 0: contradicts (1)); U <= 3f^2 <= 33 omega. S = sum c_i v_i = U/(3f) + d(3-U)/9 is real, and
+   sum_{i!=j} c_i c_j v_i.v_j = S^2 - sum c_i^2|v_i|^2 >= [U^2/(9f^2) - U/9] + (2dU/27)[(2-U)/f - sqrt U] + d^2(3-U)(2-U)/81 >= -f^2/36
+   (c_i^2 R_i = c_i u_i <= u_i/9; sum c_i^2 x_i <= U/(27f) + U^{3/2}/27; sum c_i^2 <= (3-U)/81). By (1) the left side times A is <= -(m0 - 9DU/(1-U))(3-U)(2-U)/81. Contradiction for omega <= 1/170. QED
+Checks: check_robust2.py (all constants, interval arithmetic; 1/170 passes, 1/165 fails with this argument), check_gap.py (gap lemma on 25239 random planar configurations, n = 3 estimate on
+ 2116 random solutions of C1), check_robust.py (RPM on 606 instances). Numerically (omega_probe.py) the pair inequalities admit c_x >= 1/11 only from omega = 0.0208 = 1/48 on.
+Consequence with C8-KAPPA (kappa_X^2 <= 4 nu_X'): nu_Y + 4 nu_Z > 1/170 and nu_Z + 4 nu_Y > 1/170.
+(The constant 1/170 is superseded by 1/50, entry 12.)
+
+## entry 12 (written 19:14 UTC) C8-FIFTY (PROVED, unconditional; supersedes entries 9 and 11, shorter proof): omega_X = 4||Pi_X E l||^2 = nu_X + kappa_X^2 > 1/50
+THEOREM. |A| = 10 with eight common trine planes, all probabilities positive, X another context with |X| = 11 (so H8, X in {Y,Z}). Then omega_X > 1/50.
+Proof. Suppose omega <= 1/50. Claim: c_x < 1/11 for all x in X; this contradicts sum_X c_x = 1. Let c = c_x >= 1/11, N = N_A(x), n = |N|, p = |phi_x|^2 <= omega, F^2 = |f_x|^2 = p/c <= 11p <= 0.22.
+ A phase of l makes f_x = F >= 0. a = 1/4 - nu >= 0.23 (nu <= omega). (RPM) in the form b(r_a,r_a') <= (omega-p)|r_a-r_a'|^2/4 for a != a' in N, with
+ b(r,r') = c Re[(3+conj(r)F)(3+r'F)] - 3/4 + a Re(conj(r)r'), real, symmetric and real-affine in each argument.
+ n <= 2: c <= 1/12 (C8-TWO).
+ n >= 4: take four neighbours, u_1 the largest, sum u <= 1. Radon in C = R^2: disjoint I, J with m = sum_I alpha_i r_i = sum_J beta_j r_j (convex weights), 1 in I. Then
+   b(m,m) = sum alpha_i beta_j b(r_i,r_j) <= (omega-p)V/4,  V = sum alpha_i beta_j|r_i-r_j|^2 = sum_I alpha|r|^2 + sum_J beta|r|^2 - 2|m|^2.
+   LEMMA V <= 9 sqrt2. z = |r_1|/3, z_I = max over I minus 1 (0 if I = {1}), z_J = max over J (in units of 3), mu = |m|/3 <= z_J <= z. alpha_1 z <= mu + (1-alpha_1)z_I gives alpha_1 <= (mu+z_I)/(z+z_I), so
+   V/9 <= z_I^2 + (mu+z_I)(z-z_I) + z_J^2 - 2mu^2 = z(z_I+z_J) - (z_J-mu)(z-z_J-mu) - mu(z_I+mu) =: v.
+   If z >= 2z_J the last two terms are <= 0, and z^2 = u_1/(1-u_1), z_I^2 = u_I/(1-u_I) <= u_I/u_1 (same for J) give v <= (sqrt u_I + sqrt u_J)/sqrt(1-u_1) <= sqrt2 as u_I+u_J <= 1-u_1.
+   If z < 2z_J: v <= z(z_I+z_J) + mu(z_J-2mu) <= z(z_I+z_J) + z_J^2/8, z_J^2 <= z z_J <= 1. With delta = 1-u_1 >= u_J, z^2 < 4z_J^2 gives (1-delta)^2 < 4 delta^2, delta > 1/3. Put u_J = q delta, u_I <= (1-q)delta, w = q(1-q) <= 1/4:
+   (z z_I)^2 <= (1-q)/(1+q delta/(1-delta)) <= 2(1-q)/(2+q), (z z_J)^2 <= 2q/(3-q), so (z(z_I+z_J))^2 <= (6-4w+4sqrt(w(6+w)))/(6+w) <= (6+6w)/(6+w) + 2/5 <= 8/5 (AM-GM: 4sqrt(w(6+w)) <= 10w + (2/5)(6+w));
+   v <= sqrt(1.6) + 1/8 < 1.391 < sqrt2. QED Lemma.
+   On the other side b(m,m) >= min_t [c(3-tF)^2 + a t^2] - 3/4 = 9ca/(p+a) - 3/4 >= (9/11)(0.23)/(p+0.23) - 3/4 > (9 sqrt2/4)(1/50 - p) for 0 <= p <= 1/50 (convex in p, minimum of the difference 0.0021 at p = 0.0132). Contradiction.
+ n = 3: (C1) reads sum_N chi(r_a) = 0, chi(r) = (3F Re r - |r|^2)/(9+|r|^2) <= (sqrt(1+F^2)-1)/2 <= F^2/4. If F = 0 all r_a = 0 and b = 9c - 3/4 > 0 contradicts (RPM). So F > 0. Entry 9's (RPM'): with A = 1/4 - nu + (p+omega)/2
+   in [0.24 + p/2, 0.27], d = 3cF/A >= 1.0101F, v_a = r_a + d: A v_a.v_a' <= -[9c(1-p/A) - 3/4] + (omega-p)(|r_a|^2+|r_a'|^2)/4.
+   (i) The three v's are not pairwise obtuse: otherwise one of them, v_2, has Re v_2 < 0 (three directions in a closed half-plane contain two at <= 90 deg), |r_2| >= d, and -chi(r_2) >= (d^2+3Fd)/(9+d^2) >= 0.439F^2; so the other two have
+     chi > 0 (each is <= F^2/4), i.e. lie in the disc |r-3F/2| < 3F/2, where |arg v| < arcsin(1.5F/(d+1.5F)) <= arcsin 0.598 < 45 deg, so their product is > 0. Contradiction.
+   (ii) So some pair has v_a.v_a' >= 0 and 9c(1-p/A) - 3/4 <= (omega-p)(|r_a|^2+|r_a'|^2)/4. By (C1) each chi(r) >= -F^2/2, so |r| <= F(3+sqrt27)/(2(1-F^2/2)) <= 4.605F and |r_a|^2+|r_a'|^2 <= 42.41F^2 <= 42.41*11p. But
+     (9/11)(1 - p/(0.24+p/2)) - 3/4 > (1/50-p)*42.41*11p/4 on 0 <= p <= 1/50 (difference >= 0.0027, attained at p = 1/50). Contradiction. QED
+ Consequences (C8-KAPPA): nu_X + 4nu_X'(1-nu_Y-nu_Z)/(1-nu_X) > 1/50 for both orders, so max(nu_Y,nu_Z) > 1/250. The method cannot pass omega = 1/48 (nu = omega): there b stops being positive definite at c = 1/11 (11 omega + nu = 1/4).
+Checks (check_fifty.py, 19:12 UTC): both one-variable inequalities by interval arithmetic on 4000 subintervals (min 0.00212, 0.00271); V on 120000 random and near-extremal four-tuples: max 12.632 < 12.728 = 9 sqrt2, and the bound v at the best mu
+ on 4e6 samples: max 1.414213 < sqrt2; n = 3 step (i): 158169 random pairwise obtuse triples, max of (sum chi)/F^2 = -0.84 < 0; (RPM) itself: check_robust.py (606 instances). C8-NEG: 8 negative edges, min u_a+u_x = 0.88 >= 1/2; C8-F: no excess.
+ C8-UNC: the test realizations contain NO uncovered non-adjacent A-X pair in the rank-one cases, so this lemma is numerically untested (its proof is two lines).
+* C8-S (PROVED): at least four X-events have c_x > 1/12, and each of them has n_x >= 3 and |f_x|^2 < 3. Proof: sum_X(12c_x - 1) = 1 and each term is < 1/3 (c_x < 1/9, no rigid X-event); C8-TWO and C8-F.

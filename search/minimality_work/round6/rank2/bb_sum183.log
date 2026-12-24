@@ -1,0 +1,5 @@
+  closed (p,p) target 1.830: boxes 3488 depth 14 worst 1.8300 max mu 79.8 0s
+  closed (p,m) target 1.830: boxes 142 depth 3 worst 1.8290 max mu 60.0 0s
+  closed (m,m) target 1.830: boxes 99 depth 4 worst 1.8281 max mu 60.0 0s
+  closed (p,r) target 1.830: boxes 56444 depth 20 worst 1.8300 max mu 106.1 1s
+  closed (m,r) target 1.830: boxes 2133 depth 8 worst 1.8300 max mu 249.7 0s

@@ -261,3 +261,86 @@ constraint is entry 2(c); contradiction with RK2-TAIL3.
   Prop 3.82(a). So def = 0 and (DUAL) gives 3/4.  QED
   Consequence with RK2-TAIL2 (0.58 < 7/12) and RK2-DEG+: r = 2, n_t = 7, and one pair as in RK2-D5 => BOTH other pairs contain
   an event with >= 4 neighbours in the other context.
+
+### entry 11 (19:09 UTC) CORRECTION to entry 10; n_t in {5,6}; checks of RK2-56 and RK2-POLAR
+* CORRECTION. The last sentence of entry 10 ('one pair as in RK2-D5 => BOTH other pairs contain an event with >= 4
+  neighbours') is too strong for x in {11,12}. RK2-TAIL2 is proved for a GIVEN pair (A,B) with both tails 2-dimensional. For
+  dim C_R = 3 the numerics (opt_56sum.py) show a tail with D_AC = 0.7632 >= 3/4 and D_BC = 0.5833 >= 7/12, so a pair (A,C) with
+  D_AC >= 3/4 says nothing about (B,C). Correct statement (RK2-D5C): r = 2, n_t = 7.
+    (i) x = 10: if some pair satisfies RK2-D5 (in one direction), both other pairs contain an event with >= 4 neighbours.
+    (ii) x in {11,12}: same if that pair is (A,B); if it is (A,C) with base A, or (B,C) with base B, then (A,B) contains an
+        event with >= 4 neighbours (uses D_AB >= 7/12 => D_AC, D_BC <= 0.745 < 3/4, bb_two.run(7/12, .745)).
+* check_56.py: 24 complex synthetic models with r = 2, n_t = 6 and 5 (dim C_R - 1 or - 2 = 2, 3, 4): rank 2, U of dim 7,
+  multiplicity of 1/2 in (B',C') >= 7, all identities (triple, kernel, ||Pi_A phat_w||^2 = (16/3)||kappa^* w||^2,
+  Y_B + Y_C = P_L E P_L, slack identity, polar identity) with errors <= 2.6e-15; (3/4) sum_w ||Pi_A phat_w||^2 <= sigma_BC (min
+  slack 0.034).
+* opt_56sum.py (NUMERICAL, local optimisation): max of D_AB + D_AC under D_BC >= 7/12: n_t = 7: 1.0650 (k = 2), 1.0673 (k = 3);
+  n_t = 6: 1.0705, 1.0673; n_t = 5: 1.0705, 1.0705. So for n_t = 5, 6 the maximum is slightly LARGER than for n_t = 7 (reached at
+  small ||P_L phat||^2 = 0.015, not on the n_t = 7 boundary), but far below 7/6 = 1.1667. (The first run of this script
+  printed None because the repeat count was overwritten by the imported source; fixed.)
+
+### entry 12 (19:13 UTC) deficiency form without degree hypotheses; RK2-TAILSUM; RK2-POLAR; RK2-56 (proofs)
+* RK2-TAILSUM (COMPUTER-ASSISTED, bb_sum.py). For the tails: D_AB + D_AC + D_BC <= 1.90. All six sign types: (p,p), (p,m), (m,m),
+  (p,r), (m,r) closed already at 1.83 (bb_sum183.log), (r,r) closed at 1.90 (3787572 boxes, 76 s, bb_sum_rr190.log) and at 1.95
+  (1654432 boxes, 30 s, bb_sum_rr195.log). (An earlier run of (r,r) at 1.90 stopped at its 60 s limit with 154150 boxes open;
+  that was only the time limit.) Numerically the sup is 7/4.
+* Rounding. Largest multiplier used in bb_tail.py: 249.7, so ||M|| <= 501.4; a pessimistic eigenvalue error 1e3*eps*||M||*4 =
+  4.4e-10 against the margin 1e-3. (Double precision with a margin, not interval arithmetic.)
+* RK2-DEF (from DUAL + TAIL3 + TAILSUM + TAIL2). Positive realization of (10,10,x), x in {10,11,12}, with seven common trine
+  planes (r arbitrary). For a pair (W,X), |W| = 10, let def(W,X) = max over D_X-independent I subset W of c(I) - c(N_D(I)).
+  Then (i) def > 2/9 for at least one of (A,B), (A,C), (B,C) (for (A,B): in both directions); so W contains I, D_X-independent,
+  with |I| >= |N_D(I)| + 2, |N_D(I)| <= 4, and every a in I shares X-neighbours with at least 5 other events of W;
+  (ii) def(A,B) + def(A,C) + def(B,C) >= 7/15 = 0.4667; (iii) if def(A,B) = 0 then def(A,C), def(B,C) > 0.226.
+  Proof. (3/4)(1 - def) <= tr|Y_X| = D on the tails. (i) not all D >= 7/12, so some (3/4)(1 - def) < 7/12, def > 2/9;
+  c(I) - c(N) <= (|I| - |N|)/9 + delta(N) <= (|I| - |N| + 1)/9 gives |I| - |N| > 1; |I| + |N| <= 10. For a in I the events outside
+  N_D(I) + a are not D-neighbours: at least 9 - 4 = 5. D_AB is symmetric in (A,B). (ii) 3 - (4/3) 1.90 = 7/15.
+  (iii) D_AB >= 3/4 gives D <= 0.58 for the others, def >= 1 - (4/3) 0.58 = 0.22666...
+* RK2-POLAR (PROVED). Pair (A,X), |A| = 10, S_A cap S_X = C psi, seven of the nine cosines 1/2, the other two kappa_8, kappa_9 != 1/2
+  with unit principal vectors e_8, e_9 in A'. h_j = kappa_j^2 - 1/4, H = diag(h_8,h_9), rho_a = (<e_8|g_a>, <e_9|g_a>)/s_a in C^2.
+  (0) rho_a^* H rho_b = -3/4 on D_X-edges. (i) If rho_a != rho_a', all common D_X-neighbours of a, a' have the same rho: the
+  quotient of D_X by 'equal rho' has no 4-cycle. (ii) No class K != A of equal rho has rho_K^* H rho_b = -3/4 for all b outside K; in
+  particular no class is D_X-complete to its complement.
+  Proof. (0) Y_X = sum h_j |e_j><e_j| and <g_a|Y_X|g_b> = -(3/4)s_a s_b on D_X-edges. (i) (rho_a - rho_a')^* H rho_b = 0 puts rho_b on
+  one line C v through 0 (H invertible), and rho_a^* H rho_b = -3/4 fixes the multiple of v. (ii) Z_ab := rho_a^* H rho_b,
+  sum_b Z_ab c_b = 0 (Y_X psi = 0). For a in K: z_K c(K) = (3/4)(1 - c(K)), z_K = rho_K^* H rho_K. With x = 1_K - c(K):
+  (Y_X (s x))_a = s_a sum_{b in K} Z_ab c_b = (3/4) s_a (1 - c(K)) for a in K, and -(3/4) s_a c(K) for a outside K: eigenvalue 3/4 of
+  Y_X on a nonzero vector orthogonal to psi, so a cosine is 1, against S_A cap S_X = C psi.  QED
+* RK2-56 (PROVED). Positive realization of (10,10,x), x in {10,11,12}, r_A = 2 (any n_t; U = ker E cap A', dim U = 7, B, C the others).
+  (a) (B',C') has cosine 1/2 with multiplicity >= 7; let kappa_8, kappa_9 be the other two, D_BC = |kappa_8^2-1/4| + |kappa_9^2-1/4|.
+  (b) Y_B + Y_C = P_L E P_L on S_A, P_U Y_B P_U = 0, kappa := P_U Pi_B P_L = -P_U Pi_C P_L has rank 7 - n_t <= 2, and
+      ||Pi_A phat_u||^2 = (16/3)||kappa^* u||^2 (phat_u = p_u/||p_u||, u in U unit).
+  (c) 4 ||kappa||_HS^2 = (3/4) sum_{u in ONB of U} ||Pi_A phat_u||^2 <= sigma_BC = 1/4 - (kappa_8 - 1/2)^2 - (kappa_9 - 1/2)^2.
+  (d) If all B-C degrees are <= 3, then D_BC > 7/12, sigma_BC < 0.139, so ||kappa||_HS^2 < 0.035 and sum_u ||Pi_A phat_u||^2 < 0.186: the
+      two or one non-common near-trine planes are close to common ones.
+  Proof. (a) RK2-HALF with X = A. (b) Pi_B u = u/4 + p_u/2, Pi_C u = u/4 - p_u/2 (3.74(b)), <u'|p_u> = 0; Eu = 0 gives P_U(Pi_B + Pi_C)P_L = 0
+  and Pi_A E Pi_A = P_L E P_L = Y_B + Y_C [Pi_A E Pi_A = Pi_A(Pi_B + Pi_C)Pi_A - Pi_A/2 - (3/2)P]. Pi_A p_u in L and <l|p_u> = <l|(Pi_B - Pi_C)u> =
+  2<l|kappa^* u>, ||p_u||^2 = 3/4. The rank statement: N_u is a common trine plane iff Pi_A p_u = 0 iff kappa^* u = 0 (3.74(c)).
+  (c) Theorem 3.53(a) for (B,C) with third context A: on the seven blocks span(u, phat_u), m_j = u (Pi_A u = u: no contribution) and
+  p_j = phat_u contributes (1/2)(3/2)||Pi_A phat_u||^2; all other terms are >= 0; sigma from Corollary 3.62. (d) RK2-DEG+ (base B); maximise
+  sigma under D_BC >= 7/12: if kappa_8 = 1/2 - a, kappa_9 = 1/2 + b (a, b >= 0), q^2 := a^2 + b^2, then 7/12 <= kappa_9^2 - kappa_8^2 = (a - 2a^2) + b + q^2
+  <= 1/8 + q + q^2 forces q^2 > 0.1114 (at q^2 = 0.1114 the right side is 0.5702) [grid value of the minimum: 0.1382; the first draft
+  of this line said 0.19, which was wrong]; both >= 1/2: kappa_8^2 + kappa_9^2
+  >= 13/12, minimum of the square sum at equality kappa = sqrt(13/24): 19/12 - 2 sqrt(13/24) = 0.1114, sigma <= 0.1387; both <= 1/2:
+  D <= 1/2 impossible.  QED
+
+### entry 13 (19:15 UTC) check of DUAL on the test realizations
+check_dual.py (with check_degplus_def.py): all 114 ordered pairs (W,X) of contexts with |W| <= 22 and positive probabilities of the
+base, extra and split test realizations; the bound is non-trivial (> 0) in 80 of them; tr|Y_X| >= (3/4) max sum W holds in all, and is
+an EQUALITY for H33 (9,12,12), W of 12 events, X of 9 events (0.75 = 0.75); LP value = 1 - def to 3.0e-15 (|W| <= 14).
+
+### FINAL REPORT (19:16 UTC)
+PROVED (full proofs above): RK2-ID (entry 2), RK2-HALF and RK2-RED (entry 3), DUAL/MB (entries 4, 6), RK2-DEG+ (entry 8), RK2-D5 (entry
+10), RK2-POLAR and RK2-56 (entry 12).
+COMPUTER-ASSISTED (branch and bound in <= 5 real parameters, double precision with margin 1e-3 against rounding below 1e-9):
+RK2-TAIL3, RK2-TAIL2, RK2-TAILSUM; and, using them, RK2-DEG3, RK2-D5C, RK2-DEF.
+MAIN RESULT. r = 2 with n_t = 7 in (10,10,x), x in {10,11,12}, is NOT excluded, but it forces an event with at least four neighbours in
+another context (RK2-DEG3); more precisely one of the pairs (A,B), (A,C), (B,C) has a weighted Hall deficiency > 2/9 (RK2-DEF).
+The same holds for r = 1 with n_t = 7 (only the seven common trine planes are used).
+OPEN: (1) r = 2, n_t = 7 with a cross-degree >= 4 (this contains the rank-one seven-plane case r_B = 1 and the case ker E cap C_R != 0 of
+RK2-RED); (2) r = 2 with n_t in {5, 6}: only RK2-56 is proved. RK2-DEG+ holds there too, so 'all degrees <= 3' would be excluded by the
+tail inequality 'D_BC >= 7/12 => D_AB + D_AC < 7/6' for tails with near-trine planes; numerically its maximum is 1.0705 (margin 0.096),
+but a direct branch and bound has 8 (n_t = 6) or more parameters and was not done.
+NUMERICAL: sup of D_AB + D_AC + D_BC = 7/4; max-min of the three = 0.5269; the n_t in {5,6} statement above.
+DEAD ENDS: rank-two analogue of (T3) (forces T = 0 against tr T = -1/8); two pairs alone (max-min 0.66662 > 7/12); excluding one pair with
+seven cosines 1/2 from D_X data alone (heuristic); triangle-inequality estimates for the tail lemma (1.15-1.57); signs of rows and columns
+stay indefinite, as in rank one; first-order perturbation from n_t = 7 to n_t in {5,6} (error terms up to 0.7 against a margin of 0.07).

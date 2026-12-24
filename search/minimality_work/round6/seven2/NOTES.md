@@ -81,3 +81,41 @@ S2-DEG34 (any two 10-event contexts X,Y): degrees |N_X(y)| in {3,4}, |N_Y(x)| <=
   Y-neighbour.  e = 0 => P_XY > 1/9;  e <= 2 => P_XY > 0.  (counting + 9M <= 3+P + no exact cover of K_10 by five 4-sets
   and five 3-sets).
 Thu Dec 24 18:57:17 UTC 2026
+
+### entry 9 (19:05 UTC) CHECKS RUN (check_s2.py, 1 run, about 20 s)
+Part 1, 21 test realizations of round3/verify-d20/rlz.py (base, blow-ups, complex, degenerate with probability-0 events,
+splits), all 126 ordered context pairs, 1592 positive events: row identity 2.7e-15, P symmetry/trace form 1.8e-15,
+9M identity 2.1e-14; the inequalities hold everywhere (smallest slacks: per-event -4e-16, budget (*) +2.7e-15,
+M <= (2+P)/(6+P) +1.3e-15, M >= 1/tr -2.1e-15; equality is attained in H33-type realizations). PASS.
+Part 2, 60 synthetic seven-plane models of round5/seven/synth_bc.py (x = 10, 11, 12; real and complex; minimal and wide d):
+E g on S_C 1.0e-14, column defect 2.8e-15, P_AB 4.9e-15, P_AC 6.5e-15, P_BC 5.7e-15, (T2) of (B,C) 5e-16, (S2) 1.3e-15,
+(10,10,10) Gram identities 5.6e-17 / 5.0e-16. PASS.  (This repairs the dangling references in entries 1 and 5: the formulas of
+entry 1 for C and the column defect are checked here.  (E1) of entry 5 is NOT checked and NOT claimed.)
+The entry-8 formula 'P_AC = 4||Pi_C h||^2 - nu_C' is superseded by the checked closed form P_AC = (3/4)a + 4 beta^2 nu_BC.
+
+## FINAL REPORT (19:10 UTC)
+TARGET NOT REACHED: rank one with seven planes in (10,10,10), (10,10,11), (10,10,12) is still open.  Partial results:
+* S2-BUDGET [PROVED, any realization]: for contexts X != Y, D_x = 2Re<g_x|Pi_Y E|g_x> - 4||Pi_Y E g_x||^2,
+  (a) 3c_x(1-3f_Y(x)) = D_x + 4 sum_{y !~ x}|<g_y|E g_x>|^2; (b) c_x > 0 => f_Y(x) < 1 and D_x <= 2c_x(1-3f)/(1-f);
+  (c) P_XY := -sum_x D_x = 4tr(Pi_X E Pi_Y E) - 2Re tr(Pi_X Pi_Y E) = P_YX; (d) sum_x c_x/(1-f_Y(x)) <= 3/2 + P_XY/4;
+  (e) 9M_XY = 3 + P_XY - 4 sum_{x!~y}|<g_y|E g_x>|^2 and 1/tr(Pi_X Pi_Y) <= M_XY <= (2+P_XY)/(6+P_XY);
+  (f) |Y| = 10: sum_x c_x 6 xi_x/(6 - xi_x) <= P_XY, xi_x = |N_Y(x)| - 3 - U_x, U_x = sum_{y~x} u_y in [0,1].
+* S2-SHAPE [PROVED]: E g = lam l + (P_b' - 1/2)P_C' g on S_C; column defect closed form; P_AB = (3/4)a + 4tau^2 = gamma^2 - nu_B,
+  P_AC = (3/4)a + 4beta^2 nu_BC (both = ||w_X||^2 > 0), P_BC = 4 nu_B nu_C - (3/2)a; (10,10,10): beta_B beta_C sqrt(nu) = 3a/8,
+  Gram det (1-nu)(1-a) - beta_B^2 - beta_C^2 - (3/4)a >= 0 (= 0 iff d = 19), nu_B + nu_C + nu <= 1 - a/4 + a nu.
+* S2-ZDISC [PROVED]: the whole graph Z = {conj(r_b) r_b'' = -K} (which contains D_C^B) is disconnected; its non-trivial
+  components are value classes (cliques, K < 0) or complete bipartite graphs between rho and -K/conj(rho).
+* S2-SPARSE [PROVED]: nu_BC <= 1/2 => e(D_C^B) <= e(Z) <= 8, so sum_c C(|N_B(c)|,2) >= 37 (x = 10, 11, 12).
+* S2-DEG-C [PROVED]: if every C-event has <= 3 B-neighbours then nu_BC > nu_*(x): (3+2sqrt10)/12 = .7770, (3+2sqrt6)/12 = .6582,
+  7/12 = .5833 for x = 10, 11, 12; for x = 10 also with B, C exchanged.  A C-event with >= 4 B-neighbours has D_c <= 0.
+* S2-DEG34 [PROVED, any two 10-event contexts]: degrees |N_X(y)| in {3,4}, |N_Y(x)| <= 4, some 0 < u_y < 1 =>
+  9P_XY > k - 5 (k = #{n_y = 4}), k >= 5 - e/3, and e = 0 => k >= 6 (no decomposition of K_10 into five K_4 and five K_3).
+* S2-NUM [NUMERICAL]: no near-solution of the event equations in d = 19 (best 1.7e-4 per pair, 6.6e-3 all pairs).
+* S2-LP [DEAD END]: type-LPs with all summed identities are feasible (degenerate heavy events).
+OPEN (exactly): seven planes in (10,10,x) when some C-event has >= 4 B-neighbours (forced if nu_BC <= nu_*(x)) - and for x = 10
+also some B-event has >= 4 C-neighbours - or when nu_BC > nu_*(x) with all C-degrees <= 3 and some B-degree >= 4.
+OPEN, precise form: a seven-plane rank-one realization of (10,10,x) that is not excluded must have (1) some B-C degree >= 4
+(SEV-DEG); (2) if nu_BC <= nu_*(x), some C-event with >= 4 B-neighbours, and for x = 10 also some B-event with >= 4
+C-neighbours (S2-DEG-C); (3) if nu_BC <= 1/2, at most 8 pairs of B without a common C-neighbour (S2-SPARSE).
+(E1)/(E1')/(E2) of entries 5 and 7 are derivations only (not checked, not claimed).  Files: check_s2.py (checks), model.py,
+lm.py, pmap.py, pmap2.py, lp_ab.py, lp_show.py, lp_ab2.py (guidance).  END 19:08 UTC.
