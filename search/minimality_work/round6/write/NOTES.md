@@ -35,3 +35,16 @@ exclusions/README.md row 13, RESULTS.md rows (2),(4), section 3.10, 'Open' bulle
 - Resumed 18:35 UTC (Thu Dec 24 2026) after an external pause (usage limit). About 15 minutes of working time were used
   before the pause, so the binding deadline (90 minutes of working time) is now 19:50 UTC.
   State found: Task 0 done (one change); Task 1 not started in the files.
+- 18:45 (approx.) Re-read CONTEXT2-6, exclusions/13 in full, all round-5 sources (results JSON, NOTES, VERDICTS), README, RESULTS rows
+  (2), (4), 3.9 pair-level bullet, 3.10, Files. PLAN for Task 1 (inserted after Proposition 3.83, before 'Open questions'):
+   3.84 Proposition (half cosines; the pair (B, C) of the seven-plane case)  <- SEV-HALF8 (a), SEV-BC1 (b, x in {10,11,12},
+        nu_BC in (0,1) from Prop 3.78(b),(f)), SEV-BC3 + refinement (c), SEV-EDGE (d), SEV-ROW (e, corrected remark), SEV-R19 (f)
+   3.85 Corollary (a B-C degree >= 4)                                       <- SEV-DEG (x <= 12)
+   3.86 Proposition (eight planes in (10,11,11): the tail)                  <- EP-TAIL, YGRAM, KER, COLROW (corrected), DEGPHI
+        (psi(9) = 120, n_y <= 9), PHASE (t = P_R g), LOC; then the sentence from Theorem 3.76(c)
+   3.87 Proposition (aligned pairs: cross pairs, zero blocks, mixed profile) <- AL2-DICH, AL2-ZB (referee's general bound),
+        AL2-LOWRANK, AL2-DIMV (stated for 4-sets N with P_1 1_N = 0, so that it does not depend on the theorem after it)
+   3.88 Theorem (mixed profile)                                             <- AL2-MIX, -MIX-Z10, -MIX-Y, -MIX-F4, -MASS-F4,
+        -1111-CLASS (T_z = |tau_z|^2), -1111-MIX, -1012-MIX
+   Section 9 bullet: SEV-GD with the general row identity (row identity proved inside 3.84(e)).
+   Renamed symbols (clashes with the file): y_b -> omega_b, psi(n) -> rho_n, m_a -> n_a.

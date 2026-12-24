@@ -4,3 +4,8 @@
 {"type":"started","key":"v2:2666e72a57ea26ca5096baf3d5082c8f943c2e1bbd2225a1589eb36e025b3a7f","agentId":"a7fc6668c541fbd17","label":"attack:rank2","phase":"Attack"}
 {"type":"started","key":"v2:b2232317535babfa763b67c0356daa9200cdda21fcdebc7b3b33baef179091a2","agentId":"ae739db7bce3a2f3c","label":"attack:connect8","phase":"Attack"}
 {"type":"started","key":"v2:11df58b35bcd3006d88bf8a77b78f254ca231986b8e69d2b5f120ccf5c7b8a07","agentId":"a740f1b04494bbac5","label":"attack:d19","phase":"Attack"}
+{"type":"started","key":"v2:c4e9d7a2385f8bae61ac09ffa1a1791c3dc06355466575c4a0e2072324823123","agentId":"ac56e063d51bdc626","label":"write:r5","phase":"Write"}
+{"type":"started","key":"v2:11df58b35bcd3006d88bf8a77b78f254ca231986b8e69d2b5f120ccf5c7b8a07","agentId":"a740f1b04494bbac5","label":"attack:d19","phase":"Attack"}
+{"type":"started","key":"v2:b2232317535babfa763b67c0356daa9200cdda21fcdebc7b3b33baef179091a2","agentId":"ae739db7bce3a2f3c","label":"attack:connect8","phase":"Attack"}
+{"type":"started","key":"v2:c93621ea6048f655cf4a3eaeb7017c6758825c7d85cf4c6f3feca0063bbd58b5","agentId":"ad4fce5ebb7967512","label":"attack:seven2","phase":"Attack"}
+{"type":"started","key":"v2:2666e72a57ea26ca5096baf3d5082c8f943c2e1bbd2225a1589eb36e025b3a7f","agentId":"a7fc6668c541fbd17","label":"attack:rank2","phase":"Attack"}

@@ -50,3 +50,13 @@ CHECKS (check_z9.py): 12 synthetic d = 19 models (three generic 10-dim subspaces
  checked on test realizations below.)
 - 18:35 RESUMED after an external pause (18:09 -> 18:35 not counted). Working time used so far: 18 min.
   NEW DEADLINE: 19:27 UTC.
+
+## entry 3 (18:5x): plan after re-reading: ORDERED 3-PATHS (any d), then degree-one events
+Identity (to check): with S = Pi_B + Pi_C - 1, D = Pi_B - Pi_C on W, w = g_a - s_a psi, h = E g_a, v = D w (same with '),
+ X_aa' := <g_a|Pi_B Pi_C|g_a'> = (9/8)s_a s_a' + (1/2)<h|h'> - (1/4)(<h|v'> - <v|h'>)   (a != a' in A).
+So |X_aa' - (9/8) s s'| <= (1/8)[sqrt(u u') + sqrt(u)|v'| + sqrt(u')|v|], |v|^2 = (3/4)(1-c) + <w|E|w> - u/4.
+At c = c' = 1/10 this forces X_aa' != 0: for EVERY ORDERED pair there is a path a-B-C-a' in this order, hence
+N_B(a) is not contained in N_B(a') (Sperner property; so far known only for aligned pairs, 3.80).
+Target: (i) exact region of (c, c') by a 7-vector SDP + analytic certificate; (ii) degree-one event a (N_B(a) = {b}), a' in N_A(b):
+X_aa' = 0 automatically; show c_a + c_a' < 1/9, contradicting sum_A u = 1 => NO CROSS-DEGREE-ONE EVENT IN A 10-CONTEXT (any d).
+Idea recorded also: d = 19 relation sigma_BC = 1/4 - tr E^2/2 + (1/2)(tr|S| + tr(S R_A)) >= 1/4 - tr E^2/2 (E vs R_A = 2A'-1).

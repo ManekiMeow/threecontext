@@ -2,6 +2,7 @@
 
 START: 2026-12-24 17:51 UTC
 DEADLINE: 2026-12-24 19:01 UTC (70 min working time)
+PAUSE: externally paused about 18:11 - 18:35 UTC (24 min, no work). REVISED DEADLINE: 19:25 UTC.
 
 ## Log
 - 17:51 started; reading CONTEXT2-6, exclusions/13 (3.52-3.83), round5 eightplanes.
@@ -9,7 +10,7 @@ DEADLINE: 2026-12-24 19:01 UTC (70 min working time)
   VERDICTS. Setting "H8": positive (10,11,11) realization, eight common trine planes, A the 10-context, notation of
   Theorem 3.76(b) and EP-TAIL. Theorem 3.1 + Corollary 3.2: A has <= 2 rigid events, Y and Z have none.
 
-## entry 1 (18:05 UTC) metric structure of D_X (PROVED; checks in entry 2)
+## entry 1 (written about 18:00 UTC; the header first said 18:05) metric structure of D_X (PROVED; checks in entry 2)
 C8-LEVEL. X in {Y,Z}, K_X = 3/(4 nu_X - 1), rho_a = |r_a| = sqrt(u_a/c_a) (so rho_a^2 = 9u_a/(1-u_a)).
  (a) every D_X-edge aa' has rho_a rho_a' = |K_X|, i.e. 81 u_a u_a' = K_X^2 (1-u_a)(1-u_a'), and u_a, u_a' > 0;
      nu_X = 1/4 => D_X has no edge; all D_X-neighbours of a vertex have the same u (rho = |K_X|/rho_a);
@@ -30,7 +31,7 @@ CONSEQUENCE (reduction of the target). nu_Y + nu_Z <= 1 (Lemma 3.74(d)), so at m
  event, NEITHER D_Y NOR D_Z is connected: the target "D_Y or D_Z connected" is unreachable there, and H8 must be
  excluded by another mechanism (covering: >= 45 - e(D_X) >= 37 pairs of A have a common X-neighbour).
 
-## entry 2 (18:12 UTC) more PROVED lemmas + numerical checks (check_c8.py, all pass)
+## entry 2 (written 18:06 UTC; the header first said 18:12) more PROVED lemmas + numerical checks (check_c8.py, all pass)
 C8-KAPPA (any d). tau_Y^2 <= (1 - nu_Y - nu_Z)/(1 - nu_Y), hence kappa_Y^2 = 4 nu_Z tau_Y^2 <= 4 nu_Z (1 - nu_Y - nu_Z)/(1 - nu_Y)
  (<= 1 - nu_Y); equality iff dim R = 3, i.e. d = 20. Same with Y <-> Z. Proof: yh2 is a unit vector orthogonal to yh1
  and to l (Theorem 3.76(b)(3)), so tau_Y = |<yh2|zh1>| <= ||P zh1|| with P the projector onto R minus span(yh1, l);
@@ -63,3 +64,34 @@ CHECKS (check_c8.py, 18:03 UTC): part 1 scans: min(u+u') on the curve = 2K/(9+K)
  12 rank-one (A,X) cases): (T2) entry at all 1080 ordered pairs (7.9e-16), C8-TS general form on the 154 disjoint
  X-pairs (holds, attained with equality to 5.8e-16), C8-BUDGET general form 4c(n-3-U)(1-U) <= |<w|g>|^2 (149 events,
  2.4e-15). No test realization has a D_X-edge (C8-LEVEL is vacuous there, as for Theorem 3.76(c)).
+
+## entry 3 (18:40 UTC) C8-RAYS: sharper form of C8-SPARSE (PROVED; supersedes the star/triangle bounds of entry 1)
+Put y_a = (3 s_a, lam_a) in C^2 (unit vectors, sum_A y_a y_a^* = Delta := diag(9,1)), M_X = diag(1/12, nu_X - 1/4).
+(T2) at a != a': <g_a|Pi_X|g_a'> = y_a^* M_X y_a'. So a D_X-edge means y_a^* M_X y_a' = 0, and all D_X-neighbours of a lie on
+ONE line of C^2 (the M_X-orthogonal of y_a). A component with an edge therefore has p events on a line Ce and q on a line
+Ce'; p ee^* + q e'e'^* <= Delta. With t = rho^2, t' = rho'^2, tt' = K^2, c = 1/(9+t), c+u = (1+t)/(9+t):
+  (i) e = e' (only for nu_X < 1/4, t = |K| > 3): p(1+t) <= 9+t, so p < 3: NO triangle, NO odd cycle, only one edge.
+  (ii) e != e': (9+t-p(1+t))(9+t'-q(1+t')) >= pq(1-K)^2; for a star (p=1): q(8+(1-K)^2) + 8(q-1)t' <= 72.
+Hence for nu_X <= 1/2: D_X is empty or ONE star with k leaves (plus isolated vertices), k <= 5 if 1/4 < nu_X <= 1/2 (K >= 3),
+k <= 2 if nu_X < 1/4 (K < -3), empty if nu_X = 1/4. So X covers at least 40 (resp. 43, 45) of the 45 pairs of A.
+(The triangle bound nu_X <= 1/12 of entry 2 is superseded: the triangle is impossible since sum s lam = 0 forces u <= 1/4.)
+
+## entry 4 (18:47 UTC) GUIDANCE (NUMERICAL, not a proof): pair-level probe pair_probe.py
+Eliminating Y, the pair (A,Z) of H8 is: orthonormal bases of S_A = (psi,u_j,l), S_Z = (psi,v_j,zh1,zh2) with G o K = 0,
+G = <a|z>, K = <a|Pi_Y|z>, G + 2K = rank two = (3 s_a s_z + conj(lam_a) phi_z). Real case, nu and kappa^2 <= 1 - nu free,
+random starts (no supports enumerated): |Z| = 11: 1475 runs, 0 solutions, best residual 1.289e-4 (recurring);
+|Z| = 12: 1221 runs, 62 solutions, all with nu = kappa = 0 (point splits of H33: the known (10,12) pairs). So a PAIR-LEVEL exclusion
+of |Z| = 11 is plausible (evidence only for real pairs), and no connectivity of D_Y, D_Z may be needed.
+IDEA (robust Lemma 3.54): r_a = lam_a/s_a, f_z = phi_z/s_z. <g_a|g_z> = s_a s_z (3 + conj(r_a) f_z) on edges. If all terms of
+ sum_{z in C_aa'} <g_a|g_z><g_z|g_a'> = s_a s_a' (3/4 + (nu-1/4) conj(r_a) r_a') are positive, each single z obeys
+ c_z (3 + r_a f)(3 + r_a' f) <= 3/4 + (nu - 1/4) r_a r_a'  for all a != a' in N(z)   (PM).
+ For nu <= 1/4 and two neighbours with r_a f, r_a' f >= 0 this gives c_z <= 1/12; sum c_z = 1 with 11 events needs c_z > 1/12.
+
+## entry 5 (18:52 UTC) PROMISING ROUTE (numerical so far): averaging certificate from the pair-mass bound
+For z put f = phi_z/s_z = alpha + beta (alpha = sqrt(nu) a_z/s_z, beta = kappa b_z/s_z, both real in the gauge of z). Weights w_a = c_a(3 + r_a f)
+(a in N(z)) sum to 1, sum w_a r_a = alpha, and EP-TAIL(ii) reads 1/c_z = 9 + alpha^2/nu + beta^2/kappa^2 + 4 alpha beta. With the probabilities c_z:
+E[alpha^2] = nu, E[beta^2] = kappa^2, E[alpha beta] = 0 (orthonormality of psi, zh1, zh2), so E[1/c] = 11.
+Under (PM) (all overlaps positive, real case) the numerics (pm_probe2.py) give: n_z = 2: c_z <= 0.45/11; n_z = 3: c_z <= 1/12
+for nu <= 5/12 or so; n_z >= 4: c_z up to 1/9, but only with large |beta|.
+AIM: p1, p2, p3 with p1 + p2 < 3 and p1 alpha^2/nu + p2 beta^2/kappa^2 + p3 alpha beta >= 3 for every admissible event; averaging over Z then
+gives 3 <= p1 + p2 < 3, a contradiction.

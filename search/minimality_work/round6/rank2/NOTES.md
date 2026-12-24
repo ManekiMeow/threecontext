@@ -72,7 +72,7 @@ CHECKS (check_rk2.py): 40 synthetic models (general random tails solving the tri
  all 40. Event-level statements (rows, columns, Gram, reality for events) are re-writings of the verified general
  edge/row identities (SEV-GD, Lemma 3.59) and have no event-level instance (no realization with r = 2, n_t = 7).
 
-### entry 3 (18:06 UTC) RK2-HALF (general) and RK2-RED (trichotomy in (10,10,x)) (PROVED; checks in check_rk2.py)
+### entry 3 (18:03 UTC) RK2-HALF (general) and RK2-RED (trichotomy in (10,10,x)) (PROVED; checks in check_rk2.py)
 RK2-HALF. In any realization (any sizes), let X be a context, Y, Z the others, K_X = ker E cap X' (X' = S_X - psi).
 For w in K_X put p_w = (Pi_Y - Pi_Z)w. Then N_w = span(w, p_w) is a plane reducing Pi_Y and Pi_Z, on which they are
 the rank-one projectors onto y_w = (w/2 + p_w)/||w||, z_w = (w/2 - p_w)/||w|| (<y_w|z_w> = -1/2, y_w + z_w = w/||w||);
@@ -118,7 +118,7 @@ CONSEQUENCE. In (10,10,10): a 10-context with r = 2 and seven planes exists iff 
  each tail. Excluding r = 2, n_t = 7 in (10,10,x) is therefore EQUIVALENT to excluding the rank-one seven-plane case
  together with the generic case (4) [for x = 11, 12 plus case (3) with r_C >= 1 and a near-trine plane of C].
 
-### entry 4 (18:10 UTC) MB (matching bound) and LC (light cone): a substitute for GP8 in two dimensions (PROVED)
+### entry 4 (18:06 UTC) MB (matching bound) and LC (light cone): a substitute for GP8 in two dimensions (PROVED)
 Setting: any positive realization, A a context with |A| = 10, X another context (any size). Put
 Y_X := Pi_A Pi_X Pi_A - Pi_A/4 - (3/4)P (Hermitian, supported on A', eigenvalues kappa_j^2 - 1/4 over the nine principal
 cosines of (A', X'); kappa = 0 for an A-sector direction). For a != a': <g_a|Y_X|g_a'> = <g_a|Pi_X|g_a'> - (3/4)s_a s_a',
@@ -136,17 +136,10 @@ which is -(3/4) s_a s_a' on every D_X-edge (no common X-neighbour). Let delta_a 
      i.e. H_X = M_X - 1/4 < 0), then tr|Y_X| = sum_j (1/4 - kappa_j^2) < 1/2 [two terms: < 1/2], so D_X has NO MATCHING
      OF SIZE 4 (m - 1)/6 < 1/2.  [In rank one (GP8): nu < 1/4 => D_X has no edge at all if connected... GP8 is stronger
      there; MB is the two-dimensional replacement.]
-(LC) (light cone) If all principal cosines of (A', X') are < 1/2, the form Q = <.|Y_X + (3/4)... wait: the form
-     Q(g, g') := <g|Pi_A Pi_X Pi_A - Pi_A/4|g'> on S_A has signature (1, 9) on C psi + A' (+3/4 on psi, kappa_j^2 - 1/4 < 0
-     on A'), Lorentzian. Q(g_a, g_a') = 0 on D_X-edges and Q(g_a, g_a) = ||Pi_X g_a||^2 - 1/4. Two timelike vectors are
-     never Q-orthogonal (reverse Cauchy-Schwarz), so the set T_X = {a : ||Pi_X g_a||^2 > 1/4} is INDEPENDENT in D_X
-     (every two events of T_X have a common X-neighbour), and an event with ||Pi_X g_a||^2 = 1/4 (null) is D_X-adjacent
-     only to spacelike events or to null events with g_a, g_a' proportional modulo ker Q.
-     Proof: for timelike e (Q(e) > 0) the Q-orthogonal complement of e is Q-negative definite (signature (1, n)), so
-     Q(e, e') = 0 with e' != 0 forces Q(e') < 0 unless e' in ker Q... [Y_X + (3/4)P has kernel only where kappa_j = 1/2,
-     and there Q vanishes identically; decompose e' = e'_0 + e'_1 with e'_0 in that kernel.]
+(LC) [WITHDRAWN as drafted: the first draft of this item was garbled (unfinished sentences about ker Q). It is not used
+     anywhere and is not claimed.]
 
-### entry 5 (18:16 UTC) RK2-DEG: degrees <= 3 force tr|Y_X| >= 1/2 (PROVED, general; any rank)
+### entry 5 (18:10 UTC) RK2-DEG: degrees <= 3 force tr|Y_X| >= 1/2 (PROVED, general; any rank)
 THEOREM RK2-DEG. Positive realization of an open partition, A a 10-event context, X another context (any size).
 If |N_X(a)| <= 3 for all a in A and |N_A(x)| <= 3 for all x in X, then D_X (on A: a ~ a' iff N_X(a), N_X(a') disjoint)
 has a matching of size >= 4, and therefore (MB)
@@ -170,3 +163,11 @@ REMARKS. (i) For one-line pairs (SEV-HALF8: eight cosines 1/2 and kappa_9^2 = nu
  the deficit budget sum_A delta = 1/9, Tutte-Berge and the connectivity of the support. (iii) Checks: check_mb.py
  (18 (A,X) cases of the test realizations: D-edge identity 1.6e-15, sum_a k_a = tr|Y| 1.1e-15, Cauchy-Schwarz,
  MB inequality with the maximum matching of D_X: all hold; mostly vacuous, D_X has <= 3 edges there).
+
+### PAUSE NOTICE (18:36 UTC)
+External pause 18:11 - 18:35 UTC (24 min). Working time used before it: 20 min. REVISED DEADLINE: 19:25 UTC.
+Corrections made now: the clock times in the headings of entries 3-5 were ahead of the real clock (now fixed to the
+real write times 18:03, 18:06, 18:10); item (LC) of entry 4 was an unfinished draft and is withdrawn.
+Numerical guidance before the pause (opt_trY.py, local SLSQP, NOT a proof): max over tails of min over the three pairs of
+tr|Y| = 0.5236 (dim C_R = 2), 0.5269 (dim C_R = 3). So RK2-DEG's bound 1/2 just fails to exclude 'all degrees <= 3'.
+PLAN: sharpen RK2-DEG by duality tr|Y| >= |tr(VY)|, V supported on D_X, ||V|| <= 1; prove an upper bound for the tails.
