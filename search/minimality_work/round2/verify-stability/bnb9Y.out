@@ -1,0 +1,33 @@
+target=9.0 useY=True patterns=31
+  [(1, 1), (1, 1), (2, 4)]   boxes=    1732 {'budget': 667, 'obj': 207} OK
+  [(1, 1), (1, 1), (3, 3)]   boxes=    4550 {'budget': 2028, 'obj': 198, 'balance': 57} OK
+  [(1, 1), (2, 5)]           boxes=     676 {'budget': 268, 'obj': 48, 'balance': 30} OK
+  [(1, 1), (2, 6)]           boxes=     544 {'budget': 223, 'obj': 24, 'balance': 33} OK
+  [(1, 1), (3, 3)]           boxes=    1542 {'budget': 587, 'obj': 177, 'balance': 15} OK
+  [(1, 1), (3, 4)]           boxes=     974 {'budget': 407, 'obj': 67, 'balance': 21} OK
+  [(1, 1), (3, 5)]           boxes=     690 {'budget': 307, 'obj': 25, 'balance': 21} OK
+  [(1, 1), (4, 4)]           boxes=     974 {'budget': 439, 'obj': 43, 'balance': 13} OK
+  [(1, 2), (2, 4)]           boxes=     516 {'budget': 184, 'obj': 79, 'balance': 3} OK
+  [(1, 2), (2, 5)]           boxes=     590 {'budget': 240, 'obj': 33, 'balance': 30} OK
+  [(1, 2), (3, 3)]           boxes=    1304 {'budget': 526, 'obj': 115, 'balance': 19} OK
+  [(1, 2), (3, 4)]           boxes=     838 {'budget': 371, 'obj': 39, 'balance': 17} OK
+  [(1, 3), (2, 4)]           boxes=     694 {'budget': 278, 'obj': 55, 'balance': 22} OK
+  [(1, 3), (3, 3)]           boxes=    1122 {'budget': 474, 'obj': 70, 'balance': 25} OK
+  [(1, 4), (2, 3)]           boxes=     348 {'budget': 122, 'obj': 60} OK
+  [(2, 2), (2, 3)]           boxes=     290 {'budget': 89, 'obj': 64} OK
+  [(2, 2), (2, 4)]           boxes=     436 {'budget': 186, 'obj': 29, 'balance': 11} OK
+  [(2, 2), (3, 3)]           boxes=     630 {'budget': 277, 'obj': 36, 'balance': 10} OK
+  [(2, 3), (2, 3)]           boxes=     308 {'budget': 110, 'obj': 52} OK
+  [(2, 5)]                   boxes=     192 {'budget': 64, 'balance': 14, 'obj': 26} OK
+  [(2, 6)]                   boxes=     168 {'budget': 62, 'balance': 15, 'obj': 15} OK
+  [(2, 7)]                   boxes=     152 {'budget': 60, 'balance': 15, 'obj': 9} OK
+  [(2, 8)]                   boxes=     160 {'budget': 62, 'balance': 24, 'Y': 2} OK
+  [(3, 4)]                   boxes=     194 {'budget': 63, 'obj': 33, 'balance': 9} OK
+  [(3, 5)]                   boxes=     162 {'budget': 61, 'obj': 21, 'balance': 7} OK
+  [(3, 6)]                   boxes=     148 {'budget': 60, 'obj': 13, 'balance': 8, 'Y': 1} OK
+  [(3, 7)]                   boxes=     148 {'budget': 67, 'balance': 10, 'obj': 2, 'Y': 3} OK
+  [(4, 4)]                   boxes=     194 {'budget': 78, 'obj': 21, 'balance': 6} OK
+  [(4, 5)]                   boxes=     162 {'budget': 72, 'obj': 11, 'balance': 5, 'Y': 1} OK
+  [(4, 6)]                   boxes=     150 {'budget': 69, 'obj': 5, 'balance': 7, 'Y': 2} OK
+  [(5, 5)]                   boxes=     180 {'budget': 83, 'obj': 6, 'balance': 6, 'Y': 3} OK
+ALL RESOLVED
