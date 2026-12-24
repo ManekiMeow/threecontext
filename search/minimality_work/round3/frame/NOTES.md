@@ -135,3 +135,19 @@ one <= 11 (covers the four open partitions), or sharp partial results.
        (1+t) s_a s_b; same with C^2.  [Budget-type; with |Z| = 10 and c ~ 1/10 the resulting covering count is
        borderline (needs ~0.39 of pair mass from 10 neighbourhoods of mass ~1/3, each giving <= ~0.04), so it does
        not close the aligned family by itself.]
+
+* [entry 8] CHECKS of (U1) (check_U1.py): the identity <b|E|a> = -(3/2) s_a s_b holds on every doubly uncovered pair
+  of every context of the 7 test realizations (errors <= 2e-15) and the bound 9c_a c_b <= u_a(1-c_b) has positive slack
+  (min 0.18).  Doubly uncovered pairs do occur in small contexts: one in each 11-context of 11_11_16, two in ctx 0
+  of 11_11_14; none in any 10-context of the test set.  [So (U1) cannot be strengthened to "no doubly uncovered
+  pairs" for 11-event contexts.]
+
+* [entry 9] LEAKAGE FOR |Z| = 11 (observation + exact formula; leak11.py).  For q in Q_Z = S_Z cap S_A^perp:
+  h := Pi_A Pi_Y q = Pi_A E q (because Pi_A Pi_Z q = Pi_A q = 0 and P q = 0), ||E q|| = 1/2 exactly, and
+  ||h||^2 = (1/4) <q|Omega|q>.  So for |Z| = 11 the per-neighbourhood singular-compression condition (B3) holds up
+  to the single vector t_z h, t_z = <q|g_z>: Gamma_N (K_Z eta_z + t_z h) = 0.  For |Z| = 11 this is VACUOUS as a
+  per-neighbourhood condition (|N| x (|N|+1) system), which explains why (10,11,29) exists with Z = B.  Numerically
+  in (10,11,29) (A=0, Y=C, Z=B): ||h|| = 0.0174 (<q|Omega|q> = 0.0012), |t_z| in {0.003..0.02} for the 3 four-sets
+  and 2 triangles, ~0.41 for the other 6 triangles; smallest singular values of the compressions K_N <= 0.006
+  (near-singular).  A stability version ("compressions are 0.5 sqrt(<q|Omega|q>)-singular") is possible but was not
+  pursued: it needs an a-priori bound on <q|Omega|q>, which is only <= 1.
