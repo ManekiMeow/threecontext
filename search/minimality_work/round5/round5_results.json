@@ -1,0 +1,599 @@
+{
+ "attack:aligned2": {
+  "summary": "I did not exclude the aligned case. What I proved is a set of exact tools and partial exclusions for the one family that round-4's near-isoclinic exclusion (AL-NI) left uncovered by name: the mixed profile, where every kappa_j is 1/3 or 2/3 (m = number of blocks with kappa_j = 1/3, 1 <= m <= 8).\n\nExcluded (proofs in any dimension, entries 3-14 of NOTES.md):\n- (12,10): the mixed profile is excluded for every m.\n- (11,11): excluded for m = 1, 2, 7, 8.\n- (10,12): m = 8 is impossible, and m = 7 is excluded.\n\nStill open:\n- the mixed profile in (11,11) for m = 3, 4, 5, 6;\n- the mixed profile in (10,12) for m = 1 to 6;\n- the general (non-mixed) aligned case in all three size cases, outside the AL-NI boxes.\n\nMain new tools:\n- the edge/non-edge relations in block coordinates for every pair of events from different contexts;\n- zero-block rank bounds;\n- for the mixed profile:\n  - the two Z-neighbourhood sizes (3 and 4) and the size-4 Z-events are rigid (c^1 = 0, explicit eta);\n  - the Gram matrices of their main parts are explicit integer formulas that never vanish;\n  - the Z-uncovered pairs are exactly characterised;\n  - a mass bound on the size-4 Z-events;\n  - in (11,11) these events split into two sign classes, with a five-packing lemma;\n  - the size-4 Z-neighbourhood indicators lie in ker P1;\n  - a low-rank form of the A-Y and A-Z Gram matrices.\n\nThe checks:\n- The edge/non-edge identities hold on 60 synthetic aligned subspace models, to 3e-16.\n- The mixed-profile identities hold on flat synthetic models, to 1e-14.\n- The integer counting criteria and the m = 7 certificate are exact (fractions and sympy).\n- Synthetic models can test the subspace identities but not the zero patterns, and no real aligned realization is known. So the neighbourhood statements rest on the proofs.\n\nThe session was paused by a usage limit from about 13:49 to 15:55 UTC. Before the pause I had worked about 14 minutes, so I moved the deadline to 16:50 UTC to keep the 70-minute budget. On resuming I re-derived entries 1-4 by hand.",
+  "claims": [
+   {
+    "id": "AL2-DICH",
+    "statement": "(Aligned setting, any |Y|,|Z|, any d.) Write g_a = s_a psi + sum a_j u_j, g_y = s_y psi + sum b_j v_j + r_y (r_y in Ysec), g_z = s_z psi + sum c_j m_j + q_z (q_z in Z''), lambda_j = sqrt((1-kappa_j)/2). Then <a|y> = s_a s_y + sum kappa_j conj(a_j) b_j; <a|Pi_Z|y> = s_a s_y - sum ((1-kappa_j)/2) conj(a_j) b_j; <a|z> = s_a s_z + sum lambda_j conj(a_j) c_j; <a|Pi_Y|z> = s_a s_z - sum kappa_j lambda_j conj(a_j) c_j; <y|z> = s_y s_z - sum lambda_j conj(b_j) c_j + <r_y|q_z>; <y|Pi_A|z> = s_y s_z + sum kappa_j lambda_j conj(b_j) c_j. For a non-edge the first quantity of each pair vanishes, for an edge the second. In A-coordinates (eta_x = Pi_A g_x): supp(eta_z) and supp(K eta_z) are disjoint, supp(eta_y) and supp(K' eta_y) are disjoint (K = P - C, K' = P - C'), and <y|z> = eta_y^* K^{-1} eta_z + <r_y|q_z>.",
+    "status": "proved",
+    "proof": "By R3-AL-CALC, Pi_A, Pi_Y and Pi_Z are reduced by C psi, by each block T_j = span(u_j, v_j) = span(p_j, m_j), and by R. On T_j they are the projections onto u_j, v_j and m_j, with <u_j|v_j> = kappa_j, <u_j|m_j> = lambda_j, <v_j|m_j> = -lambda_j. On R: Pi_A = 0, Pi_Y = P_Ysec, Pi_Z = P_Z''. Hence:\n- Pi_Z g_y = s_y psi - sum lambda_j b_j m_j + P_Z'' r_y; with g_a this gives s_a s_y - sum lambda_j^2 conj(a_j) b_j, and lambda_j^2 = (1-kappa_j)/2.\n- Pi_Y g_z = s_z psi - sum lambda_j c_j v_j + P_Ysec q_z; with g_a (u_j perp v_k for k != j, A' perp R) this gives s_a s_z - sum kappa_j lambda_j conj(a_j) c_j.\n- Pi_A g_z = s_z psi + sum lambda_j c_j u_j; with g_y this gives s_y s_z + sum kappa_j lambda_j conj(b_j) c_j.\n- The plain inner products follow in the same way (the only sector contribution is <r_y|q_z>).\nIf a ~ y, no z is adjacent to both (triangle-free), so <a|Pi_Z|y> = sum_z <a|z><z|y> = 0; likewise <a|Pi_Y|z> = 0 if a ~ z and <y|Pi_A|z> = 0 if y ~ z. Non-edges are orthogonal.\nA-coordinates: eta_z has (psi, u_j)-coordinates (s_z, lambda_j c_j) and K eta_z has (s_z, -kappa_j lambda_j c_j). So the a-th coordinates of eta_z and K eta_z are <a|z> and <a|Pi_Y|z>, and at least one of them vanishes for every a. Same for eta_y = (s_y, kappa_j b_j) and K' eta_y = (s_y, -(1-kappa_j) b_j/2). Finally K^{-1} = P - sum kappa_j^{-1} u_j u_j^* gives eta_y^* K^{-1} eta_z = s_y s_z - sum lambda_j conj(b_j) c_j.",
+    "checks": "check_mix.py, check_dichotomy: all six formulas and the eta-form of <y|z> on 60 synthetic aligned subspace models (complex, random kappa with sum (kappa-1/2)^2 = 1/4, sector dimensions (0,0),(0,2),(2,0),(1,1),(2,2), random ONBs with s > 0). Worst error 3.4e-16. Only the subspace identities are testable there; the zero patterns are pure triangle-freeness.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_mix.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_mix.log",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/NOTES.md"
+    ]
+   },
+   {
+    "id": "AL2-ZB",
+    "statement": "(Aligned, any d.) For z in Z: |N_A(z)| + |N_Y(z)| <= |Y|. For y in Y: |N_A(y)| + |N_Z(y)| <= |Z|. For a in A: |N_Y(a)| + |N_Z(a)| <= |Y| + |Z| - 10 = 12 when |Y| = 10 or |Z| = 10, and <= 13 in the case (11,11).",
+    "status": "proved",
+    "proof": "alpha = [alpha_a] (columns (s_a, a_j)) is unitary. beta = [(s_y, b_j)] and gamma = [(s_z, c_j)] are Parseval (10 x |Y| and 10 x |Z|), because Pi_Y (resp. Pi_Z) compressed to C psi + span(v_j) (resp. + span(m_j)) is the identity. So rank beta = 10 and dim ker beta = |Y| - 10, and for a column subset T: rank beta_T >= |T| - (|Y| - 10).\nIf <a|y> = 0 on S x T, then alpha_S^* diag(1,kappa) beta_T = 0 (AL2-DICH), so rank beta_T <= 10 - |S|, which gives |S| + |T| <= |Y|. By triangle-freeness N_A(z) x N_Y(z) is such a block. A-Z blocks are the same with diag(1,lambda) and gamma.\nY-Z blocks: beta_T^* diag(1,-lambda) gamma_U = -R_T^* Q_U, where R_T, Q_U are the sector parts. This is 0 if Ysec = 0 or Z'' = 0. In (11,11) both sectors are one-dimensional, so it has rank <= 1. Sylvester's inequality gives rank beta_T + rank gamma_U <= 10 (resp. 11), hence |T| + |U| <= |Y| + |Z| - 10 (resp. 13). N_Y(a) x N_Z(a) is such a block.",
+    "checks": "Pure linear algebra; no realization exists to test it on.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/NOTES.md"
+    ]
+   },
+   {
+    "id": "AL2-MIX",
+    "statement": "(Aligned, all kappa_j in {1/3, 2/3}, m = #{kappa_j = 1/3} in [1,8], any |Y|,|Z|, any d.) Let P1 (resp. P2) be the spectral projector of C for 1/3 (resp. 2/3), so P1 + P2 = I - P on S_A. Then:\n(i) c_a = 1/10 for all a; M_Z = (5/6)P + I/6 + P1/6; M_Y = (5/9)P + (4/9)I - P1/3; X = (10/9)P - I/9.\n(M-a) every Z-neighbourhood has 3 or 4 A-events; every Y-neighbourhood has 2 to 5.\n(M-b) |N_A(z)| = 4 implies P1 1_N = 0 and eta_z = (5/2) s_z s_N.\n(M-c) a Z-uncovered pair has (P1)_ab = -1/2, so there are at most U(m) = min(floor(2m - m^2/5), floor((25/8)((9-m) - (9-m)^2/10))) = 1,3,4,4,5,4,4,2 (m = 1..8) such pairs.\n(M-d) two Z-events with size-4 neighbourhoods N, N' have <zeta_z|zeta_z'> = (5/8) s_z s_z' (6|N cap N'| - 8).",
+    "status": "proved",
+    "proof": "q_j = kappa_j(1-kappa_j)/2 = 1/9 for both values. (L) gives c_a = (1/9)(1 - c_a), i.e. c_a = 1/10. The closed forms follow from M_Z = (I + P - C)/2, M_Y = P + C^2 and X = (K + K^2)/2 (R3-AL-CALC), with C = P1/3 + 2P2/3 and P2 = I - P - P1.\n(M-a): R3-AL3 gives f_A(z) in [1/4, 2/5] and f_A(y) in [1/5, 1/2], and f = |N|/10.\n(M-b): C <= (2/3)(I - P). Compressing to V_N gives C_N <= B_N := (2/3)(I_N - s_N s_N^*), and B_N > 0 because f < 1. Inversion is operator monotone, so 1 = s_N^* C_N^{-1} s_N >= s_N^* B_N^{-1} s_N = (3/2) f/(1-f) = 1 (f = 2/5). Equality and C_N^{-1} - B_N^{-1} >= 0 give C_N^{-1} s_N = B_N^{-1} s_N = (5/2) s_N. Then <s_N|C|s_N> = 4/25 = <s_N|(2/3)(I-P)|s_N>, and (2/3)(I-P) - C = P1/3 >= 0 forces P1 s_N = 0. Finally eta_z = s_z C_N^{-1} s_N (R3-AL-CALC).\n(M-c): no common Z-neighbour means (M_Z)_ab = 0, i.e. 1/12 + (P1)_ab/6 = 0. Also sum_{a != b} |(P1)_ab|^2 = m - sum_a (P1)_aa^2 <= m - m^2/10, and each such unordered pair contributes 1/2. The same with P2 ((P2)_ab = 2/5, rank 9 - m) gives the second bound.\n(M-d): zeta_z = M_Z^{-1/2} eta_z (AL-SPERNER-YZ (S2)) and M_Z^{-1} = P + 3P1 + 6P2. With P1 1_N = P1 1_N' = 0 and P2 1_N = (I-P) 1_N: 1_N^*(P + 6P2) 1_N' = 6|N cap N'| - 5(16/10) = 6k - 8. Multiply by (25/4) s_z s_z'/10.",
+    "checks": "check_mix.py on flat models (s_a = 1/sqrt10, so (L) for A holds automatically; P1 a random rank-m projector perpendicular to s):\n- the closed forms hold to 2e-16;\n- phi_C(N) >= 1 on all 210 four-sets (min 1.007 in generic models); this is the direction used: a level set is the equality case;\n- in forced models with P1 1_N = 0: phi = 1, C_N^{-1} s_N = (5/2) s_N and K eta = 0 on N, to 6e-16;\n- the zeta-Gram formula, to 1e-14.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_mix.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_mix.log"
+    ]
+   },
+   {
+    "id": "AL2-MIX-Z10",
+    "statement": "The mixed profile (all kappa_j in {1/3, 2/3}) is impossible when |Z| = 10. In particular it is excluded in the case (|Y|,|Z|) = (12,10), in every dimension.",
+    "status": "proved",
+    "proof": "For |Z| = 10 the main parts zeta_z form an orthonormal basis of C^10 and the ten Z-neighbourhoods are distinct (AL-SPERNER-YZ (S2)). By (M-d), two Z-events with distinct size-4 neighbourhoods would need 6|N cap N'| = 8, which is not an integer. So at most one Z-neighbourhood has size 4, and by (M-a) the other nine have size 3. Then Z covers at most 6 + 9*3 = 33 of the 45 pairs of A, so at least 12 pairs are Z-uncovered. But (M-c) allows at most U(m) <= 5.",
+    "checks": "Ingredients checked in check_mix.py; the count is exact (count_mix.py: 45 - max U = 40 > 33).",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix.log"
+    ]
+   },
+   {
+    "id": "AL2-MIX-Y",
+    "statement": "(Mixed profile, any |Y|.) |N_A(y)| = 2 implies P1 1_N = 0 and eta_y = 5 s_y s_N. |N_A(y)| = 5 implies P2 1_N = 0 and eta_y = 2 s_y s_N. With omega_y = K^{-1} eta_y, the Gram entries are:\n- two size-2 neighbourhoods: (5/2) s s' ((9/4)k - 1/2);\n- two size-5 neighbourhoods: (2/5) s s' (9k - 20);\n- a size-2 and a size-5 neighbourhood: s s'.\nNone vanishes for integer k. Hence if |Y| = 10, at most one Y-event has |N_A(y)| in {2,5}. Also b^1_y = 0 iff |N_A(y)| = 2, and b^2_y = 0 iff |N_A(y)| = 5.",
+    "status": "proved",
+    "proof": "C' = P1 + P2/4, so (1/4)(I-P) <= C' <= I - P.\nSize 2, f = 1/5: phi' = 1 <= 4f/(1-f) = 1. Equality gives C'_N^{-1} s_N = 5 s_N, then <s_N|C'|s_N> = (1/4)<s_N|(I-P)|s_N>, and C' - (1/4)(I-P) = (3/4)P1 forces P1 s_N = 0.\nSize 5, f = 1/2: phi' = 1 >= f/(1-f) = 1. Equality gives C'_N^{-1} s_N = 2 s_N, and (I-P) - C' = (3/4)P2 forces P2 s_N = 0. Then eta_y = s_y C'_N^{-1} s_N.\nGram: K^{-2} = P + 9P1 + (9/4)P2, 1_N^* P 1_N' = |N||N'|/10, and P2 1_N = (I-P) 1_N (resp. P1 1_N = (I-P) 1_N) on the size-2 (resp. size-5) sets.\nFor |Y| = 10 the omega_y form an ONB with distinct neighbourhoods (S2).\nb^1 = 0 implies eta_y in span(psi, u_j : J2), so K' eta_y = (5/4) s_y psi - eta_y/4; vanishing on N gives eta_y = 5 s_y s_N and f = 1/5. b^2 = 0 is similar with K' eta_y = 2 s_y psi - eta_y.",
+    "checks": "check_mix.py, forced models: phi' = 1, eta = 5 s s_N and (P - C') eta = 0 on N; Gram formulas (k = 1, 2) to 5e-15; the incompatibility of size 2 with size 5 comes from <(I-P)1_N5|1_N2> = -1 != 0.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_mix.py"
+    ]
+   },
+   {
+    "id": "AL2-MIX-F4",
+    "statement": "(Mixed profile, any |Y|,|Z|.) Let c^1_z be the coordinates of g_z on the m_j with kappa_j = 1/3, and F4 the set of Z-events with |N_A(z)| = 4, n4 = |F4|.\n(a) |N_A(z)| = 4 iff c^1_z = 0 iff eta_z = (5/2) s_z s_N.\n(b) |N_A(z)| = 3 implies ||c^1_z||^2 >= 5 c_z.\n(c) Sum over size-3 events of c_z <= m/5, and n4 >= 10 - 2m.\n(d) Z covers at least 45 - U(m) pairs, hence 3|Z| + 3 n4 >= 45 - U(m): n4 >= 2 if |Z| = 12, and n4 >= 3 if |Z| = 11.\n(e) For |Y| = 10 (case (10,12)): every Y-event has ||b^1_y||^2 <= 15(1 - 2/n) c_y (n = |N_A(y)|), and m <= 7.",
+    "status": "proved",
+    "proof": "(a) The forward direction: (M-b) gives P1 eta_z = 0, i.e. lambda_j c_j = 0 on J1. Conversely, c^1 = 0 puts eta_z in span(psi, u_j : J2), so K eta_z = (5/3) s_z psi - (2/3) eta_z. Vanishing on N gives eta_z = (5/2) s_z s_N, and <psi|eta_z> = s_z gives f = 2/5, so |N| = 4.\n(b) psi = sum s_a g_a gives sum_{a in N} <a|z> = sqrt10 s_z. ||Pi_A g_z||^2 = c_z + ||c^1||^2/3 + ||c^2||^2/6, and (L) gives ||c^1||^2 + ||c^2||^2 = 9 c_z, so ||Pi_A g_z||^2 = (5/2) c_z + ||c^1||^2/6. Cauchy-Schwarz: 10 c_z <= 3 ||Pi_A g_z||^2.\n(c) sum_z ||c^1_z||^2 = sum_{j in J1} ||Pi_Z m_j||^2 = m, and by (a) only size-3 events contribute. With (b) this gives sum_{size 3} c_z <= m/5. Then c_z <= 1/10 gives n4/10 >= 1 - m/5.\n(d) There are at most U(m) Z-uncovered pairs; size-4 events cover 6 pairs, size-3 events 3.\n(e) Same Cauchy-Schwarz with ||Pi_A g_y||^2 = 5 c_y - ||b^1||^2/3. Sum_y ||b^1_y||^2 = m; c_y = 1/10 (Ysec = 0); at most one Y-event of size 2 or 5 (AL2-MIX-Y); a size-5 event has ||b^1||^2 = 9/10. The exact maximum of n3/2 + 3n4/4 + 9n5/10 is 153/20 < 8.",
+    "checks": "count_mix.py: exact values of U(m) and of the Y-side maximum 153/20. The identities used are those of AL2-MIX (checked).",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix.log"
+    ]
+   },
+   {
+    "id": "AL2-MASS-F4",
+    "statement": "(Mixed profile, any |Z|, n4 >= 2.) 10 * sum_{z in F4} c_z <= (1/(n4-1)) * sum over pairs {z,z'} in F4 of 16/(8 + |4 - 3k_zz'|) <= (8/9) n4, where k_zz' = |N_A(z) cap N_A(z')|. Hence n4 >= (45/4)(1 - m/5).",
+    "status": "proved",
+    "proof": "For z in F4 put x_z = sqrt(10 c_z) > 0, tau_z = q_z/x_z in Z'', t_z = ||tau_z||^2. (L) gives ||q_z||^2 = 1 - 10 c_z, so c_z = 1/(10(1 + t_z)).\n0 = <g_z|g_z'> = <gamma_z|gamma_z'> + <q_z|q_z'>, and <gamma_z|gamma_z'> = <zeta_z|zeta_z'> = x x'(6k - 8)/16 by (M-d). So <tau_z|tau_z'> = W/8 with W = 4 - 3k in {4,1,-2,-5,-8}, and Cauchy-Schwarz gives t_z t_z' >= W^2/64 =: p0, with p0 <= 1.\nFor fixed p = t t', the function g(t) = 1/(1+t) + t/(t+p) has the single interior critical point t = sqrt p. There g'' = 2(1 - 1/sqrt p)/(1+sqrt p)^3, so it is a maximum with value 2/(1+sqrt p) when p < 1, and the end values are 1. So sup g = 2/(1+sqrt p) for p <= 1 and 1 for p >= 1. Hence every pair has 1/(1+t_z) + 1/(1+t_z') <= 2/(1+sqrt p0) = 16/(8+|W|).\nEach z lies in n4 - 1 pairs, so sum_z 1/(1+t_z) <= (1/(n4-1)) sum_pairs 16/(8+|W|) <= (16/9) C(n4,2)/(n4-1) = (8/9) n4. Combine with AL2-MIX-F4(c): sum_{F4} c_z >= 1 - m/5.",
+    "checks": "check_pair.py: the pair inequality on 2e5 random samples, max(LHS - RHS) = -3e-10. (M-d) checked in check_mix.py.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_pair.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_pair.log"
+    ]
+   },
+   {
+    "id": "AL2-1111-CLASS",
+    "statement": "(Mixed profile, |Z| = 11.) The tau_z (z in F4) are nonzero real multiples of one phase: tau_z = eps_z |tau_z| e^{i theta}, with conj(tau_z) tau_z' = (4 - 3k)/8 exactly. So F4 splits into classes F+ and F- (eps = +1 or -1). Two size-4 neighbourhoods in the same class meet in <= 1 point; in different classes they meet in >= 2 points.\nFive-packing lemma: a class has <= 5 members, and a class of 5 forces the other class to be empty.\nThe distinct pairs covered by F4 number <= 6 n4 - n+ n-, so (3 - n+)(3 - n-) <= U(m) - 3.\nAlso sum_z s_z t_z = 0 (t_z = <e|g_z>, Z'' = Ce), which gives (1/10)(sum_{F4} eps_z sqrt(t_z)/(1+t_z))^2 <= X3 (n3 - 10 X3), where X3 = sum over size-3 events of c_z.",
+    "status": "proved",
+    "proof": "dim Z'' = 1, so <q_z|q_z'> = conj(t_z) t_z'. As in AL2-MASS-F4, conj(tau_z) tau_z' = (4-3k)/8, which is real and nonzero for integer k. So with n4 >= 2 every tau_z != 0 and the phases differ by 0 or pi, and eps_z eps_z' = sign(4 - 3k) gives the classes.\nPacking:\n- Six 4-subsets of a 10-set pairwise meeting in <= 1 point would have sum_p r_p = 24 and sum_p C(r_p,2) <= C(6,2) = 15. Convexity gives >= 18 (four points with r = 3, six with r = 2). Contradiction.\n- For five such subsets, sum_p C(r_p,2) <= 10 with sum r_p = 20 forces all r_p = 2. Then a 4-set N' has sum_i |N' cap N_i| = 8 < 10, so it cannot meet all five in >= 2 points.\nCoverage: an A-pair lies in at most one neighbourhood of each class. Each cross-class pair of events shares C(k,2) >= 1 A-pairs, and the shared A-pair determines both events. So at least n+ n- A-pairs are covered twice, and the number of distinct covered pairs is <= 6 n4 - n+ n- + 3(11 - n4). This must be >= 45 - U(m), and 3 n4 - n+ n- = 9 - (3 - n+)(3 - n-).\npsi-orthogonality: psi = sum s_z g_z and e perp psi. For z in F4, s_z t_z = tau_z/(sqrt10 (1 + t_z)). For size-3 events apply Cauchy-Schwarz, with ||q_z||^2 = 1 - 10 c_z.",
+    "checks": "Exact integer evaluation in count_mix.py and count_mix2.py. The psi-bound is tight (20/81 = 20/81) for the single-class configuration (5,0) with m = 3, which forces equal probabilities 5/54 on the size-3 events; that case is not excluded.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix2.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix2.log"
+    ]
+   },
+   {
+    "id": "AL2-DIMV",
+    "statement": "(Mixed profile, any |Z|.) The all-ones vector 1 and every size-4 Z-neighbourhood indicator 1_N lie in ker P1, which has dimension 10 - m (A-coordinates). So for m = 8 all size-4 Z-neighbourhoods are equal. For m = 7 there are at most two distinct ones, and if N1 != N2 occur then ker P1 = span(1, 1_N1, 1_N2), so P1 is determined by (N1, N2).",
+    "status": "proved",
+    "proof": "P1 s = 0 (psi perp u_j) and P1 1_N = 0 (M-b).\nm = 8: 1_N - (2/5)1 lies on one line for all such N. Its entries are 3/5 and -2/5, so two such vectors are equal or negatives of each other, and negatives would require complementary 4-sets (4 + 4 < 10).\nm = 7: 1, 1_N1, 1_N2 are independent for distinct 4-sets, so they span ker P1. A third such set N3 has 1_N3 constant on the four atoms (N1 cap N2, N1\\N2, N2\\N1, rest), with atom values (a,b,c,d) satisfying a - b - c + d = 0. The 0/1 solutions are the empty set, N1, N2, (N1\\N2) u rest (size 6), (N2\\N1) u rest (size 6) and A; so N3 is N1 or N2.",
+    "checks": "Elementary linear algebra; the induced P1 is computed exactly in check_m7.py.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_m7.py"
+    ]
+   },
+   {
+    "id": "AL2-1111-MIX",
+    "statement": "In the case (|Y|,|Z|) = (11,11), the mixed profile is excluded for m in {1, 2, 7, 8}, in any dimension.",
+    "status": "computer-assisted",
+    "proof": "The ingredients are AL2-MIX-F4(c,d), AL2-MASS-F4 (within-class |W| >= 1, cross-class |W| >= 2), AL2-1111-CLASS (n+-, <= 5, a class of 5 forces the other empty, (3-n+)(3-n-) <= U(m) - 3) and n4 >= max(3, 10 - 2m).\n- m = 1: no (n+, n-) satisfies the coverage inequality with n4 >= 8. Also the mass bound gives n4 >= 9 > 8 >= the maximum allowed n4.\n- m = 2: the mass bound gives n4 >= 7. The coverage survivors with n4 >= 7 are (4,3), (5,2) and (5,3). For (4,3) the mass bound is (1/6)(9*16/9 + 12*16/10) = 5.867 < 6 = 10 - 2m. (5,2) and (5,3) violate the five-packing lemma.\n- m = 7: at most two distinct size-4 neighbourhoods (AL2-DIMV) and at most one repeated pair (S2), so n4 <= 3. The only survivor with n4 = 3 is (3,0), which needs three distinct neighbourhoods.\n- m = 8: one distinct neighbourhood, so n4 <= 2 < 3.\nThe scan runs over the integer parameters (m, n+, n-) only, not over graphs.",
+    "checks": "count_mix2.py (exact fractions) reports EXCLUDED for m = 1, 2; the m = 7, 8 step is by hand from AL2-DIMV.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix2.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix2.log",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/NOTES.md"
+    ]
+   },
+   {
+    "id": "AL2-1012-MIX",
+    "statement": "(Case (|Y|,|Z|) = (10,12), mixed profile.)\n(a) c_y = 1/10 for all y, and the pair (Y, A) is aligned too (A and Y exchangeable).\n(b) |N_A(z)| = 4 iff c^1_z = 0 iff |N_Y(z)| = 4.\n(c) For z in F4, Phi 1_{N_Y(z)} = 1_{N_A(z)}, where Phi = [<a|R_Z|y>] is unitary.\n(d) m <= 7.\n(e) m = 7 is impossible. So in (10,12) the mixed profile is excluded for m in {7, 8}.",
+    "status": "computer-assisted",
+    "proof": "(a) Ysec = 0 and (L) give c_y = 1/10. Theorem 3.53(a) holds for (Y,A) with anti-bisectors -m_j, and there are no sectors on either side.\n(b) AL2-MIX-F4(a) in both frames; in the Y-frame eta^Y_z = (s_z, -lambda_j c_j).\n(c) Both sums of main parts equal (2 sqrt10/(5 s_z)) (s_z, lambda_j c_j); apply alpha^*, using Phi = alpha^* omega (R_Z v_j = -u_j).\n(d) AL2-MIX-F4(e).\n(e) By AL2-DIMV there are at most two distinct size-4 neighbourhoods. Coverage needs >= 45 - U(7) = 41 pairs. Twins would give 6 + 30 = 36 pairs, and n4 in {3,4} would give <= 12 + 3(12 - n4) <= 39. So n4 = 2 with distinct N1, N2 and k = |N1 cap N2| <= 2. Then P1 = I - P_V with V = span(1, 1_N1, 1_N2), and a Z-uncovered pair needs (P1)_ab = -1/2.\n- k = 0: the off-diagonal entries are in {-1/2, -1/4, 0}, with -1/2 only inside the 2-point rest. The 32 pairs between N1, N2 and the rest would need cover by the 10 size-3 events, which give <= 30.\n- k = 1, 2: no entry is -1/2, so all 45 pairs must be covered, but the cover is <= 12 - C(k,2) + 30 <= 42.\nBy hand: P_V = sum_atoms 1_al 1_al^T/n_al - w w^T/||w||^2, with w = (1/n_al)(1,-1,-1,1) on the atoms; this matches the sympy values.",
+    "checks": "check_m7.py (sympy, exact): rank P1 = 7; off-diagonal values {-1/2, -1/4, 0} (k = 0; -1/2 only at the pair (8,9)), {-5/18, -1/6, -1/18, 1/18, 1/6} (k = 1), {-5/14, -3/14, -1/7, -1/14, 1/14, 1/7} (k = 2).",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_m7.py",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/check_m7.log",
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/count_mix.log"
+    ]
+   },
+   {
+    "id": "AL2-LOWRANK",
+    "statement": "(Mixed profile, any |Y|,|Z|.) T_Y := [<a|y> on A-Y edges, 4<a|Pi_Z|y> on non-edges] = (5P - 3P1) G_AY = (5P + P1) Phi, and T_Z := [2<a|z> on edges, 3<a|Pi_Y|z> on non-edges] = (5P + P1) G_AZ. Both have rank exactly m + 1, with column space span(s) + range(P1). For z in F4, in the case (10,12): T_Y 1_{N_Y(z)} = 2 * 1.",
+    "status": "proved",
+    "proof": "K = (5/3)P - (2/3)I + P1/3 and 4K' = 5P - I - 3P1. Also K' G_AY = [<a|Pi_Z|y>] and K G_AZ = [<a|Pi_Y|z>] (theta-identities of R3-AL-CALC). Hence G + 4K'G = (5P - 3P1)G and 2G + 3KG = (5P + P1)G, and triangle-freeness supplies the stated zero patterns. (5P - 3P1)K = 5P + P1 gives the Phi form, since G_AY = K Phi (AL-FORMS F1). The rank equals rank(5P + P1) = m + 1 because G_AY and G_AZ have full row rank 10. In (10,12), with Phi 1_{N_Y(z)} = 1_{N_A(z)} and P1 1_{N_A(z)} = 0: (5P + P1) 1_{N_A(z)} = 2 * 1.",
+    "checks": "Algebraic consequence of subspace identities already checked in v_synth.py (theta_z = K eta_z, theta_y = (P - C') eta_y, G_AY = K Phi).",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/aligned2/NOTES.md"
+    ]
+   }
+  ],
+  "dead_ends": [
+   "In the mixed profile the Y-uncovered budget is weak: a Y-uncovered pair has (P1)_ab = 1/6, which allows up to about 17 uncovered pairs. Only the Z-side budget (<= 5 pairs) bites.",
+   "Coverage counting alone, even with sign classes and packing, does not exclude the mixed profile in (11,11) for m = 3..6, nor in (10,12) for m <= 6. Example: in (11,11) with m = 3, one class of five size-4 neighbourhoods (the stars of K5 on A = E(K5)) survives coverage, mass and the psi-orthogonality bound, the last with equality.",
+   "Rank-one consistency of the sector Gram matrix never gives a contradiction for three size-4 events; it needs four or more events, or the mass bound.",
+   "For general kappa, the Frobenius budgets (R3-U3) combined with mass bounds remain trace-level. I found no general exclusion outside the AL-NI boxes, and the weighted pair count does not contradict even near isoclinic."
+  ],
+  "next_ideas": [
+   "(11,11), mixed profile, m = 6: there are always >= 3 distinct size-4 Z-neighbourhoods, so ker P1 = span(1, 1_N1, 1_N2, 1_N3) and P1 is determined. Use the atom lemma: for V spanned by atom-constant vectors, (P_V)_ab <= 1/sqrt(n_al n_be), and = (P_V)_aa within an atom. Z-uncovered pairs ((P_V)_ab = 1/2) are then confined to atoms of size <= 4 in total, which constrains coverage without enumerating patterns. For m = 3..5, combine with the psi-orthogonality bound, which is tight on the K5-star configuration.",
+   "(10,12), mixed profile, m <= 6: use the A-Y symmetry (both contexts uniform, c = 1/10, both pairs aligned), the unitary Phi with Phi 1_{N_Y(z)} = 1_{N_A(z)}, the low-rank form of T_Y, and the rank-<= 2 real sector Gram of the size-4 Z-events (tau_z in R^2 with <tau_z|tau_z'> = (4-3k)/8).",
+   "Stability: every mixed-profile contradiction rests on integrality gaps (6k - 8, 9k - 20, (9/4)k - 1/2 never 0; the m = 7 P1 entries are bounded away from -1/2). Perturbing (M-b) around near-equality in the level-set argument should exclude a neighbourhood of the mixed profile in (12,10), like AL-NI around isoclinic.",
+   "General kappa, case (12,10): alpha and gamma are unitary with L-null future columns (L = diag(1,-q_j) = D1 D2, D1 = diag(1,lambda_j), D2 = diag(1,-kappa_j lambda_j)), and the Gram matrices alpha^* D1 gamma and alpha^* D2 gamma have disjoint supports. Two-valued spectra generalize the low-rank lemma (K + kappa_2 I has rank m + 1), which may extend AL2-MIX-Z10 to every two-valued profile."
+  ]
+ },
+ "attack:seven": {
+  "summary": "I did not exclude rank one with seven planes. What I proved: a new structure in every (10,10,x), and an exclusion of the seven-plane case in all of (10,10,x) under one extra condition: no event of B has four or more C-neighbours, and no event of C has four or more B-neighbours. Here A is the rank-one 10-event context, B the other 10-event context, C the third context.\n\nTiming: the session was paused externally from 13:48 to 15:55 UTC. I counted working time only and moved the deadline to 16:52; about 35 of the 70 minutes were used.\n\nMain points:\n(1) SEV-BC1. In the seven-plane case the pair (B,C), which does not involve A, satisfies hypothesis (T2) of Lemma 3.68 with the single line l = b' (b' = the tail line of B): Pi_B Pi_C Pi_B = P + (Pi_B - P - b'b'^*)/4 + nu_BC b'b'^*, with nu_BC = ||P_C' b'||^2 in (0,1). The pair (B,C) has eight principal cosines 1/2 (the seven common trines plus the near-trine block (y_N, -z_N)) and a ninth cosine ||P_C' b'||. If |C| = 10 the same holds for (C,B) with l = c'.\n(2) SEV-HALF8 (general lemma). If B and C have at least 10 events each, S_B cap S_C = C psi, and 1/2 is a principal cosine of multiplicity at least |B| - 2, then (T2) holds with one line. GP8 (verified in round 4) then shows that the graph D_C^B is disconnected. D_C^B is the graph on B joining two events with no common C-neighbour.\n(3) SEV-BC3. Hence, in the seven-plane case of every (10,10,x), D_C^B is disconnected, and so is D_B^C when |C| = 10. Equivalently, some nonempty S in B with |S| <= 5 has every pair (b in S, b'' outside S) sharing a C-neighbour. Also, D_C^B lies inside an explicit disjoint union of complete bipartite graphs (and cliques).\n(4) SEV-DEG (conditional exclusion). If every B-C degree is at most 3, D_C^B is connected, which contradicts (3). So the seven-plane case forces a B-C degree of at least 4, in every (10,10,x) and any dimension d. In (10,10,10) this also means f_C(b) <= 1/3 for all b in B and f_B(c) <= 1/3 for all c in C cannot all hold (f = neighbourhood probability mass).\n(5) SEV-EDGE, SEV-ROW. Exact B-C edge formula, and a closed form of the (B,C) row-formula term Delta_b. Delta_b is an indefinite quadratic form, which is exactly why Lemma 3.68's step 'f <= 1/3', and with it an unconditional exclusion, is not available.\n(6) SEV-GD. An identity valid in every realization: Pi_X(Pi_Z E + E Pi_Z)Pi_X = Pi_X E^2 Pi_X + Pi_X Pi_Z Pi_X - Pi_X/4 - (3/4)P.\n(7) SEV-R19. In d = 19 the whole seven-plane subspace configuration is real.\n\nStill open: an unconditional bound on B-C degrees or masses; (10,11,11), which has no one-line pair (the pair (Y,Z) has a two-dimensional tail there); and the d = 19 (10,10,10) seven-plane case itself.\n\nChecks: all subspace-level identities hold to <= 7.4e-15 on 60 synthetic seven-plane configurations (|C| in {10,11,12}, d = 19 and larger, real and complex tails). The general identity holds to <= 5.1e-15 on all 21 test realizations. The event-level statements (3), (4) and the reality relations have no numerical test instance, because no realization with seven planes is known.\n\nFiles are in /home/user/threecontext/search/minimality_work/round5/seven/: NOTES.md (log and final report), synth_bc.py, check_bc.py, check_rowid.py.",
+  "claims": [
+   {
+    "id": "SEV-BC1",
+    "statement": "Setting S7: a positive realization (all probabilities > 0) of (10,10,x), x >= 10, in any dimension d. A is a 10-event context with rank-one Omega. By R3-F6 and RK1-8(a) it then has exactly seven common trine planes T_1..T_7. Notation of RK1-7 (verified, with the fixed signs): U = U0 + Cm, phat = (2/sqrt3)(Pi_Y - Pi_Z)m, N = span(m, phat), y_N = m/2 + (sqrt3/2)phat, z_N = m/2 - (sqrt3/2)phat, l = alpha phat + l_perp with alpha > 0 and l_perp perp N. B is the other 10-event context (= Y), C the third (= Z). R = (C psi + T_1 + ... + T_7)^perp reduces all three projections; B_R = C y_N + C b' with b' a unit vector perp N, rephased so that beta = <b'|l_perp> > 0; C_R = C z_N + C' with C' perp N and dim C' = x - 9. Then: (a) Pi_B Pi_C Pi_B = P + (1/4)(Pi_B - P - b'b'^*) + nu_BC b'b'^*, with nu_BC = ||P_C' b'||^2 in (0,1). (b) Pi_C Pi_B Pi_C = P + (1/4)(Pi_C - P - P_C') + ww^* with w = P_C' b'. If x = 10, so that C' = C c', this reads P + (1/4)(Pi_C - P - c'c'^*) + |<b'|c'>|^2 c'c'^*. (c) The principal cosines of (S_B - psi, S_C - psi) are 1/2 with multiplicity at least 8 (the seven common trines and the block (y_N, -z_N), whose m-vector is m and p-vector is phat) and ||P_C' b'||. The multiplicity of 1/2 is exactly 8 unless nu_BC = 1/4.",
+    "status": "proved",
+    "proof": "(a) The planes C psi, T_k and R reduce every Pi_k, so it suffices to compute on each. On psi both sides are 1. On T_k, with B-line v_k and C-line w_k at 60 degrees: Pi_B Pi_C Pi_B v_k = |<w_k|v_k>|^2 v_k = v_k/4, and the right side gives (1/4)v_k. On R: y_N is in N, C_R = C z_N + C' with C' perp N, so Pi_C y_N = <z_N|y_N> z_N = -z_N/2. Since b' perp N, Pi_B z_N = <y_N|z_N> y_N = -y_N/2. Hence Pi_B Pi_C y_N = y_N/4. Next, b' perp N gives Pi_C b' = P_C' b'. Since C' perp N, <y_N|P_C' b'> = 0, so Pi_B P_C' b' = <b'|P_C' b'> b' = nu_BC b'. The cross entry <y_N|Pi_C|b'> = <-z_N/2|b'> = 0. Altogether Pi_B Pi_C Pi_B is 1 on psi, 1/4 on the seven trine B-lines and on y_N, and nu_BC on b', with no off-diagonal terms; this is (a). nu_BC = 0 would make b' a B-sector of the pair (B,C), which then has eight blocks; Cor 3.62 applied to the 10-event context B forbids this. nu_BC = 1 would put b' in (S_B cap S_C) - psi, which is 0 by Cor 3.56(1) applied to the 10-event contexts B and A. (b) The same computation on S_C: Pi_C Pi_B z_N = z_N/4 (Pi_B z_N = -y_N/2 and Pi_C y_N = -z_N/2). For c in C': Pi_B c = <b'|c> b' (c perp N), then Pi_C b' = P_C' b', so c maps to P_C' b' <b'|c> = w <w|c>. All cross terms vanish because P_C' b' perp N. (c) Pi_B Pi_C Pi_B = P + (compression of Pi_C to B' = S_B - psi), because Pi_C psi = psi kills the cross terms. By (a) this compression has eigenvalue 1/4 on the 8-dimensional span of the trine B-lines and y_N, and nu_BC on b'. Since S_B cap S_C = C psi there is no cap, so the principal cosines are the square roots of these eigenvalues.",
+    "checks": "check_bc.py on 60 synthetic seven-plane configurations from synth_bc.py: psi, 7 real trines, N, and a tail R' of dimension x - 8 or x - 7 (x = 10 gives d = 19 and d = 20), |C| in {10,11,12}, real and generic complex tails, with the triple constraint <l_perp|P_B' P_C'|l_perp> = -(3/8)alpha^2 solved exactly. Errors: tr(Pi_A Pi_B Pi_C) 4e-15, rank E|S_A = 1, |El|^2 = 1/4 to 6e-15, (S6) 6e-15, (a) 2.2e-15, (b) 4.4e-16 for x = 10 and 6.6e-16 for x > 10, exactly eight cosines 1/2 and ninth cosine = ||P_C' b'|| to 7e-15. The smallest 1 - nu_BC was 0.034. These are not GHZ realizations (no events); no realization with seven planes is known.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/NOTES.md",
+     "/home/user/threecontext/search/minimality_work/round5/seven/synth_bc.py",
+     "/home/user/threecontext/search/minimality_work/round5/seven/check_bc.py"
+    ]
+   },
+   {
+    "id": "SEV-HALF8",
+    "statement": "General lemma. In a positive realization (any partition, any d), let B and C be contexts with |B|, |C| >= 10 and S_B cap S_C = C psi. Suppose 1/2 is a principal cosine of (S_B - psi, S_C - psi) of multiplicity at least |B| - 2. Then: (T2) of Lemma 3.68 holds for (B,C), i.e. Pi_B Pi_C Pi_B = P + (1/4)(Pi_B - P - ll^*) + nu ll^* for a unit l in S_B - psi and a real nu; the graph D_C^B on B (b ~ b'' iff N_C(b) and N_C(b'') are disjoint) is disconnected; and some event of B or C has at least 4 neighbours in the other of the two contexts.",
+    "status": "proved",
+    "proof": "Let B' = S_B - psi. Then Pi_B Pi_C Pi_B = P + P_B' Pi_C P_B', since Pi_C psi = psi and psi perp B' make the cross terms vanish. Let W be an (|B| - 2)-dimensional subspace of the 1/4-eigenspace of the compression X = P_B' Pi_C P_B' (an eigenspace of the Hermitian X on B'), and let l be a unit vector spanning B' - W. Then l is an eigenvector of X, X = (1/4)P_W + nu ll^*, and Pi_B Pi_C Pi_B = P + (1/4)(Pi_B - P - ll^*) + nu ll^*, which is (T2). GP8 (verified in round 4; the referee noted that only (T2), positivity and connectivity are used) gives nu = 1 if D_C^B is connected. The proof, with y_b = <l|g_b>: sum_b s_b y_b = <l|psi> = 0 and sum_b |y_b|^2 = 1. On a D-edge, <g_b|Pi_C|g_b''> = 0 = (3/4)s_b s_b'' + (nu - 1/4)conj(y_b)y_b''. So nu != 1/4, and r = y/s satisfies conj(r_b)r_b'' = -K with K = 3/(4nu - 1). If K < 0, all r_b share one phase, contradicting sum c_b r_b = 0. If K > 0, D is bipartite with |r| = R on one side and S on the other, RS = K, and sum c r = 0 together with sum c|r|^2 = 1 forces RS = 1. nu = 1 means l is in (S_B cap S_C) - psi = 0, a contradiction; so D_C^B is disconnected. Degree part: suppose every B-C degree is <= 3. Every event has a neighbour in each other context (s_c = sum_{b in N_B(c)} <g_c|g_b> s_b != 0). Let n = |B| and let S be a smallest component of D_C^B, s = |S| <= n/2. Each of the s(n - s) pairs in S x (B - S) has a common C-neighbour. An event c with i B-neighbours in S and j outside S covers ij <= floor(deg_c^2/4) <= deg_c - 1 such pairs (deg_c in {1,2,3}). Hence s(n - s) <= sum_c (deg_c - 1) = e_BC - |C| <= 3n - 10 < 3(n - 3), so s <= 2. An event b in S must share a C-neighbour with all n - s >= 8 events outside S, but reaches at most sum_{c in N_C(b)} (deg_c - 1) <= 6 events. Contradiction.",
+    "checks": "The linear-algebra step (eight cosines 1/2 => one-line (T2)) is checked through SEV-BC1(a) and (c) on the 60 synthetic configurations (check_bc.py, <= 7e-15). The GP8 step was verified in round 4 (check_gp8.py; vacuous on the test set, where D-graphs have no edges). The counting is elementary. There is no event-level test instance.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/NOTES.md"
+    ]
+   },
+   {
+    "id": "SEV-BC3",
+    "statement": "In setting S7: D_C^B is disconnected, and if |C| = 10, D_B^C (on C, disjoint B-neighbourhoods) is disconnected too. Equivalently, some nonempty S in B with |S| <= 5 has every b in S share a C-neighbour with every b'' in B - S (and symmetrically for C when |C| = 10). Refinement: with y_b = <b'|g_b>, if nu_BC = 1/4 then every two B-events have a common C-neighbour. Otherwise D_C^B lies inside Z = {(b,b''): conj(r_b) r_b'' = -K}, where r = y/s and K = 3/(4 nu_BC - 1). Z is a disjoint union of complete bipartite graphs between the classes {r = rho} and {r = -K/conj(rho)}, plus, when K < 0, cliques on classes with |rho|^2 = -K; events with y_b = 0 lie in no pair of Z.",
+    "status": "proved",
+    "proof": "By SEV-BC1(c), (B,C) has at least eight principal cosines 1/2, |B| = 10, |C| >= 10, and S_B cap S_C = C psi (Cor 3.56(1) applied to the 10-event contexts B and A). SEV-HALF8 gives the disconnection, with l = b' by SEV-BC1(a). For |C| = 10, SEV-BC1(b) gives (T2) for (C,B) with l = c', and S_C cap S_B = C psi. The equivalent form: a smallest component has at most 5 vertices, and two events in different components are not D-adjacent, i.e. they have a common C-neighbour. Refinement: a pair with no common C-neighbour has <g_b|Pi_C|g_b''> = 0, and the (b,b'') entry of SEV-BC1(a) gives (nu - 1/4)conj(y_b)y_b'' = -(3/4)s_b s_b''. For nu = 1/4 this is impossible. Otherwise conj(r_b)r_b'' = -K, so r_b'' = -K/conj(r_b) is determined by r_b, which gives the class structure. A self-paired class needs |rho|^2 = -K, possible only for K < 0. r = 0 gives no solution.",
+    "checks": "The subspace inputs are checked as in SEV-BC1. The event-level statement has no test instance.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/NOTES.md"
+    ]
+   },
+   {
+    "id": "SEV-DEG",
+    "statement": "Conditional exclusion. In every positive realization of (10,10,x), x >= 10, in any d, in which a 10-event context A has rank-one Omega (so seven common trine planes), the bipartite graph between the other 10-event context B and the third context C has a vertex of degree >= 4. Equivalently: rank one (seven planes) is excluded in all (10,10,x) under the extra condition that every B-C degree is <= 3. In (10,10,10) it is impossible that f_C(b) <= 1/3 for all b in B and f_B(c) <= 1/3 for all c in C at the same time.",
+    "status": "proved",
+    "proof": "If all B-C degrees are <= 3, the counting part of SEV-HALF8 (n = |B| = 10, |C| >= 10) shows that D_C^B is connected, contradicting SEV-BC3. Mass version: in (10,10,x) the 10-event contexts have no rigid events (Cor 3.2). The deficits delta = 1/9 - c sum to 1/9 over a 10-event context. Four events of total mass <= 1/3 would carry deficit >= 4/9 - 1/3 = 1/9, i.e. all of it, leaving six rigid events. So f_C(b) <= 1/3 gives |N_C(b)| <= 3 when |C| = 10, and f_B(c) <= 1/3 gives |N_B(c)| <= 3.",
+    "checks": "Combinatorial plus SEV-BC3. There is no event-level test instance, since no seven-plane realization is known. Sanity check: in H33-type AG(2,3) covers some degrees are 4 and the D-graphs have no edges, consistent with the need for degree >= 4.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/NOTES.md"
+    ]
+   },
+   {
+    "id": "SEV-EDGE",
+    "statement": "In setting S7: for g in S_B, E g = lam l + y e_C with lam = <l|g>, y = <b'|g>, e_C = (P_C' - 1/2)b'. For g in S_C, <e_C|g> = <b'|g>/2. Hence on every B-C edge, <g_b|g_c> = 3 s_b s_c + 2 conj(lam_b) <l|g_c> + conj(y_b) <b'|g_c>, with lam_b = <l|g_b> = (sqrt3/2) alpha x_b + beta y_b and x_b = <y_N|g_b>.",
+    "status": "proved",
+    "proof": "E vanishes on psi and on the common trine planes (R3-TRINE). E y_N = (sqrt3/2)alpha l and E b' = beta l + e_C, by (S6) of RK1-7 (verified). Write g = s psi + (trine part) + x y_N + y b'. Then E g = x (sqrt3/2)alpha l + y beta l + y e_C, and <l|g> = (sqrt3/2)alpha x + beta y, because <l|y_N> = (sqrt3/2)alpha, <l|b'> = beta, and l is perpendicular to psi and the trines. This is (S7) with rho = lam. For g in S_C: <e_C|g> = <b'|P_C' g> - <b'|g>/2, and since b' is perpendicular to psi, the trines and N, <b'|g> = <b'|P_C' g>; so <e_C|g> = <b'|g>/2. The edge formula <g_b|g_c> = 3 s_b s_c + 2<E g_b|g_c> is Lemma 3.59.",
+    "checks": "check_bc.py, three random vectors per configuration in S_B and in S_C: E g = lam l + y e_C to 1.2e-15, <e_C|g_c> = <b'|g_c>/2 to 1.8e-15, and 2<Eg|g_c> = 2conj(lam)<l|g_c> + conj(y)<b'|g_c> to 2.0e-15.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/check_bc.py"
+    ]
+   },
+   {
+    "id": "SEV-ROW",
+    "statement": "In setting S7, put delta = beta - 3alpha^2/(4beta), gamma = beta + 3alpha^2/(4beta) and nu_C = ||Pi_C l||^2. For every g in S_B (lam = <l|g>, y = <b'|g>): Delta(g) := 2<g|Pi_C E|g> - 4||Pi_C E g||^2 = (1 - 4nu_C)|lam|^2 - gamma conj(y) lam + (3/2)(alpha^2/beta) Re(conj(y) lam). For events b in B, conj(y_b) lam_b is real, and the row formula for (B,C) reads 3 c_b (1 - 3 f_C(b)) = (1 - 4nu_C)|lam_b|^2 - delta conj(y_b) lam_b + 4 sum_{c not in N_C(b)} |<g_c|E g_b>|^2, with <g_c|E g_b> = lam_b conj(<l|g_c>) + y_b conj(<b'|g_c>)/2. The quadratic form (1 - 4nu_C)lam^2 - delta y lam is indefinite unless delta = 0 (it has no y^2 term), so the row formula gives no sign. This is the only step of Lemma 3.68 that fails for (B,C), since (T2) holds by SEV-BC1.",
+    "status": "proved",
+    "proof": "General row identity, re-derived (any realization, x in X, Z another context, N = N_Z(x), e_z = <g_z|E g_x>): expanding s_x = sum_{z in N} <g_x|g_z> s_z with the edge formula <g_x|g_z> = 3 s_x s_z + 2 conj(e_z) gives s_x(1 - 3f) = 2 sum_N s_z conj(e_z), which is real. Then 2<g_x|Pi_Z E g_x> = 2 sum_{z in N}(3 s_x s_z + 2conj(e_z))e_z = 3c_x(1 - 3f) + 4 sum_N |e_z|^2. Subtracting 4||Pi_Z E g_x||^2 = 4 sum_Z |e_z|^2 gives 3c(1 - 3f) = Delta + 4 sum_{z not in N}|e_z|^2. Formula for Delta: by SEV-EDGE, Pi_C E g = lam Pi_C l + (y/2) P_C' b' and Pi_C l = -(sqrt3/2)alpha z_N + P_C' l_perp. So Pi_C E g = -(sqrt3/2)alpha lam z_N + P_C'(lam l_perp + (y/2)b'), and 4||Pi_C E g||^2 = 3alpha^2|lam|^2 + 4|lam|^2||P_C' l_perp||^2 + 4Re(conj(lam) y <l_perp|P_C'|b'>) + |y|^2 nu_BC. The R-part of Pi_C g is -(x/2)z_N + y P_C' b'. So 2<g|Pi_C E g> = (sqrt3/2)alpha conj(x) lam + 2conj(y) lam <b'|P_C'|l_perp> + nu_BC |y|^2. Insert <b'|P_C'|l_perp> = -(3/8)alpha^2/beta (S6), (sqrt3/2)alpha x = lam - beta y, and 3alpha^2 + 4||P_C' l_perp||^2 = 4nu_C. For events Delta is real (the other terms of the row formula are real), so Im(conj(y_b) lam_b) = 0 (gamma > 0), and then Re = conj(y)lam gives the stated form. <g_c|E g_b> = lam_b<g_c|l> + y_b<g_c|e_C> = lam_b conj(<l|g_c>) + y_b conj(<b'|g_c>)/2 by SEV-EDGE.",
+    "checks": "check_bc.py: the Delta(g) formula for random complex g in S_B to 2.5e-15; for g with real tail coordinates (common phase), Im(conj(y)lam) = 6.9e-17 and the real-tail formula holds to 2.8e-15. The row formula is event-level (no instance); its general-rank form was verified in round 4 on all test realizations.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/check_bc.py",
+     "/home/user/threecontext/search/minimality_work/round5/seven/NOTES.md"
+    ]
+   },
+   {
+    "id": "SEV-GD",
+    "statement": "In any realization, for any two contexts X != Z: Pi_X (Pi_Z E + E Pi_Z) Pi_X = Pi_X E^2 Pi_X + Pi_X Pi_Z Pi_X - Pi_X/4 - (3/4)P. Consequently, the defect in the general row identity 3c_x(1 - 3f_Z(x)) = Delta(g_x) + 4 sum_{z not in N_Z(x)}|<g_z|E g_x>|^2 is Delta(g) = ||Eg||^2 + ||Pi_Z g||^2 - 1/4 - (3/4)|<psi|g>|^2 - 4||Pi_Z E g||^2 for unit g in S_X. Lemma 3.68 is the case Delta = 0.",
+    "status": "proved",
+    "proof": "Let Y be the third context. E = Pi_X + Pi_Y + Pi_Z - 3/2 - (3/2)P and Pi_Z P = P Pi_Z = P give Pi_Z E + E Pi_Z = (Pi_Z Pi_X + Pi_X Pi_Z) + (Pi_Z Pi_Y + Pi_Y Pi_Z) + 2Pi_Z - 3Pi_Z - 3P. Compressing to S_X, the first bracket gives 2 Pi_X Pi_Z Pi_X. Prop 3.72's identity (F - 1)(F - 2) = E^2 - 1/4 + (9/4)P, with (F - 1)g = (Pi_Y + Pi_Z)g for g in S_X, gives Pi_X(Pi_Y Pi_Z + Pi_Z Pi_Y)Pi_X = Pi_X(E^2 - 1/4 + (9/4)P)Pi_X. Adding: Pi_X E^2 Pi_X - Pi_X/4 + (9/4)P + 2Pi_X Pi_Z Pi_X - Pi_X Pi_Z Pi_X - 3P, which is the claim. Take the expectation in g; 2Re<g|Pi_Z E|g> = <g|(Pi_Z E + E Pi_Z)|g>. Caveat: the row identity itself is equivalent to the edge formula (P_N Pi_Y g_x = 0 for N = N_Z(x)); all its content is in Delta.",
+    "checks": "check_rowid.py on all 21 test realizations of round3/verify-d20/rlz.py (base, extra, split, degenerate, complex blow-ups), 1592 (event, context) pairs: row identity to 5.1e-15; operator identity on all ordered context pairs to 3.6e-14.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/check_rowid.py"
+    ]
+   },
+   {
+    "id": "SEV-R19",
+    "statement": "In a d = 19 (10,10,10) realization with a rank-one (seven-plane) 10-event context, the subspace configuration is real: in a suitable orthonormal basis (psi, trine-plane bases, m, phat, a basis of R') the subspaces S_A, S_B, S_C are spanned by real vectors. With the reality constraints (S5) and (S10) of RK1-7, the R-component of every event is real up to one phase per event.",
+    "status": "proved",
+    "proof": "By RK1-SPLIT (verified), R' = R - N has dimension 2 in d = 19, and B' = C b', C' = C c' lie in R' together with l_perp. By (S2), <l_perp|b'><b'|c'><c'|l_perp> = -(3/8)alpha^2 < 0, so no overlap vanishes. Rephase b' and c' so that <l_perp|b'> > 0 and <b'|c'> > 0; then <c'|l_perp> < 0 is real. Take the basis (e = l_perp/|l_perp|, f) of R' with f rephased so that b' = (cos a, sin a), a in (0, pi/2]. Then c' = (c1, c2) with conj(c1) = <c'|e> real and cos a c1 + sin a c2 = <b'|c'> real; if sin a != 0 this forces c2 real (if sin a = 0, rephase f to make c2 real). psi, the trine lines, m, phat, y_N, z_N and l = alpha phat + |l_perp| e are real in this basis. The event statement follows from (S5) (zeta_a real up to phase) and (S10) (x_b conj(y_b) real), and from the B <-> C symmetric statement for C.",
+    "checks": "Elementary. Its consequences, real synthetic d = 19 configurations, are among the check_bc.py cases (real = True, x = 10, minimal tail).",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/seven/NOTES.md"
+    ]
+   }
+  ],
+  "dead_ends": [
+   "Sign of the (B,C) row formula: Delta_b = (1 - 4nu_C)|lam_b|^2 - delta y_b lam_b has no y^2 term, so it is indefinite. Lemma 3.68's step f <= 1/3 (and with it degree <= 3 and a connected D_C^B) is not available, even though (T1)-free (T2) holds for (B,C).",
+   "Frame (Lemma 3.59) degree bound for a rank-two context: writing Lambda_N = zz^*/(x^*z) + Lambda' leaves a two-dimensional complement, giving |N_C(b)| <= 10 - (6c_b - Delta_b)/(c_b + ||P_V g_b||^2), about 4 at best. Theorem 3.60's step-2 trick needs a one-dimensional complement (rank one).",
+   "Degree <= 4 does not make D connected: floor(d^2/4) <= d - 1 fails at d = 4.",
+   "One-sided degree or mass conditions (only B-side or only C-side) give no contradiction: they only produce one or two events of degree >= 4 on the other side.",
+   "Generalized GP8 for two-dimensional Gram forms (pairs (A,B), (B,A), and (Y,Z) in (10,11,11)): no contradiction. Vectors in R^2 can have positive inner products along a connected graph and still have zero weighted sum.",
+   "The per-event slack identity of (B,C) at A-events is the trace identity (rank one): no information.",
+   "The general row identity is equivalent to the edge formula (P_{N_Z(x)} Pi_Y g_x = 0); all its content is in Delta.",
+   "The isoclinic sub-case nu_BC = 1/4 is Theorem 3.10 at u = 1/2: consistent, no contradiction.",
+   "Uncovered-pair structure (D_C^B inside a disjoint union of complete bipartite graphs between partner classes): satisfiable combinatorially (AG(2,3)-type covers) without an upper bound on degrees."
+  ],
+  "next_ideas": [
+   "Unconditional bound on B-C degrees: an event b with |N_C(b)| >= 4 must satisfy at once the C-frame relation Lambda_{N_C(b)}(3s_b, y_b, 2lam_b) = (s_b, nu_BC y_b, lam_b/2 - (beta/2 + tau)y_b) (C-frame v_c = (s_c, <b'|g_c>, <l|g_c>), sum v v^* = [[1,0,0],[0,nu_BC,-tau],[0,-tau,nu_C]], tau = 3alpha^2/(8beta)) and the A-frame relation Lambda_{N_A(b)}(s_b, 2lam_b - gamma y_b) = (3s_b, lam_b), together with (S8). Look for a positivity contradiction.",
+   "Use the Gram identity <g_b|Pi_C|g_b''> = (3/4)s_b s_b'' + (nu_BC - 1/4)conj(y_b)y_b'' on covered pairs with a single common neighbour (a product of two explicit edge formulas from SEV-EDGE) to restrict the components of D_C^B.",
+   "(10,10,10): combine D_C^B and D_B^C being disconnected with the SVD form G_BC = s_B s_C^T + kappa y gamma^* + W/2 (W a rank-8 partial isometry) and the prescribed zero pattern; in d = 19 everything in the tail is real (SEV-R19).",
+   "(10,11,11): the seven-plane pair (Y,Z) has eight half-cosines in a 10-dimensional Y'. If one of the two remaining Y'-Z' cosines equals 1/2, SEV-HALF8 applies; otherwise a two-line version of GP8 is needed.",
+   "Apply SEV-HALF8 elsewhere: any pair with a 10-event context and eight principal cosines 1/2 (for example from other low-rank structures) has a disconnected D-graph and forces a degree >= 4."
+  ]
+ },
+ "attack:eightplanes": {
+  "summary": "I did not reach the target: eight common trine planes in (10,11,11) are still not excluded, for d = 20, 21 or 22, including the sub-case (i-gen) of Theorem 3.70 in d = 20. The session was paused externally from 13:50 to 15:55 UTC. Since only 15 of the 70 minutes had been used, I kept the same working budget and moved the deadline to 16:50 UTC; the log has a note on this.\n\nWhat is proved (standing hypotheses H8: a realization of (10,11,11) with all probabilities positive and eight common trine planes; A is the 10-event context, Y and Z are the 11-event contexts; notation of RK1-8):\n1. EP-TAIL: explicit formulas for the tail. This includes u_y = A_y^2 + B_y^2 + 4 sqrt(nu_Y) kappa A_y B_y, where kappa = 2 sqrt(nu_Z) tau_Y. This re-derives round-4 rank1 entry 8, which had not been refereed.\n2. EP-YGRAM: an identity for Pi_Y Pi_A Pi_Y seen from the Y side. It gives the common-A-neighbourhood sums of every pair of Y-events in tail coordinates.\n3. EP-KER: the kernel of the A-Y overlap matrix G_AY is spanned by conj(b), the coordinates of the Y-events along the Y-sector. Each A-event gets two exact neighbourhood identities from this.\n4. EP-COLROW: clean column and row identities, c_y(n_y - 3 - U_y) + (1 - U_y)Phi_y^2 = kappa B_y Phi_y and c_a(m_a - 3 - U^Y_a) = u_a(sum over N_Y(a) of Phi^2 - nu_Y). Consequence: B_y Phi_y <= 0 forces n_y <= 3. But the B_y Phi_y sum to kappa > 0, so the sign argument of Lemma 3.68 cannot hold for every Y-event.\n5. EP-PHASE: phases are rigid along every graph of disjoint neighbourhoods, on A, on Y and on Z. Y-Z edges and Y-Z uncovered pairs give exact identities on the tails.\n6. EP-DEGPHI: a Y-event with A-degree n >= 5 has Phi_y^2 >= c_y; the constant is 49/15 for n = 6, 25/3 for n = 7 and 24 for n = 8. Degree 4 has no uniform bound.\n7. EP-LOC: an exact identity at each A-event linking common-neighbourhood masses, the masses f_Y and the Y-sector.\n\nChecks:\n- Operator and basis identities: 12 synthetic subspace models with tails of dimension 3, 4 and 5 (d = 20, 21, 22) and random complex data. Worst error 2.6e-14.\n- General forms of EP-YGRAM, EP-KER, COL/ROW, DEG-PHI and LOC: the 12 rank-one cases of the rlz.py test realizations (point blow-ups, complex and degenerate ones, splits). Worst error 9.1e-15.\n- Limitation: in all of these kappa = 0. The kappa-terms have no test instance at event level, because no realization with eight planes and 0 < nu < 1 is known.\n\nWhat blocks the suggested route: the covering argument. D_Y is already disconnected when a single A-event has three Y-neighbours of A-degree 4 that meet only in that event. Nothing proved excludes degree-4 Y-events with B_y Phi_y > 0, and such events must exist because the B_y Phi_y sum to kappa > 0. In the rigid AG(2,3) model the identity EP-LOC has no slack, yet every vertex of D_Y is isolated there. So an exclusion has to use |Y| = 11 through a robust version of the counting in Lemma 3.54, not a local sign argument.\n\nEverything is in /home/user/threecontext/search/minimality_work/round5/eightplanes/ (NOTES.md, check_tail.py, check_degphi.py, check_local.py).",
+  "claims": [
+   {
+    "id": "EP-TAIL",
+    "statement": "Under H8 (positive (10,11,11) realization, eight common trine planes; A the 10-context; by R3-TRINE and RK1-8 (verified): E = 0 on C psi + T, E g = lam_a h on S_A with l unit in S_A - psi, h = E l, |lam_a|^2 = u_a = 1 - 9c_a; R = (C psi + T)^perp = Cl + Y_R + Z_R reduces all Pi_k; Y_R = span(yh1, yh2), yh1 = Pi_Y l/sqrt(nu_Y), Pi_Y zh1 = tau_Y yh2, tau_Y > 0, likewise Z_R; 0 < nu_Y, nu_Z < 1; g_y = s_y psi + t_y + e^{i th_y}(A_y yh1 + B_y yh2) with t_y in the trine planes and A_y, B_y real; a_y = <yh1|g_y>, b_y = <yh2|g_y>, phi_y = 2<h|g_y>, Phi_y = e^{-i th_y} phi_y, kappa = 2 sqrt(nu_Z) tau_Y). Then: (i) h = -l/2 + sqrt(nu_Y) yh1 + sqrt(nu_Z) zh1; v2 := 2 Pi_Y h = sqrt(nu_Y) yh1 + kappa yh2; phi_y = sqrt(nu_Y) a_y + kappa b_y, i.e. Phi_y = sqrt(nu_Y) A_y + kappa B_y; <l|g_y> = sqrt(nu_Y) a_y; sum_y |phi_y|^2 = nu_Y + kappa^2 <= 1. (ii) u_y := 1 - 9c_y = |a_y|^2 + |b_y|^2 + 4 sqrt(nu_Y) kappa Re(conj(a_y) b_y) = A_y^2 + B_y^2 + 4 sqrt(nu_Y) kappa A_y B_y = A_y^2 + (1 - 4kappa^2) B_y^2 + 4 kappa B_y Phi_y. (iii) ||t_y||^2 = 1 - c_y - A_y^2 - B_y^2. Equivalently the vectors (3 s_y, Gamma^{1/2}(a_y, b_y)) are unit vectors with sum diag(9, Gamma), where Gamma = [[1, 2 sqrt(nu_Y) kappa], [2 sqrt(nu_Y) kappa, 1]]. Same for Z with Y and Z exchanged. (This includes R4-RK1-E8, the reduced column formula of round4/rank1 entry 8, which had not been refereed; it is re-derived here.)",
+    "status": "proved",
+    "proof": "On R, Pi_A = ll^*, Pi_Y = P_{Y_R}, Pi_Z = P_{Z_R} and P = 0, so E_R = ll^* + P_{Y_R} + P_{Z_R} - 3/2. (i) h = E l = l + Pi_Y l + Pi_Z l - (3/2) l with Pi_Y l = sqrt(nu_Y) yh1 and Pi_Z l = sqrt(nu_Z) zh1. 2 Pi_Y h = -Pi_Y l + 2 Pi_Y l + 2 sqrt(nu_Z) Pi_Y zh1, and Pi_Y zh1 = <yh1|zh1> yh1 + <yh2|zh1> yh2 = tau_Y yh2, because yh1 is orthogonal to zh1 (RK1-TRIPLE). phi_y = 2<h|g_y> = 2<Pi_Y h|g_y> = <v2|g_y> = sqrt(nu_Y) a_y + kappa b_y. <l|g_y> = <Pi_Y l|g_y> = sqrt(nu_Y) a_y. sum_y |phi_y|^2 = ||v2||^2 = nu_Y + kappa^2 <= (2||h||)^2 = 1. (ii) Lemma 1.1 gives u_y = 4||E g_y||^2, and E g_y = E v with v = a_y yh1 + b_y yh2 in Y_R (E kills psi and the trine planes). For v in Y_R, E v = (Pi_A + Pi_Z - 1/2) v and (Pi_A + Pi_Z - 1/2)^2 = Pi_A Pi_Z + Pi_Z Pi_A + 1/4, so 4||Ev||^2 = ||v||^2 + 8 Re<Pi_A v|Pi_Z v>. Here Pi_A v = <l|v> l = sqrt(nu_Y) a l and <l|Pi_Z v> = <Pi_Z l|v> = sqrt(nu_Z) <zh1|v> = sqrt(nu_Z) tau_Y b, so 8 Re<Pi_A v|Pi_Z v> = 4 sqrt(nu_Y) kappa Re(conj(a) b). The last form follows by substituting sqrt(nu_Y) A = Phi - kappa B. (iii) Unit norm of g_y. The frame form uses 9c_y + u_y = 1, u_y = (a,b)^* Gamma (a,b), and sum_y (s, a, b)(s, a, b)^* = I_3 (orthonormal columns of the Y-basis matrix).",
+    "checks": "check_tail.py part 1: 12 synthetic subspace models (psi + 8 trines + tail of dimension 3, 4, 5, i.e. d = 20, 21, 22; random complex l, Y_R, Z_R with <l|Pi_Y Pi_Z|l> = 0; random orthonormal event bases; not GHZ realizations). h, v2, phi, <l|g_y>, sum |phi|^2 and the operator form of (ii) hold to 2.6e-14. nu_Y + kappa^2 <= 1 held in every model.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/NOTES.md",
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_tail.py"
+    ]
+   },
+   {
+    "id": "EP-YGRAM",
+    "statement": "Under H8: Pi_Y Pi_A Pi_Y = P + (1/4)(Pi_Y - P - P_{Y_R}) + nu_Y yh1 yh1^*. Hence for y != y' in Y: sum over a in N_A(y) cap N_A(y') of conj(G_ay) G_ay' = (3/4) s_y s_y' + (nu_Y - 1/4) conj(a_y) a_y' - (1/4) conj(b_y) b_y', where G_ay = <g_a|g_y>. In particular the right side vanishes when N_A(y) and N_A(y') are disjoint. The same holds with Y and Z exchanged.",
+    "status": "proved",
+    "proof": "C^d = C psi + T_1 + ... + T_8 + R is an orthogonal decomposition into subspaces that reduce all three projectors. On C psi the operator is P. On T_j the Y-line v_j and the A-line u_j are at 60 degrees, so Pi_Y Pi_A Pi_Y = |<u_j|v_j>|^2 v_j v_j^* = v_j v_j^*/4; summed over j this is (Pi_Y - P - P_{Y_R})/4. On R, P_{Y_R} ll^* P_{Y_R} = (Pi_Y l)(Pi_Y l)^* = nu_Y yh1 yh1^*. The (y, y') entry of the left side is <g_y|Pi_A|g_y'> = sum_a conj(G_ay) G_ay' (expand Pi_A = sum_a g_a g_a^*). Only common A-neighbours contribute, since non-adjacent events are orthogonal. The right side is s_y s_y' + (1/4)(delta - s_y s_y' - conj(a_y) a_y' - conj(b_y) b_y') + nu_Y conj(a_y) a_y'.",
+    "checks": "check_tail.py part 1: operator identity to 2.8e-16 on 12 synthetic models. Part 2: the general form <g_y|Pi_A|g_y'> = delta/4 + (3/4) s s' - <g_y|P_{X_R}|g_y'>/4 + <g_y|l><l|g_y'> holds to 7.5e-16 on the 12 (rank-one 10-context, other context) cases of the rlz.py test realizations.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_tail.py"
+    ]
+   },
+   {
+    "id": "EP-KER",
+    "statement": "Under H8 the 10 x 11 matrix G_AY = (<g_a|g_y>) has rank 10 and kernel C conj(b), with b = (<yh2|g_y>)_y. Equivalently, for every a in A, with N = N_Y(a): 3 s_a (sum over N of s_y conj(b_y)) + conj(lam_a)(sum over N of phi_y conj(b_y)) = 0, and 3 s_a (sum over N of s_y conj(a_y)) + conj(lam_a)(sum over N of phi_y conj(a_y)) = sqrt(nu_Y) conj(lam_a). In real form, with W_a := sum over N of B_y Phi_y: 3 s_a (sum over N of s_y e^{-i th_y} B_y) = -conj(lam_a) W_a.",
+    "status": "proved",
+    "proof": "yh2 lies in R, Pi_A restricted to R is ll^*, and <l|yh2> = <Pi_Y l|yh2> = sqrt(nu_Y)<yh1|yh2> = 0, so Pi_A yh2 = 0. Write yh2 = sum_y conj(b_y) g_y (yh2 is in S_Y). Then 0 = <g_a|Pi_A yh2> = sum_y G_ay conj(b_y) for every a. G G^* is the matrix of Pi_A Pi_Y Pi_A on S_A in the basis (g_a). By RK1-ID with kappa_Y = 0 (verified) that operator is P + (Pi_A - P - ll^*)/4 + nu_Y ll^*, with eigenvalues 1, 1/4 (eight times) and nu_Y > 0 (RK1-8(b)). So rank G = 10 and the kernel is one-dimensional. The row identities follow by inserting the edge formula G_ay = 3 s_a s_y + conj(lam_a) phi_y (RK1-ID; zero off edges) into sum_y G_ay conj(b_y) = 0 and into sum_y G_ay conj(a_y) = <g_a|yh1> = <g_a|Pi_A yh1> = sqrt(nu_Y) conj(lam_a). For the real form, phi_y conj(b_y) = Phi_y B_y.",
+    "checks": "check_tail.py: Pi_A yh2 = 0, G conj(b) = 0 and the singular values 1, sqrt(nu_Y), 1/2 (x8) to 1.9e-14 in the synthetic models. The general form (the sector vectors of S_X cap S_A^perp span ker G_AX) holds to 6.8e-16 on the test realizations.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_tail.py"
+    ]
+   },
+   {
+    "id": "EP-COLROW",
+    "statement": "Under H8, with n_y = |N_A(y)|, U_y = sum over N_A(y) of u_a, m_a = |N_Y(a)|, U^Y_a = sum over N_Y(a) of u_y: (COL) c_y(n_y - 3 - U_y) + (1 - U_y) Phi_y^2 = kappa B_y Phi_y for every y in Y; (ROW) c_a(m_a - 3 - U^Y_a) = u_a(sum over y in N_Y(a) of Phi_y^2 - nu_Y) for every a in A. Consequences: (a) if B_y Phi_y <= 0 then n_y <= 3; (b) if n_y >= 4 then kappa B_y Phi_y >= c_y(n_y - 3 - U_y) + (1 - U_y) Phi_y^2 > 0; (c) sum over y of B_y Phi_y = kappa > 0, so the set Y_+ = {y : B_y Phi_y > 0} is non-empty: the sign step of Lemma 3.68 cannot hold for all Y-events.",
+    "status": "proved",
+    "proof": "RK1-ID (verified) with kappa_Y = 0 gives the column formula 3c_y(1 - 3f_A(y)) = <v2|g_y><g_y|v1> - |phi_y|^2 U_y, with v1 = Pi_Y l and <g_y|v1> = conj(<l|g_y>). In real form (EP-TAIL) the right side is Phi_y sqrt(nu_Y) A_y - U_y Phi_y^2 = Phi_y(Phi_y - kappa B_y) - U_y Phi_y^2. Also 9 f_A(y) = sum over N_A(y) of 9c_a = sum over N_A(y) of (1 - u_a) = n_y - U_y, so 3c_y(1 - 3f_A(y)) = c_y(3 - n_y + U_y); rearranging gives COL. ROW: RK1-ID's row formula 3c_a(1 - 3f_Y(a)) = u_a(nu_Y - sum over N_Y(a) of |phi|^2) with 9 f_Y(a) = m_a - U^Y_a. (a) If B Phi <= 0, COL gives c_y(n_y - 3 - U_y) <= 0, so n_y <= 3 + U_y <= 4; and n_y = 4 forces U_y = 1, i.e. all six events of A outside N_A(y) rigid. That contradicts Corollary 3.2 / Theorem 3.1: three rigid events in A would force at least 12 events in Y. (b) For n_y >= 4, n_y - 3 - U_y > 0: either n_y >= 5, or n_y = 4 and U_y < 1 as in (a). Then read off COL. (c) sum_y phi_y conj(b_y) = sum_y <v2|g_y><g_y|yh2> = <v2|Pi_Y yh2> = <v2|yh2> = kappa (EP-TAIL), and phi_y conj(b_y) = Phi_y B_y.",
+    "checks": "check_tail.py part 2 and check_degphi.py: general forms c_x(n_x - 3 - U_x) = |phi_x|^2 U_x - Re<v2|g_x><g_x|v1> and the row identity hold to 9.1e-15 on the 12 rank-one cases of the test realizations. There kappa = 0, so the kappa-term itself has no event-level test instance; it was checked only as an algebraic substitution.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_tail.py",
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_degphi.py"
+    ]
+   },
+   {
+    "id": "EP-PHASE",
+    "statement": "Under H8: (a) if a != a' in A have disjoint X-neighbourhoods (X in {Y, Z}), then nu_X != 1/4, r_a, r_a' != 0 (r = lam/s) and conj(r_a) r_a' = -3/(4 nu_X - 1). So arg r is constant mod pi on every component of D_Y u D_Z. (b) If y != y' in Y have disjoint A-neighbourhoods, then e^{i(th_y' - th_y)} = +-1 and (nu_Y - 1/4) A_y A_y' - B_y B_y'/4 = -+(3/4) s_y s_y' (nonzero; in particular both tails are nonzero). So on every component of the graph D^A_Y on Y (disjoint A-neighbourhoods) all Y-tails are real multiples of one phase. The same holds for Z. (c) Every Y-Z edge (y, z) has disjoint A-neighbourhoods. A non-adjacent pair y, z with disjoint A-neighbourhoods satisfies <E t_y|t_z> = conj(<l|g_y>)<l|g_z> + <t_y|t_z>/2 = -(3/2) s_y s_z (t = tail components).",
+    "status": "proved",
+    "proof": "(a) is the edge step of GP8 (verified): the (a, a') entry of (T2) is a sum over common X-neighbours, hence 0, so (3/4) s_a s_a' + (nu_X - 1/4) conj(lam_a) lam_a' = 0; divide by s_a s_a' > 0. Along a path the products are real, so the phases agree mod pi. (b) EP-YGRAM: the left side is an empty sum, so (3/4) s_y s_y' + e^{i(th_y' - th_y)}[(nu_Y - 1/4) A_y A_y' - B_y B_y'/4] = 0, using a_y = e^{i th_y} A_y and b_y = e^{i th_y} B_y (RK1-8(e), i.e. reality of <v2|g_y><g_y|v1>). Since s_y s_y' > 0, the bracket is nonzero and the phase factor is real. (c) The first part is triangle-freeness. For the second: G_yz = 0 and <g_y|Pi_A|g_z> = sum over common A-neighbours = 0, so <g_y|F|g_z> = 0. With F = 3/2 + (3/2)P + E this gives <E g_y|g_z> = -(3/2) s_y s_z. Here E g_y = E t_y lies in R, and on R, <t_y|E|t_z> = conj(<l|t_y>)<l|t_z> + 2<t_y|t_z> - (3/2)<t_y|t_z>.",
+    "checks": "(a) is GP8's computation (verified). (b) is EP-YGRAM at an entry whose left side is an empty sum; EP-YGRAM was checked to 7.5e-16 (general form) and 2.8e-16 (operator form). (c) is a two-line consequence of the edge formula; no separate numerical test.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/NOTES.md"
+    ]
+   },
+   {
+    "id": "EP-DEGPHI",
+    "statement": "Under H8, for y in Y put D_y := (1 - U_y) Phi_y - kappa B_y. Then c_y(n_y - 3 - U_y) = -Phi_y D_y, D_y^2 <= c_y(n_y - U_y) U_y and D_y^2 <= c_y(9 - n_y + U_y)(1 - U_y). Hence for n_y >= 4: Phi_y^2 >= c_y (n_y - 3 - U_y)^2 / min{(n_y - U_y) U_y, (9 - n_y + U_y)(1 - U_y)} >= psi(n_y) c_y, with psi(4) = 0 (no uniform bound), psi(5) = 1, psi(6) = 49/15, psi(7) = 25/3, psi(8) = 24. Consequently sum over {y : n_y >= 5} of psi(n_y) c_y <= nu_Y + kappa^2 <= 1.",
+    "status": "proved",
+    "proof": "Let y_a = (3 s_a, lam_a) in C^2, so sum over A of y_a y_a^* = diag(9, 1) (Lemma 3.59 with rank-one Omega), and Lambda_N := sum over a in N = N_A(y) of y_a y_a^*. The edge formula gives G_ay = y_a^*(s_y, phi_y). So Lambda_N (s_y, phi_y) = sum_a y_a G_ay = (3 sum_a s_a G_ay, sum_a lam_a G_ay) = (3 s_y, <l|g_y>), expanding psi and l (both in S_A) in the A-basis. Write Lambda_N = [[9f, 3 conj(sig)], [3 sig, U]] with f = f_A(y), U = U_y, sig = sum over N of s_a lam_a. The second row gives 3 s_y sig + U phi_y = <l|g_y>, so 3 s_y |sig| = |sqrt(nu_Y) A_y - U Phi_y| = |D_y| (EP-TAIL). The first row is the column formula, which is COL: c(n - 3 - U) = -Phi D. Lambda_N >= 0 and diag(9,1) - Lambda_N >= 0 (sums of rank-one PSD terms) give |sig|^2 <= fU and |sig|^2 <= (1 - f)(1 - U); with 9f = n - U and 9c_y = 9 s_y^2 these are the two bounds on D_y^2. For n >= 4, n - 3 - U > 0 (EP-COLROW (b)), so Phi D != 0 and Phi^2 = c^2(n - 3 - U)^2 / D^2 >= the displayed bound. psi(n) is the minimum over U in [0, 1) of the right side divided by c. For n = 5, 6, 7 the minimum is at the crossing U = (9 - n)/8, with value (9n - 33)^2/((9n - 9)(9 - n)); for n = 8 it is at U = 1/5 on the second branch, value 4.8^2/0.96 = 24. For n = 5 the monotonicity of both branches was checked by hand. Summing Phi_y^2 >= psi(n_y) c_y gives the last claim, with sum_y Phi_y^2 = nu_Y + kappa^2 <= 1.",
+    "checks": "check_degphi.py on the 12 rank-one cases of the test realizations: 3 s_y sig = <l|g_y> - U phi_y, the column formula and 9f = n - U to 2.2e-15; both positivity slacks >= -4e-15 (attained with equality in some cases). The psi values come from a grid of 2e6 points in U and agree with the closed forms.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_degphi.py",
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/NOTES.md"
+    ]
+   },
+   {
+    "id": "EP-LOC",
+    "statement": "Under H8, for every a in A, with N = N_Y(a), C_aa' = N cap N_Y(a') and W_a = sum over y in N of B_y Phi_y: kappa W_a = 9 sum over a' != a of c_a' c(C_aa') - (2 + u_a) f_Y(a) + sum over y in N of (1 - U_y) Phi_y^2, and (EP-KER) 3 s_a (sum over N of s_y e^{-i th_y} B_y) = -conj(lam_a) W_a. In the rigid AG(2,3) model (nine events with c = 1/9, common-neighbourhood masses 1/12, f = 1/3, Phi = 0) the right side is exactly 0.",
+    "status": "proved",
+    "proof": "Sum COL over y in N. sum over N of c_y n_y = sum over all a'' of c(N cap N_Y(a'')) = f_Y(a) + sum over a' != a of c(C_aa'). sum over N of c_y U_y = sum over a'' of u_a'' c(N cap N_Y(a'')) = u_a f_Y(a) + sum over a' != a of u_a' c(C_aa'). Then use 1 - u_a' = 9 c_a'. AG(2,3) value: 9 * 8 * (1/9)(1/12) - 2 * (1/3) = 0.",
+    "checks": "check_local.py: the identity (left side Re sum over N of conj(<w|g_y>) phi_y, w = v2 - v1) holds to 4.1e-15 on the 12 rank-one cases of the test realizations (kappa = 0 there).",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/check_local.py"
+    ]
+   },
+   {
+    "id": "EP-8",
+    "statement": "No realization of (10,11,11) with all probabilities positive has eight common trine planes (d = 20, 21, 22; d = 20 is the sub-case (i-gen) of Theorem 3.70). If true, every rank-one 10-event context of an open partition has exactly seven common trine planes.",
+    "status": "conjecture",
+    "proof": "Not proved. Reduction so far: by RK1-8 and GP8 (verified), D_Y and D_Z are both disconnected. By EP-COLROW only Y-events in Y_+ = {B_y Phi_y > 0} can have A-degree >= 4, and Y_+ is non-empty. EP-DEGPHI and EP-LOC bound the high-degree events only through sum Phi^2 <= 1, which is not enough. What is missing is an exclusion of isolated vertices of D_Y and D_Z, i.e. of A-events whose Y- (Z-) neighbours cover all of A. Equivalently, a robust form of the counting in Lemma 3.54 that uses |Y| = 11.",
+    "checks": "No test realization has eight planes with 0 < nu < 1; the point blow-ups (|X| in {12, 13}, nu in {0, 1}) satisfy all the identities above.",
+    "files": [
+     "/home/user/threecontext/search/minimality_work/round5/eightplanes/NOTES.md"
+    ]
+   }
+  ],
+  "dead_ends": [
+   "Covering via disconnected D_Y / D_Z without degree bounds: D_Y is disconnected as soon as one A-event has three Y-neighbours of A-degree 4 that meet only in it (it is then isolated in D_Y), and degree-4 Y-events are allowed on the non-empty set Y_+ = {B_y Phi_y > 0}. Summing COL gives a c-weighted average A-degree of Y-events of about 10/3, so up to a third of Y (by weight) can have degree 4.",
+   "A sign for Lemma 3.68's degree bound (H1) from the column formula: impossible for all Y-events, since the B_y Phi_y sum to kappa > 0 (EP-COLROW (c)).",
+   "Sector bounds |<yh2|g_z>|^2 <= u_z and |<zh2|g_y>|^2 <= u_y: these are identities of the tail geometry (<q|v> = 2<q|Ev> for sector vectors q) and carry no event-level information.",
+   "2x2 frame positivity (Lambda_N >= 0, diag(9,1) - Lambda_N >= 0) bounds Y-degrees only through sum Phi^2 <= 1 (EP-DEGPHI: n >= 5 needs Phi^2 >= c), far too weak to make D_Y connected. Its ingredients x^* m >= 0 and m^* Lambda^{-1} m >= m^* diag(9,1)^{-1} m are equivalent to ||Pi_A g_y||^2 >= 0 and ||t_y||^2 >= 0.",
+   "Summed COL/ROW identities (over Y, over A, or over N_Y(a)) are consistency identities. EP-LOC has no slack in the rigid AG(2,3) model, where every D_Y-vertex is isolated, so no local sign argument can exclude isolated vertices.",
+   "Phase arguments on D_Y u D_Z alone: with a connected D_Y u D_Z all r_a are real up to one phase, but mixed edge weights K_Y, K_Z leave room (unlike the single-X case of GP8, where RS = K forces K = 1)."
+  ],
+  "next_ideas": [
+   "Exclude isolated vertices of D_Y and D_Z (an A-event whose Y- or Z-neighbours cover A). This is the only obstruction to the connectivity step of Lemma 3.68. Use a robust version of the counting in Lemma 3.54: for a rigid a, c(C_aa') = 1/12 - r_a' conj(T_C)/3 with T_C = sum over C of s_y phi_y; combine with EP-YGRAM for Y-pairs inside N_Y(a) and EP-KER for N_Y(a).",
+   "Y-side GP8: on components of D^A_Y the Y-tails are real (EP-PHASE (b)). Prove D^A_Y connected (only Y_+ can have degree >= 4), then use EP-KER to make the whole A-Y block real, which leaves a real two-frame problem (A in C^2 with diag(9,1), Y in C^3 with diag(9, Gamma)) with J-orthogonality -3/4 on the edges of D^A_Y, where J' = diag(nu_Y - 1/4, -1/4).",
+   "Quantitative degree control: a degree-4 Y-event needs kappa |B_y| >= 2(1 - U_y) sqrt(c_y), so it must contain the heavy A-events (U_y near 1) unless kappa is large. Look for an upper bound on kappa^2 = 4 nu_Z tau_Y^2 (now only <= 1 - nu_Y) from the (Y, Z) pair or from the Z-side analogue (kappa_Z^2 = 4 nu_Y tau_Z^2).",
+   "d = 20 basis property: any 20 of the 21 vectors of A u Y form a basis of C^20, so g_z lies in a subspace of dimension |N_A(z)| + |N_Y(z)| - 1, with Z_R inside span(l, Y_R). After Theorem 3.70 there are two free tail parameters (g, x_2), which gives an exact incidence problem for each neighbourhood type.",
+   "Use Y-Z uncovered pairs (EP-PHASE (c): <E t_y|t_z> = -(3/2) s_y s_z for non-adjacent y, z with disjoint A-neighbourhoods) together with Hall-type bounds for the Y-Z support (|N_Z(S)| >= |S| - 1, and m_a + m'_a <= 12 for every a)."
+  ]
+ },
+ "verify:aligned2": {
+  "verdicts": [
+   {
+    "id": "AL2-DICH",
+    "verdict": "correct",
+    "explanation": "I re-derived everything from the round-4 verified block maps (R3-AL-CALC). On each block T_j, Pi_A, Pi_Y and Pi_Z project onto u_j, v_j and m_j, with <u|v> = kappa, <u|m> = lambda = sqrt((1-kappa)/2) and <v|m> = -lambda. On R, Pi_A = 0, Pi_Y = P_Ysec and Pi_Z = P_Z''. From these, all six bilinear forms follow. For an edge, triangle-freeness gives <a|Pi_Z|y> = sum_z <a|z><z|y> = 0, and likewise for the other two pairs; non-edges are orthogonal. The eta forms also check: eta_z = (s_z, lambda c_j), K eta_z = (s_z, -kappa lambda c_j), eta_y = (s_y, kappa b_j), K' eta_y = (s_y, -(1-kappa) b_j/2), K^{-1} = P - sum u u^*/kappa. The statement already carries the wording fix: only the direction 'every Z-event has supp(eta_z) and supp(K eta_z) disjoint' is claimed. Numerics: my own code (vcheck.py) on 40 synthetic aligned models, with complex block phases and sectors not orthogonal to each other, gives worst error 1.5e-15 for all six formulas, the eta/K/K'/K^{-1} forms, alpha unitary, beta and gamma Parseval, and Phi = alpha^* omega."
+   },
+   {
+    "id": "AL2-ZB",
+    "verdict": "correct",
+    "explanation": "alpha is unitary; beta and gamma are Parseval, because Pi_Y (resp. Pi_Z) compressed to C psi + span v_j (resp. + span m_j) is the identity. For a zero block S x T, alpha_S^* diag(1,kappa) beta_T = 0 gives rank beta_T <= 10 - |S|. Since ker beta_T embeds in ker beta, which has dimension |Y| - 10, rank beta_T >= |T| - |Y| + 10. Together: |S| + |T| <= |Y|. N_A(z) x N_Y(z) is a zero block by triangle-freeness, and the A-Z case is the same with diag(1,lambda) and gamma. For Y-Z blocks, beta_T^* diag(1,-lambda) gamma_U = -R_T^* Q_U has rank <= min(dim Ysec, dim Z''), and Sylvester's inequality (inner dimension 10) gives the stated bounds. Precision note: in general |N_Y(a)| + |N_Z(a)| <= |Y| + |Z| - 10 + min(dim Ysec, dim Z''). The '= 12' presumes |Y| + |Z| = 22 (the maximal cases); for smaller sizes the bound is only smaller, so '<= 12' (resp. '<= 13' in (11,11)) holds in every open case.",
+    "corrected_statement": "For a in A: |N_Y(a)| + |N_Z(a)| <= |Y| + |Z| - 10 + min(dim Ysec, dim Z''); this is <= 12 in the cases (10,12), (12,10) and <= 13 in (11,11)."
+   },
+   {
+    "id": "AL2-MIX",
+    "verdict": "correct",
+    "explanation": "Basics: q_j = 1/9 for both values, and sum (kappa - 1/2)^2 = 1/4 for every m. (L) gives c_a = 1/10, and 10c = 1 - ||sector||^2 for Y- and Z-events. With C = (2/3)(I-P) - P1/3: M_Z = (5/6)P + I/6 + P1/6 (eigenvalues 1, 1/3, 1/6), M_Y = (5/9)P + (4/9)I - P1/3, X = (10/9)P - I/9.\n(M-a): from R3-AL3 with kappa_- = 1/3, kappa_+ = 2/3. C' has eigenvalues 1 and 1/4.\n(M-b): 0 < C_N <= B_N, then operator monotonicity of the inverse and Sherman-Morrison: 1 = phi >= (3/2) f/(1-f) = 1. The equality case gives C_N^{-1} s_N = (5/2) s_N. Then <s_N|C|s_N> = 4/25 = (2/3)(f - f^2), and (2/3)(I-P) - C = P1/3 forces P1 s_N = 0.\n(M-c): (M_Z)_ab = 1/12 + (P1)_ab/6 = 0 (P1 may be complex; the value is forced real). The Frobenius budget, the P2 variant ((P2)_ab = 2/5) and U(m) = 1,3,4,4,5,4,4,2 I recomputed exactly.\n(M-d): M_Z^{-1} = P + 3P1 + 6P2 gives 6k - 8.\nNumerics: closed forms to 1.2e-14; phi_C(4-sets) >= 1 in generic models; forced models to 2.2e-15."
+   },
+   {
+    "id": "AL2-MIX-Z10",
+    "verdict": "correct",
+    "explanation": "With |Z| = 10, Z'' = 0, so the zeta_z form an orthonormal basis and the neighbourhoods are distinct (S2). Equal neighbourhoods would anyway give parallel zetas. 6k = 8 has no integer solution, so at most one Z-event has a size-4 neighbourhood. Coverage is then <= 6 + 27 = 33, leaving >= 12 Z-uncovered pairs, against U(m) <= 5. The mixed profile is excluded in (12,10), in every dimension."
+   },
+   {
+    "id": "AL2-MIX-Y",
+    "verdict": "correct",
+    "explanation": "C' = P1 + P2/4.\nSize 2: C'_N >= (1/4)(I - ss^*) gives phi' <= 1. Equality gives C'_N^{-1} s_N = 5 s_N, and C' - (I-P)/4 = (3/4)P1 then forces P1 s_N = 0.\nSize 5: C'_N <= I - ss^* gives phi' >= 1. Equality gives 2 s_N, and (I-P) - C' = (3/4)P2 forces P2 s_N = 0.\nGram values, recomputed with K^{-2} = P + 9P1 + (9/4)P2: (5/2)ss'((9/4)k - 1/2), (2/5)ss'(9k - 20), and ss'. None vanishes for integer k, so for |Y| = 10 (omega an orthonormal basis) at most one Y-event has size 2 or 5.\nb^1 = 0 <=> size 2 and b^2 = 0 <=> size 5: both directions re-derived via K' eta_y = (5/4)s_y psi - eta_y/4 (resp. 2 s_y psi - eta_y).\nForced-model numerics (my code): 1.3e-15."
+   },
+   {
+    "id": "AL2-MIX-F4",
+    "verdict": "correct",
+    "explanation": "(a) Forward from (M-b). Converse: on span(psi, J2), K eta_z = (5/3)s_z psi - (2/3)eta_z, and its vanishing on N gives eta_z = (5/2) s_z s_N and f = 2/5.\n(b) s_z = (1/sqrt10) sum_N <a|z>. ||eta_z||^2 = (5/2)c_z + ||c^1||^2/6, using ||c^1||^2 + ||c^2||^2 = 9c_z. Cauchy-Schwarz gives ||c^1||^2 >= 5c_z.\n(c) sum_z ||c^1_z||^2 = sum_{J1} ||Pi_Z m_j||^2 = m, and only size-3 events contribute; with c_z <= 1/10 this gives n4 >= 10 - 2m.\n(d) 3|Z| + 3n4 >= 45 - U(m).\n(e) ||eta_y||^2 = 5c_y - ||b^1||^2/3 gives the Cauchy-Schwarz bound. With c_y = 1/10, sum_y ||b^1_y||^2 = m and at most one Y-event of size 2 or 5, the exact maximum is 153/20 at (n2,n3,n4,n5) = (0,0,9,1), which I reproduced independently. Hence m <= 7."
+   },
+   {
+    "id": "AL2-MASS-F4",
+    "verdict": "correct",
+    "explanation": "Re-derived:\n- c_z = 1/(10(1+t_z)).\n- 0 = <g_z|g_z'> = <zeta|zeta'> + <q|q'> (the main part and Z'' are orthogonal), so <tau|tau'> = (4-3k)/8 and t t' >= W^2/64 <= 1. With n4 >= 2, every t_z > 0.\n- g(t) = 1/(1+t) + t/(t+p) has the single critical point t = sqrt(p), value 2/(1+sqrt p), and end values 1. So the supremum over p >= p0 is 16/(8+|W|); for p >= 1 the supremum is 1, which is no larger.\n- The pair sum with multiplicity n4 - 1, |W| >= 1, and sum_F4 c_z >= 1 - m/5 give n4 >= (45/4)(1 - m/5).\nNumerics: the agent's check_pair.py reran with identical output (-2.9e-10), and my grid over W in {1,2,4,5,8} gives sup g - bound <= 2e-16."
+   },
+   {
+    "id": "AL2-1111-CLASS",
+    "verdict": "correct",
+    "explanation": "Since dim Z'' = 1, conj(tau_z) tau_z' = (4-3k)/8 is real and nonzero. So all tau_z share one phase, eps_z eps_z' = sign(4-3k), and same class <=> k <= 1.\nFive-packing, re-derived:\n- six sets: sum r_p = 24 and sum C(r_p,2) >= 18 > 15;\n- five sets: r_p = 2 for every p, so sum_{p in N'} r_p = 8 < 10.\nBrute-force check: the maximum family is 5, and all 720 five-families through a fixed set have r_p = 2 with no 4-set meeting all five in >= 2 points.\nCoverage: an A-pair lies in at most one neighbourhood per class, and choosing one shared A-pair per cross-class event pair is injective. So distinct covered pairs <= 6n4 - n+n- + 3(11 - n4), with 3n4 - n+n- = 9 - (3-n+)(3-n-).\npsi-orthogonality: re-derived (s_z t_z = tau_z/(sqrt10(1+|tau_z|^2)) on F4, Cauchy-Schwarz on the size-3 events). The tightness 20/81 = 20/81 for (5,0), m = 3, reproduced exactly.\nPresentation remark only: inside the final inequality 't_z' means |tau_z|^2 (the t of AL2-MASS-F4), while the same sentence defines t_z = <e|g_z>.",
+    "corrected_statement": "Same statement, with the last inequality written as (1/10)(sum_{F4} eps_z sqrt(T_z)/(1+T_z))^2 <= X3(n3 - 10 X3), where T_z := |tau_z|^2 and sum_z s_z <e|g_z> = 0."
+   },
+   {
+    "id": "AL2-DIMV",
+    "verdict": "correct",
+    "explanation": "1 and 1_N lie in ker P1, since P1 psi = 0 and by (M-b).\nm = 8: ker P1 meets the orthogonal complement of 1 in a line. A multiple lambda != 1 of 1_N - (2/5)1 would need {3lambda/5, -2lambda/5} inside {3/5, -2/5}, which is impossible, so all size-4 neighbourhoods coincide.\nm = 7: 1, 1_N1, 1_N2 are independent (|N1 u N2| <= 8). A third 4-set is constant on the atoms with a - b - c + d = 0; its 0/1 solutions have sizes 0, 4 (N1, N2), 6, 6, 10. If N1 and N2 are disjoint the constraint disappears, but the size-4 unions of the atoms (sizes 4, 4, 2) are still only N1 and N2. So P1 = I - P_V is determined."
+   },
+   {
+    "id": "AL2-1111-MIX",
+    "verdict": "correct",
+    "explanation": "The logic re-derived by hand:\n- m = 1: n4 >= 8 forces (4,4), since a 5-class empties the other class; its product 1 > U(1) - 3 = -2.\n- m = 2: the mass bound gives n4 >= 7. Coverage survivors are (4,3), (5,2), (5,3). For (4,3) the bound is 88/15 = 5.867 < 6; the other two die by five-packing.\n- m = 7: at most 2 distinct size-4 neighbourhoods, and Sum_N (k_N - 1) <= 1 for all Z-neighbourhoods, so n4 <= 3. Coverage forces n4 >= 3, and the only survivor with n4 = 3 is (3,0), which needs three distinct sets. A twin pair plus a third event is also directly impossible: the third would need |N1 cap N2| <= 1 and >= 2 at once.\n- m = 8: n4 <= 2, but coverage needs n4 >= 4.\nComputation: the agent's count_mix2.py reran with identical output, and my own exact Fractions scan (vcheck (3c)) gives the same survivor lists, with no survivors for m = 1, 2."
+   },
+   {
+    "id": "AL2-1012-MIX",
+    "verdict": "correct",
+    "explanation": "(a) Ysec = 0 gives c_y = 1/10. (Y,A) has the same nine blocks, no sectors, and anti-bisectors -m_j, which Pi_Z fixes; Pi_Z p_j = 0.\n(b) c^1 is frame-independent up to sign.\n(c) Both sums equal (2 sqrt10/(5 s_z))(s_z, lambda_j c_j). Phi = alpha^* omega was checked numerically; with alpha unitary this gives Phi 1_{N_Y(z)} = 1_{N_A(z)}.\n(d) From AL2-MIX-F4(e).\n(e) Coverage needs >= 41 pairs. Twins give 36; n4 in {3,4} gives <= 39; n4 <= 4 by (S2); k = 3 gives 39. So n4 = 2 with k <= 2. I recomputed P1 = I - P_V exactly with Fractions, independently of the agent's sympy run:\n  - k = 0: off-diagonal values {-1/2, -1/4, 0}, with -1/2 only for the pair inside the 2-point rest, and 32 cross-atom pairs to cover against at most 30;\n  - k = 1, 2: no entry equals -1/2, and 33 resp. 34 pairs to cover against at most 30.\nThe hand formula for P_V (weighted normal w = (1/n_al)(1,-1,-1,1)) is correct. The agent's check_m7.py reran with identical output."
+   },
+   {
+    "id": "AL2-LOWRANK",
+    "verdict": "correct",
+    "explanation": "K = (5/3)P - (2/3)I + P1/3 and 4K' = 5P - I - 3P1, recomputed. K' G_AY = [<a|Pi_Z|y>] and K G_AZ = [<a|Pi_Y|z>] are AL2-DICH in matrix form, and triangle-freeness supplies the zero patterns. This gives T_Y = (I + 4K') G_AY = (5P - 3P1) G_AY and T_Z = (2I + 3K) G_AZ = (5P + P1) G_AZ. Also (5P - 3P1) K = 5P + P1, and G_AY = K Phi (alpha^* diag(1,-kappa) alpha alpha^* diag(1,-1) beta = alpha^* diag(1,kappa) beta). G_AY and G_AZ have full row rank (K invertible with Phi a co-isometry; G G^* = M_Z > 0), so the rank is rank(5P + P1) = m + 1. In (10,12): (5P + P1) 1_{N_A(z)} = 5(4/10) 1 = 2*1. The operator identities hold numerically to 1.2e-14 (vcheck (2a))."
+   }
+  ]
+ },
+ "write:r4": {
+  "summary": "I wrote the round-4 verified results into exclusions/13-pair-reduction.md as the new \"## 7. Sub-cases of the nine-block regime\" (line 669). It has an introduction and eleven numbered statements, 3.73 to 3.83, each with a complete proof and its check scripts named in place. A closing \"Open questions\" paragraph mentions RK1-CONJ and CONJ-DEG1-19 only as open questions.\n\nRenumbering: old section 7 (\"Which pairs extend\") is now 8 and old section 8 (\"Smaller facts and routes that do not close\") is now 9. No other file or passage referred to the old section numbers 7 and 8.\n\nAdditions to exclusions/13 outside the new section:\n- Section 9 has four new bullets: the global identity for three overlap matrices (GLOBAL-ID, with its O2 corollary), Parseval frames of the third context (PARSEVAL), merging and minimal counterexamples (MERGEQ), and the Fillmore/Schur\u2013Horn no-go (NOGO).\n- The existing (i-gen) bullet now points to Theorem 3.76(b).\n- The header Statements line and the computation-file list cover round3/twoten, the round4 rank1/aligned/dim19 folders and the four referee folders.\n- One sentence at the end of section 5 points to section 7.\n\nOther files:\n- exclusions/README.md row 13 has new topic words and statements 3.73 to 3.83.\n- RESULTS.md: one sentence added to each of summary rows (2) and (4) (written as plain text, so no table bars to escape). The section 3.9 pair-level bullet is extended. In section 3.10, the header now names the new checks, and eleven bullets (3.73 to 3.83) sit before Proposition 3.57. The routes bullet now covers the section 9 items, a new \"Open\" bullet lists the open cases, and the Files entry says rounds 1\u20135 and lists the round3/twoten and round4 check folders.\n- The log is search/minimality_work/round5/write/NOTES.md.\n\nEvery referee fix is applied:\n- CONN is stated for positive realizations.\n- RK1-CHAR says multiplicity at least 8, and exactly 9 iff nu_Y = 1/4.\n- The RK1-7 Z-formulas have the corrected signs.\n- AL-FORMS (F2) is stated as an equivalence with the vanishing of <a|Pi_Y|z> on A\u2013Z edges.\n- R3-DEG1's strictness c_x < c_y is proved unconditionally.\n- BLOCK-L1's dimension-19 equality excludes the sectors via Corollary 3.62.\n- HALL-H gets positivity from Theorem 1.2.\n- The HALL slip (the case S = X) is treated as trivial.\n\nI left out nothing whose verdict was wrong or unverifiable, and included no conjecture as a result.\n\nChanges from the suggested grouping:\n- Hall (with Lemma H) comes before cross degree one, because cross degree one uses it.\n- AL-DEG2 is proved with one uniform argument: the referee's argument for cases (iii)\u2013(vi) applies unchanged to (i)\u2013(ii).\n- To keep the count near ten, I dropped two minor items: the column and u-identities of RK1-7 (S8)\u2013(S10), and the remark linking DEG1(c) to Theorem 3.17. The bound gamma = nu_B/beta \u2264 1 stays, with its short proof.",
+  "statements": [
+   {
+    "number": "Lemma 3.73",
+    "title": "Sectors and the block form of Lemma 1.1",
+    "source": "twoten SECTOR (S1)-(S3) (round3/twoten/sector_check.py, zbound_check.py; round4/verify-twoten/ref_checks.py); dim19 BLOCK-L1 with fixed proof (round4/dim19/check_blocks.py; verify-dim19/ref_blocks.py)"
+   },
+   {
+    "number": "Lemma 3.74",
+    "title": "Common trine planes (trine criterion, plane count 9-2r <= n_t <= 9-r, triple identity)",
+    "source": "twoten TRINE, R3-TRINE, R3-F6, RK1-TRIPLE (round3/twoten/trine_check.py; round4/rank1/check_rank1.py; verify-rank1/verify_rank1.py)"
+   },
+   {
+    "number": "Proposition 3.75",
+    "title": "Rank-one calculus (Gram, edge, row, column, reality identities; eight vs seven planes)",
+    "source": "RK1-ID, RK1-CHAR fixed (round4/rank1/check_rank1.py; verify-rank1/verify_rank1.py, verify_rowcol_general.py, verify_char.py)"
+   },
+   {
+    "number": "Theorem 3.76",
+    "title": "Eight common trine planes (none in (10,10,x); generic (10,11,11) tail = (i-gen) in d = 20; connected D_X forces nu = 1)",
+    "source": "NT / R3-NT, RK1-8, GP8 (round3/twoten/trine_check.py; verify-twoten/ref_nt_model.py, ref_tail.py; round4/rank1/check_gp8.py)"
+   },
+   {
+    "number": "Theorem 3.77",
+    "title": "Sector correlation in (10,10,11) and (10,10,12)",
+    "source": "twoten SC and its (10,10,12) variants (round3/twoten/kyfan_check.py; verify-twoten/ref_checks.py kyfan)"
+   },
+   {
+    "number": "Proposition 3.78",
+    "title": "Seven common trine planes (near-trine normal form, Gram phases, (10,10,x) specialisation) and splits",
+    "source": "RK1-7 with corrected Z-signs, RK1-SPLIT (round4/rank1/synth7.py; verify-rank1/verify_synth.py)"
+   },
+   {
+    "number": "Proposition 3.79",
+    "title": "Aligned pairs: calculus (identity (L), operator identities, neighbourhood equations, compact forms, splits)",
+    "source": "R3-AL-CALC, AL-FORMS fixed, AL-SPLIT (round4/aligned/check1.py; verify-aligned/v_synth.py)"
+   },
+   {
+    "number": "Theorem 3.80",
+    "title": "Aligned pairs: positivity of the 3-path matrix and its consequences (Sperner, Parseval multiplicity, cross degrees >= 2)",
+    "source": "GEN-3PATH, AL-POS, AL-SPERNER-YZ, AL-DEG2 (round4/aligned/check1.py, check2.py; verify-aligned/v_gen3path.py, v_s18.py, v_s3.py, v_boundary.py)"
+   },
+   {
+    "number": "Theorem 3.81",
+    "title": "Aligned pairs near the isoclinic configuration (computer-assisted, exact fractions)",
+    "source": "R3-AL3, R3-U3, AL-NI, AL-ISO-INT, round-3 frame entry 4 (round4/aligned/neariso.py; verify-aligned/v_neariso.py, v_al3u3.py; round3/frame/NOTES.md entry 4)"
+   },
+   {
+    "number": "Proposition 3.82",
+    "title": "Connectivity and Hall conditions (including Lemma H)",
+    "source": "twoten CONN corrected (positivity), twoten HALL, dim19 HALL-H (verify-twoten/ref_checks.py conn/hall, ref_fk.py; round4/dim19/check_hall19.py; verify-dim19/ref_hall.py)"
+   },
+   {
+    "number": "Proposition 3.83",
+    "title": "Events with one neighbour in a context (c_x <= 1/25, counting, exact trace, dimension 19)",
+    "source": "R3-DEG1 fixed, DEG1-COUNT, DEG1-E with the referee's exact form, D19-DEG1 (round4/dim19/check_deg1.py; verify-dim19/ref_deg1.py, ref_deg1E_exact.py, ref_hall.py)"
+   }
+  ],
+  "files_changed": [
+   "/home/user/threecontext/exclusions/13-pair-reduction.md",
+   "/home/user/threecontext/exclusions/README.md",
+   "/home/user/threecontext/RESULTS.md",
+   "/home/user/threecontext/search/minimality_work/round5/write/NOTES.md"
+  ],
+  "issues": [
+   "Missed the deadline: the harness paused the session from about 13:38 to 16:05 UTC, so the work finished at about 16:31 UTC instead of by 14:55:15.",
+   "No real gap was found, so no statement was left out for a gap. Two minor items were dropped only to keep the count near ten: the RK1-7 (S8)-(S10) column and u-identities, and the remark linking R3-DEG1(c) to Theorem 3.17's harmonic bound. Both are still in round4/rank1/NOTES.md and round4/dim19/NOTES.md.",
+   "My own proof wording that needs checking: in Theorem 3.80(f), the six AL-DEG2 cases are proved with one argument. For (i)-(ii) this replaces the source's proofs via the neighbourhood equations with the referee's (iii)-(vi) argument applied unchanged.",
+   "My own proof wording that needs checking: Theorem 3.77 step 4 shows p_j orthogonal to S_C explicitly (via v_j = u_j - m_j). This makes the referee's sentence 'V perpendicular to the planes and p_j perpendicular to S_C' precise.",
+   "My own proof wording that needs checking: the d = 19 claim of Proposition 3.78(g) is derived from the dimension formula of (a), not from the source's triple-product remark.",
+   "No git was run, so the main session needs to review and commit these edits."
+  ]
+ },
+ "verify:seven": {
+  "verdicts": [
+   {
+    "id": "SEV-BC1",
+    "verdict": "fixable-gap",
+    "explanation": "I re-derived (a), (b) and (c); all three formulas are correct. N = span(m, phat) is invariant under Pi_B and Pi_C (verified (S1)), so P_N commutes with Pi_B. That gives B_R = C y_N + C b' with b' perp N, and likewise C_R = C z_N + C'. From Pi_C y_N = -z_N/2 and Pi_B z_N = -y_N/2, y_N maps to y_N/4. Next, Pi_C b' = P_C' b', Pi_B P_C' b' = nu_BC b', and the cross entry <y_N|Pi_C|b'> = -<z_N|b'>/2 = 0. Part (b) follows by the same computation. For (c), the squared cosines are the eigenvalues of P_B' Pi_C P_B'; the block (y_N, -z_N) has kappa = 1/2, p = phat and m = m. Independent checks (ref_check.py) used 70 synthetic configurations: generic complex b' and C', with C' NOT orthogonal to l_perp (unlike synth_bc.py), |C| in {10,11,12}, dim R' from 2 to 5, and a random frame. Errors: (a) 5.0e-16, (b) 5.6e-16. There are exactly eight cosines 1/2, and the ninth equals sqrt(nu_BC) to 1.3e-15. I reran the agent's check_bc.py and reproduced its numbers. nu_BC in (0,1) follows from (S2) alone, for every x: (S2) forces P_C' b' != 0, and b' in C' would make the triple product |<l_perp|b'>|^2 > 0. So the Cor 3.62 citation is not needed. GAP (scope only): the statement covers x >= 10 and says 'by R3-F6 and RK1-8(a) it then has exactly seven common trine planes'. RK1-8(a) and twoten NT are proved only for x in {10,11,12}. Their step nu_B > 0 uses Cor 3.62, and for x >= 13 Theorem 3.60 gives only |C| >= 13, which is no contradiction. So for x >= 13 the cited results do not exclude eight planes. The relevant partitions are unaffected.",
+    "corrected_statement": "Setting S7: a positive realization of (10,10,x) in any dimension d, with x in {10,11,12}, or any x >= 10 under the extra hypothesis that A has exactly seven common trine planes. A is a 10-event context with rank-one Omega. For x <= 12, R3-F6 and RK1-8(a) give exactly seven common trine planes. Notation of RK1-7 as stated. Then (a), (b) and (c) hold verbatim, and nu_BC = ||P_C' b'||^2 lies in (0,1) by (S2): P_C' b' != 0 and b' is not in C'."
+   },
+   {
+    "id": "SEV-HALF8",
+    "verdict": "correct",
+    "explanation": "(T2): Pi_B Pi_C Pi_B = P + X, where X = P_B' Pi_C P_B' is Hermitian on B'. Since S_B cap S_C = C psi, the squared principal cosines are exactly the eigenvalues of X. If W is an (|B|-2)-dimensional part of the 1/4-eigenspace, then B' - W = C l is X-invariant, so X = P_W/4 + nu ll^* with nu real. I re-derived GP8 with y_b = <l|g_b>. On a D-edge, (3/4)s s'' + (nu - 1/4)conj(y_b) y_b'' = 0. If nu = 1/4 there is no D-edge. If K < 0, all r_b share one phase, which contradicts sum c_b r_b = <l|psi> = 0. If K > 0, D is bipartite and PR = QS; then 1 = PR^2 + QS^2 = RS forces nu = 1, i.e. l in (S_B cap S_C) - psi = 0. The proof uses only (T2), positivity and S_B cap S_C = C psi. I re-derived the counting too: every degree is at least 1 by positivity, ij <= deg_c - 1 for deg_c in {1,2,3}, s(n-s) <= 3n - 10 < 3(n-3) forces s <= 2, and then 8 > 6. Checks: (i) 9985 random bipartite graphs B(10) x C(10, 11, 12, 15) with all degrees in {1,2,3} always had D connected, and a greedy covering search never beat the proof's bounds. One extra graph, with a single C-event of degree 4, has D disconnected, which supports the agent's dead end (3). (ii) Contrary to the agent's 'no event-level test instance', the general lemma has 8 instances among the 21 test realizations: the (10,12) and (10,13) pairs of the point blow-ups and splits, with nu = 0 and l the A-sector. In all 8, one-line (T2) holds to 5e-15, D_Y^X is disconnected (no edges at all), and degrees 4 occur."
+   },
+   {
+    "id": "SEV-BC3",
+    "verdict": "correct",
+    "explanation": "This follows from SEV-BC1 and SEV-HALF8. For (B,C): |B| = 10, |C| >= 10, S_B cap S_C = C psi (Cor 3.56(1) with the 10-context B and its partner A, valid for every x), and the multiplicity of 1/2 is at least 8 = |B| - 2, with l = b'. For |C| = 10 the principal cosines are symmetric and SEV-BC1(b) gives (T2) with l = c', so D_B^C is disconnected as well. The equivalent form (a union of components with |S| <= 5 that has no cross D-edges) is correct. Refinement: rho -> -K/conj(rho) is an involution of C - {0}, so Z is a disjoint union of complete bipartite graphs between partner classes. The fixed classes, with |rho|^2 = -K (possible only for K < 0), are cliques. A non-fixed class has no internal pairs, r = 0 lies in no pair, and nu_BC = 1/4 gives no D-edge. All correct. It inherits SEV-BC1's x >= 13 scope caveat, but the disconnection also holds with eight planes, because the eight common trines then supply the half-cosines directly."
+   },
+   {
+    "id": "SEV-DEG",
+    "verdict": "correct",
+    "explanation": "The degree statement is the counting part of SEV-HALF8 (n = 10, |C| >= 10) set against SEV-BC3. Mass version: Cor 3.2's proof shows that the 10-contexts of every (10,10,x) have no rigid events (exclusions/03 states it for x <= 12, but the proof covers all x). Deficits sum to 1/9. Four events of mass <= 1/3 would carry all of the deficit and leave six rigid events, and five or more would carry more than 1/9. So f <= 1/3 gives degree <= 3 into a 10-event context, and in (10,10,10) both mass conditions together contradict SEV-BC3. The parenthetical '(so seven common trine planes)' is proved only for x <= 12, via RK1-8(a). The conclusion still holds as written for every rank-one 10-context of every (10,10,x): with eight planes the common trines give (B,C) eight cosines 1/2 and S_B cap S_C = C psi, so SEV-HALF8 applies directly."
+   },
+   {
+    "id": "SEV-EDGE",
+    "verdict": "correct",
+    "explanation": "Re-derived. E is 0 on psi and on the trines. Pi_A y_N = m/2 + (sqrt3/2) alpha l, so E y_N = (m - y_N - z_N)/2 + (sqrt3/2) alpha l = (sqrt3/2) alpha l. Pi_A b' = beta l, so E b' = beta l + (P_C' - 1/2) b'. Expanding g in S_B gives Eg = lam l + y e_C with lam = (sqrt3/2) alpha x + beta y. For g in S_C, <b'|g> = <b'|P_C' g>, so <e_C|g> = <b'|g>/2. The edge formula is step 1 of Lemma 3.54, which Lemma 3.59 quotes. Numerics: 350 random vectors across 70 independent configurations, all four identities <= 9.7e-16."
+   },
+   {
+    "id": "SEV-ROW",
+    "verdict": "correct",
+    "explanation": "I re-derived the general row identity: s_x(1-3f) = 2 sum_N s_z conj(e_z) is real, and 2<g|Pi_Z E g> = 3c(1-3f) + 4 sum_N |e_z|^2. I recomputed Delta(g) term by term, using Pi_C E g = lam Pi_C l + (y/2) P_C' b', Pi_C l = -(sqrt3/2) alpha z_N + P_C' l_perp, (S6), (sqrt3/2) alpha conj(x) = conj(lam) - beta conj(y) and 4 nu_C = 3 alpha^2 + 4||P_C' l_perp||^2. The result is exactly the stated complex formula. For events, Delta is real and gamma > 0, so conj(y_b) lam_b is real (consistent with (S10)), and gamma - (3/2)alpha^2/beta = delta. The form (1-4nu_C)lam^2 - delta y lam has determinant -delta^2/4, so it is indefinite for delta != 0. Numerics: complex formula 9.5e-16, real-part form 9.5e-16, <g_c|Eg> formula 4.9e-16. Nit (in an informal remark, not the mathematics): 'this is the only step of Lemma 3.68 that fails for (B,C)' is imprecise. (T1) fails for B, since Omega_B has rank two, so Lemma 3.68's steps 1-2 do not transfer either; GP8 does not need them. The degree bound also needs f <= 1/3 in both directions, and the column direction f_B(c) is not analysed.",
+    "corrected_statement": "Formula and row identity as stated. Remark replaced by: the missing ingredient for an unconditional exclusion along Lemma 3.68's route is the degree bound (all B-C degrees <= 3); the row-formula route to f_C(b) <= 1/3 gives no sign, and the column direction f_B(c) <= 1/3 is not analysed."
+   },
+   {
+    "id": "SEV-GD",
+    "verdict": "correct",
+    "explanation": "Re-derived: Pi_Z E + E Pi_Z = (Pi_Z Pi_X + Pi_X Pi_Z) + (Pi_Z Pi_Y + Pi_Y Pi_Z) - Pi_Z - 3P. Compressing to S_X with Prop 3.72's identity (F-1)(F-2) = E^2 - 1/4 + (9/4)P gives the claim. Only psi in S_X cap S_Y cap S_Z is used, so the operator identity holds for any three subspaces sharing a unit vector psi: checked on 30 random triples to 1.1e-15 and on the synthetic configurations to 3.7e-16. I checked the exact stated form, 3c(1-3f) = Delta_GD + 4 sum_{z not in N}|e_z|^2, on all 21 realizations (1592 event-context pairs): 2.6e-15. The operator identity holds to 3.6e-14, and the imaginary part of 2<g_x|Pi_Z E g_x> is 6e-17. I also reran check_rowid.py and reproduced its numbers. Precision note: for a general g in S_X the closed form equals Re Delta(g), while Delta in the sense of SEV-ROW is complex; at events the two coincide. At events, Lemma 1.1 reduces the formula to ||Pi_Z g||^2 - 3c - 4||Pi_Z E g||^2. 'Lemma 3.68 is the case Delta = 0' was checked."
+   },
+   {
+    "id": "SEV-R19",
+    "verdict": "correct",
+    "explanation": "In d = 19, dim R = 19 - 15 = 4, so dim R' = 2. (S2) makes the triple product real and negative, so no overlap vanishes and b' is not parallel to l_perp. With the stated rephasings, c1 is real (because <c'|l_perp> is real) and c2 is real (because sin a != 0). (S5) and (S10) give A- and B-components real up to a phase. For C (|C| = 10), RK1-ID(e) with v1^C and w_C reduces to a positive multiple of Im(x_c conj(y_c)), so that is 0. Numerics (ref_r19.py): 40 d = 19 configurations; the coordinates of b' and c' in (e, f) are real to 4.5e-14, and <c'|l_perp> <= -0.0075. Nit: a in fact lies in (0, pi/2); the stated (0, pi/2] is a harmless superset. Strengthening, not needed: the subspace configuration is real in every (10,10,x) seven-plane case and in any d, because the only phase invariant of (l_perp, b', C') is fixed real by (S2). Checked: the Gram matrix of (l_perp, b', P_C' l_perp, P_C' b') is real to 3e-15 for dim R' up to 5."
+   }
+  ]
+ },
+ "verify:eightplanes": {
+  "verdicts": [
+   {
+    "id": "EP-TAIL",
+    "verdict": "correct",
+    "explanation": "I re-derived every step. On R we have P = 0, Pi_A = ll^*, Pi_Y = P_{Y_R} and Pi_Z = P_{Z_R}, with S_A \u2229 R = Cl and R reducing all three projectors (Thm 3.76(b)).\n(i) h = -l/2 + sqrt(nuY) yh1 + sqrt(nuZ) zh1, and ||h||^2 = 1/4 because yh1 \u22a5 zh1 and <l|yh1> = sqrt(nuY). Pi_Y zh1 = <yh2|zh1> yh2 = tauY yh2, which gives v2, phi_y = <v2|g_y>, <l|g_y> = sqrt(nuY) a_y, and sum|phi|^2 = ||v2||^2 <= 1.\n(ii) For v in Y_R, (Pi_A + Pi_Z - 1/2)^2 = Pi_A Pi_Z + Pi_Z Pi_A + 1/4, and <Pi_A v|Pi_Z v> = sqrt(nuY nuZ) tauY conj(a) b. The real forms follow from a = e^{i th} A, b = e^{i th} B (Thm 3.76(b)(4)).\n(iii) This is the unit norm of g_y.\nThe frame form is correct: (s, a, b) are the coordinates of the orthonormal vectors psi, yh1, yh2. Gamma >= 0 because 2 sqrt(nuY) kappa <= nuY + kappa^2 <= 1; this step is not stated but is true.\nChecks:\n- ref_synth.py: an independent normal-form construction with 30 models, d = 20, 21, 22, kappa in [0.095, 0.777], complex and real event bases. All of (i), (ii) (complex form and both real forms), (iii) and the frame form hold to 1.4e-14.\n- The attack's own synthetic models also have kappa != 0 (0.14-0.71), and its numbers reproduce.\nMinor wording point: 'Equivalently' in (iii) is loose. The frame form uses (ii) and orthonormality, not (iii) alone.",
+    "corrected_statement": "As stated, with the last sentence of (iii) replaced by: 'Moreover, by (ii) and the orthonormality of (g_y), the vectors (3 s_y, Gamma^{1/2}(a_y, b_y)) are unit vectors with sum diag(9, Gamma); Gamma >= 0 since 2 sqrt(nu_Y) kappa <= nu_Y + kappa^2 <= 1.'"
+   },
+   {
+    "id": "R4-RK1-E8",
+    "verdict": "correct",
+    "explanation": "Round4/rank1 NOTES entry 8 makes three claims. All three are verified.\n(1) Column: 3c_y(1 - 3f_A(y)) = Phi_y(sqrt(nuY) A_y - U_y Phi_y). This is Prop 3.75(d) with <v1|g_y> = e^{i th} sqrt(nuY) A_y; it equals EP-COLROW's COL.\n(2) Lemma 1.1 form: 1 - 9c_y = (1 - 4nuY) A^2 + B^2 + 4 sqrt(nuY) A Phi. It is identical to EP-TAIL(ii) after substituting Phi = sqrt(nuY) A + kappa B (sympy check), and it was checked directly in synthetic models with kappa != 0 (2.2e-15).\n(3) C^2 positivity: (sqrt(nuY) A - U Phi)^2 <= 9c min(fU, (1-f)(1-U)). This is exactly the pair of D-bounds of EP-DEGPHI, since D = sqrt(nuY) A - U Phi = (1-U)Phi - kappa B.\nThe remark 'Lemma T's case is tauY = 0, where the column is Phi^2(1-U) >= 0' is also correct."
+   },
+   {
+    "id": "EP-YGRAM",
+    "verdict": "correct",
+    "explanation": "C psi + T_1..T_8 + R is an orthogonal decomposition into subspaces that reduce all three projectors.\n- On T_j: Pi_Y Pi_A Pi_Y = |<v_j|u_j>|^2 v_j v_j^* = v_j v_j^*/4, and sum_j v_j v_j^* = Pi_Y - P - P_{Y_R}, since S_Y = C psi + (Y-lines) + Y_R.\n- On R: P_{Y_R} ll^* P_{Y_R} = nuY yh1 yh1^*.\n- The (y, y') entry is sum_a conj(G_ay) G_ay', and only common A-neighbours contribute.\nChecks:\n- ref_synth.py (kappa != 0): operator form 4.4e-16, entrywise form 7.8e-16.\n- ref_events.py: general form at the 154 Y-pairs with disjoint A-neighbourhoods in the rlz.py test realizations, 3e-16.\nThe attack's numbers reproduce."
+   },
+   {
+    "id": "EP-KER",
+    "verdict": "correct",
+    "explanation": "Kernel:\n- Pi_A yh2 = <l|yh2> l = 0 (Thm 3.76(b)(3)).\n- yh2 = sum_y conj(b_y) g_y, so G conj(b) = 0.\nRank:\n- G G^* = (<g_a|Pi_Y|g_a'>) is the matrix of Pi_A Pi_Y Pi_A on S_A, which equals P + P_U/4 + nuY ll^* (Prop 3.75(a),(g) with kappa_Y = 0).\n- Its eigenvalues are 1, 1/4 (eight times) and nuY > 0, so rank G = 10 and ker G = C conj(b).\nRow identities:\n- They follow from the edge formula (Prop 3.75(b)).\n- The second row uses <g_a|yh1> = <g_a|Pi_A yh1> = sqrt(nuY) conj(lam_a).\n- Real form: phi_y conj(b_y) = Phi_y B_y.\nChecks:\n- ref_synth.py (kappa != 0): kernel, G conj(a) = sqrt(nuY) conj(lam) and the singular values hold to 1.1e-15.\n- ref_events.py: row identities for every sector vector in the 12 test cases (370 rows), 9e-16.\nMinor wording point: 'Equivalently' covers only conj(b) being in ker G; the rank statement is extra (and proved)."
+   },
+   {
+    "id": "EP-COLROW",
+    "verdict": "fixable-gap",
+    "explanation": "The mathematics is correct:\n- COL: Prop 3.75(d) with conj(phi)<v1|g> = Phi(Phi - kappa B) and 9f_A(y) = n - U.\n- ROW: Prop 3.75(c) with kappa_Y = 0.\n- (a): B Phi <= 0 gives n <= 3 + U <= 4, and n = 4 forces U = 1, i.e. six rigid A-events, which Thm 3.1 rules out (three rigid events force >= 12 events in Y).\n- (b): for n >= 5, n - 3 - U >= 1; for n = 4, U < 1.\n- (c): sum B Phi = <v2|yh2> = kappa > 0.\nThe kappa-substitution was checked symbolically (ref_algebra.py), and the general forms on the 12 test cases (ref_events.py, 9.1e-15). There kappa = 0, as the attack notes.\n\nThe gap: the clause 'the sign step of Lemma 3.68 cannot hold for all Y-events' (repeated in the summary and in dead end 2) does not follow.\n- Step 3 of Lemma 3.68 is the column sign 3c_y(1 - 3f_A(y)) >= 0, which here reads Phi_y D_y >= 0 with D_y = (1 - U_y)Phi_y - kappa B_y.\n- B_y Phi_y <= 0 is only a sufficient condition for that sign. Y_+ being non-empty does not imply Phi_y D_y < 0 for any y: sum_y Phi_y D_y = sum_y (1 - U_y)Phi_y^2 - kappa^2 has no forced sign.\n- So the route 'column sign for all y, hence (H1)' is not refuted.",
+    "corrected_statement": "(COL) and (ROW) as stated. (a) If B_y Phi_y <= 0 then n_y <= 3. (b) If n_y >= 4 then kappa B_y Phi_y = c_y(n_y - 3 - U_y) + (1 - U_y) Phi_y^2 > 0. (c) sum_y B_y Phi_y = kappa > 0, so Y_+ = {y : B_y Phi_y > 0} is non-empty; hence the sufficient condition B_y Phi_y <= 0 of (a) fails for some Y-event. Whether the column sign f_A(y) <= 1/3 (equivalently Phi_y D_y >= 0, D_y = (1 - U_y)Phi_y - kappa B_y) or the degree bound n_y <= 3 fails for some y is not decided."
+   },
+   {
+    "id": "EP-PHASE",
+    "verdict": "correct",
+    "explanation": "(a) Take the (T2) entry at a pair with no common X-neighbour (Prop 3.75(f), kappa_X = 0): (3/4)s s' + (nu_X - 1/4) conj(lam) lam' = 0. Since s s' > 0, nu_X != 1/4 and conj(r) r' = -3/(4nu_X - 1) is real, so the phase is constant mod pi along paths.\n(b) Take EP-YGRAM at an entry whose left side is an empty sum, with a = e^{i th} A and b = e^{i th} B. The positive real (3/4)s s' forces a nonzero bracket and a phase factor of +-1.\n(c) There are two facts:\n- An edge with a common A-neighbour would be a triangle.\n- For a non-edge with no common A-neighbour, <g_y|F|g_z> = 0. With F = 3/2 + (3/2)P + E this gives <g_y|E|g_z> = -(3/2)s_y s_z, and E_R = ll^* + P_{Y_R} + P_{Z_R} - 3/2 gives the R-form.\nChecks:\n- ref_synth.py: operator part, 5e-15.\n- ref_events.py: 16 uncovered Y-Z pairs, both forms, 2e-17; 154 disjoint Y-pairs, 3e-16.\n- (a) has no test instance (no D_X-edge exists in the test cases).\nNotation issue: in (c), t must be the R-component P_R g. In EP-TAIL, t_y is the trine part; with that reading E t_y = 0 and (c) would be false.",
+    "corrected_statement": "(a), (b) as stated. (c) Every Y-Z edge (y, z) has disjoint A-neighbourhoods. A non-adjacent pair y, z with disjoint A-neighbourhoods satisfies <g_y|E|g_z> = conj(<l|g_y>)<l|g_z> + <P_R g_y|P_R g_z>/2 = -(3/2) s_y s_z, where P_R g_y = a_y yh1 + b_y yh2 and P_R g_z are the R-components."
+   },
+   {
+    "id": "EP-DEGPHI",
+    "verdict": "correct",
+    "explanation": "Re-derived:\n- sum_A y_a y_a^* = diag(9, 1).\n- The edge formula gives Lambda_N(s_y, phi_y) = (3<psi|Pi_A g_y>, <l|Pi_A g_y>) = (3s_y, <l|g_y>).\n- Second row: 3 s_y sig = e^{i th} D_y (sympy).\n- First row: c(n - 3 - U) = -Phi D.\n- Lambda_N >= 0 and diag(9,1) - Lambda_N = sum_{a not in N} y_a y_a^* >= 0 give the two D-bounds.\n- For n >= 4, n - 3 - U > 0: U = 1 would leave >= 3 rigid A-events for n <= 7.\nThe psi values are confirmed exactly by critical points plus a 2e6-point grid: psi(4) = 0, psi(5) = 1 at U = 1/2, psi(6) = 49/15 at 3/8, psi(7) = 25/3 at 1/4, psi(8) = 24 at U = 1/5 (the crossing value 169/7 is larger). Branch monotonicity was checked for n = 5..8.\nChecks on the test realizations (ref_events.py): Lambda_N relation 4.4e-15, identity 1.8e-15, positivity slacks >= -3.1e-15.\nCompleteness remark: psi is listed only up to n = 8. With the definition in the proof, psi(9) = 120 (at U = 6/11). n_y = 10 is impossible, since N = A gives 9 s_y = 3 s_y. So the final sum holds for all n_y >= 5.",
+    "corrected_statement": "As stated, adding: psi(9) = 120 (minimum at U = 6/11), and n_y <= 9 for every y (N_A(y) = A would give 9 s_y = 3 s_y)."
+   },
+   {
+    "id": "EP-LOC",
+    "verdict": "correct",
+    "explanation": "The identity is the sum of COL over y in N = N_Y(a), using:\n- sum_N c_y n_y = f_Y(a) + sum_{a' != a} c(C_aa');\n- sum_N c_y U_y = u_a f_Y(a) + sum_{a' != a} u_a' c(C_aa');\n- 1 - u_a' = 9 c_a'.\nThe second identity is EP-KER in real form. The AG(2,3) value 9 * 8 * (1/9)(1/12) - 2/3 = 0 is correct. It is a nine-event evaluation of the right side, as stated, not an H8 instance.\nChecks:\n- General form (left side Re sum_N conj(phi)<w|g>, w = v2 - v1) on the 120 rows of the 12 test cases: 4.1e-15 (ref_events.py, and the attack's check_local.py reproduced).\n- The kappa-substitution was checked symbolically."
+   },
+   {
+    "id": "EP-8",
+    "verdict": "unverifiable",
+    "explanation": "This is an open conjecture, not claimed as proved, so it was not refereed as a proof.\nTwo of its reduction statements are correct: D_Y and D_Z are disconnected (Thm 3.76(c)), and n_y >= 4 occurs only on Y_+ (EP-COLROW(a)).\nOne statement is inaccurate: 'what is missing is an exclusion of isolated vertices of D_Y and D_Z' (also next idea 1: 'the only obstruction').\n- Thm 3.76(c) needs D_X connected: step 6 of Lemma 3.68 uses one phase or one bipartition on all of A.\n- Step 5's exclusion of components of size 2-5 used (H1)/(H2), which are not available here.\n- So excluding isolated vertices is necessary but not sufficient.\nThe formula c(C_aa') = 1/12 - conj(r_a') T_C/3 for rigid a in next idea 1 checks out (it follows from (T2)).",
+    "corrected_statement": "Reduction: what is missing is a proof that D_Y or D_Z is connected (every proper component must be excluded; isolated vertices are one case)."
+   }
+  ]
+ }
+}

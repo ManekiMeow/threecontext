@@ -5,7 +5,9 @@ Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbe
 
 **Statements:** Proposition 3.52, Theorem 3.53, Lemma 3.54, Theorem 3.55, Corollary 3.56, Lemma 3.59, Theorem 3.60,
 Proposition 3.61, Corollary 3.62, Lemma 3.63, Corollary 3.64, Lemma 3.65, Corollary 3.66, Proposition 3.67, Lemma 3.68,
-Lemma 3.69, Theorem 3.70, Theorem 3.71, Proposition 3.57, Conjecture 3.58, Proposition 3.72.
+Lemma 3.69, Theorem 3.70, Theorem 3.71, Lemma 3.73, Lemma 3.74, Proposition 3.75, Theorem 3.76, Theorem 3.77,
+Proposition 3.78, Proposition 3.79, Theorem 3.80, Theorem 3.81, Proposition 3.82, Proposition 3.83, Proposition 3.57,
+Conjecture 3.58, Proposition 3.72.
 
 **Computation files used:**
 
@@ -18,6 +20,17 @@ Lemma 3.69, Theorem 3.70, Theorem 3.71, Proposition 3.57, Conjecture 3.58, Propo
   built by `rlz.py`: `verify_P.py` for Lemma 3.65 and Corollary 3.66, `verify_D1.py` for Proposition 3.67,
   `verify_T.py` for Lemma 3.68 and Theorems 3.70–3.71, `verify_P1M.py` and `verify_D8.py` for Proposition 3.72 and the
   (i-gen) identities; logs `*.log`)
+* `search/minimality_work/round3/twoten/` (`sector_check.py`, `zbound_check.py`, `trine_check.py`, `kyfan_check.py`,
+  `nbhd_check.py`, `small_facts_check.py`, `final_checks.py`; Lemmas 3.73–3.74, Theorems 3.76–3.77, Proposition 3.82)
+* `search/minimality_work/round4/rank1/` (`check_rank1.py`, `check_gp8.py`, `synth7.py`; Lemma 3.74 to
+  Proposition 3.78), `search/minimality_work/round4/aligned/` (`check1.py`, `check2.py`, `neariso.py`;
+  Propositions 3.79–3.81), `search/minimality_work/round4/dim19/` (`check_blocks.py`, `check_deg1.py`, `check_hall19.py`,
+  `check_global.py`; Lemma 3.73(d), Propositions 3.82–3.83, Section 9)
+* the referee checks of Section 7: `search/minimality_work/round4/verify-twoten/` (`ref_checks.py`, `ref_nt_model.py`,
+  `ref_tail.py`, `ref_fk.py`), `verify-rank1/` (`verify_rank1.py`, `verify_rowcol_general.py`, `verify_char.py`,
+  `verify_synth.py`), `verify-aligned/` (`v_gen3path.py`, `v_synth.py`, `v_s18.py`, `v_s3.py`, `v_boundary.py`,
+  `v_al3u3.py`, `v_neariso.py`) and `verify-dim19/` (`ref_blocks.py`, `ref_deg1.py`, `ref_deg1E_exact.py`, `ref_hall.py`,
+  `ref_global.py`, `ref_global_synth.py`), each with its `VERDICTS.md`
 
 Notation as in [01-basic-bounds](01-basic-bounds.md): events g_x, state ψ, probabilities c_x = |⟨ψ|g_x⟩|², rephased so
 that s_x = ⟨g_x|ψ⟩ = √c_x; S_k = span of context k, Π_k its projector, P = ψψ†, F = Π_1 + Π_2 + Π_3,
@@ -318,7 +331,8 @@ The nine-block regime is not empty for ten-event contexts in general: in the cer
 context meets both other contexts only in ψ, with nine blocks (σ = 0.12 and 0.17). Two routes are known not to close
 it. Perturbation in σ alone fails: the nine-block family with σ = 0 still has nine free angles κ_j and is far from the
 trine normal form, and the error terms of the edge formula are as large as its main terms. Near-rigidity alone fails
-too: the 10-event context of (10,11,29) has all u_a in [0.064, 0.136], next to an 11-event context.
+too: the 10-event context of (10,11,29) has all u_a in [0.064, 0.136], next to an 11-event context. Section 7 splits
+the nine-block regime by the rank of Ω, the number of common trine planes and σ, and closes some of the pieces.
 
 ## 6. Vertex splits, exact pairs and one-line tails; dimension 20
 
@@ -652,7 +666,566 @@ remaining kind: nine blocks in every pair, and the new direction e spans J and l
 both (A_1, C) and (A_2, C). `verify_T.py` (part 3) checks the (T3) computations on 300 random complex tails of each kind
 (errors ≤ 3·10⁻¹⁵). No test realization has these partitions in dimension 20.
 
-## 7. Which pairs extend
+## 7. Sub-cases of the nine-block regime
+
+By Corollary 3.62, in the four open partitions every pair (A, Y) with |A| = 10 has S_A ∩ S_Y = Cψ, exactly nine
+blocks and no A-sector. This section splits that regime by the rank r of Ω = 4EΠ_AE (Lemma 3.59), by the number of
+common trine planes and by σ_AY, and closes some of the pieces:
+* a 10-event context of (10,10,10), (10,10,11) or (10,10,12) never has eight common trine planes (Theorem 3.76);
+* the sector vectors of (10,10,11) are correlated with the (A, B) blocks (Theorem 3.77);
+* rank one forces the seven-plane normal form of Proposition 3.78;
+* an aligned pair (σ_AY = 0) obeys a strict positivity (Theorem 3.80) and is excluded near the isoclinic configuration
+  (Theorem 3.81);
+* a 10-event context has at most one event with a single neighbour in another context (Proposition 3.83).
+
+As in Section 5 all events have positive probability. A is a context with 10 events unless said otherwise, Y and Z
+are the other two, X′ = S_X ⊖ ψ (also its projector), W = ψ^⊥ and u_x = 1 − 9c_x = 4‖Eg_x‖² (Lemma 1.1). N_X(w),
+f_X(w) and twins are as in Section 6, D_X is the graph of step 5 of Lemma 3.68 (a ~ a′ iff N_X(a) ∩ N_X(a′) = ∅), and
+for a subset N of a context, m(N) = Σ_{x∈N} c_x. The proofs come from `search/minimality_work/round3/twoten/` and
+`search/minimality_work/round4/rank1/`, `aligned/`, `dim19/`. The referee reports are
+`search/minimality_work/round4/verify-*/VERDICTS.md`, which also list the corrections applied below.
+
+**Lemma 3.73 (sectors and the block form of Lemma 1.1).** Let X ≠ Y be contexts of any sizes, Z the third, and
+Q_Y^X = S_Y ∩ S_X^⊥ the Y-sector of the pair (X, Y).
+(a) For q ∈ Q_Y^X, Eq = Π_Zq − q/2. Hence ⟨Eq′|Eq⟩ = ⟨q′|q⟩/4 for q, q′ ∈ Q_Y^X, and ⟨q|Eg_z⟩ = ⟨q|g_z⟩/2 for z ∈ Z.
+(b) ‖P_Qg_z‖² = 4‖P_QEg_z‖² ≤ u_z for every z ∈ Z, where Q = Q_Y^X.
+(c) Let V = Q_Y^X + Q_Y^Z ⊆ S_Y, and let (a_i, b_i) be the principal pairs of (Q_Y^X, Q_Y^Z) with cosine
+    c_i = ⟨a_i|b_i⟩ ∈ (0, 1) (unit vectors a_i ∈ Q_Y^X, b_i ∈ Q_Y^Z, phases chosen, the planes span(a_i, b_i) pairwise
+    orthogonal). Put t_i = c_i Re⟨a_i|Π_ZΠ_X|b_i⟩/(1 − c_i²), which is Re(⟨b|a⟩⟨a|Π_ZΠ_X|b⟩)/(1 − |⟨a|b⟩|²) for
+    (a, b) = (a_i, b_i) in any phases. Then 4 tr(P_VE²) = dim V − 8Σ_i t_i ≤ |Y| − 9, and t_i ≤ 1/8 for every i.
+(d) Let (k_j, p_j, m_j) be the blocks of the pair (Y, Z) (p_j, m_j the unit eigenvectors of Y′ + Z′ for 1 ± k_j), and
+    for x ∈ X put w_x = g_x − s_xψ. Then
+    u_x = Σ_j ((2k_j + 1)²|⟨p_j|g_x⟩|² + (2k_j − 1)²|⟨m_j|g_x⟩|²) + ‖P_sec w_x‖² + 9‖P_cap w_x‖² + ‖P_0 w_x‖²,
+    with P_sec, P_cap, P_0 the projectors onto the two sectors of (Y, Z), onto Y′ ∩ Z′ and onto W ⊖ (Y′ + Z′). So u_x is
+    at least the block sum, and in a realization of dimension 19 it equals the block sum for every event.
+
+*Proof.* (a) Pq = 0, Π_Xq = 0 and Π_Yq = q, so Eq = q + Π_Zq − 3q/2. Then
+⟨Eq′|Eq⟩ = ⟨q′|Π_Z|q⟩ − ⟨q′|Π_Z|q⟩/2 − ⟨q′|Π_Z|q⟩/2 + ⟨q′|q⟩/4 = ⟨q′|q⟩/4, and ⟨q|Eg_z⟩ = ⟨Eq|g_z⟩ = ⟨q|g_z⟩/2.
+(b) For an orthonormal basis (q_i) of Q, (a) gives ‖P_Qg_z‖² = Σ_i|⟨q_i|g_z⟩|² = 4Σ_i|⟨q_i|Eg_z⟩|² ≤ 4‖Eg_z‖² = u_z.
+(c) By (a) for the pairs (X, Y) and (Z, Y), Ea = Π_Za − a/2 and Eb = Π_Xb − b/2 for a ∈ Q_Y^X, b ∈ Q_Y^Z. For a
+principal pair (a, b) with cosine c, Π_Zb = 0 and Π_Xa = 0, so ⟨Ea|Eb⟩ = ⟨a|Π_ZΠ_X|b⟩ + c/4. With
+G = [[1, c], [c, 1]] the Gram matrix of (a, b) and M the Gram matrix of (Ea, Eb) (diagonal 1/4 by (a)),
+tr(P_{span(a,b)}E²) = tr(G⁻¹M) = (1/2 − 2c Re⟨a|Π_ZΠ_X|b⟩ − c²/2)/(1 − c²), i.e. 4 tr = 2 − 8t. Vectors of
+Q_Y^X ∩ Q_Y^Z (Ev = −v/2) and vectors of one subspace orthogonal to the other contribute 1 each by (a), and the trace
+adds over the orthogonal decomposition of V. This gives 4 tr(P_VE²) = dim V − 8Σt_i. As P_V ≤ Π_Y and E² ≥ 0,
+4 tr(P_VE²) ≤ 4 tr(Π_YE²) = Σ_{y∈Y} u_y = |Y| − 9. Finally the compression of 4E² to span(a_i, b_i) is positive
+semidefinite with ⟨a_i|4E²|a_i⟩ = 1, so its trace 2 − 8t_i is at least 1.
+(d) For g_x ∈ S_X, Eg_x = (Π_Y + Π_Z − 1/2)g_x − (3/2)s_xψ, and (Π_Y + Π_Z − 1/2)ψ = (3/2)ψ, so
+Eg_x = (Π_Y + Π_Z − 1/2)w_x = (Y′ + Z′ − 1/2)w_x. On W, Y′ + Z′ is 1 ± k_j on p_j, m_j, 1 on the sectors, 2 on the cap
+and 0 on W ⊖ (Y′ + Z′); as p_j, m_j ⊥ ψ, ⟨p_j|w_x⟩ = ⟨p_j|g_x⟩. This gives the formula. In dimension 19 the partition
+is (10,10,10) (Theorem 1.6 and Corollary 1.5, as in step 1 of Proposition 3.67), Y′ ∩ Z′ = 0 (Corollary 3.56(3)) and
+dim Y′ + dim Z′ = 18 = dim W, so there is no cap and no joint complement; Corollary 3.62, applied with Y and with Z as
+the 10-event context, excludes both sectors. ∎
+
+Summed over a 10-event context X, (d) reads 4 tr(X′E²) = 1. Checks: `search/minimality_work/round3/twoten/sector_check.py`
+and `zbound_check.py`, and the referee's `search/minimality_work/round4/verify-twoten/ref_checks.py` (sector) on 21 test
+realizations: (a) to 4·10⁻¹⁵, (c) to 1.3·10⁻¹³ (in (10,11,29) with Y the 29-event context, dim V = 28,
+4 tr(P_VE²) = 20 = |Y| − 9 and max t_i = 0.1207); (b) is an equality in H33 and its blow-ups and splits, with slack
+0.025–0.08 on the certified examples. (d): `search/minimality_work/round4/dim19/check_blocks.py` and the referee's
+`search/minimality_work/round4/verify-dim19/ref_blocks.py` (7.2·10⁻¹⁵).
+
+A **common trine plane** is a plane T that reduces Π_A, Π_Y and Π_Z, on which the three act as the projectors onto
+three lines at 60° to each other (as in Lemma 3.69(c)).
+
+**Lemma 3.74 (common trine planes).**
+(a) Every common trine plane T is orthogonal to ψ, and F = 3/2, E = 0 on T. Conversely, if u ∈ S_A and v ∈ S_Y are
+    unit vectors orthogonal to ψ with Π_Yu = v/2 and Π_Av = u/2, and w = u − v lies in S_Z with S_Z ⊖ Cw ⊥ span(u, v),
+    then span(u, v) is a common trine plane; in particular Eu = Ev = Ew = 0.
+(b) Let |A| = 10, r the rank of E on S_A (the rank of Ω), U = ker E ∩ A′ (dimension 9 − r) and L = A′ ⊖ U. For
+    u ∈ U put p_u = (Π_Y − Π_Z)u. Then (Π_Y + Π_Z)u = u/2, (Π_Y + Π_Z)p_u = (3/2)p_u, ⟨p_u′|p_u⟩ = (3/4)⟨u′|u⟩,
+    p_u ⊥ U, p_u ⊥ ψ, and
+    Π_Yu = u/4 + p_u/2,  Π_Zu = u/4 − p_u/2,  Π_Yp_u = (3/8)u + (3/4)p_u,  Π_Zp_u = −(3/8)u + (3/4)p_u;
+    in particular ⟨u′|Π_Y|u⟩ = ⟨u′|Π_Z|u⟩ = ⟨u′|u⟩/4 for u, u′ ∈ U.
+(c) Let U_0 = {u ∈ U : Π_Ap_u = 0} and n_t = dim U_0. Then 9 − 2r ≤ n_t ≤ 9 − r. For an orthonormal basis
+    u_1, …, u_{n_t} of U_0 the planes span(u_k, p_{u_k}) are pairwise orthogonal common trine planes, and every common
+    trine plane meets S_A in a line of U_0. So n_t is the largest number of pairwise orthogonal common trine planes, the
+    **number of common trine planes** of A. Eight of them force r = 1, and r = 1 gives n_t ∈ {7, 8}.
+(d) (Triple identity.) tr(P_LΠ_YΠ_Z) = (1 − r)/8. If r = 1 and L = Cl, then ⟨l|Π_YΠ_Z|l⟩ = 0, i.e. Π_Yl ⊥ Π_Zl, and
+    with ν_X = ‖Π_Xl‖²: ν_Y + ν_Z ≤ 1, with equality iff El = l/2, and ⟨l|El⟩ = ν_Y + ν_Z − 1/2.
+
+*Proof.* (a) P_T commutes with the three projectors, so P_Tψ ∈ S_A ∩ S_Y ∩ T = 0 (on T, Π_A and Π_Y project onto
+different lines). The Bloch vectors n_A, n_Y, n_Z of the three lines satisfy n_i·n_j = 2·(1/4) − 1 = −1/2, so their
+sum has squared length 3 − 3 = 0, and F = Σ_i(1 + n_i·σ)/2 = 3/2 on T. As T ⊥ ψ, E = F − 3/2 = 0 there. Conversely,
+⟨v|u⟩ = ⟨v|Π_Yu⟩ = ⟨v|v⟩/2 = 1/2, so ‖w‖ = 1, ⟨w|u⟩ = 1/2 and ⟨w|v⟩ = −1/2, and Π_Zu = w/2, Π_Zv = −w/2. So span(u, v)
+is invariant under Π_A, Π_Y, Π_Z, which act on it as the projectors onto Cu, Cv, Cw, with overlaps of modulus 1/2.
+(b) Eu = 0 and u ∈ A′ give (Π_Y + Π_Z)u = u/2. The operators S = Π_Y + Π_Z − 1 and D = Π_Y − Π_Z satisfy
+S² + D² = 1 and SD = −DS. Su = −u/2, so Sp_u = SDu = −DSu = p_u/2, and ⟨p_u′|p_u⟩ = ⟨u′|D²|u⟩ = ⟨u′|1 − S²|u⟩
+= (3/4)⟨u′|u⟩. p_u lies in the eigenspace of S for 1/2, U in that for −1/2 and ψ in that for 1, so p_u ⊥ U, ψ. The
+four formulas follow from Π_Y = (1 + S + D)/2, Π_Z = (1 + S − D)/2 and Dp_u = D²u = (3/4)u.
+(c) For u ∈ U, Π_Ap_u is orthogonal to ψ and to U (⟨u′|Π_Ap_u⟩ = ⟨u′|p_u⟩ = 0), so it lies in L, and U_0 is the kernel
+of the linear map u ↦ Π_Ap_u from U (dimension 9 − r) to L (dimension r). For a unit u ∈ U_0 the plane span(u, p_u)
+is invariant under Π_A (Π_Ap_u = 0) and, by (b), under Π_Y and Π_Z; in the orthonormal basis (u, (2/√3)p_u) the three
+are the projectors onto (1, 0), (1/2, √3/2) and (1/2, −√3/2). For orthonormal u_k, u_l ∈ U_0, ⟨u_k|p_{u_l}⟩ = 0 and
+⟨p_{u_k}|p_{u_l}⟩ = 0, so the planes are orthogonal. Conversely, let T be a common trine plane and Cu = T ∩ S_A. By
+(a), u ⊥ ψ and Eu = 0, so u ∈ U; p_u ∈ T (T is invariant) and p_u ⊥ u, so p_u spans the line of T that Π_A kills, and
+u ∈ U_0. Orthogonal common trine planes have orthogonal A-lines, which gives the maximality. With eight of them E
+vanishes on ψ and on eight orthonormal vectors of A′, so r ≤ 1, and r ≥ 1 since tr Ω = 1 (Lemma 3.59).
+(d) Triangle-freeness gives tr(Π_AΠ_YΠ_Z) = Σ_{a,y,z}⟨g_a|g_y⟩⟨g_y|g_z⟩⟨g_z|g_a⟩ = 0. Split Π_A = P + P_U + P_L:
+⟨ψ|Π_YΠ_Z|ψ⟩ = 1, and by (b) ⟨u|Π_YΠ_Z|u⟩ = ⟨Π_Yu|Π_Zu⟩ = 1/16 − (1/4)(3/4) = −1/8 for a unit u ∈ U. So
+0 = 1 − (9 − r)/8 + tr(P_LΠ_YΠ_Z). For r = 1 this is ⟨Π_Yl|Π_Zl⟩ = 0. The orthogonal vectors Π_Yl, Π_Zl satisfy
+⟨Π_Xl|l⟩ = ν_X, so Bessel's inequality gives ν_Y + ν_Z ≤ 1, with equality iff l = Π_Yl + Π_Zl. Since l ⊥ ψ and
+l ∈ S_A, El = (Π_Y + Π_Z)l − l/2, which gives the equality case and ⟨l|El⟩. ∎
+
+Checks: `search/minimality_work/round3/twoten/trine_check.py` and `ref_checks.py` (trine; ‖Eu‖, ‖Ev‖, ‖Ew‖ ≤ 2·10⁻¹⁵);
+(b)–(d) in `search/minimality_work/round4/rank1/check_rank1.py` on all 10-event contexts of the 22 test realizations of
+`round3/verify-d20/rlz.py` (errors ≤ 10⁻¹⁴) and in the referee's `search/minimality_work/round4/verify-rank1/verify_rank1.py`
+(≤ 7.7·10⁻¹⁵).
+
+**Proposition 3.75 (rank-one calculus).** Let |A| = 10 and r = 1, L = Cl, U = A′ ⊖ Cl and h = El. For X ∈ {Y, Z} let
+X^c be the other context and put ν_X = ‖Π_Xl‖², κ_X = P_U(Π_X − Π_{X^c})l, v_1 = Π_Xl, w_X = 2Π_XΠ_{X^c}l, v_2 = 2Π_Xh
+and φ_x = ⟨v_2|g_x⟩ for x ∈ X. Then Eg = ⟨l|g⟩h for g ∈ S_A, ‖h‖ = 1/2, and λ_a = ⟨l|g_a⟩ satisfies |λ_a|² = u_a and
+Σ_a s_aλ_a = 0 (this is (T1) of Lemma 3.68). Moreover:
+(a) P_UΠ_Xl = κ_X/2, κ_{X^c} = −κ_X, and Π_AΠ_XΠ_A = P + P_U/4 + ν_X ll† + (κ_Xl† + lκ_X†)/2. Also v_2 = v_1 + w_X with
+    w_X ⊥ v_1, ‖v_2‖² = ν_X + ‖w_X‖², and Π_Av_2 = ν_Xl + κ_X.
+(b) (Edges.) ⟨g_a|g_x⟩ = 3s_as_x + λ̄_aφ_x for every edge a ~ x with x ∈ X.
+(c) (Rows.) 3c_a(1 − 3f_X(a)) = |λ_a|²(ν_X − Σ_{x∈N_X(a)}|φ_x|²) + λ̄_a⟨κ_X|g_a⟩ for a ∈ A.
+(d) (Columns.) 3c_x(1 − 3f_A(x)) = φ̄_x⟨v_1|g_x⟩ − |φ_x|²Σ_{a∈N_A(x)}|λ_a|² for x ∈ X.
+(e) (Reality.) λ̄_a⟨κ_X|g_a⟩ and ⟨w_X|g_x⟩⟨g_x|v_1⟩ are real.
+(f) (Gram.) If a ≠ a′ have no common X-neighbour, then
+    (3/4)s_as_a′ + (ν_X − 1/4)λ̄_aλ_a′ + (⟨g_a|κ_X⟩λ_a′ + λ̄_a⟨κ_X|g_a′⟩)/2 = 0.
+(g) (Eight or seven planes.) The following are equivalent: n_t = 8; κ_Y = 0; κ_Z = 0; l is an eigenvector of
+    Π_AΠ_YΠ_A; 1/2 is a principal cosine of (A′, Y′) of multiplicity at least 8. Then the multiplicity is 9 if
+    ν_Y = 1/4 and 8 otherwise, and (T2) of Lemma 3.68 holds for X = Y and X = Z with ν = ν_X. If n_t = 7, then
+    U = U_0 ⊕ Cm for a unit vector m, κ_Y = k_Ym with k_Y = ⟨p_m|l⟩ ≠ 0, and the principal cosines of (A′, Y′) are 1/2
+    (seven times) and κ_8, κ_9, where κ_8², κ_9² are the eigenvalues of [[ν_Y, k̄_Y/2], [k_Y/2, 1/4]]; neither is 1/2.
+
+*Proof.* E vanishes on ψ and on U, so Eg = ⟨l|g⟩El for g ∈ S_A, and step 1 of the proof of Lemma 3.68 (which uses only
+(T1) and Lemma 1.1) gives ‖h‖ = 1/2 and |λ_a|² = u_a; Σ_a s_aλ_a = ⟨l|ψ⟩ = 0.
+(a) For u ∈ U, (Π_Y + Π_Z)u = u/2 (Lemma 3.74(b)), so ⟨u|(Π_Y + Π_Z)l⟩ = ⟨u|l⟩/2 = 0. Hence P_UΠ_Yl = −P_UΠ_Zl,
+which gives the first two claims. In S_A = Cψ ⊕ U ⊕ Cl, Π_AΠ_XΠ_A is 1 on ψ (decoupled, as Π_Xψ = ψ), P_U/4 on U
+(Lemma 3.74(b)) and ν_X on l, and P_UΠ_Xl = κ_X/2 couples U and l. Next h = (Π_Y + Π_Z)l − l/2, so
+v_2 = Π_Xl + 2Π_XΠ_{X^c}l = v_1 + w_X, and ⟨v_1|w_X⟩ = 2⟨l|Π_XΠ_{X^c}|l⟩ = 0 by Lemma 3.74(d). Finally
+Π_Av_1 = Π_AΠ_XΠ_Al = ν_Xl + κ_X/2. For Π_Aw_X: ⟨ψ|w_X⟩ = 2⟨ψ|l⟩ = 0, ⟨l|w_X⟩ = 0 by Lemma 3.74(d), and for u ∈ U
+Lemma 3.74(b) gives Π_{X^c}Π_Xu = −u/8 ± p_u/4 (+ for X = Y), so ⟨u|w_X⟩ = 2⟨Π_{X^c}Π_Xu|l⟩ = ±⟨p_u|l⟩/2
+= ±⟨u|(Π_Y − Π_Z)l⟩/2 = ⟨u|κ_X⟩/2. So Π_Aw_X = κ_X/2 and Π_Av_2 = ν_Xl + κ_X.
+(b) Step 1 of Lemma 3.54 gives ⟨g_a|g_x⟩ = 3s_as_x + 2⟨Eg_a|g_x⟩, and 2⟨Eg_a|g_x⟩ = 2λ̄_a⟨h|Π_Xg_x⟩ = λ̄_aφ_x.
+(c) As in step 3 of Lemma 3.68, with N = N_X(a) and Σ_1 = Σ_{x∈N}s_xφ_x, expanding in the basis of X gives
+s_a = 3s_af_X(a) + λ̄_aΣ_1 and ⟨v_2|g_a⟩ = 3s_aΣ_1 + λ_aΣ_{x∈N}|φ_x|², while ⟨v_2|g_a⟩ = ⟨Π_Av_2|g_a⟩
+= ν_Xλ_a + ⟨κ_X|g_a⟩ by (a). Multiply the first identity by 3s_a and insert the second.
+(d) With N = N_A(x) and Σ_2 = Σ_{a∈N}s_aλ_a, expanding in the basis of A gives s_x = 3s_xf_A(x) + φ̄_xΣ_2 and
+⟨v_1|g_x⟩ = ⟨l|g_x⟩ = 3s_xΣ_2 + φ_xΣ_{a∈N}|λ_a|². Multiply the first identity by 3s_x and insert the second.
+(e) In (c) and (d) everything else is real, so λ̄_a⟨κ_X|g_a⟩ and φ̄_x⟨v_1|g_x⟩ = |⟨v_1|g_x⟩|² + ⟨g_x|w_X⟩⟨v_1|g_x⟩ are
+real.
+(f) ⟨g_a|Π_X|g_a′⟩ = Σ_x⟨g_a|g_x⟩⟨g_x|g_a′⟩ = 0. By (a) it equals s_as_a′ + ⟨g_a|P_U|g_a′⟩/4 + ν_Xλ̄_aλ_a′
++ (⟨g_a|κ_X⟩λ_a′ + λ̄_a⟨κ_X|g_a′⟩)/2, and ⟨g_a|P_U|g_a′⟩ = −s_as_a′ − λ̄_aλ_a′ since P_U = Π_A − P − ll†.
+(g) For u ∈ U, Π_Ap_u ∈ L (Lemma 3.74(c)), so Π_Ap_u = ⟨l|p_u⟩l, and ⟨p_u|l⟩ = ⟨u|(Π_Y − Π_Z)l⟩ = ⟨u|κ_Y⟩. So
+U_0 = U ∩ κ_Y^⊥: n_t = 8 iff κ_Y = 0 iff κ_Z = 0; otherwise n_t = 7, U ⊖ U_0 = Cm and κ_Y = ⟨p_m|l⟩m with
+⟨p_m|l⟩ ≠ 0. By (a), Π_AΠ_YΠ_Al = ν_Yl + κ_Y/2 with κ_Y ⊥ l, so l is an eigenvector iff κ_Y = 0. The squared principal
+cosines of (A′, Y′) are the eigenvalues of the compression M of Π_Y to A′, and by (a)
+M − 1/4 = (ν_Y − 1/4)ll† + (κ_Yl† + lκ_Y†)/2 on A′. For κ_Y = 0 this has rank at most one and vanishes iff
+ν_Y = 1/4. For κ_Y ≠ 0 its matrix in the basis (l, κ_Y/‖κ_Y‖) is [[ν_Y − 1/4, ‖κ_Y‖/2], [‖κ_Y‖/2, 0]], of negative
+determinant, so 1/4 has multiplicity 7; in the basis (l, m) the non-trivial block of M is [[ν_Y, k̄_Y/2], [k_Y/2, 1/4]],
+and det(block − 1/4) = −|k_Y|²/4 ≠ 0. For κ_X = 0, (a) is (T2), as P_U = Π_A − P − ll†. ∎
+
+Positivity is not used in (a)–(f). Checks: `search/minimality_work/round4/rank1/check_rank1.py` (only κ = 0 occurs in
+the test set) and the referee's `verify_rank1.py`, `verify_rowcol_general.py` (a form of (c) for any rank) and
+`verify_char.py` ((g) on subspace configurations with ν_Y = 1/4 and with seven planes), all in
+`search/minimality_work/round4/verify-rank1/`, errors ≤ 7.7·10⁻¹⁵.
+
+**Theorem 3.76 (eight common trine planes).**
+(a) In a realization of (10,10,10), (10,10,11) or (10,10,12), in any dimension, no 10-event context has eight common
+    trine planes. So a 10-event context of these partitions with r = 1 has exactly seven.
+(b) Let A be a 10-event context of a realization of an open partition whose events span C^d, with eight common trine
+    planes T_1, …, T_8 (so r = 1 and L = Cl), and R = (Cψ ⊕ T_1 ⊕ … ⊕ T_8)^⊥. Then the partition is (10,11,11), A is
+    its 10-event context, and for its 11-event contexts Y, Z:
+    (1) Π_YΠ_Zl ≠ 0 ≠ Π_ZΠ_Yl, 0 < ν_Y, ν_Z < 1 and ν_Y + ν_Z ≤ 1;
+    (2) R = Cl + Y_R + Z_R with Y_R = R ∩ S_Y = span(Π_Yl, Π_YΠ_Zl) and Z_R = R ∩ S_Z = span(Π_Zl, Π_ZΠ_Yl), both
+        orthogonal bases, and Π_Yl ⊥ Π_Zl;
+    (3) d = 17 + dim R ∈ {20, 21, 22}, and the unit vectors ŷ_1, ŷ_2, ẑ_1, ẑ_2 along the vectors of (2), suitably
+        rephased, satisfy ⟨ŷ_1|l⟩ = √ν_Y, ⟨ẑ_1|l⟩ = √ν_Z, ⟨ŷ_2|l⟩ = ⟨ẑ_2|l⟩ = 0, ⟨ŷ_1|ẑ_1⟩ = 0, τ_Y = ⟨ŷ_2|ẑ_1⟩ > 0
+        and τ_Z = ⟨ẑ_2|ŷ_1⟩ > 0;
+    (4) the R-component a_yŷ_1 + b_yŷ_2 of every Y-event has b_yā_y real, and likewise for Z.
+    In dimension 20 this is exactly the sub-case (i-gen) of Theorem 3.70.
+(c) Let |A| = 10, X another context of any size, and assume (T2) of Lemma 3.68 for a unit vector l ∈ A′ and a real ν.
+    If D_X is connected, then ν = 1. In particular, in (b) both D_Y and D_Z are disconnected.
+
+*Proof.* (c) This is step 6 of the proof of Lemma 3.68, which uses only (T2), positivity, Σ_a|λ_a|² = 1 and
+Σ_a s_aλ_a = ⟨l|ψ⟩ = 0 for λ_a = ⟨l|g_a⟩, and that every event of A lies on a D_X-edge, which holds when D_X is
+connected. In (b), (T2) holds with ν = ν_X < 1 (Proposition 3.75(g)), so D_X is disconnected.
+(a), (b) Let A have eight common trine planes. By Lemma 3.74(c) and Proposition 3.75(g), r = 1, n_t = 8 and
+κ_Y = κ_Z = 0, so (T1) and (T2) of Lemma 3.68 hold for (A, X), X ∈ {Y, Z}, with h = El and ν = ν_X, and (T3) reads
+Π_X(2h − l) = v_2 − v_1 = w_X = 0. R reduces all three projectors, S_A ∩ R = Cl (the vectors p_{u_k} are orthogonal
+to S_A), X_R = R ∩ S_X has dimension |X| − 9, and Π_Xl, Π_XΠ_{X^c}l ∈ X_R. ν_X > 0: otherwise l ⊥ S_X spans an
+A-sector of (A, X), against Corollary 3.62. If |X| = 10, X_R = Cb is a line with ⟨b|l⟩ ≠ 0, and Lemma 3.74(d) gives
+0 = ⟨l|Π_XΠ_{X^c}|l⟩ = ⟨l|b⟩⟨b|Π_{X^c}l⟩, so w_X = 2b⟨b|Π_{X^c}l⟩ = 0. Then (T1)–(T3) hold, and Lemma 3.68
+(|X| ≤ 11) gives l ∈ S_A ∩ S_X, against S_A ∩ S_X = Cψ (Corollary 3.56(3) in (10,10,10) and (10,10,11),
+Corollary 3.66(d) or the last sentence of Corollary 3.62 for the two 10-event contexts of (10,10,12)). In
+(10,10,10), (10,10,11) and (10,10,12) A has a 10-event partner X, which proves (a); so the partition is (10,11,11)
+with A its 10-event context. If w_X = 0 for X = Y or Z, Lemma 3.68 (|X| = 11) again gives l ∈ S_A ∩ S_X, against
+Corollary 3.56(4). So w_Y ≠ 0 ≠ w_Z; ν_X < 1 as l ∉ S_X, and ν_Y + ν_Z ≤ 1 by Lemma 3.74(d). This is (1).
+(2) Π_Yl and Π_YΠ_Zl are non-zero vectors of the plane Y_R, orthogonal since ⟨Π_Yl|Π_YΠ_Zl⟩ = ⟨l|Π_YΠ_Z|l⟩ = 0;
+likewise for Z, and Π_Yl ⊥ Π_Zl is Lemma 3.74(d). As the events span C^d and R reduces each Π_X,
+R = P_R(S_A + S_Y + S_Z) = Cl + Y_R + Z_R. (3) d = 1 + 16 + dim R, and 3 ≤ dim R ≤ 5 since l ∉ Y_R (else
+l ∈ S_A ∩ S_Y). Take ŷ_1 = Π_Yl/√ν_Y, ẑ_1 = Π_Zl/√ν_Z and ŷ_2, ẑ_2 along Π_YΠ_Zl, Π_ZΠ_Yl. Then ⟨ŷ_1|l⟩ = √ν_Y,
+⟨ŷ_2|l⟩ ∝ ⟨l|Π_ZΠ_Y|l⟩ = 0 and ⟨ŷ_1|ẑ_1⟩ ∝ ⟨Π_Yl|Π_Zl⟩ = 0, and likewise for Z. So
+Π_YΠ_Zl = √ν_Z Π_Yẑ_1 = √ν_Z τ_Y ŷ_2, which is non-zero; the phases of ŷ_2 and ẑ_2 are free, which makes τ_Y, τ_Z > 0.
+(4) is Proposition 3.75(e) with v_1 = √ν_Y ŷ_1 and w_Y = 2√ν_Z τ_Y ŷ_2. In dimension 20, dim R = 3 and Y_R ≠ Z_R
+(else Π_YΠ_Zl = Π_Yl and ν_Y = ⟨l|Π_YΠ_Z|l⟩ = 0), so Y_R ∩ Z_R = Cq; in the coordinates of Lemma 3.69(d),
+B_TC_Tl = x_1e_1 + g z e_2 and C_TB_Tl = x_1e_1 + g x_2 c with |x_1|² = −g x̄_2 z (proof of Theorem 3.70), so (1) holds
+iff x_1 ≠ 0. ∎
+
+A direct proof of (a) that avoids Proposition 3.75 is in `search/minimality_work/round3/twoten/NOTES.md`. Checks:
+`search/minimality_work/round3/twoten/trine_check.py`; the referee's `search/minimality_work/round4/verify-twoten/ref_nt_model.py`
+(200 random models with eight common trine planes, d = 20, …, 26, the operator identities of the proof to 9.7·10⁻¹⁵) and
+`ref_tail.py` (the one-line-tail identities on every test realization with a one-line E-image, to 10⁻¹⁴); (b) and (c)
+in `search/minimality_work/round4/rank1/check_rank1.py`, `check_gp8.py` and `verify-rank1/verify_rank1.py`. No test
+realization has a D_X-edge in the setting of (c), so `check_gp8.py` is vacuous.
+
+**Theorem 3.77 (sector correlation).** In a realization of (10,10,11) with 10-event contexts A, B and 11-event context
+C, let q_A and q_B be unit vectors spanning the lines S_C ∩ S_A^⊥ and S_C ∩ S_B^⊥, and J = (S_A + S_B)^⊥. Either
+q_A ∥ q_B, which happens iff S_C ∩ J ≠ 0, or
+  t = Re(⟨q_B|q_A⟩⟨q_A|Π_BΠ_A|q_B⟩)/(1 − |⟨q_A|q_B⟩|²)
+satisfies 0 < t ≤ 1/8, and the sum of the eight smallest of the nine numbers (κ_j − 1/2)² over the blocks of (A, B)
+is at most 2t. In particular q_A is never orthogonal to q_B. In (10,10,12), with C the 12-event context and
+V = (S_C ∩ S_A^⊥) + (S_C ∩ S_B^⊥) (dim(S_C ∩ J) = 2 is the analogue of q_A ∥ q_B): if dim(S_C ∩ J) = 1, the same
+holds with t defined by the principal pair of V ⊖ (S_C ∩ J); if S_C ∩ J = 0, the two principal pairs of V have
+t_1 + t_2 ≥ 1/8, and equality forces seven common trine planes.
+
+*Proof.* 1. By Corollary 3.62 the pairs (A, C), (B, C) have nine blocks and no sector on the 10-event side, so P_A
+maps S_C onto S_A and dim(S_C ∩ S_A^⊥) = |C| − 10, and likewise for B; (A, B) has nine blocks, no sectors and no cap.
+(S_C ∩ S_A^⊥) ∩ (S_C ∩ S_B^⊥) = S_C ∩ J, so for |C| = 11, q_A ∥ q_B iff S_C ∩ J ≠ 0.
+2. Let |C| = 11 and q_A ∦ q_B, V = span(q_A, q_B). Lemma 3.73(c) (Y = C, X = A, Z = B) gives 4 tr(P_VE²) = 2 − 8t,
+also when ⟨q_A|q_B⟩ = 0 (then t = 0), and t ≤ 1/8. Σ_{c∈C}u_c = |C| − 9 = 2, so with S_C^0 = S_C ⊖ (Cψ ⊕ V), of
+dimension 8, and Eψ = 0: 4 tr(P_{S_C^0}E²) = 8t. In particular t ≥ 0.
+3. As in the proof of Lemma 3.73(d), Eg = (A′ + B′ − 1/2)g =: Tg for g ∈ S_C ⊖ ψ, so
+tr(P_{S_C^0}E²) = tr(P_{S_C^0}T²). On W, T² is (κ_j − 1/2)² on m_j, (κ_j + 1/2)² on p_j and 1/4 on J, so its eight
+smallest eigenvalues are the eight smallest (κ_j − 1/2)² ≤ 1/4. Ky Fan's minimum principle for the 8-dimensional
+S_C^0 gives Σ_{8 smallest}(κ_j − 1/2)² ≤ tr(P_{S_C^0}T²) = 2t.
+4. Suppose t = 0. Then eight κ_j equal 1/2 and S_C^0 ⊆ ker T = span{m_j : κ_j = 1/2}. If all nine κ_j are 1/2, the
+block basis can be chosen freely (u ↦ u − 2Π_Bu is then an isometry of A′ onto M, and every orthonormal basis (u_j)
+of A′ gives blocks), so in either case S_C^0 = span(m_1, …, m_8) for eight blocks with κ_j = 1/2. For j ≤ 8,
+v_j = u_j − m_j, and every q ∈ V is orthogonal to S_C^0 ∋ m_j and to u_j (if q ⊥ S_A) or to v_j (if q ⊥ S_B); so
+q_A, q_B ⊥ u_j, v_j, hence p_j ⊥ S_C = Cψ ⊕ V ⊕ S_C^0. So T_j = span(p_j, m_j) reduces Π_A, Π_B and Π_C, which act on
+it as the projectors onto u_j, v_j, m_j, at 60° to each other: eight common trine planes, against Theorem 3.76(a). So
+t > 0, and by its formula ⟨q_A|q_B⟩ ≠ 0.
+5. (10,10,12). V has dimension 4 − dim(S_C ∩ J). If dim(S_C ∩ J) = 1, V consists of S_C ∩ J (cosine 1) and one
+principal pair, 4 tr(P_VE²) = 3 − 8t against Σ_C u_c = 3, and S_C^0 has dimension 12 − 1 − 3 = 8: steps 2–4 apply
+verbatim (step 4 uses only V ⊥ S_C^0 and V ⊆ S_A^⊥ + S_B^⊥, spanned by vectors orthogonal to S_A or to S_B). If
+S_C ∩ J = 0, 4 tr(P_VE²) = 4 − 8(t_1 + t_2) ≤ 3, and S_C^0 has dimension 7 with 4 tr(P_{S_C^0}E²) = 8(t_1 + t_2) − 1.
+At equality E = 0 on S_C^0, and step 4 with seven in place of eight gives seven common trine planes. ∎
+
+Checks: `search/minimality_work/round3/twoten/kyfan_check.py` and the referee's `ref_checks.py` (kyfan) on 21 test
+realizations and each choice of the third context: E = T on S_C ⊖ ψ to 8·10⁻¹⁵, and the trace identities and the Ky Fan
+step in all 63 cases. The case q_A ∥ q_B contains every split of a dimension-19 realization (there the new direction
+spans S_C ∩ J).
+
+**Proposition 3.78 (seven common trine planes; splits).** Let |A| = 10, r = 1 and n_t = 7, with U = U_0 ⊕ Cm and
+κ_Y = k_Ym as in Proposition 3.75(g), T_1, …, T_7 the common trine planes over an orthonormal basis of U_0, and
+R = (Cψ ⊕ T_1 ⊕ … ⊕ T_7)^⊥.
+(a) (Near-trine plane.) Put p = (Π_Y − Π_Z)m, p̂ = (2/√3)p and N = span(m, p̂) ⊆ R. Π_Y and Π_Z leave N invariant and
+    act on it as the projectors onto y_N = m/2 + (√3/2)p̂ and z_N = m/2 − (√3/2)p̂ (⟨y_N|z_N⟩ = −1/2), but N does not
+    reduce Π_A: l = αp̂ + l_⊥ with l_⊥ ⊥ N and α = ⟨p̂|l⟩ ≠ 0, made positive by rephasing m. Moreover
+    R ∩ S_Y = Cy_N ⊕ Y_1 and R ∩ S_Z = Cz_N ⊕ Z_1 with Y_1, Z_1 ⊥ N of dimensions |Y| − 9, |Z| − 9, and if the events
+    span C^d, then d = 17 + dim span(l_⊥, Y_1, Z_1).
+(b) ⟨l_⊥|P_{Y_1}P_{Z_1}|l_⊥⟩ = −(3/8)α²; in particular P_{Y_1}l_⊥ ≠ 0 ≠ P_{Z_1}l_⊥.
+(c) ν_X = (3/4)α² + ‖P_{X_1}l_⊥‖² for X ∈ {Y, Z}, κ_Y = (√3/2)αm = −κ_Z, and
+    v_1 = (√3/2)αy_N + P_{Y_1}l_⊥,  w_Y = (√3/2)αy_N + 2P_{Y_1}P_{Z_1}l_⊥   (X = Y),
+    v_1 = −(√3/2)αz_N + P_{Z_1}l_⊥,  w_Z = −(√3/2)αz_N + 2P_{Z_1}P_{Y_1}l_⊥   (X = Z).
+    So w_Y ≠ 0 ≠ w_Z: (T3) of Lemma 3.68 fails for both X = Y and X = Z.
+(d) (A, X) has the seven trine blocks and two blocks in R with κ_8² + κ_9² = ν_X + 1/4 and κ_8κ_9 = ‖P_{X_1}l_⊥‖/2;
+    both cosines lie in (0, 1).
+(e) With ζ_a = (λ_a, μ_a), μ_a = ⟨m|g_a⟩: Σ_a ζ_aζ_a† = I_2, Σ_a s_aζ_a = 0, λ_aμ̄_a is real, and on every D_X-edge
+    ζ_a†H_Xζ_a′ = −(3/4)s_as_a′ with H_Y = [[ν_Y − 1/4, (√3/4)α], [(√3/4)α, 0]] and
+    H_Z = [[ν_Z − 1/4, −(√3/4)α], [−(√3/4)α, 0]]. If D_X is connected, all ζ_a lie in one real plane e^{iθ}R².
+(f) In (10,10,x) with Y = B the other 10-event context and Z = C: Y_1 = Cb′ with β = ⟨b′|l_⊥⟩ > 0 after rephasing,
+    ⟨b′|P_{C_1}l_⊥⟩ = −(3/8)α²/β, Ey_N = (√3/2)αl and Eb′ = βl + (P_{C_1} − 1/2)b′. So E has rank two on S_B and B
+    has exactly the seven common trine planes T_1, …, T_7. Moreover α² ≤ 1/3 and ν_B ≤ β.
+(g) (Splits.) Splitting an event of Y or Z (Lemma 3.63), or blowing up a Y–Z edge (Proposition 3.67), leaves E on S_A,
+    U, U_0 and n_t unchanged. So a 10-event context with r = 1 and seven planes in a realization of dimension 19 would
+    give such contexts in (10,10,11), (10,10,12) and (10,11,11), in dimensions 20, 21 and 20. In dimension 19,
+    Y_1 = Cb′, Z_1 = Cc′ and span(l_⊥, b′, c′) is two-dimensional.
+
+*Proof.* (a) m, l ∈ R (they are orthogonal to ψ, to U_0 and to the vectors p_{u_k}, which are orthogonal to S_A), and R
+reduces Π_Y, Π_Z, so p ∈ R. Lemma 3.74(b) for u = m gives Π_Ym = m/4 + (√3/4)p̂ and Π_Yp̂ = (√3/4)m + (3/4)p̂, the
+projector onto y_N, and the same for Z with p̂ replaced by −p̂. ⟨p|l⟩ = ⟨m|(Π_Y − Π_Z)l⟩ = ⟨m|κ_Y⟩ = k_Y ≠ 0
+(Proposition 3.75(g)), so α = (2/√3)k_Y ≠ 0. Since N is invariant under Π_Y, so is R ⊖ N, and
+R ∩ S_Y = Cy_N ⊕ Y_1 with Y_1 = R ∩ S_Y ⊖ y_N ⊥ N; dim(R ∩ S_Y) = |Y| − 8 because S_Y = Cψ ⊕ (seven Y-lines) ⊕
+(R ∩ S_Y). S_A ∩ R = span(l, m), so R = P_R(S_A + S_Y + S_Z) = N ⊕ span(l_⊥, Y_1, Z_1) when the events span C^d, and
+d = 1 + 14 + 2 + dim span(l_⊥, Y_1, Z_1).
+(b) Π_Yl = (√3/2)αy_N + P_{Y_1}l_⊥ and Π_Zl = −(√3/2)αz_N + P_{Z_1}l_⊥, since ⟨y_N|p̂⟩ = √3/2, ⟨z_N|p̂⟩ = −√3/2 and
+l_⊥ ⊥ N. Lemma 3.74(d) gives 0 = ⟨Π_Yl|Π_Zl⟩ = −(3/4)α²⟨y_N|z_N⟩ + ⟨l_⊥|P_{Y_1}P_{Z_1}|l_⊥⟩ (Y_1, Z_1 ⊥ N).
+(c) ν_X = ‖Π_Xl‖² from (b); v_1 = Π_Xl; Π_Yz_N = −y_N/2 and Π_Zy_N = −z_N/2 give w_Y = 2Π_YΠ_Zl and w_Z = 2Π_ZΠ_Yl as
+stated (on R ⊖ N, Π_Y = P_{Y_1} and Π_Z = P_{Z_1}); κ_Y = ⟨m|(Π_Y − Π_Z)l⟩m = ⟨p|l⟩m = (√3/2)αm. The components
+±(√3/2)α ≠ 0 of w_Y, w_Z along y_N, z_N are orthogonal to the rest.
+(d) Outside the seven trine planes, A′ ∩ R = span(l, m), and by Proposition 3.75(g) the compression of Π_Y to it is
+[[ν_Y, k_Y/2], [k_Y/2, 1/4]] with k_Y = (√3/2)α: trace ν_Y + 1/4 and determinant (ν_Y − (3/4)α²)/4 = ‖P_{Y_1}l_⊥‖²/4 > 0
+by (b) and (c). A cosine 1 would give a vector λl + μm ∈ R ∩ S_Y = Cy_N ⊕ Y_1; then λ ≠ 0 and l_⊥ ∈ Y_1, and (b) would
+give ⟨l_⊥|P_{Z_1}|l_⊥⟩ < 0. The same holds for Z.
+(e) (λ_a, μ_a) are the coordinates of g_a along the orthonormal l, m ∈ S_A, which gives the frame identities (ψ ⊥ l, m).
+Proposition 3.75(e) with κ_Y = (√3/2)αm makes λ̄_aμ_a real, and Proposition 3.75(f) with κ_X = ±(√3/2)αm is the Gram
+identity. So ζ_a = e^{iθ_a}ξ_a with ξ_a real, and on a D_X-edge e^{i(θ_a′ − θ_a)}ξ_a^T H_X ξ_a′ = −(3/4)s_as_a′ ≠ 0
+forces e^{i(θ_a′ − θ_a)} = ±1; along a connected D_X the phase is constant up to sign.
+(f) dim Y_1 = 1, and β ≠ 0 by (b). (b) reads ⟨l_⊥|b′⟩⟨b′|P_{C_1}l_⊥⟩ = −(3/8)α². On R, Π_A is the projector onto
+span(l, m), so Π_Ay_N = (√3/2)αl + m/2 and Π_Ab′ = βl; with Π_Cy_N = −z_N/2, Π_Cb′ = P_{C_1}b′ and y_N + z_N = m this
+gives Ey_N = (√3/2)αl and Eb′ = βl + (P_{C_1} − 1/2)b′. As (P_{C_1} − 1/2)b′ ≠ 0 is orthogonal to N and l is not, E
+has rank two on S_B (it vanishes on ψ and on the seven B-lines of the planes). Lemma 3.74(c) for B gives
+5 ≤ n_t(B) ≤ 7, and T_1, …, T_7 are common trine planes, so n_t(B) = 7. The pair (B, C) has the seven trine blocks,
+the block (y_N, −z_N) with cosine 1/2, m_BC = m and p_BC = p̂, and one more block of cosine κ_9 = ‖P_{C_1}b′‖. In
+Theorem 3.53(a) for (B, C) (third context A) the term of the N-block is (1/2)(3/2)⟨p̂|Π_A|p̂⟩ = (3/4)α², so
+(3/4)α² ≤ σ_BC = κ_9(1 − κ_9) ≤ 1/4. Finally v_2 = v_1 + w_B = √3αy_N + ((β² − (3/4)α²)/β)b′ has
+‖v_2‖² = (ν_B/β)², with ν_B = (3/4)α² + β², and ‖v_2‖ = 2‖Π_Bh‖ ≤ 1.
+(g) A split adds a direction e orthogonal to the old space to S_Y or S_Z, and a blow-up adds it to both (Lemma 3.63,
+Proposition 3.67), so E becomes E + ee† or E + 2ee† with e ⊥ S_A; E on S_A, U, the vectors p_u and Π_Ap_u do not change.
+Corollary 3.64 and Proposition 3.67 give the partitions and dimensions. In dimension 19 the partition is (10,10,10)
+(Theorem 1.6 and Corollary 1.5), so dim Y_1 = dim Z_1 = 1, and (a) gives dim span(l_⊥, b′, c′) = 2. ∎
+
+The referee found and corrected the signs of the Z-formulas in (c). Checks: `search/minimality_work/round4/rank1/synth7.py`
+and the referee's `verify-rank1/verify_synth.py` on 60 synthetic configurations (Cψ ⊕ seven trines ⊕ N ⊕ a tail
+solving (b); not realizations), errors ≤ 3.2·10⁻¹⁵. No known realization has seven planes, so (e) has no event-level
+test.
+
+The next three statements concern an **aligned** pair: A a 10-event context of a realization of an open partition and
+Y another context with σ_AY = 0, Z the third. Write (u_j, v_j, κ_j), j = 1, …, 9, for the blocks of (A, Y)
+(Corollary 3.62), λ_j = √((1 − κ_j)/2), q_j = κ_j(1 − κ_j)/2 (so Σ_j q_j = 1 by σ_AY = 0, and q_j ≤ 1/8),
+q_− = min_j q_j > 0, q_+ = max_j q_j, κ_− = min_j κ_j and κ_+ = max_j κ_j. On S_A, with matrices in the basis (g_a),
+put C = Σ_jκ_ju_ju_j†, K = P − C, C̃ = Σ_j((1 − κ_j)/(2κ_j))u_ju_j† and Q = Σ_jq_ju_ju_j† = (C − C²)/2 (in these three
+statements C is an operator; the contexts are A, Y, Z), and let I be the identity of S_A.
+
+**Proposition 3.79 (aligned pairs: calculus).**
+(a) Π_Zm_j = m_j and Π_Zp_j = 0. With T_j = span(u_j, v_j) and R = (Cψ ⊕ T_1 ⊕ … ⊕ T_9)^⊥: S_A = Cψ ⊕ span(u_j),
+    S_Y = Cψ ⊕ span(v_j) ⊕ Y_s and S_Z = Cψ ⊕ span(m_j) ⊕ Z_s with Y_s (the Y-sector) and Z_s in R. Each T_j and R
+    reduce the three projectors; on T_j they project onto u_j, v_j, m_j, with ⟨u_j|m_j⟩ = λ_j and ⟨v_j|m_j⟩ = −λ_j, and
+    Π_A = 0 on R.
+(b) Write g_a = s_aψ + Σ_ja_ju_j, g_y = s_yψ + Σ_jb_jv_j + r_y and g_z = s_zψ + Σ_jc_jm_j + r_z (r_y ∈ Y_s, r_z ∈ Z_s).
+    For every event x of A, Y or Z, with block coefficients x_j,
+    (L)  c_x = Σ_j q_j|x_j|².
+(c) Π_AΠ_ZΠ_A = P + Σ_jλ_j²u_ju_j† = (I + K)/2, Π_AΠ_YΠ_A = P + C² = K², and
+    Γ := Π_AΠ_YΠ_ZΠ_A = Π_AΠ_ZΠ_YΠ_A = P − Q = (I + K)/2 + K²/2 − I/2; by (L), Q_aa = c_a.
+(d) For x ∈ Y ∪ Z let η_x = Π_Ag_x, N = N_A(x), V_N = span{g_a : a ∈ N} and s_N = Σ_{a∈N}s_ag_a. Then N ≠ A, η_x ∈ V_N,
+    the compressions C_N, C̃_N of C, C̃ to V_N are positive definite, and
+    η_z = s_zC_N⁻¹s_N with s_N†C_N⁻¹s_N = 1 (z ∈ Z),   η_y = s_yC̃_N⁻¹s_N with s_N†C̃_N⁻¹s_N = 1 (y ∈ Y).
+(e) (Compact forms.) Let G_AY = (⟨g_a|g_y⟩), Φ = (⟨g_a|(2Π_Z − 1)|g_y⟩) (10 × |Y|), B_Y the 0/1 adjacency matrix of A
+    and Y, and ∘ the entrywise product. Then ΦΦ† = I, Φs_Y = s_A and G_AY = KΦ = −(B_Y∘Φ). For G = G_AZ,
+    GG† = (I + K)/2, and, given this, G = 2B_Z∘(GG†G) holds iff ⟨g_a|Π_Y|g_z⟩ = 0 on every A–Z edge, which
+    triangle-freeness implies.
+(f) (Splits.) Splitting an event of Y or of Z (Lemma 3.63) keeps the pair aligned. So every aligned configuration of an
+    open partition splits into one with (|Y|, |Z|) ∈ {(10, 12), (12, 10), (11, 11)}. Split realizations have twins in Y
+    or Z, so an exclusion of these three cases may assume A twin-free but not Y or Z.
+
+*Proof.* (a) With σ_AY = 0 every term of Theorem 3.53(a) vanishes, so Π_Zm_j = m_j and Π_Zp_j = 0. There are no
+A-sector and no cap (Corollary 3.62), and the Y-sector is orthogonal to A′ and to the v_j, hence lies in R. S_Z
+contains ψ and the m_j and is orthogonal to the p_j, so S_Z ∩ T_j = Cm_j and Z_s = S_Z ⊖ (Cψ ⊕ span(m_j)) ⊆ R. The
+overlaps follow from m_j = (u_j − v_j)/√(2(1 − κ_j)).
+(b) On T_j, F = u_ju_j† + v_jv_j† + m_jm_j† = (1 + κ_j)p_jp_j† + (2 − κ_j)m_jm_j†, so E = (κ_j − 1/2)(p_jp_j† − m_jm_j†)
+and E² = (κ_j − 1/2)² there. On R, E = P_{Y_s} + P_{Z_s} − 3/2, so ‖Er‖² = ‖(P_{Z_s} − 1/2)r‖² = ‖r‖²/4 for r ∈ Y_s, and
+likewise for Z_s. Hence u_x = Σ_j(2κ_j − 1)²|x_j|² + ‖r_x‖², while 1 − c_x = Σ_j|x_j|² + ‖r_x‖². Subtracting,
+−8c_x = −4Σ_jκ_j(1 − κ_j)|x_j|².
+(c) On T_j, u_j ↦ λ_jm_j under Π_Z and u_j ↦ κ_jv_j under Π_Y, and Π_Am_j = λ_ju_j, Π_Av_j = κ_ju_j, Π_Ym_j = −λ_jv_j,
+Π_Zv_j = −λ_jm_j. So Π_AΠ_ZΠ_A u_j = λ_j²u_j, Π_AΠ_YΠ_A u_j = κ_j²u_j, and both Π_AΠ_YΠ_ZΠ_A and Π_AΠ_ZΠ_YΠ_A map u_j to
+−κ_jλ_j²u_j = −q_ju_j. Check the identities on ψ and on u_j (λ_j² + κ_j²/2 − 1/2 = −q_j). Q_aa = Σ_jq_j|a_j|² = c_a.
+(d) η_x = Σ_a⟨g_a|g_x⟩g_a ∈ V_N. By (c)'s block maps, θ_z := Π_AΠ_Yg_z = s_zψ − Σ_jκ_jλ_jc_ju_j = Kη_z and
+θ_y := Π_AΠ_Zg_y = s_yψ − Σ_jλ_j²b_ju_j = (P − C̃)η_y. Triangle-freeness gives ⟨g_a|θ_z⟩ = Σ_y⟨g_a|g_y⟩⟨g_y|g_z⟩ = 0 for
+a ∈ N_A(z), so P_{V_N}Kη_z = 0, i.e. P_{V_N}Cη_z = P_{V_N}Pη_z = s_zs_N, and likewise P_{V_N}C̃η_y = s_ys_N. If N = A,
+then θ_x ⊥ S_A, and K, P − C̃ are invertible on S_A (eigenvalues 1, −κ_j and 1, −(1 − κ_j)/(2κ_j)), so η_x = 0, against
+⟨ψ|η_x⟩ = s_x > 0. For N ≠ A, ψ ∉ V_N (all s_a > 0), and C, C̃ are positive on S_A ⊖ ψ with kernel Cψ, so C_N, C̃_N are
+positive definite. This gives η_x, and ⟨s_N|η_x⟩ = ⟨ψ|η_x⟩ = s_x gives the normalisation.
+(e) R_Z = 2Π_Z − 1 maps ψ to ψ and u_j to 2λ_jm_j − u_j = −v_j, so R_Z maps S_A isometrically into S_Y and
+ΦΦ† = (⟨R_Zg_a|R_Zg_b⟩) = I; Φs_Y = (⟨g_a|R_Zψ⟩) = s_A. R_Z maps v_j to −u_j and Y_s into R, so
+Π_AR_Zg_y = s_yψ − Σ_jb_ju_j and KΠ_AR_Zg_y = s_yψ + Σ_jκ_jb_ju_j = η_y; so (KΦ)_{ay} = ⟨g_a|η_y⟩ = ⟨g_a|g_y⟩.
+Φ = 2(⟨g_a|Π_Z|g_y⟩) − G_AY, and ⟨g_a|Π_Z|g_y⟩ = 0 on A–Y edges (triangle-freeness), so Φ = −G_AY on edges and
+G_AY = 0 off edges. For G = G_AZ: GG† = Π_AΠ_ZΠ_A = (I + K)/2 by (c), and the column of G at z is η_z, so by (d)
+KG = (⟨g_a|θ_z⟩) = (⟨g_a|Π_Y|g_z⟩). Then 2GG†G = G + KG, and since G vanishes off edges,
+2B_Z∘(GG†G) = G + B_Z∘(KG); so the cubic identity holds iff KG vanishes on edges.
+(f) By Lemma 3.63 a split leaves S_A unchanged and adds to S_Y (or S_Z) a direction e orthogonal to the old space. The
+blocks of (A, Y) and σ_AY do not change (e joins the Y-sector, or does not enter (A, Y)), and Π_Zm_j = m_j,
+Π_Zp_j = 0 persist since e ⊥ m_j, p_j. The open partitions with a 10-event context A have
+(|Y|, |Z|) ∈ {(10, 10), (10, 11), (11, 10), (10, 12), (12, 10), (11, 11)}. ∎
+
+**Theorem 3.80 (aligned pairs: positivity).** For events a, b of a context A of any realization, with Y, Z the other
+contexts, put Γ_ab = ⟨g_a|Π_YΠ_Z|g_b⟩.
+(a) (3-paths, any realization.) Γ_ab = Σ_{z∈N_Z(b)∖N_Z(a)}⟨g_a|Π_Y|g_z⟩⟨g_z|g_b⟩ = Σ_{y∈N_Y(a)∖N_Y(b)}⟨g_a|g_y⟩⟨g_y|Π_Z|g_b⟩.
+    So Γ_aa = 0, and Γ_ab = 0 if N_Z(b) ⊆ N_Z(a) or N_Y(a) ⊆ N_Y(b).
+In the rest, (A, Y) is aligned as above.
+(b) (Positivity.) For a ≠ b in A, q_−(c_a + c_b) ≤ 2s_as_b Re Γ_ab ≤ q_+(c_a + c_b); in particular Re Γ_ab ≥ q_− > 0.
+(c) The ten sets N_Z(a), a ∈ A, are distinct and none contains another, and the same holds for the ten sets N_Y(a);
+    every pair of events of A has a common neighbour in Y or in Z; and every ordered pair (a, b), a ≠ b, is joined by
+    paths a ~ y ~ z ~ b and a ~ z′ ~ y′ ~ b.
+(d) If N_A(z) ⊆ N_A(z′) for z, z′ ∈ Z, then N_A(z) = N_A(z′) and η_z′ = (s_z′/s_z)η_z; the same holds in Y. The
+    vectors (s_z, c_1, …, c_9), z ∈ Z, form a Parseval frame of C^10. So the Z-events have at least ten distinct
+    A-neighbourhoods, Σ_N(k_N − 1) ≤ |Z| − 10 where k_N is the number of Z-events with A-neighbourhood N, and k
+    Z-events with one A-neighbourhood force dim Z_s ≥ k − 1. The same holds for Y with (s_y, b_1, …, b_9) and Y_s.
+(e) For z ≠ z′ in Z with N_A(z) ≠ N_A(z′), N_Y(z′) ⊄ N_Y(z); for y ≠ y′ in Y with N_A(y) ≠ N_A(y′),
+    N_Z(y) ⊄ N_Z(y′). If |Y| = 10, every pair of Y-events has a common neighbour in Z or in A.
+(f) (Degrees.) |N_A(y)|, |N_A(z)|, |N_Y(a)|, |N_Z(a)|, |N_Y(z)| and |N_Z(y)| are all at least 2.
+
+*Proof.* (a) ⟨g_z|g_b⟩ = 0 unless z ∈ N_Z(b), and ⟨g_a|Π_Y|g_z⟩ = Σ_y⟨g_a|g_y⟩⟨g_y|g_z⟩ = 0 if a ~ z (otherwise a
+triangle a, y, z). The second expansion is symmetric.
+(b) Γ is the matrix of P − Q (Proposition 3.79(c)). For a ≠ b, w = s_bg_a − s_ag_b is orthogonal to ψ with
+‖w‖² = c_a + c_b, and ⟨w|Q|w⟩ = c_bQ_aa + c_aQ_bb − 2s_as_bRe Q_ab = 2c_ac_b − 2s_as_bRe Q_ab = 2s_as_bRe Γ_ab. Now use
+q_−(I − P) ≤ Q ≤ q_+(I − P) and c_a + c_b ≥ 2s_as_b.
+(c) By (a) and (b), N_Z(b) ⊄ N_Z(a) and N_Y(a) ⊄ N_Y(b) for all a ≠ b; use both orders. By Proposition 3.79(c),
+Γ = M_Z + M_Y/2 − I/2 with M_X = Π_AΠ_XΠ_A, whose off-diagonal entries vanish for pairs without a common X-neighbour;
+so Γ_ab ≠ 0 gives a common neighbour. A non-zero term of (a) is a path a ~ y ~ z ~ b, and Γ is also the matrix of
+Π_AΠ_ZΠ_YΠ_A, which gives the paths a ~ z′ ~ y′ ~ b.
+(d) By Proposition 3.79(d), η_z/s_z is the unique minimiser of ⟨w|C|w⟩ on {w ∈ V_N : ⟨ψ|w⟩ = 1} (C_N is positive
+definite), with minimum 1/(s_N†C_N⁻¹s_N) = 1. If N ⊆ N′ = N_A(z′), the minimum over V_N′ is also 1 and is attained at
+η_z/s_z, so η_z/s_z = η_z′/s_z′, and N′ = {a : ⟨g_a|η_z′⟩ ≠ 0} = N. For Y use C̃. The vectors (s_z, c_j) are the
+coordinates of g_z in the orthonormal basis (ψ, m_1, …, m_9) of S_Z ⊖ Z_s, so they form a Parseval frame. In the basis
+(ψ, u_j) they are M_Z^{−1/2}η_z, so events with one A-neighbourhood have parallel frame vectors; the frame spans C^10,
+so there are at least ten neighbourhoods. If g_{z_i} = t_iζ + r_i (i = 1, …, k) with one unit coordinate vector ζ and
+r_i ∈ Z_s, orthonormality gives Gram(r_i) = I − tt†, of rank at least k − 1.
+(e) The matrices Γ^Y = (⟨g_y|Π_ZΠ_A|g_y′⟩) and Γ^Z = (⟨g_z|Π_AΠ_Y|g_z′⟩) are those of P − Σ_jq_jv_jv_j† on S_Y and of
+P − Σ_jq_jm_jm_j† on S_Z (on T_j, v_j ↦ κ_ju_j ↦ κ_jλ_jm_j ↦ −q_jv_j and m_j ↦ −λ_jv_j ↦ −λ_jκ_ju_j ↦ −q_jm_j; both
+vanish on R), with diagonals c_y, c_z by (L). For y ≠ y′ with N_A(y) ≠ N_A(y′), w = s_y′g_y − s_yg_y′ has a non-zero
+component in ⊕_jT_j (otherwise η_y/s_y = η_y′/s_y′ and the neighbourhoods coincide), so as in (b) Re Γ^Y_yy′ > 0, and
+likewise for Z. As in (a), Γ^Y_yy′ = Σ_{z∈N_Z(y)∖N_Z(y′)}⟨g_y|g_z⟩⟨g_z|Π_A|g_y′⟩ and
+Γ^Z_zz′ = Σ_{y∈N_Y(z′)∖N_Y(z)}⟨g_z|Π_A|g_y⟩⟨g_y|g_z′⟩, which gives the non-containments. If |Y| = 10, Y_s = 0 and
+Γ^Y = Π_YΠ_ZΠ_Y + Π_YΠ_AΠ_Y/2 − 1/2 on S_Y (on v_j: λ_j² + κ_j²/2 − 1/2 = −q_j), and (c)'s argument applies.
+(f) Let x′ be an event of X ∈ {A, Y, Z} and x an event of another of the three contexts with N_X(x) = {x′} (the six
+cases). Then Π_Xg_x = ⟨g_x′|g_x⟩g_x′,
+and applying ⟨ψ| gives ⟨g_x′|g_x⟩ = s_x/s_x′, so g_x′ = (s_x′/s_x)Π_Xg_x. By the block maps in (c), Π_X sends the
+T_j-component of g_x to μ_j times the X-line of T_j with μ_j ∈ {±κ_j, ±λ_j}, and sector parts to R. So
+x′_j = (s_x′/s_x)μ_jx_j, and (L) for x′ and for x gives Σ_jκ_j(1 − κ_j)μ_j²|x_j|² = 2c_x = Σ_jκ_j(1 − κ_j)|x_j|². As
+μ_j² < 1, every x_j = 0, so c_x = 0 by (L): a contradiction. ∎
+
+Checks: `search/minimality_work/round4/aligned/check1.py` ((a) on 22 test realizations in all six orders, 7·10⁻¹⁶;
+Proposition 3.79(c) on synthetic aligned subspace configurations, 3·10⁻¹⁶) and `check2.py` (the boundary realizations
+with κ_9 = 0, where Γ = P − Q and the identity of (b) hold; in the certified (10,11,29), which is not aligned, Γ ≠ P − Q
+by 10⁻²); the referee's `v_gen3path.py`, `v_synth.py`, `v_s18.py`, `v_s3.py`, `v_boundary.py` in
+`search/minimality_work/round4/verify-aligned/`. No aligned realization with nine blocks is known.
+
+**Theorem 3.81 (aligned pairs near the isoclinic configuration; computer-assisted).** Let (A, Y) be aligned as above.
+(a) κ_−/(1 + κ_−) ≤ f_A(z) ≤ κ_+/(1 + κ_+) for z ∈ Z, (1 − κ_+)/(1 + κ_+) ≤ f_A(y) ≤ (1 − κ_−)/(1 + κ_−) for y ∈ Y,
+    and q_−/(1 + q_−) ≤ c_a ≤ q_+/(1 + q_+) for a ∈ A.
+(b) If a ≠ b have no common Y-neighbour, (C²)_ab = −s_as_b; if they have no common Z-neighbour, C_ab = s_as_b. Hence
+    Σ_{Y-uncovered pairs} c_ac_b ≤ B_Y := min_{t<1} Σ_j(κ_j² − t)²/(2(1 − t)²) and
+    Σ_{Z-uncovered pairs} c_ac_b ≤ B_Z := min_{t>−1} Σ_j(κ_j − t)²/(2(1 + t)²).
+(c) Put c_− = q_−/(1 + q_−), F_Y = (1 − κ_−)/(1 + κ_−) and F_Z = κ_+/(1 + κ_+). If for some integer n ≥ 2
+    F_Y < (n + 1)c_−, k_n := 45 − |Y|n(n − 1)/2 > 0 and k_nc_−² > B_Y, there is no aligned configuration; likewise with
+    F_Z, |Z| and B_Z.
+(d) There is no aligned configuration with all κ_j ∈ [2/3 − 0.079, 2/3 + 0.079], nor with all
+    κ_j ∈ [1/3 − 0.118, 1/3 + 0.118].
+(e) (Isoclinic case.) If all κ_j are equal, then κ_j = 2/3, c_a = 1/10 for a ∈ A, every y ∈ Y has two A-neighbours
+    with ⟨g_a|g_y⟩ = 5s_as_y, every z ∈ Z has four with ⟨g_a|g_z⟩ = (5/2)s_as_z, and |Y| ≥ 45. So an open partition has
+    no isoclinic aligned pair; for |Z| = 10 integrality alone excludes it.
+
+*Proof.* (a) κ_−(I − P) ≤ C ≤ κ_+(I − P) on S_A, and the compression of I − P to V_N is I_N − s_Ns_N†, invertible as
+f = ‖s_N‖² = f_A(z) < 1 (Proposition 3.79(d)). Inverting, (I_N − s_Ns_N†)⁻¹/κ_+ ≤ C_N⁻¹ ≤ (I_N − s_Ns_N†)⁻¹/κ_−, and
+s_N†(I_N − s_Ns_N†)⁻¹s_N = f/(1 − f). So s_N†C_N⁻¹s_N = 1 gives κ_− ≤ f/(1 − f) ≤ κ_+. For y ∈ Y the eigenvalues of C̃
+on S_A ⊖ ψ lie between (1 − κ_+)/(2κ_+) and (1 − κ_−)/(2κ_−), and x ↦ x/(1 + x) maps (1 − κ)/(2κ) to
+(1 − κ)/(1 + κ). For a ∈ A, (L) gives c_a = Σ_jq_j|a_j|² with Σ_j|a_j|² = 1 − c_a.
+(b) (Π_AΠ_YΠ_A)_ab = s_as_b + (C²)_ab and (Π_AΠ_ZΠ_A)_ab = (s_as_b − C_ab)/2 for a ≠ b (Proposition 3.79(c)), and they
+vanish without a common Y-, resp. Z-neighbour. For t < 1 the matrix of C² − t(I − P) has the entry −(1 − t)s_as_b at
+each Y-uncovered pair, and its squared Frobenius norm is Σ_j(κ_j² − t)²; so 2(1 − t)²Σ_{Y-unc}c_ac_b ≤ Σ_j(κ_j² − t)².
+Likewise C − t(I − P) has the entry (1 + t)s_as_b at Z-uncovered pairs and norm² Σ_j(κ_j − t)².
+(c) By (a), c_a ≥ c_− for all a ∈ A and f_A(y) ≤ F_Y < (n + 1)c_−, so |N_A(y)| ≤ n and y covers at most n(n − 1)/2 of
+the 45 pairs of A. So at least k_n pairs are Y-uncovered and Σ_{Y-unc}c_ac_b ≥ k_nc_−² > B_Y, against (b). The same
+for Z.
+(d) In an open partition |Y|, |Z| ≤ 12. On the first box (half-width d = 0.079), q_j ≥ q(2/3 + d) with
+q(κ) = κ(1 − κ)/2, F_Y ≤ (1/3 + d)/(5/3 − d), and t = 4/9 gives B_Y ≤ 9d²(4/3 + d)²·81/50; then
+F_Y ≤ 0.259710 < 3c_− = 0.259833 and 33c_−² = 0.24755 > 0.18151 ≥ B_Y, so (c) applies with n = 2. On the second box
+(d = 0.118), q_j ≥ q(1/3 − d), F_Z ≤ (1/3 + d)/(4/3 + d), and t = 1/3 gives B_Z ≤ 9d²·9/32; then
+F_Z ≤ 0.3109784 < 4c_− = 0.3116047 and 9c_−² = 0.05462 > 0.03525 ≥ B_Z, so (c) applies with n = 3. These
+inequalities are checked in exact rational arithmetic; the largest half-widths that work are about 0.07909 and
+0.11843.
+(e) Σ_j(κ_j − 1/2)² = 1/4 (Corollary 3.62 with σ_AY = 0) with equal κ_j gives κ = 1/2 ± 1/6, and q_j = 1/9, so (L)
+gives c_a = (1 − c_a)/9, i.e. c_a = 1/10. Now C = κ(I − P), so C_N⁻¹s_N = s_N/(κ(1 − f)), and s_N†C_N⁻¹s_N = 1
+gives f_A(z) = κ/(1 + κ) and η_z = s_z(1 + κ)s_N/κ. For κ = 1/3 this is f_A(z) = 1/4, i.e. 5/2 neighbours of
+probability 1/10: impossible. So κ = 2/3, f_A(z) = 2/5 (four neighbours) and η_z = (5/2)s_zs_N; with C̃ = (I − P)/4
+the same computation gives f_A(y) = 1/5 (two neighbours) and η_y = 5s_ys_N; and ⟨g_a|g_x⟩ = ⟨g_a|η_x⟩.
+Π_AΠ_YΠ_A = P + C² = (5/9)P + (4/9)I has off-diagonal entries 1/18 ≠ 0, so every pair of A has a common Y-neighbour,
+and each y covers one pair: |Y| ≥ 45. If |Z| = 10, the frame vectors of Theorem 3.80(d) form an orthonormal basis;
+they are M_Z^{−1/2}η_z with M_Z = Π_AΠ_ZΠ_A = P + (I − P)/6, so for z ≠ z′ with neighbourhoods N, N′,
+0 = 6⟨s_N|s_N′⟩ − 5(2/5)², i.e. |N ∩ N′|/10 = ⟨s_N|s_N′⟩ = 2/15: not an integer number of events. ∎
+
+(d) is a stability version of (e). Checks: `search/minimality_work/round4/aligned/neariso.py`, the referee's
+`v_neariso.py` (exact rationals, also for the rounded Z-box [0.215, 0.451]) and `v_al3u3.py` ((a) and (b) on synthetic
+configurations), in `search/minimality_work/round4/verify-aligned/`; the isoclinic case is entry 4 of
+`search/minimality_work/round3/frame/NOTES.md`.
+
+**Proposition 3.82 (connectivity and Hall conditions).**
+(a) In any realization (probability 0 allowed), the support graph between two contexts X and Y has at most
+    dim(S_X ∩ S_Y) connected components that carry positive probability, and an isolated vertex has probability 0. So
+    in a realization of an open partition with all probabilities positive, every pair support involving a 10-event
+    context is connected, in any dimension.
+(b) In a realization of (10,10,x) with 10-event contexts A, B and third context C: the A–B support has a perfect
+    matching; |N_A(S)| ≥ |S| − (|C| − 10) for every S ⊆ C; |N_A(c)| + |N_B(c)| ≤ 10 for c ∈ C; and
+    |N_B(a)| + |N_C(a)| ≤ |C| for a ∈ A.
+(c) Let X, Y be contexts with |X| = |Y| = 10, Z the third, with invertible overlap matrix Y_XY = (⟨g_x|g_y⟩) and
+    S_X ∩ S_Y = Cψ (this holds for every pair of a realization of dimension 19). Let R ⊆ X and S = N_Y(R) with
+    |R| = |S| = r, 1 ≤ r ≤ 9. Then Y_XY[R, S] and Y_XY[X ∖ R, Y ∖ S] are invertible, m(R) < m(S), and every z ∈ Z has
+    |N_X(z) ∩ R| + |N_Y(z) ∩ S| ≤ r and |N_X(z) ∖ R| + |N_Y(z) ∖ S| ≤ 10 − r. In any pair and any dimension,
+    m(R) ≤ m(N_Y(R)) for every R ⊆ X.
+
+*Proof.* (a) For a component (X_i, Y_i) put v_i = Σ_{x∈X_i}s_xg_x and w_i = Σ_{y∈Y_i}s_yg_y. For y ∈ Y_i,
+⟨g_y|v_i⟩ = ⟨g_y|Π_Xψ⟩ = s_y (the other events of X are orthogonal to g_y), and ⟨g_y|v_i⟩ = 0 for y ∉ Y_i; so
+Π_Yv_i = w_i, and likewise Π_Xw_i = v_i. So v_i = Π_XΠ_Yv_i, hence v_i ∈ S_X ∩ S_Y and v_i = w_i (the argument of
+Theorem 3.16). The v_i are pairwise orthogonal, and v_i ≠ 0 iff the component carries positive probability. An
+isolated x gives v = s_xg_x and w = 0, so s_x = 0. With all probabilities positive and |X| = 10 in an open
+partition, S_X ∩ S_Y = Cψ (Corollary 3.62), so there is one component.
+(b) For S ⊆ X, P_Sψ = Σ_y s_yP_Sg_y = P_SP_{N_Y(S)}ψ, so m(S) ≤ m(N_Y(S)) (this is also the last claim of (c)). In
+(10,10,x) no event is rigid (Corollary 3.2), so m(N) < |N|/9 for N ≠ ∅, and m(S) = 1 − m(X ∖ S) > (|S| − |X| + 9)/9
+for S ⊊ X. For S ⊊ A this gives |N_B(S)| > |S| − 1, and Hall's theorem gives the matching; for S ⊊ C it gives
+|N_A(S)| > |S| − |C| + 9; S = X is trivial (m(N_Y(X)) = 1 forces N_Y(X) = Y). For c ∈ C the block N_A(c) × N_B(c) of
+the A–B support is empty (triangle-freeness), and a 10 × 10 support with a perfect matching has no empty r × s block
+with r + s > 10 (Frobenius–König). For a ∈ A, B is matched into C by the same argument (|N_C(S)| ≥ |S| for S ⊆ B), and
+the empty block N_B(a) × N_C(a) of the 10 × |C| B–C support gives |N_B(a)| + |N_C(a)| ≤ |C| (König: an empty r × s
+block with r + s > |C| caps the matching at 10 − r + |C| − s < 10).
+(c) With orthonormal bases (ψ, u_j) of S_X and (ψ, v_j) of S_Y along the principal vectors, Y_XY = Ê diag(1, κ_j) F̂†
+with unitary Ê, F̂ whose first columns are s_X and s_Y; under the hypotheses all nine κ_j lie in (0, 1). Y_XY[R, Y ∖ S]
+= 0 by definition of S, so det Y_XY = det Y_XY[R, S]·det Y_XY[X ∖ R, Y ∖ S], which gives the invertibility. Rows R of
+Y_XY s_Y = s_X give Y_XY[R, S]s_S = s_R, so m(R) ≤ ‖Y_XY[R, S]‖²m(S) ≤ m(S). Equality would make x = s_Y·1_S (s_Y
+restricted to S) satisfy ‖Y_XYx‖ = ‖x‖, so x would be a right singular vector for the singular value 1, which is
+simple (dim(S_X ∩ S_Y) = 1) with singular vector s_Y; but s_Y has positive entries on Y ∖ S ≠ ∅. Here all events of X
+and Y are positive: a 10-event context with an event of probability 0 has nine positive events, which by Theorem 1.2
+forces at least 12 events in the other contexts. For z ∈ Z, Y_XY[N_X(z), N_Y(z)] = 0 (triangle-freeness); its parts in
+the invertible r × r and (10 − r) × (10 − r) blocks are empty p × q blocks, and p linearly independent rows supported
+on n − q columns need p + q ≤ n. In dimension 19 the hypotheses hold for every pair by Theorem 1.6, Corollary 1.5,
+Corollary 3.56(3) and Corollary 3.62. ∎
+
+Checks: (a) `ref_checks.py` (conn) in `search/minimality_work/round4/verify-twoten/`, which also shows that (a) fails
+literally with probability-0 events (degenerate splits in `rlz.py`); (b) `ref_checks.py` (hall) and `ref_fk.py` (the
+Frobenius–König degree bound for every event and pair of contexts of the 21 test realizations, no violation); (c)
+`search/minimality_work/round4/dim19/check_hall19.py` and the referee's `ref_hall.py` (all pairs of the test
+realizations with |R| ≤ 3, and 40 synthetic dimension-19 pairs with planted Hall-tight sets).
+
+**Proposition 3.83 (events with one neighbour in a context).** Let x, y be events of different contexts X, Y with
+N_Y(x) = {y}, and Z the third context.
+(a) ⟨g_y|g_x⟩ = s_x/s_y, and c_x < c_y.
+(b) c_x/(1 − c_x) ≤ c_y(1 − 9c_y)/(1 − 3c_y)² ≤ 1/24; so c_x ≤ 1/25 and u_x ≥ 16/25.
+(c) c_x(1 + 3c_y) ≤ c_y(1 − c_y).
+(d) A context X has at most 25(|X| − 9)/16 events with a single neighbour in some other context: at most one if
+    |X| = 10 and at most three if |X| = 11.
+(e) If |X| = 10, U′ = X′ ∩ w_x^⊥ (w_x = g_x − s_xψ) is an 8-dimensional subspace of span{g_x′ : x′ ∈ X ∖ x}, and
+    tr(P_U′E²) = 2c_x/(1 − c_x) ≤ 1/12.
+(f) In a realization of dimension 19 (contexts A, B, C), let N_B(a) = {b}. Then |N_A(b)| ≥ 2;
+    C^19 = Cg_a ⊕ U_A ⊕ U_B with U_A = span{g_a′ : a′ ≠ a} and U_B = span{g_b′ : b′ ≠ b} (direct, g_a ⊥ U_A + U_B);
+    Y_AB[A ∖ a, B ∖ b] is invertible, and every C-event adjacent to neither a nor b has |N_A(c)| + |N_B(c)| ≤ 9; and
+    Σ_{a′≠a}u_a′ = 9c_a ≤ 9/25.
+
+*Proof.* (a) Π_Yg_x = ⟨g_y|g_x⟩g_y, and ⟨ψ|Π_Yg_x⟩ = s_x gives ⟨g_y|g_x⟩s_y = s_x. So c_x ≤ c_y, and equality would give
+g_x = g_y; then a Z-neighbour of x would be a common neighbour of the adjacent x and y, so x has none and
+s_x = Σ_z⟨g_x|g_z⟩s_z = 0, a contradiction.
+(b) x ~ y, and ⟨g_x|Π_Z|g_y⟩ = 0 (triangle-freeness), so the edge formula gives
+⟨g_x|E|g_y⟩ = ⟨g_x|g_y⟩/2 − (3/2)s_xs_y = (s_x/(2s_y))(1 − 3c_y). As Eψ = 0, ⟨g_x|E|g_y⟩ = ⟨w_x|Eg_y⟩ with
+‖w_x‖² = 1 − c_x and ‖Eg_y‖² = (1 − 9c_y)/4, and Cauchy–Schwarz gives (c_x/c_y)(1 − 3c_y)² ≤ (1 − c_x)(1 − 9c_y). The
+function c(1 − 9c)/(1 − 3c)² has derivative proportional to (1 − 15c)/(1 − 3c)³, so its maximum on [0, 1/9] is 1/24, at
+c = 1/15; and c/(1 − c) ≤ 1/24 means c ≤ 1/25.
+(c) Cauchy–Schwarz the other way, |⟨Ew_x|w_y⟩| ≤ ‖Eg_x‖‖w_y‖, gives c_x(1 − 3c_y)² ≤ c_y(1 − c_y)(1 − 9c_x), and
+(1 − 3c)² + 9c(1 − c) = 1 + 3c.
+(d) Σ_{x∈X}u_x = |X| − 9, u ≥ 0, and each such event has u_x ≥ 16/25 by (b).
+(e) w_x ∈ X′ is non-zero, so dim U′ = 8, and v ∈ U′ has ⟨g_x|v⟩ = s_x⟨ψ|v⟩ + ⟨w_x|v⟩ = 0, so U′ ⊆ S_X ∩ g_x^⊥ =
+span{g_x′ : x′ ≠ x}. This span is U′ ⊕ C(ψ − s_xg_x) orthogonally, and E(ψ − s_xg_x) = −s_xEg_x, so
+tr(P_U′E²) = Σ_{x′≠x}u_x′/4 − c_xu_x/(4(1 − c_x)) = 9c_x/4 − c_x(1 − 9c_x)/(4(1 − c_x)) = 2c_x/(1 − c_x), which is at
+most 1/12 for c_x ≤ 1/25.
+(f) The partition is (10,10,10) and all probabilities are positive (Theorem 1.6, Corollary 1.5). If N_A(b) = {a}, (a)
+for both directions gives c_a < c_b < c_a. g_a ⊥ U_A (orthonormality) and g_a ⊥ U_B (N_B(a) = {b}); U_A ∩ U_B ⊆
+S_A ∩ S_B = Cψ (Corollary 3.56(3)) and ψ ∉ U_A (⟨g_a|ψ⟩ ≠ 0), so dim(U_A + U_B) = 18 = dim g_a^⊥. The third claim is
+Proposition 3.82(c) with R = {a}, S = {b}, and the last is Σ_A u = 1 with u_a = 1 − 9c_a and (b). ∎
+
+In a C-split of a dimension-19 realization (dimension 20) only the direct sum in (f) fails. Checks:
+`search/minimality_work/round4/dim19/check_deg1.py` and the referee's `ref_deg1.py` (the edge identity and both
+Cauchy–Schwarz forms on all 5572 directed edges of the 21 test realizations, to 1.9·10⁻¹⁵; no test realization has a
+positive event with a single neighbour in a context), `ref_deg1E_exact.py` ((e)) and `ref_hall.py` ((f), planted
+degree-one events), in `search/minimality_work/round4/verify-dim19/`.
+
+**Open questions.** Rank one on a 10-event context of an open partition is not excluded: what remains is seven planes
+in all four partitions (smallest instance: dimension 19) and the eight-plane case of (10,11,11) (Theorem 3.76(b)); the
+conjecture that rank one never occurs is open. The aligned case is open outside the boxes of Theorem 3.81, and the
+sector case q_A ∥ q_B of Theorem 3.77 contains every split of a dimension-19 realization. It is also open whether every
+cross degree is at least 2 in dimension 19; Proposition 3.83 gives the quantitative constraints.
+
+## 8. Which pairs extend
 
 **Proposition 3.57 (computer-assisted, exact certificates).** There are three-context GHZ graphs with contexts
 (10,11,29) (50 events), (11,11,16) (38 events) and (11,11,14) (36 events), all events of positive probability.
@@ -693,7 +1266,7 @@ the third context is limited collectively, by mutual orthogonality.
 Theorem 1.2 this reads: a 9-event context forces 12, a 10-event context forces 11. It would give d_min = 20 and leave
 (10,11,11) as the only partition below 33 events.
 
-## 8. Smaller facts and routes that do not close
+## 9. Smaller facts and routes that do not close
 
 **Proposition 3.72 (3-path coupling and the cubic identity).** In any realization, in any dimension, let
 δ_x = 1/9 − c_x.
@@ -759,4 +1332,34 @@ pairs as in (c) occur only in the degenerate realizations with an event of proba
   span{g_y : y ∈ N_B(a) ∪ N_C(a)}, so f_B(a) + f_C(a) ≤ 2/3 when ν_B + ν_C ≥ 1. Proofs:
   `search/minimality_work/round2/d20/NOTES.md` (entry 8) and the referee's re-derivation in
   `search/minimality_work/round3/verify-d20/VERDICTS.md`; `verify_P1M.py` checks them on 20000 random tails and
-  `verify_D8.py` the last identity on the realizations with a one-line E-image.
+  `verify_D8.py` the last identity on the realizations with a one-line E-image. Theorem 3.76(b) identifies (i-gen)
+  with the eight-plane case of (10,11,11) and adds the reality of the tails and, by Theorem 3.76(c), that D_B and D_C
+  are disconnected.
+* **A global identity for three overlap matrices.** For contexts A, B, C with overlap matrices Y_XY = (⟨g_x|g_y⟩) and
+  D = Y_AC − Y_ABY_BC,
+  I − Y_BC†Y_BC = D†(I − Y_ABY_AB†)⁺D + (⟨P_Jg_c|P_Jg_c′⟩)_{c,c′},  J = (S_A + S_B)^⊥,
+  with ⁺ the Moore–Penrose inverse. The left side is the Gram matrix of the (1 − Π_B)g_c; (1 − Π_B)S_A =
+  (S_A + S_B) ⊖ S_B is the range of F = (1 − Π_B)V_A (V_A the matrix with columns g_a), F†F = I − Y_ABY_AB† and
+  F†(1 − Π_B)g_c is the column of D at c. Triangle-freeness splits D: it is Y_AC on A–C edges and −Y_ABY_BC elsewhere.
+  In dimension 19 the last term vanishes in all six orderings; in a C-split it is a rank-one block on the two twins,
+  non-zero only in the orderings with C last. Since F†F ≤ I, the diagonal gives
+  ‖Π_Ag_c‖² + ‖Π_AΠ_Bg_c‖² = ‖D_c‖² ≤ 1 − ‖Π_Bg_c‖². Checks: `search/minimality_work/round4/dim19/check_global.py`,
+  `verify-dim19/ref_global.py` and `ref_global_synth.py` (the identity needs no GHZ structure; to 3·10⁻¹³).
+* **Parseval frames of the third context.** In (10,10,x) with 10-event contexts A, B, put J = (S_A + S_B)^⊥,
+  S = S_A + S_B and Q_C^X = S_C ∩ S_X^⊥. Then Q_C^A ∩ Q_C^B = S_C ∩ J, and J ⊆ S_C iff d = |C| + 9 and Q_C^A = Q_C^B
+  (both are then J; dim J = d − 19 ≥ |C| − 10 = dim Q_C^A by Corollaries 3.56 and 3.62). In that case
+  S_C = (S_C ∩ S) ⊕ J, the f_c = P_Sg_c form a Parseval frame of the 10-dimensional S_C ∩ S with the A- and B-overlaps
+  of the g_c, and Ej = −j/2 on J gives u_c ≥ ‖P_Jg_c‖² = 1 − ‖f_c‖², i.e. c_c ≤ ‖f_c‖²/9; two parallel f_c are twins.
+  The splits of H33 are instances. Check: `ref_checks.py` (parseval) in `search/minimality_work/round4/verify-twoten/`.
+* **Merging and minimal counterexamples.** Join two events of one context in the 3-path graph if a path x–y–z–x′ through
+  the other two contexts connects them. A non-adjacent pair (twins in particular) can be merged by the contraction of
+  Proposition 3.13, and several classes can be contracted at once; conversely splits create twins. So (10,10,10) is
+  realizable iff some (10,10,11) realization has a non-adjacent pair in its 11-event context, and similarly one level up;
+  and if n_min < 33, every realization with n_min events is twin-free and its three 3-path graphs are complete.
+  Check: `ref_checks.py` (merge; every non-adjacent pair of the test realizations contracts to a valid realization).
+* **The per-event slack identities alone do not constrain S_C.** For T = Π_AΠ_B + Π_BΠ_A, any subspace S_C with
+  tr(Π_CT) = 0 has an orthonormal basis with ⟨g_c|T|g_c⟩ = 0 for every c, even ⟨g_c|Π_AΠ_B|g_c⟩ = 0 (Fillmore: a
+  trace-zero matrix is unitarily similar to one with zero diagonal); by Schur–Horn every diagonal majorized by the
+  spectrum occurs. So these identities add nothing to tr(Π_CT) = 0 as far as admissible subspaces go. They do restrict
+  probabilities and overlaps (Theorem 3.53(d)); a contradiction must also use the zero pattern. Check: `ref_checks.py`
+  (nogo).

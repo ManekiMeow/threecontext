@@ -1,0 +1,9 @@
+blow-up point-C (10, 12, 13)                  X=0 (|X|=10) Y=1 (|Y|=12): mult(1/2)=8 nu=0.0000 (T2) err 4.2e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+blow-up point-B (10, 13, 12)                  X=0 (|X|=10) Y=2 (|Y|=12): mult(1/2)=8 nu=0.0000 (T2) err 3.8e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+complex point-C (10,12,13)                    X=0 (|X|=10) Y=1 (|Y|=12): mult(1/2)=8 nu=-0.0000 (T2) err 3.6e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+degen split point, e in C (10,12,13)          X=0 (|X|=10) Y=1 (|Y|=12): mult(1/2)=8 nu=-0.0000 (T2) err 5.0e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+degen split point, e in B (10,13,12)          X=0 (|X|=10) Y=2 (|Y|=12): mult(1/2)=8 nu=-0.0000 (T2) err 4.9e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+point split (10,12,12)                        X=0 (|X|=10) Y=1 (|Y|=12): mult(1/2)=8 nu=-0.0000 (T2) err 5.0e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+point split (10,12,12)                        X=0 (|X|=10) Y=2 (|Y|=12): mult(1/2)=8 nu=0.0000 (T2) err 4.9e-15; D comps 10, D edges 0, max deg X->Y 4, Y->X 4
+point-C + B-line split (10,13,13)             X=0 (|X|=10) Y=1 (|Y|=13): mult(1/2)=8 nu=-0.0000 (T2) err 4.6e-15; D comps 10, D edges 0, max deg X->Y 5, Y->X 4
+instances: 8

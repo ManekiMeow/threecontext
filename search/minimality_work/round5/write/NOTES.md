@@ -33,3 +33,12 @@ update header, README row 13, RESULTS.md rows (2), (4), section 3.10, Files.
   Lemma H), 3.83 = cross degree one (uses 3.82(c)). AL-DEG2 written with one uniform proof (the referee's argument
   for cases (iii)-(vi) applies verbatim to (i)-(ii)). RK1-7 (S8)-(S10) column/u-identities and DEG1 (c)'s link to
   Thm 3.17 left out (consolidation); gamma <= 1 kept with its short proof.
+* 16:30 README row 13 (topics, statements 3.73-3.83); RESULTS.md rows (2) and (4) (one sentence each), section 3.9 pair-level
+  bullet, section 3.10 header and eleven bullets (3.73-3.83) before Proposition 3.57, routes bullet extended (section 9
+  bullets), an 'Open' bullet, Files entry (rounds 1-5, round3/twoten and round4 check folders).
+  Self-check: 11 statements, 11 proofs; no stray draft text; no clash of the numbers 3.73-3.83 elsewhere in RESULTS.md
+  or exclusions/; no other file referred to the old section numbers 7, 8 of exclusions/13.
+  Gaps: none found; every referee fix applied (CONN positivity, RK1-CHAR multiplicity >= 8, RK1-7 Z-signs, AL-FORMS (F2)
+  equivalence, R3-DEG1 unconditional strictness, BLOCK-L1 sector exclusion via Cor 3.62, HALL-H positivity via Thm 1.2,
+  HALL slip S = X). Conjectures only as open questions (RK1-CONJ, CONJ-DEG1-19).
+  Deadline note: the session was paused by the harness between about 13:38 and 16:05; work finished 16:31 UTC.

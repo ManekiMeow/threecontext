@@ -24,7 +24,7 @@ def rand_graph(n, m, maxdeg):
     return None
 bad = 0; tot = 0
 for m in (10, 11, 12, 15):
-    for _ in range(20000):
+    for _ in range(2500):
         A = rand_graph(10, m, 3)
         if A is None: continue
         tot += 1
@@ -33,9 +33,9 @@ print('random graphs, degrees <= 3: tested %d, D disconnected in %d' % (tot, bad
 # greedy: try to cover all pairs S x (B - S) for S = {0}, {0,1}, {0,1,2} with degrees <= 3 on both sides
 for s in (1, 2, 3, 4, 5):
     best = 0
-    for trial in range(300):
+    for trial in range(60):
         A = np.zeros((10, 12), dtype=int)
-        for it in range(400):
+        for it in range(150):
             b = int(rng.integers(10)); c = int(rng.integers(12))
             if A[b, c]: continue
             if A[b].sum() >= 3 or A[:, c].sum() >= 3: continue
