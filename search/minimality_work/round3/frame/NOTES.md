@@ -97,3 +97,41 @@ one <= 11 (covers the four open partitions), or sharp partial results.
   M_Y = K^2 = (5/9)P + (4/9)I has every off-diagonal entry 1/18 > 0, so every one of the 45 pairs of A is the
   neighbourhood of some Y-event: |Y| >= 45.  [This is the frame-method version of Theorem 3.8 (d = 19, isoclinic
   triples), now without the dimension or the size hypotheses.]
+
+* [entry 5] CORRECTION to entry 3: (AL4) is TRIVIAL and holds in every realization: <psi_Y^a|g_a> = <psi|g_a> = s_a
+  because psi is in S_Y and non-neighbours are orthogonal (likewise for Z).  The derivation in entry 3 merely re-proves
+  diag(C - C^2) = 2c (zero diagonal of X).  Entry 4's proof uses (AL4) only in this trivial form, so it stands.
+  Likewise (B5) is the expansion of ||Pi_Y g_a||^2 with the edge formula plus this trivial identity.
+
+* [entry 6] COMMON TRINE PLANES FROM LOW-RANK OMEGA (PROVED; trineplanes.py).  |A| = 10, any Y, Z, any d.
+  Let r = rank Omega (= rank of E on S_A), U = ker E cap A' (dim 9 - r).  Then
+   (i) (Pi_Y + Pi_Z) m = m/2 on U, M_Y = M_Z = I/4 on U, and m -> (2/sqrt3)(Pi_Y - Pi_Z) m is an isometry of U onto
+       a space U' with U' perp psi and U' perp U (U' need not be perpendicular to S_A);
+   (ii) U0 := {m in U : Pi_A (Pi_Y - Pi_Z) m = 0} has dim >= 9 - 2r, and for every ONB (m_k) of U0 the planes
+       span(m_k, (Pi_Y - Pi_Z) m_k) are mutually orthogonal and each reduces Pi_A, Pi_Y and Pi_Z, which are three
+       lines at mutual 60 degrees there ("common trine planes");
+   (iii) conversely every common trine plane meets S_A in a line of ker E; so 9 - 2r <= n_t <= 9 - r.
+  Proof: Em = (Pi_Y + Pi_Z - 1/2) m for m in A'.  (Pi_Y+Pi_Z-1)^2 + (Pi_Y-Pi_Z)^2 = 1 and the two anticommute, so
+  p := (Pi_Y - Pi_Z) m lies in the 3/2-eigenspace, ||p||^2 = (3/4)||m||^2, <m'|Pi_Y|m> = <m'|Pi_Z|m> = <m'|m>/4, and
+  span(m,p) is Pi_Y-, Pi_Z-invariant (Pi_Y m = (m/2 + p)/2, Pi_Y p = (3p/2 + 3m/4)/2, etc.).  <psi|p> = 0 and p perp U,
+  so Pi_A p lies in L = A' - U (dim r): r linear conditions on m.  Orthogonality of the planes from the isometry.
+  Checks: point-C, point-B (r = 1): dim U = 8, dim U0 = 8 (>= 7), (Pi_Y+Pi_Z)m = m/2 to 1e-15, the plane sum commutes
+  with all Pi_k to 9e-16; 10_11_29 (r = 9): vacuous.  [Rank Omega = 1 in the nine-block regime therefore gives >= 7
+  common trine planes + a two-block remainder; with 8 planes it is d20's shape (i) (Lemma T needs the extra (T3)).]
+
+* [entry 7] UNCOVERED-PAIR LEMMAS (PROVED, elementary).
+  (U1) (any realization, any A) If a != b in A have no common neighbour in Y and none in Z, then
+       <g_b|E|g_a> = -(3/2) s_a s_b, hence 9 c_a c_b <= u_a (1 - c_b), i.e. 9 c_a + c_b <= 1 and c_a + 9 c_b <= 1
+       (so c_a + c_b <= 1/5, neither event rigid; c_a = c_b forces c <= 1/10, with equality iff
+       E g_a = -(1/6)(g_b - s_b psi) and E g_b = -(1/6)(g_a - s_a psi)).
+       Proof: <b|F|a> = 0 + sum_y <b|y><y|a> + sum_z <b|z><z|a> = 0; E g_a perp psi; Cauchy-Schwarz.
+  (U2) (aligned family) Z-uncovered <=> K_ab = 0 <=> C_ab = s_a s_b ;  Y-uncovered <=> (K^2)_ab = 0 <=>
+       (C^2)_ab = -s_a s_b.  Writing C = (I-P)/2 + J/2 (J = sum eps_j u_j u_j^*, diag(J^2) = u by Lemma 1.1):
+       a pair uncovered by both has J_ab = 3 s_a s_b and (J^2)_ab = -9 s_a s_b, so 81 c_a c_b <= u_a u_b, i.e.
+       c_a + c_b <= 1/9.
+  (U3) (aligned budget) sum over Z-uncovered pairs of c_a c_b <= min_t sum_j (kappa_j - t)^2 / (2(1+t)^2) <= 1/18
+       (t = 1/2), and over Y-uncovered pairs <= min_t sum_j (kappa_j^2 - t)^2 / (2(1-t)^2).
+       Proof: ||C - t(I-P)||_F^2 = sum_j (kappa_j - t)^2 and the off-diagonal entry at a Z-uncovered pair is
+       (1+t) s_a s_b; same with C^2.  [Budget-type; with |Z| = 10 and c ~ 1/10 the resulting covering count is
+       borderline (needs ~0.39 of pair mass from 10 neighbourhoods of mass ~1/3, each giving <= ~0.04), so it does
+       not close the aligned family by itself.]
