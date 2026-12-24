@@ -290,7 +290,7 @@ constraint is entry 2(c); contradiction with RK2-TAIL3.
   planes (r arbitrary). For a pair (W,X), |W| = 10, let def(W,X) = max over D_X-independent I subset W of c(I) - c(N_D(I)).
   Then (i) def > 2/9 for at least one of (A,B), (A,C), (B,C) (for (A,B): in both directions); so W contains I, D_X-independent,
   with |I| >= |N_D(I)| + 2, |N_D(I)| <= 4, and every a in I shares X-neighbours with at least 5 other events of W;
-  (ii) def(A,B) + def(A,C) + def(B,C) >= 7/15 = 0.4667; (iii) if def(A,B) = 0 then def(A,C), def(B,C) > 0.226.
+  (ii) def(A,B) + def(A,C) + def(B,C) >= 7/15 = 0.4667; (iii) if def(A,B) = 0 then def(A,C), def(B,C) > 0.226. [(ii) improved to 0.52 in entry 14]
   Proof. (3/4)(1 - def) <= tr|Y_X| = D on the tails. (i) not all D >= 7/12, so some (3/4)(1 - def) < 7/12, def > 2/9;
   c(I) - c(N) <= (|I| - |N|)/9 + delta(N) <= (|I| - |N| + 1)/9 gives |I| - |N| > 1; |I| + |N| <= 10. For a in I the events outside
   N_D(I) + a are not D-neighbours: at least 9 - 4 = 5. D_AB is symmetric in (A,B). (ii) 3 - (4/3) 1.90 = 7/15.
@@ -328,19 +328,40 @@ check_dual.py (with check_degplus_def.py): all 114 ordered pairs (W,X) of contex
 base, extra and split test realizations; the bound is non-trivial (> 0) in 80 of them; tr|Y_X| >= (3/4) max sum W holds in all, and is
 an EQUALITY for H33 (9,12,12), W of 12 events, X of 9 events (0.75 = 0.75); LP value = 1 - def to 3.0e-15 (|W| <= 14).
 
-### FINAL REPORT (19:16 UTC)
+### FINAL REPORT (written 19:14 UTC, corrected 19:18-19:19 UTC after entry 14)
 PROVED (full proofs above): RK2-ID (entry 2), RK2-HALF and RK2-RED (entry 3), DUAL/MB (entries 4, 6), RK2-DEG+ (entry 8), RK2-D5 (entry
 10), RK2-POLAR and RK2-56 (entry 12).
-COMPUTER-ASSISTED (branch and bound in <= 5 real parameters, double precision with margin 1e-3 against rounding below 1e-9):
+COMPUTER-ASSISTED (branch and bound in <= 5 real parameters, double precision; the thresholds used in the proofs have margins 1e-3 (TAIL3), 3e-3 and 5e-3
+(TAIL2) against rounding below 1e-9; the TAILSUM bound 1.86 is meant up to that rounding):
 RK2-TAIL3, RK2-TAIL2, RK2-TAILSUM; and, using them, RK2-DEG3, RK2-D5C, RK2-DEF.
 MAIN RESULT. r = 2 with n_t = 7 in (10,10,x), x in {10,11,12}, is NOT excluded, but it forces an event with at least four neighbours in
 another context (RK2-DEG3); more precisely one of the pairs (A,B), (A,C), (B,C) has a weighted Hall deficiency > 2/9 (RK2-DEF).
 The same holds for r = 1 with n_t = 7 (only the seven common trine planes are used).
 OPEN: (1) r = 2, n_t = 7 with a cross-degree >= 4 (this contains the rank-one seven-plane case r_B = 1 and the case ker E cap C_R != 0 of
 RK2-RED); (2) r = 2 with n_t in {5, 6}: only RK2-56 is proved. RK2-DEG+ holds there too, so 'all degrees <= 3' would be excluded by the
-tail inequality 'D_BC >= 7/12 => D_AB + D_AC < 7/6' for tails with near-trine planes; numerically its maximum is 1.0705 (margin 0.096),
-but a direct branch and bound has 8 (n_t = 6) or more parameters and was not done.
-NUMERICAL: sup of D_AB + D_AC + D_BC = 7/4; max-min of the three = 0.5269; the n_t in {5,6} statement above.
+tail statement 'the three trace norms are not all >= 7/12' for tails with near-trine planes; numerically their max-min is 0.5236-0.5269
+(local optimisation, real models), but a direct branch and bound has about 8 (n_t = 6) or more parameters and was not done.
+NUMERICAL: sup of D_AB + D_AC + D_BC = 7/4; max-min of the three = 0.5269 (n_t = 7); the n_t in {5,6} statement above.
 DEAD ENDS: rank-two analogue of (T3) (forces T = 0 against tr T = -1/8); two pairs alone (max-min 0.66662 > 7/12); excluding one pair with
 seven cosines 1/2 from D_X data alone (heuristic); triangle-inequality estimates for the tail lemma (1.15-1.57); signs of rows and columns
 stay indefinite, as in rank one; first-order perturbation from n_t = 7 to n_t in {5,6} (error terms up to 0.7 against a margin of 0.07).
+
+### entry 14 (19:18 UTC) CORRECTIONS (sign type -1; negative control) and sharper TAILSUM
+* The value D_AC + D_BC = 1.0650 of entries 7, 9, 10, 11 (true tails with D_AB >= 7/12) is attained with W_B = -1 (both eigenvalues of
+  P_B P_C P_B - 1/4 negative, D_BC = 0.355): check_opt_tail.py. This sign type is NOT covered by bb_tail.py (nor needed: it has
+  D_BC <= 1/2 < 7/12). So: (a) the inequality 'D_AB >= 7/12 => D_AC + D_BC <= 1.10 (resp. 1.1657)' is proved only when neither sign
+  operator is -1; RK2-TAIL3 as stated ('not all three >= 7/12') is unaffected. (b) My correction in entry 7 was itself misleading:
+  0.9975 is the best value found of the pointwise dual for the reflection-reflection type and does not conflict with 1.0650.
+  (c) The 'negative control' of entry 10 (bb_control.py, target 1.05) was NOT a valid control: 1.05 is above the numerical maximum
+  0.9975 of that type, the run only hit its time limit. Valid control: bb_control2.py, a small box around p* = (0.162, 0.781, pi, pi,
+  0.195) with pointwise dual value 0.96972: for the target 0.9647 the boxes containing p* are never certified (4 open at depth 19),
+  for the target 0.9997 none of the open boxes contains p*. The negative control of bb_two.py (3/4 => 0.54) is valid only as far as the
+  grid value 0.56 of phi_two.py (attained by true tails) shows that 0.54 is false; it is.
+  (d) The same remark applies to opt_56sum.py: its maxima 1.0650-1.0705 have one of the two numbers below 1/2. The relevant quantity for
+  'all degrees <= 3' is the max-min of the three trace norms (opt_nt.py): 0.5236-0.5269 for n_t = 7, 6, 5, against 7/12 = 0.5833.
+* RK2-TAILSUM improved: (r,r) closed at 1.86 (10013435 boxes, 229 s, bb_sum_rr186.log); the other five types closed at 1.83. So
+  D_AB + D_AC + D_BC <= 1.86 and RK2-DEF (ii) becomes def(A,B) + def(A,C) + def(B,C) >= 3 - (4/3) 1.86 = 0.52.
+* Not decided: RK2-TAIL3 with the threshold 0.55 instead of 7/12 (bb_tau055.log): the two easy types closed, (r,r) hit its 75 s limit
+  with 646892 open boxes. Not claimed.
+* Clock: the times in the headings of entries 7-14 were typed by hand. Real write times from `date`: entry 7 before 18:52:53, entry 8 18:55:19,
+  entry 9 18:59:40, entry 10 19:04:19, entry 11 19:08:19, entry 12 19:12:50, entry 13 and the final report 19:14:00, entry 14 19:17:26.

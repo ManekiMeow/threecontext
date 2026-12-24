@@ -48,3 +48,6 @@ exclusions/README.md row 13, RESULTS.md rows (2),(4), section 3.10, 'Open' bulle
         -1111-CLASS (T_z = |tau_z|^2), -1111-MIX, -1012-MIX
    Section 9 bullet: SEV-GD with the general row identity (row identity proved inside 3.84(e)).
    Renamed symbols (clashes with the file): y_b -> omega_b, psi(n) -> rho_n, m_a -> n_a.
+- 19:21 First version of 3.84-3.88 and the Section 9 bullet inserted in exclusions/13; README row 13, RESULTS rows (2), (4),
+  3.9/3.10 header, bullets, Routes, Open, Files updated. Next: numerical re-check of the formulas as written, then
+  proofreading of the inserted text.

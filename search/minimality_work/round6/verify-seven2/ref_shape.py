@@ -9,11 +9,11 @@ import numpy as np
 rng = np.random.default_rng(77)
 cr = lambda *s: rng.normal(size=s) + 1j * rng.normal(size=s)
 unit = lambda v: v / np.linalg.norm(v)
-def build(x, n):
+def build(x, n, smax=5.):
     m = x - 9; e = np.zeros(n, complex); e[0] = 1
     Q, _ = np.linalg.qr(cr(n, m)); PCp = Q @ Q.conj().T               # C'
     w = PCp @ e; t = np.linalg.norm(w) ** 2; f = unit(w - t * e)
-    lo = np.sqrt(t / (1 - t)); X = np.exp(1j * rng.uniform(0, 6)); r = lo * np.exp(rng.uniform(0.05, 1.5)); Y = -X * r
+    lo = np.sqrt(t / (1 - t)); X = np.exp(1j * rng.uniform(0, 6)); r = lo * np.exp(rng.uniform(0.05, smax)); Y = -X * r
     z = cr(n); z -= np.vdot(e, z) * e; z -= np.vdot(f, z) * f; z = z * rng.uniform(0, 1.2) / max(np.linalg.norm(z), 1e-9) if n > 2 else 0 * z
     bp = unit(X * e + Y * f + z)
     T = np.vdot(e, bp) * np.vdot(bp, PCp @ e); assert abs(T.imag) < 1e-12 and T.real < 0

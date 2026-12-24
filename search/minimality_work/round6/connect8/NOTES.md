@@ -239,3 +239,31 @@ Checks (check_fifty.py, 19:12 UTC): both one-variable inequalities by interval a
  on 4e6 samples: max 1.414213 < sqrt2; n = 3 step (i): 158169 random pairwise obtuse triples, max of (sum chi)/F^2 = -0.84 < 0; (RPM) itself: check_robust.py (606 instances). C8-NEG: 8 negative edges, min u_a+u_x = 0.88 >= 1/2; C8-F: no excess.
  C8-UNC: the test realizations contain NO uncovered non-adjacent A-X pair in the rank-one cases, so this lemma is numerically untested (its proof is two lines).
 * C8-S (PROVED): at least four X-events have c_x > 1/12, and each of them has n_x >= 3 and |f_x|^2 < 3. Proof: sum_X(12c_x - 1) = 1 and each term is < 1/3 (c_x < 1/9, no rigid X-event); C8-TWO and C8-F.
+
+## entry 13 (written 19:15 UTC) C8-PMSUM without reality (PROVED, CONDITIONAL on (PM')); supersedes the real version in entry 9
+(PM') for X: for every x in X and a != a' in N_A(x), Re sum_{x' in C_aa', x' != x} <g_a|g_x'><g_x'|g_a'> >= 0, i.e. b(r_a,r_a') <= 0. (Holds if all A-X overlaps are positive; the r_a may be complex.)
+STATEMENT. H8, nu_X < 1/4, (PM') for X. Then (12c_x - 1)(1/4 - nu_X) <= |phi_x|^2 for every x in X, and hence 2nu_X + kappa_X^2 >= 1/4.
+Proof. a = 1/4 - nu in (0,1/4], p = |phi_x|^2 = cF^2. Suppose (12c-1)a > p for some x. Then c > 1/12, so n >= 3 (C8-TWO) and F^2 < 3 (C8-F).
+ n >= 4: Radon point m of four neighbours: b(m,m) <= 0, but b(m,m) >= 9ca/(p+a) - 3/4 > 0.
+ n = 3: v_a = r_a + d, d = 3cF/(a+p): (a+p)v_a.v_a' = b(r_a,r_a') - (9ca/(a+p) - 3/4) < 0, so the v's are pairwise obtuse and F > 0 (F = 0 forces r = 0, v = 0). 12ca > a+p gives d > F/(4a) >= F. One v_2 has Re v_2 < 0, so
+   |r_2| > F, Re r_2 < -F and -chi(r_2) >= (|r_2|^2+3F^2)/(9+|r_2|^2) >= 4F^2/(9+F^2) > F^2/3 (increasing in |r_2| as 3F^2 < 9). By (C1) the other two chi's sum to more than F^2/3 and each is <= F^2/4, so both are > 0, both r's lie in
+   the disc |r-3F/2| < 3F/2, |arg v| < arcsin(1.5/2.5) < 45 deg, and v_1.v_3 > 0, a contradiction.
+ Sum over the 11 events: 1/4 - nu = (12-11)(1/4-nu) <= sum p_x = nu + kappa^2. QED
+Checks (check_pmc.py): step (i) on 268277 random pairwise obtuse triples with F^2 < 3, d > F: max (sum chi)/F^2 = -0.53 < 0. Per-event inequality on the 8 rlz.py cases with nu < 1/4: holds (8e-16), but they all have nu = omega = 0, so this
+ tests only c_x <= 1/12.
+
+# FINAL REPORT (connect8; written 19:15 UTC; working time 17:51-18:11 and 18:35-19:15; revised deadline 19:25 UTC)
+RESULT. The target is NOT reached: eight common trine planes in (10,11,11), d = 20, 21, 22 (sub-case (i-gen) of Theorem 3.70), remain OPEN. All proofs below are by the author of this folder only; none has been refereed.
+H8 = positive (10,11,11) realization with eight common trine planes; X in {Y,Z}, X' the other 11-context; omega_X = nu_X + kappa_X^2 = 4||Pi_X E l||^2.
+PROVED, unconditional in H8:
+ C8-RAYS (entries 3, 10). D_X-edges join two M_X-orthogonal rays. For nu_X <= 1/2, D_X is empty or one star plus isolated vertices: <= 2 edges (nu_X <= 1/7), none (1/7 < nu_X < 1/3), <= 5 (1/3 <= nu_X <= 1/2). As nu_Y + nu_Z <= 1, at least
+   one of D_Y, D_Z is never connected, and neither is if A has a rigid event. So the connectivity route can only ever work for a context with nu_X > 1/2.
+ C8-COVER, C8-RIGID, C8-WIDE (entries 1, 3, 10); C8-KAPPA, C8-BUDGET, C8-TS, C8-UNC (entry 2); C8-F, C8-TWO (entry 7); C8-RPM (entry 8); C8-NEG (entry 10); C8-S (entry 12).
+ C8-FIFTY (entry 12). omega_X > 1/50 for X = Y and Z; hence max(nu_Y,nu_Z) > 1/250. (Replaces the constants 1/600 and 1/170 of entries 9 and 11.)
+PROVED, conditional: C8-PMSUM (entry 13; needs (PM')): 2nu_X + kappa_X^2 >= 1/4 if nu_X < 1/4. C8-THREE (entry 7; needs reality and (PM)): degree 3 gives c_x <= 1/12 for nu_X <= 5/12.
+REFUTED: "(PM) holds automatically" (negative overlaps and violations up to 0.36 in the nu = 1, |X| = 13 blow-ups of rlz.py; no such example is known inside H8).
+NUMERICAL (guidance): no pair-level solution with |X| = 11 (1475 real and 518 complex random starts, best residual 1.289e-4); averaging certificate at sampled points for real positive pairs only.
+CONJECTURE C8-PAIR: no pair (A,X) with |A| = 10, |X| = 11 has the eight-plane pair structure.
+DEAD ENDS: connectivity of D_X for nu_X <= 1/2; quadratic averaging certificate for complex pairs and at several real points with nu_X <= 0.15; RPM alone beyond omega = 1/48; C8-BUDGET with C8-COVER alone; beta^2 > kappa^2 or B^2 >= 12c-1 for every event.
+NEXT: couple the negative parts of C8-RPM globally (each pair now uses the whole budget sum |phi|^2); use C8-NEG to localise them; prove the averaging certificate for n_x >= 4 by interval branch and bound; use both contexts at nu_Y ~ nu_Z in [.05,.15].
+CHECK SCRIPTS: check_c8.py, check_rays.py, check_three.py, check_robust.py, check_robust2.py, check_gap.py, check_fifty.py, check_pmc.py, neg_detail.py. The other scripts and logs are guidance.
