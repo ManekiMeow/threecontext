@@ -46,3 +46,27 @@ limited by the row identity.  Row budget (from the row identity + Cauchy-Schwarz
  (*)  sum_y c_y/(1 - f_X(y)) <= 3/2 + P/4,   P = P_XY := -sum_y Delta_y (same for X <-> Y),
  P_AB = gamma_B^2 - nu_B, P_AC = gamma_C^2 - nu_C, P_BC = 4 nu_B nu_C - (3/2)a.
  (**) sum_y C(n_y, 2) >= 45 - e(D_Y^X),  n_y = 9 f_X(y) + U_y, U_y = sum_{x ~ y} u_x in [0,1].
+
+### entry 5 (18:47 UTC) exact column/row budgets for (A,B) [derivations; checks in entry 7]
+Exact degree formula for b against the rank-one context A (|A| = 10: c_a = (1-u_a)/9, so n_b = 9 f_A(b) + U_b, U_b = sum_{a~b}u_a):
+ (E1) c_b (n_b - 3 - U_b) = |phi_b|^2 U_b - conj(phi_b) lam_b   [3.75(d) rewritten], lam_b = (phi_b + gamma y_b)/2,
+      u_b = |phi_b|^2 + (1-gamma^2)|y_b|^2, 0 <= U_b <= 1.
+ Sum: 9 M_AB = 3 - nu_B + sum_b |phi_b|^2 U_b,  M_AB = sum_{a~b} c_a c_b.
+Covering identities with weights: for each a, sum_{b ~ a}(n_b - 1) >= 9 - d(a), d(a) = degree of a in D_B^A; weight by u_a:
+ (E2) sum_b U_b (n_b - 1) >= 9 - sum_a u_a d(a);  unweighted: sum_b n_b(n_b - 1) >= 90 - 2 e(D_B^A).
+heuristic scores (pmap.py, pmap2.py): with (*) alone the count excludes about 70% of the (10,10,10) shape space; the exact (E1)
+with the budget sum_b U_b = sum_a u_a n_a is much stronger for the pairs containing A.  Next: LP over event types.
+
+### entry 6 (18:52 UTC) LP over event types for (A,B): DEAD END as a proof (guidance)
+lp_ab.py / lp_ab2.py: with exact (E1), all quadratic sum rules, count 10, U-budgets, (*) and the per-event reach inequality
+  (R) sum_{b~a} (F_b - w_a) >= 9 - w_a - unc(a), F_b = 9 f_A(b), w_a = 9c_a,
+the type-LP is FEASIBLE for essentially every shape.  Its optimum uses one 'heavy' event a_0 and one b_0 with u near 1
+(probability near 0) and otherwise rigid events with n = 4, U = 1.  Typical-value heuristics (all c near 1/10) do exclude about
+85-90% of the shapes, but a proof needs a robust version of Theorem 3.1 (near-rigid contexts) first.  So counting alone is
+not a proof in the present form.  NOT claimed.
+
+### entry 7 (18:52 UTC) NEW IDEA: disjoint A-neighbourhoods on B-C edges
+b ~ c => N_A(b), N_A(c) disjoint => U_b + U_c <= sum_A u = 1, f_A(b) + f_A(c) <= 1, n_b + n_c <= 10.  With (E1),
+ (E1') 2U_b - 1 = (2 n_b - 7 + gamma Phi_b r_b)/(1 + Phi_b^2),  Phi = phi/s, r = y/s.
+So a b with >= 4 A-neighbours and gamma Phi_b r_b > -1 is never adjacent to a c of the same kind.
+Sum rule: sum_b c_b(1+Phi_b^2)(2U_b-1) = 2 sum_a f_B(a) - 7 + gamma_B delta_B, and gamma_B delta_B + gamma_C delta_C > 0 iff nu < 1/4.

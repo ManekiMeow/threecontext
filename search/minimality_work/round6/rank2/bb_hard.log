@@ -1,0 +1,6 @@
+  depth 4 open boxes 12835 evaluated 20377 t=0s
+  depth 8 open boxes 37314 evaluated 99267 t=2s
+  depth 12 open boxes 58918 evaluated 280306 t=3s
+  depth 16 open boxes 10402 evaluated 473126 t=7s
+PROVED types (refl A,refl B)=(True,True): D_AC+D_BC <= 1.165667 < 7/6 on all boxes; boxes evaluated 487750, depth 19, 8s
+True

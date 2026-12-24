@@ -95,3 +95,37 @@ Under (PM) (all overlaps positive, real case) the numerics (pm_probe2.py) give: 
 for nu <= 5/12 or so; n_z >= 4: c_z up to 1/9, but only with large |beta|.
 AIM: p1, p2, p3 with p1 + p2 < 3 and p1 alpha^2/nu + p2 beta^2/kappa^2 + p3 alpha beta >= 3 for every admissible event; averaging over Z then
 gives 3 <= p1 + p2 < 3, a contradiction.
+
+## entry 6 (18:58 UTC) NUMERICAL: the averaging certificate exists with large slack for nu >= 0.2 (lp_probe.py, real case, (PM) assumed)
+min p1+p2 (needs < 3) at (nu, kappa^2 = 1 - nu): 2.34 (0.2), 1.96 (0.25), 1.38 (0.33), 1.16 (0.4), 1.05 (0.5), 1.01 (0.7); at kappa^2 = (1-nu)/2:
+1.33 (0.25), 1.04 (0.4), 1.01 (0.5). It FAILS (> 4) at nu = 0.1, kappa^2 in {0.45, 0.9} and nu = 0.02, kappa^2 = 0.98. Next: use whichever of Y, Z works, with
+kappa_Y^2 <= 4 nu_Z(1-nu_Y-nu_Z)/(1-nu_Y) (C8-KAPPA). Still open: (PM) needs positive overlaps; real case only so far; no rigorous proof yet.
+
+## entry 7 (19:0x UTC) guidance results + PROVED per-event lemmas (robust Lemma 3.54 step c_z <= 1/12)
+GUIDANCE. Complex pair-level probe (pair_probe_cx.py): |Z| = 11: 518 runs, 0 solutions, best residual again 1.289e-4; |Z| = 12: 319 runs, 37 solutions,
+all nu = kappa = 0. Map of the real averaging certificate at maximal kappa (map_all.log): exists at (nuX, nuOther) = (.02,.02), (.03,.01), (.05,.02), (.1,.02),
+(.15,.02), (.15,.05), (.2,.02), (.2,.1), (.2,.2) and all nuX >= .2 tried; FAILS at (.05,.05), (.1,.05), (.1,.1), (.15,.15) (both contexts), so the
+real positive case is numerically closed except near nuY ~ nuZ in about [.04,.17]. COMPLEX events: the quadratic certificate FAILS already at (.5,.25)
+(lower bound 3.67 > 3): four neighbours with r_a pairwise at angle >= 90 deg in C evade (PM).
+Setting for the lemmas: H8, X in {Y,Z}, x in X, n = n_x, f = phi_x/s_x, r_a = lam_a/s_a, c_a = 1/(9+|r_a|^2).
+C8-F (no extra hypothesis). |phi_x|^2 <= u_x, i.e. |f|^2 <= 1/c_x - 9. Proof: phi_x = 2<h|g_x> = 2<El|g_x> = 2<l|E g_x>, |.| <= 2||E g_x|| = sqrt(u_x).
+C8-TWO (no extra hypothesis). n_x <= 2 => c_x <= 1/12; n_x = 1 => c_x <= 1/33. Proof: s_x = <g_x|psi> = sum_{a in N} <g_x|g_a> s_a gives (C1)
+ sum_N c_a (3 + Re(r_a conj f)) = 1. For fixed |f|, max over r of (3 + |r||f|)/(9+|r|^2) = (1 + sqrt(1+|f|^2))/6 (at |r| = 3(sqrt(1+f^2)-1)/|f|). So
+ 1 <= n(1+sqrt(1+|f|^2))/6: |f|^2 >= 3 for n = 2, >= 24 for n = 1; use C8-F.
+C8-THREE (real pair with (PM), nu_X <= 5/12). n_x = 3 => c_x <= 1/12.
+ (PM): c_x (3 + r_a f)(3 + r_a' f) <= 3/4 + (nu - 1/4) r_a r_a' for a != a' in N(x) (true if the r_a, f_x are real and all A-X edges have <g_a|g_x> > 0).
+ Proof. Suppose c_x > 1/12; f^2 < 3 by C8-F; f >= 0 by the sign gauge. (PM) with c > 1/12 (left side >= 0) gives, for all pairs in N,
+   (***) 3f(r_i + r_j) + tau r_i r_j < 0,  tau = f^2 + 3 - 12 nu.   So f = 0 needs tau r_i r_j < 0 for all three pairs: impossible for three reals
+ if tau >= 0 (two have product >= 0); f = 0, tau < 0: all products > 0, but (C1) at f = 0 is sum r_i^2/(9+r_i^2) = 0. So f > 0. (C1) for n = 3 reads
+   sum_i chi(r_i) = 0, chi(r) = (3 f r - r^2)/(9 + r^2).   chi < 0 on r < 0; on r > 0, chi > 0 iff r < 3f. -chi(-b) =: m(b) = (3fb+b^2)/(9+b^2)
+ is increasing for 0 < b < 3(1+sqrt(1+f^2))/f, in particular on 0 < b <= 3/f, the range allowed by 3 + r f >= 0.
+ tau > 0: two r_i >= 0 violate (***). If all r_i < 0 then sum chi < 0. So r = (a, -b, -d), a >= 0 (a = 0 gives sum < 0), b, d > 0, and (***) for (a,-b):
+   3f(a - b) < tau a b, i.e. b > b0 := 3fa/(3f + tau a), same for d. tau <= T := f^2 + 3, so b, d > b1 := 3fa/D, D = 3f + T a, b1 < a.
+   m(b1) = f^2 a (D + a)/(D^2 + f^2 a^2). Claim chi(a) <= 2 m(b1), which contradicts chi(a) = m(b) + m(d) > 2 m(b1): for a >= 3f trivial; else it is
+   (3f - a)(D^2 + f^2a^2) <= 2 f^2 (D + a)(9 + a^2); with a = f s, F = f^2 the difference is 3 f^3 G, G = 9 + 9s - (F^2+3F+3)s^2 + (F^2+5F+3)s^3.
+   For s >= 1 G >= 9; for s in [0,1], G >= 9 - (F^2+3F+3) s^2(1-s) >= 9 - 21*(4/27) > 0 (F < 3).
+ tau <= 0: write t = |tau| = 12 nu - 3 - f^2 < 2 (nu <= 5/12, f > 0). (***): 3f(r_i + r_j) < t r_i r_j. Two neighbours >= 0: both > 0 and, with X_i = 3f/r_i, X_i + X_j < t < 2.
+   chi(r) = f^2 (X - 1)/(X^2 + f^2). If X_i > 1 then X_j < 2 - X_i in (0,1), |X_j - 1| > X_i - 1, X_j < X_i, so chi(r_i) + chi(r_j) < 0; if both X <= 1, both
+   chi <= 0, and < 0 for one of them since X_i + X_j < 2. A third neighbour > 0 has X_k + X_i < 2 for the largest X_i, so chi(r_k) < 0 if X_i > 1 and <= 0 otherwise; one <= 0 has chi <= 0. So
+   sum chi < 0, a contradiction. Exactly one neighbour a >= 0: a = 0 gives sum < 0; a > 0: (***) with -b: 3f(b - a) > t a b >= 0, so b > a, d > a and
+   chi(a) < (3fa + a^2)/(9 + a^2) = m(a) <= m(b), contradiction to chi(a) = m(b) + m(d). None >= 0: sum < 0. QED

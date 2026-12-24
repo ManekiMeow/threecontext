@@ -60,3 +60,48 @@ N_B(a) is not contained in N_B(a') (Sperner property; so far known only for alig
 Target: (i) exact region of (c, c') by a 7-vector SDP + analytic certificate; (ii) degree-one event a (N_B(a) = {b}), a' in N_A(b):
 X_aa' = 0 automatically; show c_a + c_a' < 1/9, contradicting sum_A u = 1 => NO CROSS-DEGREE-ONE EVENT IN A 10-CONTEXT (any d).
 Idea recorded also: d = 19 relation sigma_BC = 1/4 - tr E^2/2 + (1/2)(tr|S| + tr(S R_A)) >= 1/4 - tr E^2/2 (E vs R_A = 2A'-1).
+
+## entry 4 (18:50): numerical outcome of the local SDPs (sdp_deg1.py, sdp_path.py)
+* degree-one target (ii): the 9-vector local SDP does NOT exclude it (x' may be rigid next to a degree-one x):
+  max(c_x + c_x') = 0.1506 > 1/9.  DEAD END at this locality.
+* ordered paths (i): 7-vector SDP.  If there is no path x-Y-Z-x' (this order) then c_x + c_x' <= 0.17766, i.e.
+  u_x + u_x' >= 0.4011 (symmetric optimum u = u' = 0.2005; extreme u -> 0 forces u' >= 0.57).  Any dimension, any sizes.
+  => TARGET THEOREM: u_x + u_x' >= 2/5 for such a pair (exact rational dual certificate), so in a 10-event context
+  (sum u = 1) at most two disjoint pairs miss an ordered path; all events with u < 1/5 are pairwise "good":
+  incomparable Y-neighbourhoods and incomparable Z-neighbourhoods.
+* next: cross version for x in X, y in Y non-adjacent: path x-y'-z-y; would give N_Z(y) not in N_Z(x): the 20 Z-neighbourhoods
+  of X u Y form an antichain (up to exceptional events).
+
+## entry 5 (18:52): THEOREM ORD (ordered 3-paths) [COMPUTER-ASSISTED, exact certificate; any d, any partition]
+Let x != x' be events of one context X, Y and Z the other two, in this order. Then
+   c_x + c_x' <= 8/45 + 6 s_x s_x' Re<g_x|Pi_Y Pi_Z|g_x'>.                                            (ORD)
+In particular, if there is no path x - y - z - x' with y in Y, z in Z, then c_x + c_x' <= 8/45, i.e. u_x + u_x' >= 2/5.
+PROOF. x^ = s_x g_x etc. Real part G of the Gram matrix of (psi, x^, x'^, Pi_Y x^, Pi_Z x^, Pi_Y x'^, Pi_Z x'^): PSD, G00 = 1, and
+ 17 linear relations: <psi|x^> = |x^|^2 = c_x (2), x^ perp x'^ (1), <psi|Pi x^> = c_x (4), <x^|Pi x^> = |Pi x^|^2 (4),
+ <x^|Pi x'^> = <Pi x^|x'^> = <Pi x^|Pi x'^> (4), <Pi_Y x^|Pi_Z x^> = 0 and the same for x' (2, triangle-freeness).
+ cert_path.json gives rational multipliers lam_1..lam_17 and lam_18 = -6 (for the entry <Pi_Y x^|Pi_Z x'^>) such that
+ S = (8/45)E_00 - E_11 - E_22 - sum lam_k A_k is positive definite (cert_path.py, exact LDL^T, 7 positive pivots). So
+ 0 <= <S, G> = 8/45 - c_x - c_x' + 6 Re<Pi_Y x^|Pi_Z x'^>. QED   (SDP optimum: 0.17766 < 8/45 = 0.17778.)
+CHECK (check_ord.py): 21 test realizations, 20592 ordered pairs: <S,G> = slack to 2.4e-15; min slack 0.0378 >= 0; closed formula
+ X_xx' = (9/8)ss' + <h|h'>/2 - (<h|v'> - <v|h'>)/4 to 1.1e-15; 138 ordered pairs without a path, all with u + u' >= 0.935.
+COROLLARIES (10-event context A of an open partition, positive realization): "bad" pair = some ordered path missing (4 orders).
+ (i) bad pairs satisfy u + u' >= 2/5; sum_A u = 1, so at most two disjoint bad pairs; at most 4 events have u >= 1/5 (five would make
+     the other five rigid, Cor 3.2 / <= 2 rigid in (10,11,11)), and the >= 6 events with u < 1/5 are pairwise good.
+ (ii) good pair => N_Y(a) not in N_Y(a'), N_Z(a) not in N_Z(a') (both ways): for y in N_Y(a), z in N_Z(a'), y ~ z gives y not~ a'.
+NEXT: strengthen with the neighbourhood classes (Y10, Y01, Y11, Y00): hypothesis N_Y(x) perp N_Z(x') as subspaces.
+
+## entry 6 (18:56): refinements of ORD (numerical guidance)
+* sdp_class.py: refining Y, Z by neighbourhood classes (P_K psi, P_K x, P_K x' for K = 10, 01, 11) does not improve the constant:
+  0.17766 for one missing order (also when N_Y(x) subset N_Y(x')); both orders missing gives exactly 1/9 (= contraction bound).
+* sdp_multi.py: minimal total u for several bad pairs in one context: one 0.401; two disjoint 0.802 (decoupled); 2-star 0.617-0.647;
+  3-star 0.787; cyclic triangle 0.795; transitive triangle 0.970; three disjoint 1.203.
+* (11,11,14) has a missing ordered path with u + u' = 0.935, so "missing order => u+u' >= 1" is false for large contexts.
+* NOW: use the budgets of the OTHER two contexts when all sizes are 10: 4 Pi_X E^2 Pi_X <= Pi_X - P for X = A, B, C
+  (moment SDP on words in Pi_X, Pi_Y, Pi_Z applied to x, x'), for fixed (c, c').  Goal: missing order => u + u' > 1 in (10,10,10).
+
+## entry 7 (18:58): budgets do not sharpen ORD; new plan: vertex cover of the bad graph
+* sdp_budget.py: adding 4 Pi_K E^2 Pi_K <= Pi_K - P for K = X, Y, Z (levels 2 and 3 of the word hierarchy) does not change feasibility
+  of a missing ordered path at u = u' = 0.22: DEAD END (operator-norm budgets on two events are not binding).
+* PLAN (THEOREM GOOD8): bad graph on a 10-context: arcs i -> j if no path i-Y-Z-j.  Pair cost >= 2/5 (ORD), triangle cost >= 3/4 (to be
+  certified: c1+c2+c3 <= 1/4 for cyclic and transitive triangles; numerics 0.795, 0.970).  With sum u = 1 and <= 2 rigid events:
+  no 3 disjoint edges, no triangle + disjoint edge, no C5, no K4  =>  vertex cover number <= 2  =>  >= 8 pairwise good events.

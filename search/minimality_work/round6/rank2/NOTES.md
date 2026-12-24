@@ -171,3 +171,19 @@ real write times 18:03, 18:06, 18:10); item (LC) of entry 4 was an unfinished dr
 Numerical guidance before the pause (opt_trY.py, local SLSQP, NOT a proof): max over tails of min over the three pairs of
 tr|Y| = 0.5236 (dim C_R = 2), 0.5269 (dim C_R = 3). So RK2-DEG's bound 1/2 just fails to exclude 'all degrees <= 3'.
 PLAN: sharpen RK2-DEG by duality tr|Y| >= |tr(VY)|, V supported on D_X, ||V|| <= 1; prove an upper bound for the tails.
+
+### entry 6 (18:49 UTC) sharpening plan and two facts
+(DUAL) For every symmetric W >= 0 supported on D_X-edges with row sums r_a <= c_a: tr|Y_X| >= (3/4) sum_{a,a'} W_aa'.
+  Proof: V := D_c^{-1/2} W D_c^{-1/2} is supported on D_X, V s = r/s <= s entrywise with s > 0, so ||V|| <= 1 (Schur test);
+  tr|Y| >= |tr(V Y)| = (3/4) s^T V s = (3/4) sum W (Y in the A-basis is -(3/4)s_a s_a' on D_X-edges).
+  Max of sum W over such W = 1 - def, def := max over D_X-independent I (I = empty allowed) of c(I) - c(N_D(I))
+  (transportation duality on the bipartite double cover + symmetrisation). So tr|Y_X| >= (3/4)(1 - def_c(D_X)); in
+  particular >= 3/4 if c(I) <= c(N_D(I)) for every D_X-independent I.
+(VERTEX) For tails A_R, B_R 2-dim, common vertex B: with K = K_AB, K' = K_BC, minimal Re tr(K_AB K_BC K_CA) over all PSD
+  completions is -Phi, Phi = ||s X s'||_1 - ||X||_2^2, X = K K' (closed form in phi_two.py, checked 3e-16). The triple
+  constraint needs Phi >= 1/8. Numerical guidance (grid, NOT a proof): D >= 3/4 => D' <= 0.561; max-min = 0.66662.
+
+### entry 7 (18:55 UTC) KEY OBSERVATION (being proved)
+Numerically (dual_guid2.py): D_AB >= 7/12 forces D_AC + D_BC <= 0.9975 < 7/6 for the tails (Lagrangian dual bound, any
+dim C_R). And (DUAL) gives D > 7/12 for every pair when all degrees are <= 3 (to be proved case by case). Together:
+r = 2, n_t = 7 in (10,10,x) forces a cross-degree >= 4. Writing a rigorous branch and bound (bb_tail.py) for the first part.
