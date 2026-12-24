@@ -1138,7 +1138,7 @@ configurations), in `search/minimality_work/round4/verify-aligned/`; the isoclin
     dim(S_X ∩ S_Y) connected components that carry positive probability, and an isolated vertex has probability 0. So
     in a realization of an open partition with all probabilities positive, every pair support involving a 10-event
     context is connected, in any dimension.
-(b) In a realization of (10,10,x) with 10-event contexts A, B and third context C: the A–B support has a perfect
+(b) In a realization of (10,10,x), x ≤ 12, with 10-event contexts A, B and third context C: the A–B support has a perfect
     matching; |N_A(S)| ≥ |S| − (|C| − 10) for every S ⊆ C; |N_A(c)| + |N_B(c)| ≤ 10 for c ∈ C; and
     |N_B(a)| + |N_C(a)| ≤ |C| for a ∈ A.
 (c) Let X, Y be contexts with |X| = |Y| = 10, Z the third, with invertible overlap matrix Y_XY = (⟨g_x|g_y⟩) and
