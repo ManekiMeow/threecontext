@@ -1,0 +1,117 @@
+=== Part A: all contexts, all realizations ===
+H33 (9,12,12)                              ctx0 n= 9 r= 0 dimU= 8 n_t= 8 bounds True | F6i 2.6e-15 trip 0.0e+00 trOm 1.6e-28 sum_u 1.4e-14 trines 4.1e-15
+H33 (9,12,12)                              ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 1.6e-15 trip 3.3e-30 trOm 1.0e-14 sum_u 4.4e-16 trines 4.1e-15
+H33 (9,12,12)                              ctx2 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.0e-15 trip 5.7e-31 trOm 9.8e-15 sum_u 4.4e-16 trines 2.4e-15
+blow-up point-C (10, 12, 13)               ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 3.7e-15 trip 1.1e-31 trOm 0.0e+00 sum_u 1.1e-14 trines 4.4e-15
+blow-up point-C (10, 12, 13)               ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.2e-15 trip 2.6e-30 trOm 1.0e-14 sum_u 4.0e-15 trines 2.7e-15
+blow-up point-C (10, 12, 13)               ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.4e-15 trip 2.0e-30 trOm 9.8e-15 sum_u 4.4e-15 trines 3.9e-15
+blow-up point-B (10, 13, 12)               ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 1.6e-15 trip 3.5e-33 trOm 1.1e-16 sum_u 1.4e-14 trines 4.6e-15
+blow-up point-B (10, 13, 12)               ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 3.8e-15 trip 8.6e-30 trOm 1.1e-14 sum_u 8.9e-16 trines 5.5e-15
+blow-up point-B (10, 13, 12)               ctx2 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 1.7e-15 trip 7.1e-31 trOm 9.8e-15 sum_u 4.4e-16 trines 3.0e-15
+blow-up B-C (9, 13, 13)                    ctx0 n= 9 r= 0 dimU= 8 n_t= 8 bounds True | F6i 1.9e-15 trip 0.0e+00 trOm 1.4e-28 sum_u 2.4e-14 trines 3.4e-15
+blow-up B-C (9, 13, 13)                    ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 2.3e-15 trip 2.3e-30 trOm 1.2e-14 sum_u 5.3e-15 trines 2.0e-15
+blow-up B-C (9, 13, 13)                    ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.6e-15 trip 1.8e-30 trOm 1.2e-14 sum_u 6.2e-15 trines 2.4e-15
+certified (10,11,29)                       ctx0 n=10 r= 9 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 1.1e-16 trOm 8.9e-16 sum_u 8.0e-15 trines 0.0e+00
+certified (10,11,29)                       ctx1 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 0.0e+00 trOm 3.6e-15 sum_u 3.6e-15 trines 0.0e+00
+certified (10,11,29)                       ctx2 n=29 r=28 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 0.0e+00 trOm 1.8e-14 sum_u 1.1e-14 trines 0.0e+00
+certified (11,11,16)                       ctx0 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 6.7e-16 trOm 8.9e-16 sum_u 1.7e-14 trines 0.0e+00
+certified (11,11,16)                       ctx1 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 8.9e-16 trOm 4.0e-15 sum_u 1.7e-14 trines 0.0e+00
+certified (11,11,16)                       ctx2 n=16 r=15 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 4.4e-16 trOm 8.9e-15 sum_u 2.5e-14 trines 0.0e+00
+certified (11,11,14)                       ctx0 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 6.7e-16 trOm 1.8e-15 sum_u 1.0e-14 trines 0.0e+00
+certified (11,11,14)                       ctx1 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 5.6e-16 trOm 5.8e-15 sum_u 6.7e-15 trines 0.0e+00
+certified (11,11,14)                       ctx2 n=14 r=13 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 7.8e-16 trOm 1.3e-14 sum_u 1.2e-14 trines 0.0e+00
+double point-C (11,12,14)                  ctx0 n=11 r= 2 dimU= 8 n_t= 8 bounds True | F6i 1.9e-15 trip 4.1e-31 trOm 1.1e-15 sum_u 2.9e-15 trines 3.2e-15
+double point-C (11,12,14)                  ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.8e-15 trip 2.9e-30 trOm 1.2e-14 sum_u 1.3e-14 trines 2.3e-15
+double point-C (11,12,14)                  ctx2 n=14 r= 5 dimU= 8 n_t= 8 bounds True | F6i 1.3e-15 trip 7.5e-31 trOm 1.1e-14 sum_u 1.2e-14 trines 3.3e-15
+point-C+point-B (11,13,13)                 ctx0 n=11 r= 2 dimU= 8 n_t= 8 bounds True | F6i 2.9e-15 trip 2.3e-30 trOm 1.8e-15 sum_u 1.6e-14 trines 7.7e-15
+point-C+point-B (11,13,13)                 ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 3.0e-15 trip 4.4e-30 trOm 1.1e-14 sum_u 0.0e+00 trines 4.0e-15
+point-C+point-B (11,13,13)                 ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 2.0e-15 trip 1.4e-30 trOm 8.0e-15 sum_u 2.7e-15 trines 3.1e-15
+complex point-C (10,12,13)                 ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 3.4e-15 trip 1.3e-31 trOm 1.8e-15 sum_u 1.5e-14 trines 6.4e-15
+complex point-C (10,12,13)                 ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 1.6e-15 trip 1.9e-30 trOm 1.1e-14 sum_u 0.0e+00 trines 2.8e-15
+complex point-C (10,12,13)                 ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.8e-15 trip 1.4e-30 trOm 7.1e-15 sum_u 4.4e-15 trines 2.9e-15
+degen split B-line, e in C (9,13,13)       ctx0 n= 9 r= 0 dimU= 8 n_t= 8 bounds True | F6i 3.4e-15 trip 0.0e+00 trOm 1.7e-28 sum_u 1.4e-14 trines 6.2e-15
+degen split B-line, e in C (9,13,13)       ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.6e-15 trip 2.5e-30 trOm 1.1e-14 sum_u 8.9e-16 trines 2.7e-15
+degen split B-line, e in C (9,13,13)       ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.4e-15 trip 7.6e-31 trOm 9.8e-15 sum_u 8.9e-16 trines 2.4e-15
+degen split point, e in C (10,12,13)       ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 2.0e-15 trip 1.1e-32 trOm 2.1e-15 sum_u 4.8e-15 trines 3.9e-15
+degen split point, e in C (10,12,13)       ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.2e-15 trip 8.9e-31 trOm 1.0e-14 sum_u 1.1e-14 trines 2.7e-15
+degen split point, e in C (10,12,13)       ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.7e-15 trip 5.2e-31 trOm 8.0e-15 sum_u 8.9e-15 trines 2.2e-15
+degen split point, e in B (10,13,12)       ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 2.0e-15 trip 1.1e-32 trOm 2.1e-15 sum_u 4.8e-15 trines 4.4e-15
+degen split point, e in B (10,13,12)       ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 3.1e-15 trip 3.2e-30 trOm 8.9e-15 sum_u 9.8e-15 trines 2.5e-15
+degen split point, e in B (10,13,12)       ctx2 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 1.4e-15 trip 9.2e-32 trOm 9.8e-15 sum_u 1.1e-14 trines 2.6e-15
+blow certified 10_11_29 on ctx1-ctx2       ctx0 n=10 r= 9 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 4.4e-16 trOm 2.7e-15 sum_u 2.4e-14 trines 0.0e+00
+blow certified 10_11_29 on ctx1-ctx2       ctx1 n=12 r=11 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 1.1e-16 trOm 1.8e-15 sum_u 1.8e-14 trines 0.0e+00
+blow certified 10_11_29 on ctx1-ctx2       ctx2 n=30 r=29 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 2.2e-16 trOm 2.1e-14 sum_u 7.1e-15 trines 0.0e+00
+blow certified 10_11_29 on ctx0-ctx1       ctx0 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 2.2e-16 trOm 1.8e-15 sum_u 2.6e-14 trines 0.0e+00
+blow certified 10_11_29 on ctx0-ctx1       ctx1 n=12 r=11 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 2.2e-16 trOm 4.4e-15 sum_u 2.0e-14 trines 0.0e+00
+blow certified 10_11_29 on ctx0-ctx1       ctx2 n=29 r=28 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 2.2e-16 trOm 2.1e-14 sum_u 7.1e-15 trines 0.0e+00
+blow certified 11_11_16 on ctx1-ctx2       ctx0 n=11 r=10 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 5.6e-16 trOm 2.2e-15 sum_u 1.8e-14 trines 0.0e+00
+blow certified 11_11_16 on ctx1-ctx2       ctx1 n=12 r=11 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 5.6e-16 trOm 2.2e-15 sum_u 2.0e-14 trines 0.0e+00
+blow certified 11_11_16 on ctx1-ctx2       ctx2 n=17 r=16 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 4.4e-16 trOm 9.8e-15 sum_u 2.6e-14 trines 0.0e+00
+blow certified 11_11_16 on ctx0-ctx1       ctx0 n=12 r=11 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 6.7e-16 trOm 4.4e-16 sum_u 1.2e-14 trines 0.0e+00
+blow certified 11_11_16 on ctx0-ctx1       ctx1 n=12 r=11 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 6.7e-16 trOm 4.0e-15 sum_u 1.3e-14 trines 0.0e+00
+blow certified 11_11_16 on ctx0-ctx1       ctx2 n=16 r=15 dimU= 0 n_t= 0 bounds True | F6i 0.0e+00 trip 2.2e-16 trOm 7.1e-15 sum_u 2.0e-14 trines 0.0e+00
+point split (10,12,12)                     ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 2.2e-15 trip 2.4e-32 trOm 0.0e+00 sum_u 1.8e-15 trines 4.0e-15
+point split (10,12,12)                     ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 1.7e-15 trip 7.9e-31 trOm 1.0e-14 sum_u 1.2e-14 trines 3.8e-15
+point split (10,12,12)                     ctx2 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.1e-15 trip 1.0e-30 trOm 9.8e-15 sum_u 1.1e-14 trines 3.0e-15
+line split (9,13,12)                       ctx0 n= 9 r= 0 dimU= 8 n_t= 8 bounds True | F6i 2.7e-15 trip 0.0e+00 trOm 1.4e-28 sum_u 1.9e-14 trines 4.0e-15
+line split (9,13,12)                       ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.9e-15 trip 4.2e-31 trOm 1.1e-14 sum_u 5.3e-15 trines 2.2e-15
+line split (9,13,12)                       ctx2 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.0e-15 trip 4.4e-31 trOm 9.8e-15 sum_u 6.7e-15 trines 3.7e-15
+double point split (11,12,12)              ctx0 n=11 r= 2 dimU= 8 n_t= 8 bounds True | F6i 1.5e-15 trip 4.5e-32 trOm 0.0e+00 sum_u 1.4e-14 trines 4.7e-15
+double point split (11,12,12)              ctx1 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 1.7e-15 trip 1.1e-30 trOm 1.0e-14 sum_u 4.4e-16 trines 3.0e-15
+double point split (11,12,12)              ctx2 n=12 r= 3 dimU= 8 n_t= 8 bounds True | F6i 2.5e-15 trip 4.5e-30 trOm 9.8e-15 sum_u 4.4e-16 trines 4.6e-15
+point-C + B-line split (10,13,13)          ctx0 n=10 r= 1 dimU= 8 n_t= 8 bounds True | F6i 2.4e-15 trip 1.7e-32 trOm 0.0e+00 sum_u 5.8e-15 trines 3.7e-15
+point-C + B-line split (10,13,13)          ctx1 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 3.6e-15 trip 8.5e-30 trOm 1.1e-14 sum_u 8.0e-15 trines 3.9e-15
+point-C + B-line split (10,13,13)          ctx2 n=13 r= 4 dimU= 8 n_t= 8 bounds True | F6i 1.8e-15 trip 1.4e-30 trOm 9.8e-15 sum_u 7.1e-15 trines 2.9e-15
+worst Part A: {'e_F6i': '3.8e-15', 'e_trip_gen': '8.9e-16', 'e_trOm': '2.1e-14', 'e_trOm_sum_u': '2.6e-14', 'e_trines': '7.7e-15'}
+=== Part B: rank-one 10-contexts ===
+blow-up point-C (10, 12, 13)               ctx0 T1 1.8e-15 h 0.0e+00 lam 9.1e-15 trip 1.1e-31 nuY+nuZ 1.000 lEl 0.0e+00 c(A)>0: True
+   X=ctx1 |X|=12 nu=0.000 |kap|=3.4e-16  a: 5.9e-17 4.8e-15 1.0e-15 1.5e-16 2.3e-31 6.7e-31  edge 1.3e-15 row 8.1e-16 col 1.1e-15 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=13 nu=1.000 |kap|=3.4e-16  a: 5.9e-17 4.6e-15 1.0e-15 3.3e-16 2.3e-31 5.4e-31  edge 1.3e-15 row 7.4e-16 col 1.1e-15 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+blow-up point-B (10, 13, 12)               ctx0 T1 1.9e-15 h 0.0e+00 lam 9.1e-15 trip 3.5e-33 nuY+nuZ 1.000 lEl 0.0e+00 c(A)>0: True
+   X=ctx1 |X|=13 nu=1.000 |kap|=2.1e-16  a: 6.1e-17 4.3e-15 8.2e-17 2.0e-16 6.8e-33 1.6e-32  edge 1.4e-15 row 8.9e-16 col 1.1e-15 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=12 nu=0.000 |kap|=2.1e-16  a: 6.1e-17 4.2e-15 1.2e-16 1.4e-16 7.0e-33 7.6e-33  edge 1.3e-15 row 8.5e-16 col 1.1e-15 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+complex point-C (10,12,13)                 ctx0 T1 2.0e-15 h 5.6e-16 lam 1.0e-14 trip 1.3e-31 nuY+nuZ 1.000 lEl 6.7e-16 c(A)>0: True
+   X=ctx1 |X|=12 nu=0.000 |kap|=7.7e-16  a: 1.1e-16 3.9e-15 5.7e-16 4.0e-16 2.7e-31 8.3e-31  edge 1.6e-15 row 9.6e-16 col 1.2e-15 real 4.5e-17/6.2e-32 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=13 nu=1.000 |kap|=7.7e-16  a: 1.1e-16 3.9e-15 9.0e-16 6.7e-16 2.7e-31 2.0e-15  edge 1.6e-15 row 1.9e-15 col 1.2e-15 real 4.5e-17/9.5e-17 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+degen split point, e in C (10,12,13)       ctx0 T1 2.1e-15 h 4.4e-16 lam 8.4e-15 trip 1.1e-32 nuY+nuZ 1.000 lEl 4.4e-16 c(A)>0: True
+   X=ctx1 |X|=12 nu=0.000 |kap|=3.6e-16  a: 5.5e-17 5.7e-15 3.0e-16 1.7e-16 2.2e-32 2.0e-31  edge 1.2e-15 row 5.2e-16 col 8.3e-16 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=13 nu=1.000 |kap|=3.6e-16  a: 5.5e-17 5.6e-15 8.9e-16 1.2e-15 2.2e-32 1.8e-15  edge 1.0e-15 row 1.4e-15 col 1.1e-15 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+degen split point, e in B (10,13,12)       ctx0 T1 2.1e-15 h 4.4e-16 lam 8.4e-15 trip 1.1e-32 nuY+nuZ 1.000 lEl 4.4e-16 c(A)>0: True
+   X=ctx1 |X|=13 nu=1.000 |kap|=3.4e-16  a: 5.5e-17 5.7e-15 8.9e-16 1.2e-15 2.2e-32 1.8e-15  edge 1.2e-15 row 1.4e-15 col 1.1e-15 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=12 nu=0.000 |kap|=3.4e-16  a: 5.5e-17 5.6e-15 3.0e-16 2.0e-16 2.2e-32 2.0e-31  edge 1.0e-15 row 4.4e-16 col 8.3e-16 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+point split (10,12,12)                     ctx0 T1 2.3e-15 h 5.6e-17 lam 8.8e-15 trip 2.4e-32 nuY+nuZ 0.000 lEl 1.1e-16 c(A)>0: True
+   X=ctx1 |X|=12 nu=0.000 |kap|=2.0e-16  a: 2.3e-17 5.7e-15 2.8e-16 8.9e-17 4.7e-32 1.3e-31  edge 1.2e-15 row 5.9e-16 col 9.4e-16 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=12 nu=0.000 |kap|=2.0e-16  a: 2.3e-17 5.6e-15 2.5e-16 9.0e-17 4.7e-32 1.3e-31  edge 1.2e-15 row 5.2e-16 col 9.4e-16 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+point-C + B-line split (10,13,13)          ctx0 T1 1.8e-15 h 0.0e+00 lam 8.4e-15 trip 1.7e-32 nuY+nuZ 1.000 lEl 0.0e+00 c(A)>0: True
+   X=ctx1 |X|=13 nu=0.000 |kap|=1.5e-16  a: 3.3e-17 5.2e-15 3.4e-16 1.2e-16 3.5e-32 1.2e-31  edge 1.2e-15 row 6.3e-16 col 8.9e-16 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+   X=ctx2 |X|=13 nu=1.000 |kap|=1.5e-16  a: 3.3e-17 5.0e-15 3.3e-16 1.4e-16 3.5e-32 6.6e-32  edge 1.0e-15 row 5.9e-16 col 8.9e-16 real 0.0e+00/0.0e+00 gram(f) 0.0e+00 on 0 pairs  mult(1/2)=8
+worst Part B: {'a_kap': '1.1e-16', 'a_gram': '5.7e-15', 'a_v2': '1.0e-15', 'a_PAv2': '1.2e-15', 'a_wv1': '2.7e-31', 'a_norm': '2.0e-15', 'b_edge': '1.6e-15', 'c_row': '1.9e-15', 'd_col': '1.2e-15', 'e_real1': '4.5e-17', 'e_real2': '9.5e-17', 'f_gram': '0.0e+00'}
+=== Part C: RK1-SPLIT ===
+blow-up point-C (10, 12, 13)               ctx0 split ctx1 ev10        vec 7.8e-16 E|S_A 1.1e-15 dimU 8->8 dimU0 8->8  U 3.5e-15 U0 3.5e-15
+blow-up point-C (10, 12, 13)               ctx0 split ctx2 ev22        vec 1.0e-15 E|S_A 3.9e-16 dimU 8->8 dimU0 8->8  U 2.4e-15 U0 2.4e-15
+blow-up point-C (10, 12, 13)               ctx0 blow-up 17-27          vec 7.8e-16 E|S_A 4.1e-16 dimU 8->8 dimU0 8->8  U 2.1e-15 U0 2.1e-15
+blow-up point-B (10, 13, 12)               ctx0 split ctx1 ev9         vec 8.9e-16 E|S_A 8.0e-16 dimU 8->8 dimU0 8->8  U 1.9e-15 U0 2.4e-15
+blow-up point-B (10, 13, 12)               ctx0 split ctx2 ev25        vec 1.0e-15 E|S_A 3.5e-16 dimU 8->8 dimU0 8->8  U 1.7e-15 U0 1.7e-15
+blow-up point-B (10, 13, 12)               ctx0 blow-up 34-22          vec 1.0e-15 E|S_A 9.2e-16 dimU 8->8 dimU0 8->8  U 1.2e-15 U0 1.3e-15
+certified (10,11,29)                       ctx0 split ctx1 ev15        vec 4.4e-16 E|S_A 7.8e-16 dimU 0->0 dimU0 0->0  U 0.0e+00 U0 0.0e+00
+certified (10,11,29)                       ctx0 split ctx2 ev24        vec 5.6e-16 E|S_A 7.6e-16 dimU 0->0 dimU0 0->0  U 0.0e+00 U0 0.0e+00
+certified (10,11,29)                       ctx0 blow-up 19-33          vec 6.7e-16 E|S_A 8.8e-16 dimU 0->0 dimU0 0->0  U 0.0e+00 U0 0.0e+00
+complex point-C (10,12,13)                 ctx0 split ctx1 ev13        vec 8.9e-16 E|S_A 9.0e-16 dimU 8->8 dimU0 8->8  U 3.1e-15 U0 3.1e-15
+complex point-C (10,12,13)                 ctx0 split ctx2 ev26        vec 6.7e-16 E|S_A 3.3e-16 dimU 8->8 dimU0 8->8  U 3.0e-15 U0 2.8e-15
+complex point-C (10,12,13)                 ctx0 blow-up 17-28          vec 1.1e-15 E|S_A 7.3e-16 dimU 8->8 dimU0 8->8  U 5.2e-15 U0 5.2e-15
+degen split point, e in C (10,12,13)       ctx0 split ctx1 ev19        vec 1.0e-15 E|S_A 5.0e-16 dimU 8->8 dimU0 8->8  U 1.9e-15 U0 1.9e-15
+degen split point, e in C (10,12,13)       ctx0 split ctx2 ev22        vec 1.0e-15 E|S_A 3.6e-16 dimU 8->8 dimU0 8->8  U 2.0e-15 U0 1.7e-15
+degen split point, e in C (10,12,13)       ctx0 blow-up 14-25          vec 7.8e-16 E|S_A 8.0e-16 dimU 8->8 dimU0 8->8  U 1.2e-15 U0 1.7e-15
+degen split point, e in B (10,13,12)       ctx0 split ctx1 ev15        vec 1.2e-15 E|S_A 1.0e-15 dimU 8->8 dimU0 8->8  U 2.3e-15 U0 2.3e-15
+degen split point, e in B (10,13,12)       ctx0 split ctx2 ev31        vec 1.0e-15 E|S_A 9.0e-16 dimU 8->8 dimU0 8->8  U 3.2e-15 U0 3.2e-15
+degen split point, e in B (10,13,12)       ctx0 blow-up 15-29          vec 1.1e-15 E|S_A 8.2e-16 dimU 8->8 dimU0 8->8  U 2.7e-15 U0 2.7e-15
+blow certified 10_11_29 on ctx1-ctx2       ctx0 split ctx1 ev11        vec 7.8e-16 E|S_A 1.2e-15 dimU 0->0 dimU0 0->0  U 0.0e+00 U0 0.0e+00
+blow certified 10_11_29 on ctx1-ctx2       ctx0 split ctx2 ev27        vec 5.0e-16 E|S_A 7.9e-16 dimU 0->0 dimU0 0->0  U 0.0e+00 U0 0.0e+00
+blow certified 10_11_29 on ctx1-ctx2       ctx0 blow-up 50-48          vec 5.6e-16 E|S_A 7.2e-16 dimU 0->0 dimU0 0->0  U 0.0e+00 U0 0.0e+00
+point split (10,12,12)                     ctx0 split ctx1 ev13        vec 7.8e-16 E|S_A 9.8e-16 dimU 8->8 dimU0 8->8  U 3.4e-15 U0 3.2e-15
+point split (10,12,12)                     ctx0 split ctx2 ev29        vec 7.8e-16 E|S_A 5.4e-16 dimU 8->8 dimU0 8->8  U 1.8e-15 U0 1.7e-15
+point split (10,12,12)                     ctx0 blow-up 11-22          vec 1.0e-15 E|S_A 1.6e-15 dimU 8->8 dimU0 8->8  U 1.9e-15 U0 1.9e-15
+point-C + B-line split (10,13,13)          ctx0 split ctx1 ev20        vec 1.0e-15 E|S_A 7.3e-16 dimU 8->8 dimU0 8->8  U 3.5e-15 U0 3.5e-15
+point-C + B-line split (10,13,13)          ctx0 split ctx2 ev32        vec 1.2e-15 E|S_A 5.9e-16 dimU 8->8 dimU0 8->8  U 4.2e-15 U0 4.2e-15
+point-C + B-line split (10,13,13)          ctx0 blow-up 17-28          vec 8.9e-16 E|S_A 5.6e-16 dimU 8->8 dimU0 8->8  U 2.3e-15 U0 2.8e-15
+worst Part C: 5.2e-15

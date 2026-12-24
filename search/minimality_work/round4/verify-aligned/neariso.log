@@ -1,0 +1,8 @@
+near 2/3 largest delta (step 1/1000) with both criteria: 79/1000 = 0.079  data (0.2597102666386731, 0.2598334049751581, 0.24754912725027656, 0.18150396850098)
+   first failure at 0.08 (0.2605042016806723, 0.2592171512100049, 0.24637628209857862, 0.1863917568)
+near 1/3 largest delta (step 1/1000) with both criteria: 49/1000 = 0.049  data (0.2765854834820352, 0.27704425776285685, 0.28142957611769837, 0.00607753125)
+   first failure at 0.05 (0.27710843373493976, 0.27650989786912117, 0.28034498660517, 0.006328125)
+side Y near 2/3, neighbourhoods <= 2 events: excluded for |kappa_j - 2/3| <= 0.079
+side Y near 2/3, neighbourhoods <= 3 events: excluded for |kappa_j - 2/3| <= 0.052
+side Z near 1/3, neighbourhoods <= 2 events: excluded for |kappa_j - 1/3| <= 0.049
+side Z near 1/3, neighbourhoods <= 3 events: excluded for |kappa_j - 1/3| <= 0.118
