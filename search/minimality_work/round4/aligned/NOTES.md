@@ -76,3 +76,59 @@ C = sum_j kappa_j u_j u_j^*, K = P - C, C' = sum_j (1-kappa_j)/(2 kappa_j) u_j u
   (P3) every ordered pair (a,b), a != b, is joined by a path a ~ y ~ z ~ b (y in N_Y(a) \ N_Y(b), z in N_Z(b) \ N_Z(a)),
        and by a path a ~ z' ~ y' ~ b (X = Pi_A Pi_Z Pi_Y Pi_A too).
   Equality structure: isoclinic kappa = 2/3 has q_min = q_max = 1/9 and (POS) is an identity there.
+
+* [entry 5] NEIGHBOURHOODS OF Y- AND Z-EVENTS: SPERNER AND MULTIPLICITY (PROVED).
+  (S1) If z, z' in Z and N_A(z) subset N_A(z'), then N_A(z) = N_A(z') and eta_z' = (s_z'/s_z) eta_z.  Same for Y.
+       Proof: by (N_Z), eta_z/s_z is the unique minimizer of <w|C|w> on {w in V_N : <psi|w> = 1} (C positive definite
+       on V_N), with minimum 1/phi(N) = 1, phi(N) := s_N^* C_N^{-1} s_N.  For N subset N' the minimum over V_N' is <= 1,
+       and it equals 1/phi(N') = 1; so eta_z/s_z is also a minimizer over V_N', hence equals eta_z'/s_z'.  Then
+       N_A(z') = support of eta_z' in the A-basis (since <g_a|eta_z'> = <g_a|g_z'>) is contained in N.  Y: same with C'.
+  (S2) Main parts: zeta_z := (coordinates (s_z, c_j) placed on (psi, u_j)) = M_Z^{-1/2} eta_z form a Parseval frame of
+       S_A (Sum_z zeta_z zeta_z^* = I: compress Pi_Z to C psi (+) span m_j); likewise omega_y = K^{-1} eta_y
+       (coordinates (s_y, -b_j)), as in frame (AL5).  Events with equal A-neighbourhoods have parallel main parts.
+       If k events z_1..z_k share one neighbourhood, g_zi = t_i zeta + q_i with zeta a fixed unit vector, and the Gram
+       of the q_i is I - t t^*, of rank >= k - 1, so the Z-sector has dimension >= k - 1.  More precisely: the main
+       parts span C^10, so there are >= 10 distinct A-neighbourhoods of Z-events and Sum_N (k_N - 1) <= |Z| - 10.
+       Same for Y.  In particular for |Z| = 10 (resp. |Y| = 10) the A-neighbourhoods of Z-events (resp. Y-events) are
+       ten distinct sets forming an antichain.
+  (S3) Positivity in Y and Z.  On S_Y: X^(Y) := Pi_Y Pi_Z Pi_A Pi_Y = P - Sum_j q_j v_j v_j^* (zero on Ysec);
+       on S_Z: X^(Z) := Pi_Z Pi_A Pi_Y Pi_Z = P - Sum_j q_j m_j m_j^* (zero on Z'').  [v_j -> kappa_j u_j -> kappa_j
+       lambda_j m_j -> -kappa_j lambda_j^2 v_j; m_j -> -lambda_j v_j -> -lambda_j kappa_j u_j -> -lambda_j^2 kappa_j m_j.]
+       Both are Hermitian (so = Pi_Y Pi_A Pi_Z Pi_Y, resp. Pi_Z Pi_Y Pi_A Pi_Z) and Q^(Y)_yy = c_y, Q^(Z)_zz = c_z by (L).
+       For x != x' in Y (or Z) with N_A(x) != N_A(x') the vector w = s_x' g_x - s_x g_x' has nonzero main part (else
+       eta_x/s_x = eta_x'/s_x', hence equal A-neighbourhoods), so as in entry 4:
+          Re X^(Y)_yy' >= q_min ||main(w)||^2 / (2 s_y s_y') > 0,   Re X^(Z)_zz' > 0.
+       General 3-path formula (any realization): X^(Y)_yy' = Sum_{z in N_Z(y)\N_Z(y')} <y|z><z|Pi_A|y'>
+       = Sum_{a in N_A(y')\N_A(y)} <y|Pi_Z|a><a|y'>; X^(Z)_zz' = Sum_{y in N_Y(z')\N_Y(z)} <z|Pi_A|y><y|z'>.
+       Consequences: for y != y' with N_A(y) != N_A(y'): N_Z(y) not subset N_Z(y'); for z != z' with N_A(z) != N_A(z'):
+       N_Y(z') not subset N_Y(z).  If |Y| = 10 also: X^(Y) = M^(Y)_Z + M^(Y)_A/2 - I/2 (on psi: 1 = 1 + 1/2 - 1/2; on v_j:
+       -q_j = lambda_j^2 + kappa_j^2/2 - 1/2), so every pair of Y-events has a common neighbour in Z or in A.
+       (No such linear relation exists for Z: Q^(Z) is quadratic in kappa while M^(Z)_A, M^(Z)_Y are affine.)
+
+* [entry 6] NUMERICAL CHECKS ON GENUINE REALIZATIONS (check2.py).  No aligned nine-block realization is known (the
+  point is to exclude them); the closest genuine ones are the S18 boundary instances (kappa_9 = 0, an A-sector q,
+  sigma_AY = 0): point-C, point-B, complex point-C, degenerate splits, point split, point-C + B-line split, with A the
+  10-context and both choices of Y.  There C := (M_Y - P)^{1/2} (M_Y = P + C^2), Q = (C - C^2)/2 and:
+  X = Pi_A Pi_Y Pi_Z Pi_A = P - Q to <= 3e-9 (1e-15 where the square root is well conditioned), Q_aa = c_a to the same
+  accuracy, the POS identity <w|Q|w> = 2 s_a s_b Re X_ab to <= 2e-10, Re X_ab >= -4e-17 for all pairs, and exactly one
+  pair with X_ab = 0: the twin pair created by the blow-up, for which w lies in ker Q cap psi^perp = C q (the boundary
+  degeneracy kappa_9 = 0; with all kappa_j in (0,1), ker Q cap psi^perp = 0 and POS is strict).  Control: in the
+  certified (10,11,29) (nine blocks, sigma > 0, not aligned) X != P - Q (error 1e-2), as it must.
+  check1.py: general 3-path formula on 22 realizations x 6 orders (<= 7e-16); synthetic aligned subspace configurations
+  (random kappa with sum (kappa-1/2)^2 = 1/4, Y-sector 2, Z-sector 1, random A-basis): M_Z = (I+K)/2, M_Y = K^2,
+  X = P - Q Hermitian, X = M_Z + M_Y/2 - I/2, Pi_A Pi_Z Pi_Y Pi_A = X, all to 3e-16.
+
+* [entry 7] COMPACT FORMS (PROVED identities) and a heuristic count (NOT a proof).
+  (F1) Reflection form of the aligned pair, any |Y|: Phi := [<g_a|R_Z|g_y>] (R_Z = 2 Pi_Z - 1) is a co-isometry
+       (Phi Phi^* = I_10: R_Z maps psi -> psi, v_j -> -u_j, and kills nothing of S_A; the Y-sector is sent into R),
+       Phi s_Y = s_A, and G_AY := [<a|y>] = K Phi.  Since Phi = 2[<a|Pi_Z|y>] - G_AY with [<a|Pi_Z|y>] supported on
+       A-Y non-edges (triangle-freeness), K Phi = -(B_Y o Phi) (B_Y the 0/1 A-Y adjacency, o = Hadamard product):
+       the entries of K Phi are 0 on non-edges and equal -Phi on edges.  For |Y| = 10: K = -(B_Y o Phi) Phi^*, and the
+       diagonal of this identity is exactly (L) for A (||Pi_Y g_a||^2 = C_aa - c_a = c_a + (C^2)_aa), while
+       tr K + tr K^2 = -||G_AY||_F^2 + ||G_AY||_F^2 = 0 is sigma_AY = 0.
+  (F2) Cubic form of the A-Z pair, any |Z|: G := G_AZ = [<a|z>] satisfies G G^* = M_Z = (I+K)/2 and K G supported on
+       A-Z non-edges, i.e.   G = 2 B_Z o (G G^* G).   (Frobenius product with G gives back sigma_AY = 0.)
+  (Heuristic) For |Z| = 10 each Z-event is determined by N_A(z) up to s_z (eta_z = s_z C_N^{-1} s_N); the level-set
+       equations (10) and the orthonormality of zeta_z = M_Z^{-1/2} eta_z (45) are 55 real conditions on the data
+       (U_A, kappa) (45 + 8 real parameters, real case); the Y-side gives >= 55 more.  The aligned system is therefore
+       heavily overdetermined for |Y|, |Z| <= 12 -- but dependent equations occur (as in H33), so this is guidance only.
