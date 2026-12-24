@@ -12,8 +12,8 @@ def unit(v): return v / np.linalg.norm(v)
 def proj(vs): return sum(np.outer(v, v.conj()) for v in vs)
 def cr(rng, n): return rng.normal(size=n) + 1j * rng.normal(size=n)
 
-def build(x, rng, real=False):
-    dR = x - 6 if x > 10 else 2          # x = 10: dim R' = 2 (the d = 19 case) unless widened below
+def build(x, rng, real=False, wide=False):
+    dR = (x - 8) + (1 if wide else 0)   # x = 10: dim R' = 2 (d = 19) or 3 (wide); generic span(l_perp,b',C') <= x - 7
     for _ in range(2000):
         dRp = dR
         d = 15 + 2 + dRp
@@ -39,7 +39,7 @@ def build(x, rng, real=False):
         extra = []
         for _k in range(x - 10):          # extra C' vectors: perp e1 and c1 (no contribution to the triple product)
             v = sum(cc * vv for cc, vv in zip(crR(dRp - 1), Rb[1:]))
-            for w in [c1] + extra: v = v - np.vdot(w, v) * w
+            for w in [e1, f] + extra: v = v - np.vdot(w, v) * w   # perp e1 and c1
             extra.append(unit(v))
         L2 = (3 / 8) / (3 / 8 - T); L = np.sqrt(L2); alpha = np.sqrt(1 - L2)
         lperp = L * e1; l = alpha * ph + lperp

@@ -1,0 +1,12 @@
+entry 1 dichotomy/subspace identities, 60 synthetic models: worst 3.38e-16
+MZ form                                                        5.551e-17
+MY form                                                        2.220e-16
+X=1/9 offdiag                                                  4.389e-17
+min phi_C over 4-sets (>=1)                                    1.007e+00
+min phi_Cp over 5-sets (>=1)                                   1.090e+00
+max phi_Cp over 2-sets (<=1)                                   9.026e-01
+(M-b) phi=1, C_N^-1 s_N = 5/2 s_N, K eta = 0 on N              6.256e-16
+(M-d) zeta Gram (5/8)(6k-8)                                    9.723e-15
+Y size-2: phi=1, eta=5 s s_N, omega Gram (5/2)(9k/4-1/2)       2.908e-15
+Y size-5: phi=1, eta=2 s s_N, omega Gram (2/5)(9k-20)          4.885e-15
+size2+size5 compatibility <(I-P)1_N5, 1_N2> (must be 0 to coexist; = -1) -1.000e+00

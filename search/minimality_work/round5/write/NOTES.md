@@ -24,3 +24,5 @@ update header, README row 13, RESULTS.md rows (2), (4), section 3.10, Files.
    3.82 Proposition (cross-degree one)                 <- R3-DEG1 (fixed strictness), DEG1-COUNT, DEG1-E, D19-DEG1, HALL-H
    3.83 Proposition (connectivity, Hall)               <- CONN (corrected: positive), HALL
   Bullets in section 9 (smaller facts): GLOBAL-ID, PARSEVAL, MERGEQ, NOGO. Open questions only: RK1-CONJ, CONJ-DEG1-19.
+* 16:06 Session resumed after a pause (the harness paused the session; files unchanged since 11:43).
+  The 14:55 deadline has passed; continuing at full speed and reporting the overrun in issues.
