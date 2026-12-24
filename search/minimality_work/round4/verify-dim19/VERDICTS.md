@@ -38,7 +38,7 @@ positive). So n <= 25(|X|-9)/16: 25/16 = 1.5625 -> 1 for |X| = 10; 50/16 = 3.125
 (consistent: all rigid). An event of degree one towards both other contexts is counted once, fine. The round-3 bound
 1/24 (u >= 5/8 > 1/2) indeed already gives <= 1 for |X| = 10. Hypothesis "all events positive" is stated.
 
-## HALL-H (Lemma H) -- verdict: CORRECT (revised at 11:58 from "fixable-gap", see REVISION at the end of this entry)
+## HALL-H (Lemma H) -- verdict: CORRECT (revised at 11:55 from "fixable-gap", see REVISION at the end of this entry)
 Re-derived. SVD: with ONBs (psi, u_j) of S_X and (psi, v_j) of S_Y (principal vectors, <u_j|v_l> = k_j delta_jl),
 <g_x|g_y> = s_x s_y + sum_j conj(e_xj) k_j f_yj, so Y_XY = Ehat diag(1,K) Fhat^* with unitary Ehat, Fhat whose first
 columns are s_X, s_Y. Under the stated hypotheses alone (|X| = |Y| = 10, Y_XY invertible, S_X cap S_Y = C psi) all nine
@@ -64,7 +64,7 @@ consistent with the need for a simple singular value 1); in pairs with k = 1, po
 Part 2, 40 synthetic d = 19 pairs with PLANTED Hall-tight sets r = 1..5 (R-vectors = (Pi_B|S_A)^{-1} span g_S):
 N_Y(R) = S exactly, X_RS and X' invertible (smallest sv >= 0.065), m(R) < m(S), sv(X) = {1, k_j} to 1.7e-15.
 Part 3: generic n x n matrices with a p x q zero block are singular exactly when p + q > n (n <= 8, 0 mismatches).
-REVISION (11:58): the missing positivity is AUTOMATIC for two 10-event contexts of a GHZ realization, so the statement
+REVISION (11:55): the missing positivity is AUTOMATIC for two 10-event contexts of a GHZ realization, so the statement
 is correct as written. If X had an event of probability 0 it would have exactly 9 positive events (>= 9 by Lemma 1.1),
 and Theorem 1.2 (exclusions/01) would force >= 12 positive events in Y, but |Y| = 10; likewise for Y. So s_X, s_Y > 0
 entrywise. My counterexample above only refutes the pure linear-algebra version (two arbitrary orthonormal bases), which
@@ -98,8 +98,9 @@ first two hold in every d, since only the inequality direction of BLOCK-L1 is us
 The interpretation paragraph is heuristic (c_a = 0 is outside the hypotheses; NT's extra hypothesis p_j perp S_A is
 flagged by the author), not a claim.
 Optional sharpening found by the referee (proved, checked): span(A\a) = U'_A (+) C(psi - s_a g_a) orthogonally and
-E(psi - s_a g_a) = -s_a E g_a, so EXACTLY tr(P_U' E^2) = 9c_a/4 - c_a u_a/(4(1-c_a)); for a degree-one event
-(u_a >= 16/25, c_a <= 1/25) this gives tr(P_U' E^2) <= (25/12) c_a <= 1/12 (instead of 9c_a/4 <= 9/100).
+E(psi - s_a g_a) = -s_a E g_a, so EXACTLY tr(P_U' E^2) = 9c_a/4 - c_a u_a/(4(1-c_a)) = 2c_a/(1-c_a) (for every a in a
+10-event context; < 9c_a/4 unless a is rigid); for a degree-one event (c_a <= 1/25) this gives tr(P_U' E^2) <= 1/12
+(instead of 9c_a/4 <= 9/100), and the d = 19 tolerances 9c_a become 8c_a/(1-c_a) <= 1/3.
 Numerics (ref_blocks.py, ref_deg1E_exact.py; all 90 events of 10-event contexts in the 21 realizations): dim U' = 8,
 U' inside span(A\a) (err 4e-15), tr(P_span(A\a)E^2) = 9c_a/4 (err 2.3e-15), tr(P_U'E^2) <= 9c_a/4 (max +2.3e-15,
 attained at rigid a), block sum <= 4 tr(P_U'E^2) (max -0.23), exact formula above to 2.6e-15.
@@ -140,3 +141,45 @@ equalities occur) with the norm split exact to 2.1e-15. Splits: perp-Gram rank 1
 exactly the two orderings with the split context last (point split, line split, point-C + B-line split); rank 2 on the
 two twin pairs of the double point split; explicit C-split of H33 with a = 0.6 and a = 0.3+0.4i: block diag
 (|b|^2, |a|^2), |off-diagonal| = |ab|, det 0. H33, blow-ups and degenerate ones: perp term 0 in all six orderings.
+
+## Addendum (11:56): overlaps with already verified results (novelty, not correctness)
+* R3-DEG1: the round-3 form c_a <= f(c_b) <= 1/24 was already refereed CORRECT in round4/verify-twoten (DEG1). New here:
+  the sharpening c_x/(1-c_x) <= f(c_y) (so c_x <= 1/25, u_x >= 16/25) -- correct. Part (c), c_x <= c_y(1-c_y)/(1+3c_y),
+  is NOT new: it is the three-sector harmonic bound c_x(1/alpha + 1/beta + 1/rho) <= 1 (exclusions/01 after Lemma 1.1)
+  with alpha = c_y minimised over beta (beta = (1-c_y)/2), i.e. h(c_y) of Thm 3.17 / twoten F3. Also (b) at c_y = 1/9
+  gives c_x <= 0: a rigid event is never the unique neighbour of a positive event (direct check: E g_y = 0 would make
+  <g_x|E|g_y> = (s_x/2s_y)(2/3) vanish).
+* HALL-H: the general inequality m(R) <= m(N_Y(R)) is round-3 HALL (twoten F2, "c(S) <= c(N(S))"), refereed CORRECT in
+  round4/verify-twoten; the bound p_w + q_w <= 10 is round-3 O1 / twoten's Frobenius-Koenig bound. New: (H1), the
+  strictness in (H2) under S_X cap S_Y = C psi, and the r / (10 - r) split in (H3).
+
+## CONJ-DEG1-19 (status: conjecture) -- not refereed as a theorem; evidence items checked
+(2), (3) are R3-DEG1 / DEG1-COUNT / D19-DEG1 / DEG1-E, verified above. (4) confirmed: no test realization has a
+positive cross-degree-one event (min cross degree 2; ref_deg1.py). (1) cites round-3 Theorem A1 (aligned d = 19), which
+CONTEXT4 lists as "claimed, not yet verified". I re-read its proof (round3/dim19 entry 3) step by step: E|T_j traceless
+=> E^2 = rho_j^2 on T_j; summing Lemma 1.1 over A (sum_a |<alpha_j|g_a>|^2 = 1) gives sum rho_j^2 = 1/4, t_j >= 0;
+e_j x_j = (s_a/s_b) f_j from Pi_B g_a = (s_a/s_b) g_b; the chain 2c_a >= (c_a/c_b) sum t_j|f_j|^2 = 2c_a forces
+t_j f_j = 0, so c_b = 0; and sigma_XY = 0 => aligned via the slack identity. I found no error (not part of this
+assignment; the round-4 "aligned" direction claims a generalization to any d, not refereed here). The "robust NT /
+robust Cor 3.2" equivalence in the statement is a heuristic target, not an equivalence that was proved.
+
+## Extra check (11:58): GLOBAL-ID as pure linear algebra (ref_global_synth.py)
+Random orthonormal 10-families sharing psi (no GHZ conditions), d = 19 and 23, with and without an extra shared
+direction of A and B (singular I - Y_AB Y_AB^*, exercising the Moore-Penrose inverse): identity err <= 3e-13; perp term
+~1e-30 exactly when S_A + S_B = C^d (generic d = 19), nonzero otherwise. The identity needs no GHZ structure; only the
+Hadamard split of D uses triangle-freeness.
+
+## SUMMARY TABLE (11:59 UTC)
+| id | verdict | note |
+|---|---|---|
+| R3-DEG1 | fixable-gap (minor) | (a)-(c) correct; the gloss "S_X cap S_Y = C psi in all open partitions" is false for (B,C) of (10,11,11) (dim 2 in d = 20); fix: c_x < c_y holds unconditionally for positive events (g_x = g_y would give x no Z-neighbour). (c) = known harmonic bound h(c_y). |
+| DEG1-COUNT | correct | arithmetic from R3-DEG1(b) and sum_X u = |X| - 9 |
+| HALL-H | correct | positivity used in (H2) is automatic (Thm 1.2: a 10-event context with a probability-0 event forces >= 12 events elsewhere); add that citation. General inequality = round-3 HALL; new: H1, strictness, H3 split |
+| D19-DEG1 | correct | (ii) fails in splits as stated; the summary sentence "C1-C6 do not fail for splits" is inconsistent with this |
+| DEG1-E | correct | first two inequalities hold in any d; exact value tr(P_U' E^2) = 2c_a/(1-c_a) (<= 1/12 at degree one) |
+| BLOCK-L1 | fixable-gap (minor) | statement correct; proof infers "no sectors" from Y' (+) Z' = W, which does not exclude sectors; cite Cor 3.62 (nine blocks) |
+| GLOBAL-ID | correct | all six orderings re-checked (4.2e-15); perp term in a split is nonzero only in the two orderings with the split context last; twin block off-diagonal is conj(ab) in Lemma 3.63's convention |
+| CONJ-DEG1-19 | (conjecture; unverifiable) | evidence accurate; item (1) cites round-3 Theorem A1 (unrefereed; proof re-read, no error found) |
+Scripts: ref_deg1.py, ref_blocks.py, ref_deg1E_exact.py, ref_global.py, ref_global_synth.py, ref_hall.py (this folder).
+
+Report closed 12:00 UTC (before the 13:40 deadline). Note on DEG1-E sharpening: verified as tr(P_U' E^2) = 2c_a/(1-c_a) exactly (ref_deg1E_exact.py asserts both forms agree).

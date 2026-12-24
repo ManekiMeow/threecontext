@@ -31,7 +31,7 @@ def build7(p, q, k, tries=200):
         kk = rng.normal(size=k) + 1j * rng.normal(size=k); kk -= ell * (ell.conj() @ kk); kk /= np.linalg.norm(kk)
         a = Yp @ (Yp.conj().T @ ell); b = Zp @ (Zp.conj().T @ ell)
         c0 = a.conj() @ b - (a.conj() @ kk) * (kk.conj() @ b); rad = (a.conj() @ kk) * (kk.conj() @ b)
-        th = np.linspace(0, 2 * np.pi, 2001); qv = c0 + (np.exp(1j * th) - 1 + 1) * rad - rad + rad * 0  # placeholder
+        th = np.linspace(0, 2 * np.pi, 2001)
         qv = a.conj() @ b + (np.exp(1j * th) - 1) * rad
         sgn = np.sign(qv.imag); idx = np.where(sgn[:-1] * sgn[1:] < 0)[0]
         cand = []

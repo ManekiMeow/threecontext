@@ -20,5 +20,6 @@ for R in base_realizations() + extra_realizations() + split_realizations():
             tr = np.trace(PU @ E2).real
             u = 1 - 9 * c[a]
             pred = 9 * c[a] / 4 - (c[a] * u / (4 * (1 - c[a])))
+            assert abs(pred - 2 * c[a] / (1 - c[a])) < 1e-14   # same number: = 2c_a/(1-c_a)
             worst = max(worst, abs(tr - pred)); n += 1
-print("exact formula tr(P_U' E^2) = 9c_a/4 - c_a u_a/(4(1-c_a)): max err %.1e over %d events of 10-event contexts" % (worst, n))
+print("exact formula tr(P_U' E^2) = 9c_a/4 - c_a u_a/(4(1-c_a)) = 2c_a/(1-c_a): max err %.1e over %d events of 10-event contexts" % (worst, n))

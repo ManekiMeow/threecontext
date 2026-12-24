@@ -183,3 +183,42 @@ Its reduction statement is accurate: by R3-NT/RK1-8 the open cases are exactly t
 tail (D_Y, D_Z disconnected by GP8) and the seven-plane normal form in all four partitions (contains the images of
 d = 19 (10,10,10) rank-one contexts by RK1-SPLIT). The sanity remark (point blow-ups have rank-one 10-contexts with
 eight planes, so context sizes or positivity must be used) is confirmed by Part B.
+
+### Addendum to RK1-ID (11:57): general-rank row/column identities (verify_rowcol_general.py, log)
+Referee's derivation, valid for every context A (any size, any rank), other context X, a in A, x in X:
+  3c_a(1 - 3f_X(a)) = 2<g_a|Pi_X E|g_a> - 4 sum_{x in N_X(a)} |<g_x|E g_a>|^2   (right side real),
+and the column formula is the same identity with the roles of the two contexts exchanged. For rank one,
+2<g_a|Pi_X E g_a> = lam_a<g_a|v2> = nu|lam_a|^2 + lam_a<g_a|kappa_X>, 4|<g_x|E g_a>|^2 = |lam_a|^2|phi_x|^2 and
+2<g_x|Pi_A E g_x> = <v2|g_x><g_x|v1> (Pi_A E = l h*), which gives exactly RK1-ID (c), (d), (e). Tested on all ordered
+context pairs of all 22 realizations (ranks up to 29, so the analogues of the kappa- and w-terms are non-zero and
+of size up to 1): errors <= 2.7e-15, imaginary parts <= 4.9e-17. This tests the mechanism of (c)-(e) beyond the
+kappa = w = 0 instances.
+
+### Extra checks (11:58)
+* NOTES entry 8 (not a structured claim): the Lemma 1.1 form 1 - 9c_y = (1 - 4nu_Y)A_y^2 + B_y^2 + 4 sqrt(nu_Y) A_y Phi_y
+  re-derived as 4||E t||^2 = ||t||^2 + 8 Re<t|Pi_A Pi_Z|t> = A^2 + B^2 + 8 sqrt(nu_Y nu_Z) tau_Y A B for the tail part t
+  of g_y (identical after expanding Phi_y); the reduced column formula Phi_y(sqrt(nu_Y)A_y - U_y Phi_y) is RK1-ID(d)
+  with v2 = sqrt(nu_Y) yhat1 + 2 sqrt(nu_Z) tau_Y yhat2 in Y_R (R reduces E). Consistent.
+* Citation "d20 entry 10" in RK1-8 exists (round2/d20/NOTES.md entry 10) and says: x1 = 0 iff some pair has eight
+  blocks; matches Thm 3.70 in exclusions/13.
+
+## SUMMARY TABLE (11:58)
+
+| claim | status claimed | verdict | note |
+|---|---|---|---|
+| R3-F6 | proved | correct | all of (i)-(iii) re-derived; numerics on every context of 22 realizations (<= 7.7e-15) |
+| R3-TRINE | proved | correct | rank 0 excluded by tr Omega = 1 (|A| = 10, implicit) |
+| RK1-TRIPLE | proved | correct | independent cross-check: tr Omega = r + 8 Re tr(P_L Pi_Y Pi_Z) |
+| RK1-ID | proved | correct | (a)-(f) re-derived; general-rank row/column identity tested on all pairs (<= 2.7e-15); (f) vacuous on test set |
+| RK1-CHAR | proved | fixable-gap | "multiplicity 8" must read "at least 8" (9 iff nu_Y = 1/4; subspace example built) |
+| R3-NT | proved | correct | chain via R3-TRINE, R3-F6, Cor 3.62, triple identity, Lemma 3.68, Cor 3.56(3)/3.62 |
+| RK1-8 | proved | correct | (a)-(e) re-derived; d = 20 identification with (i-gen) exact |
+| GP8 | proved | correct | = step 6 of Lemma 3.68; (T1) not even needed; vacuous on the test set |
+| RK1-7 | proved | fixable-gap | sign error in (S3) "likewise for Z with y and z swapped": the z_N-terms carry -(sqrt3/2) alpha; no downstream effect |
+| RK1-SPLIT | proved | correct | split/blow-up invariance tested on all 10-contexts; d = 19 needs events spanning C^19 (automatic) |
+| RK1-CONJ | conjecture | unverifiable | not claimed proved; its reduction statement is accurate |
+
+No claim is wrong. Files: VERDICTS.md, verify_rank1.py (+ .log), verify_synth.py (+ .log), verify_char.py (+ .log),
+verify_rowcol_general.py (+ .log), all in round4/verify-rank1/.
+
+Referee finished 12:00 UTC (before the 13:40 deadline); the summary table above is final.
