@@ -8,14 +8,14 @@ M:  V^* E^2 V = I/4 - (3/4) Y + Y^3 - (9/4) s s^T,  G = I + Y.
 import itertools
 import numpy as np
 from fractions import Fraction as Fr
-from rlz import base_realizations, extra_realizations
+from rlz import base_realizations, extra_realizations, split_realizations
 
 rng = np.random.default_rng(5)
 
 
 def p1_and_M():
     print("P1 and M identity")
-    for R in base_realizations() + extra_realizations():
+    for R in base_realizations() + extra_realizations() + split_realizations():
         V = R.V; G = V.conj().T @ V; n = G.shape[0]; Y = G - np.eye(n)
         s = V.conj().T @ R.psi            # should be real >= 0 after rephasing
         imag = np.abs(s.imag).max(); s = s.real

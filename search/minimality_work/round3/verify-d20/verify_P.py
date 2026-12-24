@@ -2,7 +2,7 @@
 Independent code (does not reuse the round-2 scripts)."""
 import itertools
 import numpy as np
-from rlz import base_realizations, extra_realizations, check_real
+from rlz import base_realizations, extra_realizations, split_realizations, check_real
 
 TOL = 1e-9
 
@@ -68,7 +68,7 @@ def analyse(R):
 
 
 if __name__ == "__main__":
-    for R in base_realizations() + extra_realizations():
+    for R in base_realizations() + extra_realizations() + split_realizations():
         err, tri = check_real(R)
         print("== %s  d=%d  (realization check err %.1e, triangles %d)" % (R.name, R.D, err, tri))
         for l in analyse(R): print(l)

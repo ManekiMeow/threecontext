@@ -1,8 +1,8 @@
 """D20-8 last identity, which only needs (T1): 3c_a(2 - 3(f_B(a)+f_C(a))) = |lam_a|^2 (nu_B + nu_C - 4||Q_a h||^2),
 Q_a = projector onto span N_B(a) (+) span N_C(a).  Tested on all 10-event contexts with a one-line E-image."""
 import numpy as np
-from rlz import base_realizations, extra_realizations
-for R in base_realizations() + extra_realizations():
+from rlz import base_realizations, extra_realizations, split_realizations
+for R in base_realizations() + extra_realizations() + split_realizations():
     G = R.V.conj().T @ R.V; adj = np.abs(G) > 1e-9; np.fill_diagonal(adj, False)
     for k in range(3):
         if len(R.I[k]) != 10: continue

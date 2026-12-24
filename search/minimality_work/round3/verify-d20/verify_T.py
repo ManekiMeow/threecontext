@@ -8,7 +8,7 @@ Part 2: projector models  C psi (+) 8 common trines (+) tail T = C^3  for (10,11
 """
 import itertools
 import numpy as np
-from rlz import blowup, base_realizations, extra_realizations
+from rlz import blowup, base_realizations, extra_realizations, split_realizations
 
 np.set_printoptions(precision=4, suppress=True)
 rng = np.random.default_rng(11)
@@ -16,7 +16,7 @@ rng = np.random.default_rng(11)
 
 def part1():
     print("PART 1: Lemma T identities on realizations with a 10-event context of rank-1 E-image")
-    for R in base_realizations() + extra_realizations():
+    for R in base_realizations() + extra_realizations() + split_realizations():
         G = R.V.conj().T @ R.V; adj = np.abs(G) > 1e-9; np.fill_diagonal(adj, False)
         s = np.sqrt(R.c)
         for k in range(3):

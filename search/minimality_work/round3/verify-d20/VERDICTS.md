@@ -90,7 +90,7 @@ principal angles unchanged (8 blocks each, same kappas), e enters exactly the ca
 and the B-/C-sectors of (A,B), (A,C) (3 -> 4), e in S_B cap S_C to 3e-16, Pi_A e = 0.
 The logical consequence ("no positive (10,11,11) in d = 20" => d_min = 20) is correct.
 
-## D20-3 (Lemma T, one-line tail) -- VERDICT: correct (one citation in the "in particular" clause to be fixed)
+## D20-3 (Lemma T, one-line tail) -- VERDICT: fixable-gap, citation only (Lemma T itself: every step correct)
 
 Every step re-derived:
 (1) {g_a} is an ONB of S_A, so sum|lambda_a|^2 = 1, sum s_a lambda_a = <l|psi> = 0; Lemma 1.1 gives |lambda_a|^2 ||h||^2 =
@@ -231,3 +231,29 @@ a spectral function of G), with diagonal f(0) - (f(2)/3)c_x; for f_r this is 2r^
 cross-context consequence the bound c_a + c_b <= 2r^3/kappa_r = 3r^3/((2-r)^2(1+r)) is increasing in r, so r = 1/2
 (c_a + c_b <= 1/9) is the best. So the qualitative conclusion ("M is the useful one; no information beyond the zero
 pattern") stands, but the classification of the cubics is wrong.
+
+### Log addendum
+* Added four vertex-split realizations to the test set (`rlz.split`: replace g_u by twins a g_u + b e, -b g_u + a e
+  with a new direction e in no other context): point split (10,12,12) d=21 (positive, 34 events), line split
+  (9,13,12), double point split (11,12,12) d=22, point-C blow-up + B-line split (10,13,13) d=22. All checks re-run
+  (`verify_P.log`, `verify_T.log`, `verify_P1M.log`, `verify_D8.log`): 28/28 Lemma P(4) predictions true, every
+  equality pair exact with E g_x = P_cap g_x/2, P1 and the M identity hold, D20-8 identity holds.
+  The point split (10,12,12) is a further instance of (T1)-(T3) with nu = 0 for BOTH other contexts (|X| = 12):
+  consistent with Lemma T, and it shows again that |X| <= 11 cannot be relaxed to 12.
+* Round-2 scripts check_onethird.py, check_lemmaT.py re-run: output matches the claims.
+
+## SUMMARY OF VERDICTS (session 1, complete)
+| claim | verdict | note |
+|---|---|---|
+| D20-6 Lemma P | correct | every step re-derived; 28 numerical instances incl. zero-probability events |
+| D20-7 Corollary P2 | correct | also gives S_A1 cap S_A2 = C psi in (10,10,12) (not in Cor 3.56) |
+| D20-1 blow-up reduction | correct | genericity not needed; pair structure checked numerically on analogues |
+| D20-3 Lemma T | fixable-gap (citation only) | lemma fully correct; "by Corollary 3.56 ... every partition <= 32" misses (A1,A2) of (10,10,12): cite D20-7(c)/K2; remark (b) "nu = 0 is (H)" needs (T1) too |
+| D20-4 Theorem A' | correct | conditional on Lemma T, D20-2, Cor 3.56(4) |
+| D20-5 Theorem B' | correct | conditional on Lemma T, Cor 3.56(3) |
+| D20-2 shape lemma | correct | |
+| D20-8 (i-gen) facts | correct | partial; does not close (i-gen) |
+| D20-9 erratum | correct | corrected spectrum realized by a g = 0 tail |
+| dim19 P1 | correct | equality on H33/blow-ups, strict on certified |
+| dim19 M identity | fixable-gap | identity and P1/cross-context consequences correct; "only other cubic is (2-y)(1+y)^2" false (family (y-r)^2(y+2r), r in [1/2,2]) |
+Side finding: pair_intersection.Real rephasing is wrong for complex realizations (harmless for the real test set).

@@ -102,13 +102,35 @@ def extra_realizations(rng_seed=7):
     return out
 
 
+def split(R, u, a=0.6, name=None):
+    """vertex split: replace g_u by twins a g_u + b e, -b g_u + a e (same context, new direction e, nothing else)."""
+    V = R.V.copy(); D, n = V.shape
+    V = np.vstack([V, np.zeros((1, n), dtype=complex)]); e = np.zeros(D + 1, dtype=complex); e[-1] = 1
+    b = np.sqrt(1 - abs(a) ** 2); gu = V[:, u].copy()
+    V[:, u] = a * gu + b * e
+    V = np.hstack([V, (-b * gu + np.conj(a) * e)[:, None]]); ctx = list(R.ctx) + [R.ctx[u]]
+    sizes = tuple(ctx.count(t) for t in range(3))
+    return fix_phases(Real(V, ctx, name or ("split(%s; %d) %s" % (R.name, u, sizes))))
+
+
+def split_realizations():
+    H = h33(); out = []
+    p0 = H.I[0][0]; p1 = H.I[0][4]; b0 = H.I[1][0]
+    out.append(split(H, p0, 0.6, name="point split (10,12,12)"))
+    out.append(split(H, b0, 0.7, name="line split (9,13,12)"))
+    out.append(split(split(H, p0, 0.6), p1, 0.8, name="double point split (11,12,12)"))
+    pc = blowup("point-C")
+    out.append(split(pc, pc.I[1][3], 0.5, name="point-C + B-line split (10,13,13)"))
+    return out
+
+
 def base_realizations():
     return [h33(), blowup("point-C"), blowup("point-B"), blowup("B-C"),
             certified("10_11_29"), certified("11_11_16"), certified("11_11_14")]
 
 
 if __name__ == "__main__":
-    for R in base_realizations() + extra_realizations():
+    for R in base_realizations() + extra_realizations() + split_realizations():
         err, tri = check_real(R)
         print("%-50s d=%2d sizes %s  min c = %.3e  ortho/psi err %.1e  triangles %d" % (
             R.name, R.D, tuple(len(I) for I in R.I), R.c.min(), err, tri))
