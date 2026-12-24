@@ -76,7 +76,7 @@ Hence for nu_X <= 1/2: D_X is empty or ONE star with k leaves (plus isolated ver
 k <= 2 if nu_X < 1/4 (K < -3), empty if nu_X = 1/4. So X covers at least 40 (resp. 43, 45) of the 45 pairs of A.
 (The triangle bound nu_X <= 1/12 of entry 2 is superseded: the triangle is impossible since sum s lam = 0 forces u <= 1/4.)
 
-## entry 4 (18:47 UTC) GUIDANCE (NUMERICAL, not a proof): pair-level probe pair_probe.py
+## entry 4 (written about 18:43 UTC) GUIDANCE (NUMERICAL, not a proof): pair-level probe pair_probe.py
 Eliminating Y, the pair (A,Z) of H8 is: orthonormal bases of S_A = (psi,u_j,l), S_Z = (psi,v_j,zh1,zh2) with G o K = 0,
 G = <a|z>, K = <a|Pi_Y|z>, G + 2K = rank two = (3 s_a s_z + conj(lam_a) phi_z). Real case, nu and kappa^2 <= 1 - nu free,
 random starts (no supports enumerated): |Z| = 11: 1475 runs, 0 solutions, best residual 1.289e-4 (recurring);
@@ -87,7 +87,7 @@ IDEA (robust Lemma 3.54): r_a = lam_a/s_a, f_z = phi_z/s_z. <g_a|g_z> = s_a s_z 
  c_z (3 + r_a f)(3 + r_a' f) <= 3/4 + (nu - 1/4) r_a r_a'  for all a != a' in N(z)   (PM).
  For nu <= 1/4 and two neighbours with r_a f, r_a' f >= 0 this gives c_z <= 1/12; sum c_z = 1 with 11 events needs c_z > 1/12.
 
-## entry 5 (18:52 UTC) PROMISING ROUTE (numerical so far): averaging certificate from the pair-mass bound
+## entry 5 (written about 18:45 UTC) PROMISING ROUTE (numerical so far): averaging certificate from the pair-mass bound
 For z put f = phi_z/s_z = alpha + beta (alpha = sqrt(nu) a_z/s_z, beta = kappa b_z/s_z, both real in the gauge of z). Weights w_a = c_a(3 + r_a f)
 (a in N(z)) sum to 1, sum w_a r_a = alpha, and EP-TAIL(ii) reads 1/c_z = 9 + alpha^2/nu + beta^2/kappa^2 + 4 alpha beta. With the probabilities c_z:
 E[alpha^2] = nu, E[beta^2] = kappa^2, E[alpha beta] = 0 (orthonormality of psi, zh1, zh2), so E[1/c] = 11.
@@ -96,12 +96,12 @@ for nu <= 5/12 or so; n_z >= 4: c_z up to 1/9, but only with large |beta|.
 AIM: p1, p2, p3 with p1 + p2 < 3 and p1 alpha^2/nu + p2 beta^2/kappa^2 + p3 alpha beta >= 3 for every admissible event; averaging over Z then
 gives 3 <= p1 + p2 < 3, a contradiction.
 
-## entry 6 (18:58 UTC) NUMERICAL: the averaging certificate exists with large slack for nu >= 0.2 (lp_probe.py, real case, (PM) assumed)
+## entry 6 (written about 18:48 UTC) NUMERICAL: the averaging certificate exists with large slack for nu >= 0.2 (lp_probe.py, real case, (PM) assumed)
 min p1+p2 (needs < 3) at (nu, kappa^2 = 1 - nu): 2.34 (0.2), 1.96 (0.25), 1.38 (0.33), 1.16 (0.4), 1.05 (0.5), 1.01 (0.7); at kappa^2 = (1-nu)/2:
 1.33 (0.25), 1.04 (0.4), 1.01 (0.5). It FAILS (> 4) at nu = 0.1, kappa^2 in {0.45, 0.9} and nu = 0.02, kappa^2 = 0.98. Next: use whichever of Y, Z works, with
 kappa_Y^2 <= 4 nu_Z(1-nu_Y-nu_Z)/(1-nu_Y) (C8-KAPPA). Still open: (PM) needs positive overlaps; real case only so far; no rigorous proof yet.
 
-## entry 7 (19:0x UTC) guidance results + PROVED per-event lemmas (robust Lemma 3.54 step c_z <= 1/12)
+## entry 7 (written 18:54 UTC) guidance results + PROVED per-event lemmas (robust Lemma 3.54 step c_z <= 1/12)
 GUIDANCE. Complex pair-level probe (pair_probe_cx.py): |Z| = 11: 518 runs, 0 solutions, best residual again 1.289e-4; |Z| = 12: 319 runs, 37 solutions,
 all nu = kappa = 0. Map of the real averaging certificate at maximal kappa (map_all.log): exists at (nuX, nuOther) = (.02,.02), (.03,.01), (.05,.02), (.1,.02),
 (.15,.02), (.15,.05), (.2,.02), (.2,.1), (.2,.2) and all nuX >= .2 tried; FAILS at (.05,.05), (.1,.05), (.1,.1), (.15,.15) (both contexts), so the
@@ -129,3 +129,66 @@ C8-THREE (real pair with (PM), nu_X <= 5/12). n_x = 3 => c_x <= 1/12.
    chi <= 0, and < 0 for one of them since X_i + X_j < 2. A third neighbour > 0 has X_k + X_i < 2 for the largest X_i, so chi(r_k) < 0 if X_i > 1 and <= 0 otherwise; one <= 0 has chi <= 0. So
    sum chi < 0, a contradiction. Exactly one neighbour a >= 0: a = 0 gives sum < 0; a > 0: (***) with -b: 3f(b - a) > t a b >= 0, so b > a, d > a and
    chi(a) < (3fa + a^2)/(9 + a^2) = m(a) <= m(b), contradiction to chi(a) = m(b) + m(d). None >= 0: sum < 0. QED
+
+## entry 8 (written 18:56 UTC) (PM) IS NOT AUTOMATIC; an UNCONDITIONAL replacement (RPM) (PROVED)
+neg_detail.py: in the rlz.py rank-one eight-plane cases with nu = 1 (|X| = 13, blow-ups) there ARE negative A-X overlaps (2 per case) and (PM) fails
+(8-9 pairs, excess up to 0.36); for nu = 0 all overlaps are positive. So every use of (PM) is CONDITIONAL (C8-THREE, entries 5-7).
+C8-RPM (no reality, no positivity). H8, X in {Y,Z}, x in X, f = phi_x/s_x, a != a' in N_A(x):
+   c_x |3 + conj(f)(r_a + r_a')/2|^2 <= 3/4 + (nu - 1/4) Re(conj(r_a) r_a') + (nu + kappa^2)|r_a - r_a'|^2/4.
+ Proof. (T2) at a != a': sum_{x' in C_aa'} G_ax' conj(G_a'x') = s_a s_a' (3/4 + (nu-1/4) conj(r_a) r_a'), G_ax' = s_a(3 s_x' + conj(r_a) phi_x').
+ With p = 3 s_x' > 0, z = conj(r_a) phi_x', w = conj(r_a') phi_x': Re (p+z)(p+conj w) = p^2 + p Re(z+w) + Re(z conj w) >= Re(z conj w) - |z+w|^2/4
+ = -|z-w|^2/4 = -|r_a - r_a'|^2 |phi_x'|^2/4. Use this for x' != x and sum_{x' != x}|phi_x'|^2 <= nu + kappa^2 - |phi_x|^2; the term
+ |r_a - r_a'|^2|phi_x|^2/4 moved to the left completes Re(3+z)(3+conj w) + |z-w|^2/4 = |3 + (z+w)/2|^2. QED
+
+## entry 9 (written 19:01 UTC) C8-ROBUST (PROVED, UNCONDITIONAL): explicit robust version of Lemma 3.54 in H8
+THEOREM. H8, X in {Y,Z}, omega = nu_X + kappa_X^2 (= sum_x |phi_x|^2). Then omega > 1/600. With C8-KAPPA: nu_X + 4 nu_X' > 1/600 for both orders.
+Proof. Suppose omega <= 1/600; we show c_x < 1/11 for every x, against sum_x c_x = 1, |X| = 11. Let c = c_x >= 1/11, phi = |phi_x|, f = phi/s_x, gauge f >= 0
+ (rotate all r_a by the phase of phi_x), r_i = r_{a_i} in C = R^2, x_i = Re r_i, R_i = |r_i|^2 = 9u_i/(1-u_i), n = n_x. phi^2 <= omega, f^2 = phi^2/c <= 11 omega.
+ (RPM'), i.e. C8-RPM with |r+-r'|^2 expanded: A r_i.r_j + B(x_i + x_j) + C <= D(R_i + R_j) for i != j in N, where
+   A = 1/4 - nu + (phi^2+omega)/2 in [1/4 - omega/2, 1/4 + omega], B = 3 s_x phi, C = 9c - 3/4, D = (omega - phi^2)/4 <= omega/4.
+ With v_i = r_i + d e, d = B/A <= sqrt(omega)/A (e = unit real direction): A v_i.v_j <= -m + D(R_i+R_j), m = C - B^2/A = 9c(1 - phi^2/A) - 3/4
+   >= (9/11)(1 - omega/(1/4 - omega/2)) - 3/4 >= 0.0627 =: m0 (omega <= 1/600); d <= 0.1639.
+ n <= 2: c <= 1/12 by C8-TWO.
+ n >= 5: drop a neighbour with the largest u; four others give four vectors v_i in the plane, two of them with v_i.v_j >= 0 (a gap <= 90 deg). For two
+   neighbours other than the largest, 2u + v <= 1 (u >= v), so R_i + R_j <= 9 (convexity of 9u/(1-u); vertices (1/2,0), (1/3,1/3)). 0 <= -m0 + 9 omega/4 < 0: contradiction.
+ n = 4: again some pair has v_i.v_j >= 0, so R_i + R_j >= 4 m0/omega > 150.4 > 9; so the pair contains the neighbour 1 of largest u, and R_j <= 81/R_1
+   (u_1 + u_j <= 1), R_1 + 81/R_1 > 150.4, R_1 > 149.8. So the other three have total u at most t = 1 - u_1 = 9/(9+R_1) < 0.0567.
+ n = 3: (C1) is U = 3 f sum c_i x_i <= f sqrt(U(3-U)) (c_i|r_i| = sqrt(u_i(1-u_i))/3, Cauchy-Schwarz), so U <= 3 f^2 <= 33 omega <= 0.055 < t.
+ n = 3, 4, last step: three neighbours with total u <= t < 0.0567. Two of the three v's make an angle <= 120 deg (or one vanishes), so
+   A v_i.v_j >= -(A/2)|v_i||v_j| >= -(A/2)(3 sqrt(t/(2-t)) + d)^2 >= -0.0577 (sqrt(u/(1-u)) is concave for u < 1/4), while A v_i.v_j <= -m0 + D(R_i+R_j) <= -0.0627 + 0.0003. Contradiction. QED
+ So Lemma 3.54's conclusion persists in an explicit neighbourhood of (T3) (nu = kappa = 0), without reality, positivity or (T3).
+C8-PMSUM (CONDITIONAL: real pair with (PM)). If nu_X < 1/4 then kappa_X^2 >= 1/4 - 2 nu_X. Proof: for n_x >= 3, (PM) is A' r_i r_j + 3 s phi (r_i + r_j) + 9c - 3/4 <= 0,
+ A' = 1/4 - nu + phi^2 > 0; if phi^2 < (12c-1)(1/4-nu) then 9c - 3/4 > 9c phi^2/A', so the shifted reals v_i have pairwise negative products: impossible for
+ three reals. So phi_x^2 >= (12 c_x - 1)(1/4 - nu) (trivial for n_x <= 2 by C8-TWO); sum over X: nu + kappa^2 >= (12 - 11)(1/4 - nu). QED
+
+Checks of entries 3, 7, 8, 9 (19:02-19:06 UTC): check_rays.py (frame condition of C8-RAYS against eigenvalues on random p, q, K, t; star sizes), check_three.py (sympy
+identities of C8-THREE; 12e6 random triples: largest c allowed 0.0833325 < 1/12), check_robust.py (all constants of C8-ROBUST in interval arithmetic: m0 = 0.062709,
+Lambda = 150.50, t < 0.05668, 0.05754 + 0.00023 < m0; RPM == RPM' by sympy; RPM on 606 (pair, event) instances of the rlz.py rank-one cases, including
+nu = 1 with negative overlaps and the complex blow-up: max excess 2.4e-15; random search at omega = 1/600: no violating event).
+Entry times above were first written as guesses ahead of the clock; corrected to the file/clock times.
+
+## entry 10 (19:06 UTC) sharpening of C8-RAYS, and C8-NEG, C8-RIGID (PROVED)
+* One edge (p = q = 1 in (ii)): 8*8 >= (1-K)^2, so a D_X-edge needs -7 <= K_X <= 9, i.e. nu_X <= 1/7 or nu_X >= 1/3: D_X IS EMPTY for 1/7 < nu_X < 1/3.
+  A star with k >= 2 leaves needs k(8+(1-K)^2) < 72. So e(D_X) <= 2 for nu_X <= 1/7, 0 for 1/7 < nu_X < 1/3, <= 5 for 1/3 <= nu_X <= 1/2.
+* C8-NEG: an A-X edge with Re(3 + conj(r_a) f_x) <= 0 has 9 u_a u_x >= (1-u_a)(1-u_x), hence u_a + u_x >= 1/2 (|r_a||f_x| >= 3, |f_x|^2 <= 9u_x/(1-u_x) by C8-F).
+  So (PM) can fail at a pair {a,a'} only if a or a' has an X-neighbour x' with u_a + u_x' >= 1/2 (resp. a'). (All negative edges of neg_detail.py satisfy it.)
+* C8-RIGID: a rigid a in A has exactly four X-neighbours, of total u equal to 1, and one of them has A-degree >= 4 (X = Y and X = Z).
+  Proof: lam_a = 0 gives f_X(a) = 1/3, i.e. sum_{N}u_x = m_a - 3 <= 2 (sum_X u = 2); m_a = 3 or 5 would give >= 3 rigid X-events, against Corollary 3.2. a is isolated
+  in D_X, so its 4 neighbours cover nine events: sum (n_x - 1) >= 9.
+* COVER (final numbers): for nu_X <= 1/2, sum_{n_x >= 4}(C(n_x,2) - 3) >= 45 - 33 - e(D_X) >= 7 (>= 10 if nu_X <= 1/7, >= 12 if 1/7 < nu_X < 1/3).
+
+# FINAL REPORT (connect8; 19:08 UTC; revised deadline 19:25 UTC; about 53 min of working time)
+SUMMARY. The target (eight planes excluded in (10,11,11), d = 20, 21, 22) is NOT reached. H8 = positive (10,11,11) realization with eight common trine planes.
+ 1. The route "prove D_Y or D_Z connected" is closed for at least one context: nu_Y + nu_Z <= 1, and for nu_X <= 1/2 the graph D_X is empty or one star with <= 5
+    leaves (C8-RAYS), so it is never connected in any H8 realization. H8 must be excluded by showing that 11 X-events cannot cover (nearly) all pairs of A.
+ 2. PROVED, unconditional: C8-RAYS, C8-KAPPA, C8-BUDGET, C8-COVER/RIGID, C8-TWO (with C8-F), C8-RPM (with C8-NEG), C8-ROBUST (nu_X + kappa_X^2 > 1/600 for X = Y, Z: explicit robust
+    Lemma 3.54), C8-TS, C8-UNC.
+ 3. PROVED under the extra hypothesis (PM) for a real pair: C8-THREE (degree 3 => c_x <= 1/12 for nu_X <= 5/12), C8-PMSUM (kappa_X^2 >= 1/4 - 2nu_X). (PM) is not automatic.
+ 4. NUMERICAL: no pair-level solution with |X| = 11 (real 1475, complex 518 random starts; same residual 1.289e-4), while |X| = 12 gives the H33 point splits; an averaging
+    certificate p1 alpha^2/nu + p2 beta^2/kappa^2 + p3 alpha beta >= 3, p1+p2 < 3 exists (local search) for real positive pairs at all tried nu_X >= 0.2, not for complex ones.
+OPEN: the exclusion itself; a pair-level proof that |X| >= 12 (conjecture C8-PAIR).
+DEAD ENDS: (1) connectivity of D_X for nu_X <= 1/2 (false there); (2) (PM) as a fact (negative overlaps occur in the nu = 1 blow-ups); (3) the quadratic averaging certificate for
+ complex pairs, and for real ones near nu_Y ~ nu_Z in [.05,.15]; (4) RPM alone beyond omega ~ 0.021 (numerical threshold for "c_x < 1/11 for all x"); (5) budget alone: three or four
+ degree-4 events with U_x ~ 0.4 satisfy C8-BUDGET.
+FILES: NOTES.md, check_c8.py, check_rays.py, check_three.py, check_robust.py (checks of proofs); pair_probe.py, pair_probe_cx.py, pm_probe.py, pm_probe2.py, lp_probe.py, lp_map.py, lp_rpm.py,
+ beta_probe.py, p124_probe.py, omega_probe.py, neg_detail.py (guidance), logs *.log.

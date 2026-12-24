@@ -70,3 +70,14 @@ b ~ c => N_A(b), N_A(c) disjoint => U_b + U_c <= sum_A u = 1, f_A(b) + f_A(c) <=
  (E1') 2U_b - 1 = (2 n_b - 7 + gamma Phi_b r_b)/(1 + Phi_b^2),  Phi = phi/s, r = y/s.
 So a b with >= 4 A-neighbours and gamma Phi_b r_b > -1 is never adjacent to a c of the same kind.
 Sum rule: sum_b c_b(1+Phi_b^2)(2U_b-1) = 2 sum_a f_B(a) - 7 + gamma_B delta_B, and gamma_B delta_B + gamma_C delta_C > 0 iff nu < 1/4.
+
+### entry 8 (time stamp below) RIGOROUS PIECES (proofs in the final report)
+S2-BUDGET (any realization, any two contexts X,Y): with D_x = 2Re<g_x|Pi_Y E|g_x> - 4||Pi_Y E g_x||^2, P_XY := -sum_x D_x = -sum_y D_y
+  = 4 tr(Pi_X E Pi_Y E) - 2 Re tr(Pi_X Pi_Y E): f_Y(x) < 1, D_x <= c_x(6 - 4/(1-f_Y(x))), sum_x c_x/(1-f_Y(x)) <= 3/2 + P/4,
+  9 M_XY = 3 + P - 4 sum_{x !~ y}|<g_x|E|g_y>|^2, 1/tr(Pi_X Pi_Y) <= M_XY <= (2+P)/(6+P).
+S2-SHAPE: P_AB = gamma_B^2 - nu_B, P_AC = 4||Pi_C h||^2 - nu_C, P_BC = 4 nu_B nu_C - (3/2)alpha^2 (any |C|); closed column defect.
+S2-SPARSE: nu <= 1/2 => D_C^B has at most 8 edges; sum_c C(n_c,2) >= 37 (n_c = |N_B(c)|).
+S2-DEG34 (any two 10-event contexts X,Y): degrees |N_X(y)| in {3,4}, |N_Y(x)| <= 4; e = # pairs of X without common
+  Y-neighbour.  e = 0 => P_XY > 1/9;  e <= 2 => P_XY > 0.  (counting + 9M <= 3+P + no exact cover of K_10 by five 4-sets
+  and five 3-sets).
+Thu Dec 24 18:57:17 UTC 2026

@@ -1,0 +1,8 @@
+nuX 0.020 nuOther 0.010 k2 0.040 (fr 0.04): min p1+p2 = 3.1160 fail/unconverged p = [ 2.2232  0.8928 42.9725]  its 3 cuts 11  worst now 1.7993 n=3 x=[0.24 0.24 0.24] f=0.08 c=0.08082
+nuX 0.050 nuOther 0.010 k2 0.040 (fr 0.04): min p1+p2 = 4.3128 fail/unconverged p = [ 4.3128  0.     70.3797]  its 1 cuts 4  worst now -390.7852 n=4 x=[-1.291 -1.291 -1.291 -1.291] f=0.258 c=0.01053
+LP The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+nuX 0.100 nuOther 0.020 k2 0.078 (fr 0.09): min p1+p2 = 2.0000 fail/unconverged p = [1. 1. 4.]  its 0 cuts 2  worst now 0.0000 n=4 x=[-2.241 -0.127  0.158  2.477] f=0.0 c=0.11111
+LP The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+nuX 0.200 nuOther 0.020 k2 0.078 (fr 0.10): min p1+p2 = 2.0000 fail/unconverged p = [1. 1. 4.]  its 0 cuts 2  worst now 0.0000 n=4 x=[-1.752 -0.272 -0.08   2.447] f=0.0 c=0.11111
+LP The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+nuX 0.700 nuOther 0.020 k2 0.075 (fr 0.25): min p1+p2 = 2.0000 fail/unconverged p = [1. 1. 4.]  its 0 cuts 2  worst now 0.0000 n=4 x=[-0.963 -0.419 -0.21   1.746] f=0.0 c=0.11111

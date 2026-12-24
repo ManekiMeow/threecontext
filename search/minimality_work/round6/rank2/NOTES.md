@@ -184,6 +184,80 @@ PLAN: sharpen RK2-DEG by duality tr|Y| >= |tr(VY)|, V supported on D_X, ||V|| <=
   constraint needs Phi >= 1/8. Numerical guidance (grid, NOT a proof): D >= 3/4 => D' <= 0.561; max-min = 0.66662.
 
 ### entry 7 (18:55 UTC) KEY OBSERVATION (being proved)
-Numerically (dual_guid2.py): D_AB >= 7/12 forces D_AC + D_BC <= 0.9975 < 7/6 for the tails (Lagrangian dual bound, any
-dim C_R). And (DUAL) gives D > 7/12 for every pair when all degrees are <= 3 (to be proved case by case). Together:
+Numerically (dual_guid2.py): D_AB >= 7/12 seems to force D_AC + D_BC < 7/6 for the tails (Lagrangian dual bound, any
+dim C_R). [CORRECTION 18:58: this entry first said '<= 0.9975'. That was only the best value of a local search on the dual
+and is WRONG as an upper bound: true tails with D_AB >= 7/12 reach D_AC + D_BC = 1.0650 (check_tail3.py). The rigorous
+statement is the one certified by bb_tail.py: D_AC + D_BC <= 7/6 - 0.001 = 1.1657.] And (DUAL) gives D > 7/12 for every pair when all degrees are <= 3 (to be proved case by case). Together:
 r = 2, n_t = 7 in (10,10,x) forces a cross-degree >= 4. Writing a rigorous branch and bound (bb_tail.py) for the first part.
+
+### entry 8 (18:57 UTC) RK2-DEG+ (PROVED), RK2-TAIL3 (COMPUTER-ASSISTED), RK2-DEG3 (THEOREM, uses both)
+RK2-DEG+. Positive realization of an open partition, A a 10-event context, X another context, all A-X degrees <= 3
+(|N_X(a)| <= 3 and |N_A(x)| <= 3). Then tr|Y_X| = sum_{j<=9} |kappa_j^2 - 1/4| > 7/12.  (supersedes RK2-DEG's 1/2)
+Proof. D = D_X, B_ab = |N_X(a) cap N_X(b)|, delta = 1/9 - c >= 0, sum_A delta = 1/9. A has <= 2 rigid events (Cor 3.62).
+ (0) (DUAL), entry 6: tr|Y_X| >= (3/4)(1 - def), def = max over D-independent I of c(I) - c(N_D(I)) (I = empty gives 0).
+     Duality: max-flow min-cut on the bipartite double cover gives max sum W = 1 - max_{S'} [c(S') - c(N(S'))] over all S';
+     symmetrise W. With I = S' - N(S') (D-independent) one has N(I) subset N(S') - S', so
+     c(S') - c(N(S')) = c(I) - c(N(S') - S') <= c(I) - c(N(I)).
+ (1) sum_{b != a} B_ab = sum_{x in N(a)} (|N_A(x)| - 1) <= 6, and B_ab >= 1 unless ab is a D-edge.
+ (2) If def < 2/9, done: tr|Y_X| > (3/4)(7/9) = 7/12. Otherwise take I with c(I) - c(S) >= 2/9, S = N_D(I), i = |I|,
+     j = |S|, I cap S empty. c(I) - c(S) <= (i-j)/9 + delta(S), and delta(S) < 1/9 (else all >= i >= 3 events outside S are
+     rigid; i >= 2 + j - ... see below), so i - j + 1 > 2, i >= j + 2. Each a in I has B_ab >= 1 for the 9 - j events
+     b outside S, so j >= 3 by (1). With i + j <= 10: (j,i) in {(3,5),(3,6),(3,7),(4,6)}.
+     [delta(S) = 1/9 would make the 10 - j >= i events outside S rigid; c(I) - c(S) >= 2/9 with c(I) <= i/9 gives i >= 2, and
+      j >= 3, i >= j + 1 >= 4 rigid events: impossible. So delta(S) < 1/9.]
+ (3) j = 3: T = A - S has 7 events; equality in (1) for a in I: a has three X-neighbours, whose A-neighbourhoods are
+     triples inside T, B_ab = 1 on T - a, B_as = 0. An event t in T - I (at most two of them) meets every a in I in exactly
+     one block, all these blocks are triples inside T; they contain 2 I-events, or 1 (then the block is {t,t',a}). i = 6:
+     3 blocks; i = 5 (odd): 2 + 2 + 1, 3 blocks (or more). So t's X-neighbours are all of this kind, and no X-event joins T
+     to S: the A-X support is disconnected, against Prop 3.82(a). So j = 3 is impossible.
+ (4) j = 4, i = 6: T = A - S = I. For a in T let tau_a, q_a, r_a be the numbers of X-neighbours x with |N_A(x) cap T| = 3, 2, 1.
+     2 tau_a + q_a = sum_{b in T-a} B_ab in {5, 6} and tau_a + q_a + r_a <= 3 give (tau,q,r) = (2,1,0) or (3,0,0), so the
+     2-blocks are disjoint pairs, n_2 of them, and 3 n_3 = sum tau_a = 18 - 2 n_2: n_2 in {0,3}. n_2 = 0 disconnects T from S.
+     So n_2 = 3: T = three pairs P_1, P_2, P_3, P_k = N_A(x_k) cap T, N_A(x_k) = P_k or P_k + {s_k}, s_k in S, and these are
+     the only X-events joining T to S. So all pairs T x S except P_k x {s_k} are D-edges. If s_1 = s_2 = s_3 = s all exist, the
+     (at most three) X-neighbours of s are the x_k, so S - s is cut off from T + s: disconnected. So (renaming, and giving
+     missing s_k any values) either (alpha) s_1, s_2, s_3 are distinct, S = {s_1,s_2,s_3,s_0}, or (beta) s_1 = s_2 = s, s_3
+     different, S = {s, s_3, s', s''}.
+     [If two of them exist and are equal and the third is missing: (beta). If at most one or two distinct exist: (alpha).]
+     Use V >= 0 symmetric, supported on D-edges, ||V|| <= 1: tr|Y_X| >= |tr(VY)| = (3/4) sum_ab V_ab sqrt(c_a c_b), which is
+     concave in c on {c_a = 1/9 - delta_a, delta >= 0, sum delta = 1/9}, a simplex with vertices 'one c_v = 0, the others
+     1/9'. So tr|Y_X| >= (1/12) min_v (sum V - 2 r_v), r_v = row sums.
+     (alpha) V = x on s_k - (T - P_k), y on s_0 - T, y = 2x/3, x^2 = 3/32: ||V||^2 = 8x^2 + 6y^2 = 1; sum V = 32x, r_{s_k} =
+       r_{s_0} = 4x, r_a = 8x/3; bound 24x/12 = sqrt(3/8) = 0.6124 > 7/12.
+     (beta) V = 29/50 on s - P_3, 3/10 on s_3 - (P_1 + P_2), 1/5 on s', s'' - T. ||V||^2 = top eigenvalue of
+       [[2g^2 + 4b^2, 4 sqrt2 b^2],[4 sqrt2 b^2, 4a^2 + 8b^2]] (g = 29/50, a = 3/10, b = 1/5) <= 1, because (1 - 0.8328)(1 - 0.68)
+       = 0.053504 >= 32 b^4 = 0.0512. sum V = 9.52, max r_v = 1.2: bound 7.12/12 = 0.5933 > 7/12.  QED
+RK2-TAIL3 (computer-assisted, bb_tail.py + bb_hard.log). A_R, B_R 2-dim, C_R any dim, Re tr(P_A P_B P_C) = -1/8. Then the three
+numbers D_AB, D_AC, D_BC (sum over two cosines of |kappa^2 - 1/4|; computed on the 2-dim side) are not all >= 7/12.
+RK2-DEG3. In a positive realization of (10,10,x), x in {10,11,12}, a 10-event context A with r = 2 and n_t = 7 forces an event
+with >= 4 neighbours in another context. Proof: else RK2-DEG+ for (A,B), (A,C), (B,C) gives tr|Y| > 7/12 for all three; seven
+of the nine cosines of each pair are 1/2 (the common trine planes), so tr|Y_XY| = D_XY on the tails; the tail triple
+constraint is entry 2(c); contradiction with RK2-TAIL3.
+
+### entry 9 (18:59 UTC) checks of entry 8
+* check_degplus.py: 1400 (random connected support with degrees <= 3, deficit vector) cases, |X| in {10,11,12}, including
+  near-extreme deficits: def >= 2/9 never occurs outside the (4,6) structure (min bound 0.6667); LP value of max sum W equals
+  1 - def to 2.2e-16 (120 cases). Planted (4,6) structures (alpha), (beta), (alpha with a missing s_k): supported on D_X,
+  norms 1.000000, 0.997609, 1.000000, bounds 0.61237, 0.59333, 0.61237, as claimed.
+* check_tail3.py: inequality (*) with true sign operators on 60 random tails x 6 multipliers: slack >= 0.0060;
+  parametrisation vs direct 3.4e-14; box bound >= pointwise dual value on 4000 random boxes x 6 points (min gap 5.7e-5);
+  best true value of D_AC + D_BC with D_AB >= 7/12: 1.0650 (< 1.1657).
+* bb_tail.py: all three sign types closed; 487750 + 248 + 42 boxes, 8 s.
+* opt_nt.py (NUMERICAL, local optimisation, no proof): for n_t = 6 and 5 the max-min of the three trace norms stays at
+  0.5236 (k = 2) / 0.5269 (k = 3), attained at P_L phat = 0, i.e. at the n_t = 7 boundary. So RK2-DEG3 should extend to all
+  of r = 2; not proved (the sign operators live in dimension 3 or 4 there).
+
+### entry 10 (19:03 UTC) negative control for bb_tail; RK2-TAIL2 (COMPUTER-ASSISTED); RK2-D5 (PROVED)
+* bb_control.py: with target 1.05 (below the value 1.0650 reached by true tails) the search does NOT close (404001 open boxes at
+  the time limit); with target 1.10 it closes (1652813 boxes, 28 s). So D_AB >= 7/12 gives D_AC + D_BC <= 1.10 whenever neither
+  sign operator is -1 (the reflection-reflection type was run at 1.10; the two easy types only at 1.1657).
+* RK2-TAIL2 (bb_two.py, 3 parameters). For the tails: D_AB >= 3/4 => D_AC, D_BC <= 0.58; D_AB >= 2/3 => <= 0.70;
+  D_AB >= 7/12 => <= 0.75. Boxes 4663 / 2391 / 6728, below 1 s each. Negative control (3/4 => 0.54, true frontier about
+  0.56): not certified, as it must be.
+* RK2-D5 (PROVED). If every event a of A has sum_{x in N_X(a)} (|N_A(x)| - 1) <= 4 (for example |N_X(a)| <= 2 and
+  |N_A(x)| <= 3), then tr|Y_X| >= 3/4. Proof: every D_X-degree is >= 5. For a nonempty D-independent I, j = |N_D(I)| >= 5, and I
+  avoids N_D(I), so i <= 5. If i <= j - 1 then c(I) <= i/9 <= (j-1)/9 <= c(N_D(I)). If i = j = 5 then A = I + N_D(I) and every a
+  in I has all of N_D(I) as D-neighbours, so no X-event meets both parts and the A-X support is disconnected, against
+  Prop 3.82(a). So def = 0 and (DUAL) gives 3/4.  QED
+  Consequence with RK2-TAIL2 (0.58 < 7/12) and RK2-DEG+: r = 2, n_t = 7, and one pair as in RK2-D5 => BOTH other pairs contain
+  an event with >= 4 neighbours in the other context.

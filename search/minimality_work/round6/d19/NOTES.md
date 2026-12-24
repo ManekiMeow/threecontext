@@ -105,3 +105,30 @@ NEXT: strengthen with the neighbourhood classes (Y10, Y01, Y11, Y00): hypothesis
 * PLAN (THEOREM GOOD8): bad graph on a 10-context: arcs i -> j if no path i-Y-Z-j.  Pair cost >= 2/5 (ORD), triangle cost >= 3/4 (to be
   certified: c1+c2+c3 <= 1/4 for cyclic and transitive triangles; numerics 0.795, 0.970).  With sum u = 1 and <= 2 rigid events:
   no 3 disjoint edges, no triangle + disjoint edge, no C5, no K4  =>  vertex cover number <= 2  =>  >= 8 pairwise good events.
+
+## entry 8 (19:03): THEOREM GOOD8 (any d, any partition) [COMPUTER-ASSISTED: five exact certificates, cert_multi.py/.json]
+For a 10-event context A (positive realization, other contexts Y, Z) call {a, a'} GOOD if both ordered paths a - Y - Z - a' and
+a' - Y - Z - a exist (y in N_Y(a), z in N_Z(a'), y ~ z; and conversely).  Then there is a set of at most TWO events of A outside which
+every two events are good; in particular >= 8 events of A have pairwise incomparable Y-neighbourhoods and pairwise incomparable
+Z-neighbourhoods.  If A has an event a with one neighbour in Y (or Z), all pairs of A \ a are good.
+CERTIFICATES (arc i -> j: no path x_i - Y - Z - x_j; S positive definite, exact LDL^T, so the inequalities are strict):
+  pair: c1 + c2 < 8/45 (u-sum > 2/5);  2-star (chain i->j->k, or out-star j->i, j->k): c-sum < 4/15 (u-sum > 3/5);
+  triangle (cyclic or transitive): c-sum < 1/4 (u-sum > 3/4).
+PROOF. Exchanging the names of Y and Z reverses every arc, so the in-star follows from the out-star.  Let B be the graph of bad pairs;
+ sum_A u = 1, u >= 0.  (1) Three disjoint bad pairs: u-sum > 6/5.  (2) a 2-star and a bad pair disjoint from it: > 3/5 + 2/5 = 1.
+ (3) K4: summing the triangle bound over its 4 triangles, 3 sum u > 4 * 3/4 = 3.  So none of these occurs.  Matching number <= 2 by (1).
+ If it is 2, with disjoint edges 12, 34: by (2) no edge leaves {1,2,3,4} (15 gives the star {1;2,5} disjoint from 34), so B lives on 4
+ vertices and is not K4 (3): vertex cover <= 2.  If it is <= 1, B is a star or a triangle: vertex cover <= 2.  Off the cover all
+ pairs are good; and y in N_Y(a), z in N_Z(a') with y ~ z gives y not~ a', z not~ a, so N_Y(a) not in N_Y(a'), N_Z(a') not in N_Z(a).
+ If N_Y(a) = {y}, then u_a >= 16/25 (Prop 3.83(b)), and a bad pair in A \ a would give sum u > 16/25 + 2/5 > 1. QED
+Numerics (sdp_multi.py, star.py, p4.py): optimal costs: 0.4011; chain 0.6165, out-star 0.6473; triangles 0.795 / 0.970; K4 >= 1.455;
+ P4 0.934-0.967 (so P4 is not excluded); star with m leaves 0.787, 0.867, 0.916, 0.948, 0.971, 0.987 for m = 3..8.
+
+## entry 9 (19:06): checks and three hand-proved inequalities (any realization)
+* check_final.py: Z9 rank statement on all 68 orientations of test realizations with S_X+S_W = S_Y+S_W = C^d (0 failures); certificate identity
+  <S,G> = mu - sum c - sum lam_arc <Pi_Y x_i|Pi_Z x_j> on 12600 samples to 2.4e-15; bad graphs of all 9/10/11-event contexts have cover <= 2;
+  SIG identity on 200 random triples of 9-dim subspaces of C^18 to 6e-15.
+* check_far.py (all PASS): FAR (K-mass of events at distance >= 3 from x is <= u_x; equality occurs), FAR2 (8 m_R m_S + m_R + m_S <= 1),
+  COV, PINT (integrality inequality) -- proofs in the final report.
+* Dichotomy from GOOD8: if the bad graph is not a star, it contains a triangle or two disjoint edges, so 3 or 4 events carry > 3/4 of sum u.
+* NEXT: cost of a missing 2-path through Y only (<Pi_Y x|Pi_Y x'> = 0), for counting pairs covered by the ten blocks N_X(y).
