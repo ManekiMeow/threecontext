@@ -3,14 +3,15 @@
 Full proofs for [RESULTS.md](../RESULTS.md) §3.10.
 Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 
-**Statements:** Proposition 3.52, Theorem 3.53, Lemma 3.54, Theorem 3.55, Corollary 3.56, Proposition 3.57,
-Conjecture 3.58.
+**Statements:** Proposition 3.52, Theorem 3.53, Lemma 3.54, Theorem 3.55, Corollary 3.56, Lemma 3.59, Theorem 3.60,
+Proposition 3.61, Corollary 3.62, Proposition 3.57, Conjecture 3.58.
 
 **Computation files used:**
 
 * `search/pair_reduction.py`, `search/pair_reduction.log` (pair SDP, PG(2,3) census, third-context elimination)
 * `search/pair_intersection.py` (checks of Theorem 3.53, Lemma 3.54's hypothesis and the slack identities)
 * `search/pair_examples/` (exact certificates of Proposition 3.57, `verify_cert.py`, `exactcert.py`)
+* `search/s18_patterns.py` (the finite pattern check in step 8 of Theorem 3.60, exact fractions)
 
 Notation as in [01-basic-bounds](01-basic-bounds.md): events g_x, state ψ, probabilities c_x = |⟨ψ|g_x⟩|², rephased so
 that s_x = ⟨g_x|ψ⟩ = √c_x; S_k = span of context k, Π_k its projector, P = ψψ†, F = Π_1 + Π_2 + Π_3,
@@ -196,11 +197,123 @@ d ≥ dim(S_A + S_C) = 10 + |C| − 1.
    dim(S_B + S_C) = 22 − dim(S_B ∩ S_C) ≤ 20 and dim(S_A + S_B) = 20. ∎
 
 So in all four open partitions every pair involving a 10-event context meets only in Cψ, i.e. it is in the
-"near-rigid" regime σ ≤ 1/4 of Theorem 3.53(a) without the local normal form that Lemma 3.54 needs. A stability
-version of Lemma 3.54 (common-neighbourhood masses 1/12 up to an error below 1/12) would exclude (10,10,12) and
-probably (10,11,11).
+regime σ ≤ 1/4 of Theorem 3.53(a) without the local normal form that Lemma 3.54 needs. Section 5 removes the
+remaining case with eight blocks: only nine blocks are left (Corollary 3.62).
 
-## 5. Which pairs extend
+## 5. Ten-event contexts: the frame, the eight-block case and the nine-block regime
+
+In this section all events have positive probability. This is no loss for the minimality question: deleting the
+events of probability 0 leaves a realization with no larger contexts, again one of the open partitions by
+Theorem 1.2. Write u_x = 1 − 9c_x = 4‖Eg_x‖² (Lemma 1.1); an event is rigid if u_x = 0, and a 10-event context A has
+Σ_{a∈A} u_a = 1.
+
+**Lemma 3.59 (frame of a ten-event context).** Let A be a context with 10 events. The vectors
+y_a = (3s_a, 2Eg_a) ∈ C ⊕ C^d are unit vectors with Σ_A y_ay_a† = 9 ⊕ Ω, where Ω = 4EΠ_AE ≥ 0 has trace 1. For an
+event w outside A put x_w = (s_w, g_w). Then y_a†x_w = ⟨g_a|g_w⟩ for every a ∈ A adjacent to w, and
+Λ_{N_A(w)} x_w = (3s_w, 2EΠ_Ag_w), where Λ_N = Σ_{a∈N} y_ay_a†. Finally
+Σ_{a<b} (|y_a†y_b|² − 1 + u_a + u_b) = (tr Ω² − 1)/2 ≤ 0, with equality iff Ω has rank one.
+
+*Proof.* ‖y_a‖² = 9c_a + 4‖Eg_a‖² = 1 by Lemma 1.1. The off-diagonal block is 6Σ_a s_a(Eg_a)† = 6(EΠ_Aψ)† = 0, and
+tr Ω = Σ_a u_a = 1. For a ~ w the edge formula (step 1 of the proof of Lemma 3.54, which uses only triangle-freeness)
+gives ⟨g_a|g_w⟩ = 3s_as_w + 2⟨Eg_a|g_w⟩ = y_a†x_w. Non-adjacent events are orthogonal, so
+Λ_{N_A(w)}x_w = Σ_{a∈A} y_a⟨g_a|g_w⟩ = (3⟨ψ|Π_Ag_w⟩, 2EΠ_Ag_w) = (3s_w, 2EΠ_Ag_w). Last,
+81 + tr Ω² = tr(9 ⊕ Ω)² = 10 + 2Σ_{a<b}|y_a†y_b|² and Σ_{a<b}(u_a + u_b − 1) = 9 − 45; and tr Ω² ≤ (tr Ω)² = 1. ∎
+
+In the certified (10,11,29) graph of Proposition 3.57, tr Ω² = 0.17 for the 10-event context.
+
+**Theorem 3.60 (eight blocks and a sector).** Let A be a 10-event context and Y another context with S_A ∩ S_Y = Cψ,
+whose two-subspace decomposition has eight blocks and an A-sector Cq (q ⊥ S_Y). Let Z be the third context. Then Z
+has at least 12 events, and at least 13 if A has at least five non-rigid events.
+
+*Proof.*
+1. *Normal form.* In Theorem 3.53(a), σ_AY = Σ_{j≤8} κ_j(1 − κ_j) − 2 ≤ 0, so σ_AY = 0, every κ_j = 1/2 and every
+   slack term vanishes: Π_Z m_j = m_j and Π_Z p_j = 0. Each block T_j = span(p_j, m_j) carries a trine (A, Y and Z
+   restrict to the lines of u_j, v_j, m_j), so F = 3/2 on T = ⊕_j T_j and E = 0 on Cψ ⊕ T. These subspaces and
+   R = (Cψ ⊕ T)^⊥ reduce all three projectors; on R, Π_A = qq†, Π_Y = P_Q (Q the Y-sector, Q ⊥ q) and Π_Z = P_{Z''}.
+   Put α_a = ⟨q|g_a⟩, r = Π_Zq and t = ‖r‖² = ⟨q|r⟩. Then Eg_a = α_a(r − q/2) and ‖r − q/2‖² = 1/4, so |α_a|² = u_a
+   by Lemma 1.1, and Σ_a s_aα_a = ⟨q|ψ⟩ = 0. The edge formula gives ⟨g_a|g_y⟩ = 3s_as_y + 2ᾱ_aθ_y with θ_y = ⟨r|g_y⟩
+   (as q ⊥ S_Y), and ⟨g_a|g_z⟩ = 3s_as_z + ᾱ_aβ_z with β_z = ⟨q|g_z⟩. Also Σ_y|θ_y|² = ‖P_Qr‖² ≤ ‖r − tq‖² = t(1 − t).
+2. *Neighbourhoods in C².* The vectors y_a = (3s_a, α_a) ∈ C² are unit vectors with Σ_A y_ay_a† = diag(9, 1) (this is
+   Lemma 3.59 with Ω of rank one), and expanding ψ and q in S_A gives Λ_{N(z)}(s_z, β_z) = (3s_z, β_z) for z ∈ Z and
+   Λ_{N(y)}(s_y, 2θ_y) = (3s_y, 0) for y ∈ Y. A 2 × 2 Hermitian matrix with a non-zero kernel vector w is its trace
+   times kk† for a unit k ⊥ w. So Λ_{N(z)} = diag(3, 1) − (4 − |N(z)|)kk† and Λ_{N(y)} = diag(3, 0) + (|N(y)| − 3)k′k′†.
+   Positivity of Λ_N and of Λ_A − Λ_N, with s > 0, gives: |N_A(z)| ∈ {2, 3}, or |N_A(z)| = 4 and N_A(z) contains
+   every non-rigid event; and |N_A(y)| ≥ 3, with equality only for three rigid events.
+3. *Deficiency vectors.* Let n_a ∈ R³ be the Bloch vector of y_a (y_ay_a† = (1 + n_a·σ)/2) and d_a = ẑ − n_a. Then
+   |d_a − ẑ| = 1 and |d_a|² = 2(1 − n_{a,z}) = 4u_a; diag(9, 1) gives Σ_A n_a = 8ẑ, so Σ_A d_a = 2ẑ and, as
+   Σ_A|d_a|² = 4, Σ_{a<b} d_a·d_b = 0. Two points x, y of the sphere |x − ẑ| = 1 with midpoint M satisfy
+   x·y = 2|M|² − 2M_z ≥ 2|M|(|M| − 1) ≥ −1/2. In this language step 2 says: if |N(z)| = 3 then Σ_{a∈N(z)} d_a = ẑ + κ
+   with |κ| = 1, so |Σ_{N(z)} d_a|² = 2(1 + κ_z) = Σ_{N(z)}|d_a|² and the pair sum Σ_{a<b in N(z)} d_a·d_b vanishes; if
+   N(z) = {a, b} then d_a + d_b = 2κ, so d_a·d_b = 2 − 2(u_a + u_b), and d_a·d_b ≤ 4√(u_au_b) gives u_a + u_b ≥ 1/2.
+4. *Uncovered pairs.* The normal form gives Π_AΠ_ZΠ_A = P + P_U/4 + t qq† (P_U the projector onto span(u_j)), so for
+   a ≠ b, ⟨g_a|Π_Z|g_b⟩ = (3/4)s_as_b + (t − 1/4)ᾱ_aα_b = (1/4)y_a†G_ty_b with G_t = diag(1/3, 4t − 1). A pair with no
+   common Z-neighbour ("uncovered") is therefore G_t-orthogonal. Write y_a = (cos θ_a, e^{iφ_a} sin θ_a), so
+   u_a = sin²θ_a. For t > 1/4 a G_t-orthogonal pair has opposite phases and tan θ_a tan θ_b = T := 1/(3(4t − 1)); then
+   d_a·d_b = −w_ab with w_ab = 4T(1 − T)(1 − u_a)(1 − u_b) ≤ 4T(1 − T)/(1 + T)² ≤ 1/2, the last step being
+   (3T − 1)² ≥ 0. The partners of a lie on the line (G_ty_a)^⊥, so the G_t-orthogonal pairs form a disjoint union U* of
+   complete bipartite graphs between classes of equal y; a rigid event (y = e_1) is in none.
+5. *t = 1 forces three rigid events.* If t = 1 then r = q, so θ_y = 0, the A–Y edge overlaps are 3s_as_y, and
+   expanding s_a = ⟨ψ|g_a⟩ in S_Y gives m_Y(a) := Σ_{y~a} c_y = 1/3. Step 2 with k′ ⊥ (s_y, 0) gives
+   Λ_{N(y)} = diag(3, |N(y)| − 3), so λ_y := Σ_{a∈N(y)} u_a = |N(y)| − 3 ∈ {0, 1}. Then
+   Σ_y c_yλ_y = Σ_a u_am_Y(a) = 1/3, so Y-events of total mass 2/3 have λ_y = 0: their neighbourhoods are three rigid
+   events.
+6. *t ≤ 1/2, at least five non-rigid events.* For t ≠ 1/4 a G_t-orthogonal pair has tan θ_a tan θ_b = T′ with
+   T′ = 1/(3|1 − 4t|) ≥ 1/3 (equal phases if t < 1/4), so u_a + u_b ≥ min(1, 2T′/(1 + T′)) ≥ 1/2; for t = 1/4 there
+   is no such pair. Two disjoint uncovered pairs, or one with u_a + u_b ≥ 1, would use the whole budget Σu = 1 and
+   leave at most four non-rigid events. So the uncovered pairs form a star or a triangle. A star with nine edges has
+   nine equal leaves y_1, and y_0y_0† + 9y_1y_1† = diag(9, 1) forces det(diag(9, 1) − y_0y_0†) = 8 cos²θ_0 = 0, i.e.
+   s_0 = 0. Hence |U_Z| ≤ 8. By step 2 every |N_A(z)| ≤ 3, so each z covers at most 3 of the 45 pairs, 3|Z| ≥ 37 and
+   |Z| ≥ 13.
+7. *Over-coverage count (t > 1/3, at least five non-rigid events).* Let c(P) be the number of Z-events covering the
+   pair P, X = Σ_{P covered}(c(P) − 1) and E₂ = #{z : |N_A(z)| = 2}. Counting pairs inside neighbourhoods gives
+   X + 2E₂ = 3|Z| − 45 + |U_Z|. Summing the identities of step 3 over Z and subtracting Σ_{a<b} d_a·d_b = 0 gives
+   Σ_{P∈U_Z} w_P = Σ_{N(z)={a,b}}(2 − 2u_a − 2u_b) − Σ_{P covered}(c(P) − 1)d_P ≤ E₂ + X/2, by step 3. Hence
+   Σ_{P∈U_Z}(1 − 2w_P) ≥ 45 − 3|Z|.
+8. *t ∈ [1/2, 1], at least five non-rigid events.* Now T ∈ [1/9, 1/3], 8T(1 − T) ≥ 64/81 and
+   w_P ≥ 4T(1 − T)(1 − u_a − u_b), so 1 − 2w_P ≤ (17 + 64(u_a + u_b))/81. Summing over U*,
+   Φ := Σ_{P∈U*}(1 − 2w_P) ≤ (17|U*| + 64Δ)/81, where Δ is the maximum degree of U* (Σ_a deg(a)u_a ≤ Δ). Every term of
+   Φ is ≥ 0 and U_Z ⊆ U*, so Φ ≥ Σ_{P∈U_Z}(1 − 2w_P). Over all disjoint unions of complete bipartite graphs on at
+   most ten vertices the bound (17|U*| + 64Δ)/81 is at most 805/81 < 10, and it is ≥ 9 with |U*| ≥ 10 only for one
+   spanning block K(p, 10 − p), 2 ≤ p ≤ 5 (`search/s18_patterns.py`, exact fractions); if |U*| ≤ 9 then
+   Φ < |U*| ≤ 9, since every w_P > 0. A spanning block has two classes f, f′ with pff† + (10 − p)f′f′† = diag(9, 1),
+   so √p D^{−1/2}f and √(10 − p) D^{−1/2}f′ (D = diag(9, 1)) are orthonormal; this gives tan θ tan θ′ = 1/9 = T,
+   i.e. t = 1, with no rigid event, contradicting step 5. So Φ < 9, and step 7 gives 45 − 3|Z| < 9, i.e. |Z| ≥ 13.
+
+With at least five non-rigid events, steps 6 and 8 give |Z| ≥ 13 for all t. Otherwise A has at least six rigid events
+and Theorem 3.1 gives |Z| ≥ 12. ∎
+
+The edge blow-ups of H33 attain |Z| = 13: their (10,12) pair is of this type, with t = 1 and eight rigid events. They
+are the only instances among the test realizations, and every identity above holds there to 4·10⁻¹⁴ (round-2 scripts
+in `search/minimality_work/round2/stability/`).
+
+**Proposition 3.61 (two-dimensional intersections of a ten-event context).** If |A| = 10 and dim(S_A ∩ S_Y) = 2 for
+another context Y, then A has at least eight rigid events and both other contexts have at least 12 events.
+
+*Proof.* Theorem 3.53(b) gives |Y| ≥ 10, so k = |A| − 8 with |A| ≤ |Y|, and the proof of Theorem 3.55(a) verifies (H)
+for A and the third context. Step 4 of the proof of Lemma 3.54 uses only (H): the positive events of A form nine
+classes of mass 1/9, rigid singletons and at most one twin pair (or nine rigid events and one of probability 0). So A
+has at least eight rigid events, and Theorem 3.1 gives at least 12 events in each other context. ∎
+
+**Corollary 3.62 (only the nine-block regime remains).** In every realization of (10,10,10), (10,10,11), (10,10,12)
+or (10,11,11), every pair (A, Y) with |A| = 10 has S_A ∩ S_Y = Cψ, and its two-subspace decomposition has exactly
+nine blocks and no sector on A's side: A ⊖ ψ = span(u_1, …, u_9), Σ_j(κ_j − 1/2)² = 1/4 − σ_AY and σ_AY ∈ [0, 1/4].
+In particular the two 10-event contexts of (10,10,12) also meet only in Cψ.
+
+*Proof.* Theorem 3.53(b) gives dim(S_A ∩ S_Y) ≤ 2. Dimension 2 would need, by Proposition 3.61, at least 12 events in
+both other contexts of A, but one of them has at most 11 (in (10,10,12), the other 10-event context). So the
+intersection is Cψ, A ⊖ ψ (dimension 9) is spanned by one vector per block and the A-sector, and there are at least
+eight blocks; eight blocks means an A-sector, the case of Theorem 3.60. A has at most two rigid events (Corollary 3.2;
+in (10,11,11) three would force 12 events in the 11-event contexts by Theorem 3.1), hence at least eight non-rigid
+ones, and Theorem 3.60 would give the third context at least 13 events, more than any context of an open partition
+has. Finally Σ_j(κ_j − 1/2)² = 9/4 − Σ_jκ_j(1 − κ_j) = 1/4 − σ_AY. ∎
+
+The nine-block regime is not empty for ten-event contexts in general: in the certified (10,11,29) graph the 10-event
+context meets both other contexts only in ψ, with nine blocks (σ = 0.12 and 0.17). Two routes are known not to close
+it. Perturbation in σ alone fails: the nine-block family with σ = 0 still has nine free angles κ_j and is far from the
+trine normal form, and the error terms of the edge formula are as large as its main terms. Near-rigidity alone fails
+too: the 10-event context of (10,11,29) has all u_a in [0.064, 0.136], next to an 11-event context.
+
+## 6. Which pairs extend
 
 **Proposition 3.57 (computer-assisted, exact certificates).** There are three-context GHZ graphs with contexts
 (10,11,29) (50 events), (11,11,16) (38 events) and (11,11,14) (36 events), all events of positive probability.
@@ -241,7 +354,7 @@ the third context is limited collectively, by mutual orthogonality.
 Theorem 1.2 this reads: a 9-event context forces 12, a 10-event context forces 11. It would give d_min = 20 and leave
 (10,11,11) as the only partition below 33 events.
 
-## 6. Smaller facts and routes that do not close
+## 7. Smaller facts and routes that do not close
 
 * **Reflection form of Lemma 1.1.** For an event x of context k let Q_x be the projector onto
   span{g_y : y ∈ N_l(x)} ⊕ span{g_y : y ∈ N_m(x)} and R_x = 2Q_x − 1. Then (Π_l + Π_m)g_x = Q_x g_x, so
@@ -259,5 +372,6 @@ Theorem 1.2 this reads: a 9-event context forces 12, a 10-event context forces 1
   Conversely any family y_c ∈ W_{R_c} with Σ y_cy_c† ≤ Q and ⟨ψ|Σ y_cy_c†|ψ⟩ = 1 lifts to a third context. The trace
   route cannot count, though: for the (10,11) pair of Proposition 3.57 the minimum of tr K over all compatible third
   contexts is 10.34 (11,11: 10.30), while the third context needs far more events (27–29 found numerically).
-* **Spectral moments** (Σf = n − 3 and Σf(f − 3/2)² = (n − 27)/4 on ψ^⊥) admit the spectrum {2, (3/2)^18} for n = 32,
-  d = 20, so they alone exclude nothing.
+* **Spectral moments** (Σf = n − 3 and Σf(f − 3/2)² = (n − 27)/4 on ψ^⊥; the second is equivalent to
+  Σf(f − 1)(f − 2) = 6 Re tr(A′B′C′) = −6) admit the spectrum {1, 2, 2, (3/2)^16} for n = 32, d = 20, so they alone
+  exclude nothing.
