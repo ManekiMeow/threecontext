@@ -3,3 +3,7 @@
 {"type":"started","key":"v2:30763a1e5f0205af2701893c6ab704b6ddc0e8284337f6b0558770c5b26dc00b","agentId":"a71cad883979dcdbe","label":"attack:eightplanes","phase":"Attack"}
 {"type":"started","key":"v2:7110e37ce068040d0fa4b00d7e1b57e64d2ba589076b474bb0698342e8529319","agentId":"a5951a46ca8aca59f","label":"attack:seven","phase":"Attack"}
 {"type":"started","key":"v2:4af286ea94b2b505b5200a1ddab0841639b5203c9fd275f474407d5879b37fd9","agentId":"ae7f384d2a5c5b3aa","label":"attack:aligned2","phase":"Attack"}
+{"type":"started","key":"v2:30763a1e5f0205af2701893c6ab704b6ddc0e8284337f6b0558770c5b26dc00b","agentId":"a71cad883979dcdbe","label":"attack:eightplanes","phase":"Attack"}
+{"type":"started","key":"v2:d0065d78a7318b63e73845d1282b8fff3fae1c06b182aedef151399d70cee05e","agentId":"a130683594a068725","label":"write:r4","phase":"Write"}
+{"type":"started","key":"v2:7110e37ce068040d0fa4b00d7e1b57e64d2ba589076b474bb0698342e8529319","agentId":"a5951a46ca8aca59f","label":"attack:seven","phase":"Attack"}
+{"type":"started","key":"v2:4af286ea94b2b505b5200a1ddab0841639b5203c9fd275f474407d5879b37fd9","agentId":"ae7f384d2a5c5b3aa","label":"attack:aligned2","phase":"Attack"}
