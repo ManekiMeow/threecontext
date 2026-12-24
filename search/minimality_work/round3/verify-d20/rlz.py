@@ -14,6 +14,15 @@ import numpy as np
 from pair_intersection import h33, blowup, certified, Real, pair_blocks
 
 
+def fix_phases(R):
+    """pair_intersection.Real multiplies g_x by conj(<g_x|psi>/|.|), which makes <g_x|psi> real only for real
+    realizations.  Rephase correctly: g_x -> g_x * <g_x|psi>/|<g_x|psi>|, so that <g_x|psi> = sqrt(c_x) >= 0."""
+    ov = R.V.conj().T @ R.psi
+    ph = np.where(np.abs(ov) > 1e-14, ov / np.where(np.abs(ov) > 1e-14, np.abs(ov), 1), 1)
+    R.V = R.V * ph[None, :]
+    return R
+
+
 def edges_between(R, k, l, tol=1e-9):
     G = R.V.conj().T @ R.V
     return [(u, v) for u in R.I[k] for v in R.I[l] if abs(G[u, v]) > tol]
@@ -28,7 +37,7 @@ def blow(R, u, v, a=0.6, c=0.8, ph=(1.0, 1.0), name=None):
     new = np.column_stack([-np.conj(b) * gu + np.conj(a) * e, -np.conj(d) * gv + np.conj(c) * e])
     V = np.hstack([V, new]); ctx = list(R.ctx) + [R.ctx[u], R.ctx[v]]
     sizes = tuple(ctx.count(k) for k in range(3))
-    return Real(V, ctx, name or ("blow(%s; %d-%d) %s" % (R.name, u, v, sizes)))
+    return fix_phases(Real(V, ctx, name or ("blow(%s; %d-%d) %s" % (R.name, u, v, sizes))))
 
 
 def degenerate(R, u, k, a=0.6, name=None):
@@ -40,7 +49,7 @@ def degenerate(R, u, k, a=0.6, name=None):
     V[:, u] = a * gu + b * e
     V = np.hstack([V, (-b * gu + a * e)[:, None], e[:, None]]); ctx = list(R.ctx) + [R.ctx[u], k]
     sizes = tuple(ctx.count(t) for t in range(3))
-    return Real(V, ctx, name or ("degen(%s; split %d, e->%d) %s" % (R.name, u, k, sizes)))
+    return fix_phases(Real(V, ctx, name or ("degen(%s; split %d, e->%d) %s" % (R.name, u, k, sizes))))
 
 
 def check_real(R, tol=1e-9):
