@@ -65,3 +65,30 @@ Renamings planned (clashes with the file's notation):
     number "D" renamed ϑ (ϑ(V, V') = tr|P_V P_V' P_V − P_V/4|).
   - Theorem 3.99 = RK2-DEG3 (a) + RK2-D5C (b) + RK2-DEF (c) in the referee's version (def > 0.28, deficit > 0.0577,
     sum ≥ 0.52 without rounding caveat, (iii) unchanged).
+
+## TASK 1 progress (07:10 UTC)
+* Group (3) written: Proposition 3.100 = R6-MIN for d = 19 (a; degree-one events 1/326 < c ≤ 1/25 with Proposition
+  3.83(b)) + R6-Z9 (b), (c) with the fixed side remark (now a remark after the proof: the global identity of Section 9
+  gives (b) when (S_X + S_Z)^⊥ = 0; converse fails in d = 20) + R6-SIG (d). Renamed: matrix Z -> Ξ (clash with the
+  context Z); the ordering (X, Y; W) -> (X, Y; Z) (W = ψ^⊥ in Section 7); S = B' + C' − 1 kept (same S as in Lemma 3.74).
+  Checked by hand: the trace identity of (d) (tr S²/2 = tr E²/2 − t_A + 9/4, tr(S R_A) = 2t_A − 9 on W).
+* Group (4) written: Proposition 3.101 = C8-TWO + C8-S (a), C8-RPM (b), C8-UNC (c), C8-NEG (d), C8-BUDGET (e, proved
+  directly from Proposition 3.86(d)), C8-TS (f), C8-KAPPA (g, with the referee's fix: equality for BOTH contexts iff
+  d = 20; the d = 21 counterexample for one context is in a remark). Proposition 3.102 = C8-RAYS (a), (b) + C8-WIDE (c)
+  + C8-COVER (d) + C8-RIGID (e); C8-RAYS(c) and C8-CONN only as a remark. Theorem 3.103 = C8-FIFTY. Proposition 3.104 =
+  C8-PMSUM (a) + C8-THREE (b), hypotheses stated; C8-PM-AUTO (refuted and strengthened by the referee) as a remark.
+  C8-PAIR (conjecture) only in the Open questions; C8-CERT (numerical, partly contradicted by the referee) left out.
+  Renamed: kappa_X (scalar) -> χ_X (κ_X is the vector of Proposition 3.75, κ_j the cosines); chi(r) of C8-FIFTY/PMSUM/
+  THREE -> ϰ(r) (clash with χ_X); a = 1/4 − nu -> η (a denotes events); the vectors (a, -b, -e) of C8-THREE ->
+  (ρ_1, −ρ_2, −ρ_3); t = −tau -> t_0; P (projector in C8-KAPPA) -> Q (P = ψψ†); K (C8-RAYS/WIDE) -> K_X.
+  Checked: C8-THREE identity RHS − LHS = 3f³G (sympy, 0 residual); the C8-FIFTY one-variable inequalities at 4001 points
+  (minima 0.00214 and 0.00273) and constants 4.6046, 42.404, 1.0101, 0.4391, 0.5976 (mpmath).
+* Group (1) context renaming: in Proposition 3.89(b) and the paragraph before it the context pair (W, X) was renamed
+  (X, Y) (W = ψ^⊥ in Section 7), and K_X = ker E ∩ X' renamed U_X (K is used for 3/(4ν − 1)).
+* Theorem 3.99(c) restated in the form the referee verified: "def(A,B) > 0.28 and def(B,A) > 0.28, or def(A,C) > 0.28,
+  or def(B,C) > 0.28".
+* Updated: exclusions/13 header (statement list), computation-file list (two round-6 bullets), Section 7 intro list (four
+  bullets), folder paragraph (round 6), Open questions (seven planes with Theorem 3.99; eight planes with 3.101–3.104 and
+  the C8-PAIR conjecture; rank two with n_t ∈ {5, 6} and the RK2-56DEG conjecture; dimension 19 constraints; (10,10,12)
+  not covered by Theorem 3.94); exclusions/README.md row 13 (topic and statements); RESULTS.md rows (2), (4), §3.10
+  header, bullets 3.89–3.104 (after 3.88, before 3.57), the Open bullet, Files (round 6 clause).

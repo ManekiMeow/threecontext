@@ -53,6 +53,9 @@ def check(V, psi, ctx):
             rec("(TWO-A) sum_N(a) c_x(3 + r_a conj f_x) = 1", abs(terms[Na].sum() - 1))
             rec("(TWO-A) C8-F |phi_x|^2 - u_x (<= 0)", (abs(phi) ** 2 - uu[X]).max())
             rec("(TWO-A) term bound Re term - (1+sqrt(1+|r|^2))/6 (<= 0)", (terms.real - (1 + np.sqrt(1 + abs(ra) ** 2)) / 6).max())
+            mN = c[X][Na].sum(); QN = (abs(phi[Na]) ** 2).sum()
+            rec("(DEG) m_N - 1/3 = (Q_N - nu) u_a/(9 c_a)", abs(mN - 1 / 3 - (QN - nu) * uu[A][i] / (9 * c[A][i])))
+            if uu[A][i] < 1e-12: rec("(DEG) rigid a: |N(a)| >= 4 (4 - n_a <= 0); m_N = 1/3", max(4 - Na.sum(), abs(mN - 1 / 3)))
             if Na.sum() == 2: rec("(TWO-A) |N(a)|=2: 9c_a - 3/4 (<= 0)", 9 * c[A][i] - .75)
             rec("(R) Xi_N(a) y_a = diag(1/3,nu) y_a", abs(Xi @ y[:, i] - np.array([1 / 3, nu]) * y[:, i]).max())
             for i2 in range(10):

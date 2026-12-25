@@ -151,3 +151,89 @@ PROOF. D_AC = tr(W Y_C^A) = tr(W_LL H_C) - 2 Re tr(W_ML X^*) (entry 3(d): the U_
  Parameter count for a box search (m = 1): cosines k8, k9 of (range J, B1) plus the eigenbasis of J^*J (= 1 - Gamma^*Gamma, one tilt
  gamma and 2 angles), W_LL (2 eigenvalues + 2 angles), W_B (2 angles): about 11 real parameters -- too many for the plain bisection
  of round 6 in this session; not attempted.
+
+### entry 8 (07:05 UTC) further checks; attempt to lower the TAIL3 threshold
+* check_dual56.py: R56-DUAL on 18 synthetic models (m = 1, 2; dim C1 = 2, 3, 4) x 7 multipliers mu in {0,...,30}, with the true sign
+  operators: min(bound - (D_AC + D_BC)) = 7.7e-2 >= 0; the Douglas coupling inequality |tr(W_ML X^*)| <= ||X(1-W_LL^2)^{1/2}||_1:
+  min(rhs - lhs) = -1.1e-16 (rounding). PASS.
+* check_tail3le.py (scope of R56-TAIL3LE: Q a general contraction, inequality constraint Re tr(P_A P_B Q) <= -1/8; 18 local SLSQP
+  maximisations of min(D_AB, D_AC, D_BC)): best 0.5269 < 0.54. Consistent with the certificate (and with round 6: 0.5236-0.527).
+* Re-ran the verified interval B&B (round6/verify-rank2/ref_bb_iv.cpp, compiled here with -O2 -ffp-contract=off): tau = 0.54 sign
+  types (+,+), (r,+) PROVED again in < 0.1 s (control). Lower threshold tau = 0.53 (target 1.0599): (+,+), (r,+), (+,r) PROVED;
+  (r,r) at 0.53 and at 0.535 running (bb_053_rr.log, bb_0535_rr.log; 1500 s limit). If they close, R56-SMALL improves to
+  eps <= 0.00343 (0.53, m = 1) -- a marginal gain only: the uniform method is capped below the tail max-min 0.5236, i.e. at
+  eps < 0.0045 (m = 1), so it can never reach the window up to 0.185 (DEAD END for closing the window).
+* opt_eps.py for n_t = 5 (m = 2, k = 2, 15 starts): eps = 0.002: 0.5231; 0.01: 0.5213; 0.03: 0.5173; 0.08: 0.5114; 0.15: 0.5091
+  (opt_eps_m2.log). Again decreasing in eps, maximum at eps = 0 (0.5236).
+
+### entry 9 (07:07 UTC) where the tail optimum sits (NUMERICAL, guidance) -- why the sqrt(eps) loss is not seen
+opt_eig.py (opt_eps.py + eigenvalues at the best point): at eps = 0 the max-min configuration (0.5236) has ALL THREE compressions
+with the same spectrum {-0.2035, +0.3201} (cos^2 = 0.0465 and 0.5701; 0.2035 + 0.3201 = 0.5236), at eps = 0.03: H_C {-0.199, 0.280},
+H*_B {-0.193, 0.289}, BC {-0.195, 0.321}. So near the optimum no compression has a half-cosine (|eigenvalue| >= 0.19), and by
+R56-BLOCK the coupling loss there is <= 2 tr(X|H|^{-1}X^*) <= (3/8) eps / 0.19 ~ 2 eps: first order, competing with the first-order
+constraint gain (constraint -1/8 - 3eps/8). This explains the observed decrease (R56-MONO) and suggests a two-regime proof:
+(i) all tail eigenvalues |lambda| >= eta: loss <= (3/8)eps/eta (+ (3/4)eps for AB) -> R56-SMALL-type closure up to
+eps ~ 0.0433/((3/8)/eta + 3/4) (= 0.0096 for eta = 0.1); (ii) some |lambda| < eta: a TAIL3LE run with that extra box constraint
+(its max-min should be well below 0.5236). Even so this only reaches eps ~ 0.01; the window up to 0.185 needs the R56-DUAL B&B.
+
+## FINAL REPORT (written 07:10-07:20 UTC)
+
+### Outcome
+RK2-56DEG is NOT proved in full; it is proved for small tilt and reduced to an explicit window. What is new and checked:
+1. R56-TAIL3LE (COMPUTER-ASSISTED, by the referee-verified interval code ref_bb_iv.cpp, re-read): the two-dimensional tail lemma
+   RK2-TAIL3 holds with "Re tr(P_A* P_B* Q) <= -1/8" and any contraction 0 <= Q <= 1 (thresholds 7/12, 0.55, 0.54).
+2. R56-STR (PROVED): exact structure of the tail for r = 2, n_t = 7 - m (m = 1, 2): A_R = U_1 (+) L, the near-trine planes, the
+   tilt map Gamma: L -> C^m with Gamma^*Gamma + J^*J = 1, eps = tr Gamma^*Gamma = (16/3)||kappa||_HS^2, the constraint
+   tr(P_L P_B1 P_C1) = -1/8 - (3/8) eps, and the block forms Y_B^A = [[0, X],[X^*, 4X^*X + H*_B]], Y_C^A = [[0,-X],[-X^*, H_C]],
+   Y_C^B ~ P_B1 P_C1 P_B1 - 1/4 (X = (sqrt3/4) Gamma).
+3. R56-RED + R56-LOSS (PROVED): the triple (L, B1, Pi_C) satisfies R56-TAIL3LE; D_BC is exact; D*_AC <= D_AC <= D*_AC + 2||X||_1,
+   D_AB <= D*_AB + 2||X||_1 + (3/4) eps, ||X||_1 <= (sqrt3/4) sqrt(m eps).
+4. R56-SMALL (COMPUTER-ASSISTED): positive (10,10,x), x <= 12, A a 10-event context with r = 2, n_t = 7 - m in {5,6}: if
+   (sqrt3/2) sqrt(m eps) + (3/4) eps <= 13/300 (eps <= 0.002307 for n_t = 6, eps <= 0.001200 for n_t = 5) then some event has >= 4
+   neighbours in another context. With RK2-56(d) (eps >= 0.18484 => some B-C degree >= 4) the OPEN WINDOW is
+   0.0023 < eps < 0.185 (n_t = 6), 0.0012 < eps < 0.185 (n_t = 5).
+5. R56-BLOCK (PROVED): tr|[[0,X],[X^*,H]]| <= tr|H| + 2||X P_s||_1 + 2 tr(X P_b |H|^{-1} P_b X^*): the sqrt(eps) loss only occurs
+   along near-half cosines. R56-DUAL (PROVED): the exact Lagrangian bound for the tilted tail (the formula for a future B&B).
+6. R56-NT (PROVED): n_t is common to the contexts; status table of (r_A, r_B, n_t) in entry 6.
+7. Numerics (guidance): tail max-min for r = 2, n_t = 6, 5 is 0.5236 at eps = 0 and DECREASES in eps (0.4946 / 0.5091 at
+   eps = 0.15); at the optimum all compressions have spectrum {-0.2035, 0.3201} (no half-cosines), so the sqrt(eps) loss is
+   inactive (R56-MONO conjectured). Rank three: tail max-min 0.6607 > 7/12 (n_t = 6), so RK2-DEG+ at 7/12 plus tail lemmas
+   cannot exclude r = 3; a degree bound tr|Y_X| > 0.661 would be needed.
+
+### Claims (id, status)
+R56-TAIL3LE COMPUTER-ASSISTED | R56-STR PROVED | R56-RED PROVED | R56-LOSS PROVED | R56-BLOCK PROVED | R56-SMALL COMPUTER-ASSISTED |
+R56-DUAL PROVED | R56-NT PROVED | R56-NUM NUMERICAL | R56-MONO CONJECTURE | R3-NUM NUMERICAL | RK2-56DEG CONJECTURE (open window).
+(Proofs: entries 2-4, 6, 7; checks: check_str.py, check_dual56.py, check_tail3le.py, opt_*.py; logs *.log in this folder.)
+
+### What remains (precise)
+(10,10,x), x <= 12, positive, all cross-degrees <= 3 assumed:
+ n_t = 8 excluded (Thm 3.76(a)); n_t = 7 excluded (RK2-DEG3, Cor 3.85).
+ n_t = 6: r_A, r_B in {2,3}; if some 10-event context has r = 2 it must have 0.0023 < eps < 0.185 (open); r_A = r_B = 3 open
+   (method blocked: tail max-min 0.6607 > 7/12).
+ n_t = 5: r in {2,3,4}; a rank-2 10-event context must have 0.0012 < eps < 0.185 (open); ranks >= 3 open.
+ n_t <= 4: ranks >= 3 open.
+
+### Dead ends
+* Uniform perturbation from n_t = 7 (compare with the eps = 0 tail): loses 2||X||_1 = O(sqrt eps) while the constraint gains only
+  O(eps); capped below the tail max-min 0.5236, i.e. it can never go beyond eps ~ 0.0045 even with a sharper certificate.
+* The sum form of TAIL3 gives the same threshold (the AB loss is binding).
+* Relaxing Q to an arbitrary contraction on all of R (forgetting the near-trine planes): the near-trine plane has cosines^2 1, 1/8,
+  1/8 with A, B, C-type parts and adds to the D's.
+* Role swaps in TAIL3LE ((B1, C1, P_L) etc.): the same sqrt(eps) coupling through U_1 reappears.
+* O(eps) slack identities for (A,B), (A,C): give eps-bounds of the size of RK2-56(d) only.
+* For r = 3: tail numbers at threshold 7/12 (numerical max-min 0.6607); the DUAL bound (3/4)(1 - def) cannot reach 0.661.
+
+### Next ideas
+1. B&B on R56-DUAL (entry 7) for eps in [0.002, 0.185]: about 11 real parameters for m = 1 (k8, k9, tilt gamma and the orientation
+   of Gamma, W_LL, W_B); use the symmetry of the optimum (all three compressions with spectrum {-0.2035, 0.3201}) and the fact that the
+   tail max-min decreases in eps (R56-MONO) to prune; a coarse grid in eps suffices because all quantities are Lipschitz in Gamma.
+2. Two-regime small-tilt proof (entry 9): eigenvalues of the tail compressions away from 0 => loss O(eps) by R56-BLOCK; near-half
+   cosine regime => TAIL3LE with an extra box constraint (expected max-min well below 0.5236). Reaches eps ~ 0.01 only.
+3. Raise RK2-DEG+: the referee's event-level numerics (ref_pairs.py: min tr|Y_X| = 0.832 random, 0.771 planted (4,6), degrees <= 3)
+   suggest tr|Y_X| >= 0.77 under degrees <= 3. A proved bound tau_deg > 0.661 would (a) make the rank-three tail (max-min 0.6607,
+   R3-NUM) usable, given a 3-dimensional TAIL3-type certificate with constraint -1/4; (b) extend R56-SMALL to
+   (sqrt3/2) sqrt(m eps) + (3/4) eps <= tau_deg - 0.54 (eps <= 0.0496 for tau_deg = 0.77, m = 1) and shrink the RK2-56(d) end.
+4. Symmetric subcase r_A = r_B = 2, n_t = 6 (both 10-event contexts tilted): two near-trine planes, one per context, coupled through
+   the same R1; the two tilts eps_A, eps_B both enter the constraint, perhaps giving a contradiction for eps_A + eps_B large.
+5. Rank three with n_t = 6 first (all of U trine, no tilt): the tail problem is 3-dimensional with constraint -1/4 and no coupling
+   loss; a certificate "not all three >= tau" for tau slightly above 0.661 is the natural target once DEG+ is raised.

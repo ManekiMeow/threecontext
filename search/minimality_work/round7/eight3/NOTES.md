@@ -101,3 +101,111 @@ DEADLINE: 2026-12-25 07:39:26 UTC (70 min working time)
       exact problem is excluded by Lemma 3.68 for nu < 1; the residual decreases towards the nu = 1 two-component
       near-miss. A pair-level proof of C8-PAIR therefore needs a ROBUST Lemma 3.68 (small chi); E8-IRR is its first step
       (irregular events are light and have small phi when chi is small).
+- 07:04 entry 5.
+  E8-MATCH (PROVED). In H8 there is a bijection pi: Y -> Z with <g_y|g_pi(y)> != 0 and N_A(y) cap N_A(pi(y)) = empty for
+  every y in Y (so n_y + n_pi(y) <= 10). More generally the bipartite "A-disjointness graph" between Y and Z satisfies Hall's
+  condition. Proof: det G_YZ != 0 (E8-FK(a), which uses Theorem 3.76(b)(1),(3): nu_Y, nu_Z > 0, <yh1|zh1> = 0,
+  tau_Y, tau_Z > 0), so some permutation term prod_y G_{y,pi(y)} is non-zero; an edge y~z has no common A-neighbour
+  (triangle-freeness). Note K^{YZ}_{yz} := <g_y|Pi_A|g_z> = sum_a conj(G_ay) G_az then vanishes on the matching, and
+  G_YZ + 2K^{YZ} = 3 s_Y s_Z^T + 2(<g_y|l><l|g_z>) + <P_{Y_R} g_y|P_{Z_R} g_z> has rank <= 4 (generically 3+1): a (Y,Z)
+  pair system of the same type as the (A,X) one (E = 0 on psi and on the trine planes, so 2<Eg_y|g_z> only sees the tail R).
+  CHECK of E8-TWO-A ingredients (check_sign.py seed 13, 78 genuine pairs, 780 (a,N(a))): the identity
+  sum_{N(a)} c_x(3 + r_a conj f_x) = 1 (4.0e-15); C8-F |phi_x|^2 <= u_x (max of |phi|^2 - u = -8.1e-2); the per-term bound
+  Re c_x(3 + r_a conj f_x) <= (1 + sqrt(1+|r_a|^2))/6 (max excess -8.3e-2). No event with |N(a)| = 2 occurs there.
+  Remark: C8-F is one line: phi_x = 2<h|g_x> = 2<l|E g_x>, so |phi_x| <= 2||E g_x|| = sqrt(u_x) (Lemma 1.1).
+- 07:05 correction to entry 5: G_YZ + 2K^{YZ} = 3 (<g_y|psi><psi|g_z>) + <P_{Y_R} g_y|(1 + 2 l l^*)|P_{Z_R} g_z> has rank <= 3
+  (not "<= 4"): the tail form is a bilinear form between the 2-dimensional spaces Y_R and Z_R. CHECK (check_yz.py, 12
+  synthetic models, random event bases): identity to 9.5e-16; singular values 4 and 5 of G + 2K are 2e-15, the 3rd is
+  not zero (0.59). So the (Y,Z) pair is a rank-3 analogue of the rank-2 (A,X) pair system, with the zero-sum
+  condition G_YZ o K^{YZ} = 0 (triangle-freeness) and E8-MATCH saying K^{YZ} vanishes on a perfect matching of G_YZ's support.
+- 07:07 entry 6 (GUIDANCE, nm_twoa.py). The pair-level near-miss (nu = 1, residual sum (G o K)^2 = 1.3e-4, max|G o K| = 1.8e-3)
+  is NOT close to an exact solution in terms of the derived identities: with the support read off as |G| > |K|, the (R)
+  first component sum_{N(a)} c_x(3 + r_a conj f_x) equals 1.064 (four events), 1.064 (three) and 1.011 (three) instead of 1;
+  C8-F fails by max(|phi_x|^2 - u_x) = 2.4e-2; and its three events with n_a = 2 have c_a = 0.0867 > 1/12, against
+  E8-TWO-A. So the probe residual is a weak proxy (entries with |G|, |K| both of order 0.04 are mis-assigned), and E8-TWO-A,
+  E8-SPERNER, C8-F are cheap exact constraints that a better pair probe should impose (or test) directly.
+- (clock: the entry labelled 07:07 was written at 07:03 UTC.)
+- 07:08 entry 7 (PROVED). E8-DEG (refines E8-SPERNER(b) and E8-TWO-A). In H8, for X in {Y,Z} and a in A, with
+  m_N = sum_{N_X(a)} c_x and Q_N = sum_{N_X(a)} |phi_x|^2:  m_N - 1/3 = (Q_N - nu_X) u_a/(9 c_a)  [from (R)]. Hence
+  (i) a rigid (u_a = 0) => m_N = 1/3 => |N_X(a)| >= 4 (every c_x < 1/9: Y, Z have no rigid events, Cor 3.2);
+  (ii) |N_X(a)| = 3 => a non-rigid and Q_N < nu_X (m_N < 1/3); (iii) |N_X(a)| = 2 => u_a >= 1/4 (E8-TWO-A).
+  Proof of the displayed identity: (R) reads sum_N s_x conj(M_ax) = s_a and sum_N phi_x conj(M_ax) = nu lam_a with
+  conj(M_ax) = 3 s_a s_x + lam_a conj(phi_x); the second gives F_N := sum_N s_x phi_x = -(Q_N - nu) r_a/3, and inserting it in
+  the first gives 3 m_N - (Q_N - nu)|r_a|^2/3 = 1; |r_a|^2 = u_a/c_a. CHECK: (R) itself is checked (entry 1, 780 + 800
+  instances); the derived scalar identity is the first component already checked in entry 5 (sum_N c_x(3 + r_a conj f_x) = 1).
+  CHECK (added 07:05, check_sign.py seed 17, 80 genuine pairs): the identity m_N - 1/3 = (Q_N - nu)u_a/(9c_a) holds to
+  1.4e-14 (800 instances); all 640 rigid instances there have |N(a)| >= 4 and m_N = 1/3 (8.9e-16).
+
+================================================================================================================
+## FINAL REPORT (first version written 07:06 UTC; deadline 07:39:26)
+
+### Outcome
+H8 is NOT excluded and Conjecture C8-PAIR is NOT proved. New exact constraints on H8 (all PROVED, all checked):
+E8-SIGN (packaging of the pair system), E8-SPERNER (antichain of X-neighbourhoods, sizes >= 2), E8-DEG / E8-TWO-A
+(degree-probability constraints on A), E8-FK and E8-MATCH (two-context constraints from the invertibility of G_YZ),
+E8-IRR (irregular X-events are light when chi is small), E8-NU (nu_X < 0.994975). Guidance: the pair-level near-miss
+lives at the excluded boundary nu = 1 and violates E8-TWO-A, C8-F and (R) at the 1e-2 level; at fixed nu < 1 the best
+pair residuals are 1.5e-4 .. 9.9e-4, smallest on the boundary chi = 0 and as nu -> 1.
+
+### What remains open (exactly)
+(O1) H8 in all three dimensions d = 20, 21, 22 (d = 20 = (i-gen) of Theorem 3.70).
+(O2) C8-PAIR: no pair (A,X) with |A| = 10, |X| = 11 satisfies: G = U_A^* D U_X, 2K = U_A^* D' U_X (D, D' as in the setup),
+     G o K = 0, s > 0, 0 < nu < 1, chi > 0, omega <= 1. Known necessary conditions now: (R), (C), Gram identities,
+     antichain with |N(a)| >= 2, E8-DEG, Sperner-type identities (3P)/(SA)/(O)/(T2), C8-RAYS/SPARSE/WIDE structure of D_X,
+     C8-F, C8-TWO, C8-S, connectivity of the support (Prop 3.82(a)), and, from the full H8, nu_X < 0.994975, omega_X > 1/50.
+(O3) The (Y,Z) pair system (rank-3 analogue, entry 5) has not been analysed beyond E8-FK/E8-MATCH.
+
+### Claims (ids used in the StructuredOutput)
+E8-SIGN (PROVED; entry 1), E8-MIN (PROVED remark; entry 4(i)), E8-SPERNER + E8-ISO (PROVED; entry 2),
+E8-TWO-A and E8-DEG (PROVED; entries 3, 7), E8-FK (PROVED; entry 3), E8-MATCH and the (Y,Z) rank-3 identity (PROVED;
+entry 5 + correction), E8-IRR (PROVED; entry 4(ii)), E8-NU (PROVED from verified C8-KAPPA, C8-FIFTY; entry 4(iii)),
+PRIOR-C8F (re-derived one line: |phi_x| = 2|<l|E g_x>| <= 2||E g_x|| = sqrt(u_x)), PRIOR-R (= (R), re-derived in entry 1),
+E8-NM (NUMERICAL guidance: near-miss at nu = 1, two components, violates derived identities), E8-RMAP (NUMERICAL guidance).
+
+### Dead ends
+- (3P), (SA), (O) and the NN^* form of E8-SIGN carry no information beyond (R) + (T2) + frames (E8-MIN); likewise the
+  global identity sum_x [c_x(n_x - 3 - U_x) + (1 - U_x)|phi_x|^2] = chi^2 is a tautology given (R).
+- Frobenius-Koenig / matching counts (E8-FK, E8-MATCH) give only n_y + n_pi(y) <= 10, |N_Y(a)| + |N_Z(a)| <= 11: no
+  contradiction with the lower bounds (sum_a (|N_Y(a)| + |N_Z(a)|) >= 54 from E8-DEG).
+- X-side Sperner: nesting N_A(x) in N_A(x') only gives one complex equation xi_x^* T xi_x' = 0 (T = [[9/4,0,0],[0,1/4,
+  sqrt(nu) chi],[0,0,1/4]]), not a contradiction (3-vector frames are not rigid like the 2-vectors y_a).
+- A robust (small-chi) version of Lemma 3.68 stalls: steps 4-5 use exact rigidity (Theorem 3.1), which has no quantitative
+  form; E8-IRR controls irregular events but not near-rigid ones.
+- The pair probe's residual is a weak proxy (E8-NM): its best points are not near exact solutions.
+
+### Next ideas
+1. Re-run the pair probe with E8-SPERNER, E8-DEG, C8-F and (R) imposed exactly (they are cheap), at fixed nu < 1 and with
+   connectivity; if the floor stays >= 1e-4, try an exact certificate (interval/SOS) for a fixed support class only where
+   E8-DEG leaves few A-degree sequences (no brute-force enumeration: use the antichain + degree constraints to reduce).
+2. Analyse the (Y,Z) pair system (rank 3, tail Gram [[0, tau_Z],[tau_Y, rho]]) like the (A,X) one: its (R)/(C) analogues,
+   its Sperner identity 2<g_y|Pi_Z Pi_A|g_y'> = (9/4)ss' + (1/4)(conj(a)a' + conj(b)b') + sqrt(nu_Y) chi_Y conj(b_y) a_y', and
+   couple with E8-MATCH (K^{YZ} = 0 on a perfect matching).
+3. Couple the two A-pairs through the shared y_a: (R_Y) and (R_Z) for the same y_a, with |N_Y(a)| + |N_Z(a)| <= 11.
+4. Quantitative near-rigidity: a lower bound u_x >= u_0 > 0 for X-events or u_a for non-rigid A-events would make
+   Lemma 3.68 robust and, with E8-IRR, would bound chi_X from below.
+- 07:08 entry 8 (GUIDANCE, fixsup.py). Freezing the near-miss support S = {|G| > |K|} (30 edges) and minimising the smooth
+  residual r = (K on S, G off S) by LM on O(10) x O(11) with nu, kappa^2 free: the residual stays at 2.58e-3 (sum of
+  squares; max entry 8.7e-3; start 2.87e-3, max min(|G|,|K|) = 8.8e-3), nu stays 1, kappa^2 = 0. So the near-miss is
+  not near an exact solution with its own support. Count (real case): unknowns 45 + 55 + 2 minus the O(8) gauge acting on
+  the eight trine coordinates of both bases (C, K are invariant) = 74; a frozen support gives 110 equations (one per entry).
+  Exact pair solutions with |X| = 11 therefore need >= 36 dependencies among the support equations (complex case: 138
+  unknowns after U(8) and event phases, 220 real equations). This is a heuristic for C8-PAIR, not a proof.
+  CAVEAT (07:09): the same count for the genuine rank-one eight-plane pairs of the H33 test realizations (|X| = 12:
+  45 + 66 + params - 28 ~ 85 unknowns, 120 support equations) is also overdetermined, yet exact solutions exist (there A
+  has 8 rigid events). So dependencies do occur and the count is NOT evidence for C8-PAIR; only the failure of the local
+  refinement is informative (and only about this near-miss).
+
+### Final report, addendum (07:10 UTC)
+- Added after the first version: entry 8 (frozen-support refinement: the near-miss is not near an exact solution with its own
+  support; the equation count is not evidence, see CAVEAT). Claim id E8-FROZEN (NUMERICAL guidance).
+- Citation check: "Y, Z have no rigid events; A has at most two" is Corollary 3.2 (03-dimension-19.md) with Theorem 3.1;
+  used in E8-SPERNER(a), E8-TWO-A, E8-DEG(i) and E8-IRR.
+- Next idea 4 sharpened: 01-basic-bounds.md (remark after Theorem 3.1) records a STABILITY version of Theorem 3.1 /
+  Corollary 3.2 with a non-explicit epsilon ("probability above (1 - eps)/9"). An explicit eps would make the small-chi
+  (robust) version of Lemma 3.68 steps 4-5 possible; with E8-IRR this is the most direct route to a lower bound on chi_X in H8,
+  and through C8-KAPPA to bounds nu_Z >= ..., nu_Y + nu_Z <= 1 - ... .
+- Files (all in round7/eight3/): NOTES.md (this log), check_sign.py (genuine-pair identity checks, seeds 3/5/8/13/17),
+  check_synth.py (operator identities and G_YZ invertibility on round-5 synthetic models), check_yz.py ((Y,Z) rank-3
+  identity), nearmiss.py + nearmiss_best.npy, nm_inspect.py, nm_twoa.py, fixsup.py + fixsup_out.npy (near-miss guidance),
+  resid_map.py + resid_map.log (fixed-nu residual map).
+- 07:09 final report complete (first version + addendum above); returned via StructuredOutput. Stopped exploring before the deadline.
