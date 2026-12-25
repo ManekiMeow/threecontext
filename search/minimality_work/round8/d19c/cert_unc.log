@@ -1,0 +1,27 @@
+max min-eigenvalue of S at mu = 2163/10000: 2.201e-04
+den 100 ok False min pivot -0.0008619895744359264
+max min-eigenvalue of S at mu = 2163/10000: 2.201e-04
+den 1000 ok False min pivot -0.0006530479820505611
+max min-eigenvalue of S at mu = 2163/10000: 2.201e-04
+den 10000 ok True min pivot 0.00031434533395111356
+MU = 2163/10000 = 0.2163   => u + u' > 533/10000 = 0.0533
+    -6003/10000  <psi|x^> = |x^|^2
+    -6003/10000  <psi|x'^> = |x'^|^2
+      1667/5000  <x^|x'^> = 0
+      2801/2000  <psi|Pi_Y x^> = c_x
+      2401/2000  <psi|Pi_Z x^> = c_x
+      2801/2000  <psi|Pi_Y x'^> = c_x'
+      2401/2000  <psi|Pi_Z x'^> = c_x'
+    38907/10000  <x^|Pi_Y x^> = |Pi_Y x^|^2
+     20009/5000  <x^|Pi_Z x^> = |Pi_Z x^|^2
+    38907/10000  <x'^|Pi_Y x'^> = |Pi_Y x'^|^2
+     20009/5000  <x'^|Pi_Z x'^> = |Pi_Z x'^|^2
+              0  <x^|Pi_Y x'^> = <Pi_Y x^|x'^>
+       -1/10000  <Pi_Y x^|Pi_Y x'^> = <Pi_Y x^|x'^>
+    -6669/10000  <x^|Pi_Z x'^> = <Pi_Z x^|x'^>
+      6669/5000  <Pi_Z x^|Pi_Z x'^> = <Pi_Z x^|x'^>
+     -7781/1000  <Pi_Y x^|Pi_Z x^> = 0 (triangle-free)
+   -77809/10000  <Pi_Y x'^|Pi_Z x'^> = 0 (triangle-free)
+   -12967/10000  HYPOTHESIS <Pi_Y x^|Pi_Y x'^> = 0 (no common Y-neighbour)
+S symmetric: True
+S positive definite (exact LDL^T over Q): True  pivots: [0.2163, 0.5841950416088766, 0.001978488460329703, 0.0009362712443986068, 0.00031434533395111356, 0.0008614923358764413, 0.00039819647658539443]

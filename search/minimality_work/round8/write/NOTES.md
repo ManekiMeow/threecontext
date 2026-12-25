@@ -28,3 +28,26 @@ No git commands are run (main session reviews and commits).
   Corollary 3.2 of [03] exist where cited; Checks numbers of 3.102 agree with the referee's final summary table (68 edges,
   261 realizations).
 - Result: no transcription error found in 3.89-3.104; no change made in TASK 0.
+
+### TASK 1 (start 12:08 UTC; sources read by 12:16)
+- Read the round-7 claim dumps and verdicts (seven3, rank56, eight3, d19b; scratchpad copies of round7_results.json
+  entries) and the exclusions/13 statements they build on (3.74, 3.75, 3.83, 3.86, 3.89-3.104, the paragraph before
+  Lemma 3.98 and the eight-plane setting before 3.101), README row 13, RESULTS.md table rows (2), (4), section 3.10, Files.
+- Constants recomputed in python before writing: DEG1-NB roots 0.235398, 0.058223, 0.045047, 0.113780; f(0.0977) =
+  +6.0e-4, f(0.0978) = -1.0e-3; R56-SMALL roots eps* = 0.0028457952 (m = 1), 0.0014863936 (m = 2), 1/360 -> 0.047727,
+  1/680 -> 0.048070 (both <= 29/600 = 0.048333); SEV3-REMAIN 0.540187 and threshold 0.470284; E8-NU 0.9949747;
+  3.96(g) upper end (4/3)(1/4 - 19/12 + 2 sqrt(13/24)) = 0.184836; COV 15/16 and 3/2; 4/163/8 = 1/326.
+- Planned renamings (round-7 symbol -> exclusions/13 symbol):
+  * seven3: contexts (W, X) -> (X, Y) (W = psi^perp in Section 7); Y^W_X -> Theta_XY; D_WX -> theta_XY (tail number,
+    written ϑ_XY); c(S) -> m(S); D(a) -> N_D(a); Cov(a) -> Cov_Y(a); kappa_X(W) -> γ_Y(X) (kappa is used for principal
+    cosines); O (Gram block) -> Y_XY (overlap matrix of Prop 3.82); V of SEV3-ZB -> M (V is the test matrix of SEV3-CD);
+    M of the CD-RATIO proof -> K; W_R -> X_R; h_1, h_2 -> h_8, h_9 (as in Prop 3.96(a)).
+  * rank56: Y_B^A -> Theta_AB, Y_C^A -> Theta_AC, Y_C^B -> Theta_BC; D_AB etc. -> tr|Theta_AB| etc.; kappa_HS ->
+    ||Upsilon||_HS; X = (sqrt3/4)Gamma written out (X clashes with context names); A*, B* -> A_R, B_R (Lemma 3.98 style)
+    and D's of TAIL3LE -> ϑ_AB, ϑ_AQ, ϑ_BQ; N (sum of non-trine planes) -> N_1; R1, B1, C1 -> R_1, B_1, C_1;
+    W = sign(Theta_AC) -> W_C, W_B -> W_{B_1}; matrix X of R56-BLOCK -> K.
+  * d19b: Lambda_r(YZ) -> β_r(Y, Z) (Lambda is used for Λ_X, Λ_N and the operator Λ of Lemma 3.98); delta =
+    2c_a/(1-c_a) written out (δ_x = 1/9 - c_x in Prop 3.72); rho = c_a/c_b -> q; K (DEG1-COL) -> K_ab.
+  * eight3: N = G - 2K -> 𝒮 = G - 2G′ with G = Y_AX, G′ = (<g_a|Pi_{X^c}|g_x>); eps (sign pattern) written out;
+    xt_x -> x̃_x; K^{YZ} written out as (<g_y|Pi_A|g_z>); G_YZ -> Y_YZ; eta (E8-IRR) -> t (η = 1/4 - ν in Thm 3.103);
+    X' -> X^c.
