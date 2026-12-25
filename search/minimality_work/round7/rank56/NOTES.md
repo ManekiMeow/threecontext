@@ -129,7 +129,7 @@ R56-NT (PROVED). n_t, the largest number of pairwise orthogonal common trine pla
  plane is symmetric in the three contexts.
 Consequences / status (A, B the 10-event contexts; "deg4" = some event has >= 4 neighbours in another context):
  n_t = 8: excluded (Theorem 3.76(a)).
- n_t = 7: r_A, r_B in {1,2}; deg4 by RK2-DEG3 (any r); r = 1 also Cor 3.85.
+ n_t = 7: r_A, r_B in {1,2}; deg4 by Cor 3.85 (r_A = 1) and RK2-DEG3 (r_A = 2).
  n_t = 6: r_A, r_B in {2,3}. min(r_A, r_B) = 2: deg4 if eps <= 0.0023 for that context (R56-SMALL); else OPEN (numerically the tail
           max-min is 0.5236 < 7/12, decreasing in eps: R56-MONO). r_A = r_B = 3: OPEN, and the tail numbers alone cannot help:
           numerically up to 0.6607 > 7/12 for the rank-three tail with six trine planes (entry 5).
@@ -175,6 +175,14 @@ constraint gain (constraint -1/8 - 3eps/8). This explains the observed decrease 
 (i) all tail eigenvalues |lambda| >= eta: loss <= (3/8)eps/eta (+ (3/4)eps for AB) -> R56-SMALL-type closure up to
 eps ~ 0.0433/((3/8)/eta + 3/4) (= 0.0096 for eta = 0.1); (ii) some |lambda| < eta: a TAIL3LE run with that extra box constraint
 (its max-min should be well below 0.5236). Even so this only reaches eps ~ 0.01; the window up to 0.185 needs the R56-DUAL B&B.
+
+### entry 10 (07:12 UTC) tilt scans for |C| = 11, 12 (NUMERICAL, guidance)
+opt_eps.py with dim C1 = k = 3 (|C| = 11) and k = 4 (|C| = 12), 10-12 local starts per point (opt_eps_k34_m1.log, opt_eps_k34_m2.log):
+ n_t = 6: k = 3: eps = 0: 0.5269; 0.01: 0.5224; 0.05: 0.5109; 0.15: 0.4946.  k = 4: identical values (0.5269, 0.5224, 0.5109, 0.4946).
+ n_t = 5: k = 3: 0.01: 0.5224; 0.05: 0.5142; 0.15: 0.5091.  k = 4: 0.01: 0.5224; 0.05: 0.5036 (fewer starts).
+So for x in {10, 11, 12} the relaxed tail max-min is <= 0.527 at eps = 0 and decreases with eps: RK2-56DEG holds numerically with
+margin >= 0.056 in the whole window (no sign of a sqrt(eps) increase).
+Rank three, |C| = 12 (opt_r3.py 3 5 11 21 12): max-min again 0.6607 (all three equal), as for |C| = 10, 11.
 
 ## FINAL REPORT (written 07:10-07:20 UTC)
 
@@ -222,6 +230,10 @@ R56-DUAL PROVED | R56-NT PROVED | R56-NUM NUMERICAL | R56-MONO CONJECTURE | R3-N
 * Role swaps in TAIL3LE ((B1, C1, P_L) etc.): the same sqrt(eps) coupling through U_1 reappears.
 * O(eps) slack identities for (A,B), (A,C): give eps-bounds of the size of RK2-56(d) only.
 * For r = 3: tail numbers at threshold 7/12 (numerical max-min 0.6607); the DUAL bound (3/4)(1 - def) cannot reach 0.661.
+* Replacing B1 by B** = ran(Pi_B P_L) (so that P_L P_B** P_L = P_L Pi_B P_L, no (3/4)eps loss in AB): the BC number then drops by
+  O(eps) (B** has components along the b_k, whose C-cosine^2 is exactly 1/4) and the U_1-coupling loss 2||X P_s||_1 stays. Any
+  comparison with a 2-dimensional TAIL3 loses order sqrt(eps) when an L-compression has a near-half cosine (R56-BLOCK is sharp there:
+  [[0,x],[x,0]] has trace norm 2|x|), so the window cannot be closed by perturbation; it needs the (2+m)-dimensional problem.
 
 ### Next ideas
 1. B&B on R56-DUAL (entry 7) for eps in [0.002, 0.185]: about 11 real parameters for m = 1 (k8, k9, tilt gamma and the orientation

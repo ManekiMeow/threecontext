@@ -1,0 +1,14 @@
+KF19 2c/(1-c): True
+LINE(b) coefficient: True
+LINE(c) bound: True
+LINE(d) polynomial: -9*c_a**2 - 6*c_a + 7/9 ; at 1/25: 2944/5625 ; roots: [1/9]
+LINE(e): True
+COL identity: True
+COL norm: True
+K>0 criterion: 2*c_a*c_b - c_a + c_b
+k=1: m(1-m) = 8/81, 2 sqrt2 sqrt(m(1-m)) = 8/9
+k=2: m(1-m) = 14/81, 2 sqrt2 sqrt(m(1-m)) = 4*sqrt(7)/9
+k=4: m(1-m) = 20/81, 2 sqrt2 sqrt(m(1-m)) = 4*sqrt(10)/9
+k>=5: 2 sqrt2 * 1/2 = sqrt(2)
+k=2 L-bound: -23*c_a/27 + c_b/3
+k=4 -L-bound: -7*c_a/9 + c_b/3

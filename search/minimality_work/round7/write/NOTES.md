@@ -92,3 +92,17 @@ Renamings planned (clashes with the file's notation):
   the C8-PAIR conjecture; rank two with n_t ∈ {5, 6} and the RK2-56DEG conjecture; dimension 19 constraints; (10,10,12)
   not covered by Theorem 3.94); exclusions/README.md row 13 (topic and statements); RESULTS.md rows (2), (4), §3.10
   header, bullets 3.89–3.104 (after 3.88, before 3.57), the Open bullet, Files (round 6 clause).
+
+## Proofreading and polish (07:11-07:18 UTC)
+* Re-derived while proofreading: Proposition 3.95 (all parts), 3.96 (a)-(g) incl. the q² minimum 19/12 − 2√(13/24) and
+  the mixed case bound 0.5702, 3.97 (e)-(h) incl. the component costs, Lemma 3.98's dual (*) and the form of Λ,
+  Theorem 3.99 (a)-(c) arithmetic (0.28, 0.0577 > 1/18, 0.52, 0.226), Proposition 3.100 (b)-(d), and all of 3.101-3.104.
+  No gap found.
+* Small fixes: Proposition 3.100 now assumes positivity explicitly ("events of probability 0 can be deleted first",
+  as in the proof of Corollary 3.64); local vector x in 3.96(c) renamed ξ; conj() notation removed; overlong lines
+  reflowed; the maximum in 3.101(a) phrased as a double-root condition.
+* RESULTS.md bullets 3.89-3.104 re-read and corrected (3.98(b) applies to ϑ(A_R, B_R) only; 3.100(d) equality only if E
+  commutes with A'; 3.95 case list; 3.97 hypothesis "every C-event has at most three B-neighbours").
+* Started (07:18, background, scratchpad only, nothing written in the repo): re-run of the referee's interval-arithmetic
+  program verify-rank2/ref_bb_iv.cpp (compiled with g++ -O2 -ffp-contract=off in the scratchpad) for Lemma 3.98:
+  θ = 7/12 and 0.54 (all sign types), the three implications of (b), and the sum bounds 1.83/1.86.
