@@ -77,3 +77,12 @@ No git commands are run (main session reviews and commits).
   S + 1/2 with S = Y'+Z'-1 of Proposition 3.100(d); delta written out as 2c_a/(1-c_a); rho -> q; K -> K_ab, with the
   equivalent form (3c_b - c_a)/(1 - c_a) added (one line of algebra; it makes 0 < K_ab <= 3c_b evident); m = m(M)
   written m(M); L, R of the NB proof -> lambda, varrho. Block vectors for k_j in {0, 1} described explicitly.
+- group (5) written: Prop 3.117 (E8-SIGN; (R), (C) and the frames as (c), with the remark that their scalar forms are
+  the row and column identities of Proposition 3.86(d) and that E8-MIN reduces (3P), (SA), (O) and SS^* to (R), (T2)
+  and the frames), Prop 3.118 (E8-ISO (a), with a pointer to 3.82(a); E8-SPERNER (b); E8-DEG (c), whose identity is the
+  row identity of 3.86(d), so only the consequences (i)-(iii) are new; the new part of E8-IRR (d); E8-NU (e)),
+  Prop 3.119 (E8-FK (a), (b), E8-MATCH (c), E8-YZRANK (d)), and one numerical remark (E8-NM, E8-FROZEN, E8-RMAP).
+  PRIOR-R and PRIOR-C8F are not restated (Proposition 3.86(d), Proposition 3.101(a)). Renamings: N = G - 2K -> S (script
+  S) = Y_AX - 2G' with G' = (<g_a|Pi_{X^c}|g_x>); X' (other 11-event context) -> X^c; xt_x -> x~_x; K^{YZ} written out;
+  G_YZ -> Y_YZ, G_AX -> Y_AX; IRR's eta -> t (eta = 1/4 - nu_X in 3.104); ISO's e^{it} -> e^{i theta}; |b_x| kept
+  (B_x of 3.86 is real but may be negative, so |b_x| = |B_x|); m_N -> m(N); 0^{|X|-10} -> 0 (|X| = 11 here).

@@ -7,6 +7,9 @@ DEADLINE: Fri Dec 25 13:33:42 UTC 2026 (90 minutes working time)
 - 12:03 started; reading CONTEXT2-8, exclusions/13 statements 3.52-3.104, round7 d19b notes.
 - 12:03-12:14 read CONTEXT2-8, exclusions/13 (3.53, 3.73, 3.82-3.83, 3.89-3.94, 3.100, Section 9), round7/d19b
   NOTES + verify-d19b VERDICTS (KF19, DEG1-KF, DEG1-LINE, PRIOR-COLID, DEG1-COL, DEG1-NB all verified).
+- 12:44 final report written (section FINAL REPORT); added dual-integrality remark to dead ends.
+- 12:48 final report revised (UNC-COUNT added, table updated).
+- 12:50 entry 7 (richer local SDPs: no gain); final report updated; STOP exploring, report returned.
 
 ## entry 1 (12:14): idea (1) is provably blocked by the projection model (to be checked numerically)
 Claim (DEAD END, with proof): every inequality obtained by combining KF19 (any T), Lemma 3.73(d), Prop 3.100(d),
@@ -79,7 +82,30 @@ Plan: check all ingredients on the model (script pm_check.py), then work on degr
   E = A' + B' + C' - (3/2)(1 - P)) to sharpen the dominant t-term of Theorem 3.94; it trades t for e_a (|e_a| <= 1/2),
   no gain without control of the cosine spectra. Not pursued further.
 
-# FINAL REPORT (d19c, written 12:45-13:10 UTC)
+## entry 6 (12:47): UNC-COUNT - many uncovered pairs cost more u-mass (hand proof, interval-certified constants)
+* D19C-UNC-COUNT [PROVED]. A 10-event context, a ∈ A, U = 9c_a = Σ_{A-a} u, Y another context, e = number of pairs of
+  A - a with no common Y-neighbour. If e >= 1 then U >= (e/(e+1)) (1 - U)/(9 A(U)^2) =: R_e(U).
+  Proof. For an uncovered pair, D19C-ID gives (1/6)√((1-u)(1-u')) = (3/2)s s' <= (√u A(u') + √u' A(u))/2; A is
+  increasing on [0, 1) (η < ω/2 there) and u, u' <= u + u' <= U, so √u + √u' >= κ := √(1-U)/(3A(U)). Summing over the
+  e uncovered pairs, Σ_x d_x √u_x >= eκ (d_x = number of uncovered pairs at x), and by Cauchy-Schwarz
+  Σ_x d_x √u_x <= √(Σ_x d_x^2) √U with Σ_x d_x^2 = Σ_{uncovered xy}(d_x + d_y) <= e(e + 1) (d_x + d_y - 1 <= e).
+  Hence e^2 κ^2 <= e(e+1)U.  R_e is decreasing in U and increasing in e, so U0 < R_e(U0) excludes e' >= e for all
+  U <= U0. Interval arithmetic (unc_count.py / unc_count.log): e >= 1 impossible for U <= 0.045, e >= 2 for
+  U <= 0.057, e >= 3 for U <= 0.063, e >= 4 for U <= 0.067, e >= 5 for U <= 0.069, e >= 6 for U <= 0.070
+  (exact thresholds U*_e = 0.04537, 0.05787, 0.06384, 0.06733, 0.06963, 0.07126, ..., -> 0.08077).
+* Corollaries. (i) c_a <= 7/900 (= 1/128.6) => in every other context Y at most 5 pairs of A - a are uncovered, so
+  Σ_y C(n_y, 2) >= 31 and, if |Y| <= 10, some y has >= 4 neighbours in A - a (improves 1/200 of D19C-NRCOVER for
+  this conclusion). (ii) Degree one in d = 19 (N_B(a) = {b}, n_b = |N_A(b)|) with c_a <= 7/900 and n_b <= 4: the nine
+  events of B - b cover >= 31 - C(n_b - 1, 2) >= 28 > 27 pairs, so some y ∈ B - b has >= 4 neighbours in A - a.
+
+## entry 7 (12:50): richer local models do not move the uncovered-pair optimum (guidance)
+* sdp_unc2.py / sdp_unc2.log: adding Pi_Z Pi_Y x^, Pi_Y Pi_Z x^, Pi_Z Pi_Y x'^, Pi_Y Pi_Z x'^ (11 vectors, all
+  idempotence/Hermiticity/psi-invariance/triangle-free relations): max c + c' under G35 = 0 stays 0.216000.
+* sdp_unc3.py / sdp_unc3.log: adding the neighbourhood vectors p = P_{N_Y(x)} psi, p' = P_{N_Y(x')} psi (disjoint
+  neighbourhoods; <p|p'> = 0, <p|Pi_Y x'^> = 0, <p|Pi_Z x^> = 0, ...): again 0.216000 (optimum c = c' = 0.108,
+  f_Y(x) = f_Y(x') = 0.3). The local pair model is saturated at 27/125 (numerically); next idea 3 needs non-local input.
+
+# FINAL REPORT (d19c, written 12:40-12:45 UTC, revised before the deadline)
 
 Setting: GHZ realization, ψ, events g_x with s_x = <ψ|g_x> > 0, c_x = s_x^2, u_x = 1 - 9c_x = 4|Eg_x|^2 (Lemma 1.1),
 E = F - 3/2 - (3/2)P, w_x = g_x - s_xψ, h_x = Eg_x = Ew_x (Eψ = 0), S = Π_Y + Π_Z - 1, D = Π_Y - Π_Z for a fixed
@@ -104,12 +130,16 @@ Ew = Sw + w/2 (since Fw = w + (Π_Y + Π_Z)w, Pw = 0); Sψ = ψ, Dψ = 0 (ψ ∈
    where moreover c_a ∈ (1/326, 1/200], c_b > 0.068 and |N_A(b)| = 4 by DEG1-NB): all 36 pairs of A - a are covered in B
    and in C, Σ_{y∈B-b} C(|N_A(y)|, 2) >= 36 - C(|N_A(b)| - 1, 2) (= 33 if |N_A(b)| = 4, forcing y != b with
    |N_A(y)| >= 4), and some z ∈ C has >= 4 neighbours in A - a.
+7. D19C-UNC-COUNT (proved, constants by interval arithmetic): with U = 9c_a and e the number of Y-uncovered pairs of
+   A - a, e >= 1 forces U >= (e/(e+1))(1 - U)/(9A(U)^2); e.g. c_a <= 7/900 (1/128.6) leaves at most 5 uncovered pairs,
+   so in d = 19 some y in each other context has >= 4 neighbours in A - a, and in degree one with n_b <= 4 some
+   y ∈ B - b does.
 
 ## Table of remaining sub-cases (d = 19 is NOT excluded)
 | sub-case | status after d19c |
 |---|---|
 | degree one, ρ = c_a/c_b <= 0.045 (n = 4; c_a ∈ (1/326, 1/200]) | open; all pairs of A - a covered in B and C, heavy-degree events forced in B - b and C; first-order mass count balanced, needs a second-order (Thm 3.94-type) count |
-| degree one, c_a ∈ (1/200, 1/25], any ρ (contains ρ > 0.045 except c_a <= 1/200) | open; no new tool (u-mass 9c_a > 0.045 too large for UNC) |
+| degree one, c_a ∈ (1/200, 1/25] (automatically ρ > 0.045) | open; for c_a <= 7/900 at most 5 uncovered pairs per context and (n_b <= 4) a y ∈ B - b with >= 4 neighbours in A - a (D19C-UNC-COUNT); nothing for c_a > 0.009 |
 | degree one, ρ > 0.045 and c_a <= 1/200 | covering as in 6 (only 36 - C(n_b - 1, 2) pairs forced on B - b); open |
 | r_X >= 3 / number of cosines 1/2 | open; provably needs the zero pattern (D19C-PM) |
 | exclusion of d = 19 | open |
@@ -119,7 +149,7 @@ Ew = Sw + w/2 (since Fw = w + (Π_Y + Π_Z)w, Pw = 0); Sψ = ψ, Dψ = 0 (ψ ∈
 ### D19C-PM [DEAD END; the model facts are PROVED, checked numerically]
 Statement. Let W = ⊕_{j=1}^9 R^2 (dim 18) and in each plane take the unit vectors β = (1, 0), γ with <β|γ> = 1/3 and
 α ∥ β - γ; A' = span of the nine α's, B' = nine β's, C' = nine γ's; C^19 = Cψ ⊕ W, S_X = Cψ ⊕ X', and in each S_X an
-orthonormal "flat" basis with |<ψ|g_x>|^2 = 1/10. Then E = A' + B' + C' - (3/2)(1 - P) has E^2 = (1 - P)/36,
+orthonormal "flat" basis with |<ψ|g_x>|^2 = 1/10 (generic, as in pm_check.py). Then E = A' + B' + C' - (3/2)(1 - P) has E^2 = (1 - P)/36,
 tr E = 0, (3/2)tr E^2 + tr E^3 = 3/4, tr(A'B'C') = -1, u_x = 1/10 = 4|Eg_x|^2 (Lemma 1.1), Σ_X u = 1, KF19 for all
 T with |T| <= 2 (with equality), Lemma 3.73(d), Proposition 3.100(d) and σ >= 0 all hold, while E|X' is injective
 (r_X = 9 for all three contexts) and the cosines are 1/3 (B'C') and 1/√3 (A'B', A'C'), never 1/2.
@@ -203,6 +233,23 @@ C(n_b - 1, 2) pairs inside N_A(b) - {a}; nine terms C(n, 2) <= 3 sum to at most 
 30 < 36. Remark: locally such events are allowed (PRIOR-COLID gives only c_y (3f_y - 1)^2 <= f_y U_y with
 U_y = Σ_{N_A(y)} u <= 9c_a, i.e. c_y <= 0.195 for |N_A(y)| = 4).
 
+### D19C-UNC-COUNT [PROVED; constants certified by interval arithmetic]
+Statement. Any realization, A a 10-event context, a ∈ A, U = 9c_a, Y another context, e = number of pairs of A - a
+without common Y-neighbour. If e >= 1 then U >= R_e(U) := (e/(e+1))(1 - U)/(9A(U)^2). Certified consequences:
+e = 0 if U <= 0.045; e <= 1 if U <= 0.057; e <= 2 if U <= 0.063; e <= 3 if U <= 0.067; e <= 4 if U <= 0.069;
+e <= 5 if U <= 0.070 (c_a <= 7/900). Hence for c_a <= 7/900: Σ_y C(|N_A(y) - {a}|, 2) >= 31 in every other context,
+some y has >= 4 neighbours in A - a when |Y| <= 10, and in degree one (d = 19, N_B(a) = {b}, |N_A(b)| <= 4) some
+y ∈ B - b has >= 4 neighbours in A - a.
+Proof. Σ_{A-a} u = 1 - u_a = U, so u + u' <= U for every pair of A - a. For an uncovered pair <g_x|Π_Y|g_x'> = 0 and
+D19C-ID(i),(ii) give (1/6)√((1-u)(1-u')) <= (√u A(u') + √u' A(u))/2 <= (A(U)/2)(√u + √u') (A is increasing on [0, 1):
+η < ω/2 there); with (1-u)(1-u') >= 1 - U this is √u + √u' >= κ = √(1-U)/(3A(U)). Summing over the e uncovered pairs,
+eκ <= Σ_x d_x √u_x <= √(Σ_x d_x^2) √U, and Σ_x d_x^2 = Σ_{uncovered xy}(d_x + d_y) <= e(e+1) because the uncovered pairs
+meeting {x, y} number d_x + d_y - 1 <= e. So e κ^2 <= (e+1)U. R_e decreases in U and increases in e, so U0 < R_e(U0)
+excludes e' >= e for all U <= U0; the six values U0 were checked with mpmath interval arithmetic (margins >= 4.0e-4).
+Counting: |Y| <= 10 events with <= 3 neighbours each cover <= 30 < 31 pairs; for degree one, b covers
+C(|N_A(b)| - 1, 2) <= 3 pairs and nine events with <= 3 neighbours cover <= 27 < 28.
+Files: unc_count.py, unc_count.log.
+
 ## Dead ends
 * Idea (1) (aggregated SDP from KF19 + 3.73(d) + 3.100(d) + σ >= 0): blocked by the projection model (D19C-PM).
 * First-order mass counting for degree one with ρ <= 0.045: pair-overlap + edge formula give each pair of A - a a
@@ -214,6 +261,15 @@ U_y = Σ_{N_A(y)} u <= 9c_a, i.e. c_y <= 0.195 for |N_A(y)| = 4).
   dominates; degree one improves only the √c term (≈ 0.01); the identity t = |A'B'|_F^2 + |A'C'|_F^2 - 9/2 - e_a
   only trades t for e_a.
 * Column identity alone cannot bound degree >= 4 B-events in the near-rigid regime (see remark in D19C-DEG1COVER).
+* Richer local pair models (11 vectors with Pi_Z Pi_Y x^ etc.; or the neighbourhood vectors P_{N_Y(x)} psi,
+  P_{N_Y(x')} psi): the Y-uncovered optimum stays c + c' = 0.216 (sdp_unc2.py, sdp_unc3.py; numerical).
+* Integrality over pairs of A - a (dual of step 1 of Theorem 3.94): for every real λ,
+  Σ_{x≠x'} |η_xx'|^2 >= 2λ Σ_{x≠x'} s s' Re η_xx' - λ^2 Σ_{x≠x'} m_xx' c c' (η_xx' = <g_x|Π_V|g_x'>, m_xx' = number of
+  common V-neighbours; pairs with m = 0 contribute 0). For nine rigid events (p_V(x) = 1/3, F_v = 1/3, k_v = 3) it gives
+  tr T_V^2 >= 1 + 6/|V| and with Σ_V tr T_V^2 = 3 again |V| >= 12 (a third proof of the count of Theorem 1.2). But it
+  improves on the trivial Σ|η - λ s s'|^2 >= 0 only through uncovered pairs (Σ m c c' < Σ c c'), and D19C-NRCOVER says
+  there are none when c_a <= 1/200: in the window the covering is done by light high-degree events, and a contradiction
+  must use their masses (√u-order terms), not counts. (Heuristic analysis, not a claim.)
 
 ## Next ideas
 1. Second-order count in the window c_a ∈ (1/326, 1/200]: redo Theorem 3.94 with the new inputs (all 36 pairs
@@ -222,8 +278,8 @@ U_y = Σ_{N_A(y)} u <= 9c_a, i.e. c_y <= 0.195 for |N_A(y)| = 4).
    pairs). Success would close the whole degree-one regime ρ <= 0.045 (there c_a <= 1/200).
 2. Three-event local SDP (ψ, x^, x'^, x''^ and their Π_Y, Π_Z images) with hypotheses on which pairs/triples share a
    Y-neighbour: quantitative obstructions to the covering designs forced by D19C-NRCOVER (36 pairs by 10 sets).
-3. Improve D19C-UNC-B by adding the D-relations (<w|D|w> = 2 Re<h|Dw>-type, i.e. SD + DS = 0) to the local model;
-   a larger threshold (u + u' > 0.1, say) would extend NR-COVER to c_a <= 0.011 and could reach part of
-   c_a ∈ (1/200, 1/25].
+3. Improve D19C-UNC-B with NON-local input (the local pair model is saturated at 0.216, entry 7): e.g. a third
+   event of X or the event a itself with its degree-one data (Π_B g_a = (s_a/s_b) g_b); a threshold u + u' > 0.1 would
+   extend NR-COVER to c_a <= 0.011 and reach part of c_a ∈ (1/200, 1/25].
 4. For r_X: use UNC-type local relations together with the rank formula r_A = 9 - dim(A' ∩ span{m_j : k_j(BC) = 1/2});
    aggregated identities alone are insufficient (D19C-PM).

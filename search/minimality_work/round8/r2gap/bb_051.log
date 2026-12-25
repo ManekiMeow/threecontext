@@ -1,0 +1,6 @@
+mode 3 (p,p) tau 51/100 target 10932/10000: PROVED (interval arithmetic), boxes 134, certified 40, dropped 77, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (p,p) tau 1/2 target 10832/10000: PROVED (interval arithmetic), boxes 148, certified 42, dropped 82, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (r,p) tau 51/100 target 10932/10000: PROVED (interval arithmetic), boxes 996, certified 364, dropped 334, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (r,p) tau 1/2 target 10832/10000: PROVED (interval arithmetic), boxes 1240, certified 467, dropped 353, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (p,r) tau 51/100 target 10932/10000: PROVED (interval arithmetic), boxes 996, certified 364, dropped 334, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (p,r) tau 1/2 target 10832/10000: PROVED (interval arithmetic), boxes 1240, certified 467, dropped 353, interval check failed and split 0, max mu 25.3, 0.0s

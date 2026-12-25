@@ -127,7 +127,7 @@ no doubly uncovered pair occurs there, so (b), (c) have no event-level test).
     theta_BC = |nu_BC - 1/4| < 3/4. By SEV3-COV(d) with theta < 3/4, kappa_X(W) > 7/18, so in every pair (W, X) with
     |W| = 10 some event of W shares X-neighbours with >= 4 others.
 
-### entry 7 (12:45 UTC) R1-DEG1 and the sharpened R1-DEG4' (PROVED, checked); R1-TRINE (PROVED)
+### entry 7 (12:43 UTC) R1-DEG1 and the sharpened R1-DEG4' (PROVED, checked); R1-TRINE (PROVED)
 Notation of R1-DEG4; M = Lambda_N - diag(3,1), M_11 = n - 3 - U, M_22 = U - 1, M_12 = sum_{a in N} 3 s_a conj(lambda_a).
 R1-DEG1. If N_A(w) = {a}, then lambda_a != 0 and delta_w = -6 s_w s_a / conj(lambda_a); so |delta_w|^2 = 36 c_w c_a/u_a
 >= 36 c_w c_a. Proof: M_11 = -2 - u_a != 0, so row 1 (M_11 s_w + M_12 phi_w = 0) forces M_12 = 3 s_a conj(lambda_a) != 0
@@ -149,3 +149,74 @@ hence sum_c C(|N_B(c)|,2) >= 45 and sum_b C(|N_C(b)|,2) >= 45, i.e. sum_c max(0,
 C-events with >= 4 B-neighbours, each with Delta_B(g_c) <= 0 by 3.97(h)), and the same for B; and 3.91(f) gives
 sum_c c_c 6 xi_c/(6 - xi_c) <= 3a/4. Check: random (a, beta) on the Gram-feasible set (86625 samples): Delta_BC - 3a/4 <= 0,
 Delta_BC >= 9a^2 - 3a/2, a <= 1/4.
+
+### entry 8 (12:45 UTC) R1-AROW (PROVED, checked): the A-rows split by context
+Rank-one seven-plane case of (10,10,x). For a in A, lambda_a = <l|g_a>, mu_a = <m|g_a> (lambda_a conj(mu_a) real, 3.78(e)):
+ 3c_a(1 - 3f_B(a)) =  (sqrt3/2) alpha lambda_a conj(mu_a) - Delta_AB u_a + u_a sum_{b in B - N_B(a)} |phi_b|^2,
+ 3c_a(1 - 3f_C(a)) = -(sqrt3/2) alpha lambda_a conj(mu_a) - Delta_AC u_a + u_a sum_{c in C - N_C(a)} |phi_c|^2,
+with sum_a lambda_a conj(mu_a) = <l|m> = 0, sum_a |mu_a|^2 = 1. Proof: (RI) of 3.91(a) with Eg_a = lambda_a h, so
+4|<g_y|Eg_a>|^2 = u_a |phi_y|^2; Delta_Y(g_a) = lambda_a conj(2<Pi_Y h|g_a>) - u_a 4||Pi_Y h||^2, and from Pi_B h =
+(sqrt3/2) alpha y_N + (beta/2 - tau) b', Pi_C h = -(sqrt3/2) alpha z_N + beta w + P_{C1} l_perp/2 (proof of 3.97(c)),
+<y_N|g_a> = mu_a/2 + (sqrt3/2) alpha lambda_a, <z_N|g_a> = mu_a/2 - (sqrt3/2) alpha lambda_a, <b'|g_a> = beta lambda_a,
+<w|g_a> = -tau lambda_a, <P_{C1} l_perp|g_a> = (nu_C - 3a/4) lambda_a: 2<Pi_B h|g_a> = (sqrt3/2) alpha mu_a + nu_B lambda_a,
+2<Pi_C h|g_a> = -(sqrt3/2) alpha mu_a + nu_C lambda_a, 4||Pi_B h||^2 = nu_B + Delta_AB, 4||Pi_C h||^2 = nu_C + Delta_AC.
+The sum of the two rows is F4; summing over a gives 9 m_AB = 3 - nu_B + sum_{a~b} u_a |phi_b|^2.
+Check: check_arow.py (48 synth_bc models, x = 10, 11, 12, d = 19 and wide; the per-vector identities for random g in S_A,
+||h|| = 1/2, <l|h> = nu_B + nu_C - 1/2 (= 3.74(d)), 4||Pi_B h||^2 = gamma^2, Delta_AB = 3a/4 + 4 tau^2): max error 1.2e-14.
+
+### entry 9 (12:47 UTC) R1-TRINE(b) (PROVED)
+x = 10, nu_BC = 1/4. If |N_B(c)| in {3,4} for all c in C and |N_C(b)| <= 4 for all b in B, then exactly six C-events
+have four B-neighbours and a > 4/27. Proof: every pair of B has a common C-neighbour (3.97(f)), so e = 0 in 3.91(g) with
+(X, Y) = (B, C): k >= 6 and 9 Delta_BC > k - 5 >= 1. R1-TRINE gives Delta_BC <= 3a/4 <= 3/16, so k - 5 < 27/16, k <= 6,
+and 3a/4 > 1/9. (Same with B and C exchanged under the exchanged hypothesis; 3.91(g) needs an event with 0 < u < 1,
+true by positivity and Cor 3.2.)
+
+==========================================================================================================================
+## FINAL REPORT (r1seven, round 8; first written 12:47 UTC, updated below if needed)
+Target: rank one (r = 1) with seven common trine planes on a 10-event context A of (10,10,x), x in {10,11,12}.
+NOT EXCLUDED. New results (all for this case unless said otherwise; positivity assumed):
+PROVED
+ R1-DEG4/4' (any rank-one 10-event context, any number of planes): GF identity Lambda_{N_A(w)}(s_w, phi_w) = (3s_w, lambda_w);
+   the defect delta_w = lambda_w - phi_w = -2<Pi_Z l|g_w> has sum_{w in Y}|delta_w|^2 = ||2 Pi_Y Pi_Z l||^2 (= Delta_AY with
+   seven planes, = 0 under (T3)); n_w >= 4 => |delta_w|^2 >= 4c_w(n_w - 3 - U_w)(1 - U_w) (sharper: entry 7).
+ R1-DEG1: a degree-one event w ~ a has |delta_w|^2 = 36 c_w c_a/u_a. Budget: degree-1 and degree->=4 events of Y cost
+   at most Delta_AY in total; degrees 2, 3 are free.
+ R1-TAIL(a)-(c): theta_AB, theta_AC < 3/4; min(theta_AB, theta_AC) <= sqrt5/4; min(theta_AB, theta_BC) < 2/5 (and
+   min(theta_AC, theta_BC) < 2/5 for x = 10). [Lemma 3.98 gives 0.54 for the minimum of all three, computer-assisted.]
+ R1-DD: at most 8 pairs of A lack a common neighbour in both B and C; sum_{y in B u C} C(|N_A(y)|,2) >= 37.
+ R1-AROW: the A-row identities split by context, with the real numbers lambda_a conj(mu_a) (sum 0).
+ R1-TRINE(a),(b): exact-trine sub-case nu_BC = 1/4 (x = 10): a <= 1/4, Delta_BC in [9a^2 - 3a/2, 3a/4]; all pairs of B
+   and of C covered; under the {3,4} degree pattern exactly six degree-4 events and a > 4/27.
+ R1-CONS: (1) no pair is sparse (3.90(b)); (2) (B,C) and at least one of (A,B), (A,C) contain an event with >= 4
+   neighbours in the other context; (3) def > 0.5053 for (A,B) [both directions] or for (B,C) [(C,B) too if x = 10], with
+   a D-independent I, |I| >= |N_D(I)| + 4, |N_D(I)| <= 3, |I| >= 5, each event of I sharing neighbours with >= 6 others;
+   (4) x in {10,11}: if theta_AB >= 0.371 then some C-event has >= 4 B-neighbours (x = 10: also some B-event has >= 4
+   C-neighbours); (5) in every pair (W,X), |W| = 10, some event shares X-neighbours with >= 4 others.
+COMPUTER-ASSISTED (exact rational branch-and-bound, no floating point in the decisions)
+ R1-TAIL(d): min(theta_AB, theta_BC) < 0.371 (8379 boxes); (e) nu_BC >= 0.777 => theta_AB < 1/3 (227 boxes), so for x = 10,
+   all |N_B(c)| <= 3 => def(A,B), def(B,A) > 5/9; (f) x = 10: theta_AB + theta_AC + theta_BC < 1.26 (3775 boxes), so
+   def(A,B) + def(A,C) + def(B,C) > 1.32 (3.99(c): 0.52).
+NUMERICAL: sup min(theta_AB, theta_BC) in [0.3703, 0.371) (all three ~0.3707 at the optimum); sup of the sum for x = 10 is
+ 5/4 (degenerate corners); for x in {11,12} the sum reaches ~1.48 (a -> 0, C_1 of dimension >= 2); sup min(theta_AB,
+ theta_AC) ~ 0.45.
+REMAINING SUB-CASES (all open):
+ | partition  | sub-case                         | extra necessary conditions now known                                   |
+ | (10,10,10) | nu_BC != 1/4, d in {19, 20}      | R1-CONS(1)-(5), R1-DD, R1-DEG1/4 budgets, sum of def > 1.32;            |
+ |            |                                  | all |N_B(c)| <= 3 => def(A,B), def(B,A) > 5/9 (and B <-> C)           |
+ | (10,10,10) | nu_BC = 1/4 (exact trine)        | R1-TRINE: Delta_BC <= 3a/4 <= 3/16, a <= 1/4, full double covering of   |
+ |            |                                  | B and C; {3,4}-pattern => six degree-4 events, a > 4/27                |
+ | (10,10,11) | all                              | R1-TAIL(c),(d), R1-CONS(1)-(5), R1-DD, R1-DEG budgets                   |
+ | (10,10,12) | all                              | as (10,10,11) without R1-CONS(4)                                       |
+DEAD ENDS: see the StructuredOutput (budget + covering escapes through U ~ 1 / small-probability events; degrees 2, 3
+cost nothing; tails alone cannot exclude; x >= 11 sum bound; K-system linear algebra; connectivity of Z_A, Z_B).
+Files: NOTES.md, check_deg4.py, check_deg1.py, check_deg1_synth.py, check_dd.py, check_arow.py, tails_r1.py, tails_r1b.py,
+tails_pairs.py, bb_tail_r1.py, bb_tail_r1c.py, bb_tail_sum.py, bb_tail_sum10.py.
+
+### entry 10 (12:51 UTC) last checks, then return
+* bb_tail_r1c.py: for nu_BC >= 7/12 (x = 12, 3.97(g)) theta_AB reaches ~0.3759 (fails at t = 3/8 near a = 0.1875,
+  beta = 0.3677); for nu_BC >= 0.658 (x = 11) it reaches > 0.36: no analogue of R1-TAIL(e) for x = 11, 12 (DEAD END).
+* Remark (PROVED, from 3.78(e)): on a doubly uncovered pair both D_B- and D_C-edge equations hold, so besides R1-DD
+  also t_a + t_a' = -(nu_B - nu_C)/((sqrt3/2) alpha) with t = mu/lambda real; t is constant on each class of Z_A.
+* The extra tail constraints nu_B <= beta (3.78(f)) and nu_C <= beta_C (x = 10) do not bind at the optimum of
+  min(theta_AB, theta_BC) (nu_B = 0.229 <= 0.305, nu_C = 0.218 <= 0.285), so the tail route stops at ~0.3707.
+Final report: entry 9 block above. Returned ~12:55 UTC (before the 13:33 deadline; nothing further was in reach).

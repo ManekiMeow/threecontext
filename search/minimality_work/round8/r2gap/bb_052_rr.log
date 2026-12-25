@@ -1,0 +1,1 @@
+mode 3 (r,r) tau 13/25 target 11032/10000: PROVED (interval arithmetic), boxes 12851006, certified 6152787, dropped 275916, interval check failed and split 0, max mu 537.2, 250.5s

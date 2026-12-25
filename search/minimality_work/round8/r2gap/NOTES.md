@@ -61,3 +61,34 @@ NUMERICAL guidance (opt_relax.py, local SLSQP on RG-RELAX with free tilt; logs r
  0.5166 (m = 2, at eps = 0.144); eps >= 0.1: 0.5043 at eps = 0.145 (m = 1). So RELAX(m) is numerically < 7/12 with margin >= 0.056
  uniformly in eps: the whole r = 2, n_t in {5,6} window is numerically closed; the obstacle is only a rigorous certificate in 8 (m = 1)
  or ~11 (m = 2) real parameters.
+
+### entry 4 (12:50 UTC) asymmetric reading of the verified tail certificate: R2G-TAILBC(tau1) and the bottom of the window
+Observation: ref_bb_iv.cpp (round6/verify-rank2, referee-verified; copied unchanged, cmp-identical, compiled here with its own line
+g++ -O2 -ffp-contract=off) takes the drop threshold tau (for D_AB of the tail pair (A*,B*)) and the target for D_AC + D_BC as SEPARATE
+arguments. R56-SMALL only used target = 2 tau - 1e-4. Since all B-C degrees <= 3 force D_BC > 7/12, the useful statement is
+ R2G-TAILBC(tau1): under the hypotheses of R56-TAIL3LE, NOT (D_AB >= tau1 and D_AC >= tau1 and D_BC >= 7/12)   (tau1 >= 1/2)
+which follows from mode 3 with tau = tau1 and target < tau1 + 7/12 for the four sign types (p,p),(r,p),(p,r),(r,r): a negative
+definite compression gives D_AC <= 1/2 <= tau1 or D_BC <= 1/2 < 7/12; otherwise the certificate gives D_AC + D_BC <= target <
+tau1 + 7/12. (Same reading of the certificate as round7/rank56 entry 2: valid for contractions Q and the inequality constraint.)
+Runs (logs bb_other.log, bb_053_rr.log, bb_051.log; box counts = all boxes processed):
+ tau1 = 53/100, target 11132/10000: (p,p) 132, (r,p) 794, (p,r) 794 boxes, (r,r) 4835390 boxes (2293493 certified, 127402 dropped,
+   0 failed interval checks, max mu 537.2, 95 s): PROVED.
+ tau1 = 21/40 (target 11082/10000) and 13/25 (target 11032/10000): cheap types PROVED (134/834/834 and 134/886/886 boxes); (r,r) running.
+ tau1 = 51/100 (target 10932/10000) and 1/2 (target 10832/10000): cheap types PROVED (134/996/996 and 148/1240/1240); (r,r) running.
+Consequence R2G-SMALL'' (COMPUTER-ASSISTED): with allowance a = 7/12 - tau1, cross-degree >= 4 is forced when
+ (3m/4) eps (1 + 3eps/4) <= a^2   (AB loss, R2G-AB; the AC loss (sqrt3/2)sqrt(m eps) <= a is weaker).
+ tau1 = 0.53 (a = 4/75): eps <= 0.003781 (m = 1, n_t = 6), eps <= 0.001893 (m = 2, n_t = 5) (exact rational check).
+ [if (r,r) closes: 0.525 -> 0.004521/0.002264; 0.52 -> 0.005326/0.002668; 0.51 -> 0.007132/0.003575; 0.50 -> 0.009195/0.004613]
+GUIDANCE (opt_relax_bc.py, relaxbc_*.log): with D_BC >= 7/12 imposed, max min(D_AB, D_AC) on RG-RELAX is 0.4920 (eps = 0),
+ 0.4908 (eps >= 0.003), 0.4880 (eps >= 0.05, at eps = 0.114), 0.4918 (m = 2): margin ~0.09 below 7/12 (vs ~0.06 for the symmetric
+ max-min 0.5236). opt_sum.py: max (D_AC + D_BC) given D_AB >= 0.52 is ~1.092 but at a configuration whose B*-compression is negative
+ definite (D_BC = 0.35), which the reading above excludes separately.
+
+### entry 5 (12:54 UTC) R2G-TAILBC certified at tau1 = 0.525 and 0.52
+ tau1 = 21/40, target 11082/10000, (r,r): PROVED (interval arithmetic), 7302430 boxes, 3503638 certified, 150777 dropped, 0 failed
+   interval checks, max mu 537.2, 144.2 s (bb_0525_rr.log).
+ tau1 = 13/25, target 11032/10000, (r,r): PROVED (interval arithmetic), 12851006 boxes, 6152787 certified, 275916 dropped, 0 failed
+   interval checks, max mu 537.2, 250.5 s (bb_052_rr.log). Cheap types for both: bb_other.log (PROVED).
+ => R2G-TAILBC(0.52) (COMPUTER-ASSISTED) and R2G-SMALL'' with a = 19/300: cross-degree >= 4 if (3m/4)eps(1+3eps/4) <= (19/300)^2,
+    i.e. eps <= 0.005326 (m = 1, n_t = 6; safe rational 2663/500000) and eps <= 0.002668 (m = 2, n_t = 5; 667/250000).
+ Running: (r,r) at tau1 = 0.51 (target 10932/10000), 0.505 (10882/10000), 0.50 (10832/10000); cheap types for all PROVED.

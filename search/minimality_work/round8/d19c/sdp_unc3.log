@@ -1,0 +1,2 @@
+9 vectors (with neighbourhood vectors p, p'), Y-uncovered: max c + c' = 0.216000 -> u + u' > 0.05600
+   at optimum: c = 0.10800, c' = 0.10800, f_Y(x) = |p|^2 = 0.29997, f_Y(x') = 0.29997
