@@ -1,0 +1,39 @@
+no convergence 21
+models 23
+rank r - 2                                              0.000e+00
+n_t + m - 7                                             0.000e+00
+m - model m                                             0.000e+00
+|phat| - 1                                              1.110e-15
+R reduces Pi_A                                          3.134e-16
+R reduces Pi_B                                          3.211e-16
+R reduces Pi_C                                          2.748e-16
+N reduces Pi_B                                          2.507e-16
+N reduces Pi_C                                          2.411e-16
+S_A cap R = U1 + L                                      4.996e-16
+dim B1 - (|B|-8)                                        0.000e+00
+dim C1 - (|C|-8)                                        0.000e+00
+Pi_B|R = sum bb* + P_B1                                 5.138e-16
+Pi_C|R = sum cc* + P_C1                                 5.412e-16
+L in span(phat_k>nt)+R1                                 3.445e-16
+Gamma*Gamma + J*J - 1                                   7.772e-16
+eps - sum_u ||Pi_A phat_u||^2 (any ONB of U)            6.661e-16
+tr(PL PiB PiC) - 3eps/8 - tr(PL PB1 PC1)                8.011e-16
+[imposed] tr(PL PB1 PC1) + 1/8 + 3eps/8                 1.012e-14
+P_B1 Pi_C - P_B1 P_C1                                   2.500e-16
+Y_B^A block                                             8.050e-16
+Y_C^A block                                             7.778e-16
+Y_B^A vanishes off A_R                                  2.224e-16
+Y_C^A vanishes off A_R                                  2.501e-16
+H_C = 4X*X + PL PC1 PL - 1/4                            1.110e-15
+D_BC - tr|PB1 PC1 PB1 - 1/4|                            5.218e-15
+D_BC* (Q = Pi_C) - D_BC                                 4.663e-15
+rank Gamma - m                                          0.000e+00
+LOSS: D_AC - D*_AC - 2||X||_1 (<=0)                     -2.580e-03
+LOSS: D*_AC - D_AC (<=0)                                -9.631e-05
+LOSS: D_AB - D*_AB - 2||X||_1 - 3eps/4 (<=0)            -2.616e-03
+||X||_1 - (sqrt3/4)sqrt(m eps) (<=0)                    8.327e-17
+RED: Re tr(PL PB1 PiC) - tr(PL PB1 PC1)                 4.228e-16
+tr(Lam1 PC1) + 1/4 + 3eps/4 [imposed]                   1.999e-14
+DUAL: D_AC + D_BC - bound (<=0)                         -2.782e-01
+eps range 9.549052876619381e-06 0.6790837238740095
+BLOCK: min(rhs - lhs) over 20000 random cases = 1.624e-07

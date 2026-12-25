@@ -106,3 +106,25 @@ Renamings planned (clashes with the file's notation):
 * Started (07:18, background, scratchpad only, nothing written in the repo): re-run of the referee's interval-arithmetic
   program verify-rank2/ref_bb_iv.cpp (compiled with g++ -O2 -ffp-contract=off in the scratchpad) for Lemma 3.98:
   θ = 7/12 and 0.54 (all sign types), the three implications of (b), and the sum bounds 1.83/1.86.
+
+## Interval re-run finished (07:24 UTC)
+ref_bb_iv.cpp (referee's program, compiled in the scratchpad /tmp/claude-0/s/787916103361/scratchpad/bbiv/, nothing
+written in the repo) proved again, with exactly the box counts of verify-rank2/ref_bb_iv.log:
+  mode 3 θ = 7/12, target 1.1656: (p,p) 116, (r,p) 536, (r,r) 414162 boxes (8.7 s);
+  mode 3 θ = 0.54, target 1.0799: (p,p) 130, (r,p) 804, (r,r) 11191562 boxes (270 s);
+  mode 2 (Lemma 3.98(b)): 3/4 -> 0.58, 2/3 -> 0.70, 7/12 -> 0.745, types (p,p) and (r,p): all proved;
+  mode S (Lemma 3.98(c)): 1.83 for (p,p), (p,m), (m,m), (r,p), (r,m); 1.86 for (r,r) (5170978 boxes, 143 s).
+  ((p,r), (m,p), (m,r) follow by exchanging A_R and B_R, as in the referee's log.)
+A sentence saying so was added to the Checks of Lemma 3.98. The first-person sentences in the Checks of 3.103 and 3.104
+were rephrased ("when this was written up (round 7)").
+Also fixed: the path of rlz.py in the Checks of 3.101 (it is search/minimality_work/round3/verify-d20/rlz.py); all 87
+backticked file names in the new block were checked to exist.
+
+## End (07:25 UTC; deadline 08:29)
+All four groups of TASK 1 are written (Propositions 3.89-3.93, Theorem 3.94, Propositions 3.95-3.97, Lemma 3.98,
+Theorem 3.99, Propositions 3.100-3.102, Theorem 3.103, Proposition 3.104), with all the listed updates. Nothing is
+left undone. No real gap was found, so no statement was dropped for that reason. Left out on purpose (not verified
+mathematics): C8-CERT (numerical; the referee found a sampled point where the reported certificate fails), R6-NUM and
+S2-NUM (numerical guidance), R6-REF1 (a refutation of a strengthening that is not used), C8-CONN (dead end; its content
+is the remark after Proposition 3.102). Conjectures C8-PAIR and RK2-56DEG appear only in the Open questions; RK2-NUM
+only in the remark after Lemma 3.98. No git command was run.

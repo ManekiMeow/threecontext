@@ -184,12 +184,23 @@ So for x in {10, 11, 12} the relaxed tail max-min is <= 0.527 at eps = 0 and dec
 margin >= 0.056 in the whole window (no sign of a sqrt(eps) increase).
 Rank three, |C| = 12 (opt_r3.py 3 5 11 21 12): max-min again 0.6607 (all three equal), as for |C| = 10, 11.
 
+### entry 11 (07:21 UTC) R56-TAIL3LE at tau = 0.535 (COMPUTER-ASSISTED) and the improved small-tilt range
+ref_bb_iv.cpp (referee-verified interval code, compiled with its own line: g++ -O2 -ffp-contract=off), mode 3, tau = 107/200 = 0.535,
+target 10699/10000 = 2 tau - 1e-4: (r,r) PROVED (interval arithmetic), 34702592 boxes, 16641084 certified, 713412 dropped, 0 failed
+splits, max mu 679.5, 914 s (bb_0535_rr.log); (+,+) 132 boxes, (r,+) 870, (+,r) 870 PROVED (bb_0535_other.log); sign type -1 gives
+D <= 1/2 < 0.535. By the same reading as entry 2, R56-TAIL3LE holds with tau = 0.535. ((r,r) at tau = 0.53: stopped by me at 07:21 after
+17 min without closing -- inconclusive, proves nothing.)
+R56-SMALL improved (same proof, 13/300 replaced by 7/12 - 0.535 = 29/600): cross-degree >= 4 is forced if
+(sqrt3/2) sqrt(m eps) + (3/4) eps <= 29/600, i.e. eps <= 0.0028457 (n_t = 6), eps <= 0.0014863 (n_t = 5); safe fractions 1/360 and
+1/680 (values 0.047727 and 0.048070 <= 0.048333, checked). Open window now 0.0028 < eps < 0.185 (n_t = 6), 0.0015 < eps < 0.185 (n_t = 5).
+
 ## FINAL REPORT (written 07:10-07:20 UTC)
 
 ### Outcome
 RK2-56DEG is NOT proved in full; it is proved for small tilt and reduced to an explicit window. What is new and checked:
 1. R56-TAIL3LE (COMPUTER-ASSISTED, by the referee-verified interval code ref_bb_iv.cpp, re-read): the two-dimensional tail lemma
-   RK2-TAIL3 holds with "Re tr(P_A* P_B* Q) <= -1/8" and any contraction 0 <= Q <= 1 (thresholds 7/12, 0.55, 0.54).
+   RK2-TAIL3 holds with "Re tr(P_A* P_B* Q) <= -1/8" and any contraction 0 <= Q <= 1 (thresholds 7/12, 0.55, 0.54, and 0.535:
+   new run here, entry 11).
 2. R56-STR (PROVED): exact structure of the tail for r = 2, n_t = 7 - m (m = 1, 2): A_R = U_1 (+) L, the near-trine planes, the
    tilt map Gamma: L -> C^m with Gamma^*Gamma + J^*J = 1, eps = tr Gamma^*Gamma = (16/3)||kappa||_HS^2, the constraint
    tr(P_L P_B1 P_C1) = -1/8 - (3/8) eps, and the block forms Y_B^A = [[0, X],[X^*, 4X^*X + H*_B]], Y_C^A = [[0,-X],[-X^*, H_C]],
@@ -197,9 +208,10 @@ RK2-56DEG is NOT proved in full; it is proved for small tilt and reduced to an e
 3. R56-RED + R56-LOSS (PROVED): the triple (L, B1, Pi_C) satisfies R56-TAIL3LE; D_BC is exact; D*_AC <= D_AC <= D*_AC + 2||X||_1,
    D_AB <= D*_AB + 2||X||_1 + (3/4) eps, ||X||_1 <= (sqrt3/4) sqrt(m eps).
 4. R56-SMALL (COMPUTER-ASSISTED): positive (10,10,x), x <= 12, A a 10-event context with r = 2, n_t = 7 - m in {5,6}: if
-   (sqrt3/2) sqrt(m eps) + (3/4) eps <= 13/300 (eps <= 0.002307 for n_t = 6, eps <= 0.001200 for n_t = 5) then some event has >= 4
+   (sqrt3/2) sqrt(m eps) + (3/4) eps <= 29/600 (eps <= 0.0028457 for n_t = 6, eps <= 0.0014863 for n_t = 5; with tau = 0.535,
+   entry 11; with 0.54 it is 13/300, eps <= 0.002307 / 0.001200) then some event has >= 4
    neighbours in another context. With RK2-56(d) (eps >= 0.18484 => some B-C degree >= 4) the OPEN WINDOW is
-   0.0023 < eps < 0.185 (n_t = 6), 0.0012 < eps < 0.185 (n_t = 5).
+   0.0028 < eps < 0.185 (n_t = 6), 0.0015 < eps < 0.185 (n_t = 5).
 5. R56-BLOCK (PROVED): tr|[[0,X],[X^*,H]]| <= tr|H| + 2||X P_s||_1 + 2 tr(X P_b |H|^{-1} P_b X^*): the sqrt(eps) loss only occurs
    along near-half cosines. R56-DUAL (PROVED): the exact Lagrangian bound for the tilted tail (the formula for a future B&B).
 6. R56-NT (PROVED): n_t is common to the contexts; status table of (r_A, r_B, n_t) in entry 6.
@@ -216,9 +228,9 @@ R56-DUAL PROVED | R56-NT PROVED | R56-NUM NUMERICAL | R56-MONO CONJECTURE | R3-N
 ### What remains (precise)
 (10,10,x), x <= 12, positive, all cross-degrees <= 3 assumed:
  n_t = 8 excluded (Thm 3.76(a)); n_t = 7 excluded (RK2-DEG3, Cor 3.85).
- n_t = 6: r_A, r_B in {2,3}; if some 10-event context has r = 2 it must have 0.0023 < eps < 0.185 (open); r_A = r_B = 3 open
+ n_t = 6: r_A, r_B in {2,3}; if some 10-event context has r = 2 it must have 0.0028 < eps < 0.185 (open); r_A = r_B = 3 open
    (method blocked: tail max-min 0.6607 > 7/12).
- n_t = 5: r in {2,3,4}; a rank-2 10-event context must have 0.0012 < eps < 0.185 (open); ranks >= 3 open.
+ n_t = 5: r in {2,3,4}; a rank-2 10-event context must have 0.0015 < eps < 0.185 (open); ranks >= 3 open.
  n_t <= 4: ranks >= 3 open.
 
 ### Dead ends
@@ -249,3 +261,9 @@ R56-DUAL PROVED | R56-NT PROVED | R56-NUM NUMERICAL | R56-MONO CONJECTURE | R3-N
    the same R1; the two tilts eps_A, eps_B both enter the constraint, perhaps giving a contradiction for eps_A + eps_B large.
 5. Rank three with n_t = 6 first (all of U trine, no tilt): the tail problem is 3-dimensional with constraint -1/4 and no coupling
    loss; a certificate "not all three >= tau" for tau slightly above 0.661 is the natural target once DEG+ is raised.
+
+### Files (all in round7/rank56)
+NOTES.md (this log); check_str.py (R56-STR/LOSS/BLOCK checks); check_dual56.py (R56-DUAL); check_tail3le.py (+ .log; scope of
+TAIL3LE); opt_eps.py, opt_eig.py, opt_nt_r6copy.py, opt_r3.py (guidance optimisations; logs opt_*.log); ref_bb_iv (binary of
+round6/verify-rank2/ref_bb_iv.cpp) with logs bb_0535_rr.log, bb_0535_other.log, bb_half_110_rr.log (time limit, inconclusive).
+END OF REPORT (07:22 UTC).

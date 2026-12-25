@@ -90,3 +90,53 @@ same cosines (A,B) = (1/4, 1/4) exactly, (A,C) = (B,C) = (0.598911, 0.026089); s
 < 3/4 so TAIL2 is vacuous. (Any such tail has tr(P_{A_R}E^2) = 2(1/4) + 2 Re tr(P_A P_B P_C) = 1/4, i.e.
 4 tr(Pi_A E^2) = 1 = tr Omega, so this consistency condition is automatic.) The consequence "D-edge bounds plus tail numbers cannot close seven planes" is a
 correct reading of this evidence (a meta-statement, not a theorem: it concerns arguments of that specific form).
+
+Remarks attached to the CORRECT verdicts above (none changes a statement):
+* SEV3-COV(d) as written ("D_WX > ..., content for kappa < 8/9") is proved only for kappa < 8/9. For kappa > 8/9 it is
+  trivial (right side < 0 <= D). At kappa = 8/9 exactly it reads D_WX > 0, which needs one more line: D_WX = 0 means
+  H = 0, so <g_a|Pi_X|g_b> = (3/4)s_a s_b != 0 for all a != b, every pair is covered, Cov(a) = W - a and
+  kappa = 1 - min c > 8/9 (Cor 3.2). So the statement is true as written; all uses ((a), (b), REMAIN(4)) have kappa < 8/9.
+* SEV3-KORTH cites "Prop 3.75(b), RK2-ID(e)" for the edge formula; in exclusions/13 numbering this is step 1 of the
+  proof of Lemma 3.54 (RK2-ID(e) of round6/rank2/NOTES.md, not Prop 3.95(e)). The Gram form is cited from results
+  stated for the rank-one/rank-two context A; for W = B (or a 10-event C) the direct argument (common planes reduce
+  all projectors, cosine 1/2 on each plane) is what applies, and it is in the proof. Citation-level only.
+* SEV3-CD remark "D = K_10 gives (3/4)*9" holds for c = 1/10 uniform (in general (3/4)(1 - sum c^2)/||P_s diag(c) P_s||);
+  "for sparse D no better than DUAL" is informal. Not load-bearing.
+
+### SEV3-PRANGE (numerical): CORRECT as numerical evidence (07:21)
+opt_p.py re-run: identical numbers ([-0.1298, 0.5567] for D_AB <= 0.02; [-0.1899, 1.2071] for D_AB <= 0.54, both dims).
+The tail reduction of P_XY is right (E = P_R E P_R, so both traces live on R). The sentence on admissible covering
+patterns (six 4's, four 3's) is a plausibility count without an explicit certificate (e.g. c_x = 1/10 needs
+U_x >= 0.196 on the six 4-columns, which the row data allow): guidance only.
+
+### SEV3-MT (numerical): CORRECT as numerical evidence (07:21)
+opt_mt.py re-run: identical values (k = 2: 0.6161, 0.6614, 0.6666, 0.6666; k = 3: 0.6161, 0.7500, 0.7500, ...; the
+t = 0 runs find no feasible point, value -1, which is why H0 is constructed by hand). Lower bounds for m(t) only.
+Consistent with Lemma 3.98(a),(b) (theta_AB <= t < 7/12 there) and RK2-NUM. Own spot check: ref_mt.py (below).
+
+### SEV3-CLOSE (conjecture): not a claim of proof; UNVERIFIABLE (open), as the attack itself states.
+MT own spot checks (07:24): ref_mt.py reproduces m(0.25) >= 0.7500 for dim C_R = 3 (point (theta_AB, theta_AC,
+theta_BC) = (0.25, 0.75, 0.75), residual 9e-10; this is the 7/4-sum point of RK2-NUM); ref_mt2.py reproduces
+m(0.10) >= 0.6161 for dim C_R = 2 (9 of 10 warm starts, residual ~1e-7, SLSQP tolerance level; with a 1e-8 feasibility
+cut no run qualifies, so this value is accurate only to the optimiser's tolerance). Guidance only, as labelled.
+
+## SUMMARY (07:24 UTC; finished before the 07:59 deadline)
+
+| claim | status claimed | verdict | note |
+|---|---|---|---|
+| SEV3-CD | proved | correct | re-derived; own checks with signed/complex V, equality on H33 (0.75, 2.25) |
+| SEV3-CDRATIO | proved | correct | Schur test with s > 0; min slack 9.3e-15 |
+| SEV3-COV | proved | correct | (a)-(d) re-derived from CDRATIO, Cor 3.2, Cor 3.62, Lemma 3.98(b),(c); boundary kappa = 8/9 of (d) needs one extra line (given), not used |
+| SEV3-KORTH | proved | correct | re-derived; seven-plane steps checked on 60 synthetic models, general form on realizations; citation of the edge formula = step 1 of Lemma 3.54 |
+| SEV3-PRIV | proved | correct | (i)-(iv) re-derived; algebra checked on exact-trine models; no event-level instance exists |
+| SEV3-ZB | proved | correct | re-derived; 1523 triples, min slack 0.1006 |
+| SEV3-DD | proved | correct | trivial, as stated |
+| SEV3-REMAIN | proved | correct | from Lemma 3.98(a) at 0.54 (interval arithmetic), Prop 3.89(b), COV; (2) and ">= 5" overlap Thm 3.99(c) |
+| SEV3-H0 | numerical | correct (numerical) | reproduced independently; constraint polished to 6e-17 with the same cosines |
+| SEV3-PRANGE | numerical | correct (numerical) | re-run identical; covering-pattern sentence is a plausibility count |
+| SEV3-MT | numerical | correct (numerical) | re-run identical; two values reproduced with own code |
+| SEV3-CLOSE | conjecture | unverifiable | open, not claimed |
+
+No PRIOR- claims (all inputs are verified results already in exclusions/13: Lemma 1.1, Cor 3.2, Cor 3.62, Lemma 3.54
+step 1, Lemma 3.74, Prop 3.75, 3.89, 3.95, Lemma 3.98, Thm 3.99). Files: VERDICTS.md, ref_checks.py/.log, ref_h0.py/.log,
+ref_mt.py/.log, ref_mt2.py/.log in search/minimality_work/round7/verify-seven3/.
