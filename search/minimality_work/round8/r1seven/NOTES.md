@@ -47,7 +47,7 @@ TAILS (NUMERICAL, tails_r1.py, tails_r1b.py): rank-one seven-plane tails are the
 max over it of min(theta_AB, theta_AC, theta_BC) = 0.370670 (all three equal; a = 0.1823, beta = 0.2945,
 nu_BC = 0.6207, nu_C = 0.2234), the same for x = 10, 11, 12; max min(theta_AB, theta_AC) ~ 0.453. To be proved.
 
-### entry 3 (12:36 UTC) R1-TAIL (PROVED, analytic) and consequences R1-CONS (PROVED)
+### entry 3 (12:31 UTC) R1-TAIL (PROVED, analytic) and consequences R1-CONS (PROVED)
 Inputs: theta_AX^2 = (nu_X - 1/4)^2 + 3a/4 for X = B, C (3.78(d): kappa_8^2+kappa_9^2 = nu_X + 1/4, kappa_8 kappa_9 =
 ||P_{X1} l_perp||/2, nu_X = 3a/4 + ||P_{X1}l_perp||^2, so h_8 + h_9 = nu_X - 1/4, h_8 h_9 = -3a/16 < 0);
 theta_BC = |nu_BC - 1/4| (3.84(b)); nu_B + nu_C <= 1 (3.74(d)); nu_X >= 3a/4 (3.78(c)); 0 < a <= 1/3 (3.78(a),(f));
@@ -74,3 +74,78 @@ R1-CONS (PROVED from R1-TAIL and verified statements). Rank-one seven-plane case
      X-neighbours with >= 5 others; and a D_X-independent I with |I| >= |N_D(I)| + 4, |N_D(I)| <= 3, |I| >= 5.
  (4) [R1-TAIL(c) + 3.97(g)] if theta_AB >= 2/5 then nu_BC < 13/20, so for x in {10, 11} some C-event has >= 4
      B-neighbours (3.97(g): nu_*(10) = 0.7770, nu_*(11) = 0.6582 > 13/20; nu_*(12) = 7/12 < 13/20, no conclusion), and for x = 10 also some B-event has >= 4 C-neighbours.
+
+### entry 4 (12:36 UTC) R1-TAIL(d) COMPUTER-ASSISTED (exact rational B&B): min(theta_AB, theta_BC) < 0.371
+Domain (necessary conditions only): D = {0 < a <= 1/3, 0 < beta <= 1 (beta <= ||l_perp|| = sqrt(1-a)), 0 < nu < 1 :
+a + tau^2/nu + (beta + tau)^2/(1 - nu) <= 1} (= existence of nu_C with (i) nu_C >= 3a/4 + tau^2/nu and (ii)
+nu_C <= 1 - a/4 - (beta+tau)^2/(1-nu)). bb_tail_r1.py (Fractions, monotone box bounds, no rounding):
+ t = 3/8: PROVED with 1347 boxes; t = 371/1000: PROVED with 8379 boxes; t = 37/100: fails at the feasible point
+ (a, beta, nu) = (0.18229, 0.30452, 0.62) where theta_AB = 0.37032, theta_BC = 0.37, g = 0.99999 (so sup in [0.3703, 0.371)).
+For x = 10 the B <-> C symmetry gives min(theta_AC, theta_BC) < 0.371 as well.
+Consequence (replaces 7/15 in R1-CONS(3)): def > 1 - (4/3)(0.371) = 0.5053 for (A,B) [both directions] or for (B,C)
+[and (C,B) if x = 10]; the D-independent I has |I| >= |N_D(I)| + 4, |N_D(I)| <= 3, |I| >= 5, every event of I shares
+Y-neighbours with >= 6 others, and delta(N_D(I)) > 0.5053 - 4/9 = 0.0609 if |I| = |N_D(I)| + 4; kappa_X(W) > 0.5579.
+
+### entry 5 (12:38 UTC) R1-DD (PROVED): the A-side covering by B and C together
+General identity (any realization, A any context with r = 1): Pi_A h = mu l with mu = <l|E|l> = <l|h> real, |mu| <= ||h||
+= 1/2, and for a != a' in A:  <g_a|(Pi_B + Pi_C)|g_a'> = (3/2)s_a s_a' + mu conj(lambda_a) lambda_a'.
+Proof: Pi_A(Pi_B + Pi_C)Pi_A = Pi_A(E + 3/2 + (3/2)P - Pi_A)Pi_A = Pi_A E Pi_A + Pi_A/2 + (3/2)P, and Pi_A E Pi_A =
+(Pi_A h) l^* is Hermitian, so Pi_A h = mu l, mu = <l|h>. Take the (a,a') entry (<g_a|Pi_A|g_a'> = 0, <g_a|P|g_a'> = s_a s_a').
+Seven planes: mu = nu_B + nu_C - 1/2 in (-1/2, 1/2] (nu_B >= 3a/4 > 0; nu_B + nu_C <= 1, 3.74(d)).
+R1-DD. Rank-one seven-plane case of (10,10,x), x <= 12, positive. Call a pair of A doubly uncovered if it has neither a
+common B-neighbour nor a common C-neighbour. Then
+ (a) mu != 0 if a doubly uncovered pair exists, and every doubly uncovered pair has conj(r_a) r_a' = -K', r = lambda/s,
+     K' = 3/(2mu), |K'| >= 3, |K'| > 3 if K' < 0;
+ (b) the graph Z_A (a ~ a' iff conj(r_a) r_a' = -K') is disconnected and has at most 8 edges;
+ (c) at least 37 pairs of A have a common neighbour in B or in C:  sum_{b in B} C(n_b,2) + sum_{c in C} C(n_c,2) >= 37,
+     n_y = |N_A(y)|.
+Proof. (a) For a doubly uncovered pair the left side of the identity is 0. (b) Literally the proofs of 3.97(e),(f) with
+(B, b', K, nu_BC) replaced by (A, l, K', mu): the only inputs used there are sum_a c_a r_a = <l|psi> = 0,
+sum_a c_a |r_a|^2 = ||l||^2 = 1 (both because l is a unit vector of S_A orthogonal to psi), |K'| >= 3 with strict
+inequality for K' < 0, u(A) = 1 (|A| = 10), at most two rigid events in A (proof of Cor 3.62) and positivity. A connected
+Z_A forces one class (impossible: m(A) rho = 0) or two classes with K' = 1 (impossible). The cost analysis (i)-(v) of
+3.97(f) then gives e(Z_A) <= 8. (c) 45 - 8 = 37, and each covered pair is counted at least once on the left.
+Check: check_dd.py on the 7 rank-one 10-event contexts of the test realizations: identity to 1.4e-15, Pi_A h = mu l and
+||h|| = 1/2 to 7.2e-16, u_a = |lambda_a|^2 to 1.0e-14; mu = 1/2 in six contexts and -1/2 in one (no seven-plane instance,
+no doubly uncovered pair occurs there, so (b), (c) have no event-level test).
+
+### entry 6 (12:41 UTC) R1-TAIL(e),(f) COMPUTER-ASSISTED (exact rational B&B) and consequences
+(e) bb_tail_r1c.py 1 3 777 1000: on D with nu_BC >= 0.777, theta_AB < 1/3 (227 boxes). [Fails for 3/10 near
+    (a, beta, nu) = (0.1159, 0.2822, 0.777) with theta_AB = 0.3064; for nu >= 0.658 theta_AB reaches 0.3544, for
+    nu >= 0.583 it reaches 0.3739 (so no gain for x = 11, 12 beyond (d)).]
+    Consequence (x = 10): if every C-event has <= 3 B-neighbours, then nu_BC > nu_*(10) = 0.77706 (3.97(g)),
+    theta_AB < 1/3, def(A,B) > 5/9 and def(B,A) > 5/9: the maximising D-independent I has |I| >= |N_D(I)| + 5,
+    |N_D(I)| <= 2 (|I| >= 6 if N_D(I) is empty) and every event of I shares neighbours with >= 7 others. Symmetrically
+    (x = 10) if every B-event has <= 3 C-neighbours, then theta_AC < 1/3 and def(A,C), def(C,A) > 5/9.
+(f) x = 10: bb_tail_sum10.py 63 50: theta_AB + theta_AC + theta_BC < 1.26 (3775 boxes; nu_C = 3a/4 + tau^2/nu exactly,
+    and nu_B + nu_C <= 1). The supremum is >= 5/4 (corners a, nu -> 0, beta -> 1 and a, beta -> 0, nu -> 1, both
+    degenerate limits). Hence (3.89(b)) def(A,B) + def(A,C) + def(B,C) > 3 - (4/3)(1.26) = 1.32 (against 0.52 of
+    3.99(c)), and the same with any choice of direction in each pair.
+    For x in {11, 12} no such bound below 1.48: bb_tail_sum.py fails at a -> 0, beta = 1/8, nu = nu_C = 7/8, where
+    (i) is slack (C_1 of dimension >= 2), theta sum ~ 0.234 + 0.625 + 0.625 = 1.484 (degenerate limit a -> 0).
+(g) No pair is sparse (3.90(b)) in the rank-one seven-plane case: theta_AB, theta_AC < 3/4 (R1-TAIL(a)) and
+    theta_BC = |nu_BC - 1/4| < 3/4. By SEV3-COV(d) with theta < 3/4, kappa_X(W) > 7/18, so in every pair (W, X) with
+    |W| = 10 some event of W shares X-neighbours with >= 4 others.
+
+### entry 7 (12:45 UTC) R1-DEG1 and the sharpened R1-DEG4' (PROVED, checked); R1-TRINE (PROVED)
+Notation of R1-DEG4; M = Lambda_N - diag(3,1), M_11 = n - 3 - U, M_22 = U - 1, M_12 = sum_{a in N} 3 s_a conj(lambda_a).
+R1-DEG1. If N_A(w) = {a}, then lambda_a != 0 and delta_w = -6 s_w s_a / conj(lambda_a); so |delta_w|^2 = 36 c_w c_a/u_a
+>= 36 c_w c_a. Proof: M_11 = -2 - u_a != 0, so row 1 (M_11 s_w + M_12 phi_w = 0) forces M_12 = 3 s_a conj(lambda_a) != 0
+and phi_w = (2 + u_a)s_w/(3 s_a conj(lambda_a)); row 2: delta_w = 3 s_a lambda_a s_w + (u_a - 1) phi_w
+= s_w[(1 - u_a)u_a - (1 - u_a)(2 + u_a)]/(3 s_a conj(lambda_a)) = -2(1 - u_a)s_w/(3 s_a conj(lambda_a)) = -6 s_w s_a/conj(lambda_a)
+(9c_a = 1 - u_a, u_a = |lambda_a|^2).
+R1-DEG4'. If n_w >= 4 (and U_w < 1): |delta_w| = s_w(|M_12| + K_w/|M_12|), K_w = (n_w - 3 - U_w)(1 - U_w), and
+0 < |M_12| <= T_w := sum_{a in N_A(w)} sqrt(u_a(1 - u_a)). Hence |delta_w| >= s_w(T_w + K_w/T_w) if T_w^2 <= K_w, and
+|delta_w| >= 2 s_w sqrt(K_w) always. (|M_12| <= sum 3 s_a |lambda_a| = sum sqrt(9c_a u_a); t + K/t decreases on (0, sqrt K].)
+Budget: sum_{n_w = 1} 36 c_w c_{a(w)}/u_{a(w)} + sum_{n_w >= 4} c_w F_w <= ||2 Pi_Y Pi_Z l||^2 (= Delta_AY, seven planes),
+F_w = (T_w + K_w/T_w)^2 if T_w^2 <= K_w, else 4K_w. Events with n_w in {2, 3} cost nothing (delta = 0 is possible, S18).
+Checks: check_deg1.py (exact formula for the 61 events with n_w >= 4 of the test realizations to 2.0e-15, |M_12| <= T_w
+in all; no degree-one event occurs there), check_deg1_synth.py (the degree-one algebra on 10^4 random instances,
+relative error 1.3e-12).
+R1-TRINE (x = 10, nu_BC = 1/4, exact-trine sub-case). beta beta_C = 3a/4 and beta^2 + beta_C^2 <= 3/4 - 3a/2 (3.97(d)),
+so a <= 1/4 and Delta_BC = 4 nu_B nu_C - 3a/2 = 9a^2/2 + 3a(beta^2 + beta_C^2) - 3a/2 lies in [9a^2 - 3a/2, 3a/4]
+(upper end iff d = 19), so Delta_BC <= 3/16; theta_BC = 0, every pair of B has a common C-neighbour and vice versa (3.97(f)),
+hence sum_c C(|N_B(c)|,2) >= 45 and sum_b C(|N_C(b)|,2) >= 45, i.e. sum_c max(0, C(|N_B(c)|,2) - 3) >= 15 (at least three
+C-events with >= 4 B-neighbours, each with Delta_B(g_c) <= 0 by 3.97(h)), and the same for B; and 3.91(f) gives
+sum_c c_c 6 xi_c/(6 - xi_c) <= 3a/4. Check: random (a, beta) on the Gram-feasible set (86625 samples): Delta_BC - 3a/4 <= 0,
+Delta_BC >= 9a^2 - 3a/2, a <= 1/4.

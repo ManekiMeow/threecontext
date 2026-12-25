@@ -1,0 +1,7 @@
+  (G) 4<E xh_i|E xh_j> = [[1, 2 sqrt(nu)chi],[.., 1]]                      max 2.05e-14 (800)
+  (W) 2 P_X P_X' l = chi xh_2                                              max 2.29e-16 (800)
+  (W) 2 P_X h = sqrt(nu) xh_1 + chi xh_2                                   max 6.33e-15 (800)
+  omega = nu + chi^2 <= 1: excess                                          max -1.08e-07 (800)
+  (THETA) theta - 1/4 (<= 0)                                               max -4.32e-04 (441)
+  (THETA) max chi Re(conj(phi) b) - theta u over t (<= 0), normalised by |t|^2 max -4.73e-06 (441)
+  (THETA) top eigenvalue of [chi Re form - theta G] (<= 0)                 max -4.73e-06 (441)

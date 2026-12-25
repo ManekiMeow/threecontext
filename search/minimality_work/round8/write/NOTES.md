@@ -62,3 +62,18 @@ No git commands are run (main session reviews and commits).
   context name); MT's m(t) -> M(t) (m(.) is the mass). Wording choices: PRANGE's covering sentence is given as "a
   plausibility count without a certificate" (the referee's reading); the remark on (a) for gamma >= 8/9 follows the
   referee. The source's "(10,10,x), positive" setting is kept; "No event is rigid" is cited from Corollary 3.2 of [03].
+- group (3) written: Lemma 3.111 (R56-TAIL3LE), Prop 3.112 (R56-STR (a)-(e), R56-RED as (f), R56-LOSS as (g), R56-DUAL as
+  (h)), Theorem 3.113 (R56-SMALL), one numerical remark (R56-NUM, R3-NUM). Renamings: A*, B* -> A_R, B_R; D_AB, D_AC, D_BC
+  of TAIL3LE -> theta(A_R,B_R), theta(A_R,Q), theta(B_R,Q) (theta(V,Q) defined for a contraction Q); Y_B^A, Y_C^A, Y_C^B ->
+  Theta_AB, Theta_AC, Theta_BC; X = (sqrt3/4)Gamma written out (X is a context name); H*_B -> H_{B_1} (the star could be
+  read as an adjoint); N (sum of the non-trine N_k) -> N_+ (replaces the N_1 planned earlier); R1, B1, C1 -> R_1, B_1,
+  C_1; W -> W_C, W_B -> W_{B_1} in DUAL; kappa_HS -> ||Upsilon||_HS. In (h) the constant mu(1/4 + 3eps/4) is written
+  mu(1 + 3eps)/4. rank Gamma = m kept with its proof (only rank <= m is used). The upper end 0.18484 of Theorem 3.113 is
+  derived from the proof of 3.96(g) in the text (the printed 0.186 is a rounding), as the referee did.
+- group (4) written: Prop 3.114 (KF19 (i)-(iv) as (a)-(c)), Prop 3.115 (DEG1-LINE (a)-(c) for a 10-event context of any
+  realization, as the referee noted that the proofs need no d = 19, and (e) as (d)), Prop 3.116 (DEG1-KF (a)-(d) as
+  (a)-(c), DEG1-LINE(d) as (d), DEG1-COL as (e), DEG1-NB as (f)). PRIOR-COLID is cited as the column identity in the
+  proof of Proposition 3.91(b) (not restated). Renamings: Lambda_r(YZ) -> beta_r(Y,Z); KF19's operator N = Y'+Z'-1/2 ->
+  S + 1/2 with S = Y'+Z'-1 of Proposition 3.100(d); delta written out as 2c_a/(1-c_a); rho -> q; K -> K_ab, with the
+  equivalent form (3c_b - c_a)/(1 - c_a) added (one line of algebra; it makes 0 < K_ab <= 3c_b evident); m = m(M)
+  written m(M); L, R of the NB proof -> lambda, varrho. Block vectors for k_j in {0, 1} described explicitly.

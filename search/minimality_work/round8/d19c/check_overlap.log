@@ -1,0 +1,3 @@
+|(1/2+D)w| - A(u): max 2.220e-16 (<= 0)
+identities <w|D|w> = 2Re<h|Dw>, |Dw|^2 = (3/4)om^2 - eta^2 + e: max err 3.89e-15
+pair-overlap lower bound violation: max 5.135e-16 (<= 0) over 20592 ordered (pair, Y) cases

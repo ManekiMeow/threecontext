@@ -74,6 +74,29 @@ def check(V, psi, ctx):
                 rec("(HALF) sum_{N_W(a)} s_w G_xw = s_x/2", abs(val - s[x] / 2))
         cnt += 1
         for jx in range(len(X)): rec("[info] -min |phi_x| (genuine: 8 rigid, PHI0 not applicable)", -abs(phi[jx]))
+    # H8-DEG2 ingredient (any a, X): 9(m Q - |F|^2) = 3Q - nu*kappa >= 0, kappa = (nu - Q) rho_a, m = (3 - kappa)/9
+    for m_ in (1, 2):
+        X = I[m_]; Nb = adj[np.ix_(A, X)]; nu = np.linalg.norm(Pi[m_] @ l) ** 2; phi = (2 * Pi[m_] @ h).conj() @ V[:, X]
+        for i in range(10):
+            Na = Nb[i]; rho = uu[A[i]] / c[A[i]]; Q = (abs(phi[Na]) ** 2).sum(); kap = (nu - Q) * rho; mN = c[X][Na].sum()
+            rec("(DEG2) m = (3 - kappa)/9", abs(mN - (3 - kap) / 9))
+            rec("(DEG2) nu*kappa - 3Q (<= 0)", nu * kap - 3 * Q)
+            rec("(DEG2) Q - U (<= 0, C8-F)", Q - uu[X][Na].sum())
+    # COLB: chi Re(conj(phi) b) = u/4 - |a|^2/4 - (1/4 - chi^2)|b|^2; if chi <= 1/2: c(n-3-U) + (1-U)|phi|^2 <= theta u
+    for m_ in (1, 2):
+        X = I[m_]; Nb = adj[np.ix_(A, X)]; nu = np.linalg.norm(Pi[m_] @ l) ** 2; phi = (2 * Pi[m_] @ h).conj() @ V[:, X]
+        wv = 2 * Pi[m_] @ Pi[3 - m_] @ l; chi = np.linalg.norm(wv)
+        if chi < 1e-6: continue
+        ax = (l.conj() @ V[:, X]) / np.sqrt(nu); bx = (wv.conj() @ V[:, X]) / chi
+        rec("(COLB) phi = sqrt(nu) a + chi b", abs(phi - np.sqrt(nu) * ax - chi * bx).max())
+        rec("(COLB) u = |a|^2 + |b|^2 + 4 sqrt(nu) chi Re(conj(a) b)", abs(uu[X] - (abs(ax) ** 2 + abs(bx) ** 2 + 4 * np.sqrt(nu) * chi * (ax.conj() * bx).real)).max())
+        rec("(COLB) chi conj(phi) b = u/4 - |a|^2/4 - (1/4 - chi^2)|b|^2", abs(chi * np.conj(phi) * bx - (uu[X] / 4 - abs(ax) ** 2 / 4 - (.25 - chi ** 2) * abs(bx) ** 2)).max())
+        th = chi * (np.sqrt(nu) / 2 + chi) / (1 + 2 * np.sqrt(nu) * chi)
+        for j in range(len(X)):
+            Nx = Nb[:, j]; n = Nx.sum(); U = uu[np.array(A)[Nx]].sum()
+            lhs = c[X[j]] * (n - 3 - U) + (1 - U) * abs(phi[j]) ** 2
+            if chi <= .5: rec("(COLB) chi<=1/2: c(n-3-U) + (1-U)|phi|^2 - theta u (<= 0)", lhs - th * uu[X[j]])
+            rec("[info] chi_X", chi)
     # YZ calculus
     Y, Z = I[1], I[2]; YR, ZR = Rb[1], Rb[2]
     tY = YR.conj().T @ V[:, Y]; tZ = ZR.conj().T @ V[:, Z]; sY, sZ = s[Y], s[Z]
@@ -98,8 +121,24 @@ def check(V, psi, ctx):
             rec("(YZT2)", abs((GYZ[jy, Cc] * GYZ[jy2, Cc].conj()).sum() - (.75 * sY[jy] * sY[jy2] + ty.conj() @ (H - np.eye(len(ty)) / 4) @ ty2)))
             Dl = Nz ^ Nyz[jy2]
             rec("(YZSA)", abs((M[jy, Dl] * M[jy2, Dl].conj()).sum() - .5 * (9 * sY[jy] * sY[jy2] + ty.conj() @ (Gam @ Gam.conj().T + np.eye(len(ty)) - Gp @ Gp.conj().T) @ ty2)))
+            if not Cc.any(): rec("(TC-i) no common Z-nbr: s s' - |t||t'| (<= 0)", sY[jy] * sY[jy2] - np.linalg.norm(ty) * np.linalg.norm(ty2))
+            if not (Nz & ~Nyz[jy2]).any(): rec("(TC-ii) N_Z(y) in N_Z(y'): 3ss' - |t||t'| (<= 0)", 3 * sY[jy] * sY[jy2] - np.linalg.norm(ty) * np.linalg.norm(ty2))
+            NA1 = adj[np.ix_(A, [Y[jy]])][:, 0]; NA2 = adj[np.ix_(A, [Y[jy2]])][:, 0]
+            lhsA = (np.conj(G[np.ix_(A, [Y[jy]])][:, 0]) * 2 * (V[:, A].conj().T @ Pi[2] @ V[:, Y[jy2]])).sum()
+            rec("(YZ3P-A) 2<g_y|Pi_A Pi_Z|g_y'> = (9/4)ss' + t^*t'/4 + 2t^* L_Y L_Z^* C^* t'", abs(lhsA - (2.25 * sY[jy] * sY[jy2] + .25 * ty.conj() @ ty2 + 2 * ty.conj() @ np.outer(LY, LZ.conj()) @ Cm.conj().T @ ty2)))
+            if not (NA1 & ~NA2).any(): rec("(TC-ii) N_A(y) in N_A(y'): 3ss' - |t||t'| (<= 0)", 3 * sY[jy] * sY[jy2] - np.linalg.norm(ty) * np.linalg.norm(ty2))
             one = Nz & ~Nyz[jy2]
             rec("(YZ3P)", abs((GYZ[jy, one] * np.conj(2 * KYZ[jy2, one])).sum() - (2.25 * sY[jy] * sY[jy2] + .25 * ty.conj() @ ty2 + 2 * ty.conj() @ Cm @ np.outer(LZ, LY.conj()) @ ty2)))
+    EY = V[:, Y].conj().T @ E @ V[:, Z]
+    rec("(TC-iii) <g_y|E|g_z> = K_yz + G_yz/2 - (3/2)s_y s_z (all y,z)", abs(EY - (KYZ + GYZ / 2 - 1.5 * np.outer(sY, sZ))).max())
+    rec("(TC-iii) ||E P_R|| - 3/2 (<= 0)", np.linalg.norm(E @ PR, 2) - 1.5)
+    rec("(TC-iii) ||E (1 - P_R)|| (= 0)", np.linalg.norm(E @ (np.eye(d) - PR), 2))
+    for jy in range(len(Y)):
+        for jz in range(len(Z)):
+            if Nyz[jy, jz]: continue
+            if (adj[np.ix_(A, [Y[jy]])][:, 0] & adj[np.ix_(A, [Z[jz]])][:, 0]).any(): continue
+            rec("(TC-iii) y!~z, no common A-nbr: <g_y|E|g_z> + (3/2)s_y s_z", abs(V[:, Y[jy]].conj() @ E @ V[:, Z[jz]] + 1.5 * sY[jy] * sZ[jz]))
+            rec("(TC-iii) s_y s_z - |t_y||t_z| (<= 0)", sY[jy] * sZ[jz] - np.linalg.norm(tY[:, jy]) * np.linalg.norm(tZ[:, jz]))
     return cnt
 summ = []; made = 0; pairs = 0
 for t in range(T):

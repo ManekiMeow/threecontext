@@ -40,3 +40,24 @@ Statements (all PROVED, short proofs in the final report):
  RG-STAR (3/4) Gamma^*Gamma + Delta_LL^2 <= 3/4 + E_L - G_L on L (Delta = Pi_B - Pi_C compressed, E_L = P_L E P_L, G_L = P_L E^2 P_L).
  RG-AB   tr|[[0,X],[X^*,4X^*X]]| = 2 sum_i sigma_i sqrt(1 + 4 sigma_i^2), so D_AB <= D*_AB + 2 sum_i sigma_i(X) sqrt(1+4sigma_i^2).
  omega lemma (F3 of entry 1).
+
+### entry 3 (12:43 UTC) both ends of the window move: R2G-SMALL' (bottom) and R2G-TOP (top)
+R2G-AB / R2G-SMALL' (COMPUTER-ASSISTED via R56-TAIL3LE(0.535) + proved steps). Theta^A_B = (0 (+) H*_B) + [[0,X],[X^*,4X^*X]]
+ and the second summand has trace norm exactly 2 sum_i sigma_i sqrt(1+4sigma_i^2) <= (sqrt3/2) sqrt(m eps) sqrt(1 + 3eps/4)
+ (blocks [[0,s],[s,4s^2]] after an SVD of X; sum sigma_i^2 = (3/16)eps; Cauchy-Schwarz). This replaces (sqrt3/2)sqrt(m eps) + (3/4)eps
+ in R56-LOSS/R56-SMALL. Closure condition (AB; the AC condition (sqrt3/2)sqrt(m eps) <= 29/600 is weaker):
+ (3m/4) eps (1 + 3eps/4) <= (29/600)^2.  Roots 0.00310757 (m = 1), 0.00155559 (m = 2); exact rational check (check_top.py):
+ eps <= 31/10000 (m = 1) and eps <= 31/20000 (m = 2) satisfy it. Old values 0.0028457, 0.0014863.
+R2G-TOP (PROVED + interval arithmetic for one 1-D maximisation). von Neumann's trace inequality applied to the constraint
+ tr(N Lam) = -1/8 - (3/8)eps, N = P_R1 P_L P_R1 (spec = {1-g_1, 1-g_2}, g = spec Gamma^*Gamma, g_1+g_2 = eps), Lam = (P_B1P_C1+P_C1P_B1)/2
+ (negative eigenvalues -a_j/2, a_j = kappa_j(1-kappa_j)), gives  eps <= (1 - 4q^2)/(4 - 4 dmax^2), q^2 = sum_j (kappa_j-1/2)^2,
+ dmax = max_j |kappa_j - 1/2| (old: eps <= (1-4q^2)/3, Prop 3.96(f)). Under D_BC = sum|kappa_j^2 - 1/4| > 7/12 (all B-C degrees <= 3)
+ the right side is < 0.1479 (mpmath interval bisection, 357 intervals, max certified bound 0.14789870; numerical max 0.147821 at
+ (|d|) = (0.2079, 0.2630)). Old top 0.18484.
+ checks (check_top.py): 48 synthetic models: tr(P_LP_B1P_C1) = tr(N Lam) (5.8e-15), spec N = 1 - spec G (8.9e-16), negative eigenvalues of
+ Lam = (kappa^2-kappa)/2 (2.4e-16), R2G-TOP never violated (min slack 8.3e-6: nearly tight on extreme models), D_BC formula (3.3e-16).
+NUMERICAL guidance (opt_relax.py, local SLSQP on RG-RELAX with free tilt; logs relax_*.log): max-min(D_AB, D_AC, D_BC) =
+ 0.5236 (m = 1, 2, k = 2) and 0.5269 (m = 1, k = 3), attained at eps = 0; with eps >= 0.003: 0.5228; eps >= 0.03: 0.5158 (m = 1),
+ 0.5166 (m = 2, at eps = 0.144); eps >= 0.1: 0.5043 at eps = 0.145 (m = 1). So RELAX(m) is numerically < 7/12 with margin >= 0.056
+ uniformly in eps: the whole r = 2, n_t in {5,6} window is numerically closed; the obstacle is only a rigorous certificate in 8 (m = 1)
+ or ~11 (m = 2) real parameters.

@@ -1,0 +1,1 @@
+RELAX-BC(D_BC>=7/12, max min(D_AB,D_AC)) m=2 n1=6 k=2 eps>=0.002: max-min=0.4918 D=[0.4918 0.4918 0.5833] at eps=0.11663
