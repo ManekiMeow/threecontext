@@ -1,0 +1,9 @@
+leading principal minors (exact) all > 0: True
+   minors (float): ['2.163e-01', '1.264e-01', '2.500e-04', '2.341e-07', '7.358e-11', '6.339e-14', '2.524e-17']
+exact Cholesky diagonal (float): ['4.6508e-01', '7.6433e-01', '4.4480e-02', '3.0599e-02', '1.7730e-02', '2.9351e-02', '1.9955e-02']
+smallest eigenvalue of S (float): 1.5005e-04
+agent's relation list equals the referee's encoding: True
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+realization cases: 10368 (378 in complex realizations); max relation residual 7.08e-16
+|<S,G> - (MU - c - c' + 1.2967 G35)| max 2.30e-15 ; min <S,G> = 6.0843e-03 (> 0 required)

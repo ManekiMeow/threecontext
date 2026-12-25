@@ -1,0 +1,6 @@
+seed 5 realizations 20 eight-plane (A,X) pairs checked 40
+  (T2R) sum_{N(a) cap N(a_rig)} c(3 + r_a conj f) = 1/4              max 2.09e-15 (2880)
+  (DEG2) m = (3 - kappa)/9                                           max 1.64e-14 (400)
+  (COL-CS) conj(R_x) f_x = (3 - n + U)/3                             max 4.99e-15 (604)
+  (COL-CS) (3-n+U)^2 - rho (n-U) U (<= 0)                            max 1.38e-12 (604)
+  (COL-CS) n=3: U - 27u/(1+8u) (<= 0)                                max -2.08e+00 (437)

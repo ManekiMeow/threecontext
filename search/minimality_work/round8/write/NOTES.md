@@ -86,3 +86,17 @@ No git commands are run (main session reviews and commits).
   S) = Y_AX - 2G' with G' = (<g_a|Pi_{X^c}|g_x>); X' (other 11-event context) -> X^c; xt_x -> x~_x; K^{YZ} written out;
   G_YZ -> Y_YZ, G_AX -> Y_AX; IRR's eta -> t (eta = 1/4 - nu_X in 3.104); ISO's e^{it} -> e^{i theta}; |b_x| kept
   (B_x of 3.86 is real but may be negative, so |b_x| = |B_x|); m_N -> m(N); 0^{|X|-10} -> 0 (|X| = 11 here).
+
+## Restart (continuation run)
+- Restart: Fri Dec 25 18:08:51 UTC 2026 (date -u). New deadline (150 min): 20:38:51 UTC.
+- State found: the log above ends with "group (5) written" (12:46). File times show later unlogged edits:
+  exclusions/README.md 12:48, RESULTS.md 12:54, exclusions/13-pair-reduction.md 12:54. Statements 3.105-3.119 are in
+  exclusions/13 (Section 7, before "Open questions"); README row 13 lists them; RESULTS.md rows (2), (4) and §3.10
+  bullets mention them. Plan for this run: (i) check which of the "Also update" items are done, finish the rest;
+  (ii) proofread 3.105-3.119 against the round-7 sources (claims and verdicts) and fix transcription errors;
+  (iii) log everything.
+- 18:17 Status check (no edits yet): all "Also update" items are present in the files: Section 7 intro list (3.105-3.119
+  bullets), Open questions paragraph (mentions 3.108(e), 3.112, 3.113, 3.116(f), 3.117-3.119), header Statements line,
+  computation-file list (round7 folders and referee folders), README row 13, RESULTS.md rows (2) (Theorem 3.113) and
+  (4) (Proposition 3.116), §3.10 bullets 3.105-3.119, the Open bullet, the Files section (rounds 1-8, round7 folders).
+  Remaining work: proofread 3.105-3.119 and the updated paragraphs against the round-7 sources.

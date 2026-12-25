@@ -1,0 +1,10 @@
+E psi = 0: 0.0e+00 ; E^2 = W/36: 3.5e-17 ; spectrum of E on W: [-0.16666667  0.          0.16666667]
+tr(A'B'C') = -1.000000000000000 ; (3/2)trE^2 + trE^3 = 0.750000000000000
+flat bases: max |c - 1/10|, orthonormality err 1.1e-15 ; Lemma 1.1 err 1.8e-16
+KF19 (Prop 3.114(a)) all T, all orderings: 24552 cases, min slack -2.50e-16 (>= 0 up to rounding)
+pair 12 cosines: [0.333333] ; sigma = 0.000000
+pair 01 cosines: [0.57735] ; sigma = 0.196152
+pair 02 cosines: [0.57735] ; sigma = 0.196152
+rank of E on S_X (X = 0): 9
+rank of E on S_X (X = 1): 9
+rank of E on S_X (X = 2): 9

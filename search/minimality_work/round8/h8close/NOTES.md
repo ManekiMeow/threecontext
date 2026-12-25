@@ -279,3 +279,45 @@ H8 is NOT excluded. New exact results (all PROVED, all with complete proofs abov
       Proof: |N_0| = 2 with j heavy events in N_0: j = 0 gives U_{x0} <= 1 - H < 1/4; j = 1 gives two heavy events off
       x0 (> 1/2) plus U_{x0} > 1/2. |N_0| = 1: d_{a0} >= 2 by (a), so all three heavy events are off x0.
   So for theta*_X <= 0.1459 the whole of k = 2 is reduced to (P) and (Q) (for that X).
+
+## RESUMED SESSION
+- 18:09 UTC: resumed after an external pause. Working time used before the pause: 12:03:39 - 12:55 (~52 min).
+  Remaining working time ~38 min. NEW DEADLINE (working time): 18:47 UTC.
+  Plan: re-read the context needed for configurations (P) and (Q) of entry 17 and try to close them
+  (this would exclude k = 2 whenever theta*_X <= 0.1459 for some X); otherwise extend the reductions.
+- 18:14 entry 18 (PROVED). K2-X0COL (k = 2, ANY chi, X in {Y,Z}; notation of entries 3, 8, 13).
+  For a in N_0 = N_A(x0) cap A_0 put W_a = Re(r_a conj f_{x0}). Then
+    (i)  sum_{a in N_0} c_a (3 + W_a) = 1/3     [real part of 3.101(a) at x0; a1, a2 contribute (1/9)*3 each];
+    (ii) every a in N_0 with d_a = |N_X(a) cap X_0| = 1 has c_a(3 + W_a) < 1/6.
+  Hence the events of N_0 with d_a = 1 cannot carry (i) alone: N_0 has an event with d_a >= 2, or |N_0| >= 3.
+  Proof of (ii). Let y be the X_0-neighbour of a, u = u_y in (0, 1/4) (X_0: four events, u-sum 1/4, all u > 0 by
+  Cor 3.2). K2-CLASSES (c) with a ~ x0, c_{x0} = 1/12: c_y(3 + r_a conj f_y) = 1/2 + (3 + r_a conj f_{x0})/12. Real
+  parts, c_y = (1 - u)/9: c_y Re(r_a conj f_y) = (5 + W_a + 4u)/12, and |c_y r_a conj f_y| = |r_a| s_y |phi_y| <=
+  |r_a| sqrt(c_y u) (3.101(a)). If W_a <= -2 then 3 + W_a <= 1 and c_a(3 + W_a) <= c_a < 1/9. If W_a > -2, then
+  5 + W_a + 4u > 0 and rho_a = |r_a|^2 >= k(u) := (5 + W_a + 4u)^2/(16u(1 - u)); d/du log k = 8/(5 + W_a + 4u) -
+  (1 - 2u)/(u(1 - u)) < 8/3 - 8/3 = 0 on (0, 1/4] ((1 - 2u)/(u(1-u)) is decreasing, = 8/3 at u = 1/4), so
+  rho_a > k(1/4) = (6 + W_a)^2/3 (strict: u < 1/4). With c_a = 1/(9 + rho_a) and V = 6 + W_a > 4:
+  c_a(3 + W_a) < 3(V - 3)/(27 + V^2) <= 1/6 (the maximum over V is at V^2 - 6V - 27 = 0, V = 9, value 18/108).
+  COROLLARY (kills configuration (Q) of entry 17, and more). If theta*_X < 1/3 (e.g. chi_X <= 1/2) then |N_0| <= 2
+  (K2-SUB+ (iii)), so N_0 contains an event with d_a >= 2. In particular (Q) [|N_0| = 2, both of X_0-degree 1] is
+  impossible, and for theta*_X <= 0.1459 the whole of k = 2 is reduced to configuration (P) of entry 17.
+- 18:17 entry 19 (PROVED). K2-P: configuration (P) of entry 17 (k = 2, theta*_X <= 0.1459, N_0 = {a0}, d_{a0} = 2,
+  three heavy events h off x0 with d_h = 1, u_h > 1/4, the other five events of A_0 of X_0-degree 2 and light
+  (Lambda := their u-sum = 1 - H < 1/4, Lambda > 0), exactly one y* in X_0 with n_{y*} = 4, the other three n_y = 3).
+  (a) Heavy events at a common X_0-neighbour are twins: for heavy h at y, K2-CLASSES (c) (h !~ x0) gives
+      r_h conj f_y = 1/(2c_y) - 3 = K(u_y) := 3(1 + 2u_y)/(2(1 - u_y)) > 0, so f_y != 0 and r_h = K f_y/|f_y|^2;
+      two heavy events at y have equal r, hence equal u, c and y-vector; and c_h(3 + K) = (1 - u_h)/(2(1 - u_y))
+      (3 + K = 9/(2(1 - u_y))).
+  (b) y* has >= 2 heavy neighbours: COLB at y* (n = 4, u* := u_{y*} < 1/4) gives U_{y*} >= 1 - 9 theta* u*/(1-u*)
+      >= 1 - 3 theta* > 0.56, while one heavy neighbour gives U_{y*} < max_h u_h + Lambda < (1/2 - Lambda) + Lambda.
+  (c) (P1) all three heavy events at y* is IMPOSSIBLE: by (a) they have a common u = v with 3v = H < 1, so the real
+      column identity at y* (3.101(a)) reads 3(1-v)/(2(1-u*)) + c_b(3 + W_b) = 1 with b the fourth (light) neighbour;
+      3(1-v)/(2(1-u*)) > 1/(1-u*) > 1 forces W_b = Re(conj(r_b) f_{y*}) < -3, so |r_b|^2 > 9/|f_{y*}|^2 > 3 (|f|^2 <=
+      9u*/(1-u*) < 3), i.e. u_b > 1/4 > Lambda >= u_b: contradiction.
+  (d) (P2) exactly two heavy events h, h' at y* (twins, u = v in (1/4, 3/8)), the third heavy h'' at y'' with
+      n_{y''} = 3. Then: (i) u* > 0.1599 [U_{y*} <= 2v + Lambda < 3/4, so 9 theta* u*/(1-u*) > 1/4], hence the other
+      three X_0 events have u-sum < 0.0901; (ii) nu_X >= 1/4 + (1-v)(2+u*)/(12 v (1-u*)) > 0.607: (T2) for the twins
+      (y_h = y_h') gives sum_{x in N(h) cap N(h')} |M_hx|^2 = 3c_h/4 + (nu - 1/4)v, and the term x = y* alone is
+      c_h c_{y*}(3 + K)^2 = 9c_h/(4(1-u*)); so (nu - 1/4)v >= c_h 3(2 + u*)/(4(1 - u*)); (iii) hence nu_{X^c} <
+      0.393 (nu_Y + nu_Z <= 1, 3.101(g)). (P2) is NOT closed.
+  So for theta*_X <= 0.1459 the whole of k = 2 is reduced to (P2) (for that X), which needs nu_X > 0.607.

@@ -1,0 +1,26 @@
+36 synthetic models (m = 1, 2; dim C_1 = 2, 3, 4): eps in [0.0000, 0.2494]
+  max |RG-SYM P_L Pi_B P_L = P_L Qh P_L| = 5.7e-17
+  max |RG-SYM P_L Pi_C P_L = P_L Qh P_L| = 5.6e-17
+  max |RG-LIN Theta^B_A = P_BR P_L P_BR - P_B1/4| = 2.2e-16
+  max |RG-LIN block form of Theta^B_A| = 1.9e-16
+  max |RG-LIN ||Y_B||_HS^2 = (3/4) tr(P_B1(N-N^2))| = 1.2e-16
+  max |RG-LIN tr|Theta^B_A| = D_AB| = 4.4e-16
+  max |RG-LIN tr|Theta^C_A| = D_AC + (k-2)/4| = 8.9e-16
+  max |RG-RELAX D_AB formula| = 2.2e-16
+  max |RG-RELAX D_AC formula| = 3.3e-16
+  max |RG-RELAX constraint Re tr(P_L P_B1 P_C1) + (3/8) eps = -1/8| = 1.0e-14
+  max |RG-E Theta^A sum = E_A| = 6.1e-16
+  max |RG-E tr(P_XR E^2) - 0.25| = 2.0e-14
+  max |RG-E Theta^B sum = E_B| = 5.8e-16
+  max |RG-E Theta^C sum = E_C| = 9.4e-16
+  max |RG-E E_A = 0 + E_L (u-row zero)| = 0.0e+00
+  max |RG-STAR Delta_Lu Delta_uL = (3/4) G| = 2.9e-17
+  max |RG-AB exact trace norm of the coupling block| = 1.1e-16
+  max |RG-E tr(P_XR E^2) - 0.50| = 4.8e-15
+  max |RG-E tr(P_XR E^2) - 0.75| = 2.0e-14
+  inequalities (compression tr E_X^2 <= tr P E^2, RG-STAR psd, RG-AB loss): min slack = 7.40e-04 (must be >= -1e-12)
+omega lemma, 20000 random convex instances (grid 401): min(rhs - lhs) = 7.55e-09 (must be >= 0)
+
+real	1m25.994s
+user	1m25.825s
+sys	0m0.136s

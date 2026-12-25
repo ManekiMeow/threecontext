@@ -92,3 +92,28 @@ GUIDANCE (opt_relax_bc.py, relaxbc_*.log): with D_BC >= 7/12 imposed, max min(D_
  => R2G-TAILBC(0.52) (COMPUTER-ASSISTED) and R2G-SMALL'' with a = 19/300: cross-degree >= 4 if (3m/4)eps(1+3eps/4) <= (19/300)^2,
     i.e. eps <= 0.005326 (m = 1, n_t = 6; safe rational 2663/500000) and eps <= 0.002668 (m = 2, n_t = 5; 667/250000).
  Running: (r,r) at tau1 = 0.51 (target 10932/10000), 0.505 (10882/10000), 0.50 (10832/10000); cheap types for all PROVED.
+
+## CONTINUATION (session resumed after external pause)
+RESUMED: 2026-12-25 18:08:53 UTC. Working time used before the pause: 12:03:41 -> 12:53:55 (last agent action; the two
+B&B processes bb_051/bb_0505 ended by themselves at 13:07/13:08 with TIME LIMIT) = 50 min.  Remaining 40 min.
+NEW DEADLINE: 2026-12-25 18:48:40 UTC.
+Status of runs launched before the pause: tau1 = 0.51 (r,r): TIME LIMIT at 63803392 boxes; tau1 = 0.505 (r,r): TIME LIMIT at
+54341632 boxes; tau1 = 0.50 (r,r): "cannot split" (box too small: not certified). So R2G-TAILBC is certified at 0.53, 0.525, 0.52 only.
+Plan: (1) read the setup needed to write complete proofs of RG-*, R2G-*; (2) try one cheap improvement; (3) final report.
+
+### entry 6 (18:20 UTC) resumed: re-checks; tau1 = 0.515 launched
+* check_rg.py re-run (check_rg.log, 86 s): all identities PASS (36 models). NOTE: correct form is ||Y_B||_HS^2 = (3/4) tr(P_B1(N - N^2))
+  (entry 1/F2 dropped the factor 3/4; the script checks the 3/4 version).
+* R2G-AB correction (sharper, same proof): sum_i sigma_i^2 = (3/16) eps and #{sigma_i != 0} <= m give
+  2 sum sigma_i sqrt(1+4 sigma_i^2) <= 2 sqrt(3eps/16) sqrt(m + 3eps/4) = sqrt((3/4) eps (m + 3eps/4)); entry 3 wrote
+  (sqrt3/2)sqrt(m eps)sqrt(1+3eps/4), which is >= this (equal for m = 1), so all thresholds stated there remain valid.
+* ref_bb_iv (cmp-identical to round6/verify-rank2/ref_bb_iv.cpp) mode 3, tau1 = 103/200 = 0.515, target 10982/10000 (< 0.515 + 7/12 =
+  1.098333): (p,p) 134, (r,p) 914, (p,r) 914 boxes PROVED (bb_0515_other.log); (r,r) running with 2400 s limit (bb_0515_rr.log).
+* Considered and not pursued (time): two-regime proof (needs the eigenvalues of H_C, which the tail B&B eliminates by duality: the
+  regime split cannot be expressed in the 5 box parameters for the AC number; for AB alone it gains nothing because the AC loss
+  (sqrt3/2)sqrt(m eps) is almost as binding); top end via D_AB (B-side trace bound tr|Theta^B_A| <= (3/4)eps + tr(N P_B1) + 1/2 is too weak).
+
+### entry 7 (18:20 UTC) exact thresholds for R2G-SMALL'' (sharper AB loss sqrt((3/4)eps(m+3eps/4)); AC loss (3/4)m eps <= a^2 implied)
+ tau1 = 53/100: eps <= 3781/10^6 (m=1), 947/500000 (m=2);  21/40: 4521/10^6, 1133/500000;  13/25: 2663/500000 = 0.005326 (m=1),
+ 2671/10^6 = 0.002671 (m=2);  [103/200 if (r,r) closes: 6197/10^6, 3109/10^6].  Exact Fraction checks (inline python, this entry).
+ check_top.py re-run in background -> check_top.log (first attempt failed only because 'time' is not an sh builtin).
