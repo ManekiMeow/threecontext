@@ -1,0 +1,10 @@
+k=2  D_AB<=0.00 : max min(D_AC,D_BC) = -1.0000
+k=2  D_AB<=0.10 : max min(D_AC,D_BC) = 0.6161
+k=2  D_AB<=0.25 : max min(D_AC,D_BC) = 0.6614
+k=2  D_AB<=0.40 : max min(D_AC,D_BC) = 0.6666
+k=2  D_AB<=0.54 : max min(D_AC,D_BC) = 0.6666
+k=3  D_AB<=0.00 : max min(D_AC,D_BC) = -1.0000
+k=3  D_AB<=0.10 : max min(D_AC,D_BC) = 0.6161
+k=3  D_AB<=0.25 : max min(D_AC,D_BC) = 0.7500
+k=3  D_AB<=0.40 : max min(D_AC,D_BC) = 0.7500
+k=3  D_AB<=0.54 : max min(D_AC,D_BC) = 0.7500

@@ -48,6 +48,12 @@ def check(V, psi, ctx):
         xt = np.vstack([sX, phi])                                   # 2 x |X|
         for i in range(10):
             Na = Nb[i]; Xi = xt[:, Na] @ xt[:, Na].conj().T
+            ra = lam[i] / sA[i]; fx = phi / sX
+            terms = c[X] * (3 + ra * np.conj(fx))
+            rec("(TWO-A) sum_N(a) c_x(3 + r_a conj f_x) = 1", abs(terms[Na].sum() - 1))
+            rec("(TWO-A) C8-F |phi_x|^2 - u_x (<= 0)", (abs(phi) ** 2 - uu[X]).max())
+            rec("(TWO-A) term bound Re term - (1+sqrt(1+|r|^2))/6 (<= 0)", (terms.real - (1 + np.sqrt(1 + abs(ra) ** 2)) / 6).max())
+            if Na.sum() == 2: rec("(TWO-A) |N(a)|=2: 9c_a - 3/4 (<= 0)", 9 * c[A][i] - .75)
             rec("(R) Xi_N(a) y_a = diag(1/3,nu) y_a", abs(Xi @ y[:, i] - np.array([1 / 3, nu]) * y[:, i]).max())
             for i2 in range(10):
                 if i2 == i: continue
@@ -55,10 +61,24 @@ def check(V, psi, ctx):
                 one = Na & ~Nb[i2]; sym = Na ^ Nb[i2]
                 rec("(3P) one-sided difference", abs((M[i, one] * M[i2, one].conj()).sum() - rhs / 4))
                 rec("(SA) symmetric difference", abs((M[i, sym] * M[i2, sym].conj()).sum() - rhs / 2))
+                Oc = ~Na & ~Nb[i2]; Cc = Na & Nb[i2]; chi2_ = om - nu
+                rec("(O) common non-neighbours: 15/4 ss' + (chi^2-1/4) conj(lam)lam'", abs((M[i, Oc] * M[i2, Oc].conj()).sum() - (3.75 * sA[i] * sA[i2] + (chi2_ - .25) * np.conj(lam[i]) * lam[i2])))
+                rec("(T2) common neighbours: 3/4 ss' + (nu-1/4) conj(lam)lam'", abs((M[i, Cc] * M[i2, Cc].conj()).sum() - (.75 * sA[i] * sA[i2] + (nu - .25) * np.conj(lam[i]) * lam[i2])))
+                if not Oc.any(): rec("(O) empty common non-nbhd: chi^2 >= 2/3 violated by", 2 / 3 - chi2_)
                 if not one.any(): rec("(NEST) nested pair: |9ss'+conj(lam)lam'|", abs(rhs)); rec("(NEST) u_a+u_a'-1", abs(uu[A[i]] + uu[A[i2]] - 1))
         for j in range(k):
             Nx = Nb[:, j]; Lam = y[:, Nx] @ y[:, Nx].conj().T
             rec("(C) Lam_N(x) xt_x = (3 s_x, <l|g_x>)", abs(Lam @ xt[:, j] - np.array([3 * sX[j], lx[j]])).max())
+
+        PW = Pi[3 - m]; wv = 2 * PX @ PW @ l; wx = wv.conj() @ V[:, X]; chi2 = np.linalg.norm(wv) ** 2
+        rec("(IRR) chi^2 = |w_X|^2 = omega - nu", abs(chi2 - (om - nu)))
+        for j in range(k):
+            Nx = Nb[:, j]; n = int(Nx.sum()); U = uu[np.array(A)[Nx]].sum()
+            lhs = c[X[j]] * (n - 3 - U) + (1 - U) * abs(phi[j]) ** 2
+            rec("(IRR) column identity c(n-3-U)+(1-U)|phi|^2 = conj(phi)<w|g>", abs(lhs - np.conj(phi[j]) * wx[j]))
+            if n >= 4 and U < 1 - 1e-9:
+                rec("(IRR) n>=4: |phi|(1-U) - |<w|g>|  (<= 0)", abs(phi[j]) * (1 - U) - abs(wx[j]))
+                rec("(IRR) n>=4: 4c(1-U)^2 - |<w|g>|^2  (<= 0)", 4 * c[X[j]] * (1 - U) ** 2 - abs(wx[j]) ** 2)
         cnt += 1
         summ.append((len(X), round(nu, 3), round(om - nu, 3)))
     return cnt

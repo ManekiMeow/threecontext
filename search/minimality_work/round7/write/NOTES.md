@@ -37,3 +37,31 @@ Renamings planned (clashes with the file's notation):
 * Z of R6-Z9 (the 10 × 10 matrix Y_XY − Y_XWY_WY) -> Ξ (Z is a context);
 * the graph Z of S2-ZDISC -> the graph 𝒵_B;
 * context K of R6-FAR -> Y (K is 3/(4ν − 1) in Proposition 3.84(c)); T_K, F_b, X_bb' of R6-MIN -> T_K kept as T_V, see below.
+
+## TASK 1 progress (06:53 UTC; the "06:41" in the two headings above should read 06:37, the time of the date -u that
+## preceded them)
+* Group (1) written (inserted after the Checks paragraph of Theorem 3.88, before "**Open questions.**"):
+  - Proposition 3.89 = RK2-HALF (a) + RK2-DUAL (b); the operator Θ_WX (round-6 Y_X) and the graph D_X on any W are
+    defined in a short paragraph before 3.89.
+  - Proposition 3.90 = RK2-DEG+ (a) + RK2-D5 (b).
+  - Proposition 3.91 = S2-BUDGET (a)-(f) + S2-DEG34 (g); (f) summed over c_x > 0 (the referee's wording nit applied);
+    (a) cited as (RI) of the proof of Proposition 3.84(e) plus the Section 9 bullet (= SEV-GD).
+  - Proposition 3.92 = R6-ORDFORM (a) + R6-ORD (b, computer-assisted) + R6-GOOD8 (c)-(e, computer-assisted); the
+    certificate matrix is called Q (round-6 S), the operator Π_Y + Π_Z − 1 is S as in Lemma 3.74.
+  - Proposition 3.93 = R6-FAR (a), (b) with the referee's fix (R = X and S = Y impossible; r ≤ 9 in the count) + R6-PINT
+    (c), (d). Context K of R6-FAR renamed Y.
+  - Theorem 3.94 = R6-MIN (the d = 19 consequence goes to group 3). Renamed: g = f_B + f_C -> G_x, X_bb' -> ξ_vv',
+    nu_K -> ψ_V^x, b in K -> v in V, h = Eg_x written out. Scalar inequality re-evaluated (mpmath): 1/5 − 3.871e-4 at
+    c = 1/326 (n = 10), 1/11 − 4.186e-4 at c = 1/1050 (n = 11), and c = 1/325 fails, as in the referee's report.
+* Group (2) written:
+  - Proposition 3.95 = RK2-ID (a)-(f) + RK2-RED (g); renamed M_X -> Λ_X, T -> T_L, G -> G_L.
+  - Proposition 3.96 = RK2-POLAR (a)-(c) + RK2-56 (d)-(g); "kappa" = P_UΠ_BP_L renamed Υ (clash with κ_j, κ_X);
+    Z_ab -> Q_ab; ρ_a kept (local, defined in the statement).
+  - Proposition 3.97 = S2-SHAPE (a)-(d) + S2-ZDISC (e, citation fixed: ν_BC < 1 from Proposition 3.84(b)) + S2-SPARSE
+    (f; the garbled step (iv) rewritten with the referee's correction: a second clique costs ≥ 1 + D; strictness of the
+    budget for K < 0 from ν_BC > 0) + S2-DEG-C (g), (h); referee's stronger ν_* only in a remark. Graph Z -> 𝒵_B;
+    P_XY -> Δ_XY; D(g) -> Δ_B(g).
+  - Lemma 3.98 = RK2-TAIL3 (with 0.54, proved by the referee in interval arithmetic) + RK2-TAIL2 + RK2-TAILSUM; the tail
+    number "D" renamed ϑ (ϑ(V, V') = tr|P_V P_V' P_V − P_V/4|).
+  - Theorem 3.99 = RK2-DEG3 (a) + RK2-D5C (b) + RK2-DEF (c) in the referee's version (def > 0.28, deficit > 0.0577,
+    sum ≥ 0.52 without rounding caveat, (iii) unchanged).

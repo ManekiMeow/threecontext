@@ -1,0 +1,10 @@
+max |Y s| = 1.88e-15   max |Y_ab + (3/4)s_a s_b| on D-edges = 1.61e-15
+min over pairs and V of tr|Y| - CD bound = 8.5487e-15  (must be >= 0)
+min of tr|Y| - CD-RATIO bound = 1.2879e-14  (must be >= 0)
+largest CD bounds (V = ss^T o A_D): [CD with P, CD-RATIO, plain-norm bound, tr|Y|]
+  2.2500  2.2500  0.7500  2.2500  degen split point, e in C (10,12,13) |W|=12 |X|=13
+  2.2500  2.2500  0.7500  2.2500  point split (10,12,12) |W|=12 |X|=12
+  2.2500  2.2500  0.7500  2.2500  degen split point, e in B (10,13,12) |W|=12 |X|=13
+  2.2500  2.2500  0.7500  2.2500  point split (10,12,12) |W|=12 |X|=12
+  2.2500  2.2500  0.7500  2.2500  double point-C (11,12,14) |W|=12 |X|=14
+  2.2500  2.2500  0.7500  2.5000  point-C + B-line split (10,13,13) |W|=13 |X|=13

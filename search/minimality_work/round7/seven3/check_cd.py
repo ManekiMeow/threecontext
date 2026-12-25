@@ -38,7 +38,7 @@ for R in base_realizations() + extra_realizations() + split_realizations():
             ratio_bound = .75 * sum(c[a] * c[D[a]].sum() for a in range(n)) / max(c[a] + c[cov[a]].sum() for a in range(n))
             worst_ratio = min(worst_ratio, tr - ratio_bound)
             worst_cd = min(worst_cd, tr - num / den)
-            gain.append((num / den, ratio_bound, np.abs(np.linalg.eigvalsh(V)).max() and .75 * s @ V @ s / np.abs(np.linalg.eigvalsh(V)).max(), tr))
+            gain.append((num / den, ratio_bound, .75 * s @ V @ s / np.abs(np.linalg.eigvalsh(V)).max(), tr, R.name[:38], n, len(R.I[X])))
             # random V supported on D
             iu = np.argwhere(np.triu(D))
             for t in range(30):
@@ -53,4 +53,4 @@ print("min over pairs and V of tr|Y| - CD bound = %.4e  (must be >= 0)" % worst_
 print("min of tr|Y| - CD-RATIO bound = %.4e  (must be >= 0)" % worst_ratio)
 g = sorted(gain, key=lambda t: -t[0])[:6]
 print("largest CD bounds (V = ss^T o A_D): [CD with P, CD-RATIO, plain-norm bound, tr|Y|]")
-for t in g: print("  %.4f  %.4f  %.4f  %.4f" % t)
+for t in g: print("  %.4f  %.4f  %.4f  %.4f  %s |W|=%d |X|=%d" % t)

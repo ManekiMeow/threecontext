@@ -1,0 +1,2 @@
+/home/user/threecontext/search/minimality_work/round7/rank56/check_tail3le.py:10: RuntimeWarning: overflow encountered in exp
+  V=np.linalg.qr(v[4*n:4*n+n*n].reshape(n,n))[0]; q=1/(1+np.exp(-v[4*n+n*n:4*n+n*n+n])); return A,B,(V*q)@V.T

@@ -21,7 +21,9 @@ theorem;  (D) numerics for m = 1, 2 and for r = 3;  (E) rank bookkeeping (which 
 ### entry 2 (06:48 UTC) TAIL3<= : the verified certificate covers an inequality constraint and contractions (COMPUTER-ASSISTED)
 STATEMENT (R56-TAIL3LE). Let A*, B* be 2-dimensional subspaces of a Hilbert space and Q an operator with 0 <= Q <= 1 such that
 Re tr(P_A* P_B* Q) <= -1/8. Put D_AB = tr|P_A* P_B* P_A* - P_A*/4| (on A*), D_AC = tr|P_A* Q P_A* - P_A*/4|, D_BC = tr|P_B* Q P_B* - P_B*/4|.
-Then D_AB, D_AC, D_BC are not all >= tau, for tau in {7/12, 0.55, 0.54}; more precisely D_AB >= tau implies D_AC + D_BC < 2 tau.
+Then D_AB, D_AC, D_BC are not all >= tau, for tau in {7/12, 0.55, 0.54}. [Sum form, only for the sign types +1 and reflection:
+if D_AB >= tau and neither compression P_A* Q P_A* - 1/4, P_B* Q P_B* - 1/4 is negative definite, then D_AC + D_BC <= 2 tau - 1e-4;
+a negative definite compression has trace norm <= 1/2, which is how the 'not all three' form follows.]
 PROOF. This is exactly what the interval-arithmetic certificate round6/verify-rank2/ref_bb_iv.cpp (mode 3) proves, re-read today:
 (i) the bound used is D_AC + D_BC = tr((W_A + W_B)Q) - (tr W_A + tr W_B)/4 <= tr(W_A + W_B - mu Lam)_+ + mu tr(Lam Q) - (...)/4 with
 Lam = P_A*P_B* + P_B*P_A*, valid for every 0 <= Q <= 1 (W_A, W_B the sign operators of the two compressions, which exist for any
@@ -73,3 +75,79 @@ PROOF. (a) psi and the T_k reduce all three projectors (Pi_X psi = psi; T_k comm
  P_B1 P_C1 P_B1 (B1 subset R1, R1 reduces Pi_C). QED
 CHECKS (check_str.py): 30 complex synthetic models (m = 1, 2; dim C1 = 2, 3, 4; eps in [0.014, 0.242]); rank E|S_A = 2 and exactly
  7 - m common trine planes in every model; all identities (b)-(e) to <= 1.5e-15 (full 9-dimensional trace norms vs the blocks).
+
+### entry 4 (06:53 UTC) R56-RED, R56-LOSS, R56-BLOCK, R56-SMALL (proved / computer-assisted via R56-TAIL3LE)
+R56-RED (PROVED, from R56-STR). In the setting of entry 3 with |B| = 10, the triple (A*, B*, Q) = (L, B1, Pi_C) satisfies the
+ hypotheses of R56-TAIL3LE: dim L = dim B1 = 2, 0 <= Pi_C <= 1, Re tr(P_L P_B1 Pi_C) = tr(P_L P_B1 P_C1) = -1/8 - (3/8) eps <= -1/8.
+ Its three numbers are D*_AB = tr|H*_B|, D*_AC = tr|H_C| (the LL-blocks of entry 3(d), H*_B without the 4X^*X term) and
+ D*_BC = tr|P_B1 Pi_C P_B1 - 1/4| = D_BC (exact). Hence D*_AB, D*_AC, D_BC are not all >= 0.54.
+ Proof: entry 3(a), (c), (e) and P_B1 Pi_C P_B1 = P_B1 P_C1 P_B1.
+R56-LOSS (PROVED). D*_AC <= D_AC <= D*_AC + 2||X||_1 and D_AB <= D*_AB + 2||X||_1 + (3/4) eps, where ||X||_1 = (sqrt3/4)||Gamma||_1
+ <= (sqrt3/4) sqrt(m eps); rank Gamma = m exactly.
+ Proof: Y_C^A = (0 (+) H_C) + [[0,-X],[-X^*,0]], and the second matrix has eigenvalues +-sigma_i(X), so trace norm 2||X||_1
+ (triangle inequality); the lower bound is pinching. Y_B^A = (0 (+) H*_B) + (0 (+) 4X^*X) + [[0,X],[X^*,0]], tr(4X^*X) = (3/4)tr Gamma^*Gamma.
+ Cauchy-Schwarz on singular values: ||Gamma||_1 <= sqrt(rank) ||Gamma||_HS. rank Gamma = dim span{Pi_A phat_k : k > n_t} = m, because
+ u -> Pi_A phat_u is linear on U with kernel U_0 (Lemma 3.74(c)).
+R56-BLOCK (PROVED; the loss is second order away from half-cosines). For Hermitian H and any split 1 = P_s + P_b into spectral
+ projections of H with H invertible on ran P_b:  tr|[[0,X],[X^*,H]]| <= tr|H| + 2||X P_s||_1 + 2 tr(X P_b |H|^{-1} P_b X^*).
+ Proof: Y = [[0,XP_s],[P_sX^*,0]] + Y_b; the first has trace norm 2||XP_s||_1. Y_b = [[0,X_b],[X_b^*,H_b]] (+) H_s (X_b = XP_b). With
+ H_b = H_+ - H_-, X_+- = X P_+-, Delta_+- = X_+- H_+-^{-1} X_+-^* >= 0, the matrices Z_+ = [[Delta_+, X_+],[X_+^*, H_+]] and
+ Z_- = [[Delta_-, -X_-],[-X_-^*, H_-]] are PSD (Gram form) and [[0,X_b],[X_b^*,H_b]] = (Z_+ + Delta_- (+) 0) - (Z_- + Delta_+ (+) 0) is a
+ difference of PSD matrices, so its trace norm is at most tr H_+ + tr H_- + 2 tr(Delta_+ + Delta_-). Check: check_str.py, 20000 random
+ complex cases, min(rhs - lhs) = 0 (no violation). Meaning: the first-order (sqrt eps) loss of R56-LOSS only occurs along eigenvectors
+ of H*_B, H_C with eigenvalue near 0, i.e. along near-half cosines; elsewhere the loss is <= (3/8) eps / eta.
+R56-SMALL (COMPUTER-ASSISTED: R56-TAIL3LE at 0.54 + proved steps). Positive realization of (10,10,x), x in {10,11,12}, A a 10-event
+ context with r = 2 and n_t = 7 - m in {5, 6}, eps = sum_{u in ONB of U} ||Pi_A phat_u||^2 (= (16/3)||kappa||_HS^2). If
+   (sqrt3/2) sqrt(m eps) + (3/4) eps <= 13/300 = 7/12 - 0.54,
+ i.e. eps <= 0.002307 for n_t = 6 and eps <= 0.001200 for n_t = 5 (in particular eps <= 1/450, resp. 1/850), then some event has at
+ least four neighbours in another context.
+ Proof: if all cross-degrees are <= 3, RK2-DEG+ (verified, general) for (A,B), (A,C) with base A and for (B,C) with base B (|B| = 10)
+ gives tr|Y_B^A|, tr|Y_C^A|, tr|Y_C^B| > 7/12, i.e. D_AB, D_AC, D_BC > 7/12 (entry 3(d), (e)). By R56-LOSS, D*_AC > 7/12 - (sqrt3/2)
+ sqrt(m eps) >= 0.54 and D*_AB > 7/12 - 13/300 = 0.54, and D_BC > 0.54: against R56-RED. QED
+ (The thresholds: s = sqrt eps solves (3/4)s^2 + (sqrt3/2)sqrt(m) s = 13/300: s = 0.048039 (m = 1), 0.034646 (m = 2).)
+ Together with RK2-56(d) (all B-C degrees <= 3 => eps < 0.18484) the open window for n_t = 6 is 0.0023 < eps < 0.185 (n_t = 5:
+ 0.0012 < eps < 0.185).
+CHECKS. check_str.py: the loss bounds and the pinching bound hold on all 30 models (min slack 0.023 >= 0); D_BC exact.
+
+### entry 5 (06:53 UTC) numerics: tilt scan (r = 2) and rank three (NUMERICAL, guidance only)
+* opt_nt_r6copy.py (round-6 opt_nt.py, real models, local SLSQP), seeds 11-13, 25 starts each: n_t = 6 and 5 (k = dim C1 = 2):
+  max-min of (D_AB, D_AC, D_BC) = 0.5236, attained at eps = 0 (opt_nt_more.log). Confirms round 6.
+* opt_eps.py (same, with eps = sum ||P_L phat_k||^2 fixed), n_t = 6, k = 2, 20 starts: eps = 0.002: 0.5231; 0.01: 0.5209; 0.03: 0.5158;
+  0.08: 0.5039; 0.15: 0.4946 (opt_eps_m1.log). The max-min DECREASES with the tilt, at first order in eps (slope about -0.25 near 0),
+  although R56-LOSS allows a sqrt(eps) increase: the sqrt(eps) mechanism (near-half cosines along Gamma) is not active near the
+  optimum. Conjecture R56-MONO: for r = 2, n_t in {5,6}, max-min(eps) <= max-min(0) - c eps with c > 0 (numerically c ~ 0.2).
+* opt_r3.py: rank r = 3 with n_t = 6 (all of U trine; A_R = L of dim 3, B_R of dim 3, C_R of dim 3 or 4, constraint
+  tr(P_L P_B P_C) = (1 - r)/8 = -1/4): max-min of the three tail numbers = 0.6607 (dim C_R = 3 and 4; 30 starts each), control r = 2:
+  0.5236. So for r = 3 the three tail numbers CAN all exceed 7/12 (numerically): the method "RK2-DEG+ (tr|Y| > 7/12 under degrees <= 3)
+  + tail lemma" cannot exclude r = 3; it would need a lower bound tr|Y_X| > 0.661 from the degree hypothesis. (The DUAL bound
+  (3/4)(1 - def) cannot give this: def can approach 2/9 also outside the (4,6) structures when the deficits are concentrated.)
+
+### entry 6 (06:55 UTC) rank bookkeeping in (10,10,x), x <= 12 (PROVED facts + status table)
+R56-NT (PROVED). n_t, the largest number of pairwise orthogonal common trine planes, is a property of the triple (Pi_A, Pi_B, Pi_C);
+ so the two 10-event contexts A, B of (10,10,x) have the same n_t, and both satisfy 9 - 2 r_X <= n_t <= 9 - r_X (Lemma 3.74(c)).
+ Proof: Lemma 3.74(c) identifies n_t(X) = dim U_0(X) with that largest number, for X = A and X = B; the definition of a common trine
+ plane is symmetric in the three contexts.
+Consequences / status (A, B the 10-event contexts; "deg4" = some event has >= 4 neighbours in another context):
+ n_t = 8: excluded (Theorem 3.76(a)).
+ n_t = 7: r_A, r_B in {1,2}; deg4 by RK2-DEG3 (any r); r = 1 also Cor 3.85.
+ n_t = 6: r_A, r_B in {2,3}. min(r_A, r_B) = 2: deg4 if eps <= 0.0023 for that context (R56-SMALL); else OPEN (numerically the tail
+          max-min is 0.5236 < 7/12, decreasing in eps: R56-MONO). r_A = r_B = 3: OPEN, and the tail numbers alone cannot help:
+          numerically up to 0.6607 > 7/12 for the rank-three tail with six trine planes (entry 5).
+ n_t = 5: r in {2,3,4}. min rank 2: deg4 if eps <= 0.0012 (R56-SMALL); else OPEN. Ranks >= 3: OPEN.
+ n_t <= 4: both ranks >= 3: OPEN (method blocked as for r = 3 unless the degree bound tr|Y_X| > 7/12 is raised above the tail max-min).
+
+### entry 7 (07:00 UTC) R56-DUAL: exact Lagrangian bound for the tilted tail (PROVED) -- the formula a full B&B would use
+Setting of entry 3, |B| = 10. Let W = sign(Y_C^A) on A_R = U_1 (+) L, W_LL = P_L W P_L (a Hermitian contraction on L), W_B = sign of
+P_B1 P_C1 P_B1 - 1/4 on B1, Lam_1 = J J^* P_B1 + P_B1 J J^* (on R1), X = (sqrt3/4) Gamma. Then for every mu >= 0
+  D_AC + D_BC <= tr(J W_LL J^* + W_B - mu Lam_1)_+ - mu (1/4 + 3 eps/4) + tr(W_LL (4X^*X - 1/4)) + 2 ||X (1 - W_LL^2)^{1/2}||_1 - tr(W_B)/4,
+where J W_LL J^* etc. act on R1 and tr(.)_+ is taken on R1. In particular the U_1-coupling costs nothing along eigenvectors of
+W_LL with eigenvalue +-1.
+PROOF. D_AC = tr(W Y_C^A) = tr(W_LL H_C) - 2 Re tr(W_ML X^*) (entry 3(d): the U_1-block of Y_C^A is 0, the off-diagonal block -X).
+ The L-input column (W_ML; W_LL) of the contraction W satisfies W_ML^*W_ML <= 1 - W_LL^2, so W_ML = K (1 - W_LL^2)^{1/2} with ||K|| <= 1
+ (Douglas), and |tr(W_ML X^*)| <= ||X (1 - W_LL^2)^{1/2}||_1. H_C = 4X^*X + J^* P_C1 J - 1/4, so tr(W_LL H_C) = tr(W_LL(4X^*X - 1/4))
+ + tr(J W_LL J^* P_C1). D_BC = tr(W_B P_C1) - tr(W_B)/4 (W_B supported on B1). With Q_1 = P_C1 (0 <= Q_1 <= 1 on R1) and
+ tr(Lam_1 Q_1) = 2 tr(P_L P_B1 P_C1) = -1/4 - 3eps/4 (entry 3(c); P_L P_B1 P_C1 P_L = J^* P_B1 P_C1 J): tr(M Q_1) <= tr(M)_+ for
+ M = J W_LL J^* + W_B - mu Lam_1, and add mu tr(Lam_1 Q_1). QED
+ Parameter count for a box search (m = 1): cosines k8, k9 of (range J, B1) plus the eigenbasis of J^*J (= 1 - Gamma^*Gamma, one tilt
+ gamma and 2 angles), W_LL (2 eigenvalues + 2 angles), W_B (2 angles): about 11 real parameters -- too many for the plain bisection
+ of round 6 in this session; not attempted.

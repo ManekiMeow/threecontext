@@ -1,0 +1,5 @@
+contexts: 60  doubly uncovered pairs in total: 322
+max |<g_a|E|g_b> + (3/2)s_a s_b| on DD pairs = 1.89e-15
+min slack of the two Frobenius inequalities = -2.55e-15 (>= 0 up to rounding)
+min slack of the CD form = 5.46e-02
+smallest gaps (|A|-9)/4 - (9/4) sum_DD c c : [(np.float64(0.4512), 'certified (11,11,14)', 11, 2), (np.float64(0.4694), 'blow certified 11_11_16 on ctx1-ctx2', 11, 1), (np.float64(0.4694), 'certified (11,11,16)', 11, 1), (np.float64(0.4695), 'certified (11,11,16)', 11, 1), (np.float64(0.7194), 'blow certified 11_11_16 on ctx0-ctx1', 12, 2)]

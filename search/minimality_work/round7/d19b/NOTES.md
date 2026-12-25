@@ -28,3 +28,23 @@ Setting: d = 19, a in A, N_B(a) = {b}; w_a = g_a - s_a psi, U' = A' cap w_a^perp
   cosines near 1/2 and U' lies near span(m_1..m_8) (blocks of (B, C)) when the ninth cosine deviates: a perturbation
   of the eight-trine shape (i) of Lemma 3.5 on the A-side; but w^_a may carry up to ~1/4 of its weight on p_1..p_8, so
   the configuration is NOT close to shape (i) in general.
+
+## entry 3 (06:53): three proved statements (proofs in the final report) and checks
+* DEG1-KF [PROVED]: d = 19, N_B(a) = {b}, U' = A' cap w_a^perp, delta = 2c_a/(1-c_a).  With the (B,C) blocks (k_j,p_j,m_j):
+  tr(P_U'E^2) = sum_j (1/2+k_j)^2 <p_j|P_U'|p_j> + (1/2-k_j)^2 <m_j|P_U'|m_j> = delta, hence (Ky Fan) the eight smallest
+  (k_j - 1/2)^2 sum to <= delta <= 1/12, sum_j <p_j|P_U'|p_j> <= 4 delta, (1/2-k_j)^2 <m_j|P_U'|m_j> <= delta.
+* DEG1-LINE [PROVED]: E g_x = -(s_a s_x/(1-c_a)) E g_a + E v_x (v_x = P_U' g_x, sum |E v_x|^2 = delta) for x in A9;
+  T_ax = 2 s_a s_x/(1-c_a) + <E g_a|E v_x>; Re T_ax <= 0 for at most one x in A9.
+* DEG1-COL [PROVED]: c_b - c_a - m[3c_b - c_a(1-3c_b)/(1-c_a)] = 2 s_b Re<E P_U' psi_M|g_b> (M = N_A(b) - a, m = m(M));
+  |N_A(b)| = 2 => c_a > rho_* c_b, rho_* = (86 - 8 sqrt 70)/81 = 0.23540, and c_b < 0.0981.
+* check_deg1.py / check_deg1.log: 40 synthetic d = 19 models with a degree-one basis choice (block identity 7e-13,
+  decompositions <= 4e-15, Ky Fan gap >= 0), column identity on 1598 (event, context) pairs of 21 test realizations (3e-15).
+
+## entry 4 (06:58): KF19 (general form, any event) and its check
+The Ky Fan step does not need degree one: for ANY event x of a context X (d = 19), Lambda_8(YZ) <= 2c_x/(1-c_x)
+(Prop 3.83(e)'s computation holds for every event of a 10-event context); subset version for T subset X.
+check_kf19.py / .log: projection model of exclusions/03 (E^2 = 1/36 on W, all c = 1/10; Lemma 1.1 holds there):
+tr(P_U'E^2) = 2c/(1-c) to 4e-16; equality Lambda_8 = 2/9 for the partner pair with cosines 1/3, strict (0.174) for the
+others; |T| = 3 version: equality to 3e-16.
+* Attempted chain (degree one => near-trine planes => E on B' near rank one along w^_b => c_b small): the errors are of
+  the same order as the effect (theta >= 4 delta, zeta/q ~ 8 c_b), so it closes nothing; recorded as a dead end.
