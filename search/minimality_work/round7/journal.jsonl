@@ -1,0 +1,6 @@
+{"type":"launched","inputSha256":"178dc1d97d9dcdab4e28604ce89c55bb9c39a8996aeb5a9a2376ad7afce3eedc"}
+{"type":"started","key":"v2:c40184d1b74d2d84553d6af809fdfe2794c6d26d38cb70515709437549560488","agentId":"ac4b26b5b9d8db205","label":"write:r6","phase":"Write"}
+{"type":"started","key":"v2:c93c368c68b20bb54c58316776663c86c4d142542903e8b444d0b7da536a4262","agentId":"ab4104443e057ec83","label":"attack:seven3","phase":"Attack"}
+{"type":"started","key":"v2:d1211195713ba12c1110d23dbb19523ee3a22c35546baba6d3ce0d68c9873527","agentId":"a5b237f704ae9dfb8","label":"attack:rank56","phase":"Attack"}
+{"type":"started","key":"v2:b744ed4338d88e7288d82e72df977acb1bb001b6133b7315ba783099d5021f9c","agentId":"a1fcd7f6dba5981df","label":"attack:eight3","phase":"Attack"}
+{"type":"started","key":"v2:85d5ff3e153a8b2c52ef48d7474306d34497826fd96a5848018b6b2f49400749","agentId":"af760ef81b28afa4c","label":"attack:d19b","phase":"Attack"}
