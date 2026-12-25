@@ -2,7 +2,8 @@
 {'rank_gap': '1.4e-03', 's10': '8.8e-16', 'ker': '5.8e-16', 'adj': '7.9e-14', 'minminor': '1.1e-02', 'ortho': '8.9e-16'}
 d = 20 generic: sigma_9 6.45e-02, sigma_10 2.6e-17, kernels 1.5e-16, but last term of GLOBAL-ID |P_J V_Y| = 0.790 (nonzero): (a),(b) do not imply that it vanishes
 == ORDFORM on random triples (only psi in all three spans is needed)
-formula 3.6e-15, <w|D|w'> 4.1e-15
+ORDFORM samples used: 269
+formula 3.6e-15, second formula 4.1e-15
 == SIG
 identity 5.9e-15, min gap -2.89e-15, equality case: gap 2.9e-15, [E, A'] 6.8e-16
 == realizations: 26  far (event, context) pairs 255  far set pairs 186  ordered path-free set pairs (|X| = 10) 48  pairs with nine rigid events 7

@@ -1,0 +1,4 @@
+strictness for R = X: m(X) = 1, (r-1)/9 = 1 -> 'm(R) > (r-1)/9' is false at r = 10
+count formula agrees with exact feasibility for all 1 <= r, s <= 10: True
+largest s per r: {1: 9, 2: 5, 3: 3, 4: 2, 5: 2, 6: 1, 7: 1, 8: 1, 9: 1, 10: 0}
+isomorphism classes: 156  with cover number >= 3: 120  min total u: 1.000000 ; cover number >= 2 (not a star): 150  min total u: 0.750000

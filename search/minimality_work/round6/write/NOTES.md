@@ -51,3 +51,16 @@ exclusions/README.md row 13, RESULTS.md rows (2),(4), section 3.10, 'Open' bulle
 - 19:21 First version of 3.84-3.88 and the Section 9 bullet inserted in exclusions/13; README row 13, RESULTS rows (2), (4),
   3.9/3.10 header, bullets, Routes, Open, Files updated. Next: numerical re-check of the formulas as written, then
   proofreading of the inserted text.
+
+## Second resumed session
+- Resumed 04:28 UTC (Fri Dec 25 2026) after a further external pause (last edits before it: 19:24 UTC, Dec 24).
+  Working time used before the pause: about 15 + 49 = 64 minutes, so about 26 minutes of the 90 remain: deadline 04:54 UTC.
+  State found: Task 0 done; first version of 3.84-3.88, Section 9 bullet, README row 13 and RESULTS.md edits in place.
+  To do: re-read the sources, check the inserted text against them (proofs, constants, cross-references), numerical re-check.
+
+- Source comparison done (reading and re-derivation by hand, no script): 3.84-3.88 and the Section 9 bullet against
+  round5_results.json (field `corrected_statement` holds the fixes) and the three round-5 VERDICTS.md. No discrepancy
+  found; all fixes applied; EP-8 only as an open question.
+- README row 13 read: statements list and topic line agree with exclusions/13. RESULTS.md read: rows (2) and (4) carry
+  one round-5 sentence each; 3.10 header, bullets 3.84-3.88, Routes, Open, Files read. Next: numerical re-check of the
+  formulas as written in exclusions/13 (script recheck.py in this folder).

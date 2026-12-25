@@ -35,12 +35,13 @@ for t in range(300):
     d = int(rng.integers(8, 24)); r = [int(rng.integers(2, d-1)) for _ in range(3)]; psi = orth(cn(d, 1))[:, 0]; (VX, sX), (VY, _), (VZ, _) = [ctx(d, q, psi) for q in r]
     PX, PY, PZ = [V @ V.conj().T for V in (VX, VY, VZ)]; E = PX + PY + PZ - 1.5*np.eye(d) - 1.5*np.outer(psi, psi.conj()); D = PY - PZ
     if r[0] < 3: continue
+    nof = globals().get("nof", 0) + 1
     v = VX @ cn(r[0]); vp = VX @ cn(r[0]); v = v/np.linalg.norm(v); vp -= v*np.vdot(v, vp)
     v = v*np.exp(-1j*np.angle(np.vdot(psi, v))); vp = vp*np.exp(-1j*np.angle(np.vdot(psi, vp))); m, mp = np.vdot(psi, v).real, np.vdot(psi, vp).real
     w, wp = v - m*psi, vp - mp*psi; h, hp = E @ w, E @ wp
     e1 = max(e1, abs(np.vdot(v, PY @ PZ @ vp) - (9/8*m*mp + np.vdot(h, hp)/2 - (np.vdot(h, D @ wp) - np.vdot(D @ w, hp))/4)))
     e2 = max(e2, abs(np.vdot(w, D @ wp) - np.vdot(h, D @ wp) - np.vdot(D @ w, hp)))
-print("formula %.1e, <w|D|w'> %.1e" % (e1, e2))
+print("ORDFORM samples used:", nof); print("formula %.1e, second formula %.1e" % (e1, e2))
 
 print("== SIG")
 e1 = e2 = e3 = 0; mnn = 9
