@@ -27,3 +27,13 @@ exclusions/README.md row 13, RESULTS.md rows (2), (4), section 3.10, Open bullet
   A(u) -> 𝒜(u); h = Eg_x (d19c) -> Eg_x written out (h is El in the file); R_e(U) -> ℛ_e(U);
   kappa (UNC-COUNT) -> k (proof only); tau1 -> θ_1; D_AB, D_AC, D_BC -> tr|Θ_AB|, ...;
   D*_AB -> tr|H_{B_1}|; theta_AB (r1seven) -> ϑ_AB; rho = c_a/c_b -> q; rho_a = |r_a|^2 written |r_a|^2.
+- 20:0x UTC: finished reading the needed parts of exclusions/13 (3.86, 3.89-3.92, 3.97-3.99, 3.101-3.102,
+  3.108-3.119). Notes: RG-SYM is already the formula for H_C in 3.112(d) and its B-analogue in the proof
+  of 3.112(d): not restated (mentioned in a remark). COL-CS = 3.86(e) + 3.101(a) (referee): remark only.
+  YZM = 3.119(d) in coordinates: not restated. R1-TRINE full covering = 3.110(b) for (B, C): cited.
+  The GF identity of R1-DEG4(1) is Lemma 3.59 (and 3.86(e) proof) for rank one: cited, not re-proved.
+  M_12 of R1-DEG4 = 3 conj(sigma_w) with sigma_w = sum s_a lambda_a as in the proof of 3.86(e).
+- 19:5x UTC: group (1) written and inserted: 3.120 (D19C-ID + UNC-A), 3.121 (UNC-B, c.-a.),
+  3.122 (NRCOVER + UNC-COUNT; the degree-one count of UNC-COUNT is in (c), with |Y| = 10 made explicit),
+  3.123 (R2G-AB general part, RG-OMEGA (i), (ii); the application of RG-OMEGA to 3.112(h) as a remark).
+  Backup of the original file: scratchpad only. Wrapping done by a script (no line starts with a Markdown marker).
