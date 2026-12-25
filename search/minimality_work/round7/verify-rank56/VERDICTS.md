@@ -53,3 +53,59 @@ Checked with true sign operators and mu in {0,0.3,1,3,10}: max(D_AC + D_BC - bou
 arbitrary 10-event context with Y, Z the other two) identifies n_t(X) with the largest number of pairwise orthogonal common trine
 planes (maximality: orthogonal planes have orthogonal A-lines inside U_0). So n_t(A) = n_t(B) and 9 - 2r_X <= n_t <= 9 - r_X for
 both; the rank ranges listed (n_t = 6: r in {2,3}; 5: {2,3,4}; <= 4: r >= 3; 7: {1,2}) follow by arithmetic.
+  (07:33) Extra check for R56-NT (ref_nt.py + inline run): on 16 rotated synthetic models n_t computed from A's side (dim U_0(A))
+  and from B's side (dim U_0(B), with p_w = (Pi_A - Pi_C)w) agree in all (6 for m = 1, 5 for m = 2; r_B = 3 resp. 4), and
+  9 - 2r_B <= n_t <= 9 - r_B holds.  Test realizations (rlz.py: 21 realizations incl. splits, blow-ups, degenerate ones):
+  every 10-event context has (r, n_t) = (1, 8) or (9, 0); none has r = 2, so R56-STR/RED/LOSS/SMALL are vacuous there and
+  synthetic models are the only test bed (as the attack says).
+
+## R56-TAIL3LE -- logic re-derived (07:34 UTC); certificate re-run pending
+Read ref_bb_iv.cpp (99 lines) completely. The accepted-box statement is: Z >= 0, Z - M >= 0 (interval LDL*), M = W_A(c) + W_B(c)
+- mu*Lam_low, and tr Z - mu/4 - (trW_A + trW_B)/4 + err <= target. Soundness for the relaxed hypotheses:
+ * tr(MQ) <= tr M_+ <= tr Z needs only 0 <= Q <= 1 (tr(M_+Q) <= tr M_+, tr(M_-Q) >= 0; tr M_+ = tr(P_+MP_+) <= tr(P_+ZP_+) <= tr Z).
+ * mu*tr(Lam Q) <= -mu/4 needs mu >= 0 and tr(Lam Q) = 2Re tr(P_A P_B Q) <= -1/4. Every mu is > 0: boxes start with mu = 1
+   (line 84), children inherit bm, bm changes only by multiplication/division by 1.6 and its square roots (lines 90-92) or is
+   set to 1e-3 (line 93). (mu can drift below 1e-4 over generations; irrelevant, only mu >= 0 matters.)
+ * -mu*Lam <= -mu*Lam_low needs mu >= 0 and Q >= 0 (Lam is diagonal in the fixed basis (p8,m8,p9,m9) with entries k(1+k),
+   -k(1-k); lamlo uses kl(1+kl) and -max k(1-k): I re-derived Lam = k((1+k)pp* - (1-k)mm*) per block).
+ * centre-vs-true sign operators: tr(Delta Q) <= tr Delta_+ = ||Delta||_1/2 (tr Delta = 0, same type) for any 0 <= Q <= 1.
+ * dropped boxes: dmax < tau (D_AB depends only on k8, k9), k8 > k9 (relabelling), qm8 + qm9 < 1/4: infeasible because
+   tr(Lam Q) >= -tr(Lam_- Q) >= -sum k_j(1-k_j) for 0 <= Q <= 1. Phase/conjugation reductions: Q -> UQU*, Q -> conj(Q) keep
+   0 <= Q <= 1. Type -1: D <= 1/2 for Q >= 0. Q only enters through PQP, P = projector onto A* + B* (dim <= 4; degenerate
+   blocks k in {0,1} are inside the parameter domain).
+ So the program proves the inequality/contraction version, exactly as the attack says. Also: the statement is monotone in tau,
+ so the single run at tau = 0.535 implies the cases 7/12, 0.55, 0.54.
+ Independent local hunt (ref_hunt_le.py: Q a general contraction on C^4, inequality constraint, SLSQP, 24 completed starts):
+ best min(D_AB, D_AC, D_BC) = 0.526857 (constraint active), below 0.535; matches 0.5269 of the attack and of round 6.
+ Re-run (same source, md5 identical, compiled g++ -O2 -ffp-contract=off): (p,p) 132 boxes, (r,p) 870, (p,r) 870: all PROVED at
+ tau = 107/200, target 10699/10000 (v_0535_other.log). (r,r) running in background (v_0535_rr.log).
+
+## R56-SMALL -- chain re-derived (07:36 UTC); depends only on R56-TAIL3LE at tau = 0.535
+All cross-degrees <= 3 => Prop 3.90(a) (= RK2-DEG+; hypotheses: 10-event base in an open partition, positive, degrees <= 3
+in both directions) for (A,B), (A,C) with base A and (B,C) with base B (|B| = 10): tr|Theta_AB|, tr|Theta_AC|, tr|Theta_BC| > 7/12,
+and Theta_AB = Y_B^A, Theta_AC = Y_C^A, Theta_BC = Y_C^B are exactly the operators of R56-STR(d),(e). R56-LOSS:
+D*_AB >= D_AB - 2||X||_1 - 3eps/4 > 7/12 - [(sqrt3/2)sqrt(m eps) + 3eps/4] >= 7/12 - 29/600 = 321/600 = 0.535, likewise
+D*_AC > 0.535, D_BC > 7/12; R56-RED puts (L, B1, Pi_C) under R56-TAIL3LE(0.535): contradiction. Thresholds recomputed:
+roots eps* = 0.0028457952 (m = 1, n_t = 6) and 0.0014863936 (m = 2, n_t = 5); the stated 0.0028457 and 0.0014863 lie below the
+roots (lhs 0.0483325, 0.0483318 <= 0.0483333); 1/360 -> 0.0477269, 1/680 -> 0.0480698. Upper end: proof of Prop 3.96(g) gives
+sigma_BC < 1/4 - (19/12 - 2sqrt(13/24)) = 0.1386268, eps <= (4/3)sigma_BC < 0.1848357 (< 0.18484 as stated; the repository
+statement rounds this to 0.186). Fallback: even without the new run, tau = 0.54 (verified in round 6) gives the same theorem with
+13/300 (eps <= 0.002307 / 0.001200).
+
+## (not required) R3-NUM numerical witness reproduced (07:36 UTC)
+../rank56/opt_r3.py 3 3 9 5 6 (seed 5, 6 starts): max-min 0.6607 with (D_AB, D_AC, D_BC) = (0.6607, 0.6607, 0.6607) and the
+constraint tr(P_L P_B P_C) = -1/4 to 1e-7. As a witness this robustly shows the relaxed rank-3 tail problem exceeds 7/12 (margin
+0.077 >> constraint error), so "DEG+ at 7/12 + trace-constrained tail lemma cannot exclude r = 3" is right as a statement about the
+method (the relaxation ignores e.g. G_L > 0; that is consistent with its "numerical/guidance" label).
+
+## R56-TAIL3LE -- CORRECT (computer-assisted certificate re-run and re-read) (07:41 UTC)
+(r,r) re-run finished: "mode 3 (r,r) tau 107/200 target 10699/10000: PROVED (interval arithmetic), boxes 34702592, certified
+16641084, dropped 713412, interval check failed and split 0, max mu 679.5, 730.6s" (v_0535_rr.log) -- box counts identical to the
+attack's bb_0535_rr.log (deterministic). With (p,p), (r,p), (p,r) PROVED and type -1 trivial (D <= 1/2), and the soundness
+reading above (only 0 <= Q <= 1, mu >= 0 and 2Re tr(P_A P_B Q) <= -1/4 are used), R56-TAIL3LE holds for tau = 0.535 and hence,
+by monotonicity, for 0.54, 0.55, 7/12. Certificate exact up to the stated library assumption of ref_bb_iv.cpp (glibc cos/sin/sqrt
+error < 4e-16; intervals widened outward after each operation), as accepted in round 6.
+
+## R56-SMALL -- CORRECT (07:41 UTC)
+Chain above re-derived; it now rests on the re-run certificate at tau = 0.535. Thresholds and the window end-points as stated are
+right (0.0028457 / 0.0014863 are just below the exact roots; 0.18484 is the proof value of Prop 3.96(g)).
