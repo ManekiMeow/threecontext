@@ -109,3 +109,27 @@ error < 4e-16; intervals widened outward after each operation), as accepted in r
 ## R56-SMALL -- CORRECT (07:41 UTC)
 Chain above re-derived; it now rests on the re-run certificate at tau = 0.535. Thresholds and the window end-points as stated are
 right (0.0028457 / 0.0014863 are just below the exact roots; 0.18484 is the proof value of Prop 3.96(g)).
+
+## (not required) R56-NUM spot checks with an independent complex hunt (07:43 UTC)
+ref_hunt_tilt.py (R56-STR normal form, complex, eps fixed, tr(P_L Pi_B Pi_C) = -1/8, maximise min of the FULL numbers
+tr|Y_B^A|, tr|Y_C^A|, tr|Y_C^B|; 4 SLSQP starts each): eps = 0.0028 (m = 1, k = 2): 0.5229; eps = 0.0015 (m = 2, k = 2): 0.5232;
+eps = 0.01 (m = 1, k = 3): 0.5224; eps = 0.05 (m = 1, k = 2): 0.5109; eps = 0.15 (m = 2, k = 2): 0.5091. All optima have the three
+numbers equal. Same values as the attack's opt_eps logs; no configuration above 7/12 found (supports R56-MONO, proves nothing).
+
+## SUMMARY (07:44 UTC)
+| claim        | status claimed     | verdict | basis of the verdict                                                                 |
+|--------------|--------------------|---------|--------------------------------------------------------------------------------------|
+| R56-TAIL3LE  | computer-assisted  | correct | ref_bb_iv.cpp re-read: only 0<=Q<=1, mu>0, 2Re tr(P_A P_B Q) <= -1/4 used; tau=0.535 re-run, all 4 types PROVED (r,r: 34702592 boxes, identical counts); monotone in tau; hunt 0.52686 |
+| R56-STR      | proved             | correct | (a)-(e) re-derived; 23 independent randomly rotated models, objects recomputed from projectors, errors <= 1e-14 |
+| R56-RED      | proved             | correct | dims 2/2, P_B1 Pi_C = P_B1 P_C1, constraint -1/8-3eps/8, D_BC exact                     |
+| R56-LOSS     | proved             | correct | triangle inequality, pinching, tr 4X*X = 3eps/4, ||Gamma||_1 <= sqrt(m)||Gamma||_HS     |
+| R56-BLOCK    | proved             | correct | PSD-difference decomposition re-derived; 20000 random cases, min slack 1.6e-7          |
+| R56-SMALL    | computer-assisted  | correct | DEG+ (Prop 3.90(a)) x3 + LOSS + RED + TAIL3LE(0.535); thresholds recomputed (stated values just below the roots); upper end 0.18484 from proof of Prop 3.96(g) |
+| R56-DUAL     | proved             | correct | Douglas factorisation + tr(MQ) <= tr M_+; tested with true sign operators, max(lhs-bound) = -0.278 |
+| R56-NT       | proved             | correct | common trine planes symmetric; Lemma 3.74(c) for both 10-contexts; n_t(A) = n_t(B) on 16 models |
+Notes (no effect on correctness): the round-6 names map to Prop 3.89(a) (RK2-HALF), Prop 3.90(a) (RK2-DEG+), Prop 3.96(d)-(g)
+(RK2-56; "(16/3)||kappa||_HS^2" = (16/3)||Upsilon||_HS^2 of 3.96(e); its printed bound 0.186 is rounded, the proof gives 0.184836),
+Lemma 3.98(a) (RK2-TAIL3), Thm 3.99(a) (RK2-DEG3). No test realization has a 10-event context of rank 2 (all have (r, n_t) =
+(1, 8) or (9, 0)), so the event-level statements have no instance; the identities were tested on synthetic subspace models.
+Numerical/conjecture claims (R56-NUM, R56-MONO, R3-NUM, RK2-56DEG) were not refereed as proofs; R3-NUM (0.6607) and R56-NUM
+values were reproduced.  END (07:44 UTC).
