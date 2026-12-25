@@ -124,3 +124,68 @@ ref_rlz_rank.py on the 21 realizations of round3/verify-d20/rlz.py (base, blow-u
 context has r = rank E|S_X equal to 1 or 9, none has r = 2, and none lies in an open partition (10,10,x). So all event-level claims
 of r2gap are vacuous on them (as the round-7 referee found); the identities were tested on synthetic subspace models (ref_r2g.py,
 ref_top.py) instead.
+
+## R2G-TAILBC -- CORRECT (computer-assisted; certificate re-run and re-read) (19:10 UTC)
+(r,r) at 41/80 re-run: "mode 3 (r,r) tau 41/80 target 10957/10000: PROVED (interval arithmetic), boxes 74931328, certified 36126844,
+dropped 1342020, interval check failed and split 0, max mu 720.6, 1224.6s" (v_05125_rr.log) -- box counts identical to the attack's
+bb_05125_rr.log (deterministic code). With the cheap types (re-run, identical counts), the exclusion of type -1, and the soundness
+reading above, R2G-TAILBC holds for tau1 = 41/80 and, by monotonicity in tau1 (and the separate 103/200 re-run), for 103/200, 13/25,
+21/40, 53/100. Exact up to the library assumption already accepted in rounds 6-7 (glibc cos/sin/sqrt error < 4e-16, widened by
+4.5e-16 / 4e-16; outward rounding emulated by dn/up after every operation; no FMA contraction). Margin remark: the true optimum of
+the asymmetric statement is about 0.502 in tau1 (hunt above), so 41/80 is close to the limit of what this statement can give.
+
+## R2G-SMALL2 -- CORRECT (computer-assisted through R2G-TAILBC(41/80)) (19:10 UTC)
+Chain re-derived: all cross-degrees <= 3 => Prop 3.90(a) (hypotheses checked in exclusions/13: 10-event base, open partition,
+positive, degrees <= 3 both ways; (10,10,x), x <= 12, is open) for (A,B), (A,C) with base A and (B,C) with base B gives
+D_AB, D_AC, D_BC > 7/12 (= trace norms of Y_B^A, Y_C^A, Y_C^B of R56-STR(d),(e)); R56-RED puts (L, B1, Pi_C) under the hypotheses
+of R2G-TAILBC with numbers D*_AB, D*_AC, D_BC; R2G-AB gives D*_AB > 7/12 - sqrt((3/4)eps(m+3eps/4)) >= tau1 and R56-LOSS gives
+D*_AC > 7/12 - (sqrt3/2)sqrt(m eps) >= tau1 (as (3/4)m eps <= (3/4)eps(m+3eps/4) <= a^2); contradiction. The hypothesis is monotone
+in eps. Exact Fraction checks (ref_top.py) of all ten stated thresholds pass; for 41/80: exact roots 0.00665658 (m = 1) and
+0.00334072 (m = 2), stated 104/15625 = 0.006656 and 167/50000 = 0.00334 lie below them (slack 4.4e-7, 1.1e-6 in the inequality).
+
+## R2G-WINDOW -- CORRECT (computer-assisted) (19:10 UTC)
+Lower end: R2G-SMALL2 with tau1 = 41/80 (verified). Upper end: R2G-TOP (verified, now also by exact rational arithmetic) with
+D_BC > 7/12 from Prop 3.90(a) with base B (|B| = 10, so dim B1 = 2). So under all cross-degrees <= 3: 0.006656 < eps < 0.1479
+(m = 1, n_t = 6) and 0.00334 < eps < 0.1479 (m = 2, n_t = 5). (For n_t = 6 with ranks (3,2) apply it with the rank-2 context as A.)
+
+## RG-LIN addendum (19:12 UTC)
+Per-model diagnostic (ref_r2g_diag.py, v_r2g_diag.log): the full-matrix error 1.4e-11 occurs in ONE model only (m = 2,
+eps = 1.5e-6, where the second singular value of Gamma is ~1e-3 and the U_0/U_1 split is ill-conditioned); the other 23 models give
+<= 3.3e-16, also with B_R recomputed directly as S_B cap R. Numerical conditioning, not a defect of the identity.
+
+## Independent float test of the certified (r,r) statement (19:13 UTC)
+ref_dualhunt.py: maximises g = min_{mu >= 0}[tr(W_A + W_B - mu Lam)_+ - mu/4] (= the SDP-dual value of max tr((W_A+W_B)Q) over
+0 <= Q <= 1, tr(Lam Q) <= -1/4) over all principal angles with D_AB >= tau, sum k(1-k) >= 1/4 and ALL reflections W_A(t, phi),
+W_B(t') (150 random starts + Nelder-Mead): tau = 0.5125: max g = 1.0744 < certified target 1.0957 (consistent, margin 0.021);
+tau = 0.50: max g = 1.0926 > target 1.0832 (the (r,r) statement is false there; explains the attack's "cannot split").
+
+## R2G-TOP -- verdict refined to FIXABLE GAP (wording of the "in particular" clause) (19:13 UTC)
+The main implication (D_BC > 7/12 => eps < 0.1479) is correct in the stated generality (any realization, setting of R56-STR,
+|B| = 10). But the clause "In particular this holds when all B-C degrees are <= 3, by Prop 3.90(a) with base B" inherits
+"any realization" from R2G-TOP-INEQ, while Prop 3.90(a) needs a realization of an OPEN partition with ALL PROBABILITIES POSITIVE.
+Fix: "In particular, in a positive realization of (10,10,x), x <= 12 (an open partition), this holds when all B-C degrees are <= 3
+in both directions (Prop 3.90(a) with base B)." R2G-WINDOW and R2G-SMALL2 already carry these hypotheses, so nothing downstream
+changes.
+
+## All five certificates reproduced (19:17 UTC)
+(r,r) re-runs at 53/100, 21/40, 13/25: PROVED with 4835390 / 7302430 / 12851006 boxes (certified 2293493 / 3503638 / 6152787,
+dropped 127402 / 150777 / 275916, 0 failed), identical to bb_053_rr.log, bb_0525_rr.log, bb_052_rr.log; cheap types at these three
+values identical to bb_other.log (v_other2.log). Together with 103/200 and 41/80 above: every certificate log of the attack reproduced.
+
+## SUMMARY (19:17 UTC)
+| claim           | status claimed    | verdict      | basis |
+|-----------------|-------------------|--------------|-------|
+| R2G-TAILBC      | computer-assisted | correct      | code byte-identical to the round-6 verified ref_bb_iv.cpp, re-read (tau only in the drop rule, target only in acceptance; W-variation bound re-derived); all 5 (r,r) and 15 cheap runs re-run with own compile, identical box counts, 0 failed checks; targets < tau1 + 7/12; type -1 excluded since tau1 > 1/2; monotone in tau1; float hunts 0.50188 (asym. max-min) and 1.0744 (dual, < 1.0957) |
+| R2G-AB          | proved            | correct      | SVD block computation and Cauchy-Schwarz re-derived; independent rotated models |
+| R2G-SMALL2      | computer-assisted | correct      | chain Prop 3.90(a) x3 + R56-RED + R2G-AB + R56-LOSS + R2G-TAILBC(41/80); all 10 thresholds exact-rational checked (below the roots 0.00665658 / 0.00334072) |
+| R2G-TOP-INEQ    | proved            | correct      | Lam spectrum, N = JJ^*, von Neumann pairing re-derived; tight (constrained hunt max 8e-12 ~ 0), never violated |
+| R2G-TOP         | computer-assisted | fixable-gap  | value 0.1479 re-proved in exact rational arithmetic (357 intervals, max 0.1478986955); the "in particular" clause must add "positive realization of an open partition" (hypotheses of Prop 3.90(a)) |
+| R2G-WINDOW      | computer-assisted | correct      | R2G-SMALL2(41/80) + R2G-TOP with the correct hypotheses (stated in the claim) |
+| RG-SYM          | proved            | correct      | re-derived; proof text contains a garbled fragment (presentation only) |
+| RG-LIN          | proved            | correct      | re-derived (incl. factor 3/4 in ||Y_B||^2, equal dimensions m + 2); 1.4e-11 outlier traced to one ill-conditioned model |
+| RG-RELAX        | proved            | correct      | isometry V_B, P_L b_k = (sqrt3/2)P_L phat_k; checked |
+| RG-OMEGA        | proved            | correct      | chord + Cauchy-Schwarz; pigeonhole + interlacing; random tests |
+| R2G-NUM         | numerical         | correct (reproduced, guidance only) | attack scripts re-run (0.5236, 0.5166, 0.4920, 0.4918) and a complex version (0.4920); local maxima, not bounds |
+| RK2-56DEG-CLOSE | conjecture        | unverifiable | conjecture; numerics reproduced, nothing to prove |
+No claim is wrong. No PRIOR- claims were submitted. Test realizations (rlz.py) contain no rank-2 ten-event context, so all
+statements were tested on synthetic models. END (19:17 UTC).

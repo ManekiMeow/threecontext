@@ -1,0 +1,45 @@
+model  0 m=1 k=2 gam=0.05 eps=1.62e-03: full-matrix err 1.3e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.4e-16
+model  1 m=2 k=2 gam=0.05 eps=9.54e-04: full-matrix err 2.6e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.6e-16
+model  2 m=1 k=3 gam=0.05 eps=1.42e-03: full-matrix err 1.8e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.0e-16
+model  3 m=2 k=3 gam=0.05 eps=2.47e-03: full-matrix err 2.2e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.3e-16
+model  4 m=1 k=4 gam=0.05 eps=6.45e-05: full-matrix err 1.0e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 9.6e-17
+model  5 m=2 k=4 gam=0.05 eps=1.38e-03: full-matrix err 1.2e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.1e-16
+model  6 m=1 k=2 gam=0.20 eps=1.97e-02: full-matrix err 1.9e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.9e-16
+model  7 m=2 k=2 gam=0.20 eps=3.08e-02: full-matrix err 2.2e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.2e-16
+model  8 m=1 k=3 gam=0.20 eps=9.61e-03: full-matrix err 2.1e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.1e-16
+model  9 m=2 k=3 gam=0.20 eps=1.35e-02: full-matrix err 1.9e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.2e-16
+model 10 m=1 k=4 gam=0.20 eps=2.85e-02: full-matrix err 1.4e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.6e-16
+model 11 m=2 k=4 gam=0.20 eps=2.42e-02: full-matrix err 8.7e-17, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 9.7e-17
+model 12 m=1 k=2 gam=0.60 eps=4.66e-02: full-matrix err 1.3e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.3e-16
+model 13 m=2 k=2 gam=0.60 eps=1.91e-04: full-matrix err 1.0e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.2e-16
+model 14 m=1 k=3 gam=0.60 eps=1.12e-01: full-matrix err 9.2e-17, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.2e-16
+model 15 m=2 k=3 gam=0.60 eps=2.27e-01: full-matrix err 1.7e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.9e-16
+model 16 m=1 k=4 gam=0.60 eps=4.54e-03: full-matrix err 1.2e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.2e-16
+model 17 m=2 k=4 gam=0.60 eps=2.33e-02: full-matrix err 1.4e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.6e-16
+model 18 m=1 k=2 gam=1.50 eps=7.22e-01: full-matrix err 3.3e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 3.2e-16
+model 19 m=2 k=2 gam=1.50 eps=4.06e-01: full-matrix err 1.9e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.3e-16
+model 20 m=1 k=3 gam=1.50 eps=3.80e-07: full-matrix err 1.2e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.5e-16
+model 21 m=2 k=3 gam=1.50 eps=1.46e-06: full-matrix err 1.4e-11, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.4e-11
+model 22 m=1 k=4 gam=1.50 eps=5.88e-01: full-matrix err 2.5e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 2.3e-16
+model 23 m=2 k=4 gam=1.50 eps=5.62e-01: full-matrix err 1.8e-16, gap below 1 in PR1 PB PR1 1.0e+00, err with B_R = eig1(PR PB PR) 1.7e-16
+models 24
+RG-SYM L*Pi_B L = L*Qh L                                               5.552e-16
+RG-SYM H_B = (3/4)G*G + J*P_Y1 J - 1/4                                 5.000e-16
+RG-SYM L*Pi_C L = L*Qh L                                               8.888e-16
+RG-SYM H_C = (3/4)G*G + J*P_Y1 J - 1/4                                 8.885e-16
+RG-LIN Theta_BA = P_BR P_L P_BR - P_B1/4 (full matrix)                 1.366e-11
+RG-LIN Theta_CA = P_CR P_L P_CR - P_C1/4 (full matrix)                 5.164e-11
+RG-LIN block form in basis (b_k, B1)                                   1.110e-15
+RG-LIN ||Y_B||_HS^2 = (3/4)tr(P_B1(N-N^2))                             2.082e-16
+RG-LIN tr|Theta_BA| = D_AB                                             6.661e-16
+RG-LIN tr|Theta_CA| = D_AC + (k-2)/4                                   9.992e-16
+RG-RELAX D_AB formula                                                  2.720e-15
+RG-RELAX D_AC formula                                                  5.440e-15
+RG-RELAX constraint (imposed models) + 1/8                             5.676e-15
+R2G-AB exact trace norm                                                2.220e-16
+R2G-AB D_AB - D*_AB - 2 sum s sqrt(1+4s^2) (<=0)                       -5.324e-04
+R2G-AB 2 sum s sqrt(1+4s^2) - sqrt((3/4)eps(m+3eps/4)) (<=0)           0.000e+00
+TOP von Neumann: 2t - (1-g1)amax - (1-g2)amin (<=0, all models)        -4.546e-02
+TOP-INEQ eps(1-y^2) - (1/4 - q^2) (<=0, imposed)                       -4.546e-02
+D_BC = sum|kappa^2-1/4|                                                4.663e-15
+imposed models: eps range 0.0000..0.0466, max TOP-INEQ lhs-rhs -4.546e-02
