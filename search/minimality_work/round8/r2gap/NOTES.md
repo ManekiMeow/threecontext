@@ -22,3 +22,21 @@ F3 (omega-elimination, m = 1). A 3x3 Hermitian unitary W compressed to the 2-dim
    convex f on [-1,1] and c >= 0: max_omega f(omega) + c sqrt(1-omega^2) <= (f(1)+f(-1))/2 + sqrt(((f(1)-f(-1))/2)^2 + c^2).
 Parameter count for a B&B on R56-DUAL after F1-F3: 8 continuous parameters for m = 1 (k8,k9, eps, gamma-direction, e(2), W_B(2)),
    about 11 for m = 2.  Not feasible in this session as a plain bisection (round 6 needed 1e7 boxes for 5 parameters).
+
+### entry 2 (12:40 UTC) checks of the reformulations: check_rg.py (PASS)
+36 complex synthetic models (m = 1, 2; dim C1 = 2, 3, 4; eps in [0, 0.249]; builder of round7/check_str.py), all against the
+full projectors in dimension d: RG-SYM (5.7e-17), RG-LIN identity/block form/||Y_B||^2/tr|Theta^B_A| = D_AB/
+tr|Theta^C_A| = D_AC + (k-2)/4 (<= 8.9e-16), RG-RELAX formulas and constraint (<= 1.0e-14), RG-E (Theta^X_Y + Theta^X_Z = E_X,
+tr(P_{X_R}E^2) = 1/4, 1/4, (k-1)/4; <= 2e-14), RG-STAR (Delta_Lu Delta_uL = (3/4)G exact; the operator inequality holds,
+min eigenvalue slack >= 7.4e-4 over all models together with the other inequalities), RG-AB (exact coupling trace norm,
+1.1e-16; loss bound never violated), omega lemma (20000 random convex instances, min slack 7.6e-9 >= 0).
+Statements (all PROVED, short proofs in the final report):
+ RG-SYM  P_L Pi_Y P_L = P_L Qh_Y P_L, Qh_Y = (3/4) sum_k phat_k phat_k^* + P_Y1 (Y = B, C).
+ RG-LIN  Theta^B_A = P_{B_R} P_L P_{B_R} - P_B1/4 on B_R (dims 2+m) = [[(3/4)Gamma Gamma^*, Y_B^*],[Y_B, P_B1 N P_B1 - 1/4]].
+ RG-RELAX D_AY = tr|F_Y^* P_L F_Y - (1/4)(0 (+) 1_{Y1})|, F_Y = [+-(sqrt3/2) phat_1..phat_m, incl. of Y1], minus (k-2)/4 for Y = C;
+         constraint Re tr(P_L P_B1 P_C1) + (3/8) tr(P_span(phat) P_L) = -1/8. One relaxed problem for ALL eps >= 0 (eps = 0 is
+         the n_t = 7 tail): if min(D_AB, D_AC, D_BC) <= 7/12 holds on RELAX(m), the window is closed for that m.
+ RG-E    Theta^X_Y + Theta^X_Z = E_X := P_{X_R} E P_{X_R} on X_R; tr E_X^2 <= 1/4 (X = A, B), <= (|C|-9)/4.
+ RG-STAR (3/4) Gamma^*Gamma + Delta_LL^2 <= 3/4 + E_L - G_L on L (Delta = Pi_B - Pi_C compressed, E_L = P_L E P_L, G_L = P_L E^2 P_L).
+ RG-AB   tr|[[0,X],[X^*,4X^*X]]| = 2 sum_i sigma_i sqrt(1 + 4 sigma_i^2), so D_AB <= D*_AB + 2 sum_i sigma_i(X) sqrt(1+4sigma_i^2).
+ omega lemma (F3 of entry 1).

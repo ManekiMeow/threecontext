@@ -1,0 +1,3 @@
+analytic threshold: min u + u' over F >= 0 = 0.04842018103 at u/(u+u') = 0.5000
+F at (0.0225, 0.0225) [9c_a = 0.045 split evenly]: -0.0066672957 (negative => covered)
+F at (0.045, 0): -0.062873502 ; F at (0.03, 0.015): -0.0095395518

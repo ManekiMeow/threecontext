@@ -42,3 +42,40 @@ Direction: exclude eight common trine planes in (10,11,11) (H8).
   HEURISTIC (not a proof): if Y_0 events were tail-free they would be rigid towards Z and two of them give a
   contradiction (2-subsets of the 3-sets Z_1, Z_2 with mass 1/6 always meet); the perturbative version fails: the tail
   errors are O(|t_y|) with constant ~2 while the slack is 1/18 (needs u_y < 1e-3).
+- 12:40 entry 4 (PROVED; checked). YZ-CALC: the (Y,Z) pair calculus in H8 (any |Y|, |Z| with eight planes, r = 1).
+  Tails t_y = coordinates of P_{Y_R} g_y (ONB yh1, yh2), t'_z likewise; C = [[0, tau_Z],[tau_Y, rho]] (C_ik = <yh_i|zh_k>),
+  L_Y = (sqrt nu_Y, 0), L_Z = (sqrt nu_Z, 0), Gam = C + 2 L_Y L_Z^* (matrix of 1 + 2ll^*), Gam' = C - 2 L_Y L_Z^*, H = CC^*.
+  (YZM) G_YZ + 2K_YZ = 3 s_Y s_Z^T + t^* Gam t' (rank <= 3; = E8-YZRANK), G o K = 0: Y-Z edge formula
+        G_yz = 3 s_y s_z + t_y^* Gam t'_z on edges.
+  (YZR) sum_{z in N_Z(y)} G_yz (s_z, t'_z^*) = (s_y, t_y^* C)   [expand psi, zh_k in the Z-basis; <g_y|zh_k> = (t_y^*C)_k].
+  (YZDEG) m(N_Z(y)) = 1/3 - t_y^* Gam (C - Gam P_N)^* t_y/(9 c_y), P_N = sum_{N_Z(y)} t'_z t'_z^*  [eliminate
+        p = sum_N s_z t'_z = (C - Gam P_N)^* t_y/(3 s_y) from the two components of (YZR)]. QUADRATIC in the tail of y:
+        the analogue of E8-DEG; a tail-free Y-event would have Z-neighbourhood mass exactly 1/3.
+  (YZT2) y != y': sum_{common Z-nbrs} G_yz G_zy' = (3/4)s_y s_y' + t_y^*(H - I/4)t_y'  [Pi_Y Pi_Z Pi_Y = P + (Pi_Y - P -
+        P_{Y_R})/4 + P_{Y_R} P_{Z_R} P_{Y_R}].
+  (YZSA) symmetric difference: (1/2)[9ss' + t^*(Gam Gam^* + I - Gam'Gam'^*)t'] = xi_y^* xi_y'/2 for |Y| = 11
+        (xi_y = (3s_y, G_Y^{1/2} t_y), the unit vectors of 3.86(a)); the same number as the A-side symmetric difference.
+  (YZ3P) one-sided: (9/4)ss' + (1/4)t^*t' + 2 t^* C L_Z L_Y^* t' (= (9/4)ss' + (1/4)t^*t' + sqrt(nu_Y)chi_Y conj(b_y)a_y').
+  (YZSIGN) N = G - 2K = V_Y^*(1 - 2Pi_A)V_Z: N N^* = I - t^*(I - Gam'Gam'^*)t (1 - 2Pi_A maps the Y-line of each trine
+        plane to minus its Z-line; identity on psi).
+  CHECK check_yz.py (genuine twisted splits of H33, |X| >= 12, general tail dimension): all to <= 6.5e-15 (seeds 3, 11).
+  Also checked there: (HALF) for rigid a (7e-16), (T2R) (1e-15), (RTAIL) sum_{N_X(a)} s_x t_x = 0 (1.7e-15),
+  Theorem 3.1 common mass 1/12 (3e-16).  phi_x = 0 does occur in genuine realizations (8 rigid events), as it must.
+- 12:55 entry 5 (PROVED). TAIL-COVER (robust covering in Y u Z; |t| = ||P_R g||, any H8):
+  (i) y != y' in Y with no common Z-neighbour: |t_y||t_y'| >= s_y s_y'   [(YZT2) with zero left side; 0 <= H = CC^* <= I
+      as C = (Gram of two orthonormal pairs) is a contraction, so ||H - I/4|| <= 3/4];
+  (ii) N_Z(y) subset N_Z(y'): |t_y||t_y'| >= 3 s_y s_y'  [(YZ3P) with empty left side; ||I/4 + sqrt(nu_Y)chi_Y e2 e1^T|| <=
+      1/4 + sqrt(nu_Y)chi_Y <= 3/4 because 2 sqrt(nu)chi <= nu + chi^2 = omega <= 1]; same for N_A(y) subset N_A(y')
+      (the X-side Sperner equation (9/4)ss' + (1/4)t^*t' + sqrt(nu)chi conj(a_y) b_y' = 0 of eight3);
+  (iii) y in Y, z in Z, not adjacent, no common A-neighbour: |t_y||t'_z| >= s_y s_z  [3.86(f): <P_R g_y|E|P_R g_z> =
+      -(3/2)s_y s_z and E_R = ll^* + P_{Y_R} + P_{Z_R} - 3/2 has norm <= 3/2].
+  (A-side disjointness is 3.101(f).) So events with small tails behave like rigid events for every covering relation;
+  the integrality (mass) relations of Theorem 3.1, however, only hold up to errors LINEAR in the tails (partial sums),
+  except the single-event masses: (YZDEG) and the column identity are QUADRATIC.
+- 12:55 entry 6 (DEAD END, documented). Perturbative closing of k = 2: (1) Theorem-3.1/Cor-3.2 counting with the four
+  near-rigid events of Y_0 (u-sum 1/4): single masses have quadratic errors, but the pair/half masses have linear errors
+  of size ~ 1.4|t_y|/sqrt(g_-) against a slack 1/18; (2) the incidence count A_0 -> Y_0 (heuristic: each a in A_0 needs
+  2 Y_0-neighbours, 3 if a ~ y0, total >= 17, while near-rigid Y_0 events have n_y <= 4, total <= 16): the lower bound
+  fails exactly (a single Y_0-neighbour y is possible when u_a >= (1+2u_y)^2/((1+2u_y)^2 + 36u_y(1-u_y)), e.g. u_a >= 1/4
+  for u_y = 1/4) and the upper bound needs small chi|t_y|; (3) the 3x3 block G[Y_1, Z_2] (B s = s/2, B^T s = s/2, zero
+  rectangles from all eight a in A_0): consistent (e.g. B = I/2 with c_{y_i} = c_{z_i}).

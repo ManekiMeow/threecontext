@@ -51,3 +51,14 @@ No git commands are run (main session reviews and commits).
   * eight3: N = G - 2K -> 𝒮 = G - 2G′ with G = Y_AX, G′ = (<g_a|Pi_{X^c}|g_x>); eps (sign pattern) written out;
     xt_x -> x̃_x; K^{YZ} written out as (<g_y|Pi_A|g_z>); G_YZ -> Y_YZ; eta (E8-IRR) -> t (η = 1/4 - ν in Thm 3.103);
     X' -> X^c.
+- 12:25 (date -u) group (1) written: Prop 3.105 (SEV3-CD (a), SEV3-CDRATIO (b), SEV3-ZB identity (c)), Lemma 3.106 (R56-BLOCK,
+  with the two special cases P_s = 1 and P_b = 1), Lemma 3.107 (R56-NT). Inserted after the Checks of 3.104 with a
+  short transition paragraph (folders, notation Y_XY, s_X, N_D(a), Cov_Y(a)). Left out: the informal remarks of SEV3-CD
+  ("D = K_10 gives (3/4)*9", "for sparse D no better than DUAL"), which the referee called informal and not load-bearing.
+  Referee script for BLOCK identified by grep: verify-rank56/ref_str.py.
+- group (2) written: Prop 3.108 (SEV3-COV (a)-(d), the new part of SEV3-REMAIN as (e), the seven-plane form of SEV3-ZB
+  as (f)), Prop 3.109 (SEV3-KORTH), Prop 3.110 (SEV3-PRIV (a)-(e), the exact-trine case of SEV3-ZB as (f)), and one
+  numerical remark (SEV3-H0, SEV3-PRANGE, SEV3-MT). Renamings in addition to the plan: KORTH's K_C -> Q_S (C is a
+  context name); MT's m(t) -> M(t) (m(.) is the mass). Wording choices: PRANGE's covering sentence is given as "a
+  plausibility count without a certificate" (the referee's reading); the remark on (a) for gamma >= 8/9 follows the
+  referee. The source's "(10,10,x), positive" setting is kept; "No event is rigid" is cited from Corollary 3.2 of [03].
