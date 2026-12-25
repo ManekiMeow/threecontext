@@ -43,7 +43,7 @@ REVISED DEADLINE: 05:14 UTC, 25 Dec 2026. (Files of round6/rank2 unchanged since
   'tr|Y| = tail number' to 7.8e-15; eig(T+T*) in [-0.242, -0.008]; min of sigma_BC - (3/4) sum ||Pi_A phat_u||^2 = 0.016.
 * ref_bb.cpp: RK2-TAILSUM (r,r) at 1.86 closed (5171300 boxes, 69 s). EXTRA: RK2-TAIL3 also closes with the threshold 0.55 instead of 7/12
   (targets 1.099 < 1.1; (r,r) 3335002 boxes, 40 s; (r,+) 728; (+,+) 130), which the attack agent had left undecided.
-  Control: (r,r) at 0.99 (below the pointwise maximum 0.9975) does not close.
+  ((r,r) at 0.99 ran into its time limit, which by itself proves nothing; see the controls at the end.)
 
 ### 04:47 Interval-arithmetic proof of RK2-TAIL3 (removes the 'double precision' caveat)
 * ref_bb_iv.cpp: same bound, but a box is accepted only if interval arithmetic proves Z > 0 and Z - M > 0 (interval LDL*) and
@@ -63,7 +63,7 @@ REVISED DEADLINE: 05:14 UTC, 25 Dec 2026. (Files of round6/rank2 unchanged since
 
 ### 04:52 Hunt for counterexamples and last checks
 * ref_hunt.py (local optimisation over ALL tails, parametrised by k8, k9 and a complex contraction Q with tr(Lam Q) = -1/4): max-min of the three
-  numbers 0.5236; max D_AC 0.565 for D_AB >= 3/4, 0.6666 for >= 2/3; max sum 7/4 (a value 1.75028 in the first run is an artifact of the
+  numbers 0.5269 (0.5236 in the first short run; 0.52686 with 150 starts, two of three seeds); max D_AC 0.565 for D_AB >= 3/4, 0.6666 for >= 2/3; max sum 7/4 (a value 1.75028 in the first run is an artifact of the
   constraint tolerance: the excess is < 2 sqrt|violation|). 7/4 is attained exactly at k8 = 0, k9 = 1/2, Q = 1 on block 8 plus |m9><m9|,
   where (D_AB, D_AC, D_BC) = (1/4, 3/4, 3/4). No violation of any claim.
 * ref_misc.py: 1558686 random exact tails (constraint error 1.7e-16): max-min 0.467, sum <= 1.664, no violation of TAIL2/TAIL3/TAILSUM; error
@@ -80,14 +80,32 @@ REVISED DEADLINE: 05:14 UTC, 25 Dec 2026. (Files of round6/rank2 unchanged since
 | RK2-DUAL | correct | equality for the (12,9) pair of H33 |
 | RK2-DEG+ | correct | case analysis confirmed by exhaustive enumeration (j = 3: Fano planes on T), certificates in exact fractions |
 | RK2-D5 | correct | |
-| RK2-TAIL3 | correct | now PROVED in interval arithmetic (ref_bb_iv.cpp); holds also with 0.55 in place of 7/12 |
+| RK2-TAIL3 | correct | now PROVED in interval arithmetic (ref_bb_iv.cpp); holds also with 0.54 in place of 7/12 |
 | RK2-TAIL2 | correct | PROVED in interval arithmetic |
 | RK2-TAILSUM | correct | PROVED in interval arithmetic; no rounding caveat needed |
 | RK2-DEG3 (main) | correct | rests on RK2-DEG+ and RK2-TAIL3 |
 | RK2-D5C | correct | |
-| RK2-DEF | correct | (ii) is exactly >= 0.52; (i) improves to def > 4/15 with the threshold 0.55 |
+| RK2-DEF | correct | (ii) is exactly >= 0.52; (i) improves to def > 0.28 with the threshold 0.54 |
 | RK2-POLAR | correct | |
 | RK2-56 | correct | |
 | RK2-56DEG | unverifiable | conjecture, no proof offered; not refereed beyond reading |
-| RK2-NUM | unverifiable | numerical; values reproduced (0.5236 / 0.6666 / 7/4), 7/4 attained explicitly |
+| RK2-NUM | unverifiable | numerical; values reproduced (0.5269 / 0.6666 / 7/4), 7/4 attained explicitly |
 No claim with prefix R5- was submitted.
+
+### 04:57 Additions after the table
+* RK2-TAIL3 with the threshold 0.54: PROVED in interval arithmetic (targets 1.0799 < 1.08; (r,r) 11191562 boxes, 231 s; sign type -1 gives
+  D <= 1/2 < 0.54). So D_AB, D_AC, D_BC are never all >= 0.54, and RK2-DEF (i) improves to def > 1 - (4/3)(0.54) = 0.28 for at least one of the
+  pairs (A,B), (A,C), (B,C). If then |I| = |N_D(I)| + 2, the events of N_D(I) carry a deficit > 0.28 - 2/9 = 0.0577, i.e. more than half of the
+  total deficit 1/9. (The numerical limit of the threshold is 0.527.)
+* ref_pairs.py: event-level test of the CONCLUSIONS of RK2-DEG+ and RK2-D5 on genuine pairs of contexts (sparse overlap matrices with the common
+  vector psi, c_a <= 1/9, no third context; the proofs use nothing else, except for the bound of two rigid events, which is not imposed
+  here). Minimising tr|Y_X| (local optimisation, one start per support) over 612 solved supports: 0.832 (139 random, degrees <= 3), 0.771 (189 planted
+  (4,6) structures), 1.754 (284 sparse). No violation;
+  the bounds 7/12 and 3/4 look far from sharp, so the degree hypothesis of RK2-DEG3 can probably be relaxed (numerical hint only).
+* Controls of the interval code. Conclusive: ref_sound.py (harness of ref_bb_iv.cpp, -DHARNESS): 12000 boxes that contain an exact tail are never
+  certified for a target 1e-7 below its true value (modes 3, 2, S; optimal multiplier and a multiplier grid tried) and never dropped as infeasible;
+  conversely all 994 tiny boxes with optimal multiplier < 100 are certified at the pointwise dual value + 2e-3 (the other 6 have a larger
+  multiplier and a larger box error). Also conclusive: D_AB >= 3/4 => D_AC <= 0.56 (false: 0.565 occurs) is refined down to unsplittable boxes.
+  NOT conclusive (time limits only, listed in ref_bb_iv.log): (r,r) at 0.98, sum <= 1.745, D_AB >= 2/3 => D_AC <= 0.666.
+* Logs: ref_bb_iv.log, ref_sound.log, ref_hunt.log, ref_ident.log, ref_degplus.log.
+FINISHED 05:01 UTC (25 Dec), about 36 minutes of working time.

@@ -1,0 +1,36 @@
+# ref_bb_iv.cpp (interval arithmetic), g++ -O2 -ffp-contract=off
+# agent rerun: PROVED types (refl A,refl B)=(False,False): D_AC+D_BC <= 1.137384 < 7/6 on all boxes; boxes evaluated 42, depth 4, 0s
+# agent rerun: PROVED types (refl A,refl B)=(True,False): D_AC+D_BC <= 1.164712 < 7/6 on all boxes; boxes evaluated 248, depth 6, 0s
+# agent rerun: PROVED types (refl A,refl B)=(True,True): D_AC+D_BC <= 1.165667 < 7/6 on all boxes; boxes evaluated 487750, depth 19, 10s
+mode 3 (p,p) tau 7/12 target 11656/10000: PROVED (interval arithmetic), boxes 116, certified 30, dropped 78, interval check failed and split 0, max mu 8.8, 0.0s
+mode 3 (r,p) tau 7/12 target 11656/10000: PROVED (interval arithmetic), boxes 536, certified 157, dropped 311, interval check failed and split 0, max mu 20.0, 0.0s
+mode 3 (p,r) tau 7/12 target 11656/10000: PROVED (interval arithmetic), boxes 536, certified 157, dropped 311, interval check failed and split 0, max mu 20.0, 0.0s
+mode 3 (r,r) tau 7/12 target 11656/10000: PROVED (interval arithmetic), boxes 414162, certified 191219, dropped 19062, interval check failed and split 0, max mu 537.2, 8.6s
+mode 3 (p,p) tau 55/100 target 10999/10000: PROVED (interval arithmetic), boxes 130, certified 36, dropped 79, interval check failed and split 0, max mu 14.1, 0.0s
+mode 3 (r,p) tau 55/100 target 10999/10000: PROVED (interval arithmetic), boxes 724, certified 235, dropped 327, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (p,r) tau 55/100 target 10999/10000: PROVED (interval arithmetic), boxes 724, certified 235, dropped 327, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (r,r) tau 55/100 target 10999/10000: PROVED (interval arithmetic), boxes 3242828, certified 1529453, dropped 95161, interval check failed and split 0, max mu 537.2, 75.3s
+mode 3 (p,p) tau 54/100 target 10799/10000: PROVED (interval arithmetic), boxes 130, certified 36, dropped 79, interval check failed and split 0, max mu 14.1, 0.0s
+mode 3 (r,p) tau 54/100 target 10799/10000: PROVED (interval arithmetic), boxes 804, certified 274, dropped 328, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (p,r) tau 54/100 target 10799/10000: PROVED (interval arithmetic), boxes 804, certified 274, dropped 328, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (r,r) tau 54/100 target 10799/10000: PROVED (interval arithmetic), boxes 11191562, certified 5329331, dropped 269650, interval check failed and split 0, max mu 679.5, 231.4s
+mode 2 (p,p) tau 3/4 target 58/100: PROVED (interval arithmetic), boxes 106, certified 22, dropped 81, interval check failed and split 0, max mu 2.7, 0.0s
+mode 2 (r,p) tau 3/4 target 58/100: PROVED (interval arithmetic), boxes 5364, certified 2085, dropped 797, interval check failed and split 0, max mu 32.0, 0.1s
+mode 2 (p,p) tau 2/3 target 70/100: PROVED (interval arithmetic), boxes 104, certified 24, dropped 78, interval check failed and split 0, max mu 1.6, 0.0s
+mode 2 (r,p) tau 2/3 target 70/100: PROVED (interval arithmetic), boxes 2520, certified 966, dropped 494, interval check failed and split 0, max mu 13.3, 0.0s
+mode 2 (p,p) tau 7/12 target 745/1000: PROVED (interval arithmetic), boxes 110, certified 30, dropped 75, interval check failed and split 0, max mu 1.7, 0.0s
+mode 2 (r,p) tau 7/12 target 745/1000: PROVED (interval arithmetic), boxes 12514, certified 5523, dropped 934, interval check failed and split 0, max mu 9.3, 0.2s
+mode S (p,p) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 1116, certified 519, dropped 89, interval check failed and split 0, max mu 250.3, 0.0s
+mode S (p,m) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 200, certified 92, dropped 58, interval check failed and split 0, max mu 16.8, 0.0s
+mode S (m,p) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 200, certified 92, dropped 58, interval check failed and split 0, max mu 16.8, 0.0s
+mode S (m,m) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 140, certified 56, dropped 64, interval check failed and split 0, max mu 1.6, 0.0s
+mode S (r,p) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 36630, certified 17987, dropped 528, interval check failed and split 0, max mu 911.5, 0.9s
+mode S (p,r) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 36630, certified 17987, dropped 528, interval check failed and split 0, max mu 911.5, 0.9s
+mode S (r,m) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 2496, certified 1128, dropped 320, interval check failed and split 0, max mu 25.3, 0.1s
+mode S (m,r) tau 0/1 target 183/100: PROVED (interval arithmetic), boxes 2496, certified 1128, dropped 320, interval check failed and split 0, max mu 25.3, 0.1s
+mode S (r,r) tau 0/1 target 186/100: PROVED (interval arithmetic), boxes 5170978, certified 2510780, dropped 77909, interval check failed and split 0, max mu 537.2, 124.1s
+# runs that did not close (only "cannot split" is conclusive, the others are time limits; see ref_sound.log for the soundness test)
+mode 3 (r,r) target 98/100: TIME LIMIT boxes 1069056
+cannot split
+mode S (r,r) target 1745/1000: TIME LIMIT boxes 913408
+mode 2 (r,p) target 666/1000: TIME LIMIT boxes 1069056

@@ -73,6 +73,10 @@ static bool certify(const Pre&P,double mu){
   if(!posdef(A)||!posdef(B))return false;
   I t=I(Z[0][0].real())+I(Z[1][1].real())+I(Z[2][2].real())+I(Z[3][3].real())-I(mu)*I(.25)-I(P.off)+I(P.err);if(mode=='S')t=t+I(P.dmax);
   return t.hi<=target.lo;}
+#ifdef HARNESS   // soundness test: lines 'mode tyA tyB target mu0 lo0 hi0 ... lo4 hi4' -> 1 if some mu (mu0 or a grid value) certifies the box for the target, else 0
+int main(){char m,a,b;double tg,m0;while(scanf(" %c %c %c %lf %lf",&m,&a,&b,&tg,&m0)==5){Box B;for(int j=0;j<5;j++)if(scanf("%lf %lf",&B.lo[j],&B.hi[j])!=2)return 1;
+  mode=m;tyA=a;tyB=b;target=I(tg);tau_=I(0);Pre P;if(!prep(B,P)){printf("2\n");continue;}int ok=certify(P,m0);for(double mu=1e-3;mu<3000&&!ok;mu*=1.08)ok=certify(P,mu);printf("%d\n",ok);}return 0;}
+#else
 int main(int argc,char**argv){
   mode=argv[1][0];tau_=I(atof(argv[2]))*inv(I(atof(argv[3])));target=I(atof(argv[4]))*inv(I(atof(argv[5])));tyA=argv[6][0];tyB=argv[7][0];double tmax=argc>8?atof(argv[8]):60,tg=target.lo-1e-5;
   std::vector<Box> st;int na=tyA=='r'?4:1,nb=(mode!='2'&&tyB=='r')?4:1,np=(na>1&&nb>1)?4:1;int nn[5]={10,10,na,nb,np};
@@ -92,3 +96,4 @@ int main(int argc,char**argv){
     int d=std::max_element(e,e+5)-e;double md=(B.lo[d]+B.hi[d])/2;if(!(md>B.lo[d]&&md<B.hi[d])){printf("cannot split\n");return 2;}
     Box B1=B,B2=B;B1.hi[d]=md;B2.lo[d]=md;B1.mu=B2.mu=bm;st.push_back(B1);st.push_back(B2);}
   printf("mode %c (%c,%c) tau %s/%s target %s/%s: PROVED (interval arithmetic), boxes %ld, certified %ld, dropped %ld, interval check failed and split %ld, max mu %.1f, %.1fs\n",mode,tyA,tyB,argv[2],argv[3],argv[4],argv[5],cnt,cert,inf,fail,maxmu,(double)(clock()-t0)/CLOCKS_PER_SEC);return 0;}
+#endif

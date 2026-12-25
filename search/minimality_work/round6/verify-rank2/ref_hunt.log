@@ -1,0 +1,20 @@
+max min3     (D_AB >= 0.0000): 0.52361 at (D_AB,D_AC,D_BC) = [0.5236 0.5236 0.5236], 29 starts; claim < 7/12 (0.54)
+max min2     (D_AB >= 0.0000): 0.45642 at (D_AB,D_AC,D_BC) = [0.4564 0.4564 0.25  ], 27 starts; claim RK2-NUM 0.6666
+max sum      (D_AB >= 0.0000): 1.75028 at (D_AB,D_AC,D_BC) = [0.25   0.7501 0.7501], 26 starts; claim <= 1.86; RK2-NUM 7/4
+max dac      (D_AB >= 0.7500): 0.56495 at (D_AB,D_AC,D_BC) = [0.75   0.5649 0.2851], 19 starts; claim <= 0.58
+max dac      (D_AB >= 0.6667): 0.66657 at (D_AB,D_AC,D_BC) = [0.6667 0.6666 0.2991], 16 starts; claim <= 0.70
+max dac      (D_AB >= 0.5833): 0.50983 at (D_AB,D_AC,D_BC) = [0.5833 0.5098 0.2367], 16 starts; claim <= 0.745
+max dac+dbc  (D_AB >= 0.5833): 0.98404 at (D_AB,D_AC,D_BC) = [0.5833 0.492  0.492 ], 17 starts; claim agent: 1.065-1.067
+seed 1 random supports, degrees <= 3: 62 supports, 36 solved; min tr|Y_X| = 0.8319 (|X| = 11, max load 6, rigid events 8); claimed > 0.5833
+seed 1 planted (4,6) supports: 66 supports, 45 solved; min tr|Y_X| = 0.7856 (|X| = 11, max load 6, rigid events 8); claimed > 0.5833
+seed 1 sparse supports (|N_X(a)| <= 2): 89 supports, 66 solved; min tr|Y_X| = 1.7861 (|X| = 11, max load 3, rigid events 8); claimed >= 3/4
+seed 2 random supports, degrees <= 3: 61 supports, 37 solved; min tr|Y_X| = 0.8431 (|X| = 11, max load 6, rigid events 7); claimed > 0.5833
+seed 2 planted (4,6) supports: 66 supports, 54 solved; min tr|Y_X| = 0.7856 (|X| = 12, max load 6, rigid events 8); claimed > 0.5833
+seed 2 sparse supports (|N_X(a)| <= 2): 95 supports, 74 solved; min tr|Y_X| = 1.7688 (|X| = 11, max load 4, rigid events 8); claimed >= 3/4
+seed 3 random supports, degrees <= 3: 66 supports, 38 solved; min tr|Y_X| = 1.0887 (|X| = 11, max load 6, rigid events 8); claimed > 0.5833
+seed 3 planted (4,6) supports: 68 supports, 44 solved; min tr|Y_X| = 0.7711 (|X| = 12, max load 6, rigid events 7); claimed > 0.5833
+seed 3 sparse supports (|N_X(a)| <= 2): 96 supports, 71 solved; min tr|Y_X| = 1.7576 (|X| = 10, max load 4, rigid events 8); claimed >= 3/4
+seed 4 random supports, degrees <= 3: 63 supports, 28 solved; min tr|Y_X| = 1.0094 (|X| = 10, max load 6, rigid events 8); claimed > 0.5833
+seed 4 planted (4,6) supports: 70 supports, 46 solved; min tr|Y_X| = 0.7921 (|X| = 11, max load 6, rigid events 3); claimed > 0.5833
+seed 4 sparse supports (|N_X(a)| <= 2): 96 supports, 73 solved; min tr|Y_X| = 1.7544 (|X| = 10, max load 4, rigid events 8); claimed >= 3/4
+ref_hunt.py, goal min3, 70 s per seed: seed 11: 0.52361 (155 starts), seed 12: 0.52686 (158 starts), seed 13: 0.52686 (154 starts)
