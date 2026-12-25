@@ -66,20 +66,19 @@ r3=np.sqrt(3)/2; cr=lambda a,b:rng.normal(size=(a,b))+1j*rng.normal(size=(a,b));
 def model(e,n1,k):
     """C psi + (7-e) trine planes + e near-trine planes N_i = span(m_i,ph_i) + R1; A_R = <m_i> + L, L in <ph_i> + R1"""
     n=2*e+n1; I=np.eye(n,dtype=complex); m,ph,R1=I[:,:e],I[:,e:2*e],I[:,2*e:]
+    sh=[(e+n1,2),(n1,2),(n1,k)]; m0=sum(a*b for a,b in sh)
+    def un(w):
+        z=w[:m0]+1j*w[m0:]; i=0; o=[]
+        for a,b in sh: o.append(qr(z[i:i+a*b].reshape(a,b))); i+=a*b
+        return np.hstack([ph,R1])@o[0],np.hstack([m/2+r3*ph,R1@o[1]]),np.hstack([m/2-r3*ph,R1@o[2]])
+    def f(w): L,B,C=un(w); t=np.trace((L.conj().T@B)@(B.conj().T@C)@(C.conj().T@L))+.125; return np.array([t.real,t.imag])
     while True:
-        L=np.hstack([ph,R1])@qr(cr(e+n1,2)); B=np.hstack([m/2+r3*ph,R1@qr(cr(n1,2))]); C0,C1,C2=cr(n1,k),cr(n1,k),cr(n1,k)
-        def f(x): 
-            C=np.hstack([m/2-r3*ph,R1@qr(C0+x[0]*C1+x[1]*C2)]); t=np.trace(P(L)@P(B)@P(C))+.125; return np.array([t.real,t.imag]),C
-        x=rng.normal(size=2)
-        for _ in range(60):
-            F,_C=f(x); 
+        w=rng.normal(size=2*m0)
+        for _ in range(40):
+            F=f(w)
             if abs(F).max()<1e-14: break
-            J=np.stack([(f(x+h)[0]-f(x-h)[0])/2e-6 for h in 1e-6*np.eye(2)],1)
-            try: st=np.linalg.solve(J,-F)
-            except np.linalg.LinAlgError: break
-            x=x+st*min(1,1/np.linalg.norm(st))
-        F,C=f(x)
-        if abs(F).max()<1e-13: return n,m,ph,L,B,C
+            J=np.stack([(f(w+h)-f(w-h))/2e-6 for h in 1e-6*np.eye(len(w))],1); st=-np.linalg.lstsq(J,F,rcond=None)[0]; w=w+st*min(1,.7/np.linalg.norm(st))
+        if abs(f(w)).max()<1e-13: return (n,m,ph)+un(w)
 def full(e,n1,k):
     n,m,ph,L,B,C=model(e,n1,k); t=7-e; d=1+2*t+n; I=np.eye(d,dtype=complex); psi=I[:,:1]; a=I[:,1:1+t]; b=I[:,1+t:1+2*t]; J=I[:,1+2*t:]
     U0,_=np.linalg.qr(cr(d,d)); f=lambda *c:U0@np.hstack(c)
