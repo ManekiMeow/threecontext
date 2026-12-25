@@ -1,3 +1,4 @@
 mode 3 (p,p) tau 101/200 target 10882/10000: PROVED (interval arithmetic), boxes 134, certified 40, dropped 77, interval check failed and split 0, max mu 25.3, 0.0s
 mode 3 (r,p) tau 101/200 target 10882/10000: PROVED (interval arithmetic), boxes 1058, certified 395, dropped 334, interval check failed and split 0, max mu 25.3, 0.0s
 mode 3 (p,r) tau 101/200 target 10882/10000: PROVED (interval arithmetic), boxes 1058, certified 395, dropped 334, interval check failed and split 0, max mu 25.3, 0.0s
+mode 3 (r,r) target 10882/10000: TIME LIMIT boxes 54341632
