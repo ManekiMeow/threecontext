@@ -1,0 +1,6 @@
+n_t=6 n1=6 k=2 pairs=['AB', 'AC', 'BC'] max-min=0.5236 D={'AB': 0.5236, 'AC': 0.5236, 'BC': 0.5236} |P_L phat|^2=[0.]
+n_t=5 n1=6 k=2 pairs=['AB', 'AC', 'BC'] max-min=0.5236 D={'AB': 0.5236, 'AC': 0.5236, 'BC': 0.5236} |P_L phat|^2=[0. 0.]
+n_t=6 n1=6 k=2 pairs=['AB', 'AC', 'BC'] max-min=0.5236 D={'AB': 0.5236, 'AC': 0.5236, 'BC': 0.5236} |P_L phat|^2=[0.]
+n_t=5 n1=6 k=2 pairs=['AB', 'AC', 'BC'] max-min=0.5236 D={'AB': 0.5236, 'AC': 0.5236, 'BC': 0.5236} |P_L phat|^2=[0. 0.]
+n_t=6 n1=6 k=2 pairs=['AB', 'AC', 'BC'] max-min=0.5236 D={'AB': 0.5236, 'AC': 0.5236, 'BC': 0.5236} |P_L phat|^2=[0.]
+n_t=5 n1=6 k=2 pairs=['AB', 'AC', 'BC'] max-min=0.5236 D={'AB': 0.5236, 'AC': 0.5236, 'BC': 0.5236} |P_L phat|^2=[0. 0.]

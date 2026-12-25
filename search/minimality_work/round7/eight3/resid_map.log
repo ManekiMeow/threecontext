@@ -1,0 +1,6 @@
+nu 0.050 runs 255 best residual 6.803e-04 at chi^2 0.0000
+nu 0.150 runs 333 best residual 8.288e-04 at chi^2 0.0000
+nu 0.300 runs 258 best residual 9.883e-04 at chi^2 0.3869
+nu 0.500 runs 371 best residual 6.666e-04 at chi^2 0.5000
+nu 0.700 runs 424 best residual 5.655e-04 at chi^2 0.0000
+nu 0.850 runs 422 best residual 2.605e-04 at chi^2 0.0000
