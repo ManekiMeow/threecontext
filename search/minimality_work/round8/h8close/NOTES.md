@@ -269,7 +269,7 @@ H8 is NOT excluded. New exact results (all PROVED, all with complete proofs abov
 3. k <= 1: COLB + H8-DEG2 + E8-FK (n_Y(a) + n_Z(a) <= 11) give degree windows on both sides; look for the analogue of
    the 'mass between one and two neighbours' mechanism of K2-DREQ for A-events whose neighbours have c close to 1/9.
 4. Use K2-RED (Parseval frames in C^6 with class shifts) for a rank/dimension count of the X_0, Z_0 vectors.
-- 12:56 entry 17 (PROVED; addendum to K2-RESID, theta*_X <= 0.1459, so 1 - 3 theta* >= 0.5623 and theta* < 1/6).
+- 12:53 entry 17 (PROVED; addendum to K2-RESID, theta*_X <= 0.1459, so 1 - 3 theta* >= 0.5623 and theta* < 1/6).
   (d) p_1 = 4 is impossible: |N_0| = 2 by K2-RESID (c); if no d = 1 event lies in N_0, H > 4/4; if exactly one does, three
       heavy events off x0 carry > 3/4 while COLB at x0 (n_{x0} = 4) needs U_{x0} = sum_{N_0} u >= 1 - 3 theta* > 1/2;
       if both N_0-events have d = 1, U_{x0} > 1/2 and the two heavy events off x0 carry > 1/2. Each time sum_{A_0} u > 1.
