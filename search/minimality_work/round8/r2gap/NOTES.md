@@ -278,3 +278,10 @@ R2G-NUM [NUMERICAL, guidance; local SLSQP on RG-RELAX, logs relax*.log]: max-min
  (certificates); bb_051.log, bb_0505.log, bb_050_rr.log (inconclusive); opt_relax.py, opt_relax_bc.py, opt_sum.py, opt_sum2.py with
  relax*.log, sum*.log (guidance).
 END OF REPORT (18:38 UTC).
+
+### entry 10 (18:43 UTC) R2G-TAILBC certified at tau1 = 41/80 = 0.5125 -> final window
+ tau1 = 41/80, target 10957/10000 (< 0.5125 + 7/12 = 1.095833), (r,r): PROVED (interval arithmetic), 74931328 boxes, 36126844 certified,
+ 1342020 dropped, 0 failed interval checks, max mu 720.6, 1336.5 s (bb_05125_rr.log); cheap types PROVED (bb_05125_other.log: 134/966/966).
+ => R2G-SMALL2 with a = 17/240: eps <= 104/15625 = 0.006656 (m = 1, n_t = 6), eps <= 167/50000 = 0.00334 (m = 2, n_t = 5) (entry 9 check).
+ FINAL WINDOW (claimed, supersedes entries 8/9): 0.006656 < eps < 0.1479 (m = 1), 0.00334 < eps < 0.1479 (m = 2).
+ tau1 = 0.51 (bb_051_rr_long.log) still running at 18:43 with its 1650 s limit: nothing claimed.

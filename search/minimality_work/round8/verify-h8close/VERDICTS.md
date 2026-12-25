@@ -111,3 +111,35 @@ reports v1-v3).
   3e5 random feasible points give max c_a(3+W) = 0.1605; Nelder-Mead refinement converges to the boundary u_y -> 1/4,
   |r| -> sqrt27, |f_x0| -> 1/sqrt3, W -> 3 (V = 9) with value -> 1/6 from below. So the bound is sharp and strict,
   exactly as proved.
+- ref_cases.py: independent brute force of the combinatorial skeleton of K2-CLOSE+. All 8-event type multisets
+  (d_a in {1..4}, adjacency to x0), with the linear constraints of the proven lemmas (K2-DEG lower bounds, |N_0| in
+  {1,2}, a d >= 2 event in N_0, COLB at x0 when |N_0| = 2, D >= 2 - 3theta, m_4 = sum d - 12 in [0,4],
+  H(m_4 - 1) <= 3theta), LP feasibility (HiGHS, strict inequalities with margin 1e-6): at theta = 1/6 - 1e-6 exactly
+  two patterns survive, (P) [three (1,off), a0 = (2,on), four (2,off), m_4 = 1] and (R) [(1,off), a' = (1,on),
+  a0 = (2,on), five (2,off), m_4 = 2]; at theta = 0.1459 only (P). This matches the reduction in the proof. (With margin
+  1e-9 the solver tolerance admits boundary patterns such as four heavy events summing to exactly 1; those are
+  excluded by the strict inequalities, so this is a tolerance artefact, not a gap.)
+
+## SUMMARY TABLE (written 18:40 UTC, before the 19:26 deadline; all claims of the JSON result checked)
+| claim | status (attack) | verdict | notes |
+|---|---|---|---|
+| K2-CLOSE+ | computer-assisted | correct | case analysis re-derived and brute-forced (ref_cases.py: only (P), (R) survive); chi < 1/3 => theta* < 1/6 |
+| K2-X0COL | proved | correct | sharp: sup c(3+W) = 1/6 approached as u_y -> 1/4 (ref_x0col.py) |
+| K2-TWIN-P1 | proved | correct | |
+| K2-P2 | computer-assisted | correct | exact rationals reproduced; own exact check ref_p2.py (no bisection); method limit theta* ~ 0.1804 |
+| K2-R | proved | correct | |
+| COL-CS | proved | correct | not new: equivalent to Prop 3.86(e) + 3.101(a) |
+| COLB | proved | correct | theta* not sharp; sharp theta_ex would extend K2-CLOSE+ to chi <~ 0.37; chi > 1/2 formula needs 2 sqrt(nu)chi < 1 |
+| K2-CLASSES | proved | correct | |
+| K2-DEG | proved | correct | |
+| K2-DREQ | proved | correct | |
+| K2-SUB | proved | correct | |
+| K2-SUB+/K2-M4 | proved | correct | |
+| H8-PHI0 | proved | correct | |
+| H8-DEG2 | proved | correct | |
+| YZ-CALC | proved | correct | re-derived; own code on rlz.py incl. split/degenerate (ref_yz.py) |
+| TAIL-COVER | proved | correct | |
+| K2-RED | proved | correct | reformulation; all constants re-derived |
+No PRIOR- claims in the result. Numerical claims reproduced (one omission: check_cs.log was produced with T = 20).
+Files: ref_p2.py, ref_rlz.py(+.log), ref_yz.py(+.log), ref_colb.py, ref_theta_exact.py, ref_x0col.py, ref_cases.py,
+rerun_check_yz_s17.log, rerun_check_cs_s5.log, rerun_check_colb.log, rerun_check_x0col.log.
