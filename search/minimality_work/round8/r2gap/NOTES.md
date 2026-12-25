@@ -267,3 +267,14 @@ R2G-NUM [NUMERICAL, guidance; local SLSQP on RG-RELAX, logs relax*.log]: max-min
    where P_C1 is almost scalar (~0.13): then H_C ~ diag(-0.12, -0.03) and D_AC ~ 0.47 < 7/12; might lower the top to ~0.1-0.13.
 3. Symmetric subcase r_A = r_B = 2, n_t = 6 (both 10-event contexts tilted; two tilts in one constraint).
 4. Target (b) untouched: needs event-level arguments (def < 2/9 with a margin under degrees <= 3).
+
+### entry 9 (18:38 UTC) final status
+ Exact thresholds prepared for tau1 = 41/80 (eps <= 104/15625 = 0.006656, m = 1; 167/50000 = 0.00334, m = 2) and 51/100 (1783/250000 =
+ 0.007132; 179/50000 = 0.00358): they become valid ONLY if bb_05125_rr.log / bb_051_rr_long.log end with PROVED (both still running at
+ 18:38, 1650 s limit, i.e. not yet certified; nothing is claimed for them).
+ FINAL WINDOW (claimed): 0.006197 < eps < 0.1479 (m = 1, n_t = 6), 0.003109 < eps < 0.1479 (m = 2, n_t = 5), under all cross-degrees <= 3.
+ Files: NOTES.md; check_rg.py/.log; check_top.py/.log; ref_bb_iv_copy.cpp (cmp-identical to round6/verify-rank2/ref_bb_iv.cpp) and
+ binary ref_bb_iv; bb_053_rr.log, bb_0525_rr.log, bb_052_rr.log, bb_0515_rr.log, bb_other.log, bb_0515_other.log, bb_05125_other.log
+ (certificates); bb_051.log, bb_0505.log, bb_050_rr.log (inconclusive); opt_relax.py, opt_relax_bc.py, opt_sum.py, opt_sum2.py with
+ relax*.log, sum*.log (guidance).
+END OF REPORT (18:38 UTC).

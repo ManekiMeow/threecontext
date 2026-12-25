@@ -152,3 +152,29 @@ No git commands are run (main session reviews and commits).
   (F1, continued) The ref_synth8.py precisions now follow verify-eight3/VERDICTS.md lines 41-46 (factorizations
        8.9e-16, SS^* and S^*S 2.1e-15, spectra 4.3e-15, Gram forms 2e-15; (R), (C), frames without a number); the json
        verify entry had "<= 2e-15" for all of them. ref_genuine8.py "to 1.1·10⁻¹⁴" kept (json verify entry).
+- 18:29 (date -u) Further edits:
+  * exclusions/13, numerical remark after Theorem 3.113: the n_t = 6 values 0.5224, 0.5109 are those for |C| = 11, 12
+    (opt_eps_k34_m1.log; for |C| = 10, opt_eps_m1.log has 0.5209 at eps = 0.01); added "(the larger values, those for
+    |C| = 11, 12; logs ...)"; joined a broken line; reflowed the Checks lines of the remark after 3.113.
+  * RESULTS.md §3.10 bullets: 3.108 ("where gamma < 8/9 is" -> "if the largest mass gamma ... is below 8/9", as in
+    3.108(a)); 3.109 and 3.112 reflowed (lines over 120 characters); 3.112 Idea ("and Lemma 3.106" -> the loss is the
+    triangle inequality with pinching, as in the proof of 3.112(g); Lemma 3.106 only enters the remark after it);
+    3.113 (scope added: "(10,10,x) with r = 2 and n_t = 7 - m in {5, 6} on a 10-event context", as in the theorem);
+    3.116 ("c_a/c_b > 0.2354" -> "0.2353": the exact bound is (86 - 8 sqrt 70)/81 = 0.2353975); 3.117 (reflowed the
+    162-character line); Open bullet ("conjectured for 0.0014 < eps < 0.185" -> "conjectured for the rest of the window
+    eps < 0.18484"; reflowed the long line it produced).
+  * Checked and unchanged: RESULTS rows (2), (4) (one sentence each on Theorem 3.113 and Proposition 3.116), §3.10 intro,
+    Files section; exclusions/README.md row 13 (topics and the statement list agree with the header of exclusions/13);
+    the computation-file list (every listed file exists in round7/*; check_dd.py removed, see F7); Proposition 3.118
+    remarks and Checks against E8-SPERNER/E8-DEG/E8-IRR/E8-NU checks; numerical remark after 3.119 against E8-NM,
+    E8-FROZEN, E8-RMAP and verify-eight3/VERDICTS.md lines 109-113.
+- 18:30 (date -u) Final checks: bracket balance of every paragraph of the new Section 7 text and of the RESULTS bullets
+  3.105-3.119 and the Open bullet (all balanced); no remaining use of Xi_S; Lemma 3.106 and Lemma 3.107 re-derived once
+  more (Gram forms Z_+, Z_-, the decomposition of T, the n_t ranges). Claims coverage: every round-7 claim with verdict
+  correct is written up or deliberately covered elsewhere: PRIOR-R = Prop 3.86(d), PRIOR-C8F = Prop 3.101(a),
+  PRIOR-COLID = proof of Prop 3.91(b), the old part of SEV3-REMAIN = Theorem 3.99(c), the old part of E8-IRR =
+  Prop 3.101(e), SEV3-DD left out as trivial (see F7); the conjectures SEV3-CLOSE, C8-PAIR-OPEN and R56-MONO are
+  only in the Open questions (and in the RESULTS Open bullet). No gap found; no statement removed.
+- Files changed by this task (both runs): exclusions/13-pair-reduction.md, exclusions/README.md (row 13, first run),
+  RESULTS.md, search/minimality_work/round8/write/NOTES.md. No git command was run.
+- End of continuation run: 18:30 UTC.
