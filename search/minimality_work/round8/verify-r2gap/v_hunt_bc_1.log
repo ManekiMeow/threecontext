@@ -1,0 +1,1 @@
+hunt (seed 1, 12 starts): max min(D_AB, D_AC) with D_BC >= 7/12 = (np.float64(0.5018798171823659), array([ 0.50188,  0.50188,  0.58333, -0.25   ]))

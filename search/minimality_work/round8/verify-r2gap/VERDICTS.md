@@ -75,3 +75,52 @@ mu_2 >= lambda_3) pins mu_1 = 1 or mu_2 = -1. The application remark is justifie
 function of omega, plus affine terms) are convex in omega. Checks (ref_omega.py): 6000 random convex f from three families
 (tr(M0 + wM1)_+ + aw, max of affine, quadratic + |w - w0|), min(rhs - lhs) = 2.1e-12 >= 0 (grid); 20000 random compressions:
 some eigenvalue is +-1 to 1.8e-15.
+
+## R2G-TAILBC -- logic re-derived; certificate re-run at 103/200 CONFIRMED (19:03 UTC); 41/80 re-run in progress
+Code: ref_bb_iv_copy.cpp is byte-identical to round6/verify-rank2/ref_bb_iv.cpp (cmp; md5 bae9b37b...), the code verified in
+round 6 and re-read for the contraction/inequality scope in round 7. I re-read all 99 lines again:
+ * tau_ occurs only in the drop rule of line 54 (P.dmax < tau_.lo, dmax = up(d8 + d9) an outward upper bound of
+   sum_j |k_j^2 - 1/4| over the box: |k^2 - 1/4| is monotone-then-monotone in k >= 0, so its max is at an endpoint); target occurs
+   only in the acceptance test t.hi <= target.lo (line 75) and in the search heuristic tg (line 81). So mode 3 with (tau, target)
+   proves: for types (p,p), (r,p), (p,r), (r,r) and every configuration with D_AB >= tau satisfying the constraint,
+   D_AC + D_BC <= target, by the dual bound (*) (Step 2 of the proof, re-derived: tr((W_A+W_B)Q) = tr((W_A+W_B-mu Lam)Q) +
+   mu tr(Lam Q) <= tr(...)_+ - mu/4 for mu >= 0, 0 <= Q <= 1, tr(Lam Q) = 2Re tr(P_A P_B Q) <= -1/4).
+ * I re-checked the W-variation error (not only cited): for fixed (t, phi), W(theta) = U W(c) U^* with U = exp(iK) block
+   rotations by delta_8, delta_9; tr(UWU^* - W)_+ = ||UWU^* - W||_1/2 <= (1/2) int ||[K, W_s]||_1 <= ||K P_A||_1 <= sqrt(2)
+   ||K P_A||_HS = sqrt(2(delta_8^2 + delta_9^2)), the code's nop*sqrt(2(h0^2+h1^2)); t-variation: 2 sin(angle) <= h2; phi-variation:
+   2 sin(angle) = 2 sin t |sin(dphi/2)| <= sm*h4 (sm >= max sin t on the box). Phase reductions: block-8 phase fixes phi_B = 0
+   (and phi_A = 0 when one type is p, as the code does with np = 1), conjugation gives phi_A in [0, pi]; t, t' in [0, pi] cover
+   all reflections of a 2-plane. Lam diagonal in the fixed basis, Lam_low <= Lam entrywise (k(1+k) increasing, max k(1-k) at
+   1/2 or at an endpoint); interval LDL* encloses every Hermitian matrix of the enclosure.
+ * Type -1 is excluded by D_AC >= tau1 > 1/2 and D_BC >= 7/12 > 1/2 (a negative definite compression has trace norm
+   1/2 - tr(PQP) <= 1/2). Every target is below tau1 + 7/12 (11132 < 11133.3, 11082 < 11083.3, 11032 < 11033.3, 10982 < 10983.3,
+   10957 < 10958.3, in units of 1e-4), so the conclusion follows.
+ * The statement is monotone in tau1 (larger tau1 = smaller hypothesis set), so the certificate at 103/200 already implies the
+   cases 13/25, 21/40, 53/100.
+Re-runs with my own compile (g++ -O2 -ffp-contract=off of the round-6 source): (p,p), (r,p), (p,r) at 41/80 and 103/200: PROVED with
+box counts 134/966/966 and 134/914/914 (identical to the attack's logs). (r,r) at 103/200: "PROVED (interval arithmetic), boxes
+30670308, certified 14814565, dropped 523789, interval check failed and split 0, max mu 720.6, 521.4s" (v_0515_rr.log), identical
+counts to bb_0515_rr.log. Sanity hunt (ref_hunt_bc.py, general complex contraction Q on C^4, inequality constraint, D_BC >= 7/12
+imposed, 12 SLSQP starts): max min(D_AB, D_AC) = 0.50188 (D_BC = 7/12, constraint active) -- below 41/80 = 0.5125 but above 1/2,
+which explains why the attack's tau1 = 0.50 run had to fail ("cannot split": the statement is FALSE at tau1 = 0.50, since
+0.50188 + 0.58333 = 1.0852 > target 1.0832). So the certified 41/80 has a true margin of only about 0.01 in tau1.
+
+## R2G-NUM (status numerical; reproducibility only) -- REPRODUCED (19:05 UTC)
+Re-ran the attack's own scripts (read-only, my seeds): opt_relax.py 1 6 2 (seed 4, 12 starts): 0.5236 at eps = 0 (= relax_m1k2.log);
+opt_relax.py 2 6 2 eps >= 0.1: 0.5166 at eps = 0.1438 (= relax_e_2_0.1.log); opt_relax_bc.py 2 6 2 eps >= 0.0015: 0.4918 at
+eps = 0.11663 (= relaxbc_2_0.0015.log); opt_relax_bc.py 1 6 2 eps >= 0: seed 4 found only 0.4880 (local search), seed 7 gives 0.4920
+at eps = 0 (= relaxbc_1_0.0.log). The attack's scripts are REAL-only; my complex version (ref_relax_bc_c.py, seed 7, 10 starts)
+gives the same 0.4920 at eps = 0. Sum-form sanity hunt for the certificate itself (ref_hunt_sum.py: general complex contraction Q,
+D_AB >= 0.5125, both compressions not negative definite): max D_AC + D_BC = 1.0582 (local) < certified 1.0957, consistent with the
+attack's sum2 value 1.0508 at D_AB >= 0.52. Caveat on wording: these are local maxima (lower bounds for the true maxima); "the
+relaxed problem is at most 0.527 for every eps" in the summary is numerical evidence, not a bound. Note also that for m = 2 the
+eps-restricted value is NOT decreasing (0.5166 at eps = 0.1438 for eps >= 0.03 and >= 0.1, above m = 1's 0.5043), so the round-7
+conjecture R56-MONO (decrease in eps) is not supported for m = 2 by these local values (not claimed here).
+
+## RK2-56DEG-CLOSE -- conjecture (not refereed as a proof); the proved parts it cites are those verified above.
+
+## Test realizations (19:08 UTC)
+ref_rlz_rank.py on the 21 realizations of round3/verify-d20/rlz.py (base, blow-ups, complex, degenerate, splits): every 10-event
+context has r = rank E|S_X equal to 1 or 9, none has r = 2, and none lies in an open partition (10,10,x). So all event-level claims
+of r2gap are vacuous on them (as the round-7 referee found); the identities were tested on synthetic subspace models (ref_r2g.py,
+ref_top.py) instead.
