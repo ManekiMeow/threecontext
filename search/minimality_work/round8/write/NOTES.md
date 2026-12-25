@@ -100,3 +100,55 @@ No git commands are run (main session reviews and commits).
   computation-file list (round7 folders and referee folders), README row 13, RESULTS.md rows (2) (Theorem 3.113) and
   (4) (Proposition 3.116), §3.10 bullets 3.105-3.119, the Open bullet, the Files section (rounds 1-8, round7 folders).
   Remaining work: proofread 3.105-3.119 and the updated paragraphs against the round-7 sources.
+- 18:21 (date -u) Proofreading of 3.105-3.119 against round7_results.json (claims + verify entries), verify-*/VERDICTS.md:
+  every statement, proof step and constant re-checked (seven3: CD, CDRATIO, ZB, COV, REMAIN(4), KORTH, PRIV, H0, PRANGE,
+  MT; rank56: BLOCK, NT, TAIL3LE, STR, RED, LOSS, DUAL, SMALL, NUM, R3-NUM; d19b: KF19, DEG1-LINE, DEG1-KF, DEG1-COL,
+  DEG1-NB; eight3: SIGN, MIN, SPERNER, ISO, DEG, IRR (new part), NU, FK, MATCH, YZRANK, NM, FROZEN, RMAP).
+  Recomputed in python: 0.540187 / 0.470284 (3.108(e)); 0.572822 (H0); 0.0028457952, 0.0014863936, 1/360 -> 0.0477268,
+  1/680 -> 0.0480697, 0.138627, 0.184836 (3.113); the four closed forms of 3.116(f) and f(0.0978) = -0.000995;
+  (1 + sqrt 0.98)/2 = 0.9949747. Cross-references checked: Lemma 3.98(a)-(c), Theorem 3.99(c), Prop 3.96(e)-(g),
+  Prop 3.83(a),(b),(e),(f), Prop 3.100(a),(d), Prop 3.75(a),(b),(g), Prop 3.86(a),(c),(d),(e), Prop 3.101(a),(e),(g),
+  Theorem 3.76(b)(3) (tau_Y = <y2|z1>, tau_Z = <z2|y1>), Corollary 3.2 of [03] (no rigid event in the 11-event contexts
+  of (10,11,11)). No error in the mathematics of the statements and proofs. Fixes to make (transcription/notation):
+  (F1) remark after 3.117: Xi_S = sum x~x~^* clashes with Xi of Prop 3.100(b) -> rename to script G_S; reflow the
+       169-character line there.
+  (F2) remark after 3.113: "With the threshold 0.54 of Lemma 3.98(a) instead of Lemma 3.111 ..." is imprecise (Lemma
+       3.98(a) needs a projector with equality in the constraint, the triple of 3.112(f) has -1/8 - 3eps/8): the
+       referee's fallback is Lemma 3.111 at 0.54, proved by the round-6 run of ref_bb_iv.cpp at 0.54 (soundness argument
+       of the proof of Lemma 3.111). Rephrase.
+  (F3) numerical remark after 3.113: the referee reproduced 0.5224 (eps = 0.01) and 0.5109 (eps = 0.05) for n_t = 6 and
+       0.5091 at eps = 0.15 for n_t = 5 (not 0.4946); say so.
+  (F4) Open questions: "0.0015 < eps < 0.185 for n_t = 5" rounds the proved lower end 0.0014863 inward; use the exact
+       window of Theorem 3.113 (0.0028457 < eps < 0.18484, 0.0014863 < eps < 0.18484).
+  (F5) RESULTS §3.10 bullet 3.116: "c_a/c_b > 0.2354" rounds (86 - 8 sqrt 70)/81 = 0.2353975 inward -> 0.2353.
+  (F6) RESULTS bullets: 3.108 ("where gamma < 8/9 is" reads as a claim -> "if ... is below 8/9"); 3.112 (the Idea cites
+       Lemma 3.106, which the proof does not use -> triangle inequality and pinching, Lemma 3.106 for the refinement);
+       3.113 (add the scope (10,10,x), r = 2); 3.117 (clarify, reflow the 162-character line).
+  (F7) computation-file list: check_dd.py belongs to SEV3-DD, which is not in the file (trivial) -> drop it.
+  (F8) Section 7 intro bullet for 3.108-3.110: the covering bound does not "force a pair with theta < 0.54" (Lemma
+       3.98(a) does) -> rephrase.
+- 18:24 (date -u) Edits in exclusions/13-pair-reduction.md:
+  (F1) remark after Proposition 3.117: Xi_S -> 𝒢_S ("for S ⊆ X" added); renaming logged here (Xi is the matrix
+       Y_XY - Y_XZY_ZY of Proposition 3.100(b)); the 169-character line split; Checks paragraph of 3.117 reflowed, and the
+       referee's ref_synth8.py precision "to 2·10⁻¹⁵" attached to the items the referee reports with that precision
+       (factorizations, SS^*, S^*S, spectra, Gram forms), "(R), (C) and the frames" listed without a number (the
+       referee's VERDICTS.md lists them without one).
+  (F2) remark after Theorem 3.113: replaced "With the threshold 0.54 of Lemma 3.98(a) instead of Lemma 3.111, the same
+       proof works with 13/300 in place of 29/600" by: Lemma 3.111 at 0.54 is certified by the round-6 run of
+       ref_bb_iv.cpp at theta = 0.54 (the proof of Lemma 3.111 applies to it unchanged); with it the proof works with
+       13/300, i.e. eps <= 0.002307 (n_t = 6), 0.001200 (n_t = 5) (recomputed: 0.0023077, 0.0012004; 7/12 - 13/300 =
+       0.54). Source: verify-rank56/VERDICTS.md lines 92-93.
+  (F3) numerical remark after Theorem 3.113: "(the referee's ref_hunt_tilt.py reproduces these values)" -> it reproduces
+       0.5224, 0.5109 and, for n_t = 5, 0.5091 at eps = 0.15 (VERDICTS.md line 116; the agent's 0.4946 for n_t = 6 at
+       eps = 0.15 is in opt_eps_m1.log and opt_eps_k34_m1.log, not re-run by the referee); added "e.g. 0.5091 at
+       eps = 0.15" for n_t = 5 (opt_eps_m2.log, opt_eps_k34_m2.log).
+  (F4) Open questions: window "0.0028 < eps < 0.185 / 0.0015 < eps < 0.185" -> "0.0028457 < eps < 0.18484 /
+       0.0014863 < eps < 0.18484" (the old lower end 0.0015 was above the proved 0.0014863); lines reflowed.
+  (F7) computation-file list: check_dd.py dropped (SEV3-DD is not written up: it is correct but trivial, the sum of the
+       two D-edge relations <g_a|Theta_XY|g_b> = -(3/4)s_as_b used in the proof of 3.105(a); the previous run left it
+       out without a log entry, recorded here).
+  (F8) Section 7 intro bullet for 3.108-3.110 rephrased: the pair with theta_XY < 0.54 comes from Lemma 3.98(a), the
+       covering bound gives the event with five covering partners in it.
+  (F1, continued) The ref_synth8.py precisions now follow verify-eight3/VERDICTS.md lines 41-46 (factorizations
+       8.9e-16, SS^* and S^*S 2.1e-15, spectra 4.3e-15, Gram forms 2e-15; (R), (C), frames without a number); the json
+       verify entry had "<= 2e-15" for all of them. ref_genuine8.py "to 1.1·10⁻¹⁴" kept (json verify entry).

@@ -321,3 +321,114 @@ H8 is NOT excluded. New exact results (all PROVED, all with complete proofs abov
       c_h c_{y*}(3 + K)^2 = 9c_h/(4(1-u*)); so (nu - 1/4)v >= c_h 3(2 + u*)/(4(1 - u*)); (iii) hence nu_{X^c} <
       0.393 (nu_Y + nu_Z <= 1, 3.101(g)). (P2) is NOT closed.
   So for theta*_X <= 0.1459 the whole of k = 2 is reduced to (P2) (for that X), which needs nu_X > 0.607.
+- 18:22 entry 20 (PROVED; checks). Three results.
+  (A) COL-CS (any H8, X in {Y,Z}, x in X, any k): with R_x = sum_{a in N_A(x)} s_a lam_a and rho_x = 9u_x/(1-u_x):
+      R_x conj(f_x) = (3 - n_x + U_x)/3 (real), hence (3 - n_x + U_x)^2 <= rho_x (n_x - U_x) U_x; for n_x = 3:
+      U_x <= 27 u_x/(1 + 8 u_x).  Proof: 3.101(a) sum_{N_A(x)} c_a(3 + r_a conj f_x) = 1 with sum_{N_A(x)} c_a =
+      (n_x - U_x)/9 (c_a = (1-u_a)/9); Cauchy-Schwarz |R_x|^2 <= (sum c_a)(sum |lam_a|^2) = (n_x - U_x)U_x/9
+      (|lam_a|^2 = u_a), and |f_x|^2 <= rho_x (3.101(a)).  CHECK check_cs.py seed 5 (40 genuine eight-plane pairs,
+      604 events): identity to 5.0e-15, inequality max excess 1.4e-12 (equality cases), n = 3 bound slack >= 2.08.
+  (B) K2-P2: configuration (P2) of entry 19 is IMPOSSIBLE (so (P) is impossible).  Let U' = u_{h''}, u* = u_{y*}.
+      (alpha) h'' is not adjacent to y*, so U_{y*} <= 1 - U'; COLB at y* (n = 4): U' <= 1 - U_{y*} <= 9 theta* u*/(1-u*).
+      (beta) entry 19(a) at y'': |r_{h''}||f_{y''}| = K(u_{y''}) and |f_{y''}|^2 <= rho_{y''} give rho_{h''} >= g(u_{y''}),
+      g(u) = (1+2u)^2/(4u(1-u)), decreasing on (0,1/4] (g'/g = 4/(1+2u) - (1-2u)/(u(1-u)) <= 0 iff u <= 1/4);
+      u_{y''} < 1/4 - u* (X_0 has four events, u-sum 1/4, all u > 0). So u_{y''} >= u_low(rho(U')), where rho(U) =
+      9U/(1-U) and u_low(rho) = [(rho - 1) - sqrt(rho^2 - 3 rho)]/(2(1 + rho)) is the root of g = rho in (0,1/4].
+      (gamma) U' in (1/4, 1/2): heavy, and the two twins carry > 1/2.
+      Hence U' < Psi(U') := 9 theta* phi(1/4 - u_low(rho(U'))), phi(u) = u/(1-u); Psi is increasing in U' and in theta*.
+      For theta* = 0.1459, cert_p2.py (exact rationals, 64 subintervals [U_k, U_{k+1}] of [1/4, 1/2], rigorous lower
+      bounds for u_low by bisection on the decreasing g) verifies Psi(U_{k+1}) <= U_k on every subinterval (min gap
+      0.0637; Psi(1/2) < 0.3649). By hand: U' < Psi(1/2) < 0.3649, then U' < Psi(0.3649) < 0.296, then
+      U' < Psi(0.296) < 0.213 < 1/4: contradiction (values 0.36482, 0.29516, 0.21208 recomputed in floating point).
+  (C) THEOREM K2-CLOSE. H8 with exactly two rigid events in A (k = 2) and theta*_X <= 0.1459 for X = Y or X = Z
+      (in particular if chi_X <= 0.29 for X = Y or Z) is impossible.
+      Proof: entries 12-17 reduce k = 2 with theta*_X <= 0.1459 to (P) and (Q) (re-checked 18:20: K2-SUB, K2-SUB+,
+      entry 14, K2-RESID (b)-(c), entry 17 (d)-(e)); (Q) is excluded by K2-X0COL (entry 18), (P1) by entry 19(c),
+      (P2) by (B).  [chi_X <= 0.29 => theta_X = chi(t/2 + chi)/(1 + 2 t chi) (t = sqrt(nu)) is increasing in t, so
+      theta_X <= 0.29 * 0.79/1.58 = 0.145.]  Note also: K2-X0COL makes entry 13 (i) and K2-RESID (a) one-liners.
+
+## FINAL REPORT, version 2 (written 18:25 UTC after the resumed session; supersedes the outcome/table of version 1)
+
+### Outcome
+H8 is NOT excluded, but the case k = 2 is now closed whenever one of the two 11-event contexts has small theta*:
+* THEOREM K2-CLOSE (entry 20 (C)): H8 with exactly two rigid events in A and theta*_X <= 0.1459 for X = Y or X = Z
+  (in particular chi_X <= 0.29 for X = Y or Z) is impossible.
+New in the resumed session (all PROVED): K2-X0COL (entry 18; any chi: an x0-neighbour of X_0-degree 1 contributes
+< 1/6 to the x0 column sum 1/3), K2-P (entry 19: heavy events at a common X_0-neighbour are twins; (P1) excluded;
+(P2) needs nu_X > 0.607), COL-CS (entry 20 (A); any H8: R_x conj f_x = (3 - n_x + U_x)/3 and (3 - n + U)^2 <=
+rho_x (n - U) U), K2-P2 (entry 20 (B); computer-assisted certificate cert_p2.py in exact rationals, plus a 3-step
+hand iteration). Earlier results of version 1 (entries 1-17) stand; entry 13 (i) and K2-RESID (a) now follow in one
+line from K2-X0COL.
+
+### Remaining sub-cases (exactly)
+| sub-case | status |
+|---|---|
+| k = 2, theta*_X <= 0.1459 for X = Y or Z (e.g. chi_X <= 0.29) | EXCLUDED (K2-CLOSE) |
+| k = 2, theta*_X < 158/399 for some X, at most one event of A_0 with u_a > 25/133 | EXCLUDED (K2-SUB) |
+| k = 2, 0.1459 < theta*_X < 1/3 for the better X, >= 2 events of A_0 with u_a > 25/133 | OPEN; known: d_a >= 1, 2 <= p_1 <= 4, n_x in {3,4} on X_0, |N_0| <= 2 and N_0 contains an event of X_0-degree >= 2 (K2-X0COL), m_4 <= 2 and H <= p_1 - 2 + 3 theta* (theta* <= 1/4), p_1 = 2 needs theta* > 0.146 |
+| k = 2, theta*_Y, theta*_Z >= 1/3 | OPEN; K2-CLASSES, K2-DEG, K2-DREQ, K2-X0COL, COL-CS, H8-DEG2, YZ-CALC apply |
+| k = 1 | OPEN (H8-PHI0, H8-DEG2, COLB, COL-CS, YZ-CALC, TAIL-COVER) |
+| k = 0 | OPEN (same) |
+| d = 20, 21, 22 | no d-specific argument; all statements are uniform in d |
+
+### Checks (added)
+* check_x0col.py: scalar steps of K2-X0COL (2e5 samples; max c(3+W) = 0.16650 < 1/6; max of 3(V-3)/(27+V^2) is 1/6 at V = 9;
+  no monotonicity violation of k(u)).
+* check_cs.py seed 5 (40 genuine eight-plane pairs, 604 events): COL-CS identity 5.0e-15, inequality (equality cases
+  1.4e-12), (T2R) 2.1e-15, (DEG2) 1.6e-14. Log: check_cs.log.
+* cert_p2.py: exact rational certificate for K2-P2 at theta* = 0.1459 (min gap 0.0637).
+* Not testable on realizations: everything that uses k = 2 together with |Y| = |Z| = 11 (no such realization exists);
+  these statements are derived from identities that are checked (3.101(a), (T2), (T2R), COLB ingredients, COL-CS).
+
+### Next ideas (updated)
+1. Extend K2-CLOSE to 0.1459 < theta* < 1/3: the residual configurations are p_1 in {2,3,4} with heavy single-neighbour
+   events; the twin lemma (entry 19 (a)), K2-X0COL, COL-CS at the n = 3 events and the COLB/g-iteration of K2-P2 are the
+   tools; the bottleneck is p_1 = 2 with one d = 1 event in N_0 and one heavy off x0 (needs theta* > 0.146).
+2. Large theta* in k = 2: replace COLB by COL-CS (no chi needed) at the X_0 events: (3 - n + U)^2 <= rho (n - U) U.
+3. k <= 1: K2-X0COL and K2-P2 used the integrality of X_0 (masses between 1/12 and 1/9); for k = 1 the analogous class
+   structure is N_X(a1) (four events, mass 1/3, u-sum 1) and its complement (seven events, mass 2/3, u-sum 1).
+- 18:24 entry 21 (PROVED; extension of K2-CLOSE to theta*_X < 1/6 up to one configuration).
+  THEOREM K2-CLOSE+. Let H8 have k = 2 and theta*_X < 1/6 for X = Y or X = Z. Then (for that X) A_0 has exactly two
+  events of X_0-degree 1, namely a' in N_0 (u_{a'} in (25/133, 1/4)) and a heavy h off x0 (u_h > 1/4); N_0 = {a', a0}
+  with d_{a0} = 2; u_{a'} + u_h <= 3 theta*_X; u_{a'} + u_{a0} >= 1 - 3 theta*_X; exactly two X_0-events have n_x = 4;
+  the six events of A_0 other than a', h have X_0-degree 2.  In particular theta*_X > 0.14599 (configuration (R)).
+  Proof (theta* < 1/6 < 1/4 < 1/3, so K2-SUB+, entry 14 apply): p_1 in {2,3,4}.
+  p_1 = 4: by K2-X0COL at most one d = 1 event lies in N_0 (|N_0| <= 2 contains an event of degree >= 2), so >= 3 heavy
+  events off x0 (> 3/4); if |N_0| = 2, COLB at x0 gives U_{x0} >= 1 - 3 theta* > 1/2 on N_0, disjoint from them: sum > 1;
+  if |N_0| = 1 all four are off x0: sum > 1.
+  p_1 = 3: |N_0| = 2 gives (as above) >= 2 heavy events off x0 plus U_{x0} > 1/2: sum > 1. |N_0| = 1: N_0 = {a0} with
+  d_{a0} >= 2 (K2-X0COL), three heavy events off x0, H > 3/4 > 3 theta*, so m_4 = 1 (entry 14: H(m_4 - 1) <= 3 theta*,
+  m_4 >= 4 - p_1) and the other five events have degree 2: configuration (P). Entry 19 (b) needs only 1 - 3 theta* > 1/2
+  (theta* < 1/6); (P1) is excluded as before (no theta* used); (P2) by K2-P2, whose certificate holds for theta* = 1/6
+  (cert_p2b.py 1/6 256: OK, min gap 0.0265; Psi is increasing in theta*, so all theta* <= 1/6 are covered; it fails at
+  theta* = 3/16).
+  p_1 = 2: entry 14 gives m_4 = 2, the six other events of degree 2, H <= 3 theta* < 1/2. Both d = 1 events off x0 would
+  give H > 1/2; both in N_0 is excluded by K2-X0COL; so one (a') in N_0, one (h) off x0, H > 1/4 + 25/133 = 0.43797 so
+  theta* > 0.14599; N_0 = {a', a0} with d_{a0} = 2 and COLB at x0 gives u_{a'} + u_{a0} >= 1 - 3 theta*.
+- 18:27 entry 22 (PROVED). Configuration (R) of entry 21 is IMPOSSIBLE; hence
+  THEOREM K2-CLOSE+ : H8 with k = 2 and theta*_X < 1/6 for X = Y or X = Z is impossible; in particular k = 2 is
+  impossible whenever chi_Y < 1/3 or chi_Z < 1/3 (theta_X is increasing in t = sqrt(nu) for chi < 1/2, since
+  d/dt ∝ chi(1/2 - 2chi^2) > 0, so theta_X <= theta_X|_{t=1} = chi_X/2 < 1/6).
+  Proof of (R) impossible. In (R), u_{a'} < 1/4 (u_{a'} + u_h <= 3 theta* < 1/2, u_h > 1/4), so rho_{a'} < 3. By the proof
+  of K2-X0COL (ii), W' := Re(r_{a'} conj f_{x0}) > -2 would give rho_{a'} > (6 + W')^2/3 > 16/3: so W' <= -2, hence
+  |r_{a'}||f_{x0}| >= 2 and |f_{x0}|^2 >= 4/rho_{a'} > 4/3. COLB at x0 in its first form (c(n - 3 - U) + (1 - U)|phi|^2
+  = chi conj(phi) b <= theta* u, with c = 1/12, u = 1/4, n = 4, 12|phi_{x0}|^2 = |f_{x0}|^2):
+  (1 - U_{x0})(1 + |f_{x0}|^2) <= 3 theta* < 1/2, so 1 - U_{x0} < 3/14, U_{x0} = u_{a'} + u_{a0} > 11/14. With u_h > 1/4
+  (h not in N_0): sum_{A_0} u > 11/14 + 1/4 > 1, contradiction.
+- 18:25 (clock: entry 22 was written at 18:24, not 18:27.) Hand chain for K2-P2 at theta* = 1/6 (Psi increasing in
+  theta*, so it covers all theta* <= 1/6): U' < Psi(1/2) = 0.41675 -> < 0.37661 -> < 0.34769 -> < 0.32001 -> < 0.28485 ->
+  < 0.21666 < 1/4 (each step evaluated at the previous bound rounded up by 0.05%); exact-rational certificate
+  cert_p2b.py 1/6 256 (min gap 0.0265).
+
+## FINAL REPORT, version 3 (18:25 UTC; supersedes versions 1-2 where they differ)
+MAIN RESULT: THEOREM K2-CLOSE+ (entries 18-22; COMPUTER-ASSISTED only through the explicit monotone chain/certificate of
+K2-P2): H8 with exactly two rigid events in A (k = 2) is impossible as soon as theta*_X < 1/6 for X = Y or X = Z, in
+particular as soon as chi_Y < 1/3 or chi_Z < 1/3.
+| sub-case | status |
+|---|---|
+| k = 2, theta*_X < 1/6 for X = Y or Z (e.g. chi_X < 1/3) | EXCLUDED (K2-CLOSE+) |
+| k = 2, theta*_X < 158/399 for some X, at most one event of A_0 with u_a > 25/133 | EXCLUDED (K2-SUB) |
+| k = 2, 1/6 <= theta*_X < 1/3 for the better X, >= 2 events of A_0 with u_a > 25/133 | OPEN (d_a >= 1, 2 <= p_1 <= 4, n on X_0 in {3,4}, |N_0| <= 2 with a degree->=2 event, m_4 <= 2 if theta* <= 1/4) |
+| k = 2, theta*_Y, theta*_Z >= 1/3 (both chi > 1/2 roughly) | OPEN (K2-CLASSES, K2-DEG, K2-DREQ, K2-X0COL, COL-CS) |
+| k = 1, k = 0 | OPEN (H8-PHI0, H8-DEG2, COLB, COL-CS, YZ-CALC, TAIL-COVER) |
+Files: NOTES.md, check_yz.py/.log, check_colb.py/.log, check_x0col.py, check_cs.py/.log, cert_p2.py, cert_p2b.py.
