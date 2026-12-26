@@ -696,6 +696,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   Five disjoint far pairs require |B|, |C| ≥ 20. The proof uses the E-budget on the events with
   common neighbours. Equality for a perfect matching forces a fractional triangle decomposition
   of the complete graph minus that matching on each side.
+* **[Proposition 3.93b (weighted common-neighbour test)](exclusions/22-ten-row-bound.md).** Project ten
+  linear combinations of the event vectors onto their respective neighbourhoods. Minimizing over the
+  unknown overlaps gives a rational test on the three incidence matrices. One fixed formula rejects
+  476 archived labelled supports, including the final overnight leader. Universal coverage is open.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
