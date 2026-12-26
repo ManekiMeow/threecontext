@@ -35,6 +35,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [27-thirty-one-edges](27-thirty-one-edges.md) | Five residual graphs and duals on zero rectangles | Proposition 3.22f | RESULTS.md §3.3 |
 | [28-six-neighbours](28-six-neighbours.md) | Four available partners, probability bounds and distinct witnesses | Theorem 3.93g | RESULTS.md §3.10 |
 | [29-five-neighbours](29-five-neighbours.md) | Five rows of degree at least three must reach six columns | Theorem 3.93h | RESULTS.md §3.10 |
+| [30-six-four](30-six-four.md) | Local (6,4) obstruction and minimum side degree at most two | Theorems 3.93i–j | RESULTS.md §3.10 |
 
 ## Old section numbers
 
