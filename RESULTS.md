@@ -997,6 +997,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   This holds in every triangle-free extension preserving that singleton. Eleven
   integer certificates exclude five by projecting the same groups of rows
   through both other contexts and testing all partners of a row simultaneously.
+* **[Proposition 3.116g (opposite a singleton)](exclusions/52-leaf-four.md).**
+  In any maximal triangle-free extension in (10,10,10), if x in C sees
+  only b in B, then **x sees at least five in A** and b sees at most five
+  in A. The proof retains the second row seeing b in the excluded case.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
