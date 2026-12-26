@@ -540,6 +540,8 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   products of three distinct context projections plus the squared norm sum L of the three differences
   compressed to the remaining context satisfies **C+L < 1+Q/2 ≤ 89/8**. Their joint lower bounds use
   both common-neighbour counts of each pair. The fifth trace adds a consistency condition.
+* **[Theorem 3.48j](exclusions/104-angle-overlap.md).** The angle bound tightens away from Q=20.
+  In all dimensions **8D ≤ 4Q−69 and 32D ≤ 64−Q**. In dimension 19 also **8D ≤ 44Q−869**.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
