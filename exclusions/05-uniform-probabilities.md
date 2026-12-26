@@ -135,6 +135,9 @@ Thus x has a neighbour in T. Triangle-freeness forbids neighbours of T in S, pro
 Exchange A and B, using their equal vector sums, for the second. The outside overlap sums are respectively
 (1/2,1/3), (1/3,1/2), and (2/3,2/3) for the three listed types. ∎
 
+The [reflection argument](14-pair-reflection.md) now proves Theorem 3.27 and Corollary 3.28 without
+the uniformity assumption. The original proof under that assumption follows.
+
 **Theorem 3.27 (no cubic pair with uniform probabilities, 13 Nov).** In a thirty-event three-context GHZ
 realization with every event probability 1/10, the actual nonorthogonality support between any two contexts
 cannot be a 3-regular bipartite graph. This holds in **every dimension**, with arbitrary complex overlap
