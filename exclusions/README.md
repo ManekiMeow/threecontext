@@ -101,6 +101,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [93-sole-leaf](93-sole-leaf.md) | Singleton as the only low event | Theorem 3.116ah | RESULTS.md §3.10 |
 | [94-dimension-spectral](94-dimension-spectral.md) | Spectral majorization, frame energy and independent sets | Theorem 3.48a, Corollary 3.48b, Proposition 3.48c | RESULTS.md §3.8 |
 | [95-cubic-analytic](95-cubic-analytic.md) | Analytic exclusion of all cubic pairs | Theorem 3.27 | RESULTS.md §3.4 |
+| [96-subcubic-independent](96-subcubic-independent.md) | Independent proof for noncubic pairs of maximum degree three | Theorem 3.22e | RESULTS.md §3.3 |
 
 ## Old section numbers
 
