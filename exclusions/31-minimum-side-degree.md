@@ -157,3 +157,96 @@ create identical lists. The (10,10,10) degree restrictions, 1/132
 probability floor and length-three path hypothesis are omitted here.
 These checks validate the shared identities on two witnesses. They
 do not establish the correctness of all size-specific exclusions.
+
+## A smaller proof using reflection
+
+This third proof of Theorem 3.93j uses neither the 1/132 lower
+bound nor a split by reverse degree. It works over either field.
+The only combinatorial input to the calculation is established below.
+
+### Elementary reductions
+
+Write S_i for the sum of f_v over all neighbours of i in the other
+two contexts. These neighbours are mutually orthogonal. Since the
+vectors in each context sum to ψ and non-neighbours in other contexts
+are orthogonal to i, we have
+
+    ‖S_i‖² = ⟨ψ,S_i⟩,       ⟨f_i,S_i⟩ = 2p_i,
+    R_i = 2S_i − ψ − 3f_i,  ‖R_i‖² = 1 − 9p_i.
+
+Thus p_i ≤ 1/9. If one context A has only nine positive events,
+each satisfies 3f_i = 2S_i − ψ. For v outside A adjacent to i
+this gives ⟨f_i,f_v⟩ = p_v/3. Summing over i shows that each
+positive v sees exactly three of the nine positive events. For
+distinct i,j of the nine, 2⟨S_i, f_j⟩ = p_j gives
+
+    ∑_{v seeing both i,j} p_v = 1/6.
+
+Each pair therefore requires at least two positive witnesses.
+There must be at least 72 pair incidences, whereas twenty outside
+events supply at most 60. Thus all thirty events have positive
+probability. The argument permits edges with zero inner product.
+
+In particular any two events in a context are joined by a three-step
+path through the other contexts. Otherwise replacing both vectors
+by their sum and taking the union of their lists would preserve
+triangle freedom, violating the nine-event count. Hence the lists
+are distinct on each side. Also p_i ≤ ‖ψ − S_i‖² = 1 − ‖S_i‖²
+by Cauchy–Schwarz. The non-neighbours of i in the other two
+contexts have total probability at least 1+p_i, requiring ten
+or more events. This proves the total-degree bound ten. For any
+same-context partner j sharing no neighbour with i, Bessel applied
+to R_i gives p_j ≤ 1−9p_i, since ⟨R_i,f_j⟩ = −p_j.
+
+Suppose all side degrees are at least three. Pass to any maximal
+triangle-free tripartite extension, preserving this assumption.
+The argument in §1 now gives maximum side degree six and the same
+available-subset bound. In addition every missing cross edge has a
+common neighbour. For i,j in A the existence of a private B-neighbour
+of i is equivalent to the existence of a private C-neighbour of j.
+Indeed the missing edge between j and that B-neighbour must have
+a common C-neighbour, which cannot see i. The converse follows by
+interchange. Use both directions with i,j reversed as well.
+
+### The extra Gram matrices
+
+Use [the exchange equations](23-degree-moments.md) and
+[the projected equations](25-projected-pairs.md), replacing all
+lower mass bounds by zero. In the through-cell equations sum over
+all reverse degrees before equating the two sides. In each grouped
+Gram matrix of the second proof combine the partners by their two
+common counts and adjacency. All these operations preserve necessity.
+
+For each ordered degree of i in A take the five leading vectors
+
+    f_i, S_B(i), S_C(i), Π_B f_i, Π_C f_i.
+
+Reflect **all five** through the span of C by 2Π_C − I.
+Append the unreflected sums of the A-partners f_j grouped by the two
+common counts with i. Append f_i itself separately. The leading
+Gram matrix is unchanged by the common reflection. For each
+leading vector v, its entry against a partner uses
+
+    [v, 2Π_C f_j − f_j] = 2[v, Π_C f_j] − [v, f_j].
+
+Both terms are known from the original profile. For the final f_i,
+use the fifth and first columns of the leading matrix. Thus there
+are thirteen additional PSD conditions with **no new variables**.
+All entries are multiplied by the degree indicator before averaging.
+
+### Integer verification
+
+Run the [checker](../search/degree30/verify_reflected_minimum.py)
+on the [stored certificate](../search/degree30/reflected_minimum.json.gz).
+
+    python -S search/degree30/verify_reflected_minimum.py
+
+There are 14,727 variables and 791 PSD blocks. With the same
+profile-weighted error bounds as above this gives
+
+    0 ≤ 9 × weighted sum
+      ≤ −89996794150541092072503902208 + 5118747518770233343812193590
+      = −84878046631770858728691708618 < 0.
+
+This proves the same minimum-degree conclusion with no dependence
+on the small-probability theorem or the singleton exclusions. ∎
