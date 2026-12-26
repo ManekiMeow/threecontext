@@ -72,6 +72,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [64-two-across](64-two-across.md) | A singleton with two neighbours across | Theorem 3.116m | RESULTS.md §3.10 |
 | [65-seven-partition](65-seven-partition.md) | The two opposite columns partition seven rows | Theorem 3.116n | RESULTS.md §3.10 |
 | [66-leaf-path](66-leaf-path.md) | The other neighbour when a singleton sees exactly five opposite events | Proposition 3.116o | RESULTS.md §3.10 |
+| [67-no-eight](67-no-eight.md) | All side degrees are at most seven | Theorem 3.116p | RESULTS.md §3.10 |
 
 ## Old section numbers
 

@@ -1059,6 +1059,12 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In a maximal triangle-free extension, let x in C see five in A and just b
   in B. If b sees only x,u in C, the degrees of u into A and B are
   **(3,4) or (3,5)**.
+* **[Theorem 3.116p (maximum side degree seven)](exclusions/67-no-eight.md).**
+  In any (10,10,10) realization **all side degrees are at most seven**,
+  even after any triangle-free extension. A singleton points to a column
+  with at least three actual contacts in the third context. Its own opposite
+  degree in a maximal extension is five, six or seven. The final exclusion
+  of the partition in 3.116n uses nine integer certificates.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
