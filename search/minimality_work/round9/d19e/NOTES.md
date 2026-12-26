@@ -140,5 +140,35 @@ consts_c0.py (exact rationals, log consts_c0.log): K(c_a) = 2/min(phi(mu_2), phi
 Further first-order covering attempt (n = 4, c_a <= 1/200, C-side): N_C(b)-events only cover pairs inside
 A_6 = A - N_A(b); the 21 pairs meeting M need >= 7 events of N_C(a) u C_0 of type (k = 3, >= 2 neighbours in M)
 or light k >= 4 events; mass-weighted sum_z c_z |N_A(z) cap M| ~ 1 (f_C(x) ~ 1/3 on A - a) is compatible
-(heavy events in N_C(b)). DEAD END at first order, like the B-side. Session ended 07:24 UTC (working time used
-~15 + ~47 min); results are those of the FINAL REPORT above.
+(heavy events in N_C(b)). DEAD END at first order, like the B-side. (07:21) Continued after this addendum: entry 5 adds D19E-XB; see FINAL REPORT (updated) at the end.
+
+## entry 5 (07:24): companion budget without beta-corrections, D19E-XB (PROVED)
+For any a in X (|X| = 10), any other context Y, M_y = N_X(y) - a, m_y = m(M_y):
+  <psi_{M_y}|E g_y> = (1/2) s_y (1 - 3m_y) - (1/2) s_a <g_a|g_y>        (same computation as D19E-HSID, no P_U')
+  sum_{y in Y} |<psi_{M_y}|Eg_y>|^2 / m_y <= sum_{x in X-a} ||Pi_{N_Y(x)} E g_x||^2 <= (1/4) sum_{x in X-a} u_x = (9/4) c_a
+(Cauchy-Schwarz: <psi_M|Eg_y> = sum_{x in M} s_x <Eg_x|g_y>, sum_{x in M} c_x = m; each pair (x,y), x ~ y, counted once).
+Degree one: the correction vanishes for EVERY y in B - b and every z in C - N_C(a) (<g_a|g_y> = 0), so
+  sum_{y in B-b} c_y (1-3m_y)^2/(4m_y) + (c_b(1-3m) - c_a)^2/(4 c_b m) <= (9/4) c_a,
+  m({y in B - b : k_y != 3}) <= K'(c_a) c_a, K' = (9/4)/min(1/8, (1/3-3c_a)^2/(16/9-4c_a)):
+  K'(1/25) = 80.0, K'(1/200) = 39.0, K'(1/326) = 37.8, K'(0) = 36 (consts_xb.log); same for C - N_C(a).
+(This is the summed form of the round-8 per-event "4-events have c_y <~ 36 c_a" estimate; HSB is sharper on B_0, C_0.)
+check_xb.py (log): identity on 19850 instances, err 2.1e-15; both inequalities hold (slacks >= -1.4e-15), equality
+is attained in some realization cases (max ratio 1.0000), so the inequality chain is sharp as stated.
+
+## FINAL REPORT (updated 07:24 UTC; supersedes the list above)
+Dimension 19 NOT excluded; cross degree one NOT excluded completely.
+PROVED: D19E-MRANGE, D19E-B2, D19E-NB7 (n = |N_A(b)| <= 6, n != 1), D19E-NBTHR (n=2: q >= 0.24231; n=5: q >= 0.06483;
+n=6: q >= 0.28642), D19E-HSID + D19E-HSB (budget 2c_a/(1-c_a) shared by all y in Y, any small event a),
+D19E-C0 (degree one: mass of non-3-events in C_0 = C - N_C(a) - N_C(b), and in B_0, < 28.01 c_a; 18.7 c_a if
+c_a <= 1/200), D19E-XB (correction-free companion budget (9/4)c_a: mass of non-3-events in all of B - b and of
+C - N_C(a) <= K'(c_a) c_a, K' = 80.0 at 1/25, 39.0 at 1/200, 36 as c_a -> 0).
+NUMERICAL: D19E-SCAN (n=5: q >= 0.0718; n=6: q >= 0.336, c_a <= 0.0263, c_b <= 0.0674; n=2: c_b <= 0.0776;
+n=4: c_a <= 0.037).
+Remaining degree-one table (c_a in (1/326, 1/25], q = c_a/c_b in (9/326, 1 - 3c_b]):
+  n=1 excl. | n=2 q >= 0.2423 | n=3 q > 0.05822 (3.116(f)) | n=4 OPEN, no column constraint, contains all q <= 0.045 |
+  n=5 q >= 0.0648 | n=6 q >= 0.2864 | n >= 7 excluded.
+Why n = 4, small q, survives every first-order count: the limit c_a -> 0 is a degenerate configuration (A - a exact,
+every heavy B/C event with exactly 3 neighbours in A - a, the >= 6 extra covering pairs of D19C-DEG1COVER carried by
+light 4-events); budgets allow light mass ~18-39 c_a, Theorem 3.94 only forces c > 1/326: a factor ~20 short.
+Files: NOTES.md, scan_nb.py, scan_nb2.py, check_nb.py, check_hs.py, check_c0.py, check_c0g.py, check_xb.py,
+consts_nb.py, consts_c0.py (+ .log files, consts_xb.log). Session end 07:24 UTC.

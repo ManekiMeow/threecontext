@@ -102,3 +102,127 @@ Every step was re-derived.
 - The event-level identity cannot be tested: there is no exact-trine realization. Its inputs (3.91(a), 3.110(a))
   are proved statements.
 
+## General-realization ingredients on the 21 test realizations (ref_realizations.py, log ref_realizations.log; 07:22)
+No test realization contains an exact-trine pair, so the exact-trine forms cannot be tested there. I tested the
+general forms instead, over 1598 (event, ordered pair) instances: H33, the blow-ups, the certified examples, the
+complex and degenerate ones, and the splits from rlz.py.
+- (G1) The general row identity with a Theta term holds to 4.6e-14:
+  p_y(n_y - 3 - U_y) = 9eps_y - 9u_y/4 - 9<g_y|Theta_YX|g_y>.
+  S9-ROW is its Theta = 0 case.
+- (G2) 2Re tr(Pi_X Pi_Y E) = tr(Pi_X Pi_Y) - 3 holds to 1e-14.
+- (G3) tr(Pi_A Pi_B Pi_C) = 0 holds.
+- (G4) The general form of the counting identity of S9-SCORE(a) holds to 1.4e-13:
+  sum_y t_y = 9 - 4(|X| - 9) + sum p e - sum u e + W.
+- (G5) sum eps_Y = sum eps_X holds.
+- For information: the product bound 4|<g_x|Eg_y>|^2 <= u_x u_y FAILS on 20 of 5572 edges of general realizations.
+  So it really depends on the exact-trine form E = E' on S_B u S_C, and the attack used it only there.
+
+## S9-TYPES: CORRECT (07:23 UTC)
+- Every inequality re-derived from t = 9eps - 9u/4 with eps in [0, uU], p > 0 (positivity) and 0 <= U <= 1.
+- Exact symbolic re-derivation (ref_exact.py, sympy):
+  - gamma(n,u) = ((1-u)(n-3) + 9u/4)/(1+8u);
+  - the thresholds gamma = 1 at u = 4/31, 8/35, 20/47, 8/17 for n = 5, 6, 9, 10;
+  - n <= 2 gives 4/13, and n = 1 gives 8/17;
+  - gamma(3,u) = 9u/(4(1+8u)) and gamma(4,u) = g(u) = 5/32 + 27/(8(4+32u));
+  - g'' = 108/(8u+1)^3 > 0 and g' < 0;
+  - u_x >= 4u_y/(9 + 4u_y).
+
+## S9-DEG3: FIXABLE GAP (numerical remark only; the proved bound u > 1/5 is correct) (07:23 UTC)
+- The proof is correct:
+  - covering at c (3.110(b)) forces three degree-4 neighbours whose sets N(b) - {c} partition C - {c};
+  - sum U_b = 1 + 2u_c;
+  - Jensen applies, because g is convex and decreasing and the mean of u_b is <= 3u_c/(4(1-u_c));
+  - phi(u) = 3g(3u/(4(1-u))) - 1 - 2u = (32 - 115u - 160u^2)/(16(1+5u)) is strictly decreasing, and
+    phi(1/5) = 13/160 exactly.
+- Error: the parenthetical "(the exact threshold is about 0.2148)" is wrong in the third decimal. phi vanishes at
+  u0 = (sqrt(33705) - 115)/320 = 0.214341. The argument proves u_c >= u0, not u_c > 0.2148. The random test
+  (ref_deg3_rand.py) shows the bound is attained at u_c = u0 with three equal u_b.
+- Corrected statement: "... has u_x > 1/5; more precisely u_x >= (sqrt(33705) - 115)/320 = 0.21434."
+  Nothing downstream uses 0.2148.
+
+## S9-LIGHT: CORRECT (07:23 UTC)
+- 16/295 < 4/31 and 16/295 < 4/13, so n is 3 or 4.
+- eta(16/295) = 4/31 exactly (ref_exact.py), and eta is increasing. So a light degree-3 event has U < 4/31, its
+  neighbours have u < 4/31 and hence degree <= 4, and S9-DEG3 gives u > 1/5, a contradiction.
+- g(4/31) = 4/7 exactly. The stated bound g(u_x) > g(4/31) is correct; it is weaker than g(u_x) > g(16/295).
+
+## S9-SCORE: CORRECT (07:24 UTC)
+- (a) Re-derived:
+  - sum_c p_c(1 - U_c) = 9 - sum_c U_c + W;
+  - sum_c U_c = sum_b u_b n_b = 4 + sum_b u_b e_b;
+  - the two left sides agree because sum_b e_b = sum_c e_c;
+  - 5 - 27/16 = 53/16.
+- (b) Adding the two forms gives 10 + sum (1 - 2u)e + 2W = 18eps_tot - 9/2. Then 29/2 - 18/4 = 10 and
+  10 - 27/8 = 53/8 (exact).
+- (c) W = sum_b u_b U_b >= sum_b u_b gamma+(n_b, u_b), then split by degree. Checked term by term.
+- The general (any context sizes) form of the identity in (a) was verified numerically on the 21 realizations
+  (G4 above).
+
+## S9-B4: CORRECT (07:24 UTC)
+Suppose all B-degrees are <= 4. Then:
+- sum_b u_b e_b <= 0, so sum_c p_c(4 - n_c) >= 53/16 + W >= 53/16;
+- covering gives n_c >= 3, because 9 <= sum_{b in N(c)}(n_b - 1) <= 3n_c;
+- degree-3 C-events have u > 1/5 (S9-DEG3 applies, because all B-degrees are <= 4), so there are at most four of
+  them;
+- so sum p_c(4 - n_c) <= sum_{deg 3}(1 - u_c) < 16/5 < 53/16.
+The C side is symmetric, using the second form of (a); covering of B comes from 3.110(b). Every input is a verified
+statement or a claim above. There is no event-level test, because no exact-trine realization exists.
+
+## S9-34: CORRECT (07:24 UTC)
+- It is immediate from S9-B4.
+- The alternative direct proof was also checked:
+  - 3.91(g) applies with X = B, Y = C and e = 0 (3.110(b)), so k >= 6;
+  - n_b >= 3 by covering, so B also has degrees in {3,4} with k degree-4 events;
+  - sum_c t_c = k - 5 + M3_B + M3_C + W <= 27/16 forces k = 6;
+  - then 1 + M3_B + M3_C > 1 + 8/5 > 27/16.
+
+## S9-HUB: CORRECT (07:25 UTC)
+- Step 1: every b != b* has u_b <= delta_B <= 1/64 < 16/295, so it is light. Hence it has degree 4 and C-mass
+  outside N(b) at most kappa(1/64) = 3/32 < 1/10 <= u_{c*}. So c* lies in N(b) for every b != b*, n_{c*} >= 9 and
+  t_{c*} >= 5delta_C.
+- Step 2: (11/4)delta_C <= 9Q_B <= 9delta_B, so delta_C <= 9/176 < 16/295.
+- Step 3: every c != c* is light with U_c >= 749/992 > delta_B, so b* lies in N(c). The masses outside the
+  neighbourhoods are:
+  - sum_{c != c*}(1 - U_c) = 9 - (9u_{b*} + 3delta_B) = 6delta_B;
+  - symmetrically, sum_{b != b*}(1 - U_b) = 6delta_C. This uses N(c*) containing B - b*.
+  With p >= 1 - delta, this gives the two budgets as stated.
+- Adding the budgets: rhs - lhs = -2(dB + dC) + 12dBdC - (9/2)(dB^2 + dC^2), and
+  3dBdC - [12dBdC - (9/2)(dB^2 + dC^2)] = (9/2)(dB - dC)^2 >= 0 (sympy). So 2(dB + dC) <= 3dBdC, which is impossible
+  for 0 < dB, dC <= 1.
+- All constants were checked exactly in ref_exact.py: 3/32, 9/176, 749/992, 36/11.
+
+## SUMMARY (written 07:25 UTC, before the 08:11:55 deadline; all claims checked)
+
+The table is kept narrow, with three short columns, so it reads without horizontal scrolling.
+
+| Claim    | Verdict      | Note                                          |
+|----------|--------------|-----------------------------------------------|
+| S9-EFORM | correct      | re-derived; 800 complex intrinsic models      |
+| S9-TAIL  | correct      | re-derived; all identities to 1.3e-14         |
+| S9-DET   | correct      | entries, det, Cauchy-Binet re-derived         |
+| S9-CS10  | correct      | rank argument from 3.110(a)                   |
+| S9-ROW   | correct      | from 3.91(a) + 3.110(a); general form tested  |
+| S9-TYPES | correct      | thresholds exact (sympy)                      |
+| S9-DEG3  | fixable gap  | bound u > 1/5 right; "0.2148" should be 0.2143|
+| S9-LIGHT | correct      | 16/295 -> 4/31 exact                          |
+| S9-SCORE | correct      | identities re-derived; (G4) tested            |
+| S9-B4    | correct      | 16/5 < 53/16                                  |
+| S9-34    | correct      | corollary of S9-B4; direct proof also checked |
+| S9-HUB   | correct      | constants exact; final step = (9/2)(dB-dC)^2  |
+
+Overall:
+- No claim is wrong. The only correction is the parenthetical constant in S9-DEG3:
+  u0 = (sqrt(33705) - 115)/320 = 0.21434.
+- The attack's sub-case table is consistent with the verified claims:
+  - EXCLUDED: all B-degrees <= 4 or all C-degrees <= 4, by S9-B4 and S9-34;
+  - EXCLUDED: max u >= 63/64, by S9-HUB;
+  - OPEN: everything else.
+- Event-level conclusions have no direct numerical test, because no exact-trine realization exists. Their inputs
+  (3.91(a), 3.110(a),(b), Lemma 1.1, 3.97(c),(d)) are verified statements. Their general (any realization) forms hold
+  on all 21 test realizations.
+
+Files (all in this folder):
+- ref_models.py / .log: complex subspace models.
+- ref_realizations.py / .log: general forms on rlz.py.
+- ref_exact.py / .log: exact constants.
+- ref_deg3_rand.py / .log: DEG3 threshold.

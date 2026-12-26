@@ -1,0 +1,4 @@
+realizations: 21 ; (X,a,Y) cases: 1592 ; y-instances: 19850 ; edges a~b: 5560 ; C0g instances: 57 ; (a in 10-context): 90 ; MR subsets: 46080
+max errors: {'hsid': '1.60e-15', 'norm': '9.16e-16', 'tau': '8.88e-15', 'tau10': '2.66e-15', 'xb': '2.11e-15', 'b2f': '3.05e-16', 'col': '2.97e-15', 'c0g': '5.79e-16'}
+min slacks: {'hsb1': '-2.50e-16', 'hsb2': '-5.55e-16', 'xb1': '-1.11e-16', 'xb2': '-1.39e-15', 'b2u': '-1.22e-15', 'b2min': '-5.38e-16', 'mr': '-2.78e-15'}
+max HSB budget use: 1.0000
