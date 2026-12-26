@@ -776,6 +776,13 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   itself gives a second direction on which to test the middle Hall estimates. The other
   splits are excluded by Theorems 3.93k–l and Proposition 3.116b. Together with 3.93f
   this gives another proof of 3.93j.
+* **[Theorem 3.93n (three-row expansion)](exclusions/35-three-hall.md).**
+  In any two positive ten-event contexts every set of three or seven events on one
+  side sees strictly more events than its size on the other, with arbitrary third context.
+  A tight triple would induce a six-cycle. Two integer matrices of order 22 exclude
+  any fourth row touching the cycle, and the isolated cycle contradicts a norm bound.
+  Together with 3.93k–l, this leaves **only sizes one and nine** for a nonempty proper
+  tight Hall set, each requiring an event with just one neighbour.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
