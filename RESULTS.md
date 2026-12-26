@@ -992,6 +992,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In (10,10,10), suppose x in C sees only b in B and b sees five in C.
   The four other rows seeing b have B-degree 4–5 and A-degree 2–4.
   The five rows missing b have B-degree 3–4 and A-degree 2–5.
+* **[Theorem 3.116f (at most four neighbours back)](exclusions/51-reverse-limit.md).**
+  In (10,10,10), if x in C sees only b in B, then **b sees two, three or four in C**.
+  This holds in every triangle-free extension preserving that singleton. Eleven
+  integer certificates exclude five by projecting the same groups of rows
+  through both other contexts and testing all partners of a row simultaneously.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
