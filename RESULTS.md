@@ -739,6 +739,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In (10,10,10), if all side degrees are at least three then some event has total degree ten.
   Thus there is a (6,4) event or both a (6,3) and a (5,5) event, up to order. This also applies
   to every triangle-free tripartite supergraph of the support meeting the minimum degree condition.
+* **[Theorem 3.93g (four available partners)](exclusions/28-six-neighbours.md).**
+  Under the same minimum, let x have six neighbours in B and m neighbours D in C.
+  For m=4, D and the four remaining B-events form K₄,₄ minus a perfect matching.
+  Each missing edge has its own common neighbour in A in the actual support, and 9p(D)<3.23.
+  For m=3, 9p(D)<2.59, improved to 2.06 if a row is full or a missing edge lacks such a witness.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
