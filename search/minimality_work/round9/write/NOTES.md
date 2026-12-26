@@ -37,3 +37,16 @@ exclusions/README.md row 13, RESULTS.md rows (2), (4), section 3.10, Open bullet
   3.122 (NRCOVER + UNC-COUNT; the degree-one count of UNC-COUNT is in (c), with |Y| = 10 made explicit),
   3.123 (R2G-AB general part, RG-OMEGA (i), (ii); the application of RG-OMEGA to 3.112(h) as a remark).
   Backup of the original file: scratchpad only. Wrapping done by a script (no line starts with a Markdown marker).
+
+## Session 2 (continuation by a new writer agent)
+
+Start: Sat Dec 26 06:37:27 UTC 2026. Deadline (180 min): 09:37:27 UTC.
+Found 3.120-3.123 (group (1)) already in exclusions/13 (lines ~3249-3380). Continuing with group (2).
+- 06:50 UTC: group (2) written and inserted: 3.124 (RG-LIN (a), (b), RG-RELAX (c), R2G-AB applied (d), R2G-TOP-INEQ (e);
+  RG-SYM in the remark, as it is the B-analogue of the H_C formula of 3.112(d)), Lemma 3.125 (R2G-TAILBC, c.-a.),
+  Theorem 3.126 (R2G-TOP corrected as (a) [any partition] + last clause of (b) [positive (10,10,x)], R2G-SMALL2 (b),
+  R2G-WINDOW (c)); R2G-NUM as the numerical remark after 3.126 (with the referee's caveat that for n_t = 5 the
+  eps-restricted value is not monotone). Renamings: Y_B (block of RG-LIN) written out as (√3/2)P_{B_1}JΓ†; N = JJ†
+  written out; Lam -> Λ′; g_1, g_2 (eigenvalues of Γ†Γ) -> ε_1, ε_2; x, y (= min, max |κ_j − 1/2|) -> q_−, q_+;
+  D_AB, D_AC, D_BC -> tr|Θ_AB|, tr|Θ_AC|, tr|Θ_BC|; D*_AB -> tr|H_{B_1}|; tau1 -> τ; A*, B* -> A_R, B_R;
+  xmin(c) -> t(c); interval endpoints lo, hi -> y_1, y_2. wrap.py extended (4-space continuation lines).

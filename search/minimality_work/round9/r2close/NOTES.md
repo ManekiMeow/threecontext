@@ -33,3 +33,20 @@ max_t [(sqrt3/2) a t - (3/4) mu t^2] = a^2/(4 mu).
 Numerics (explore_unif.py, explore_unif2.py; guidance): with the crude AB loss lambda*(theta + 3eps/4 + (sqrt3/2)sqrt(m eps))
 and mu > lambda, random configs: W_LL with eigenvalue +1 (inertia (2,1), m = 1): all 60 certified (worst -0.0375);
 W_LL with eigenvalue -1: worst +0.0925 (k = (0.262, 0.298), both cosines < 1/2) -> needs the sharper AB bound (H*_B <= 0 case).
+
+## CONTINUATION after external pause
+RESUMED: 2026-12-26 06:37:33 UTC. Working time before the pause: 19:34:25 -> 19:54:30 (file times; the entry labels "19:58" and
+"20:24" above were mis-estimated, the true times are about 19:44 and 19:54) = 20 min. Remaining 80 min.
+NEW DEADLINE: 2026-12-26 07:57:30 UTC.
+### entry 3 (06:50 UTC) checks of LEMMA TF; AB bound PHI**; numerical feasibility of an eps-free 5-parameter certificate
+* check_tf.py (check_tf.log): 24 complex synthetic tilted models (m = 1, 2; dim C_1 = 2,3,4; eps up to 0.21), TRUE sign operators,
+  mu in {0.05..100}: (h) of 3.112, the pinching inequality (min slack -1.2e-15 = rounding), TF1, TF2 >= TF1, PHI_AB, R2G-AB: never
+  violated. For m = 1 both inertias of W_C occur ((1,2): 9 models, (2,1): 3); for m = 2 always inertia (2,2).
+* AB bound PHI** (PROVED, proof in final report): D_AB <= max_{w1>=w2 in [-1,1]} [w1(h1+3eps/4) + w2 h2 + (sqrt3/2)sqrt(eps c(w))],
+  c = min(2-w1^2-w2^2, m max_i(1-w_i^2)); for m = 1 closed form PHI**_1 = max(|h1+3eps/4| + sqrt(h2^2+3eps/4), |h2| + sqrt((h1+3eps/4)^2+3eps/4)).
+* Feasibility (adversarial NM searches, guidance): certificate "lam*PHI** + C-part - (3/4)mu eps < (7/12)(2+lam) for all eps <= emax":
+  explicit omega (explore_cert2): m=1 s=+1: -0.0845, s=-1: -0.0406, m=2: -0.0345 (all certified);
+  5-param version with omega eliminated by convexity (explore_v3/v3b): m=1 s=+1 (2-point chord, RG-OMEGA): -0.0559;
+  m=1 s=-1 2-point: +0.0037 (fails), 3-point piecewise chord: -0.0353; m=2 bilinear 4-corner: +0.0821 (fails).
+  Crude a2 := m with sign types only (explore_cert5): fails for m = 2 and s = -1.
+  => plan: interval B&B for m = 1 (n_t = 6), both s, 3-point piecewise chord, 5 box parameters (round-6 parametrisation).
