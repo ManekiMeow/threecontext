@@ -569,6 +569,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48u and Proposition 3.48v](exclusions/113-fifth-line.md).** In all dimensions,
   with T=Q−39/2, **τ(E⁵) ≥ (7/9)(81/4−Q)−15/64 + max(0,45/112−T)**.
   For T>0, **τ(E⁴) ≤ T²/2+9(T−1/2)²/(8T)**, giving 1/8 at Q=20.
+* **[Theorem 3.48w and Corollary 3.48x](exclusions/114-rank-trines.md).** For any three projections,
+  the space outside common trine planes has dimension at most **2 rank E**. In dimension 19,
+  global rank two forces exactly seven trine planes and Q=20. More generally the tail of the
+  absolute frame spectrum bounds each pair’s tail of deviations from cosine 1/2.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
