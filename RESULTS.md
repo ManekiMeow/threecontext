@@ -834,6 +834,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   are at least seven. The other low rows there have disjoint neighbourhoods
   of size two on the opposite side. The proof uses the least deficit among
   the extra rows in each group.
+* **[Theorem 3.93y (a singleton with five or more neighbours back)](exclusions/47-leaf-nested.md).**
+  In any positive ten-event context, if x sees only b in B and b sees at least
+  five rows, each other row seeing b has at least four B-neighbours. There
+  are at least 32 edges between these two contexts.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
