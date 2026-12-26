@@ -700,6 +700,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   linear combinations of the event vectors onto their respective neighbourhoods. Minimizing over the
   unknown overlaps gives a rational test on the three incidence matrices. One fixed formula rejects
   476 archived labelled supports, including the final overnight leader. Universal coverage is open.
+* **[Theorem 3.93c (three or four neighbours per side, computer-assisted)](exclusions/23-degree-moments.md).**
+  In (10,10,10), if all degrees into individual other contexts are three or four then the support has at most
+  103 edges. At least four events must have two threes. This excludes the pattern with one three and one four
+  at every event, in any dimension. The same edge bound holds for triangle-free tripartite supergraphs in the
+  degree range. The integer certificate couples the nine partners of a root by their common-neighbour counts.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
