@@ -61,6 +61,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [53-nested-seven](53-nested-seven.md) | A (7,2) event forces two intersecting pairs | Theorem 3.93ab | RESULTS.md §3.10 |
 | [54-four-four](54-four-four.md) | No (4,4) column at a singleton | Proposition 3.116h | RESULTS.md §3.10 |
 | [55-path-exception](55-path-exception.md) | Both pairs of a two-edge path have witnesses | Theorem 3.93ac | RESULTS.md §3.10 |
+| [56-five-low](56-five-low.md) | At most four rows of side degree two | Theorem 3.93ad | RESULTS.md §3.10 |
 
 ## Old section numbers
 
