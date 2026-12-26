@@ -1070,6 +1070,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   with at least three actual contacts in the third context. Its own opposite
   degree in a maximal extension is five, six or seven. The final exclusion
   of the partition in 3.116n uses nine integer certificates.
+* **[Theorem 3.116q (the nine other rows at reverse degree four)](exclusions/69-four-rows.md).**
+  When b sees four rows of C including the singleton x, each other row
+  has three to five neighbours on both sides. All 36 pairs among those
+  nine rows have actual common neighbours. Joining x to all seven
+  available A-events gives witnesses for all 45 pairs.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over

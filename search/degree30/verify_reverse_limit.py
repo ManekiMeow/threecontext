@@ -34,7 +34,7 @@ def canon(p, q):
 class ReverseFive(System):
     """The unsplit case has h=7. A pair (p,q) specifies the h=8 groups."""
 
-    def __init__(s, pq=None, *, n=4, h=None):
+    def __init__(s, pq=None, *, n=4, h=None, marked=None):
         """Use n neighbours of b outside x and h neighbours of x in A."""
         super().__init__()
         if h is None:
@@ -42,6 +42,17 @@ class ReverseFive(System):
         s.n = n
         s.h = h
         s.N = (n, 9 - n)
+        # Indices below first_r are the groups in S. Optionally
+        # distinguish a single row of S or R for a degree test.
+        s.first_r = 1
+        if marked is not None:
+            if pq is not None or n != 3 or h != 7 or marked not in ('S', 'R'):
+                raise ValueError("unexpected marked-row case")
+            if marked == 'S':
+                s.N = (1, 2, 6)
+                s.first_r = 2
+            else:
+                s.N = (3, 1, 5)
         s.pq = pq
         s.Jsets = None
         if pq is not None:
@@ -83,11 +94,11 @@ class ReverseFive(System):
                 continue
             if t == H and not sum(d):
                 continue
-            if t == J and d[0]:
+            if t == J and any(d[:s.first_r]):
                 continue
             if t == J and s.pq and d not in s.Jdegrees:
                 continue
-            if t == B and d != (s.n,) + tuple(0 for _ in s.N[1:]):
+            if t == B and d != s.N[:s.first_r] + (0,) * (s.k - s.first_r):
                 continue
 
             def var(*key):
@@ -130,7 +141,7 @@ class ReverseFive(System):
         m = s.N[j]
         δ = int(i == j)
         # flags for a common contact in H, J, D
-        rng = lambda t: range(2) if t != J or (i and not s.pq) else [0]
+        rng = lambda t: range(2) if t != J or (i >= s.first_r and not s.pq) else [0]
         flags = list(product(*[rng(t) for t in range(3)]))
         data = [s.profile(i, j, f) for f in flags]
         s.rows[i, j] = data
@@ -143,9 +154,9 @@ class ReverseFive(System):
             for mask in range(4):
                 if t == D and mask == 0:
                     continue
-                if t == J and ((i == 0 and mask & 1) or (j == 0 and mask & 2)):
+                if t == J and ((i < s.first_r and mask & 1) or (j < s.first_r and mask & 2)):
                     continue
-                if t == B and mask != int(i == 0) + 2 * int(j == 0):
+                if t == B and mask != int(i < s.first_r) + 2 * int(j < s.first_r):
                     continue
                 ref = defaultdict(Form)
                 for d, (num, mass, w, e, g) in table.items():
@@ -238,9 +249,9 @@ class ReverseFive(System):
         size = 4
         for T in (B, H, J, D):
             for mask in range(4):
-                if T == J and ((i == 0 and mask & 1) or (j == 0 and mask & 2)):
+                if T == J and ((i < s.first_r and mask & 1) or (j < s.first_r and mask & 2)):
                     continue
-                if T == B and mask != int(i == 0) + 2 * int(j == 0):
+                if T == B and mask != int(i < s.first_r) + 2 * int(j < s.first_r):
                     continue
                 jm = s.pq and T == J
                 if jm:
@@ -338,7 +349,7 @@ class ReverseFive(System):
                 s.pos.append(total(q(T, bit, -1) for T in group) - r)
                 s.pos.append(8 * r - d)
                 if H in group:
-                    if not v:
+                    if v < s.first_r:
                         s.pos.append((s.h - 1) * r - d)
                     else:
                         s.pos.append(cnt(J, lambda m: m & bit) - r)
@@ -425,7 +436,7 @@ class ReverseFive(System):
         active = [ix(-1, k) for k in range(s.F)]
         for i in s.I:
             for k in range(9):
-                if not i and k in (4, 5, 6):
+                if i < s.first_r and k in (4, 5, 6):
                     continue
                 if i == s.k - 1 and k in (0, 2, 5, 8):
                     continue
@@ -445,7 +456,7 @@ class ReverseFive(System):
                     return mom.get((T, m, k, k), zero)
 
                 # stronger disjoint pair
-                if not any(row['flags']) and j and (not s.pq or not (s.Jsets[i] & s.Jsets[j])):
+                if not any(row['flags']) and j >= s.first_r and (not s.pq or not (s.Jsets[i] & s.Jsets[j])):
                     s.pos.extend(9 * r - 9 * t[a] - t[b] for a, b in [(Y, Z), (Z, Y)])
                 # reverse degree fixed conditions
                 if s.n == 4:
@@ -591,7 +602,7 @@ class ReverseFive(System):
                     match(total(g2[k, i + off] for g2, V, eng, M, N in data.values()), [b])
                 for j in s.I:
                     if T == B:
-                        K = [2] if j == 0 else []
+                        K = [2] if j < s.first_r else []
                     else:
                         K = [s.ix(j, (1, 4, 7)[T])]
                     u = total(d[j] * V[i] for d, (g2, V, eng, M, N) in data.items())
