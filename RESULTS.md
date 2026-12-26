@@ -586,6 +586,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   in dimension 19. At Q=20 in dimension 19 either spectral equality forces rank E=2.
   A most probable event has side degrees three or four. Two fours require an eigenvalue of E
   strictly between −3/10 and zero. The note gives fifth-moment bounds on both sides of Q=20.
+* **[Spectral measures](exclusions/118-spectral-measures.md).** The `--spectra` tests link each
+  ordered degree to both signs of the frame spectrum and the two principal lines at each angle of
+  the opposite pair. The sign comparisons hold jointly through order seven, including a correction
+  for extra dimensions. The two new measure constructions have exact checks on projection triples.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

@@ -199,8 +199,18 @@ class Whole(Projected):
         budget.apply(self)
 
 
-def problem(*, paired=False, dimension19=False, angles=True, classes=False, walks=False, products=False):
+def problem(
+    *,
+    paired=False,
+    dimension19=False,
+    angles=True,
+    classes=False,
+    walks=False,
+    products=False,
+    spectra=False
+):
     """One model covering every ordered degree, including both low degrees."""
+    products = products or spectra
     s = Whole(paired)
     s.build()
     twice.apply(s)
@@ -226,6 +236,14 @@ def problem(*, paired=False, dimension19=False, angles=True, classes=False, walk
             curvature.apply(s)
             adjacent_mass.apply(s)
             entry = rootwords.apply(s, dim=dimension19)
+            if spectra:
+                import angle_measures
+                import sign_kernel
+
+                sign_kernel.apply(s, entry, dim=dimension19)
+                angle_measures.apply(s, entry, dim=dimension19)
+                if dimension19:
+                    sign_kernel.tangents(s)
             rootwords.link(s, entry, *edge_commutator.apply(s))
     elif walks or products:
         raise ValueError("The path cuts require the angle layer")
