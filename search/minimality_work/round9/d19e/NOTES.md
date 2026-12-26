@@ -29,3 +29,18 @@ Deadline (100 min working time): 2026-12-25 21:14:25 UTC
   * ||P_U' g_b||^2 ~ 2c_b (not small): the degree-one configuration is NOT event-level close to the exact eight-plane
     model (B'w^_a = (s_a/s_b)w_b/sqrt(1-c_a) is a small vector, so its direction is unstable). Stable-3.110 for (B,C)
     needs the ninth (B',C') direction f, which is not ~ w^_b.
+
+## entry 1 (07:10): refined DEG1-NB; |N_A(b)| <= 6 (PROVED, hand proof)
+Setting: d = 19, N_B(a) = {b}, n = |N_A(b)|, k = n - 1, M = N_A(b) - a, m = m(M), q = c_a/c_b, mu = m/(1-c_a),
+R = 2mu/(1-mu). Inputs: Prop 3.116(e) (column identity at b with the bound rho_1 = 2 s_b sqrt(m - m^2/(1-c_a))
+sqrt(2c_a(1-c_b)/(1-c_a))), Prop 3.83(b) (q <= (1-9c_b)/(1-3c_b)^2 <= 1 - 3c_b), and the trivial refinement
+  m(M) >= k/9 - c_a   (sum over A - a of (1/9 - c_x) equals c_a, every term >= 0; DEG1-NB used k(1/9 - c_a)).
+Reduction: -lambda = c_b(3mu - 1) + c_a(1 - mu), rho_1 = 2c_b sqrt(2q(1-c_b)mu(1-mu)); for mu in [1/3, 1) the
+inequality |lambda| <= rho_1 is the quadratic x^2 - 2 sqrt((1-c_b)R) x + (R - 1) <= 0 in x = sqrt(q), so it needs
+1 - c_b R >= 0 and sqrt(q) >= L(R) := sqrt((1-c_b)R) - sqrt(1 - c_b R), L increasing in R.
+* k >= 7: R >= 2(7/9 - 1/25)/(2/9) = 6.64, L >= sqrt(6.64*8/9) - 1 > 1.4 > sqrt(q). k = 9: mu = 1, rho_1 = 0 < 2c_b.
+* k = 6: R >= 4 - 6c_a > 4 - 6c_b, L(4 - 6c_b) > 1 - 1.5c_b >= sqrt(1 - 3c_b) >= sqrt(q) (elementary, c_b <= 1/9).
+=> n = |N_A(b)| <= 6. Guidance scan scan_nb.py / scan_nb2.py (adds the second bound
+|<P_U'psi_M|Eg_b>| <= ||P_U'psi_M|| (1/2) sqrt(1 - 9c_b - q(1-3c_b)^2/(1-c_a)) and the gamma_b, d_b bounds of 3.94
+step 3): n >= 7 infeasible; n = 6 needs q >= 0.336, c_a <= 0.0263, c_b <= 0.0674; n = 5: q >= 0.0718; n = 4: no new
+constraint; n = 3: q >= 0.061; n = 2: q >= 0.251, c_b <= 0.0775 (numerical, grid).

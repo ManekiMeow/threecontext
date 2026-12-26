@@ -51,3 +51,26 @@ DEADLINE: 2026-12-25 21:14:25 UTC (100 min working time)
     step 3: all c != c* light, degree 4, contain b*; sum_{c != c*}(1 - U_c) = 6 delta_B; C-budget 5 delta_C + 6(1-delta_C)delta_B
     <= 9 delta_B - 4.5 delta_B^2, B-budget symmetric; adding: 2(delta_B + delta_C) <= 3 delta_B delta_C, impossible for
     0 < delta <= 1 (delta > 0 by positivity).
+- 07:00 NEW (d = 19 AND d = 20): f is orthogonal to S_B and S_C (f in W - (B'+C')), so for g in S_B u S_C, Eg = E'g with
+  E' = ll^* - ee^*, E'^2 = (1-t^2) P_{L2}, 1 - t^2 = 1/4 + 3phi^2/4 >= 1/4, L2 = span(l,e). Hence for b in B, c in C:
+  4|<g_b|Eg_c>|^2 <= u_b u_c/(4(1-t^2)) <= u_b u_c, so eps_x <= u_x U_x and the type lemmas (S9-TYPES, S9-LIGHT) hold in
+  d = 20 too.
+  S9-DEG3: a degree-3 event b whose three neighbours all have degree <= 4 has u_b > 1/5 (covering at b => the three
+  neighbours have degree 4 and partition B - b, sum of their U = 1 + 2u_b; each U_c >= g(u_c), g(u) = (4+5u)/(4+32u)
+  convex decreasing, sum u_c = U_b <= 9u_b/(4(1-u_b)) => sum U_c >= 3 g(3u_b/(4(1-u_b))) > 1 + 2u_b for u_b <= 1/5).
+  S9-34 (THEOREM): the {3,4}-pattern (all B- and C-degrees in {3,4}) is impossible in the exact-trine sub-case (d = 19, 20):
+  k = 6 (3.91(g) + budget), exact budget 1 + M3_B + M3_C + W = sum_c t_c <= 9 Delta_BC <= 27/16, but the 4 + 4 degree-3
+  events have u > 1/5 each: 1 + 8/5 > 27/16.
+  KEY general identity: sum_c p_c (1 - U_c) + sum_b u_b r_b = 6 (p = 1-u, r_b = n_b - 3 - U_b), so
+  sum_c p_c (4 - n_c) + sum_b u_b r_b = 6 - sum_c p_c r_c >= 6 - 9 Delta_BC >= 69/16.
+- 07:00 check_types9.py: type-bound algebra (2e5 random instances, 0 violations); DEG3 threshold: 3g(3u/(4(1-u))) - (1+2u)
+  decreasing, = 13/160 > 0 at u = 1/5 (exact); light lemma endpoint 3g(4/31) = 12/7; hub constants exact
+  (kappa(1/64) = 3/32 < 1/10, delta_C <= 9/176 < 16/295, g(9/176) = 749/992); d = 20: 4<g|Eh>^2 <= u(g)u(h) on 4000 random
+  pairs (max -1.9e-8), <f|g> = 0 on S_B, S_C. check_budget9.py (600 models): tr(Pi_A Pi_B Pi_C) = 0, 2tr(Pi_B Pi_C E) = 1/4,
+  4tr(Pi_B E Pi_C E) = 1/4 + Delta_BC (errors <= 7e-15); Delta_BC <= 3/16, a <= 1/4.
+  THEOREM S9-B4 (d = 19 and 20): some B-event has >= 5 C-neighbours and some C-event has >= 5 B-neighbours.
+  Proof: exact budget  sum_c t_c = 5 + sum_c p_c e_c - sum_b u_b e_b + W <= 9 Delta_BC <= 27/16  (e = n - 4), i.e.
+     sum_b u_b e_b - sum_c p_c e_c >= 53/16 + W.                                                      (*1)
+  If every b has n_b <= 4: sum_b u_b e_b <= 0, so sum_c p_c (4 - n_c) >= 53/16. Covering at c forces n_c >= 3
+  (sum_{b in N(c)} (n_b - 1) >= 9 with n_b <= 4); a degree-3 c has u_c > 1/5 (S9-DEG3), so there are at most 4 and
+  sum_c p_c(4 - n_c) <= sum_{deg 3} p_c < 4 * 4/5 = 16/5 < 53/16. Contradiction. Symmetric for C.  (S9-34 is a corollary.)

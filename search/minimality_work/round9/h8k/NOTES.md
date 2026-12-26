@@ -154,3 +154,69 @@ K1-COUNT (PROVED). k = 1: sum_{x in X_1} delta_x = sum_{a in A_0}(e_a - 1)(1 - u
 2. k = 2 large chi: Y and Z jointly via 3.119(c) (pi(y0) in Z_0, pi^{-1}(z0) in Y_0, pi(Y_1) in Z_2 u Z_0,
    pi(Y_2) in Z_1 u Z_0) and the rank-3 identity 3.119(d) on the zero block ({y0} u Y_1) x ({z0} u Z_1) of Y_YZ.
 3. k = 0: COLB-EX+ degree costs + 3.119(c) (n_y + n_pi(y) <= 10) + 3.118(c) degree sum >= 54.
+- 06:53-07:00 K1-EXTREME (PROVED, checks below): in k = 1 the configuration "every a in A_0 has exactly one
+  X_1-neighbour" (E_X := sum_{A_0}(e_a - 1)(1 - u_a) = 0) is IMPOSSIBLE, for each X in {Y, Z}.
+  Proof sketch: twin classes G_x (x in X_1) partition A_0; (C) at x (N_A(x) = {a1} u G_x, y_a = s_a(3, r_x),
+  M_ax = s_a s_x/(4c_x)) gives m(G_x) = 8c_x/3 and sqrt(nu) a_x = (2/3) s_x r_x; phi_x = s_x kappa_x r_x/rho'_x
+  (rho'_x = |r_x|^2 = 3g_x/(8c_x) - 9), so cross_x := 4 sqrt(nu) chi Re(conj(a_x) b_x) = 4 Re(conj(sqrt(nu)a_x)(phi_x -
+  sqrt(nu)a_x)) = (8/3)c_x rho'_x(kappa_x/rho'_x - 2/3) = (2/3)(1 - g_x + 12c_x); sum over X_1: (2/3)(4 - 9 + 4) = -2/3.
+  Hence sum_{X_1}|t_x|^2 = sum_{X_1}u - sum cross = 1 + 2/3 = 5/3, so sum_{X_0}|t_x|^2 = 2 - 5/3 = 1/3 (frame), but
+  sum_{X_0}u_x = 1 <= lambda_max(G) sum_{X_0}|t|^2 = (1 + 2 sqrt(nu)chi)/3 <= 2/3. Contradiction.
+  General tool (any k, x in X): cross_x = 4U_x(1-U_x)Phi_x^2 - 4c_x delta_x(1 - 2U_x) - 36 c_x|R_x|^2 (from sqrt(nu)a_x =
+  3 s_x R_x + U_x phi_x and COL-CS s_x R_x conj(phi_x) = -c_x delta_x/3), sum_X cross_x = 0, and for k = 1:
+  sum_{X_1} cross_x >= 1/(1 + 2 sqrt(nu)chi) - 1 >= -1/2 (i.e. sum_{X_1}|t|^2 <= 3/2).
+- 06:56 checks: check_cross_rlz.py/.log: second row of (C) <l|g_x> = 3 s_x R_x + U_x phi_x (4.0e-15) and the cross_x
+  formula (1.3e-14) on 387 events of the rlz.py rank-one cases; check_k1ext.py/.log: K1-EXTREME chain on 3000 synthetic
+  twin configurations (cross_x = (2/3)(1 - g + 12c) to 5.6e-16, sum = -2/3 to 1.2e-15), (C) components, partitions.
+
+## FINAL REPORT v2 (07:00 UTC; supersedes Outcome and table of the report above; claims there remain valid)
+
+### Outcome
+H8 is NOT excluded. PROVED this round: COLB-EX, K2-CLOSE-EX (k = 2 closed iff-region chi_X^2(6 + nu_X) < 1 for X = Y
+or Z, e.g. chi_X < (3 - sqrt5)/2), K2-OPEN-REGION, COLB-EX+ (degree costs, any k), CROSS (tail-norm tool, any k), and
+for k = 1: K1-SPLIT, K1-DREQ, K1-TWIN, K1-COUNT and K1-EXTREME (the configuration in which every non-rigid A-event
+has a single neighbour in N_X(a1) is impossible, for each X).
+Additional claims (proofs in the 06:53 entry; restated):
+CROSS (PROVED, any k). For x in X: sqrt(nu) a_x = 3 s_x R_x + U_x phi_x (second row of (C), 3.117(c)/3.86(e)), so
+  cross_x := 4 sqrt(nu) chi Re(conj(a_x) b_x) = 4 Re(conj(sqrt(nu)a_x)(phi_x - sqrt(nu)a_x))
+  = 4U_x(1 - U_x)Phi_x^2 - 4c_x delta_x(1 - 2U_x) - 36 c_x |R_x|^2  (COL-CS: s_x R_x conj(phi_x) = -c_x delta_x/3),
+  |t_x|^2 = u_x - cross_x, sum_X cross_x = 0, and for every S in X:
+  sum_{X-S} u_x/(1 + 2 sqrt(nu)chi) <= sum_{X-S}|t_x|^2 = 2 - sum_S |t_x|^2.
+K1-EXTREME (PROVED). k = 1, X in {Y, Z}: not every a in A_0 has e_a = 1. Equivalently (K1-COUNT) sum_{x in X_1} delta_x
+  > 0, so some x in X_1 has n_x >= 4. Moreover, in that hypothetical configuration one would have m(G_x) = 8c_x/3,
+  delta_x = 24c_x - 2, rho'_x = 3g_x/(8c_x) - 9, nu_X >= 1/6, class sizes (3,2,2,2) or (3,3,2,1) - all moot.
+
+### Remaining sub-cases (exact)
+| case | status |
+| k = 2, chi_X^2(6+nu_X) < 1 for X = Y or Z (e.g. chi_X < 0.381966) | EXCLUDED (K2-CLOSE-EX) |
+| k = 2, chi_X^2(6+nu_X) >= 1 for both X (=> chi_X >= 0.381966, nu_X in (0.0371, 0.9629), nu_Y + nu_Z < 27/28) | OPEN |
+| k = 1, all a in A_0 with exactly one X_1-neighbour (for X = Y or Z) | EXCLUDED (K1-EXTREME) |
+| k = 1, otherwise | OPEN: for both X some a has e_a >= 2, some x in X_1 has n_x >= 4; d_a, e_a >= 1; <= 1 event d_a = 1 (u >= 5/9); d_a = 2 => u >= 1/17; twins; sum_{X_1}|t|^2 <= 3/2 |
+| k = 0 | OPEN (COLB-EX+, CROSS, 3.86(e), 3.118, 3.119) |
+
+### Next ideas (updated)
+1. Quantitative K1-EXTREME: K1-COUNT gives sum_{A_0}(e_a - 1)(1 - u_a) = sum_{X_1} delta_x <= theta_ex sum_{X_1, n>=4} rho_x;
+   for small theta the configuration is close to the excluded extreme one, where sum_{X_1}|t|^2 = 5/3 > 3/2. A
+   perturbation bound on sum_{X_1} cross_x (CROSS) in terms of the shared events (e_a >= 2) would close k = 1 for small
+   chi; the margin is 1/6 (or 1/(1 + 2 sqrt(nu)chi) - 1/3 exactly).
+2. The same tail-norm argument for k = 2 (S = N_X(a1) u N_X(a2) or X_1, X_2 separately) and for any rigid-free subset
+   with known u-sum; for k = 0 use S = N_X(a) for the heaviest a (row identity) - untested.
+3. k = 2 large chi: Y and Z jointly via 3.119(c),(d) as in the first report.
+- 06:58 exploration stopped (a general k = 1 version of K1-EXTREME needs sum_{X_1} cross_x < 1/(1+2 sqrt(nu)chi) - 1;
+  the identities tried (X-side (T2): ||m_x||^2 = (1 - c_x - |t_x|^2)/4 + nu|a_x|^2, giving the equivalent form
+  sum_{x in X_1} sum_{a in A_0}|M_ax|^2 >= 13/24 + nu sum_{X_1}|a_x|^2, which the extreme case violates by 1/24) did not
+  give a closed bound in the time left). Files of this round: NOTES.md, theta_region.py, check_colbex.py/.log,
+  check_k1_rlz.py/.log, check_k1dreq.py/.log, check_k1ext.py/.log, check_cross_rlz.py/.log, region_k2.py/.log.
+  Returning the report (FINAL REPORT v2 above + the claims of the first FINAL REPORT).
+- 06:59 CORRECTION (wording): in K2-CLOSE-EX read "In particular (3.101(g)) k = 2 is impossible whenever
+  4 nu_X'(1 - nu_Y - nu_Z)(6 + nu_X) < 1 - nu_X" (a sufficient condition), not "Equivalently".
+  Remark for next round: in k = 2 the analogue of K1-EXTREME (every a in A_0 has a single neighbour in N_X(a1) and in
+  N_X(a2)) dies at once (an x0-neighbour a would get r_a = 0), and the tail-norm count with S = X - X_0
+  (sum_{X_0}|t|^2 >= 1/8, so sum_{X - X_0} cross_x >= -1/8) looks promising for large chi: with twin classes on X_1, X_2
+  and |N_0| = 1 the formula gives sum_{X_1 u X_2} cross = -4/3 and cross_x0 <= |phi_x0|^2 <= 1/4. Not worked out
+  (configurations with N_0-events adjacent to X_1 or X_2 change the formula).
+- 07:00 (k = 2 frame inequalities, PROVED as part of CROSS, any chi): with K2-CLASSES u-sums, sum_{X_1} cross_x >= -5/8,
+  sum_{X_1 u X_2} cross_x >= -1/4, sum_{X - X_0} cross_x >= -1/8 (complements carry |t|^2 >= u/(1 + 2 sqrt(nu)chi) >= u/2).
+  A "twin-pure" x in X_1 (every A_0-neighbour a of x has N_X(a) cap N_X(a1) = {x}) has cross_x = (2/3)(1 - g_x + 12c_x)
+  exactly as in K1-EXTREME; X_1 cannot be entirely twin-pure (N_0 is non-empty and N_0-events have X_1-neighbours,
+  K2-CLASSES (d),(f)). Next round: bound cross_x at the non-twin-pure events. END OF WORK; returning.

@@ -50,3 +50,14 @@ NEW DEADLINE: 2026-12-26 07:57:30 UTC.
   m=1 s=-1 2-point: +0.0037 (fails), 3-point piecewise chord: -0.0353; m=2 bilinear 4-corner: +0.0821 (fails).
   Crude a2 := m with sign types only (explore_cert5): fails for m = 2 and s = -1.
   => plan: interval B&B for m = 1 (n_t = 6), both s, 3-point piecewise chord, 5 box parameters (round-6 parametrisation).
+### entry 4 (07:00 UTC) interval B&B r2_bb.cpp for m = 1 (n_t = 6)
+* r2_bb.cpp (derived from round-6 ref_bb_iv.cpp: same interval arithmetic, frame, interval LDL*). 5 box parameters
+  (b8, b9, t, phi, t'); per box three certified F_0 values (w = 1, 0, -1: W_LL = s ee* + w(P_L - ee*)), 3-point chord in omega,
+  PHI1 for D_AB, eps in [0, emax] by 600 sub-intervals with monotone bounds, (lam, mu) chosen in floating point.
+* W_B = P_B runs: s=+1: PROVED, 2018 boxes (752 certified, 186 eps-infeasible, 116 symmetry, 155 D_AB <= 7/12), 0.2 s;
+  s=-1: PROVED, 3140 boxes (1362 certified, 118, 132, 158), 0.3 s. Soundness sampler (exact F_0 at random points of certified
+  boxes vs certified Fbar): 9024 + 16344 samples, 0 violations (max F_0 - Fbar = -0.037).
+* check_bbred.py (18 synthetic m = 1 models, both s, all W_B types): PHI1 - D_AB >= 1.4e-8; emax slack >= 0.095; Lemma TF
+  (m = 1) slack >= 0.25; chord - TF >= 4.4e-8; canonical-frame F_0 (parameters read off the model and brought into the box
+  domain) = model F_0 to 7.1e-15.  C++ F0point = Python transcription to 4e-15 (12 random points).
+* W_B = reflection runs (s = +1, -1) launched 06:56 (time limit 1600 s each).
