@@ -545,6 +545,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48k](exclusions/105-overlap-range.md).** In all dimensions **Q > 18+1/12**.
   The excess over 18 is a sum of squares for each choice of a pair. A low row together with
   the missing pairs among the remaining nine rows forces a positive gap.
+* **[Theorem 3.48l and Propositions 3.48m–n](exclusions/106-spread.md).** The spread of each pair's
+  nine principal cosines forces **3−3√3/2 ≤ Q−39/2 ≤ 3/4** in dimension 19. At either endpoint
+  the three contexts have seven shared trine planes. In all dimensions
+  **256(D+2C) ≤ 11769−340Q** and **80(D+2C) ≤ 1173+20Q**.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
