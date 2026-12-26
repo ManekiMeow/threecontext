@@ -890,6 +890,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   in B, then t_x=9p_x<1/2 and no other event of C or B has side degree
   seven. In a maximal extension the only possible singleton then goes
   from an A-neighbour of x to a B-nonneighbour of x.
+* **[Theorem 3.93aj (at most three low rows in either direction)](exclusions/72-disjoint-four.md).**
+  In any two positive ten-event contexts at most three rows on either
+  side have degree at most two. There are **at least 27 edges** between
+  the two contexts. Equality forces degrees (2³,3⁷) on each side.
+  The third context has arbitrary size.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
