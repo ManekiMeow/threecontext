@@ -160,9 +160,9 @@ class Pair:
             s.pos.append(9 * r - total(h(g, m, 0, 0) for (g, m) in q.cells if g in groups and m))
         for d, gr in [(2, i), (3, j)]:
             s.pos.append(9 * r - q.ch[0, d] - q.ch[1, d])
-            if gr == 3:
+            for required in s.required.get(gr, ()):
                 s.pos.append(
-                    total(n for (g, m), n in q.count.items() if g == 8 and m & (1 << (d - 2))) - r
+                    total(n for (g, m), n in q.count.items() if g in required and m & (1 << (d - 2))) - r
                 )
         if not any(m == 3 for g, m in q.cells):
             s.pos.extend([9 * r - 9 * t[d] - t[3 - d] for d in (1, 2)])
@@ -197,7 +197,13 @@ class Coupled(System):
             8: (0, 0, 0, 2),
             9: (0, 0, 1, 2),
         }
-        s.t = [s.var("T", a) for a in range(10)]
+        s.required = {3: [(8,)]}
+        s.build_tables()
+
+    def build_tables(s):
+        """Shared by the nested and two-pair cases. Row groups precede the columns."""
+        s.width = len(s.inc[s.Y[0]])
+        s.t = [s.var("T", a) for a in range(len(s.N))]
         for i, n in enumerate(s.N):
             s.pos.extend(
                 [n * s.one - s.t[i], 44 * s.t[i] - 3 * n * s.one, s.t[i] - (n - 1) * s.one]
@@ -240,7 +246,7 @@ class Coupled(System):
         ]
 
     def table_for(s, g):
-        """Compute column tables indexed by counts in the four row groups."""
+        """Compute column tables indexed by counts in the row groups."""
         tbl = {}
         options = [range(s.N[i] + 1) if x == 2 else (s.N[i] * x,) for i, x in enumerate(s.inc[g])]
         for d in product(*options):
@@ -251,8 +257,8 @@ class Coupled(System):
                 return s.var("M", g, d, *keys)
 
             c = var("c")
-            H = zeros(4)
-            I = [i for i in range(4) if d[i]]
+            H = zeros(s.width)
+            I = [i for i in range(s.width) if d[i]]
             for i, j in diag(I):
                 H[i][j] = H[j][i] = var(i, j)
             if len(I) > 1:
@@ -486,7 +492,7 @@ class Coupled(System):
         s.linkcols()
 
     def column(s, g, d, c, t, w, e, h):
-        """At a column use labels i for incident contributions and 4+i for the rest."""
+        """At a column use labels i for incident contributions and width+i for the rest."""
         Y = s.opp[g]
         hit = [i for i in s.I if d[i]]
         miss = [i for i in s.I if s.N[i] > d[i]]
@@ -494,23 +500,23 @@ class Coupled(System):
         def var(*keys):
             return s.var("aux", g, d, *keys)
 
-        u = hit + [i + 4 for i in miss]
+        u = hit + [i + s.width for i in miss]
         J = {(i, j): h[i][j] for i, j in product(s.I, repeat=2)}
         for i, j in diag(u):
-            if j >= 4:
+            if j >= s.width:
                 J[i, j] = J[j, i] = var("G", i, j)
 
         def ent(i, j):
             return J.get((i, j), ZERO)
 
         s.blocks.append([[ent(i, j) for j in u] for i in u])
-        y = {i: total(ent(i + 4, k) for k in hit) for i in s.I}
+        y = {i: total(ent(i + s.width, k) for k in hit) for i in s.I}
         for l in u:
-            s.eq.append(total(ent(l, i + 4) for i in miss) - total(ent(l, i) for i in hit))
+            s.eq.append(total(ent(l, i + s.width) for i in miss) - total(ent(l, i) for i in hit))
         M = {}
         for l in u:
-            i = l % 4
-            m = d[i] if l < 4 else s.N[i] - d[i]
+            i = l % s.width
+            m = d[i] if l < s.width else s.N[i] - d[i]
             M[l] = z = var("M", l)
             s.pos.extend([m * c - z, 44 * z - 3 * m * c])
             if i == 0:
@@ -518,14 +524,14 @@ class Coupled(System):
             else:
                 s.pos.append(3 * z - (3 * m - 2) * c)
         s.eq.append(total(M.values()) - 9 * c)
-        for k in (0, 4):
-            ll = [v for v in u if k <= v < k + 4 and v != k]
+        for k in (0, s.width):
+            ll = [v for v in u if k <= v < k + s.width and v != k]
             m = sum(d[i] if not k else s.N[i] - d[i] for i in s.I[1:] if i + k in u)
             s.pos.append(3 * total(M[i] for i in ll) - (3 * m - 2) * c)
         b = zeros(1 + len(u))
         b[0][0] = t
         for p, l in enumerate(u, 1):
-            b[0][p] = b[p][0] = w[l] if l < 4 else 2 * y[l - 4]
+            b[0][p] = b[p][0] = w[l] if l < s.width else 2 * y[l - s.width]
             b[p][p] = M[l]
         s.blocks.append(b)
         return ent, y, M
@@ -568,15 +574,15 @@ class Coupled(System):
 
                 for i in s.I:
                     s.eq.append(
-                        at(lambda d, a, b, m: m.get(i, ZERO) + m.get(i + 4, ZERO)) - s.N[g] * s.t[i]
+                        at(lambda d, a, b, m: m.get(i, ZERO) + m.get(i + s.width, ZERO)) - s.N[g] * s.t[i]
                     )
                     s.eq.append(at(lambda d, a, b, m: b[i]) - ip([(1, (0, (g, 0)))], p(i)))
                     for j in s.I:
                         s.eq.append(at(lambda d, a, b, m: d[j] * b[i]) - ip(item(j, g, 0), p(i)))
-                        s.eq.append(at(lambda d, a, b, m: a(j, i + 4)) - ip(item(j, g, 1), p(i)))
+                        s.eq.append(at(lambda d, a, b, m: a(j, i + s.width)) - ip(item(j, g, 1), p(i)))
             s.blocks.append(
                 [
-                    [ip(p(i), p(j)) - across(lambda g, d, a, b, m: a(i + 4, j + 4)) for i in s.I]
+                    [ip(p(i), p(j)) - across(lambda g, d, a, b, m: a(i + s.width, j + s.width)) for i in s.I]
                     for j in s.I
                 ]
             )
@@ -599,17 +605,20 @@ class Coupled(System):
                 bb = n * Eb - ip(p(i), p(i))
                 bp = den * bb - across(
                     lambda g, d, a, b, m: (d[i] * (den // (n - d[i])) if d[i] < n else 0)
-                    * a(i + 4, i + 4)
+                    * a(i + s.width, i + s.width)
                 )
-                ab = bb + corr(0, 4)
+                ab = bb + corr(0, s.width)
                 s.blocks.append([[den * aa, den * ab], [den * ab, bp]])
 
     def link(s):
         """Identify the fixed vectors and each one-row sum with Nested."""
-        L = s.L = Nested(s.N[1], s.N[2])
+        columns = {4: (1,), 5: (2,), 8: (3, 4), 9: (5,)}
+        s.identify(Nested(s.N[1], s.N[2]), columns, lambda p: 1 if 2 in p else 2 if 1 in p else 3)
+
+    def identify(s, L, columns, group):
+        s.L = L
         l = s.offset = len(s.ids)
         D = L.g
-        columns = {4: (1,), 5: (2,), 8: (3, 4), 9: (5,)}
 
         def vec(i, u, pat=()):
             if not i:
@@ -625,12 +634,12 @@ class Coupled(System):
                     return [((a,), 1) for a in columns[g] if not i or a in pat]
                 if i:
                     return None
-                return [((), 1)] + [((a,), -1) for a in (range(1, 3) if g == 6 else range(3, 6))]
+                return [((), 1)] + [((a,), -1) for a in (range(1, 3) if g == s.choices[0] else range(3, 6))]
             j = 6 if i else 0
             if g in columns:
                 return [((j, a), 1) for a in columns[g]]
-            return [((j, -2 - (g == 6)), 1)] + [
-                ((j, a), -1) for a in (range(1, 3) if g == 6 else range(3, 6))
+            return [((j, -2 - (g == s.choices[0])), 1)] + [
+                ((j, a), -1) for a in (range(1, 3) if g == s.choices[0] else range(3, 6))
             ]
 
         def eq(u, v):
@@ -641,8 +650,8 @@ class Coupled(System):
 
         data = {i: [] for i in s.I[1:]}
         for pat in L.patterns(0):
-            i = 1 if 2 in pat else 2 if 1 in pat else 3
-            data[i].append((pat, L.extra[pat]))
+            i = group(pat)
+            data.setdefault(i, []).append((pat, L.extra[pat]))
         for a, b in diag(range(len(s.names))):
             i, u = s.names[a]
             j, v = s.names[b]
