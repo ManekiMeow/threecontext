@@ -43,6 +43,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [35-three-hall](35-three-hall.md) | No 3 × 7 or 7 × 3 zero rectangles between ten-event contexts | Theorem 3.93n | RESULTS.md §3.10 |
 | [36-leaf](36-leaf.md) | The sole neighbour has reverse degree at most five and total degree at most eight | Proposition 3.116c | RESULTS.md §3.10 |
 | [37-forest](37-forest.md) | Degree-two neighbour pairs form a forest with at most five edges | Theorem 3.93o | RESULTS.md §3.10 |
+| [38-seven-leaf](38-seven-leaf.md) | Eight nearly rigid rows and single neighbours opposite a (7,2) event | Theorem 3.93p | RESULTS.md §3.10 |
 
 ## Old section numbers
 

@@ -789,6 +789,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   edges per component. If a singleton occurs in that direction, there are at most
   three two-element neighbourhoods and they are pairwise disjoint. The third context
   is unrestricted. Twelve integer matrices exclude the forbidden subgraphs.
+* **[Theorem 3.93p (a (7,2) event, computer-assisted)](exclusions/38-seven-leaf.md).**
+  In (10,10,10), if x sees seven in B and two in C, its two C-neighbours each
+  have at least two actual B-neighbours. Their B-neighbourhoods are two distinct
+  pairs in the three remaining columns, or one pair and the full triple. The
+  proof gives a separate inequality for any eight rows missing a common column.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
