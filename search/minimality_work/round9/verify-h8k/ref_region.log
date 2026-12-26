@@ -1,0 +1,7 @@
+MC samples in triangle 1999675  open fraction 0.7463
+min nu on open region 0.04197 (proved bound 0.03709)
+max nu on open region 0.85404 (proved bound 0.96291)
+max nuY+nuZ on open region 0.95803 (proved bound 27/28 = 0.96429)
+min sqrt(m_X) on open region 0.38199 (proved chi_X >= (3-sqrt5)/2 = 0.38197)
+max min(theta_ex,Y, theta_ex,Z) = 2.30044 at nuY=0.3461 nuZ=0.3461 chiY^2=0.6517 chiZ^2=0.6517
+theta_ex increasing in chi^2: violations 0 of 200000

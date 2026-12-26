@@ -1,0 +1,4 @@
+(A,X) cases 30
+  second row of (C): <l|g_x> - (3 s_x R_x + U_x phi_x)                             max 4.00e-15 (387)
+  [info] |cross_x| itself                                                          max 3.85e-15 (387)
+  cross_x: 4Re(conj(P)(phi-P)) - [4U(1-U)Phi^2 - 4c delta(1-2U) - 36c|R|^2]        max 1.34e-14 (387)

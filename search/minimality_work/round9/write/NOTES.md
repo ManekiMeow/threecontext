@@ -50,3 +50,24 @@ Found 3.120-3.123 (group (1)) already in exclusions/13 (lines ~3249-3380). Conti
   written out; Lam -> Λ′; g_1, g_2 (eigenvalues of Γ†Γ) -> ε_1, ε_2; x, y (= min, max |κ_j − 1/2|) -> q_−, q_+;
   D_AB, D_AC, D_BC -> tr|Θ_AB|, tr|Θ_AC|, tr|Θ_BC|; D*_AB -> tr|H_{B_1}|; tau1 -> τ; A*, B* -> A_R, B_R;
   xmin(c) -> t(c); interval endpoints lo, hi -> y_1, y_2. wrap.py extended (4-space continuation lines).
+
+### 07:02 UTC: group (3) inserted (3.127-3.131)
+- 3.127 = R1-DEG4 (1)-(3) + R1-DEG4' + R1-DEG1 + budget. Renamings: delta_w -> ε_w (δ is the deficit Σ(1/9 - c) of
+  Theorem 3.99 and Proposition 3.130(c)); K_w -> 𝒦_w (K, K_X are 3/(4ν - 1)); T_w -> t_w (T_k are the planes);
+  M_12 written as 3σ̄_w with σ_w = Σ_{N_A(w)} s_aλ_a as in the proof of 3.86(e); x_w -> x̃_w (as before 3.117).
+  Remark added (one line, from 3.86(a)): with eight planes ε_y = -χ b_y, so ||w_Y||^2 = χ^2.
+- 3.128 = R1-DD (a)-(c) + R1-AROW. Renamings: mu = <l|El> -> ν_0 (μ_a = <m|g_a> is 3.78(e) notation and appears in
+  the same proposition); Z_A -> 𝒵_A (as 𝒵_B of 3.97(e)); K' kept. Referee remarks built in: |A| = 10 needed for
+  |ν_0| <= 1/2; 𝒵_A defined only for ν_0 != 0 (no doubly uncovered pair if ν_0 = 0).
+- 3.129 = R1-TAIL-AN (a)-(c) + R1-TAIL-BB (d)-(f) as pure tail statements. (d) stated with 0.37099 (referee's
+  certificate: bb_tail_r1.py 37099 100000, 8703 boxes, re-run by me at 06:56 UTC with the same result; ref_bb.py 10009
+  boxes). Renamings: theta_XY -> ϑ_XY; eps = 3a/4 -> e; g(eps) -> G(e); the feasibility condition g <= 1 -> (iv).
+  ϑ_AX formula proved via tr|H_X| (H_X of 3.78(e)), equivalent to the agent's h_8, h_9 computation.
+  R1-TAIL-NUM corrected numbers in the paragraph after 3.129 (numerical remark).
+- 3.130 = R1-CONS (1)-(5) + the consequences in R1-TAIL-BB (e), (f). With 0.37099: def > 0.505346, δ(N) > 0.0609,
+  γ_Y(X) > 0.55794 (exact check in python). R1-CONS(4) stated with the threshold 0.37099 instead of 0.371 (same proof,
+  uses 3.129(d)). R1-TAIL-BB(e) consequence: stated as "either hypothesis gives all four pairs" (both halves of
+  3.129(e), the second being the x = 10 exchanged form accepted by the referee, plus 3.97(g) exchanged); the round-8
+  text pairs each hypothesis with two pairs. Recorded in the remark after 3.130. kappa_Y(X) -> γ_Y(X) (file notation).
+- 3.131 = R1-TRINE (a), (b) corrected: only "at least one C-event and one B-event with >= 4 neighbours"; the full
+  covering is cited from 3.110(b) (not restated as new). Referee's counterexample to "three" recorded in the remark.

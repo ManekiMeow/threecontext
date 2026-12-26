@@ -62,7 +62,7 @@ static int prep(const Box&B,Pre&P){   // 0 ok, 1 infeasible(eps), 2 symmetry, 3 
   if(kl[0].lo>kh[1].hi)return 2;
   I em=(I(4)*inv(I(3)))*(I(qm[0])+I(qm[1])-I(.25));P.emax=std::min(EMAXG,std::max(0.,em.hi));
   I h8=sqr(I(kl[0].lo,kh[0].hi))-I(.25),h9=sqr(I(kl[1].lo,kh[1].hi))-I(.25);P.h1=Imax(h8,h9);P.h2=Imin(h8,h9);
-  {double mx=-1;I sev=I(7)*inv(I(12));for(int i=0;i<NEPSC;i++){double ea=i?P.emax*i/NEPSC:0,eb=(i==NEPSC-1)?P.emax:P.emax*(i+1)/NEPSC;mx=std::max(mx,phiPiece(P,ea,eb).hi);}
+  {double mx=-1;I sev=I(7)*inv(I(12));const int NP=100;for(int i=0;i<NP;i++){double ea=i?P.emax*i/NP:0,eb=(i==NP-1)?P.emax:P.emax*(i+1)/NP;mx=std::max(mx,phiPiece(P,ea,eb).hi);}
    if(mx<=sev.lo)return 3;}
   double c[5],h[5];for(int j=0;j<5;j++){c[j]=(B.lo[j]+B.hi[j])/2;h[j]=up(std::max(up(B.hi[j]-c[j]),up(c[j]-B.lo[j])));if(h[j]<1e-290)h[j]=0;}
   I c8=Icos(c[0]),s8=Isin(c[0]),c9=Icos(c[1]),s9=Isin(c[1]);CI z={I(0),I(0)};
@@ -100,8 +100,11 @@ static bool certify(const Pre&P,double mu,double lam){
     if(!posdef(A)||!posdef(Bm))return false;
     I t=I(Z[0][0].real())+I(Z[1][1].real())+I(Z[2][2].real())+I(Z[3][3].real())-I(mu)*I(.25)-I(P.off[wi])+I(P.err[wi]);F[wi]=t.hi;}
   I F0=I(F[1]),d1=I(F[0])-F0,d2=I(F[2])-F0;double dl=std::max(0.,std::max(d1.hi,d2.hi));I del2=sqr(I(dl));I sev=I(7)*inv(I(12))*(I(2)+I(lam));
-  for(int i=0;i<NEPSC;i++){double ea=i?P.emax*i/NEPSC:0,eb=(i==NEPSC-1)?P.emax:P.emax*(i+1)/NEPSC;
-    I tot=I(lam)*phiPiece(P,ea,eb)+F0+Isqrt(del2+I(.75)*I(eb))-I(.75)*I(mu)*I(ea)-sev;if(tot.hi>0)return false;}
+  const int NC=64,NS=16;
+  for(int i=0;i<NC;i++){double ea=i?P.emax*i/NC:0,eb=(i==NC-1)?P.emax:P.emax*(i+1)/NC;
+    I tot=I(lam)*phiPiece(P,ea,eb)+F0+Isqrt(del2+I(.75)*I(eb))-I(.75)*I(mu)*I(ea)-sev;if(tot.hi<=0)continue;
+    for(int q=0;q<NS;q++){double sa=q?ea+(eb-ea)*q/NS:ea,sb=(q==NS-1)?eb:ea+(eb-ea)*(q+1)/NS;
+      I t2=I(lam)*phiPiece(P,sa,sb)+F0+Isqrt(del2+I(.75)*I(sb))-I(.75)*I(mu)*I(sa)-sev;if(t2.hi>0)return false;}}
   for(int wi=0;wi<3;wi++)FBAR[wi]=F[wi];
   return true;}
 // soundness sampler: exact (float) F_0 at random points of a certified box must be <= Fbar(w)
@@ -124,8 +127,10 @@ int main(int argc,char**argv){
   for(int i=0;i<10;i++)for(int j=0;j<10;j++)for(int a=0;a<4;a++)for(int b=0;b<nb;b++)for(int p=0;p<np;p++){Box B;int id[5]={i,j,a,b,p};
     for(int d=0;d<5;d++){double L=d<2?PI/4:PI;if(nn[d]==1&&d>=3){B.lo[d]=B.hi[d]=0;continue;}B.lo[d]=L*id[d]/nn[d];B.hi[d]=L*(id[d]+1)/nn[d];if(id[d]+1==nn[d])B.hi[d]=L+1e-15;}B.mu=3;st.push_back(B);}
   long cnt=0,cert=0,dr[4]={0,0,0,0},fail=0;double maxmu=0;int lamh[NL]={0};clock_t t0=clock();
+  int rank=argc>5?atoi(argv[5]):0,npr=argc>6?atoi(argv[6]):1;std::vector<Box> init=st;st.clear();long ninit=0,done=0;
+  for(size_t ib=0;ib<init.size();ib++){if((long)(ib%npr)!=rank)continue;ninit++;st.push_back(init[ib]);
   while(!st.empty()){Box B=st.back();st.pop_back();cnt++;
-    if((cnt&4095)==0&&(double)(clock()-t0)/CLOCKS_PER_SEC>tmax){printf("s=%+d WB=%c: TIME LIMIT boxes %ld certified %ld stack %zu\n",S,tyB,cnt,cert,st.size());return 1;}
+    if((cnt&4095)==0&&(double)(clock()-t0)/CLOCKS_PER_SEC>tmax){printf("s=%+d WB=%c part %d/%d: TIME LIMIT boxes %ld certified %ld; initial boxes completed %ld (all assigned indices < %zu), assigned %ld of %zu\n",S,tyB,rank,npr,cnt,cert,done,ib,ninit,init.size());return 1;}
     Pre P;int rc=prep(B,P);if(rc){dr[rc]++;continue;}
     double lam,bl,best=valF(P,B.mu,&bl),bm=B.mu;
     if(best>tg){double step=1.5;int dir=0;double l1,l2,f1=valF(P,bm*step,&l1),f2=valF(P,bm/step,&l2),b0=bm;if(f1<best){best=f1;bm=b0*step;dir=1;bl=l1;}if(f2<best){best=f2;bm=b0/step;dir=-1;bl=l2;}
@@ -135,6 +140,8 @@ int main(int argc,char**argv){
     double e[5];for(int d=0;d<5;d++)e[d]=P.e[d];for(int j=0;j<2;j++)e[j]+=bm*(std::fabs(P.lc[2*j]-P.lamlo[2*j])+std::fabs(P.lc[2*j+1]-P.lamlo[2*j+1]));
     int d=std::max_element(e,e+5)-e;double md=(B.lo[d]+B.hi[d])/2;if(!(md>B.lo[d]&&md<B.hi[d])){printf("cannot split\n");return 2;}
     Box B1=B,B2=B;B1.hi[d]=md;B2.lo[d]=md;B1.mu=B2.mu=bm;st.push_back(B1);st.push_back(B2);}
+  done++;}
+  printf("part %d/%d (%ld initial boxes of %zu): ",rank,npr,ninit,init.size());
   printf("m=1 s=%+d WB=%c: PROVED (interval arithmetic) boxes %ld, certified %ld, dropped eps-infeasible %ld, symmetry %ld, D_AB<=7/12 %ld, interval check failed+split %ld, max mu %.2f, %.1fs\n",
     S,tyB,cnt,cert,dr[1],dr[2],dr[3],fail,maxmu,(double)(clock()-t0)/CLOCKS_PER_SEC);
   printf("  lambda histogram:");for(int l=0;l<NL;l++)printf(" %g:%d",LG[l],lamh[l]);printf("\n");

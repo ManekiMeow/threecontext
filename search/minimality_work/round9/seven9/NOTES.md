@@ -74,3 +74,53 @@ DEADLINE: 2026-12-25 21:14:25 UTC (100 min working time)
   If every b has n_b <= 4: sum_b u_b e_b <= 0, so sum_c p_c (4 - n_c) >= 53/16. Covering at c forces n_c >= 3
   (sum_{b in N(c)} (n_b - 1) >= 9 with n_b <= 4); a degree-3 c has u_c > 1/5 (S9-DEG3), so there are at most 4 and
   sum_c p_c(4 - n_c) <= sum_{deg 3} p_c < 4 * 4/5 = 16/5 < 53/16. Contradiction. Symmetric for C.  (S9-34 is a corollary.)
+- 07:02 check_d20q.py (400 d = 20 models): with rho^2 = 1 - t^2 (>= 1/4), L2 = span(l,e), Omega'_B = P_L2 Pi_B P_L2:
+  4 rho^2 tr Omega'_B = 1 and 16 rho^4 det Omega'_B = 3a rho^2 (ratio 1 to 4e-14; proof: in the ONB (e, (l-te)/rho),
+  Omega'_B = [[1/4, sqrt3 sigma/(4rho)], [., t^2/(4rho^2)]] using nu_B = t beta_B, so det = (t^2 - 3sigma^2)/(16rho^2) = 3a/(16rho^2)).
+  Since Delta_BC = 3a(1/2 - rho^2) <= 3a rho^2: Delta_BC <= sum_{b<b'} u_b u_b' sin^2(angle(d_b,d_b')) <= Q_B in d = 20 too
+  (|P_L2 g_b|^2 = u_b/(4rho^2)), equality structure in d = 19. Hence S9-HUB holds for d = 19 and d = 20.
+  Explored (not closed): the single global inequality sum_{x in B u C} (2u_x - 1)(n_x - 4) >= 10 - 18 Delta_BC + 2W
+  (>= 53/8 + 2W) together with covering and the type lemmas; configurations with high-degree events on both sides survive
+  the coarse bounds (e.g. one degree-6 event of u ~ 0.3 per side plus ~6 degree-3 events adjacent to it is borderline:
+  needs u-mass ~ 1.01), so finishing needs a finer (LP-type, non-enumerative) argument.
+
+==========================================================================================================================
+## FINAL REPORT (seven9, round 9; written 07:08 UTC, working time ~ 75 min of 100)
+Setting: (10,10,10), A rank one with seven common trine planes, exact-trine sub-case nu_BC = 1/4 (Theta_BC = 0),
+d in {19, 20} (3.78(a)); positivity. NOT fully excluded. New results (PROVED unless said otherwise):
+ S9-EFORM  E = ll^* - ee^* - (3/2)ff^* on psi-perp (e = b' + c', f = unit vector of W - (B'+C'), only for d = 20);
+           f is orthogonal to S_B and S_C; d = 19: 4E^2 = P_L, u_x = ||P_L g_x||^2 for every event, L = span(l, e).
+ S9-TAIL   l = alpha n_8 + t e + sigma n_9 + phi f, t = beta_B + beta_C, t^2 = 3(a + sigma^2), t^2 + 3phi^2/4 = 3/4,
+           nu_B = t beta_B, nu_C = t beta_C, Delta_AB = 3a/4 + beta_C^2, Delta_AC = 3a/4 + beta_B^2, Delta_BC = 3a(t^2 - 1/2);
+           d = 19: theta_AB^2 = 13/64 + 3sigma(1-sigma)/16 in (1/16, 1/4) (same for AC with -sigma), so def(A,B), def(A,C) > 1/3.
+ S9-DET    rho^2 := 1 - t^2 >= 1/4: 16 rho^4 det(P_L2 Pi_B P_L2) = 16 rho^4 det(P_L2 Pi_C P_L2) = 3a rho^2 >= Delta_BC
+           (= in d = 19); hence Delta_BC <= Q_X = sum_{x<x' in X} u_x u_x' <= delta_X - delta_X^2/2 (X = B, C).
+ S9-CS10   (any exact-trine pair (X,Y) of 10-event contexts, Z third) |N_X(z)| + |N_Y(z)| <= 10 for every z in Z.
+ S9-ROW    t_x := (1-u_x)(n_x - 3 - U_x) = 9eps_x - 9u_x/4, 0 <= eps_x <= u_x U_x (x in B u C, both d);
+           sum_C t_c = sum_B t_b = 9 eps_tot - 9/4 <= 9 Delta_BC <= 27/16.
+ S9-TYPES  n >= 5 => u >= 4/31; n <= 2 => u >= 4/13; n = 3 => 9u/(4(1+8u)) <= U <= 9u/(4(1-u)); n = 4 => U >= (4+5u)/(4+32u).
+ S9-LIGHT  u_x < 16/295 => n_x = 4.
+ S9-DEG3   a degree-3 event whose three neighbours have degree <= 4 has u > 1/5.
+ S9-B4     THEOREM: some B-event has >= 5 C-neighbours and some C-event has >= 5 B-neighbours.
+ S9-34     Corollary: the {3,4}-pattern (left open by R1-TRINE(b)) is impossible.
+ S9-HUB    every event of B u C has u < 63/64 (both d).
+Checks: check_trine9.py, check_types9.py, check_budget9.py, check_d20q.py (all pass, errors <= 1e-14; exact rationals for
+the thresholds).
+REMAINING (exact-trine sub-case): both B and C contain events of degree >= 5 (u >= 4/31); max u < 63/64; light events
+(u < 16/295) have degree 4 and U >= (4+5u)/(4+32u); degree-3 events have u > 1/5 unless adjacent to a degree->=5 event;
+degree-<=2 events are adjacent to a degree->=6 event and have u >= 4/13; global inequality
+sum_{x in B u C} (2u_x - 1)(n_x - 4) >= 10 - 18 Delta_BC + 2W >= 53/8 + 2W.
+Rest of rank one / seven planes: x = 10 with nu_BC != 1/4, x = 11, 12: unchanged from round 8 (open).
+- 07:14 addenda for the report: (i) Delta_BC = 4 nu_B nu_C - 3a/2 re-derived from S9-EFORM (f perp S_B, S_C so
+  tr(Pi_B E Pi_C E) = tr(Pi_B E' Pi_C E') = nu_B nu_C - beta_B beta_C/2 + 1/16, and 2tr(Pi_B Pi_C E) = 1/4 from
+  tr(Pi_A Pi_B Pi_C) = 0), so no unverified input is used; (ii) S9-SCORE exact identity
+  sum_{x in B u C} (2u_x - 1)(n_x - 4) = 29/2 + 2W - 18 eps_tot  (>= 10 + 2W - 18 Delta_BC >= 53/8 + 2W).
+  Borderline example (guidance only): per side 5 degree-3 events (u ~ 0.06, adjacent to a degree-5 event of u ~ 0.13),
+  4 degree-4 events; score ~ 7.3 vs 53/8 + 2W ~ 7.57: the coarse inequalities nearly allow it, so the open part needs the
+  per-event U-constraints (sum_c U_c = sum_b u_b n_b with U_c >= ((1-u)(n-3) + 9u/4)/(1+8u)) used jointly.
+  Returning StructuredOutput now.
+- 07:16 S9-SCORE(b) (PROVED, from (*1) and W = sum_b u_b U_b >= sum_b u_b gamma+(n_b,u_b), gamma(n,u) = ((1-u)(n-3) + 9u/4)/(1+8u)):
+     sum_{c: n_c<=3} p_c (4-n_c) + sum_{b: n_b>=5} u_b (n_b - 4 - gamma(n_b,u_b))
+        >= 53/16 + sum_{c: n_c>=5} p_c (n_c - 4) + sum_{b: n_b=4} u_b g(u_b) + sum_{b: n_b<=3} u_b (4 - n_b + gamma+(n_b,u_b)).
+  Low-degree C-events not adjacent to a degree->=5 B-event are degree-3 with u > 1/5 (covering + S9-DEG3).
+  Working time used: 22.4 min (Dec 25) + ~38 min (Dec 26) ~ 61 min. Final StructuredOutput being returned (07:17).
