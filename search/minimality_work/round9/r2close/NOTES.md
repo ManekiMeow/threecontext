@@ -61,3 +61,13 @@ NEW DEADLINE: 2026-12-26 07:57:30 UTC.
   (m = 1) slack >= 0.25; chord - TF >= 4.4e-8; canonical-frame F_0 (parameters read off the model and brought into the box
   domain) = model F_0 to 7.1e-15.  C++ F0point = Python transcription to 4e-15 (12 random points).
 * W_B = reflection runs (s = +1, -1) launched 06:56 (time limit 1600 s each).
+### entry 5 (07:15 UTC) runs; m = 2 guidance
+* r2_bb.cpp v2 (adaptive eps pieces 64 x 16, PHI pre-check 100 pieces; same decisions as v1 on the P_B runs), W_B reflection
+  runs split by initial-box parity into 2 parts per s. s=+1 part 0: PROVED, 3,395,632 boxes, 285.7 s, sampler 0 violations.
+  Others running; helper r2_bb_rev.cpp (identical certificate, reverse order of initial boxes) started for s=-1 part 1.
+* m = 2, omega-elimination by a 3x3 grid in (w1, w2) (separate convexity -> piecewise bilinear upper bound; explore_v3m2.py):
+  adversarial max -0.0118 (5 starts, seed 3) and -0.0278 (6 starts, seed 11): feasible but thin; 4 corners: +0.082.
+### entry 6 (07:21 UTC)
+* s=+1, W_B reflection: part 1 PROVED (8,063,474 boxes, 677.6 s). So s = +1 is complete (P_B and reflection).
+* check_pert.py (check_pert.log): 20000 random (centre, box, point) triples: ||W(x) - W(c)||_1/2 / err_bound <= 0.9945
+  (P_L, P_B: nearly tight, as expected), 0.826 (w = 0), 0.785 (w = -s), 0.874 (reflection W_B). No violation.

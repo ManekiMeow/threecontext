@@ -1,0 +1,64 @@
+models: 800
+  H: orthonormal frames                            3.109e-15
+  H: nine (B,C) cosines = 1/2                      1.110e-15
+  H: rank E|S_A = 1 (2nd sv)                       2.647e-15
+  H: -(1st sv of E PA) + 1/2                       2.331e-15
+  H: tr(PA PB PC)                                  2.873e-15
+  H: kappa_B != 0 (n_t = 7): -||kappa_B||          -3.386e-02
+  a intrinsic = construction a                     9.992e-16
+  dim W3 = 9 (|dim-9|)                             0.000e+00
+  eig(PB+PC) on B+C in {1/2,3/2}                   0.000e+00
+  dim V8 = 8 (|dim-8|)                             0.000e+00
+  W3 - V8 is a line                                3.261e-15
+  dim f-space = d-19 (|.|)                         0.000e+00
+  EFORM: E = ll*-ee*-1.5ff*                        2.850e-15
+  EFORM(a): f perp S_B, S_C                        5.441e-16
+  EFORM: e = b'+c' (b'=2PBe, c'=2PCe)              1.821e-15
+  |b'|=|c'|=1                                      2.554e-15
+  <b'|c'> = -1/2                                   2.004e-15
+  EFORM(b): E'^2 = rho^2 P_L2                      4.580e-16
+  EFORM(d): 4E^2 = P_L (d=19)                      5.246e-15
+  TAIL: beta_B, beta_C real (|Im|)                 1.610e-15
+  TAIL: t = beta_B + beta_C                        3.220e-15
+  TAIL: phi real after f-phase (|phi| used)        0.000e+00
+  TAIL(i): t^2 = 3(a+sigma^2)                      4.885e-15
+  TAIL(i): t^2 + 3phi^2/4 = 3/4                    1.665e-15
+  TAIL(i): a + t^2 + sigma^2 + phi^2 = 1           2.442e-15
+  TAIL(i): a <= 1/4 (a - 1/4)                      -6.881e-04
+  TAIL(i): beta_B beta_C = 3a/4                    1.582e-15
+  TAIL(ii): nu_B = t beta_B                        3.220e-15
+  TAIL(ii): nu_C = t beta_C                        2.887e-15
+  TAIL(iii): Delta_BC = 3a(t^2-1/2)                7.456e-15
+  TAIL(iii): Delta_BC = 4nuBnuC - 3a/2             7.216e-15
+  TAIL(iii): Delta_BC - 3/16                       -5.161e-04
+  TAIL(iii): Delta_BC - 3a/4                       6.911e-15
+  TAIL(iii): Delta_AB = 3a/4 + beta_C^2            9.104e-15
+  TAIL(iii): Delta_AC = 3a/4 + beta_B^2            9.215e-15
+  theta_AB = sqrt((nuB-1/4)^2+3a/4)                4.163e-15
+  tr|Theta_AB| = tr|Theta_BA|                      1.943e-15
+  TAIL(iv): Delta_AB + Delta_AC = 3/4              1.310e-14
+  TAIL(iv): a + sigma^2 = 1/4                      1.582e-15
+  TAIL(iv): thAB^2 = 13/64+3s(1-s)/16              4.829e-15
+  TAIL(iv): thAC^2 = 13/64-3s(1+s)/16              5.246e-15
+  TAIL(iv): max(thAB,thAC) - 1/2                   -7.631e-07
+  TAIL(iv): 1/4 - min(thAB,thAC)                   -1.507e-03
+  DET: 4rho^2 tr Omega'_X = 1                      8.660e-15
+  DET: 16rho^4 det Omega'_X = 3a rho^2             2.914e-15
+  DET: Delta_BC - 3a rho^2 (<=0)                   6.856e-15
+  DET: d19 equality |Delta_BC - 3a rho^2|          6.856e-15
+  ROW: 2Re tr(PB PC E) = 1/4                       8.715e-15
+  ROW: 4tr(PB E PC E) = 1/4 + Delta_BC             8.715e-15
+  sum u_B = 1, sum u_C = 1                         1.310e-14
+  EFORM(c): u = 4rho^2 |P_L2 g|^2 (B)              3.830e-15
+  Theta_BC=0: |PC g|^2 = 1/4 + 3|<psi|g>|^2/4      1.203e-15
+  EFORM(c): u = 4rho^2 |P_L2 h|^2 (C)              4.385e-15
+  EFORM(c): 4|<g|Eh>|^2 - u u/(4rho^2) (<=0)       -3.601e-09
+  DET: Cauchy-Binet det = sum |det[d,d']|^2        1.752e-16
+  DET: Delta_BC - 16rho^4 sum|det|^2 (<=0)         8.354e-15
+  DET: Delta_BC - Q_X (<=0)                        -1.835e-01
+  DET: Q_X - (delta - delta^2/2) (<=0)             -1.111e-02
+  DET: d20 strict: Delta_BC - 3a rho^2 (max)       -4.466e-04
+
+real	0m3.706s
+user	0m3.533s
+sys	0m0.016s

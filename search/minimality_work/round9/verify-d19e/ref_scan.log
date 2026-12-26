@@ -1,0 +1,9 @@
+n= 2  S1: min q 0.25010, max c_a 0.0400, max c_b 0.0963 ; S2: min q 0.25010, max c_a 0.0392, max c_b 0.0775
+n= 3  S1: min q 0.05960, max c_a 0.0400, max c_b 0.1078 ; S2: min q 0.05960, max c_a 0.0399, max c_b 0.1024
+n= 4  S1: min q 0.00010, max c_a 0.0400, max c_b 0.1108 ; S2: min q 0.00010, max c_a 0.0370, max c_b 0.1108
+n= 5  S1: min q 0.07020, max c_a 0.0400, max c_b 0.1073 ; S2: min q 0.07020, max c_a 0.0322, max c_b 0.1010
+n= 6  S1: min q 0.33580, max c_a 0.0400, max c_b 0.0906 ; S2: min q 0.33630, max c_a 0.0264, max c_b 0.0674
+n= 7  S1: infeasible ; S2: infeasible
+n= 8  S1: infeasible ; S2: infeasible
+n= 9  S1: infeasible ; S2: infeasible
+n=10  S1: infeasible ; S2: infeasible

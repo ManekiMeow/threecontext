@@ -1,0 +1,14 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+realizations: 21  (event, ordered pair) instances: 1598
+  Lemma 1.1: u = 4|Eg|^2                        1.99e-14
+  G3 tr(PaPbPc)                                 4.05e-15
+  G2 2Re tr(PxPyE) = tr(PxPy) - 3               9.99e-15
+  G1 row identity (general, with theta)         4.55e-14
+  G4 counting identity (general SCORE(a))       1.35e-13
+  G5 sum eps_Y = sum eps_X                      4.44e-16
+info: edges (x,y) with 4|<g_x|Eg_y>|^2 > u_x u_y in general realizations: 20 of 5572
+
+real	0m0.385s
+user	0m0.202s
+sys	0m0.027s

@@ -71,3 +71,63 @@ Found 3.120-3.123 (group (1)) already in exclusions/13 (lines ~3249-3380). Conti
   text pairs each hypothesis with two pairs. Recorded in the remark after 3.130. kappa_Y(X) -> γ_Y(X) (file notation).
 - 3.131 = R1-TRINE (a), (b) corrected: only "at least one C-event and one B-event with >= 4 neighbours"; the full
   covering is cited from 3.110(b) (not restated as new). Referee's counterexample to "three" recorded in the remark.
+
+### 07:26 UTC: group (4) inserted (3.132-3.137, eight planes in (10,11,11))
+- 3.132: H8-PHI0 (a), H8-DEG2 (b; only the new part 3Q_N >= nu kappa and the degree-2 bound, citing 3.118(c) for
+  m(N) = (3 - kappa)/9 and noting that it sharpens 3.118(c)(ii)), COLB (c). COL-CS only in the remark after 3.132, as
+  the referee found it equivalent to 3.86(e) + 3.101(a). Referee's remark on the non-sharp constant (theta_ex) in the
+  remark; COLB's chi > 1/2 formula stated with 2 sqrt(nu) chi < 1 (and varpi = infinity at equality), as the referee asked.
+- 3.133: YZ-CALC parts not in 3.119(d) (YZR, YZDEG, YZT2, YZ3P, YZ3P-A, YZSA in the |Y| = 11 form, YZSIGN) + TAIL-COVER.
+  YZM itself is 3.119(d) and is only quoted entrywise (M_yz).
+- 3.134: K2-CLASSES, K2-DEG, K2-DREQ (d), K2-X0COL (e), twin lemma = K2-TWIN-P1(a) (f).
+- 3.135: K2-SUB (a), K2-SUB+ (b), K2-M4 (c). 3.136: K2-TWIN-P1(b),(c) as (a),(b); K2-P2 (c, computer-assisted); K2-R (d).
+- Theorem 3.137: K2-CLOSE+ (computer-assisted only through 3.136(c)). K2-RED only as a remark after 3.137.
+- Renamings: theta*_X -> varpi_X (ϖ_X); rho_a -> |r_a|^2 and the function rho(u) = 9u/(1-u) (rho_n is used in 3.86(e));
+  K(u) -> k(u) (K_X is the D_X constant); g(u) -> q(u) (g_x are events); u_low -> u_-; Psi(U') -> 𝒫(U') (Psi_y in 3.86(e));
+  phi(u) = u/(1-u) eliminated (phi_x); W_a = Re(r_a conj f_x0) -> xi_a (W_a is used in 3.86(c)); D -> 𝒟 (D_Y graphs);
+  H = sum of u over d_a = 1 -> H_1; Lambda -> 1 - H_1 (Lambda_N); heavy events h, h', h'' -> e, e', e'' (h = El);
+  y*, y'' -> x*, x'' (X general); configurations (P), (P1), (P2), (R) -> 𝒞_3, (b), (c), 𝒞_2 ((R) is the row identity of
+  3.117(c)); Gam, Gam' -> Γ_+, Γ_-; the entry rho of C -> <yh_2|zh_2> (as in 3.119); N = G - 2K -> 𝒩; the matrix H = CC^*
+  written out; Omega = span(alpha_1, alpha_2) -> 'the span' (Omega is 4EΠ_AE); alpha, beta, gamma -> alpha_x (gamma_Y(X)).
+  Kept d_a, A_0, N_0, p_1, m_4, x_0, X_0, X_1, X_2 (local; d_a/A_0 occur only in unrelated local remarks/proofs).
+- Re-ran cert_p2b.py 1/6 256 at 07:15 UTC: OK, min gap 0.02647538, Psi(1/2) <= 0.41674542 (log in my scratchpad).
+  Recomputed the hand chains (1/6 and 0.1459) and the constants 1/64, 25/124, 3/8, 25/133, 108/133, 158/399, 50/133 in python.
+- No gap found. Every K2 step re-checked by hand while writing (see the proofs); the corollary of K2-X0COL with a
+  d_a = 0 event in N_0 handled as the referee noted.
+
+### 07:31 UTC: group (5) inserted (Corollary 3.138, dimension 19; D19C-PM and D19C-SDP-SAT as remarks)
+- 3.138 = D19C-DEG1COVER, split into (a) c_a <= 1/200 => sum over B - b >= 36 - C(n_b - 1, 2) (the degree-one
+  sharpening of 3.122(a)) and (b) c_a <= 0.045 c_b => 1/326 < c_a <= 1/200, c_b > 0.068, n_b = 4, bound 33. The
+  covering of A - a in B and C and the "some z in C" conclusion are cited from 3.122(a), the "some y in B - b"
+  conclusion also from 3.122(c) (not restated as new). The referee's wording point (33 needs n_b = 4, i.e. rho <= 0.045)
+  is built into the split. Named "Corollary" since everything follows from 3.100(a), 3.116(e),(f) and 3.122.
+  Renaming: rho = c_a/c_b written out as c_a <= 0.045 c_b (q in 3.116(f)); PRIOR-COLID -> the column identity of the
+  proof of 3.91(b) (as in the proof of 3.116(e)); f_y -> f_A(y), U_y kept.
+- D19C-PM: remark after 3.138 (model, its properties, r_X = 9, cosines 1/3 and 1/sqrt3; needs the zero pattern),
+  including the referee's correction "equality in the Ky Fan bound only for T in A".
+- D19C-SDP-SAT: same remark (0.216 at c = c' = 0.108 unchanged with 11 and with 9 vectors; f_Y = 0.3); the referee's
+  nit applied: sdp_unc.py gives 0.17766 for the 3-path program of 3.92(b) (not 8/45, which is the certified bound).
+- Recomputed 1/(326*0.045) = 0.068166 and (4 - U)U/(1 - U)^2 = 0.195143 at U = 9/200 in python. No gap.
+- All five groups are now written (3.120-3.138). Next: header, file list, section 7 intro, Open questions, README, RESULTS.
+
+### 07:34 UTC: exclusions/13 header, file list and Section 7 introduction updated
+- Statements line: 3.120-3.138 added before 3.57 (types: Lemma 3.123, Lemma 3.125, Theorem 3.126, Theorem 3.137,
+  Corollary 3.138, the rest Propositions).
+- Computation files: two bullets for the round-8 folders d19c, r2gap, r1seven, h8close and verify-* (scripts cited
+  in 3.120-3.138; the referee's binary ref_bb_iv_v named as a compile of round6/verify-rank2/ref_bb_iv.cpp, as in 3.125).
+- Section 7 intro: five bullets for 3.120-3.138 (the 3.117-3.119 bullet now ends with ';'); the proof-folder and
+  referee-report sentence extended by round 8.
+
+### 07:44 UTC: Open questions of Section 7 rewritten; one cross-reference fixed
+- New window 0.006656 < eps < 0.1479 (n_t = 6), 0.00334 < eps < 0.1479 (n_t = 5), citing Theorem 3.126(c); the
+  rank-two conjecture kept ("it always does" = RK2-56DEG-CLOSE, verdict unverifiable as a conjecture). The round-7
+  monotonicity conjecture kept but marked as not supported for n_t = 5 (referee of R2G-NUM); the old "B&B is the next
+  step" replaced by the round-8 dead end (tau = 0.51, 0.505 > 900 s; tau = 0.50 only eps <= 0.0092) and next ideas.
+- Eight planes: two rigid events impossible when varpi_Y < 1/6 or varpi_Z < 1/6, in particular chi_Y < 1/3 or
+  chi_Z < 1/3 (Theorem 3.137); open: two rigid events with varpi_Y, varpi_Z >= 1/6, one, none; "(Y, Z): only 3.119"
+  -> "only 3.119 and 3.133".
+- Rank one: 3.127-3.131 named; escaping configurations and the exact-trine case as open (round-8 notes).
+- Dimension 19: the degree-one alternative now reads "c_a > 0.045 c_b, or c_a <= 1/200, |N_A(b)| = 4, ..." (3.116(f),
+  Corollary 3.138); r_X needs the zero pattern; the second-order count of Theorem 3.94 as the suggested next step.
+- Fixed in the remark after Theorem 3.126: "the monotonicity in eps conjectured after Theorem 3.113" -> "conjectured in
+  round 7 (Open questions)"; there is no conjecture after Theorem 3.113 (it was in the Open questions paragraph).
