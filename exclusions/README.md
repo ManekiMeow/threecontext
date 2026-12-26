@@ -98,6 +98,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [90-path-pair-against-triple](90-path-pair-against-triple.md) | A path meets an opposite triple containing a path | Theorem 3.93ao | RESULTS.md §3.10 |
 | [91-three-six](91-three-six.md) | Row and column bounds when a singleton faces (3,4) | Theorem 3.116af | RESULTS.md §3.10 |
 | [92-leaf-caps](92-leaf-caps.md) | A singleton forces all nine other rows into the range three to five | Theorem 3.116ag | RESULTS.md §3.10 |
+| [93-sole-leaf](93-sole-leaf.md) | Singleton as the only low event | Theorem 3.116ah | RESULTS.md §3.10 |
 
 ## Old section numbers
 

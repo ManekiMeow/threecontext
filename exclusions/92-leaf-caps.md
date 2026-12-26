@@ -20,8 +20,8 @@ Set J=N_A(b), H=A∖J, D=B∖{b}. Join x to all of H and join b to
 every row missing J. These operations are compatible and preserve
 triangle freedom. Put S=N_C(b)∖{x} and R=C∖({x}∪S) after these
 additions. Thus every row of R meets J. Write n=|S| and h=|H|.
-By [Theorems 3.116ab](86-four-shape.md) and
-[3.116ae](89-three-five.md) [Theorem 3.116p](67-no-eight.md) and [Proposition 3.116c](36-leaf.md)
+By [Theorems 3.116ab](86-four-shape.md),
+[3.116ae](89-three-five.md), [Theorem 3.116p](67-no-eight.md) and [Proposition 3.116c](36-leaf.md)
 the possibilities are
 
     (n,h) = (1,4), (1,5), (1,6), (1,7), (2,6), (2,7).
