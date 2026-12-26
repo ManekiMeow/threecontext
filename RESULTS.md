@@ -552,6 +552,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48o and Corollary 3.48p](exclusions/107-pair-gap.md).** In every dimension, each
   (10,10,10) pair satisfies ‖P_X E P_Y‖²_F > 1/1000. This quantitative gap from an exact pair
   improves the global angle bound to **D < 11/8 − 1/50000**.
+* **[Theorem 3.48q](exclusions/108-commutator-spread.md).** In every dimension
+  **D+C+Q ≤ 243/8**, with a further cubic improvement for Q>20.
+  This couples the angle error and the fourth moment of the cross-context products.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

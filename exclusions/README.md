@@ -113,6 +113,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [105-overlap-range](105-overlap-range.md) | A sum of squares for each pair and Q > 18 + 1/12 | Theorem 3.48k | RESULTS.md §3.8 |
 | [106-spread](106-spread.md) | Principal cosine spread and fourth-moment bounds | Theorem 3.48l, Propositions 3.48m–n | RESULTS.md §3.8 |
 | [107-pair-gap](107-pair-gap.md) | A quantitative gap from every exact pair | Theorem 3.48o, Corollary 3.48p | RESULTS.md §3.8 |
+| [108-commutator-spread](108-commutator-spread.md) | A joint bound on D, C and Q in all dimensions | Theorem 3.48q | RESULTS.md §3.8 |
 
 ## Old section numbers
 
