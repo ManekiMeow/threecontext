@@ -84,7 +84,8 @@ In particular each pair must obey (2) also in higher dimension
 when T>1/2. When T=3/4 the span already has dimension 19 by
 [Corollary 3.48h](101-angle-all.md). The two endpoints describe
 equality conditions on projections. Their compatibility with
-the event supports remains open.
+the event supports is ruled out at the upper endpoint by
+[Theorem 3.48s](111-upper-endpoint.md).
 
 ## A commutator estimate in dimension 19
 

@@ -162,8 +162,8 @@ class Whole(Projected):
                 [total(g[i][j] for i in l for j in r) for l in ids] for r in ids
             ]
 
-    def build(self):
-        D, min_edges = DEGREES, 84
+    def build(self, degrees=DEGREES):
+        D, min_edges = degrees, 84
         super().build(D, min_edges)
         low = total(p.r for p in self.rows(0) if min(p.degree()) < 3)
         self.pos.append(30 * low - self.one)

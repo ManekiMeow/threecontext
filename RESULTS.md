@@ -557,6 +557,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   This couples the angle error and the fourth moment of the cross-context products.
 * **[Theorem 3.48r](exclusions/110-joint-line.md).** Retaining the contributions of each opposite pair
   improves this to **D+C+Q+(2/5) max(0,Q−20) ≤ 243/8** in every dimension, strictly when Q>20.
+* **[Theorem 3.48s](exclusions/111-upper-endpoint.md).** In every dimension **Q < 81/4**.
+  The equality geometry would force a two-coordinate identity on every pair of events,
+  incompatible with the joint degree and projection moments by an exact integer certificate.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
