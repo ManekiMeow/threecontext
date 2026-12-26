@@ -4,7 +4,7 @@
 every probability equal to 1/10. This holds in every dimension over ℝ or ℂ,
 with arbitrary overlap weights. In particular the entire scalar-defect case
 of [Lemma 3.29](08-scalar-defect.md) is excluded.
-[Theorem 3.28b](17-near-uniform.md) extends the proof to an explicit
+[Theorem 3.28b](18-weighted-local.md) extends the proof to an explicit
 neighbourhood of the uniform distribution.
 
 The proof is analytic. It counts ways in which two events share neighbours

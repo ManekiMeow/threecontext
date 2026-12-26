@@ -1,6 +1,8 @@
 # An explicit neighbourhood of the uniform distribution
 
-**Theorem 3.28b (quantitative strengthening of Theorem 3.28a).** In every thirty-event
+The [strengthened proof](18-weighted-local.md) gives a radius of 1/200 in the same normalization.
+
+**Theorem 3.28b (first version).** In every thirty-event
 three-context GHZ realization, over ℝ or ℂ in any dimension,
 
     max_x |10 p_x − 1| > 1/10000.
