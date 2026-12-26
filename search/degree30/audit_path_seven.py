@@ -6,7 +6,7 @@ from itertools import combinations, product
 from verify_path_seven import SevenPath, Split, EXTENDED
 
 
-def check(k0, m0, h0, level=None):
+def check(k0, m0, h0, level=None, reflected=False):
     # Edges of a triangle-free example. Each pair is connected.
     a = [0, *range(6, 15)]
     b = [3, 4, 5, *range(15, 22)]
@@ -25,7 +25,38 @@ def check(k0, m0, h0, level=None):
 
     for i in b[3:]:
         add(i, 0)
-    if level is None:
+    if reflected:
+        for v, pat in zip(
+            a[1:],
+            [(1, 2)] * k0
+            + [(1, 5)] * m0
+            + [(2, 3)] * h0
+            + [(4,), (3, 5), (4,), (3, 4), (4, 5), (4,), (3, 5)],
+        ):
+            for j in pat:
+                add(v, j)
+            for l in [15 + (v - 6) % 7, 15 + (v - 5) % 7]:
+                add(v, l)
+        L, J, Q = 6 + k0, 6 + k0 + m0, 6 + k0 + m0 + h0
+        for w, pat in zip(
+            c[2:],
+            [
+                (L, J, Q),
+                (L, J + 1),
+                (L, Q),
+                (J + h0 - 1, Q),
+                (Q, Q + 2),
+                (J, Q + 1),
+                (L + m0 - 1, Q + 2),
+                tuple(range(6, L)) + tuple(range(Q, 15)),
+            ],
+        ):
+            for v in pat:
+                add(w, v)
+            for u in b:
+                if not any(adjacent(v, u) for v in pat):
+                    add(w, u)
+    elif level is None:
         for i, mask in enumerate([0, 0, 2, 4, 0, 1, 2, 4]):
             for j in range(3):
                 if mask >> j & 1:
@@ -93,7 +124,7 @@ def check(k0, m0, h0, level=None):
                 if j not in q and adjacent(i, j):
                     parent[j] = i
                     q.append(j)
-        assert len(q) == 20, (k0,m0,h0,level,part,set(part)-set(q))
+        assert len(q) == 20, (k0, m0, h0, level, part, set(part) - set(q))
 
         def put(i, j, v):
             inner[i, j] = v
@@ -126,7 +157,12 @@ def check(k0, m0, h0, level=None):
     def match(p, k):
         return p == tuple(sorted(i for i in range(6) if adjacent(k, i)))
 
-    s = SevenPath(k0, m0, h0) if level is None else Split(k0, m0, h0, level)
+    if reflected:
+        from verify_unique_seven import Reflected
+
+        s = Reflected(k0, m0, h0)
+    else:
+        s = SevenPath(k0, m0, h0) if level is None else Split(k0, m0, h0, level)
     xs = [0] * len(s.ids)
     xs[0] = 1
     ext = list(range(22, 30))
@@ -260,6 +296,50 @@ def check(k0, m0, h0, level=None):
                 xs[i] += val
         else:
             raise ValueError(name)
+    if reflected:
+        # Rebuild the reflected partner Gram blocks from their vectors.
+        def rb(p, side):
+            return [(i, 2 * f) for i, f in proj(p, side)] + [(i, -f) for i, f in p]
+
+        m = len(s.blocks) - 2 * len(s.I[1:])
+        for side in (c, b):
+            for i in s.I[1:]:
+                b0 = s.blocks[m]
+                m += 1
+                X = [[0] * len(b0) for _ in b0]
+                for y in classes[i]:
+                    top = [yy(y, p) if j else f0(p) for j, p in s.names if j in (0, i) and p != -1]
+                    rest = []
+                    for (u, v), q in s.pairs.items():
+                        if i not in (u, v):
+                            continue
+                        other = v if u == i else u
+                        for typ in q:
+                            rest.append(
+                                rb(
+                                    co(
+                                        [
+                                            z
+                                            for z in classes[other]
+                                            if z != y and flag(y, z) == typ.flag
+                                        ]
+                                    ),
+                                    side,
+                                )
+                            )
+                    rest.extend([rb(co([0]), side), rb(co([y]), side)])
+                    cols = top + rest
+                    assert len(cols) == len(b0)
+                    for j, p in enumerate(cols):
+                        for z, t in enumerate(cols):
+                            X[j][z] += dot(p, t)
+                err = max(
+                    abs(X[j][k] - sum(xs[l] * z for l, z in q.items()))
+                    for j, row in enumerate(b0)
+                    for k, q in enumerate(row)
+                )
+                assert err < 1e-8, (m, err)
+
     err = max(abs(sum(xs[i] * x for i, x in row.items())) for row in s.eq)
     print(k0, m0, h0, level, len(s.eq), err)
     if err > 1e-8:
@@ -274,3 +354,5 @@ if __name__ == "__main__":
         check(*case)
     for level in (0, 1):
         check(1, 3, 3, level)
+    for case in [(0, 2, 3), (0, 3, 3), (1, 2, 2)]:
+        check(*case, reflected=True)

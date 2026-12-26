@@ -884,6 +884,12 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   toward the other context have **pairwise disjoint** neighbourhoods.
   A two-edge path therefore allows at most three such rows in that
   direction. The third context has arbitrary size.
+* **[Theorem 3.93ai (global uniqueness of a (7,2) event)](exclusions/71-unique-seven.md).**
+  In any (10,10,10) extension **at most one event among all thirty** has
+  degrees seven and two in either order. If x in C sees seven in A and two
+  in B, then t_x=9p_x<1/2 and no other event of C or B has side degree
+  seven. In a maximal extension the only possible singleton then goes
+  from an A-neighbour of x to a B-nonneighbour of x.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,

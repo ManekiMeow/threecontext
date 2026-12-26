@@ -76,6 +76,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [68-path-four](68-path-four.md) | Four low rows have pairwise disjoint neighbourhoods | Theorem 3.93ah | RESULTS.md §3.10 |
 | [69-four-rows](69-four-rows.md) | At reverse degree four every nonleaf pair shares a neighbour | Theorem 3.116q | RESULTS.md §3.10 |
 | [70-four-across](70-four-across.md) | Eight rows all meet the same four columns | Proposition 3.116r | RESULTS.md §3.10 |
+| [71-unique-seven](71-unique-seven.md) | At most one (7,2) event in the entire support | Theorem 3.93ai | RESULTS.md §3.10 |
 
 ## Old section numbers
 
