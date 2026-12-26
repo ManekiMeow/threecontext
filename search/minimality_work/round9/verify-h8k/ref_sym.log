@@ -1,0 +1,34 @@
+OK    COLB-EX: beta = t^*Bt
+OK    COLB-EX: u = |a|^2+|b|^2+4 sqrt(nu) chi Re(conj a b)
+OK    COLB-EX: det(B - lG) = q(l)
+OK    COLB-EX: q(1/6) = (1 - chi^2(6+nu))/36
+OK    COLB-EX: q(0) = -nu chi^2/4
+OK    COLB-EX: closed-form root (+1) solves q
+OK    COLB-EX: closed-form root (-1) solves q
+OK    K2-CLOSE-EX: ((3-sqrt5)/2)^2 = (7-3sqrt5)/2
+OK    K2-CLOSE-EX: chi^2 = (7-3sqrt5)/2 is a root of chi^4 - 7chi^2 + 1
+   chi_* = 0.381966011250
+OK    K2-OPEN-REGION: (1-sqrt(6/7))/2 solves nu(1-nu) = 1/28
+   interval: (0.037089950, 0.96291005)
+OK    K2-OPEN-REGION: (1-nY)(1-nZ) - nY nZ = 1 - nY - nZ
+OK    COLB-EX+: c d + c d^2/(9-n+U) = 6 c d/(9-n+U) at d = n-3-U
+OK    COLB-EX+(iii): n=5: rho = 36/5, u = rho/(9+rho) = 4/9
+OK    COLB-EX+(iii): n=6: rho = 18, u = rho/(9+rho) = 2/3
+OK    COLB-EX+(iii): n=7: rho = 36, u = rho/(9+rho) = 4/5
+OK    COLB-EX+(iii): n=8: rho = 72, u = rho/(9+rho) = 8/9
+OK    COLB-EX+(iii): n=9: rho = 180, u = rho/(9+rho) = 20/21
+OK    COLB-EX+(i): d/dU (n-3-U)/(9-n+U) = -6/(9-n+U)^2
+OK    CROSS: 4Re(conj(P)(phi-P)) = 4U(1-U)Phi^2 - 4c delta(1-2U) - 36c|R|^2
+OK    K1-DREQ d=1: 3(3/4-p)^2 - (45/4)p(1-3p) = (147/4)(p-3/14)^2
+OK    K1-DREQ d=2: (3/4-p)^2 - (9/16)p(2/3-p) = (25/16)(p-3/5)^2
+OK    K1-DREQ: rho = 45/4 -> u = 5/9
+OK    K1-DREQ: rho = 9/16 -> u = 1/17
+OK    K1-DREQ d=1 extremal value at c = 1/14
+OK    K1-DREQ d=2 extremal value at c1 = c2 = 1/10
+OK    K1-TWIN: kappa^2 c/(1-9c) = (1-12c)^2/(16c(1-9c))
+OK    K1-EXTREME: (C) first component s + 3 m s/(4c) = 3 s at m = 8c/3
+OK    K1-EXTREME: g/(9+rho') = 8c/3
+OK    K1-EXTREME: cross_x = (2/3)(1 - g + 12c)
+   sum over X_1 with sum c = 1/3, sum g = 9: -2/3
+OK    K1-EXTREME: cross_x phase independent
+ALL OK
