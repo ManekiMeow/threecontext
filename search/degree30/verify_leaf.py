@@ -1,4 +1,4 @@
-"""Exact certificate for the neighbour of a leaf (Proposition 3.116c)."""
+"""Exact certificates for the neighbour of a leaf and three degree-two rows."""
 import gzip
 import json
 from itertools import product
@@ -25,10 +25,15 @@ def summed(rows, key):
 
 
 class Leaf(System):
-    """The three groups in C are x, the other n neighbours of b and the rest."""
+    """Use a singleton x, a distinguished group of n other rows and the rest.
 
-    def __init__(self, n):
+    In the main proof the group consists of the other neighbours of b.
+    With degree_two=True it consists of three rows of degree two into B.
+    """
+
+    def __init__(self, n, degree_two=False):
         super().__init__()
+        self.degree_two = degree_two
         self.sizes = (1, n, 9-n)
         self.mass_c = [self.var('mass', i) for i in range(3)]
         a = self.mass_c[0]
@@ -46,6 +51,12 @@ class Leaf(System):
         self.pos = [row for row in self.pos if any(row.values())]
 
         # H is the complement in A of the neighbours of b.
+        if degree_two:
+            table = self.tables[B]
+            self.eq.append(total(row[0] for d, row in table.items() if d[0]) - self.one)
+            self.eq.append(total(row[0] for d, row in table.items() if d[1]) - 2*n*self.one)
+            self.pos.append(14*n*self.one - 15*self.mass_c[1])
+            return
         upper = 8 if n == 5 else n+2
         size_h = total(row[0] for d, row in self.tables[A].items() if d[0])
         self.pos.append(upper*self.one - size_h)
@@ -59,10 +70,16 @@ class Leaf(System):
         for d in product(*(range(v+1) for v in self.sizes)):
             if not 1 <= sum(d) <= 8:
                 continue
-            if y == A and (d == (1, 0, 0) or (d[1] and not d[0])):
+            if y == A and d == (1, 0, 0):
                 continue
-            if y == B and d[0] and d != (1, self.sizes[1], 0):
-                continue
+            if self.degree_two:
+                if y == B and (d[0] + d[1] > 1 or (d[0] and not d[2])):
+                    continue
+            else:
+                if y == A and d[1] and not d[0]:
+                    continue
+                if y == B and d[0] and d != (1, self.sizes[1], 0):
+                    continue
 
             def var(*key):
                 return self.var('middle', y, d, *key)
@@ -82,7 +99,7 @@ class Leaf(System):
             for i in active:
                 if d[i] > 1:
                     self.pos.append(d[i]*e[i] - h[i][i])
-            count = self.one if y == B and d[0] else var('count')
+            count = self.one if y == B and d[0] and not self.degree_two else var('count')
             self.pos.extend([count - t, 44*t - 3*count, count - total(e)])
             table[d] = count, t, w, e, h
         self.eq.append(total(row[0] for row in table.values()) - 10*self.one)
@@ -95,6 +112,9 @@ class Leaf(System):
         delta = int(i == j)
         a = [1] if (i, j) == (0, 1) else [0, 1]
         b = [int(j == 1)] if i == 0 else ([1] if i == j == 1 else [0, 1])
+        if self.degree_two:
+            a = [0, 1]
+            b = [0] if j == 1 else [0, 1]
         rows = [self.profile(i, j, flags) for flags in product(a, b)]
 
         def equate(key, value):
@@ -156,6 +176,8 @@ class Leaf(System):
             c = base + 4
             private = [not (i == 0 and j == 1 and y == B),
                        not (i == 0 and j == 1 and y == A)]
+            if self.degree_two:
+                private = [not (i == 0 and y == B and shared), True]
             if shared:
                 mass, cross = var((y, 'T')), var((y, 'h'))
                 if i == 0 and y == B:
@@ -199,6 +221,10 @@ class Leaf(System):
                     put(root, q, f)
                     put(3-root, q, cross)
                 self.pos.append(8*r-s-mass)
+                if self.degree_two and (i, j)[k] == 1 and y == B:
+                    self.pos.extend([2*r-s-mass, s+mass-r, 14*r-15*t[k]])
+                    if shared:
+                        self.pos.append(2*r-count)
             self.pos.append(9*r-mass-row[y,0,'S']-row[y,1,'S'])
 
         # The only possibly nonzero cross terms are between opposite
@@ -266,13 +292,14 @@ class Leaf(System):
         self.blocks.append(principal(g, [j for j in range(16) if j not in (3,9,15)]))
 
 
-def verify(n, cert):
-    problem = Leaf(n)
+def verify(n, cert, degree_two=False):
+    problem = Leaf(n, degree_two)
     constant, remainder = residual(problem, cert)
     error = 900*sum(abs(v) for v in remainder.values())
     if constant + error >= 0:
         raise ValueError(f"No strict separation for n={n}")
-    print(f"n={n}  variables={len(problem.ids)}  blocks={len(problem.blocks)}  "
+    label = 'L111' if degree_two else f'n={n}'
+    print(f"{label}  variables={len(problem.ids)}  blocks={len(problem.blocks)}  "
           f"bound={constant+error}")
 
 
@@ -281,3 +308,5 @@ if __name__ == '__main__':
         certificates = json.load(stream)
     for n in range(1, 6):
         verify(n, certificates[str(n)])
+    with gzip.open(FILE.with_name('leaf_three.json.gz'), 'rt') as stream:
+        verify(3, json.load(stream), degree_two=True)

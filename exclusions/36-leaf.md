@@ -182,3 +182,44 @@ Numerical discovery used the dual iterates from
 `generate_projections.select_equations`. Apply `generate.round_dual`
 and insert zeros for the omitted equations. Solver status is not
 used in the proof. Only the integer checks above certify exclusion.
+
+## A leaf and three degree-two rows
+
+**Corollary 3.116d (integer certificate).** In a (10,10,10)
+realization, if a row in C has just one B-neighbour, at most
+**two** C-rows can have exactly two B-neighbours. In particular
+at least seven C-rows have at least three. This holds also in
+triangle-free extensions of the support, with all degrees taken
+in the extension.
+
+Indeed suppose x has sole neighbour b and choose three
+degree-two rows. Their three pairs of columns are disjoint from
+each other and from b by the [forest theorem](37-forest.md).
+Use the same argument as in §§2–5 above with the following
+changes.
+
+* Keep x in group 0, take the three selected rows as group 1 and
+  all six other rows as group 2. Use no assumptions on the size of
+  H or the total degree at b.
+* In A keep all triples allowed by the general degree bounds
+  except (1,0,0), still impossible by Proposition 3.116b. In B
+  require d₀+d₁ ≤ 1 and exclude (1,0,0) by Proposition 3.116a.
+  Exactly one column has d₀=1 and six have d₁=1.
+* For pairs in groups (0,1) and (1,1) the common B-cell is empty.
+  Otherwise leave both common-cell flags open. If x shares a
+  B-neighbour with another row, the common B-cell has size one
+  and x has no private B-neighbours. No other private cell is
+  required to be empty.
+* For every group-1 row the mass of its B-neighbourhood is between
+  one and two. Its common B-cell with any other row has size at
+  most two. The row mass is at most 14/15 by the sector bound
+  M(9−M)/(9+3M) at neighbourhood mass M ≤ 2. Apply this bound
+  both to the group total and within each pair profile.
+
+With these changes the [same checker](../search/degree30/verify_leaf.py)
+builds 690 variables and 76 positive semidefinite blocks.
+The [sixth certificate](../search/degree30/leaf_three.json.gz) gives
+
+    0 ≤ c + 900∑|a_i| = −98051774372933556749.
+
+This proves the claim. ∎
