@@ -306,6 +306,10 @@ Proofs: [01-basic-bounds](exclusions/01-basic-bounds.md), [03-dimension-19](excl
 * **Corollary 3.2.** In (10,10,10), (10,10,11) and (10,10,12) no event is rigid; in (10,11,11) only the 10-event context
   can contain one. *Idea:* a rigid event has neighbourhood weight 1/3 in a 10-event context, which forces three rigid
   events there.
+* **[Theorem 3.2a](exclusions/116-deficit-floor.md).** Every event facing two ten-event contexts has
+  **p < 1111/10000** in any dimension, whatever the size of its own context. In particular every
+  (10,10,10) deficit 1−9p exceeds 1/10000. Three neighbours would overspend the deficit on
+  missing partners. Four on each side would force an integer count too close to 3/2.
 * **Lemma 3.3 (E-budget).** Σ_{y∈I_l} |⟨g_y|E|g_x⟩|² ≤ (1 − 9c_x)/4 for every event x and context l. The entries are
   explicit: ½⟨g_y|g_x⟩ + (2-path weight) − (3/2)√(c_xc_y). *Idea:* Bessel's inequality and Lemma 1.1.
 * **Corollary 3.4 (covering).** c_x·c(B_0(x)) ≤ 1/9 − c_x and c_x·c(D_2(x)) ≤ 1/9 − c_x. Here B_0(x) (another context)
