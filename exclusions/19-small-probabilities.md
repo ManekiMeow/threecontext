@@ -18,7 +18,8 @@ and extends it to unequal partner sizes. The lower bound for N=20 rules
 out the small-ratio regime in Proposition 3.116(f) since c_a/c_b > 3/44
 for **every** pair in (10,10,10), by c_b ≤ 1/9. In particular no event
 with a single neighbour b can have c_a ≤ 0.045 c_b. This still leaves
-all the reverse degrees 2 through 6 to consider at larger ratios.
+the reverse degrees 2 through 6 to consider at larger ratios.
+[Propositions 3.116a–b](20-single-neighbour.md) give further restrictions.
 
 ## Setup
 
@@ -199,8 +200,10 @@ of the remaining eight events has probability below 1/9. Thus
 c_a+c_x > 1/9, or equivalently c_a c_x > (1/9−c_a)(1/9−c_x).
 The disk in Proposition 3.72(a) is then strictly in the right half-plane.
 This strengthens Propositions 3.115(d) and 3.116(d) independently of the
-small-probability bound. It gives a path in at least one of the two
-orders through B,C. The problem of forcing both orders is distinct.
+small-probability bound. Proposition 3.13 already guarantees a path
+in at least one order through B,C below 33. The extra conclusion here
+is strict positivity of the real part of the weighted sum. It need
+not follow from path existence alone because of possible cancellations.
 
 ## Verification
 

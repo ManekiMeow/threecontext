@@ -3270,8 +3270,8 @@ Theorem 3.81, except for the mixed profiles excluded in Theorem 3.88; mixed prof
 m = 3, …, 6 and in the case (10, 12) for m = 1, …, 6. The sector case q_A ∥ q_B of Theorem 3.77 contains every split of a
 dimension-19 realization. It is also open whether every cross degree is at least 2 in dimension 19; Propositions 3.83,
 3.92, 3.93, 3.100 and 3.114–3.116 give quantitative constraints, and an event a with N_B(a) = {b} remains possible only
-with 1/132 < c_a ≤ 1/25 and c_a/c_b > 3/44 by [Theorem 3.94a](19-small-probabilities.md). This also gives c > 1/400
-in the ten-event contexts of (10,10,12).
+with 1/132 < c_a ≤ 14/351, c_a/c_b > 7/100, 2 ≤ |N_A(b)| ≤ 6 and |N_C(b)| ≥ 2 by [Theorem 3.94a](19-small-probabilities.md)
+and [Propositions 3.116a–b](20-single-neighbour.md). Theorem 3.94a also gives c > 1/400 in the ten-event contexts of (10,10,12).
 
 ## 8. Which pairs extend
 

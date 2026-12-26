@@ -25,6 +25,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [17-near-uniform](17-near-uniform.md) | First explicit excluded neighbourhood of uniform probabilities | Theorem 3.28b (earlier bound) | RESULTS.md §3.4 |
 | [18-weighted-local](18-weighted-local.md) | Weighted common-neighbour inequalities and a larger excluded neighbourhood | Theorem 3.28b (strengthened) | RESULTS.md §3.4 |
 | [19-small-probabilities](19-small-probabilities.md) | Probability bounds for ten-event contexts and a 3-path consequence | Theorem 3.94a | RESULTS.md §3.10 |
+| [20-single-neighbour](20-single-neighbour.md) | Reverse degrees, probability ratios and no consecutive single neighbours | Propositions 3.116a–b | RESULTS.md §3.10 |
 
 ## Old section numbers
 
