@@ -47,10 +47,10 @@ class ReverseFive(System):
         s.first_r = 1
         if marked is not None:
             a, b = {'S': (1, 0), 'R': (0, 1)}.get(marked, marked)
-            if pq is not None or n != 3 or h != 7 or not (0 <= a <= 3 and 0 <= b <= 6):
+            if pq is not None or not (0 <= a <= n and 0 <= b <= 9-n):
                 raise ValueError("unexpected marked-row case")
-            s.N = tuple(v for v in (a, 3-a, b, 6-b) if v)
-            s.first_r = 2 if 0 < a < 3 else 1
+            s.N = tuple(v for v in (a, n-a, b, 9-n-b) if v)
+            s.first_r = 2 if 0 < a < n else 1
         s.pq = pq
         s.Jsets = None
         if pq is not None:

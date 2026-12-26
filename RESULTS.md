@@ -1110,6 +1110,9 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
 * **[Proposition 3.116v (three common neighbours at a singleton)](exclusions/78-leaf-counts.md).**
   In a maximal extension let x in C see only b in B and let b see just x,u in C.
   If u sees three A-columns then each sees three to six C-rows.
+* **[Theorem 3.116w (no opposing singletons)](exclusions/79-opposed.md).**
+  In any (10,10,10) realization if x in C sees only b in B then every
+  event of B has at least two actual C-neighbours. No maximality is needed.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over

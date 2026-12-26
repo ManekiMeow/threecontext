@@ -60,9 +60,10 @@ def graph(n, h, pq):
     return e
 
 
-def check(pq):
+def check(pq, n=4, h=None, marked=None):
     """Evaluate every equality and compare each block with its direct vectors."""
-    n, h = 4, 8 if pq else 7
+    if h is None:
+        h = 8 if pq else 7
     trial.E = E = graph(n, h, pq)
     trial.MASS[20:] = [21, 109, 108, 109, 109, 108, 109, 109, 109, 109]
     assert sum(trial.MASS[20:]) == 1000
@@ -75,6 +76,10 @@ def check(pq):
         p, q = pq
         r = groups.pop()
         groups.extend(g for g in (r[:p], r[p : p + q], r[p + q :]) if g)
+    if marked is not None:
+        i, j = marked
+        a1, a2 = groups
+        groups = [v for v in (a1[:i], a1[i:], a2[:j], a2[j:]) if v]
     K0 = len(groups)
     off = K0 + 2
 
@@ -85,7 +90,7 @@ def check(pq):
         )
 
     sides = [A[:h], A[h:], BCX[1:], (10,)]
-    s = ReverseFive(pq)
+    s = ReverseFive(pq, n=n, h=h, marked=marked)
     vals = Counter({0: one})
 
     def add(key, v):
@@ -200,7 +205,7 @@ def check(pq):
         ids = [
             a
             for a in range(9)
-            if (u or a not in (4, 5, 6)) and (u != K0 - 1 or a not in (0, 2, 5, 8))
+            if (u >= s.first_r or a not in (4, 5, 6)) and (u != K0 - 1 or a not in (0, 2, 5, 8))
         ]
         fixed.extend(sum((single_row(k)[i] for k in g), []) for i in ids)
     direct.append([[t * s.P for t in rw] for rw in gram(fixed)])
@@ -274,7 +279,7 @@ def check(pq):
         keep = [
             a
             for a in range(len(cols))
-            if a != 0 and not (i == 0 and a in (11, 12, 13)) and not (i > 0 and a == 16)
+            if a != 0 and not (i < s.first_r and a in (11, 12, 13)) and not (i >= s.first_r and a == 16)
         ]
         direct.append([[mat[a, k] for k in keep] for a in keep])
     if len(direct) != len(s.blocks):
@@ -285,7 +290,7 @@ def check(pq):
     for k, row in enumerate(s.eq):
         if val(row):
             raise AssertionError(f'bad identity {k} for {pq}')
-    print(f'{pq}  {len(s.eq)} identities and {len(direct)} Gram matrices checked')
+    print(f'{n=} {h=} {pq=} {marked=}  {len(s.eq)} identities and {len(direct)} Gram matrices checked')
 
 
 if __name__ == '__main__':
@@ -293,3 +298,8 @@ if __name__ == '__main__':
         raise RuntimeError('Run without -O to test assertions')
     for label, pq in cases():
         check(pq)
+    for h in (5, 6, 7):
+        for marked in (None, (0, 1)):
+            check(None, n=2, h=h, marked=marked)
+    for marked in ((3, 3), (0, 5), (2, 3), (1, 3), (3, 1)):
+        check(None, n=3, h=7, marked=marked)
