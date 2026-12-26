@@ -32,6 +32,9 @@ GRAPHS = {
 
 
 class Local(System):
+    width, fixed, contexts = N, FIXED, CONTEXTS
+    projected_zeros = False
+
     def __init__(self, cross):
         super().__init__()
         self.edges = {(0, 2), (1, 2), (0, 3), (0, 4), (1, 5), (1, 6)} | cross
@@ -75,6 +78,7 @@ class Local(System):
                 if self.edges.isdisjoint(product(t, r))]
 
     def extend(self, c):
+        N, FIXED, CONTEXTS = self.width, self.fixed, self.contexts
         gs = [self.gs[c, pat] for pat in self.patterns(c)]
         g, old = self.g, FIXED[c]
         size = 10-len(old)
@@ -95,6 +99,7 @@ class Local(System):
                                + total(g((i, j), v) for i in old) - g((j,), v))
 
     def gram(self, c, pat):
+        N, FIXED, CONTEXTS = self.width, self.fixed, self.contexts
         extra = c is not None
         colours = CONTEXTS + ((c,) if extra else ())
         cells = [tuple(i for i, a in enumerate(colours) if a == b) for b in range(3)]
@@ -172,6 +177,10 @@ class Local(System):
                     if v[1] < 0 and w[1] >= 0:
                         return g(w, (i,))
                     return g(v, (j,))
+                if self.projected_zeros:
+                    for a, b in [(v[1], j), (w[1], i)]:
+                        if a >= 0 and a != b and possible(a, b):
+                            return Form()
                 return Form() if i == j else var(v, w)
             if colour(v) == colours[j]:
                 return g((i,), (j,))

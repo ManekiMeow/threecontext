@@ -90,6 +90,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [82-path-isolated](82-path-isolated.md) | Three pairs including a two-edge path | Theorem 3.93am | RESULTS.md §3.10 |
 | [83-opposite-triples](83-opposite-triples.md) | Coupling triples of low rows on opposite sides | Theorem 3.93an | RESULTS.md §3.10 |
 | [84-leaf-cover](84-leaf-cover.md) | Coverage of two triples at a reverse-two singleton | Proposition 3.116z | RESULTS.md §3.10 |
+| [85-leaf-shape](85-leaf-shape.md) | Two remaining shapes between the pair and the triple | Proposition 3.116aa | RESULTS.md §3.10 |
 
 ## Old section numbers
 
