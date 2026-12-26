@@ -83,6 +83,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [75-four-columns](75-four-columns.md) | Four reverse neighbours restrict all columns | Theorem 3.116t | RESULTS.md §3.10 |
 | [76-opposite-contacts](76-opposite-contacts.md) | Matching contacts on opposite sides of a path | Theorem 3.93al | RESULTS.md §3.10 |
 | [77-four-unique](77-four-unique.md) | A singleton facing four contacts is unique | Theorem 3.116u | RESULTS.md §3.10 |
+| [78-leaf-counts](78-leaf-counts.md) | A singleton facing two contacts and a triple | Proposition 3.116v | RESULTS.md §3.10 |
 
 ## Old section numbers
 
