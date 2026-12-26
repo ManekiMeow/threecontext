@@ -1040,6 +1040,7 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In Proposition 3.116i, u has at least **three** neighbours in A as well.
   Thus if h=5 then u has exactly three in A. The proof separates ten cases
   by counting the additional contacts at two proposed A-neighbours of u.
+* **[Proposition 3.116k (two disjoint triples)](exclusions/62-reverse-partition.md).** If x in C sees only b in B and b sees four in C and two in A, the two A-neighbours of b partition the remaining six C-rows into triples by actual contacts. Each missing contact across this partition has an actual common neighbour in B.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
