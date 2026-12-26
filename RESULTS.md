@@ -555,6 +555,8 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48q](exclusions/108-commutator-spread.md).** In every dimension
   **D+C+Q ≤ 243/8**, with a further cubic improvement for Q>20.
   This couples the angle error and the fourth moment of the cross-context products.
+* **[Theorem 3.48r](exclusions/110-joint-line.md).** Retaining the contributions of each opposite pair
+  improves this to **D+C+Q+(2/5) max(0,Q−20) ≤ 243/8** in every dimension, strictly when Q>20.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

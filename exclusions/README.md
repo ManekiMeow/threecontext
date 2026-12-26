@@ -115,6 +115,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [107-pair-gap](107-pair-gap.md) | A quantitative gap from every exact pair | Theorem 3.48o, Corollary 3.48p | RESULTS.md §3.8 |
 | [108-commutator-spread](108-commutator-spread.md) | A joint bound on D, C and Q in all dimensions | Theorem 3.48q | RESULTS.md §3.8 |
 | [109-walks](109-walks.md) | Integer neighbour counts, path moments and bounds on cancellation | Research tool | RESULTS.md §3.10 |
+| [110-joint-line](110-joint-line.md) | An improved joint bound on the fourth moments and Q | Theorem 3.48r | RESULTS.md §3.8 |
 
 ## Old section numbers
 

@@ -22,7 +22,7 @@ def apply(s, dimension19):
     D, C, Q = [32 * s.var("four", "sum", c) for c in "DCQ"]
     X = 32 * s.var("four", "fifth")
     slope_cuts.apply(s, D, Q, dimension19, C, X)
-    # Notes 105–108. In the last inequality use only the linear part.
+    # Notes 105–108 and 110. Use the two linear inequalities of Theorem 3.48r.
     s.pos.extend(
         [
             12 * Q - 217 * s.one,
@@ -30,5 +30,6 @@ def apply(s, dimension19):
             1173 * s.one + 20 * Q - 80 * (D + 2 * C),
             68749 * s.one - 50000 * D,
             243 * s.one - 8 * (Q + D + C),
+            1535 * s.one - 40 * (D + C) - 56 * Q,
         ]
     )

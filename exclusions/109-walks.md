@@ -22,7 +22,7 @@ feasibility or exclusion claim is based on the optimizer status.
 [neighbourhood sums](97-global-moments.md), the following path tests,
 the [weighted commutator cuts](104-angle-overlap.md) and linear bounds
 from notes [105](105-overlap-range.md), [106](106-spread.md),
-[107](107-pair-gap.md) and [108](108-commutator-spread.md).
+[107](107-pair-gap.md) [108](108-commutator-spread.md) and [110](110-joint-line.md).
 In the formulas below t_i=10p_i. Degree pairs are ordered by the named
 contexts. The marks include the indicator of the specified profile.
 All averaging includes the permutations of context names.
