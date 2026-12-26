@@ -874,6 +874,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   b,d in B. Each of b,d sees two to five in C, they see at most three
   in common and **four to seven in union**. Integer certificates remove
   28 of 43 profiles of the two neighbourhood sizes and their intersection.
+* **[Theorem 3.93ag (four low rows force witnesses)](exclusions/61-four-antichain.md).**
+  In a direction between positive ten-event contexts with four degree-two rows,
+  no outside row contains one of the four pairs. Each of the four rows has an
+  actual path through B then A to each outside row. This uses a positive
+  semidefinite test for the occurrence of even one containment.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
