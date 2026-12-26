@@ -402,7 +402,7 @@ Proofs in [05-uniform-probabilities](exclusions/05-uniform-probabilities.md) and
 * **[Theorem 3.28b (quantitative version, strengthened)](exclusions/18-weighted-local.md).** Every thirty-event
   realization has some event with |c_x − 1/10| > 1/2000, fifty times the [earlier radius](exclusions/17-near-uniform.md).
   The weighted two- and four-event inequalities also apply away from uniformity. For example, two disjoint
-  pairs in one context, each pair without common neighbours, have combined probability below 0.39959.
+  pairs in one context, each pair without common neighbours, have combined probability below 2/5−1/810.
   Within the excluded interval four events cannot form two such pairs. The remaining positive terms
   in the double count form a matching by the two- and three-event inequalities.
 

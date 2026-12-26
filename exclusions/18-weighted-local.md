@@ -69,22 +69,9 @@ Every incident dot product is 6. The singleton coefficients vanish,
 giving (3).
 
 **Corollary for arbitrary probabilities on thirty events.** Two disjoint
-far pairs in a context have total mass strictly below 0.39959.
-
-Indeed write the sum of the two t values on a pair as 2−d. Then
-9t_i+t_i′ ≤ 10 for partners i,i′ gives 1−9d/8 ≤ t_i ≤ 1+d/8.
-Across pairs, t_i+t_j ≥ 2−9D/8. If some k_ij ≤ 1, use τ_ij=−1/8
-there and zero elsewhere. Since T_ij ≤ 10/9,
-
-    0 ≤ 10D − (15/64)(2−9D/8) + (192/529)·10/9,
-
-so D ≥ 10640/1667937. Otherwise the four disjoint common sets cover
-at least eight of twenty events, so ∑T_ij ≥ 20−12·10/9 = 20/3.
-Use τ_ij=1/22 throughout to get
-
-    0 ≤ 10D + (45/484)(8−2D) − (528/4489)·20/3,
-
-so D ≥ 8764/2132275. Both bounds exceed 0.0041.
+far pairs in a context have total mass strictly below 2/5−1/810.
+See [Section 6](#6-a-quantitative-deficit-for-two-far-pairs) for the
+proof using separate weights on the four rows.
 
 **A local version.** If |t_x−1| ≤ 0.0082 everywhere, there is at most
 one far pair in each context. Indeed these pairs form a matching by
@@ -216,6 +203,79 @@ The corresponding summand in the lower bound exceeds this by at least
 4−2s_A+binom(s_A,2) ≥ 1 for every integer s_A ≥ 0. This contradiction
 proves Theorem 3.28b. ∎
 
+## 6. A quantitative deficit for two far pairs
+
+Retain the notation of Section 2 in a (10,10,10) realization. We show
+D>1/81 with no restriction on the probabilities. Write the sum of the
+two t values on a far pair as 2−d. Then 9t_i+t_i′ ≤ 10 for partners
+i,i′ gives 1−9d/8 ≤ t_i ≤ 1+d/8. Across pairs, t_i+t_j ≥ 2−9D/8.
+Suppose D ≤ 1/81 and order the pairs so that the first has d ≤ 1/162.
+
+The first pair has at most six neighbours in B combined, and likewise in C.
+Indeed take only these two rows, w=(1,1), M with diagonal 3 and off-diagonal
+−1. Assign (2+a)e_i to each B-neighbour of i and 2e_i on C. Assign zero
+to events meeting neither row. With Q the combined t-mass in B, (1) gives
+
+    0 ≤ 10d + 2a(Q−3(2−d)) + a²Q       for all real a.
+
+Hence (Q−3(2−d))² ≤ 10dQ, which implies Q<20/3 because at 20/3 the left
+minus the right is decreasing in d up to d=1/162, where the difference
+is 169/2916. The difference increases with Q for Q≥20/3.
+Seven events in B would have Q ≥ 20/3 by t_z ≤ 10/9. This proves the claim.
+
+The four cross pairs ij have one row in each far pair. Every z in B∪C
+meets no such row, a single one (private), or a cross pair (shared).
+If some cross pair is itself far, one row i has two far
+partners of total probability P. Proposition 3.93(a) gives P ≤ 1−9p_i,
+impossible since each of the four t_i ≥ 71/72.
+Call a cross pair sparse if exactly one z meets both. Mark all sparse
+pairs, stopping at two. Put s equal to the number marked.
+Select 2−s rows of the first far pair with at most 2(2−s) private
+neighbours in total. For s=0 the shared neighbours number at least eight,
+so at most four of the first pair's twelve neighbours are private. For
+s=1 at least seven are shared, so some row has at most two private.
+For s=2 there is nothing to select.
+
+Take w the four-vector of ones and M with diagonal 3, entry −1 between
+partners, and the following cross entries. Orient each cross pair i,j from the
+first far pair to the second. Set a_i=1/10 for a selected row, 0
+otherwise. Set M_ij=M_ji=−1/8 on marked pairs and M_ij=3a_i/2, M_ji=0
+on unmarked pairs. Give private neighbours of row i weight (2+a_i)e_i.
+For a shared neighbour of i,j give weight b e_i+c e_j with
+
+    3b+M_ij c=3(2+a_i),   M_ji b+3c=6.
+
+This makes (1) applicable with h_i=3(2+a_i) on either side. Give weight
+zero to all others. The squared norm is
+
+    10D − ∑_i 12a_i t_i + ∑_i (2+a_i)a_i R_i
+       + ∑_{ij cross} [F(M_ij)t_i + F(M_ji)t_j + (G(b)+G(c)) T_ij],
+
+where R_i,T_ij are the t-masses of private and shared neighbours,
+F(x)=x²+2x, G(x)=x²−2x.
+
+First assign to every cross pair the unmarked weights. Then b=c=2, so the last
+sum amounts to 2F(3/20)t_i per selected row. Combined with the preceding
+two sums, the total contribution is at most 2−s times
+
+    (−111/200)(143/144) + (21/100)(20/9) = −811/9600.
+
+Indeed t_i ≥ 143/144 on the first pair and the total private count was
+chosen accordingly. Now changing a marked pair from unmarked to marked
+decreases the squared norm by more than 5/81. To see this, if a_i=0 the
+change is at most
+
+    (−15/64)(2−9D/8) + (192/529)(10/9) ≤ −50555/812544 < −5/81,
+
+using t_i+t_j ≥ 2−9D/8, b=c=48/23 and T_ij ≤ 10/9. If a_i=1/10,
+then b=6288/2875 and c=6012/2875. The change is even smaller since
+
+    [G(b)+G(c)−192/529](10/9) < (129/400)(143/144) ≤ F(3/20)t_i.
+
+Thus the norm squared is strictly below 10D−2(5/81) ≤ 0, impossible. ∎
+
+## Verification
+
 [Exact arithmetic checker](../search/weighted30_local.py) for the
-constant bounds, signs, endpoints and three-row certificate, run with
+constant bounds, signs, endpoints and three- and four-row certificates, run with
 `python search/weighted30_local.py`. No support enumeration is needed.

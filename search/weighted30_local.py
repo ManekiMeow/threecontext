@@ -95,22 +95,38 @@ def triple():
 
 def four():
     rho = F(".0082")
-    for tau, count in [(-F(1, 8), 1), (F(1, 8), 2), (F(1, 22), None)]:
+    for tau, count in [(-F(1, 8), 1), (F(1, 8), 2)]:
         v = 6/(3+tau)
         assert v*(3+tau) == 6
         a, b = tau**2 + 2*tau, 2*v*v - 4*v
         assert b == -24*tau/(3+tau)**2 and 2*a < 10
-        if count:
-            upper = 10*rho + 2*(1-rho)*a + count*(b+rho*abs(b))
-            print(f"Four rows, k={count}: {upper}")
-            assert upper < 0
-        if tau < 0:
-            defect = -(2*a + F(10, 9)*b)/(10-F(9, 8)*a)
-            assert defect == F(10640, 1667937) > F(".0041")
-        if count is None:
-            defect = -(8*a + F(20, 3)*b)/(10-2*a)
-            assert defect == F(8764, 2132275) > F(".0041")
+        upper = 10*rho + 2*(1-rho)*a + count*(b+rho*abs(b))
+        print(f"Four rows, k={count}: {upper}")
+        assert upper < 0
     assert 2*(1-rho) > 10-9*(1-rho)
+
+
+def deficit():
+    D, d, Q = F(1, 81), F(1, 162), F(20, 3)
+    assert (Q-3*(2-d))**2 - 10*d*Q == F(169, 2916) > 0
+    assert 2*(Q-6) > 10*d and 6*(Q-3*(2-d)) < 10*Q
+    lo = 1-9*d/8
+    assert lo == F(143, 144) and 11*(1-9*D/8) > 10
+    a = F(1, 10)
+    unmarked = 3*a/2
+    coeff = unmarked**2 + 2*unmarked
+    assert coeff == F(129, 400)
+    cost = (-12*a+2*coeff)*lo + (2+a)*a*F(20, 9)
+    assert cost == -F(811, 9600) < -5*D
+    for private, b, c in [(0, F(48, 23), F(48, 23)), (a, F(6288, 2875), F(6012, 2875))]:
+        assert 3*b-c/8 == 3*(2+private) and 3*c-b/8 == 6
+        change = -F(15, 64)*(2-9*D/8) + (b*b-2*b+c*c-2*c)*F(10, 9)
+        if private:
+            change -= coeff*lo
+        else:
+            assert change == -F(50555, 812544)
+        assert change < -5*D
+    print("Combined probability of two far pairs is below 2/5 - 1/810.")
 
 
 def bounds():
@@ -129,6 +145,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
     four()
+    deficit()
     bounds()
     pairs()
     triple()
