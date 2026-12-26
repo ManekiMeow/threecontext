@@ -594,6 +594,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   The distance from 81/4 splits into three nonnegative terms controlling the two extreme cosines,
   the remaining deviations and the third projection. The resulting comparison of event bases
   preserves enough of the weighted-deficit argument to exclude an explicit interval.
+* **[Theorems 3.48ad–ae](exclusions/120-signed-angles.md).** In dimension 19 the deviations
+  |2κ−1| of each pair are weakly majorized by **each** sign list of 2E in magnitude.
+  If k is the smaller sign count, at most **4k dimensions** remain outside common trine planes.
+  A single eigenvalue of either sign forces exactly seven planes, including the rank-three case.
+  The angle comparison has a correction for higher dimensions.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
