@@ -82,6 +82,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [74-seven-singleton](74-seven-singleton.md) | A (7,2) event excludes all singletons | Theorem 3.93ak | RESULTS.md §3.10 |
 | [75-four-columns](75-four-columns.md) | Four reverse neighbours restrict all columns | Theorem 3.116t | RESULTS.md §3.10 |
 | [76-opposite-contacts](76-opposite-contacts.md) | Matching contacts on opposite sides of a path | Theorem 3.93al | RESULTS.md §3.10 |
+| [77-four-unique](77-four-unique.md) | A singleton facing four contacts is unique | Theorem 3.116u | RESULTS.md §3.10 |
 
 ## Old section numbers
 
