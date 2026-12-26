@@ -223,7 +223,7 @@ inequality of Proposition 3.44 is available for that question.
 * r_v(H) ≤ 11. In particular, the colour classes of all proper 3-colourings, and all supports of optimal fractional
   3-colourings, together span an affine space of dimension at most 11.
 * At most two components between any two contexts, and dim(S_k ∩ S_l) ≤ 2 (Lemma 3.47).
-* α(H) ≤ 13 (Proposition 3.48).
+* α(H) ≤ 11 by [Proposition 3.48c](94-dimension-spectral.md), improving the inertia estimate of 13 above.
 
 None of the upper bounds comes near 18.
 * There are no rigid events (Corollary 3.2) and at most two components per pair. So the combinatorial sources of
