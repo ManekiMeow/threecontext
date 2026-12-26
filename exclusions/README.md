@@ -86,6 +86,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [78-leaf-counts](78-leaf-counts.md) | A singleton facing two contacts and a triple | Proposition 3.116v | RESULTS.md §3.10 |
 | [79-opposed](79-opposed.md) | Singletons cannot point in opposite directions | Theorem 3.116w | RESULTS.md §3.10 |
 | [80-four-cap](80-four-cap.md) | Reverse four forces only degrees three and four apart from x | Theorem 3.116x | RESULTS.md §3.10 |
+| [81-chain](81-chain.md) | Singletons cannot form a directed chain | Theorem 3.116y | RESULTS.md §3.10 |
 
 ## Old section numbers
 
