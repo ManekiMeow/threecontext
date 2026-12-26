@@ -605,6 +605,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   A joint inequality charges the deficits of all low events to the small eigenvalues.
   In the second alternative a low event costs at least 1/4, so there are at most three per
   context counting both sides together.
+* **[Joint projection and incidence tests](exclusions/122-incidence.md).** The `--joint` model keeps
+  the two sums of neighbouring event vectors and their projections together with the spectral measures.
+  It charges [signed frame entries](exclusions/122-signed-entries.md) to the deficits at both ends of each edge.
+  The incidence and sign identities pass the exact H33 and refined H33 controls.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

@@ -41,11 +41,11 @@ def inputs(s):
     return data, pairs
 
 
-def apply(s, *, nonedges=True):
-    return build(s, *inputs(s), nonedges=nonedges)
+def apply(s, *, nonedges=True, edge_tables=None):
+    return build(s, *inputs(s), nonedges=nonedges, edge_tables=edge_tables)
 
 
-def build(s, data, pairs, *, nonedges=True):
+def build(s, data, pairs, *, nonedges=True, edge_tables=None):
     # Edge columns Y, r, U, V, z swap under reversal to Y, r, U, -z, -V.
     def flip(i):
         return [0, 1, 2, 4, 3][i]
@@ -66,6 +66,8 @@ def build(s, data, pairs, *, nonedges=True):
                 if d == h:
                     g[flip(i)][flip(a)] = g[flip(a)][flip(i)] = (sign(i) * sign(a)) * v
         s.blocks.append(g)
+        if edge_tables is not None:
+            edge_tables[d, h] = g
         for i in range(5):
             for a in range(5):
                 G[d][i][a].add(g[i][a])

@@ -117,6 +117,11 @@ def main():
         "--spectra", action="store_true", help="add --products, frame and principal angle measures"
     )
     parser.add_argument(
+        "--joint",
+        action="store_true",
+        help="add --spectra with incidence sums and signed frame columns",
+    )
+    parser.add_argument(
         "--normalize", action="store_true", help="rescale large Gram blocks for the numerical solve"
     )
     layers = parser.add_mutually_exclusive_group()
@@ -137,7 +142,7 @@ def main():
     args = parser.parse_args()
     if args.penalty <= 0 or args.regularization <= 0 or args.iterations < 1:
         parser.error("Expected positive solver parameters")
-    if (args.walks or args.products or args.spectra) and args.no_angles:
+    if (args.walks or args.products or args.spectra or args.joint) and args.no_angles:
         parser.error("The path and product tests need the angle layer")
     s = problem(
         paired=args.paired,
@@ -147,6 +152,7 @@ def main():
         walks=args.walks,
         products=args.products,
         spectra=args.spectra,
+        joint=args.joint,
     )
     print(
         "Variables, PSD blocks, equations, scalar inequalities",

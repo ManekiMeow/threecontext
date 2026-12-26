@@ -207,9 +207,11 @@ def problem(
     classes=False,
     walks=False,
     products=False,
-    spectra=False
+    spectra=False,
+    joint=False,
 ):
     """One model covering every ordered degree, including both low degrees."""
+    spectra = spectra or joint
     products = products or spectra
     s = Whole(paired)
     s.build()
@@ -244,7 +246,22 @@ def problem(
                 angle_measures.apply(s, entry, dim=dimension19)
                 if dimension19:
                     sign_kernel.tangents(s)
-            rootwords.link(s, entry, *edge_commutator.apply(s))
+            edge_tables = {} if joint else None
+            G, N = edge_commutator.apply(s, edge_tables=edge_tables)
+            rootwords.link(s, entry, G, N)
+            if joint:
+                import incidence
+                import incidence_projection
+                import pair_charge
+                import signed_angles
+                import signed_paths
+
+                aux = incidence.apply(s, G, N)
+                incidence_projection.apply(s, G, N, aux, entry)
+                pair_charge.apply(s, G, N, edge_tables)
+                signed_angles.apply(s, entry, dim=dimension19)
+                signed_paths.apply(s, G, N, dim=dimension19)
+                pair_charge.link_sign(s, edge_tables)
     elif walks or products:
         raise ValueError("The path cuts require the angle layer")
     elif dimension19:
