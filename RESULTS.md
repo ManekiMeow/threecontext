@@ -590,6 +590,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   ordered degree to both signs of the frame spectrum and the two principal lines at each angle of
   the opposite pair. The sign comparisons hold jointly through order seven, including a correction
   for extra dimensions. The two new measure constructions have exact checks on projection triples.
+* **[Theorem 3.48ac](exclusions/119-upper-stability.md).** In every dimension **Q < 20.249999**.
+  The distance from 81/4 splits into three nonnegative terms controlling the two extreme cosines,
+  the remaining deviations and the third projection. The resulting comparison of event bases
+  preserves enough of the weighted-deficit argument to exclude an explicit interval.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
