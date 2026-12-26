@@ -783,6 +783,12 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   any fourth row touching the cycle, and the isolated cycle contradicts a norm bound.
   Together with 3.93k–l, this leaves **only sizes one and nine** for a nonempty proper
   tight Hall set, each requiring an event with just one neighbour.
+* **[Theorem 3.93o (degree-two rows)](exclusions/37-forest.md).**
+  In any direction between two positive ten-event contexts, the two-element
+  neighbourhoods form a simple forest with at most five edges and at most three
+  edges per component. If a singleton occurs in that direction, there are at most
+  three two-element neighbourhoods and they are pairwise disjoint. The third context
+  is unrestricted. Twelve integer matrices exclude the forbidden subgraphs.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
