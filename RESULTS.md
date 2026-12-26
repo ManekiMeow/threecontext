@@ -865,6 +865,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   more columns. To exclude both five-edge forests of 3.93u, retain a row
   of maximum remaining mass and all the column projections. The third context
   may have arbitrary size.
+* **[Theorem 3.93ae (at most one two-edge path)](exclusions/57-two-paths.md).**
+  In any direction between positive ten-event contexts at most one column
+  can meet two degree-two rows. Consequently in (10,10,10) at most one
+  event in C has degrees (7,2) into A,B in that order.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,

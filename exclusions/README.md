@@ -62,6 +62,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [54-four-four](54-four-four.md) | No (4,4) column at a singleton | Proposition 3.116h | RESULTS.md §3.10 |
 | [55-path-exception](55-path-exception.md) | Both pairs of a two-edge path have witnesses | Theorem 3.93ac | RESULTS.md §3.10 |
 | [56-five-low](56-five-low.md) | At most four rows of side degree two | Theorem 3.93ad | RESULTS.md §3.10 |
+| [57-two-paths](57-two-paths.md) | At most one two-edge path | Theorem 3.93ae | RESULTS.md §3.10 |
 
 ## Old section numbers
 
