@@ -1055,6 +1055,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In the setting of 3.116m, a and c have disjoint C-neighbourhoods of
   sizes three and four. All seven contacts and all witnesses for the missing
   contacts are forced on the actual support.
+* **[Proposition 3.116o (five opposite contacts at reverse degree two)](exclusions/66-leaf-path.md).**
+  In a maximal triangle-free extension, let x in C see five in A and just b
+  in B. If b sees only x,u in C, the degrees of u into A and B are
+  **(3,4) or (3,5)**.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
