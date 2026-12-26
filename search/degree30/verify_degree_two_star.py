@@ -19,9 +19,9 @@ def cases():
         yield (1,)+(14,)*k, ((0, 1) if k < 3 else (0,)), True
 
 
-def local(case):
+def local(case, initial=(3, 5, 9)):
     extra, closed, flexible = case
-    masks = (3, 5, 9) + extra
+    masks = initial + extra
     edges = [tuple(j for j in range(4) if k >> j & 1) for k in masks]
     m = len(edges)
     names = gram(edges)
@@ -54,8 +54,8 @@ def local(case):
     return names, equations, target(m)
 
 
-def check(masks, data):
-    names, equations, rhs = local(masks)
+def check(masks, data, initial=(3, 5, 9)):
+    names, equations, rhs = local(masks, initial)
     scale, weights, lower = data
     values = [scale, *weights, *[x for r in lower for x in r]]
     if any(type(x) is not int for x in values) or scale <= 0:

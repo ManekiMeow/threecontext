@@ -48,6 +48,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [40-low-mass](40-low-mass.md) | At least three events per context have both side degrees at least three | Theorem 3.93r | RESULTS.md §3.10 |
 | [41-comparable-triples](41-comparable-triples.md) | Three rows confined to four columns are pairwise incomparable | Theorem 3.93s | RESULTS.md §3.10 |
 | [42-degree-two-star](42-degree-two-star.md) | No three-edge star | Theorem 3.93t | RESULTS.md §3.10 |
+| [43-degree-two-path](43-degree-two-path.md) | No three-edge path | Theorem 3.93u | RESULTS.md §3.10 |
 
 ## Old section numbers
 

@@ -812,6 +812,12 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In any positive ten-event context, at most two rows of degree two towards B
   can meet the same column of B. The other sizes are unrestricted. Thus the
   forest in Theorem 3.93o is a union of paths, and four patterns remain in 3.93s.
+* **[Theorem 3.93u (two edges per component)](exclusions/43-degree-two-path.md).**
+  In any positive ten-event context, the three degree-two neighbourhoods {1,2},
+  {2,3}, {3,4} cannot occur together. Between two tens, **only isolated edges
+  and two-edge paths remain**. Opposite a (6,3) event, the three patterns left in
+  Theorem 3.93s all contain an actual induced six-cycle with three different
+  actual witnesses for its three missing pairs.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
