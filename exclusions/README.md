@@ -95,6 +95,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [87-double-singleton](87-double-singleton.md) | No event with two singleton sides | Theorem 3.116ac | RESULTS.md §3.10 |
 | [88-converging](88-converging.md) | At most one singleton among all sixty side degrees | Theorem 3.116ad | RESULTS.md §3.10 |
 | [89-three-five](89-three-five.md) | Three reverse contacts leave three or four on the other side | Theorem 3.116ae | RESULTS.md §3.10 |
+| [90-path-pair-against-triple](90-path-pair-against-triple.md) | A path meets an opposite triple containing a path | Theorem 3.93ao | RESULTS.md §3.10 |
 
 ## Old section numbers
 

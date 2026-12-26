@@ -7,7 +7,7 @@ from random import Random
 import numpy as np
 
 from audit_disjoint_four import flow
-from verify_opposite_triples import CASES, Side, Joint, forest, col, row
+from verify_opposite_triples import CASES, Side, Joint, Shared, forest, col, row
 
 X = (0,1,2)
 Y = (3,4,5)
@@ -19,6 +19,8 @@ def support(code,low,other,reverse):
     triples = ((0,3,5),(2,4,6),(1,3,7),(0,6,8),(2,5,9),(4,7,8),(1,6,9))
     for j,d in zip(low,forest(code)):
         g[j,list(d)] = True
+    if len(low)==2:
+        triples += ((2,3,8),)
     for j,d in zip(other+(Z[::-1] if reverse else Z),triples):
         g[j,list(d)] = True
     return g
@@ -31,8 +33,9 @@ def synthetic(x,y):
     for group in (c,b,a):
         t[group] *= 9/t[group].sum()
     g = np.diag(t.astype(complex))
+    shared = (2,) if x=="12" else ()
     cb = support(x,X,Y,False)
-    ca = support(y,Y,X,True)
+    ca = support(y,Y+shared,X[:2] if shared else X,True)
     ba = ~(cb.T @ ca)
     for i,j,adj in ((c,b,cb),(c,a,ca),(b,a,ba)):
         g[i,j] = flow(adj,t[i],t[j],rand)
@@ -41,7 +44,9 @@ def synthetic(x,y):
 
 
 def assign_side(code,g,mask,low,other,b,a):
-    s = Side(code)
+    s = Side(code,len(other))
+    m = len(low)
+    col = s.column
     vals = np.zeros(len(s.ids))
     vals[0] = 1
     seen = {0}
@@ -89,14 +94,14 @@ def assign_side(code,g,mask,low,other,b,a):
             mats = [local(v,p) for p in s.actions if hit(p)]
             if mats:
                 used.append(v)
-                vg += np.mean([w.real for w in mats],axis=0)/7
-                vh += np.mean([ray(w,3) for w in mats],axis=0)/7
+                vg += np.mean([w.real for w in mats],axis=0)/(10-m)
+                vh += np.mean([ray(w,m) for w in mats],axis=0)/(10-m)
         for i,j in product(range(len(vg)),repeat=2):
             assign(block[i][j],vg[i,j])
         for i,j in product(s.fixed,repeat=2):
             assign(s.h[z](i,j),vh[i,j])
     assert sorted(used)==sorted(other+Z)
-    for d in range(3):
+    for d in range(m):
         av = np.mean([ray(local(Z[0],p),d) for p in s.actions],axis=0)
         for key,j in s.ids.items():
             if key[0]=="d" and key[1][0]==row(d):
@@ -108,15 +113,22 @@ def assign_side(code,g,mask,low,other,b,a):
 
 
 def check(x,y):
+    global Y,Z
+    Y = tuple(range(3,3+len(forest(y))-(x=="12")))
+    Z = tuple(range(3+len(Y),10))
     g,cb,ca = synthetic(x,y)
     p = assign_side(x,g,cb,X,Y,10,20)
-    q = assign_side(y,g,ca,Y,X,20,10)
-    s = Joint(x,y)
+    if x=="12":
+        q = assign_side(y,g,ca,Y+(2,),X[:2],20,10)
+        s = Shared()
+    else:
+        q = assign_side(y,g,ca,Y,X,20,10)
+        s = Joint(x,y)
     vals = np.zeros(len(s.ids))
     vals[0] = 1
     for k,i in s.ids.items():
         if i:
-            j,v = k
+            j,v = (0,k) if x=="12" else k
             vals[i] = (p[v]+q[v])/2 if x==y else (p,q)[j][v]
     err = max(abs(sum(w*vals[i] for i,w in row.items())) for row in s.eq)
     print(x,y,len(s.eq),err,flush=True)
@@ -124,5 +136,5 @@ def check(x,y):
 
 
 if __name__=="__main__":
-    for x,y in CASES:
+    for x,y in CASES+(("21","2"),("12","12")):
         check(x,y)
