@@ -1075,6 +1075,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   has three to five neighbours on both sides. All 36 pairs among those
   nine rows have actual common neighbours. Joining x to all seven
   available A-events gives witnesses for all 45 pairs.
+* **[Proposition 3.116r (eight rows meet the same four columns)](exclusions/70-four-across.md).**
+  In the (3,5) case of 3.116o all eight remaining C-rows meet the four
+  B-neighbours of u other than b. No such row meets both A-neighbours
+  of x outside the three seen by u.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
