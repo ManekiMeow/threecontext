@@ -770,6 +770,12 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   each other context, even when their sizes are unrestricted. A single positive definite
   integer matrix of order nine suffices for the three-edge pattern. In particular a pair
   of ten-event contexts has no 2 × 8 or 8 × 2 zero rectangle.
+* **[Theorem 3.93m (strict total degree bound)](exclusions/34-strict-total.md).**
+  In any (10,10,10) realization and in every triangle-free tripartite supergraph of the
+  support, **each event has total degree at most nine**. For the (7,3) split, the event
+  itself gives a second direction on which to test the middle Hall estimates. The other
+  splits are excluded by Theorems 3.93k–l and Proposition 3.116b. Together with 3.93f
+  this gives another proof of 3.93j.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
