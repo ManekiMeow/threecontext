@@ -549,6 +549,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   nine principal cosines forces **3−3√3/2 ≤ Q−39/2 ≤ 3/4** in dimension 19. At either endpoint
   the three contexts have seven shared trine planes. In all dimensions
   **256(D+2C) ≤ 11769−340Q** and **80(D+2C) ≤ 1173+20Q**.
+* **[Theorem 3.48o and Corollary 3.48p](exclusions/107-pair-gap.md).** In every dimension, each
+  (10,10,10) pair satisfies ‖P_X E P_Y‖²_F > 1/1000. This quantitative gap from an exact pair
+  improves the global angle bound to **D < 11/8 − 1/50000**.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
