@@ -1113,6 +1113,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
 * **[Theorem 3.116w (no opposing singletons)](exclusions/79-opposed.md).**
   In any (10,10,10) realization if x in C sees only b in B then every
   event of B has at least two actual C-neighbours. No maximality is needed.
+* **[Theorem 3.116x (reverse four forces degrees three and four)](exclusions/80-four-cap.md).**
+  In the setting of Theorem 3.116q the C–B pair has at least 31 edges.
+  Apart from the singleton all 19 side degrees of this pair are three or four,
+  as are the nine other rows' A-degrees. Every two rows in S share a member of H.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
