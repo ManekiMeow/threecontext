@@ -41,6 +41,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [33-two-hall](33-two-hall.md) | Every two rows of a ten-event context see at least three columns | Theorem 3.93l | RESULTS.md §3.10 |
 | [34-strict-total](34-strict-total.md) | Every total degree is at most nine in (10,10,10) | Theorem 3.93m | RESULTS.md §3.10 |
 | [35-three-hall](35-three-hall.md) | No 3 × 7 or 7 × 3 zero rectangles between ten-event contexts | Theorem 3.93n | RESULTS.md §3.10 |
+| [36-leaf](36-leaf.md) | The sole neighbour has reverse degree at most five and total degree at most eight | Proposition 3.116c | RESULTS.md §3.10 |
 
 ## Old section numbers
 
