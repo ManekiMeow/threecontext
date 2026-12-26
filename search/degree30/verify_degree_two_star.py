@@ -20,15 +20,16 @@ def cases():
 
 
 def local(case, initial=(3, 5, 9)):
+    count = len(initial)
     extra, closed, flexible = case
     masks = initial + extra
     edges = [tuple(j for j in range(max(initial).bit_length()) if k >> j & 1) for k in masks]
     m = len(edges)
     names = gram(edges)
-    for i, mask in enumerate(extra, 3):
+    for i, mask in enumerate(extra, count):
         # Even if the listed contacts are disjoint, two extra rows
         # can share a neighbour outside the named columns.
-        for j in range(3, i):
+        for j in range(count, i):
             for a, b in ((1, 3), (3, 1), (3, 3)):
                 r, s = 3*i+a, 3*j+b
                 names[r][s] = names[s][r] = ("T", j, i)
@@ -40,7 +41,7 @@ def local(case, initial=(3, 5, 9)):
                     r, s = 3*i+a, 3*(m+j)+b
                     names[r][s] = names[s][r] = ("P", i, m+j)
     equations = []
-    for i, support in enumerate(edges[:3]):
+    for i, support in enumerate(edges[:count]):
         eq = Counter({("mass", i): 1})
         for j in support:
             eq["edge", i, m+j] -= 1

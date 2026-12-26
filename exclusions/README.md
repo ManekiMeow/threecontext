@@ -50,6 +50,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [42-degree-two-star](42-degree-two-star.md) | No three-edge star | Theorem 3.93t | RESULTS.md §3.10 |
 | [43-degree-two-path](43-degree-two-path.md) | No three-edge path | Theorem 3.93u | RESULTS.md §3.10 |
 | [44-leaf-pair](44-leaf-pair.md) | A leaf permits at most one pair | Theorem 3.93v | RESULTS.md §3.10 |
+| [45-leaf-edge](45-leaf-edge.md) | A leaf excludes every pair | Theorem 3.93w | RESULTS.md §3.10 |
 
 ## Old section numbers
 
