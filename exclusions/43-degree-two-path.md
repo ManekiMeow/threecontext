@@ -125,3 +125,94 @@ addition changes any edges to the context of x. Take columns
 1,2 and the witnessed column. Finally, a common witness for two
 holes of the cycle would form a triangle with a cross edge.
 None of the witnesses can be x, which misses all of U. ∎
+
+## 5. A signed lower bound at every hole
+
+The three columns in §4 can be chosen so that **each** missing
+pair i,j of the six-cycle satisfies
+
+    c_ij := [Π_A f_i, Π_A f_j] > 1/4000,
+
+where A is the context of x and [v,w]=9 Re ⟨v,w⟩. In the middle
+pattern one can replace 1/4000 by 1/125 and in the last by 3/125.
+In particular at least one actual witness gives a strictly positive
+real contribution to c_ij at each hole.
+
+To see this, formally fill one or two holes in the three rows to
+produce one of the forbidden patterns from
+[the antichain proof](41-comparable-triples.md). Use the actual
+vectors throughout. We do not assume triangle freedom at the
+filled positions. Their overlaps remain zero, so the sum equations
+still hold. A disjointness equation retained for B-projections
+remains valid since contacts were only enlarged. The only required
+correction is that each filled pair may now have c_ij≠0. The
+entries for (P_i,P_j), (f_i,P_j), (P_i,f_j), with P_i=Π_A f_i,
+all equal c_ij. Thus the corresponding certificate gives
+
+    tr(MG) = L D + ∑ q_ij c_ij,
+    q_ij = 2(M_{P_i,P_j}+M_{f_i,P_j}+M_{P_i,f_j}),
+
+summing only over the filled positions. The quantity D≤0 still
+uses the original projections on the actual rows. If the
+antichain proof calls for an extra row, use its actual contacts.
+In each case one of the certificates applies. In particular for
+the codes (3,7,14), use any forbidden external contact if present,
+otherwise the test for two rows of code 9 if present, and failing
+both use the column equation with zero or one extra row.
+
+Write M₀ for M with the state row and column removed. Completing
+the square at the state coordinate gives
+
+    ∑ q_ij c_ij ≥ tr(MG) ≥ 9 det(M)/det(M₀).
+
+All 34 matrices have strictly positive q_ij at each nominal edge
+in the first three rows, and the last bound exceeds each such
+q_ij divided by 4000.
+
+* In the first pattern fill any one of the three indicated cycle
+  holes. After relabelling this gives (3,5,15) or (3,7,14).
+* In the last pattern filling any one hole gives (7,11,15).
+  The full row's filled entry is at a column common to the other
+  two. On these two columns its coefficients q agree and
+  9 det(M)/det(M₀) > 3q/125.
+* In the middle pattern filling the hole of either three-set
+  gives (3,14,15), where the bound exceeds q_ij/125. Fill both
+  holes of the two-set together to give (7,11,15). The two
+  c_ij then sum to more than 3/125 by the preceding calculation,
+  so choose the larger for the cycle.
+
+These comparisons are verified with the already stored matrices
+by [the checker](../search/degree30/verify_signed.py).
+
+    python -S search/degree30/verify_signed.py
+
+## 6. Every remaining row needs a witness too
+
+For each of the seven C-rows w outside D there is a column j in U
+with c_wj > 1/800 in the notation of §5. In particular w and j
+have a common actual A-neighbour. In the last pattern, **each**
+of the three displayed triples of columns contains such a j.
+
+For the first assertion use the Gram matrix and sum equations
+of [the comparable cases](41-comparable-triples.md) with one
+extra row w. Formally give w all four contacts in U. Use the
+original three row equations, no equation for w and no column
+equation. With this choice the lists of codes are
+
+    (3,5,14,15), (3,13,14,15), (7,11,13,15).
+
+Apply the correction in §5 to the last row, including its true
+contacts, whose c_wj vanish. The [four extra matrices](../search/degree30/cycle_cover.json)
+give q_wj>0 and
+
+    ∑ q_wj c_wj ≥ 9 det(M)/det(M₀) > (∑ q_wj)/800.
+
+For the last pattern consider any triple of columns seen by a row
+of D. Relabel to make it {1,2,3}. If w already sees column 4 its
+contribution at 4 vanishes, proving the result on the triple.
+Otherwise use (7,11,13,7), formally giving w just the first
+three contacts among U. The same strict inequality holds with
+both sums over those three columns. Thus the bound holds on
+each such triple.
+
+    python -S search/degree30/verify_cycle_cover.py

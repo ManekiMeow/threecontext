@@ -817,7 +817,9 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   {2,3}, {3,4} cannot occur together. Between two tens, **only isolated edges
   and two-edge paths remain**. Opposite a (6,3) event, the three patterns left in
   Theorem 3.93s all contain an actual induced six-cycle with three different
-  actual witnesses for its three missing pairs.
+  actual witnesses for its three missing pairs. [The projected inner products](exclusions/43-degree-two-path.md#5-a-signed-lower-bound-at-every-hole)
+  at the holes are strictly positive. Each of the seven other rows also requires
+  a witness at one of the four columns.
 * **[Theorem 3.93v (a singleton and pairs)](exclusions/44-leaf-pair.md).**
   In any positive ten-event context, if one row sees just one column of B, at most
   one row sees exactly two columns of B. The other context sizes are arbitrary.
