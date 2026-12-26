@@ -390,6 +390,10 @@ Proofs: [04-support-structure](exclusions/04-support-structure.md).
   In any two positive ten-event contexts, degree sequence (3⁹,4) on each side forces a four-cycle.
   Without one, removing the two degree-four vertices and their neighbours leaves just five possible
   residual graphs. The proof checks integer duals on the corresponding zero rectangles.
+* **[Theorem 3.22g (one-sided cubic, computer-assisted)](exclusions/26-reflected-flows.md).**
+  In any two positive ten-event contexts, if all ten degrees on one side equal three then at least one degree
+  on the other side is five or more. The proof handles repeated intersections using the full list of
+  intersection sizes at the three neighbours of a root.
 
 ### 3.4 Uniform probabilities
 

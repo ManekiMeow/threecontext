@@ -191,3 +191,112 @@ Run [`python search/reflected_leaves.py`](../search/reflected_leaves.py) with Nu
 The checker verifies all twelve conic separations using the same
 integer arithmetic and variable bound of 100. No support graphs
 are generated. ∎
+
+## One side cubic forces a degree of at least five
+
+**Theorem 3.22g (computer-assisted).** In two positive ten-event contexts A,B, if all ten
+B-events have degree three towards A, at least one A-event has degree
+at least five towards B. The third context may have arbitrary size.
+
+Suppose all degrees on A are at most four. The possible multiplicities
+are the same nine noncubic profiles as before, and it remains to exclude
+a positive number R of four-cycles. No two events on the same side
+have identical neighbourhoods, by the argument in the
+[degree-two-or-three exclusion](24-reflected-profiles.md). Hence two
+events of degrees d,e share at most
+
+    M(d,e) = min(d,e)−[d=e]
+
+neighbours. In particular two B-events share at most two neighbours, so
+
+    1 ≤ R ≤ floor(∑_d P_d binom(d,2)/2).
+
+Indeed ∑_d P_d binom(d,2) counts unordered pairs in B with multiplicity
+equal to their intersection size, and each cycle uses one pair of
+multiplicity two.
+
+### Refined profiles
+
+Use the previous fluxes, labels, weights and two-by-two energy inequalities.
+Replace the sharing groups and signatures as follows. In either direction
+group 0 is the root alone. Write m_i for the size of group i, d_i for its
+degree and s_i for the number of neighbours its members share with the root
+when i≠0. The number of four-cycles through the root is
+r=∑_{i≠0} m_i binom(s_i,2).
+
+* For an A-root of degree d, group the other nine by degree e and
+  intersection s, with 0≤s≤M(d,e). Use every distribution of the
+  available degrees with ∑_{i≠0} m_i s_i=2d. The columns have size
+  three. A column through the root cannot use a group with s=0,
+  and a column missing the root cannot use a group with s=e.
+* For a B-root label its three neighbours 1,2,3 in order of degree
+  t_1≤t_2≤t_3. Group the other nine B-events by the subset S of these
+  three that they meet. Only proper subsets occur. The three pair
+  counts h_{ij} range from 0 to M(t_i,t_j)−1, since i,j already
+  share the root. Hence h_{i}=t_i−1−∑_{j≠i} h_{ij}, and the empty
+  group takes the remainder. Require nonnegative counts. It suffices
+  to retain one choice up to relabelling equal-degree neighbours.
+  The multiset of (t_i,t_j,h_{ij}) determines that choice. With
+  exactly two equal degrees only a swap of the two corresponding
+  pairs is possible, and with three equal degrees all six pair
+  permutations are induced by point permutations.
+
+A column through the B-root is one of its three neighbours i, so it
+uses the root and *every* member of each group S containing i. Other
+columns use non-root groups with their available multiplicities.
+
+For a pair (a,b) in A×B use the full signature
+
+    multiset of (deg(v), |N_B(a) ∩ N_B(v)|) over v in N_A(b) ∖ {a}.
+
+At an A-root these are just the group data. At a B-root the intersection
+with neighbour i for a nonincident column is ∑_{S containing i} c_S,
+where c is the column shape. For the incident column j≠i it is
+1+h_{ij}. Enforce the bound M in either case. As before match the two
+directions of the flux by both endpoint labels, incidence and signature.
+
+### Counts and consistency
+
+At each root profile use both the weights w_x and the marked weights
+1−w_x. The marked weights sum to one on each side. Each set of column
+counts uses its own weights throughout. The ten-column total, degree
+sums and prescribed opposite degree counts are unchanged. The number
+of incidences of group i≠0 with the root in one column, summed over
+columns, is now m_i s_i. Adding back the marks recovers ordinary counts:
+impose the degree multiplicities on A, the d P_d incidences of A-degree
+d in all B-labels, and equality of the column counts in both directions
+by both labels, incidence and signature. Also impose symmetry of ordered
+pairs by degrees and intersection size on each side, and equality of
+the two sums of r, each equal to 2R within the displayed bounds.
+
+For the cases with a leaf or P_2≥4 use the elementary bound
+∑_c c_i(c_j−[i=j]) u_c ≤ m_i(m_j−[i=j]) M(d_i,d_j)n for non-root
+groups in the unmarked counts. In the other three cases refine these
+counts for both sets of weights, as follows.
+
+For groups i,j other than the root, count ordered pairs of distinct
+members with intersection l. Use one variable for both orders when
+the groups differ and count both orders within a single group. Necessarily
+
+    max(0,s_i+s_j−d_root) ≤ l ≤ M(d_i,d_j).
+
+The lower bound counts their overlap within the root neighbourhood.
+The sum of these variables over l equals m_i(m_j−[i=j]) times the root
+count. The sum weighted by l equals the column sum on the left of the
+preceding bound. Including pairs involving the root in both orders,
+the sum weighted by binom(l,2) equals 2R per root. Enforce the bounds
+on 2R and the following identities.
+
+* Summing this last expression with marked root weights gives 2R again,
+  equal to the sum of r over all roots with marks added back. The same
+  rule for each ordered pair type (degrees and intersection) gives its
+  ordinary count by rooting at its first member.
+* With marks added back, counts of ordered triples by their degrees and
+  three intersection sizes are unchanged by exchanging the first two
+  vertices.
+
+Run [`python search/reflected_one_side.py`](../search/reflected_one_side.py) with Clarabel, NumPy and SciPy.
+The checker imports the same integer dual verification as the previous
+proof. The extra pair variables store one tenth of the counts, hence
+are bounded by 9·9·8/10<100. All nine systems give strictly negative
+upper bounds for a nonnegative linear combination. ∎
