@@ -727,7 +727,9 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
 * **[Proposition 3.93b (weighted common-neighbour test)](exclusions/22-ten-row-bound.md).** Project ten
   linear combinations of the event vectors onto their respective neighbourhoods. Minimizing over the
   unknown overlaps gives a rational test on the three incidence matrices. One fixed formula rejects
-  476 archived labelled supports, including the final overnight leader. Universal coverage is open.
+  476 archived labelled supports but misses 26 later examples. Two
+  [degree-dependent tests](exclusions/22-ten-row-bound.md#two-degree-dependent-tests)
+  each reject all 502 with rational arithmetic. Universal coverage is open.
 * **[Theorem 3.93c (three or four neighbours per side, computer-assisted)](exclusions/23-degree-moments.md).**
   In (10,10,10), if all degrees into individual other contexts are three or four then the support has at most
   103 edges. At least four events must have two threes. This excludes the pattern with one three and one four

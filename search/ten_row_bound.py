@@ -76,7 +76,7 @@ def solve(A):
     return v
 
 
-def coefficients(edges, omit_far=False):
+def coefficients(edges, omit_far=False, *, divisor=5, correction=None):
     """Collect all three inequalities before using the probability cap."""
     adj = [set() for _ in range(30)]
     for i, j in edges:
@@ -84,6 +84,8 @@ def coefficients(edges, omit_far=False):
         adj[i].add(j)
         adj[j].add(i)
     assert all(not adj[i].intersection(adj[j]) for i, j in edges)
+    if correction is None:
+        correction = [Q(0)]*30
     coef = [Q(0)]*30
     groups = [range(i, i+10) for i in (0,10,20)]
     for A in groups:
@@ -91,7 +93,8 @@ def coefficients(edges, omit_far=False):
         assert all(side.values())
         W = {(i,j): sum((Q(1,len(side[v])) for v in adj[i] & adj[j]), Q(0))
              for i in A for j in A}
-        M = {(i,j): W[i,j] + (3-W[j,j])/5 + (Q(10-len(adj[j]),4) if i==j else 0)
+        M = {(i,j): W[i,j] + (3-W[j,j])/divisor
+             + (Q(10-len(adj[j]),4) + correction[j] if i==j else 0)
              for i in A for j in A}
         for j in A:
             coef[j] += sum(M[i,j]**2 for i in A if not omit_far or W[i,j])

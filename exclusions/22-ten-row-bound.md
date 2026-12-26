@@ -92,3 +92,54 @@ coverage of these archives. It gives no exhaustive coverage of the
 **Open target.** Does every support surviving the earlier necessary
 conditions admit a negative upper bound in (3), using (2) or a suitable
 choice of matrices? A proof of this would exclude (10,10,10).
+
+## Two degree-dependent tests
+
+The answer for (2) alone is negative **as a filter on the listed
+combinatorial conditions**. Of the 28 labelled inputs supplied
+in [the Opus benchmark](../search/ten_row_opus.txt)
+from [commit 1182482](https://github.com/ManekiMeow/threecontext/commit/1182482446cb4c1bfb51f05c123f96869d311bba),
+take the 26 selected there (omit zero-based labels 3 and 22).
+All 26 give a nonnegative right side in (3). All 26 also have a
+singleton and a distinct event in the same context seeing two
+on the other side. Thus the later [Theorem 3.116ag](92-leaf-caps.md)
+excludes them. Neither of the following tests needs that theorem.
+
+Let k_j now denote the **smaller side degree of j**, and put
+
+    δ_j = 16/25 if k_j=1,   1/15 if k_j=2,   0 otherwise.
+
+Keep W, ℓ and d from (2) and use the same matrix rule in all three
+orientations, including entries at far pairs:
+
+    M_ij = W_ij + (3−ℓ_j)/q + [i=j] ((10−d_j)/4 + δ_j).
+
+**Test 1.** Take q=4 and use (3) unchanged. The numbers δ_j merely
+specify a matrix. The only required probability bounds are p_i ≤ 1/9.
+
+**Test 2.** Take q=5 and apply the lower bounds u_j=1−9p_j ≥ δ_j
+from [Proposition 3.83(b)](13-pair-reduction.md) and the
+[sector bound](35-three-hall.md). They persist for added contacts,
+as the lower bound is nonincreasing with degree. The residual deficits
+u_j−δ_j are nonnegative and sum to 1−∑_{j∈X}δ_j on each context X.
+Their contribution is bounded using a minimizer of z in that context.
+This gives
+
+    0 ≤ ∑ p_i z_i ≤ (1/9) ∑_X ( ∑_{i∈X} (1−δ_i) z_i
+                                      − (1−∑_{i∈X} δ_i) min_{i∈X} z_i ).
+
+Run the [rational checker](../search/ten_row_deficit.py) with
+
+    python -S search/ten_row_deficit.py
+
+| Inputs | Count | Largest bound, test 1 | Largest bound, test 2 |
+|---|---:|---:|---:|
+| Opus | 26 | −0.00003016 | −0.11289739 |
+| Development | 118 | −0.09639552 | −0.32407761 |
+| Final overnight leader | 1 | −0.61713195 | −0.88665567 |
+| Additional representatives | 357 | −0.32142122 | −0.58733975 |
+
+The checker verifies both strict margins 3/100000 and 1/10 before
+rounding. The inputs were used to develop the tests. The 502 distinct
+labelled edge sets are a finite benchmark. Neither rule is known to
+exclude every possible support.
