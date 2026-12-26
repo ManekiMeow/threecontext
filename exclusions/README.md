@@ -108,6 +108,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [100-angle-sharp](100-angle-sharp.md) | Weighted commutator inequality and D < 11/8 | Theorem 3.48f | RESULTS.md §3.8 |
 | [101-angle-all](101-angle-all.md) | D < 11/8 and Q ≤ 81/4 in every dimension | Theorem 3.48g, Corollary 3.48h | RESULTS.md §3.8 |
 | [102-coupled-angles](102-coupled-angles.md) | Joint cost of both common counts and the fifth trace | Proposition 3.48i | RESULTS.md §3.8 |
+| [103-whole](103-whole.md) | Joint degree, path and angle model, with the two-neighbour refinement | Research tool | RESULTS.md §3.10 |
 
 ## Old section numbers
 

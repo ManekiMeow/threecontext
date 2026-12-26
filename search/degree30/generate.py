@@ -13,7 +13,7 @@ def scale(row):
     return max(1, max(map(abs, row.values()), default=0))
 
 
-def solve(system, objective=None, refine=False):
+def solve(system, objective=None, refine=False, *, options=None):
     n = len(system.ids)
     offsets, indices, values = [0], [], []
 
@@ -48,6 +48,8 @@ def solve(system, objective=None, refine=False):
         settings.iterative_refinement_stop_ratio = 1.1
         settings.iterative_refinement_max_iter = 25
         settings.tol_gap_abs = settings.tol_feas = 1e-10
+    for key, value in (options or {}).items():
+        setattr(settings, key, value)
     objective = np.zeros(n) if objective is None else objective
     return clarabel.DefaultSolver(sparse.csc_matrix((n, n)), objective, a, b, cones, settings).solve()
 
