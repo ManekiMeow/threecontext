@@ -1,5 +1,7 @@
 # Uniform probabilities
 
+[Theorem 3.28a](15-uniform-exclusion.md) now excludes uniform probabilities in every dimension. The earlier conditional results below include the degree restrictions and the unweighted obstruction used in its proof.
+
 Full proofs for [RESULTS.md](../RESULTS.md) §3.4.
 Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the

@@ -3,7 +3,8 @@
 The first exhaustive stage proves **Theorem 77**: a uniform thirty-event
 realization cannot have a cubic pair support, in any dimension, even with
 arbitrary complex weights. All 1,165 pair classes are covered by exact
-exclusions. The unrestricted uniform-probability problem remains open.
+exclusions. The unrestricted uniform-probability problem has since been closed analytically by
+[Theorem 3.28a](../exclusions/15-uniform-exclusion.md).
 
 Target: thirty positive-probability events in three contexts of ten, all
 probabilities 1/10, in dimension 19. This is a conditional subproblem of the
