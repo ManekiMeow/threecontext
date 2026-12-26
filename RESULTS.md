@@ -964,6 +964,9 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
 * [Joint constraints with low events allowed](exclusions/97-global-moments.md) match the degree and
   probability information of 95 one-context patterns to the pair moments. A second projection strengthens
   the Gram tests and passes exact controls on H33 and its refinement. The full exclusion remains open.
+* The [path constraints](exclusions/109-walks.md) couple integer neighbour counts, squared overlaps,
+  and cancellation between repeated paths. Run `search/degree30/run_whole.py --walks` to assemble
+  the enlarged relaxation. These necessary conditions do not establish nonexistence.
 * The [full averaged model](exclusions/103-whole.md) allows every surviving ordered degree.
   It can additionally retain the two neighbours of each degree-two event and apply the angle
   constraints in every dimension or just in dimension 19. Numerical shifts alone are inconclusive.

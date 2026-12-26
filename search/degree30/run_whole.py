@@ -31,7 +31,6 @@ def report(s, x):
 
 def explore(s, args):
     import numpy as np
-
     from generate import round_dual, scale, solve
     from generate_projections import select_equations
 
@@ -45,6 +44,17 @@ def explore(s, args):
         [[x + u if i == j else x for j, x in enumerate(row)] for i, row in enumerate(block)]
         for block in s.blocks
     ]
+    divisors = []
+    if args.normalize:
+        for index, block in enumerate(relaxed.blocks):
+            weight = max(scale(row) for line in block for row in line)
+            divisor = max(1, int((weight / 32) ** 0.5))
+            divisors.append(divisor)
+            if divisor > 1:
+                relaxed.blocks[index] = [
+                    [{k: v / divisor**2 for k, v in cell.items()} for cell in line]
+                    for line in block
+                ]
     objective = np.zeros(len(relaxed.ids))
     objective[-1] = args.penalty
     options = {
@@ -68,6 +78,10 @@ def explore(s, args):
         print("No candidate separator")
         return
     cert = round_dual(relaxed, ans, denominator=10**14)
+    # Return to the original integer Gram convention before exact verification.
+    for divisor, rows in zip(divisors, cert["factors"]):
+        for row in rows:
+            row[:] = [round(v / divisor) for v in row]
     multipliers = [0] * len(s.eq)
     for i, y in zip(keep, cert["equalities"], strict=True):
         multipliers[i] = y
@@ -91,6 +105,12 @@ def main():
     parser.add_argument(
         "--classes", action="store_true", help="add the optional two large class Gram matrices"
     )
+    parser.add_argument(
+        "--walks", action="store_true", help="add path, class count and spectral constraints"
+    )
+    parser.add_argument(
+        "--normalize", action="store_true", help="rescale large Gram blocks for the numerical solve"
+    )
     layers = parser.add_mutually_exclusive_group()
     layers.add_argument(
         "--no-angles", action="store_true", help="omit the unweighted angle and frame tests"
@@ -109,11 +129,14 @@ def main():
     args = parser.parse_args()
     if args.penalty <= 0 or args.regularization <= 0 or args.iterations < 1:
         parser.error("Expected positive solver parameters")
+    if args.walks and args.no_angles:
+        parser.error("--walks needs the angle layer")
     s = problem(
         paired=args.paired,
         dimension19=args.dimension19,
         angles=not args.no_angles,
         classes=args.classes,
+        walks=args.walks,
     )
     print(
         "Variables, PSD blocks, equations, scalar inequalities",
