@@ -38,6 +38,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [30-six-four](30-six-four.md) | Local (6,4) obstruction and minimum side degree at most two | Theorems 3.93i–j | RESULTS.md §3.10 |
 | [31-minimum-side-degree](31-minimum-side-degree.md) | Direct certificate using available neighbours | Theorem 3.93j | RESULTS.md §3.10 |
 | [32-middle-hall](32-middle-hall.md) | Analytic exclusion of all 4 × 6, 5 × 5 and 6 × 4 zero rectangles | Theorem 3.93k | RESULTS.md §3.10 |
+| [33-two-hall](33-two-hall.md) | Every two rows of a ten-event context see at least three columns | Theorem 3.93l | RESULTS.md §3.10 |
 
 ## Old section numbers
 
