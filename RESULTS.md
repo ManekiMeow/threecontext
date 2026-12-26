@@ -818,6 +818,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   and two-edge paths remain**. Opposite a (6,3) event, the three patterns left in
   Theorem 3.93s all contain an actual induced six-cycle with three different
   actual witnesses for its three missing pairs.
+* **[Theorem 3.93v (a singleton and pairs)](exclusions/44-leaf-pair.md).**
+  In any positive ten-event context, if one row sees just one column of B, at most
+  one row sees exactly two columns of B. The other context sizes are arbitrary.
+  This strengthens Corollary 3.116d by testing which rows can meet the singleton column.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,

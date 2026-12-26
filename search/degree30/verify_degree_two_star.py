@@ -22,12 +22,12 @@ def cases():
 def local(case, initial=(3, 5, 9)):
     extra, closed, flexible = case
     masks = initial + extra
-    edges = [tuple(j for j in range(4) if k >> j & 1) for k in masks]
+    edges = [tuple(j for j in range(max(initial).bit_length()) if k >> j & 1) for k in masks]
     m = len(edges)
     names = gram(edges)
     for i, mask in enumerate(extra, 3):
         # Even if the listed contacts are disjoint, two extra rows
-        # can share a neighbour outside the four named columns.
+        # can share a neighbour outside the named columns.
         for j in range(3, i):
             for a, b in ((1, 3), (3, 1), (3, 3)):
                 r, s = 3*i+a, 3*j+b
