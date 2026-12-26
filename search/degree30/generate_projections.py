@@ -33,7 +33,7 @@ def select_equations(rows):
     return keep
 
 
-def generate(s):
+def generate(s, check=verify):
     relaxed = System()
     relaxed.ids = dict(s.ids)
     u = relaxed.var('eps')
@@ -50,7 +50,7 @@ def generate(s):
     for i, y in zip(keep, cert['equalities'], strict=True):
         multipliers[i] = y
     cert['equalities'] = multipliers
-    verify(s, cert)
+    check(s, cert)
     return cert
 
 

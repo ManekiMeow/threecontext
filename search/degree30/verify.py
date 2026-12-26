@@ -15,7 +15,7 @@ def problem():
     return system
 
 
-def verify(system, cert):
+def residual(system, cert):
     result = Form()
     for key, rows in [('equalities', system.eq), ('nonnegative', system.pos)]:
         for w, row in zip(cert[key], rows, strict=True):
@@ -36,6 +36,11 @@ def verify(system, cert):
     if system.one != {0: 1} or any(type(v) is not int for v in result.values()):
         raise ValueError('expected integer form with variable 0 fixed to one')
     constant = result.pop(0, 0)
+    return constant, result
+
+
+def verify(system, cert):
+    constant, result = residual(system, cert)
     error = 10*sum(abs(v) for v in result.values())
     if constant + error >= 0:
         raise ValueError('no strict separation')

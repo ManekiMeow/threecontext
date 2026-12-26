@@ -148,3 +148,50 @@ uses a common numerical relaxation to find multipliers, setting
 multipliers of skipped equations to zero. The checker uses the original
 system and no numerical libraries. It tests the resulting inequality
 directly. The calculation does not enumerate supports.
+
+## 5. Allowing degree five on either side
+
+**Theorem 3.93e (computer-assisted).** In a (10,10,10) realization
+some degree into another context is **at most two or at least six**.
+Again this holds for every triangle-free tripartite supergraph of
+the support on the same contexts, over either field and in every
+dimension.
+
+Use exactly the preceding argument with all nine ordered degree
+types in {3,4,5}². In §3 split by k in {3,4,5}. One modest refinement
+makes it possible to keep a short integer certificate. In bounding
+the uncancelled terms of the weighted sum, use the probability of
+the profile in which the variable occurs.
+
+* Each ordinary marked or unmarked moment has absolute value ≤10/9.
+* Write r for the probability of a particular profile. Its Gram
+  entries have absolute value ≤10r. The additional edge energy is
+  at most 10r/9. In a split cell of size m, the extra variables for
+  any given k have absolute value ≤10mr/9.
+* Add these bounds times the absolute residual coefficients, collecting
+  the coefficient b of each r. If a single variable represents h
+  equiprobable profiles by relabelling, charge each b/h. Take the
+  maximum of these charges over same-context profiles, and separately
+  over different-context profiles. The two maxima suffice since each
+  distribution sums to one.
+
+The [integer checker](../search/degree30/verify_wide.py) uses these
+rules in ninths and rounds each charge upwards. Run
+
+    python -S search/degree30/verify_wide.py
+
+For 42,577 variables and 4,877 PSD blocks the
+[certificate](../search/degree30/wide.json.gz) gives
+
+    0 ≤ 9 × weighted sum ≤ −899934479177354694144 + 116820566555608171760 < 0.
+
+The [generator](../search/degree30/generate_wide.py) is optional. ∎
+
+**Remaining large degrees if all side degrees are at least three.**
+Suppose x has at least seven B-neighbours. Each of its at least
+three C-neighbours sees at least three B-events, all among the at most
+three B-nonneighbours of x. This forces identical neighbourhoods,
+contrary to Proposition 3.14. Thus six is the only remaining large
+degree. Its partner degree is three or four by Theorem 3.19. The
+argument applies unchanged to a triangle-free supergraph, since every
+length-three path between two events of one context survives there.
