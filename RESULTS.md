@@ -372,6 +372,10 @@ Proofs: [04-support-structure](exclusions/04-support-structure.md).
   needs at least four degree-three events on each side and at least 23 edges. With 29 edges it must contain
   a four-cycle. These tests use a stochastic matrix on disjoint neighbourhoods and a shifted reflection bound.
   Theorem 3.27 rules out 30 edges. The general subcubic case remains open.
+* **[Proposition 3.22b (reflected profiles, computer-assisted)](exclusions/24-reflected-profiles.md).**
+  In any two positive ten-event contexts, if every degree in their pair support is two or three then
+  there is a four-cycle. This holds for any third context. The proof combines the reflected pair
+  contraction with local counts of common neighbours and verifies eighteen rational certificates.
 
 ### 3.4 Uniform probabilities
 

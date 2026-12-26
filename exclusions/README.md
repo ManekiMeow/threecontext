@@ -29,6 +29,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [21-far-pairs](21-far-pairs.md) | At least 40 pairs with common neighbours in every ten-event context, perfect matching obstruction | Proposition 3.93a | RESULTS.md §3.10 |
 | [22-ten-row-bound](22-ten-row-bound.md) | Simultaneous test on weighted common-neighbour counts | Proposition 3.93b | RESULTS.md §3.10 |
 | [23-degree-moments](23-degree-moments.md) | Edge bound from averaged two-root Gram matrices | Theorem 3.93c | RESULTS.md §3.10 |
+| [24-reflected-profiles](24-reflected-profiles.md) | Four-cycle obstruction for degrees two and three | Proposition 3.22b | RESULTS.md §3.3 |
 
 ## Old section numbers
 
