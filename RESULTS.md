@@ -562,6 +562,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   incompatible with the joint degree and projection moments by an exact integer certificate.
   An [analytic proof](exclusions/111-weighted-proof.md) uses the weight δ+4j/5. The event of
   maximum probability would force three distinct missing partners that cost too much in this weight.
+* **[Proposition 3.48t](exclusions/112-signed-paths.md).** The two orders of projection obey
+  **C² ≤ (Q−L)(C−2X−R)** and **(C−4X)² ≤ O (C+2X−(213+Y)/16)** in all dimensions.
+  Here R and Y measure the compressed commutator and the compression of 4E².
+  The support gives lower bounds on both. The new edge and product checks pass on H33.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

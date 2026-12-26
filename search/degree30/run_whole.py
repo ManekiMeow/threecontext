@@ -109,6 +109,9 @@ def main():
         "--walks", action="store_true", help="add path, class count and spectral constraints"
     )
     parser.add_argument(
+        "--products", action="store_true", help="add --walks and condition projection products on degrees and edges"
+    )
+    parser.add_argument(
         "--normalize", action="store_true", help="rescale large Gram blocks for the numerical solve"
     )
     layers = parser.add_mutually_exclusive_group()
@@ -129,14 +132,15 @@ def main():
     args = parser.parse_args()
     if args.penalty <= 0 or args.regularization <= 0 or args.iterations < 1:
         parser.error("Expected positive solver parameters")
-    if args.walks and args.no_angles:
-        parser.error("--walks needs the angle layer")
+    if (args.walks or args.products) and args.no_angles:
+        parser.error("The path and product tests need the angle layer")
     s = problem(
         paired=args.paired,
         dimension19=args.dimension19,
         angles=not args.no_angles,
         classes=args.classes,
         walks=args.walks,
+        products=args.products,
     )
     print(
         "Variables, PSD blocks, equations, scalar inequalities",

@@ -199,7 +199,7 @@ class Whole(Projected):
         budget.apply(self)
 
 
-def problem(*, paired=False, dimension19=False, angles=True, classes=False, walks=False):
+def problem(*, paired=False, dimension19=False, angles=True, classes=False, walks=False, products=False):
     """One model covering every ordered degree, including both low degrees."""
     s = Whole(paired)
     s.build()
@@ -213,11 +213,21 @@ def problem(*, paired=False, dimension19=False, angles=True, classes=False, walk
         d19.apply(s, dimension19=dimension19, enhanced=True)
         variance19.apply(s, enhanced=True)
         coupled.apply(s, dim=dimension19)
-        if walks:
+        if walks or products:
             from walks import apply as add_walks
 
             add_walks(s, dimension19)
-    elif walks:
+        if products:
+            import adjacent_mass
+            import curvature
+            import edge_commutator
+            import rootwords
+
+            curvature.apply(s)
+            adjacent_mass.apply(s)
+            entry = rootwords.apply(s, dim=dimension19)
+            rootwords.link(s, entry, *edge_commutator.apply(s))
+    elif walks or products:
         raise ValueError("The path cuts require the angle layer")
     elif dimension19:
         raise ValueError("The dimension-19 option requires the angle layer")

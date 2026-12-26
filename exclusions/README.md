@@ -117,6 +117,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [109-walks](109-walks.md) | Integer neighbour counts, path moments and bounds on cancellation | Research tool | RESULTS.md §3.10 |
 | [110-joint-line](110-joint-line.md) | An improved joint bound on the fourth moments and Q | Theorem 3.48r | RESULTS.md §3.8 |
 | [111-upper-endpoint](111-upper-endpoint.md) | Excluding the upper endpoint Q = 81/4 by an integer certificate and an [analytic proof](111-weighted-proof.md) | Theorem 3.48s | RESULTS.md §3.8 |
+| [112-signed-paths](112-signed-paths.md) | Charging both orders of projection to the two signs of the commutator | Proposition 3.48t | RESULTS.md §3.8 |
 
 ## Old section numbers
 
