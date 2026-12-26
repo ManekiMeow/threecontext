@@ -1,0 +1,1 @@
+20000 random (centre, box, point): max ratio ||Delta||_1/2 / err : {'W(w=s)': np.float64(0.9945), 'W(w=0)': np.float64(0.8262), 'W(w=-s)': np.float64(0.7848), 'P_B': np.float64(0.9945), 'W_B refl': np.float64(0.8742)}
