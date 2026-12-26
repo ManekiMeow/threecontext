@@ -47,7 +47,7 @@ class System:
             raise RuntimeError(res.message)
         return res
 
-    def check(self, res):
+    def check(self, res, mass_bound=150):
         # For a feasible nonnegative vector x, sum x <= 10+100+39 < 150.
         # For a <= row take a nonpositive multiplier. All integer work.
         den = DUAL*W
@@ -63,7 +63,7 @@ class System:
                 value += m*self.rhs[k]
                 for j, v in row.items():
                     slack[j] -= m*v
-        value += 150*min(0, min(slack))
+        value += mass_bound*min(0, min(slack))
         if not all(type(v) is int for v in [value, *slack]):
             raise TypeError("integer certificate required")
         return value, den

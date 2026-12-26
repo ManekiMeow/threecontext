@@ -29,8 +29,9 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [21-far-pairs](21-far-pairs.md) | At least 40 pairs with common neighbours in every ten-event context, perfect matching obstruction | Proposition 3.93a | RESULTS.md §3.10 |
 | [22-ten-row-bound](22-ten-row-bound.md) | Simultaneous test on weighted common-neighbour counts | Proposition 3.93b | RESULTS.md §3.10 |
 | [23-degree-moments](23-degree-moments.md) | Edge bound from averaged two-root Gram matrices | Theorem 3.93c | RESULTS.md §3.10 |
-| [24-reflected-profiles](24-reflected-profiles.md) | Four-cycle obstruction for degrees two and three | Proposition 3.22b | RESULTS.md §3.3 |
+| [24-reflected-profiles](24-reflected-profiles.md) | Reflected profiles for degrees two and three | Propositions 3.22b–c | RESULTS.md §3.3 |
 | [25-projected-pairs](25-projected-pairs.md) | Projection extension excluding all side degrees in {3,4} | Theorem 3.93d | RESULTS.md §3.10 |
+| [26-reflected-flows](26-reflected-flows.md) | Reflected flows, leaves and the exclusion of subcubic pairs | Proposition 3.22d, Theorem 3.22e | RESULTS.md §3.3 |
 
 ## Old section numbers
 

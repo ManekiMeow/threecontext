@@ -140,3 +140,102 @@ This uses ∑ vᵢ≤150: the counts total 10 and 100 respectively, while
 ∑ V ≤ tr L ≤ 39 by 9qⱼ≤1, contraction and
 tr L = 18 + ∑ⱼ (deg(j)−deg(j)²/10).
 The final positive lower bounds are verified with integers alone. ∎
+
+## 5. Pairs containing four-cycles
+
+**Proposition 3.22c (computer-assisted).** In any three-context GHZ realization with
+two ten-event contexts of positive probability, at least one of the twenty
+degrees between them is one or at least four. The third context may have
+arbitrary size. This holds in every dimension over ℝ or ℂ.
+
+It remains to consider a pair containing a four-cycle, with D=30−|E(H)|
+at least one by the cubic exclusion. No two vertices on one side have
+identical neighbourhoods. In fact equality would prevent both ordered
+three-paths through the other two contexts, so the two probabilities would
+sum to at most 1/9 by Proposition 3.72(b). All eight other events on that
+side would then be rigid, contradicting Theorem 3.1 since the opposite
+side has size ten. Thus any two rows share at most two columns, and
+two degree-two rows share at most one. In particular D=10 is impossible
+here.
+
+### Coupling the two orientations
+
+Use the notation of (1). Give each vertex i the label ℓ(i)=(xᵢ,h(i)).
+For each label choose real numbers b(ℓ), c(ℓ) and for each e=0,1 choose
+a skew-symmetric real matrix Tₑ on labels. At a root j set
+```
+ρᵢ = b(ℓ(i)) + Hᵢⱼ c(ℓ(i)) + T_{Hᵢⱼ}(ℓ(j),ℓ(i)).
+```
+The weighted real fluxes qⱼ Re(gⱼ)ᵢ are invariant under reversal,
+because the reflection F is replaced by F†. Thus the skew terms in
+−2 Re⟨gⱼ,ρ⟩ cancel upon probability-weighted summation and averaging
+the orientations. The other terms use the two weighted sums of gⱼ as
+before. Consequently we may use the following lower bound on
+gⱼ† L gⱼ **in the averaged sum**:
+```
+2a(1+d/10) + 2(c(ℓ(j))−b(ℓ(j))) + ∑ᵢ ρᵢ/5
+    − ‖a eⱼ−z‖² − ‖Hz+ρ+τ1‖²/2 .
+```
+Here d=deg(j), and τ is arbitrary since adding any constant vector
+gives a norm at least that of the centred vector. As before a,z and
+now τ may vary by root type. The bound also holds at individual roots
+when b,c,T vanish. All quantities are linear in the local counts for
+fixed test parameters, as the label of an opposite vertex is read off
+from its column.
+
+### Counting repeated intersections
+
+Write R for the number of four-cycles. A root j belongs to r of them,
+one per other vertex sharing two columns with j. Thus the numbers of
+non-root vertices sharing two, one or zero columns with j are
+```
+r,   k=2d−h(j)−2r,   9−k−r.
+```
+Split each group by degree as before and record its size in the root
+type. Every vertex of a group sharing g columns occurs with the root
+g times. In particular, if its degree equals g it never occurs without
+the root.
+
+For groups i,l excluding the root, put N=sizeᵢ(sizeₗ−[i=l]) and
+M=∑ mᵢ(mₗ−[i=l]) summed over columns. Add a nonnegative variable B for
+the ordered pairs in these groups sharing two columns, with the same
+root weighting as the column counts. Use one variable for the two
+orders of distinct groups, and count both orders within a single group.
+Set B=0 if both groups have degree two. Then
+```
+N−M+B,   M−2B,   B
+```
+are the nonnegative counts of ordered pairs sharing s=0,1,2 columns.
+Here N is multiplied by the corresponding root count when aggregating.
+Each count vanishes if the groups share gᵢ,gₗ columns with the root
+and gᵢ+gₗ>d+s. As before we count ordered pairs and triples by degree and
+intersection size, imposing invariance under swapping the first two
+vertices.
+
+The following consistency checks use only double counting.
+
+* At each root, 2r plus the sum of B over all **ordered** pairs of
+  groups is 2R. We either fix R or impose a lower bound. The sum of
+  this expression over marked roots equals the sum of r over all
+  roots with marks combined. Both are 2R, since marked weights sum to
+  one on each side.
+* The same marked-root rule counts all ordered pairs of vertices by
+  degrees and intersection size. Include pairs involving the root in
+  both orders, as well as pairs among the remaining nine. The result
+  equals the count obtained by rooting each pair at its first vertex
+  with marks combined.
+* Each opposite vertex with a fixed label is seen ten times over all
+  roots and once over marked roots. By averaging orientations those
+  counts are ten and one times the total number of roots with that
+  label. The counts of cells classified by both endpoint labels and
+  incidence are invariant under exchanging the labels.
+
+### Verification
+
+Run [`python search/reflected_cycles.py`](../search/reflected_cycles.py). For D=1 separate R=1 from R≥2.
+For D=2,…,9 use just R≥1. All ten systems certify a strictly positive
+lower bound on the same reflection objective (3). The integer dual
+check uses a mass bound of 900 in place of 150. The additional B
+variables total at most 10·9·8=720, since they count a subset of the
+ordered pairs among the nine non-root vertices at each root. This
+proves the extension. ∎
