@@ -759,6 +759,12 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   Theorem 3.93f forces total degree ten under the contrary hypothesis, and Theorems 3.93h–i exclude
   both possible types. A [direct proof](exclusions/31-minimum-side-degree.md) uses a single
   integer certificate after restricting the neighbourhoods available to common neighbours.
+* **[Theorem 3.93k (middle Hall inequalities)](exclusions/32-middle-hall.md).**
+  In any two positive ten-event contexts every set of four, five or six events on one side
+  sees strictly more events than its size on the other. The third context is unrestricted.
+  The proof is analytic. It tests a shifted projection of each column against its adjacent
+  rows and uses the integrality of their degrees. In particular (6,4) and (5,5) are excluded
+  without any hypothesis on the other events.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
