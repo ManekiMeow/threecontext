@@ -132,9 +132,19 @@ The proof uses integer arithmetic throughout.
 
 ## Consequences
 
-Every such pair has at least **27 edges**. Equality requires
-degree sequences (2³,3⁷) on both sides, since a singleton would
-give at least 28 edges.
+Every such pair has **at least 28 edges**. A singleton forces this
+by Theorem 3.93w. Otherwise three degree-two rows and seven
+remaining rows of degree at least three give 27 as a lower bound,
+with equality requiring (2³,3⁷) on both sides. This contradicts
+[Proposition 3.22c](24-reflected-profiles.md), since the actual
+support would have maximum degree at most three and a singleton
+in it would already give at least 28 edges.
+
+At 28 edges each degree sequence is (1,3⁹), (2²,3⁸) or (2³,3⁶,4).
+At least one must be (2³,3⁶,4) by
+[Theorem 3.22e](26-reflected-flows.md). Thus even a one-sided
+exclusion of three degree-two rows would raise the edge floor to 29.
+
 The two directions separately now give another proof that
 at least four events of each context in (10,10,10) have
 both side degrees at least three. In a context containing
