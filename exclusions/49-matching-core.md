@@ -60,26 +60,50 @@ gives the exact equality
 Any missing edge from x to A must otherwise be addable. The
 two remaining cases call for different tests.
 
-* **One neighbour.** The forced matching edge can be removed as
-  above. Its B-end sees two to five rows in C and at least two
-  in A, with total at most eight by [Proposition 3.116c](36-leaf.md).
-  The [reverse-five bounds](48-reverse-five.md) apply at the
-  upper end. A useful next test would retain the residual matching
-  and the exact complementary A-neighbourhoods simultaneously.
+* **One neighbour.** At most one singleton occurs across all
+  sixty side degrees by [Theorem 3.116ad](88-converging.md).
+  Its neighbour b sees two or three rows back. Every other
+  row of C has both side degrees in 3–5 by
+  [Theorem 3.116ag](92-leaf-caps.md). The forced matching
+  edge can be removed as above.
 * **Minimum side degree two.** Every pair has strict expansion.
   The two B-events in D determine the entire opposite neighbourhood
   of x. The degree-two pairs towards B are isolated edges or
   two-edge paths by [Theorem 3.93u](43-degree-two-path.md).
-  A next test would group each A-event by which members of D it
-  sees, keeping both projected vectors on the common cell.
+  There are at most three such rows in that direction by
+  [Theorem 3.93aj](72-disjoint-four.md) and at most one two-edge
+  path by [Theorem 3.93ae](57-two-paths.md).
 
-A narrower conjecture is that every maximal extension must have
-**at least two distinct low events**. In the hypothetical unique
-case, a singleton forces x to see five to seven in A, since b
-has both degrees at least three and total at most eight. For a
-pair D, x sees two to six in A, since the two distinct
-A-neighbourhoods of size at least three have union of size at
-least four. Numerical attempts with the two-root moment equations
-in these two cases did not give verified separators. Neither
-this conjecture nor the exclusion of thirty events follows from
-the preceding results.
+### Two different conjectures
+
+A first target is that every maximal extension must have
+**at least two distinct low events**, counting an event once
+if either side degree is at most two. This would exclude the
+following cases.
+
+1. If x is the only low event and is a singleton, then
+   [Theorem 3.116ah](93-sole-leaf.md) forces b to see three
+   events back. Every B-column sees three or four in C.
+   If x sees six in A, every A-column also sees three or
+   four in C. If x sees seven, only those seven columns
+   may additionally see five, and each such column meets
+   one of the two other rows at b. In particular at least
+   three A-columns must see four in the first case, since
+   the C–A pair has at least 33 edges. A next test is to
+   retain the two lists at the other rows of b jointly with
+   the numbers of degree-four columns in each part.
+2. If x is the only low event and sees a pair D, it sees
+   two to six in A. The two distinct A-neighbourhoods of
+   members of D each have size at least three, so their
+   union has size at least four. A next test is to keep
+   both projected vectors on their intersection.
+
+A **stronger local conjecture** would settle the thirty-event
+question. For each ordered pair C,B, require every B-column
+meeting a low row *towards B* to meet a second such C-row.
+A singleton cannot satisfy this by [Theorem 3.93w](45-leaf-edge.md).
+Otherwise each nonempty forest of degree-two pairs has an
+endpoint, again contradicting the requirement. Some direction
+must contain a low row by [Theorem 3.93j](31-minimum-side-degree.md).
+Two low events in unrelated directions would not suffice for
+this argument. Both conjectures are open.
