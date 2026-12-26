@@ -30,6 +30,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [22-ten-row-bound](22-ten-row-bound.md) | Simultaneous test on weighted common-neighbour counts | Proposition 3.93b | RESULTS.md §3.10 |
 | [23-degree-moments](23-degree-moments.md) | Edge bound from averaged two-root Gram matrices | Theorem 3.93c | RESULTS.md §3.10 |
 | [24-reflected-profiles](24-reflected-profiles.md) | Four-cycle obstruction for degrees two and three | Proposition 3.22b | RESULTS.md §3.3 |
+| [25-projected-pairs](25-projected-pairs.md) | Projection extension excluding all side degrees in {3,4} | Theorem 3.93d | RESULTS.md §3.10 |
 
 ## Old section numbers
 
