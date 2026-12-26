@@ -58,7 +58,15 @@ class Local(System):
                 if not any(e in self.edges for e in combinations(subset, 2)):
                     yield subset
 
+    # Subclasses may display more fixed labels, with their own lists
+    # of (label, context) pairs having no unlisted contacts.
+    fixed = FIXED
+    contexts = CONTEXTS
+    closed = {(0, 2), (1, 1), (2, 1)}
+    mass_caps = {}
+
     def extend(self, c):
+        FIXED, CONTEXTS, N = self.fixed, self.contexts, len(self.contexts)
         gs = [self.gram(c, pat) for pat in self.patterns(c)]
         g, old = self.g, FIXED[c]
         size = 10-len(old)
@@ -93,6 +101,7 @@ class Local(System):
         return (10-len(known))*mass - norm
 
     def gram(self, c, pat):
+        FIXED, CONTEXTS, N = self.fixed, self.contexts, len(self.contexts)
         extra = c is not None
         colours = CONTEXTS + ((c,) if extra else ())
         cells = [tuple(i for i, a in enumerate(colours) if a == b) for b in range(3)]
@@ -108,9 +117,7 @@ class Local(System):
                 a = -1-i
                 if colours[j] == a:
                     return False
-                if j == 0:
-                    return a == 1
-                return not (j in FIXED[2] and a == 1)
+                return (j, a) not in self.closed
             if i == j:
                 return True
             return i in pat if j == N else (i, j) in self.edges
@@ -183,6 +190,9 @@ class Local(System):
         for i, col in enumerate(colours):
             p = g((i,), ())
             self.pos.extend([weight-p, 44*p-3*weight])
+            if i in self.mass_caps:
+                num, den = self.mass_caps[i]
+                self.pos.append(num*weight - den*p)
             if i == N and c == 0:
                 self.pos.append(p+g((0,), ())-weight)
                 if not any(j in FIXED[1] for j in pat):
