@@ -94,6 +94,6 @@ Indeed the operator in §1 is Π_X Π_Y Π_X − Π_X/4 − (3/4)ψψ†
 on the full space. Every ordered pair i,j without a common
 Y-neighbour contributes (9/16)p_i p_j to (4). Thus the graph
 controls part of this angle budget directly, even for complex
-overlaps. Equation (1) would rule out dimension 19 if the sum of
-(4) over the six pairs were shown to be at least 3/2. That lower
-bound has not been proved.
+overlaps. By [Theorem 3.48f](100-angle-sharp.md) it would suffice
+to show that the sum of (4) over the six pairs is at least 11/8.
+That lower bound has not been proved.
