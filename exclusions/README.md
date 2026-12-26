@@ -107,6 +107,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [99-angle-budget](99-angle-budget.md) | Fourth and fifth moments and the joint principal-angle budget | Theorem 3.48e | RESULTS.md §3.8 |
 | [100-angle-sharp](100-angle-sharp.md) | Weighted commutator inequality and D < 11/8 | Theorem 3.48f | RESULTS.md §3.8 |
 | [101-angle-all](101-angle-all.md) | D < 11/8 and Q ≤ 81/4 in every dimension | Theorem 3.48g, Corollary 3.48h | RESULTS.md §3.8 |
+| [102-coupled-angles](102-coupled-angles.md) | Joint cost of both common counts and the fifth trace | Proposition 3.48i | RESULTS.md §3.8 |
 
 ## Old section numbers
 

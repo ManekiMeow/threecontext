@@ -536,6 +536,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48g and Corollary 3.48h](exclusions/101-angle-all.md).** For (10,10,10) the bounds
   **D < 11/8 and Q ≤ 81/4 hold in every dimension**. Each unit of frame eigenvalue sum beyond the
   largest nineteen eigenvalues lowers the upper bound on Q by 3/2.
+* **[Proposition 3.48i](exclusions/102-coupled-angles.md).** The total squared norm C of the six
+  products of three distinct context projections plus the squared norm sum L of the three differences
+  compressed to the remaining context satisfies **C+L < 1+Q/2 ≤ 89/8**. Their joint lower bounds use
+  both common-neighbour counts of each pair. The fifth trace adds a consistency condition.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
