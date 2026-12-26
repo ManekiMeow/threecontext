@@ -34,11 +34,11 @@ def canon(p, q):
 class ReverseFive(System):
     """The unsplit case has h=7. A pair (p,q) specifies the h=8 groups."""
 
-    def __init__(s, pq=None):
-        """Use n=4 neighbours of b outside x and h neighbours of x in A."""
+    def __init__(s, pq=None, *, n=4, h=None):
+        """Use n neighbours of b outside x and h neighbours of x in A."""
         super().__init__()
-        n = 4
-        h = 8 if pq else 7
+        if h is None:
+            h = 8 if pq else 7
         s.n = n
         s.h = h
         s.N = (n, 9 - n)
@@ -69,10 +69,16 @@ class ReverseFive(System):
         s.pos = [e for e in s.pos if any(e.values())]
         s.bes()
 
+    def allowed(s, t, d):
+        """Hook for constraints specific to a subcase."""
+        return True
+
     def middle(s, t):
         """For each column: counts, masses, projections of x or b and group sums."""
         table = {}
         for d in product(*(range(v + 1) for v in s.N)):
+            if not s.allowed(t, d):
+                continue
             if not 1 <= sum(d) + int(t in (H, B)) <= 8:
                 continue
             if t == H and not sum(d):
@@ -327,7 +333,7 @@ class ReverseFive(System):
             for group in [(H, J), (B, D)]:
                 d = total(cnt(T, lambda m: m & bit) for T in group)
                 s.pos.append(d - (2 if H in group else 3) * r)
-                if B in group and not v:
+                if s.n == 4 and B in group and not v:
                     s.pos.append(d - 4 * r)
                 s.pos.append(total(q(T, bit, -1) for T in group) - r)
                 s.pos.append(8 * r - d)
@@ -442,16 +448,17 @@ class ReverseFive(System):
                 if not any(row['flags']) and j and (not s.pq or not (s.Jsets[i] & s.Jsets[j])):
                     s.pos.extend(9 * r - 9 * t[a] - t[b] for a, b in [(Y, Z), (Z, Y)])
                 # reverse degree fixed conditions
-                for side, group in ((0, i), (1, j)):
-                    bit = 1 << side
-                    for targets, limit in [
-                        ((H, J), 4 + int(bool(group))),
-                        ((B, D), 5 - int(bool(group))),
-                    ]:
-                        s.pos.append(
-                            limit * r
-                            - total(q(T, m) for T in targets for m in range(4) if m & bit)
-                        )
+                if s.n == 4:
+                    for side, group in ((0, i), (1, j)):
+                        bit = 1 << side
+                        for targets, limit in [
+                            ((H, J), 4 + int(bool(group))),
+                            ((B, D), 5 - int(bool(group))),
+                        ]:
+                            s.pos.append(
+                                limit * r
+                                - total(q(T, m) for T in targets for m in range(4) if m & bit)
+                            )
                 # two residual B supports see at least four, neither can contain the other
                 s.pos.append(total(q(D, m) for m in range(1, 4)) - 4 * r)
                 # two events total degrees ≤ 9
