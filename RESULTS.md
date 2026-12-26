@@ -560,6 +560,8 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48s](exclusions/111-upper-endpoint.md).** In every dimension **Q < 81/4**.
   The equality geometry would force a two-coordinate identity on every pair of events,
   incompatible with the joint degree and projection moments by an exact integer certificate.
+  An [analytic proof](exclusions/111-weighted-proof.md) uses the weight δ+4j/5. The event of
+  maximum probability would force three distinct missing partners that cost too much in this weight.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

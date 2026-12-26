@@ -7,7 +7,9 @@ and in any dimension, the ordered overlap sum satisfies
 
 This rules out equality in [Corollary 3.48h](101-angle-all.md).
 The proof uses the individual event vectors in the equality geometry.
-It leaves open the interior of the overlap interval.
+An [analytic alternative](111-weighted-proof.md) branches off at (3)
+below and uses no optimization certificate. Both proofs leave open
+the interior of the overlap interval.
 
 ## 1. The four remaining dimensions
 
