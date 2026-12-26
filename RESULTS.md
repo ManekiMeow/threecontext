@@ -521,6 +521,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Proposition 3.48c](exclusions/94-dimension-spectral.md#4-a-dimension-free-independent-set-bound).**
   In (10,10,10), **α(H) ≤ 11 in every dimension**. An independent set of size 11 leaves total deficit
   at most one outside it and meets each context in two through seven events.
+* **[Proposition 3.48d](exclusions/98-frame-cuts.md).** The weighted edge energies and products of
+  endpoint probabilities constrain the unweighted sum Q of squared overlaps over directed edges.
+  In dimension 19 the same moments must satisfy **2229/112 ≤ Q ≤ 81/4**. Sector inequalities
+  and a compressed spectral test give further joint constraints.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
