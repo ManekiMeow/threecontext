@@ -229,3 +229,56 @@ distinct events**, one of type (6,3) and one of type (5,5). In
 either case a pair support has a zero rectangle whose side sizes
 sum to ten. Every perfect matching of this pair must match each
 side of that rectangle onto the complement of the other side.
+
+## 7. Remaining cases and further equations
+
+An attempt to allow **all** types with minimum three gave a candidate
+numerical separator. Its rounding error was too large to certify a
+contradiction. The large-degree case is still open. One can condition
+separately on the existence of a (6,4) event, or on having both (6,3)
+and (5,5) with no (6,4), and use the
+[local bounds on D](28-six-neighbours.md). The following additional
+constraints need no new scalar variables in §3. They are **not used**
+in any certificate above.
+
+For roots i in A and j in B and common neighbour z in C, let h,k
+be the two degrees of z into A,B respectively. Section 3 splits by
+k. The reversed profile splits by h. For any set K of k-values let
+L be all h allowed with some k in K. The contribution with h in L
+minus that with k in K is exactly the contribution with h in L and
+k outside K. Hence, after putting the endpoints back in the same
+order, the difference satisfies **all** the split positivity and
+Gram constraints of §3. For example, k=6 forces h in {3,4} under
+the minimum-three hypothesis.
+
+There is also a second way to count the same triples. Fix the degree
+type of j and k. In the following vector sum first over i adjacent
+to z, holding the edge j,z fixed. Put M=∑_{i adjacent to z in A} t_i.
+In the notation of §3 we get
+
+    ∑_i (1, t_i, t_z, x_iz, x_jz, [P_z f_i,P_z f_j], e_jz, t_j)
+      = (h, M, h t_z, t_z, h x_jz, x_jz, h e_jz, h t_j).
+
+The missing component H=∑_i e_iz satisfies, with E=[Π_A f_z,Π_A f_z],
+
+    H ≥ t_z/h,     M−10h/9 ≤ H−E ≤ 10/9−t_z.
+
+The first follows by summing P_z f_i to f_z. For the other two,
+H−E is the sum of (t_i−t_z)|⟨g_i,g_z⟩|² over those i. Use t_i,t_z
+at most 10/9 and the sum of the squared overlaps at most one.
+On the edge profile M and E are the squared norms of the A-cell
+sum and the projection of f_z onto it, since j cannot share any of
+these A-neighbours. Here projection is onto the **span of the cell**.
+The two orders of counting have the same normalization since A and C
+both have size ten.
+
+For the other branch, take a maximal triangle-free extension on the
+given contexts. If this still has a degree one or two, choose such
+an event x in A with that small neighbourhood in B. Then exactly
+
+    N_C(x) = C ∖ ⋃_{b in N_B(x)} N_C(b).
+
+Indeed a missing edge without a common neighbour could be added.
+So one or two B-rows determine the whole opposite neighbourhood.
+The same equality holds with B and C interchanged. Any extension
+reaching minimum three must instead pass the tests in §§5–6.
