@@ -846,6 +846,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In any pair in (10,10,10), remove all singleton edges with their endpoints.
   The remaining graph has strict Hall expansion for every nonempty proper subset.
   Exactly the singleton edges occur in every perfect matching.
+* **[Theorem 3.93aa (witnesses for a two-edge path)](exclusions/50-path-cover.md).**
+  In a positive ten-event context, if two rows see {1,2} and {2,3}, every other
+  row shares an actual third-context neighbour with at least one of columns
+  1,2,3. There is a strictly positive projected overlap at such a missing
+  pair. In particular no other row sees all three columns.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,

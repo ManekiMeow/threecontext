@@ -55,6 +55,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [47-leaf-nested](47-leaf-nested.md) | A singleton at reverse degree five | Theorem 3.93y | RESULTS.md §3.10 |
 | [48-reverse-five](48-reverse-five.md) | Other rows at reverse degree five | Proposition 3.116e | RESULTS.md §3.10 |
 | [49-matching-core](49-matching-core.md) | Strict Hall expansion after leaf removal | Corollary 3.93z | RESULTS.md §3.10 |
+| [50-path-cover](50-path-cover.md) | Signed witnesses for a two-edge path | Theorem 3.93aa | RESULTS.md §3.10 |
 
 ## Old section numbers
 
