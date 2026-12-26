@@ -65,6 +65,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [57-two-paths](57-two-paths.md) | At most one two-edge path | Theorem 3.93ae | RESULTS.md §3.10 |
 | [58-leaf-gap](58-leaf-gap.md) | The other neighbour when a singleton has reverse degree two | Proposition 3.116i | RESULTS.md §3.10 |
 | [59-path-seven](59-path-seven.md) | Reverse neighbourhoods opposite a (7,2) event | Theorem 3.93af | RESULTS.md §3.10 |
+| [60-leaf-low](60-leaf-low.md) | The second row cannot have side degree two | Proposition 3.116j | RESULTS.md §3.10 |
 
 ## Old section numbers
 
