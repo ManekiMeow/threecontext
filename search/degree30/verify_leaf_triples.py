@@ -28,8 +28,8 @@ def local(masks):
     return gram(edges), rows, target(m)
 
 
-def check(masks, data):
-    names, equations, rhs = local(masks)
+def check(masks, data, model=local):
+    names, equations, rhs = model(masks)
     scale, weights, lower = data
     values = [scale, *weights, *[x for r in lower for x in r]]
     if any(type(x) is not int for x in values) or scale <= 0:

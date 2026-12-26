@@ -46,6 +46,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [38-seven-leaf](38-seven-leaf.md) | Eight nearly rigid rows and single neighbours opposite a (7,2) event | Theorem 3.93p | RESULTS.md §3.10 |
 | [39-leaf-triples](39-leaf-triples.md) | Any triple containing a singleton sees at least five columns | Theorem 3.93q | RESULTS.md §3.10 |
 | [40-low-mass](40-low-mass.md) | At least three events per context have both side degrees at least three | Theorem 3.93r | RESULTS.md §3.10 |
+| [41-comparable-triples](41-comparable-triples.md) | Three rows confined to four columns are pairwise incomparable | Theorem 3.93s | RESULTS.md §3.10 |
 
 ## Old section numbers
 
