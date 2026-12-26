@@ -904,6 +904,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
 * **[Theorem 3.93am (a path beside an isolated pair)](exclusions/82-path-isolated.md).**
   When three rows see {1,2}, {2,3} and {4,5}, none of the seven others
   sees a whole pair. Each has an actual ordered path from each of the three rows.
+* **[Theorem 3.93an (coupled triples)](exclusions/83-opposite-triples.md).**
+  In each context of a (10,10,10) realization at least five events have
+  at least three neighbours on both sides. Coupled variance tests exclude
+  six distinct low events split three and three.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
