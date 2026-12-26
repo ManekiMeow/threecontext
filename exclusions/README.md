@@ -91,6 +91,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [83-opposite-triples](83-opposite-triples.md) | Coupling triples of low rows on opposite sides | Theorem 3.93an | RESULTS.md §3.10 |
 | [84-leaf-cover](84-leaf-cover.md) | Coverage of two triples at a reverse-two singleton | Proposition 3.116z | RESULTS.md §3.10 |
 | [85-leaf-shape](85-leaf-shape.md) | Two remaining shapes between the pair and the triple | Proposition 3.116aa | RESULTS.md §3.10 |
+| [86-four-shape](86-four-shape.md) | A singleton has only two or three reverse neighbours | Theorem 3.116ab | RESULTS.md §3.10 |
 
 ## Old section numbers
 

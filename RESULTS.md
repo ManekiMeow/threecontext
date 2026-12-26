@@ -1137,6 +1137,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   in A meet the B-triple of u in disjoint sets of sizes one and two
   or intersecting sets of size two. Every member of that triple sees
   exactly three or four C-rows.
+* **[Theorem 3.116ab (reverse four is impossible)](exclusions/86-four-shape.md).**
+  In any (10,10,10) realization a singleton has **two or three reverse contacts**,
+  even in any extension preserving it. With four, a pair among the three
+  other rows would share a unique H-column and no D-column. Both possible
+  remaining contact counts at that column are excluded.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
