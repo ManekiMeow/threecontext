@@ -1146,6 +1146,7 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   Even on the actual support there is no event of side degrees (1,1).
   In particular all singleton arrows, if more than one, have distinct sources
   and a common target context by Theorem 3.116y.
+* **[Theorem 3.116ad (at most one singleton globally)](exclusions/88-converging.md).** At most one of the sixty side degrees can equal one, on actual supports or in any triangle-free extension. If it occurs, every other event has both degrees in 2–6. The proof excludes two singletons pointing into the same context by 35 integer certificates.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over

@@ -65,6 +65,7 @@ class Local(System):
     closed = {(0, 2), (1, 1), (2, 1)}
     mass_caps = {}
     containment = True
+    projected_zeros = False
 
     def extend(self, c):
         FIXED, CONTEXTS, N = self.fixed, self.contexts, len(self.contexts)
@@ -175,6 +176,10 @@ class Local(System):
                     if v[1] < 0 and w[1] >= 0:
                         return g(w, (i,))
                     return g(v, (j,))
+                if self.projected_zeros:
+                    for a, b in [(v[1], j), (w[1], i)]:
+                        if a >= 0 and a != b and possible(a, b):
+                            return Form()
                 return Form() if i == j else var(v, w)
             if colour(v) == colours[j]:
                 return g((i,), (j,))
