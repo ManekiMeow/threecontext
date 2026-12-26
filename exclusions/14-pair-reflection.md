@@ -10,8 +10,9 @@ of the three pair supports must be irregular, even with unequal probabilities.
 Indeed [Theorem 3.18](04-support-structure.md) forces one of any two regular
 pairs to be cubic. All thirty probabilities are positive by Corollary 1.3.
 
-The finite input is exactly the cubic catalogue already used in
-[Theorem 3.27](05-uniform-probabilities.md). A separate analytic proof below
+[A separate proof](95-cubic-analytic.md) now excludes all cubic pairs analytically.
+The finite input to the original approach below is the cubic catalogue used in
+[Theorem 3.27](05-uniform-probabilities.md). A shorter argument below
 dispenses with the catalogue when the cubic pair has no four-cycle.
 
 ## Reflection bound for an arbitrary pair

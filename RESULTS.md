@@ -417,7 +417,8 @@ Proofs in [05-uniform-probabilities](exclusions/05-uniform-probabilities.md) and
   3-regular pair support, in any dimension, with arbitrary probabilities and any third-context size.
   The [reflection proof](exclusions/14-pair-reflection.md) gives an exact rational inequality violated by
   1,163 of the 1,165 cubic pairs. Equality forces incompatible third-context neighbourhoods in the other two.
-  The proof for pairs without a four-cycle is entirely analytic. The earlier uniform proof is in
+  An [analytic proof covering all pairs, including four-cycles](exclusions/95-cubic-analytic.md) uses
+  a contraction estimate weighted by the number of repeated intersections. The earlier uniform proof is in
   [05-uniform-probabilities](exclusions/05-uniform-probabilities.md).
 * **Corollary 3.28 (strengthened).** In any thirty-event realization at least two pair supports are irregular
   by Theorems 3.18 and 3.27. For uniform probabilities this closes 154 of 8,854 degree-profile classes.

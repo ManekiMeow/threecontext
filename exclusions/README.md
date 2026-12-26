@@ -100,6 +100,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [92-leaf-caps](92-leaf-caps.md) | A singleton forces all nine other rows into the range three to five | Theorem 3.116ag | RESULTS.md §3.10 |
 | [93-sole-leaf](93-sole-leaf.md) | Singleton as the only low event | Theorem 3.116ah | RESULTS.md §3.10 |
 | [94-dimension-spectral](94-dimension-spectral.md) | Spectral majorization, frame energy and independent sets | Theorem 3.48a, Corollary 3.48b, Proposition 3.48c | RESULTS.md §3.8 |
+| [95-cubic-analytic](95-cubic-analytic.md) | Analytic exclusion of all cubic pairs | Theorem 3.27 | RESULTS.md §3.4 |
 
 ## Old section numbers
 
