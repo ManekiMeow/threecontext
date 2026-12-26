@@ -120,6 +120,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [112-signed-paths](112-signed-paths.md) | Charging both orders of projection to the two signs of the commutator | Proposition 3.48t | RESULTS.md §3.8 |
 | [113-fifth-line](113-fifth-line.md) | Fourth and fifth moments from the positive and negative eigenvalues | Theorem 3.48u and Proposition 3.48v | RESULTS.md §3.8 |
 | [114-rank-trines](114-rank-trines.md) | Common trine dimensions from the rank of the full defect | Theorem 3.48w and Corollary 3.48x | RESULTS.md §3.8 |
+| [115-lower-endpoint](115-lower-endpoint.md) | Excluding the lower spread endpoint in dimension 19 | Theorem 3.48y | RESULTS.md §3.8 |
 
 ## Old section numbers
 

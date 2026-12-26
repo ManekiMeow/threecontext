@@ -573,6 +573,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   the space outside common trine planes has dimension at most **2 rank E**. In dimension 19,
   global rank two forces exactly seven trine planes and Q=20. More generally the tail of the
   absolute frame spectrum bounds each pair’s tail of deviations from cosine 1/2.
+* **[Theorem 3.48y](exclusions/115-lower-endpoint.md).** In dimension 19 the lower endpoint
+  is excluded too, so **3−3√3/2 < Q−39/2 < 3/4**. At the lower endpoint a most probable
+  event would have three neighbours with no other shared partner. Interlacing then forces one
+  neighbour to violate a weighted Cauchy bound. The polynomial signs are checked exactly.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
