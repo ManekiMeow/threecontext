@@ -368,6 +368,10 @@ Proofs: [04-support-structure](exclusions/04-support-structure.md).
 * **Corollary 3.22 (closed small neighbourhoods).** No set of events containing a whole context can have every member
   with a neighbourhood of at most two events, inside the set, in some other context. Hence some event has at least
   three neighbours in each other context, and some pair support has a 3×3 zero rectangle.
+* **[Proposition 3.22a (subcubic pairs)](exclusions/16-subcubic.md).** A pair with all degrees at most three
+  needs at least four degree-three events on each side and at least 23 edges. With 29 edges it must contain
+  a four-cycle. These tests use a stochastic matrix on disjoint neighbourhoods and a shifted reflection bound.
+  Theorem 3.27 rules out 30 edges. The general subcubic case remains open.
 
 ### 3.4 Uniform probabilities
 
