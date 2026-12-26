@@ -64,6 +64,7 @@ class Local(System):
     contexts = CONTEXTS
     closed = {(0, 2), (1, 1), (2, 1)}
     mass_caps = {}
+    containment = True
 
     def extend(self, c):
         FIXED, CONTEXTS, N = self.fixed, self.contexts, len(self.contexts)
@@ -195,7 +196,7 @@ class Local(System):
                 self.pos.append(num*weight - den*p)
             if i == N and c == 0:
                 self.pos.append(p+g((0,), ())-weight)
-                if not any(j in FIXED[1] for j in pat):
+                if self.containment and not any(j in FIXED[1] for j in pat):
                     self.pos.append(8*weight-5*p-5*g((0,), ()))
             for a in range(3):
                 if a == col or possible(i, -1-a):
