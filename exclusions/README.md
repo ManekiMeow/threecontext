@@ -104,6 +104,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [96-subcubic-independent](96-subcubic-independent.md) | Independent proof for noncubic pairs of maximum degree three | Theorem 3.22e | RESULTS.md §3.3 |
 | [97-global-moments](97-global-moments.md) | Joint pair tests permitting low events, conditional deficits, second projections | Necessary conditions | RESULTS.md §3.10 |
 | [98-frame-cuts](98-frame-cuts.md) | Overlap, deficit products and sector constraints | Proposition 3.48d | RESULTS.md §3.8 |
+| [99-angle-budget](99-angle-budget.md) | Fourth and fifth moments and the joint principal-angle budget | Theorem 3.48e | RESULTS.md §3.8 |
 
 ## Old section numbers
 

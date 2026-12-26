@@ -525,6 +525,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   endpoint probabilities constrain the unweighted sum Q of squared overlaps over directed edges.
   In dimension 19 the same moments must satisfy **2229/112 ≤ Q ≤ 81/4**. Sector inequalities
   and a compressed spectral test give further joint constraints.
+* **[Theorem 3.48e (angle budget)](exclusions/99-angle-budget.md).** In dimension 19 the sum D of
+  **(κ²−1/4)² over all 54 reduced principal cosines of ordered pairs is strictly below 3/2**.
+  The fifth moments of the three sums of two projections control how much E moves each context out of
+  itself. In event coordinates each ordered pair i,j missing a common neighbour on one side contributes
+  9p_i p_j/16 to D.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
