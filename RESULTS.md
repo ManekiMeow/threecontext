@@ -1096,6 +1096,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In the setting of 3.116o the second row u must see exactly three
   in A and four in B. Coupling the three A-columns to the six-group
   calculation excludes the (3,5) alternative.
+* **[Theorem 3.116t (four reverse neighbours restrict all columns)](exclusions/75-four-columns.md).**
+  In the setting of Theorem 3.116q, all A- and B-events see two through six C-rows.
+  Only x can have a side degree seven. All nine other C-rows have total degree at most eight.
+  The three A-neighbours of b see a total of 8–11 C-rows counted with multiplicity.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over

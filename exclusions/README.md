@@ -80,6 +80,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [72-disjoint-four](72-disjoint-four.md) | At most three low rows in either direction | Theorem 3.93aj | RESULTS.md §3.10 |
 | [73-leaf-triad](73-leaf-triad.md) | The second row at h=5 must have side degrees three and four | Proposition 3.116s | RESULTS.md §3.10 |
 | [74-seven-singleton](74-seven-singleton.md) | A (7,2) event excludes all singletons | Theorem 3.93ak | RESULTS.md §3.10 |
+| [75-four-columns](75-four-columns.md) | Four reverse neighbours restrict all columns | Theorem 3.116t | RESULTS.md §3.10 |
 
 ## Old section numbers
 

@@ -43,16 +43,14 @@ class ReverseFive(System):
         s.h = h
         s.N = (n, 9 - n)
         # Indices below first_r are the groups in S. Optionally
-        # distinguish a single row of S or R for a degree test.
+        # distinguish a row or subdivide S and R by a column.
         s.first_r = 1
         if marked is not None:
-            if pq is not None or n != 3 or h != 7 or marked not in ('S', 'R'):
+            a, b = {'S': (1, 0), 'R': (0, 1)}.get(marked, marked)
+            if pq is not None or n != 3 or h != 7 or not (0 <= a <= 3 and 0 <= b <= 6):
                 raise ValueError("unexpected marked-row case")
-            if marked == 'S':
-                s.N = (1, 2, 6)
-                s.first_r = 2
-            else:
-                s.N = (3, 1, 5)
+            s.N = tuple(v for v in (a, 3-a, b, 6-b) if v)
+            s.first_r = 2 if 0 < a < 3 else 1
         s.pq = pq
         s.Jsets = None
         if pq is not None:
