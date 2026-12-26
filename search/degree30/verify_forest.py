@@ -28,7 +28,7 @@ def forest(code):
 def gram(edges):
     """Use event labels 0..m-1 for rows and m..n-1 for columns."""
     m = len(edges)
-    n = m + max(map(max, edges)) + 1
+    n = m + max(j for edge in edges for j in edge) + 1
     labels = [(-1, -1)] + [(i, a) for i in range(n) for a in range(3)]
 
     def tag(v, w):
@@ -51,7 +51,7 @@ def gram(edges):
             return None if i == j else ('mixed', i, j)
         if a == 0 and across:
             return ('edge', l, r) if hit else None
-        if r < m and set(edges[l]).isdisjoint(edges[r]):
+        if l != r and r < m and set(edges[l]).isdisjoint(edges[r]):
             return None
         return ('T', l, r)
 
@@ -69,13 +69,13 @@ def target(m):
     return result
 
 
-def check(code, data):
-    edges = forest(code)
-    m = len(edges)
+def check_identity(code, edges, m, data, rhs, closed=False):
+    """First m rows are confined. Further rows may meet unlisted columns."""
+    offset = len(edges)
     names = gram(edges)
     scale, weights, lower = data
     values = [scale, *weights] + [v for row in lower for v in row]
-    if any(type(x) is not int for x in values) or scale <= 0 or len(weights) != m + (code == '11111'):
+    if any(type(x) is not int for x in values) or scale <= 0 or len(weights) != m + closed:
         raise ValueError('bad multiplier')
     if list(map(len, lower)) != list(range(1, len(names)+1)):
         raise ValueError('bad matrix shape')
@@ -87,20 +87,26 @@ def check(code, data):
         for j, name in enumerate(row):
             if name is not None:
                 terms[name] += matrix[i][j]
-    if code == '11111':
+    if closed:
         # The ten distinct neighbours exhaust the column context.
         terms['state'] += weights[-1]
-        for j in range(m, m+10):
+        for j in range(offset, offset+10):
             terms['mass', j] -= weights[-1]
     for i, weight in enumerate(weights[:m]):
         terms['mass', i] += weight
         for j in edges[i]:
-            terms['edge', i, m+j] -= weight
-    for key, v in target(m).items():
+            terms['edge', i, offset+j] -= weight
+    for key, v in rhs.items():
         terms[key] -= scale*v
     if any(terms.values()):
         raise ValueError({k: v for k, v in terms.items() if v})
     print(f'{code}: {len(minors)} positive leading minors, scale {scale}', flush=True)
+
+
+def check(code, data):
+    edges = forest(code)
+    m = len(edges)
+    check_identity(code, edges, m, data, target(m), closed=code == '11111')
 
 
 CASES = ('4', 'T', 'Y', 'L2', 'L1111', '11111', '32', 'S2', 'S11',

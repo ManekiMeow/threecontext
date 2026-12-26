@@ -798,6 +798,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In any positive ten-event context, any three rows including one with a single
   neighbour in B see at least five B-events together. In (10,10,10) this excludes
   any B-leaf among the three C-neighbours of an event seeing six in B and three in C.
+* **[Theorem 3.93r (both directions together)](exclusions/40-low-mass.md).**
+  In each context of a (10,10,10) realization at least three events see at least
+  three neighbours in **each** other context. If there is a singleton in that context,
+  at least four events do so. The proof bounds the probability carried by the
+  small forests, retaining one extra row in the case of four disjoint edges.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
