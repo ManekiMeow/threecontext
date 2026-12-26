@@ -22,6 +22,9 @@ def apply(s, dimension19):
     D, C, Q = [32 * s.var("four", "sum", c) for c in "DCQ"]
     X = 32 * s.var("four", "fifth")
     slope_cuts.apply(s, D, Q, dimension19, C, X)
+    # Theorem 3.48u, with the two choices for the maximum.
+    fifth = 5760 * X - 1440 * (D + 2 * C) - 992 * Q + 34803 * s.one
+    s.pos.extend([fifth, 7 * fifth + 4032 * Q - 80244 * s.one])
     # Notes 105–108 and 110. Use the two linear inequalities of Theorem 3.48r.
     s.pos.extend(
         [
