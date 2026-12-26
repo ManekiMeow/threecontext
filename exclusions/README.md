@@ -34,6 +34,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [26-reflected-flows](26-reflected-flows.md) | Reflected flows, leaves and the exclusion of subcubic pairs | Proposition 3.22d, Theorems 3.22e and 3.22g | RESULTS.md §3.3 |
 | [27-thirty-one-edges](27-thirty-one-edges.md) | Five residual graphs and duals on zero rectangles | Proposition 3.22f | RESULTS.md §3.3 |
 | [28-six-neighbours](28-six-neighbours.md) | Four available partners, probability bounds and distinct witnesses | Theorem 3.93g | RESULTS.md §3.10 |
+| [29-five-neighbours](29-five-neighbours.md) | Five rows of degree at least three must reach six columns | Theorem 3.93h | RESULTS.md §3.10 |
 
 ## Old section numbers
 

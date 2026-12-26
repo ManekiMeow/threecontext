@@ -744,6 +744,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   For m=4, D and the four remaining B-events form K₄,₄ minus a perfect matching.
   Each missing edge has its own common neighbour in A in the actual support, and 9p(D)<3.23.
   For m=3, 9p(D)<2.59, improved to 2.06 if a row is full or a missing edge lacks such a witness.
+* **[Theorem 3.93h (five-row expansion, computer-assisted)](exclusions/29-five-neighbours.md).**
+  In a ten-event context, any five rows each seeing at least three events of another context
+  jointly see at least six, provided that at least one of the two other contexts has size at most
+  eleven. In (10,10,10) with all side degrees at least three, this rules out type (5,5) and
+  forces a (6,4) event. The proof uses 81 integer matrices of order eleven.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
