@@ -1128,6 +1128,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In any (10,10,10) realization a context with an outgoing singleton
   has no incoming singleton, even on the actual support.
   In a maximal extension two singleton arrows must therefore have a common target context.
+* **[Proposition 3.116z (coverage of the two triples)](exclusions/84-leaf-cover.md).**
+  In the setting of Proposition 3.116s, at least five of the eight
+  remaining C-rows meet the A-triple of u and at least six meet
+  its B-neighbours other than b.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over

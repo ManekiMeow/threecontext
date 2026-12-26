@@ -28,13 +28,17 @@ CASES = ('4', '5', '6', '74', '73', '72', '84', '83')
 
 
 class Local(System):
+    fixed = FIXED
+    contexts = CONTEXTS
+    complete = ((0, 1), (1, 2), (2, 0))
+
     def __init__(self, ell):
         super().__init__()
         self.edges = {(i, j) for i in [0, 1] for j in [2, *L]}
         self.sym = list(permutations(L))
         self.base = [()] + [(i,) for i in range(N)]
         self.base.extend((i, -1-c) for i in range(N) for c in range(3)
-                         if CONTEXTS[i] != c)
+                         if self.contexts[i] != c)
         for i, j in sorted(self.edges):
             self.base.extend([(i, j), (j, i)])
         self.g = self.gram(None, ())
@@ -66,7 +70,7 @@ class Local(System):
 
     def extend(self, c):
         gs = [self.gs[c, pat] for pat in self.patterns(c)]
-        g, old = self.g, FIXED[c]
+        g, old = self.g, self.fixed[c]
         size = 10-len(old)
         for i, v in enumerate(self.base):
             for w in self.base[:i+1]:
@@ -77,7 +81,7 @@ class Local(System):
                 self.eq.append(total(h(vec(N), v) for h in gs)
                                + total(g(vec(j), v) for j in old) - g((), v))
             for j in range(N):
-                if CONTEXTS[j] == c:
+                if self.contexts[j] == c:
                     continue
                 self.eq.append(total(h((j, N), v) for h in gs)
                                + total(g((j, i), v) for i in old) - g((j, -1-c), v))
@@ -86,7 +90,7 @@ class Local(System):
 
     def gram(self, c, pat):
         extra = c is not None
-        colours = CONTEXTS + ((c,) if extra else ())
+        colours = self.contexts + ((c,) if extra else ())
         cells = [tuple(i for i, a in enumerate(colours) if a == b) for b in range(3)]
 
         def possible(i, j):
@@ -100,7 +104,7 @@ class Local(System):
                 a = -1-i
                 if colours[j] == a:
                     return False
-                return (j, a) not in [(0, 1), (1, 2), (2, 0)]
+                return (j, a) not in self.complete
             if i == j:
                 return True
             return i in pat if j == N else (i, j) in self.edges
@@ -195,7 +199,7 @@ class Local(System):
         for w in base:
             if w and all(j >= 0 for j in support(w)):
                 self.eq.append(g((), w)-total(g((j,), w) for j in support(w)))
-        for fixed in FIXED:
+        for fixed in self.fixed:
             self.pos.append(total(g((i,), ()) for i in fixed)-(len(fixed)-1)*weight)
         for a, fixed in enumerate(cells):
             self.pos.append(Low.variance(g, fixed, a))
