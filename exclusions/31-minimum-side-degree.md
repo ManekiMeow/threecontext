@@ -78,3 +78,22 @@ with `verify_minimum.problem()` and `verify_wide.verify`. Discovery
 used Clarabel 0.11.1, the QDLDL solver, absolute gap and feasibility
 tolerances of 10⁻¹¹ and up to 25 refinement iterations. The proof
 requires only the stored integers and the standard-library checker.
+
+## Independent check on complex data
+
+The [identity test](../search/degree30/audit_minimum.py) constructs
+an irregular triangle-free graph with a (6,4) event and assigns
+Gaussian-integer entries to a Hermitian form with the correct row
+and column sums. The form is indefinite. This example tests the
+equations and the construction of the Gram matrices. It cannot represent a
+quantum realization. Use
+
+    python -S search/degree30/audit_minimum.py
+
+The test computes the averages directly over labelled events,
+clearing denominators before taking projections. It observes 199
+profiles and fills all 50,379 variable slots, 4,273 of them nonzero.
+It checks all 18,304 equations and compares all 26 grouped matrices
+and 5,015 edge and split matrices to direct calculations. This
+exercises the complex projection formulas and the relabelling of
+profiles independently of the numerical optimizer.
