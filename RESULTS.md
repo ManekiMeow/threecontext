@@ -1022,6 +1022,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
 * **[Proposition 3.116h (a singleton excludes a (4,4) column)](exclusions/54-four-four.md).**
   In (10,10,10), if x in C sees only b in B and b sees four in C, then b
   sees at most three in A. This holds in every extension preserving the singleton.
+* **[Proposition 3.116i (the second row at reverse degree two)](exclusions/58-leaf-gap.md).**
+  In a maximal triangle-free extension in (10,10,10), suppose x in C sees
+  only b in B and b sees just x,u in C. If x sees h in A, then u sees
+  **two to min(4,h−2)** in A, three to five in B and at most eight in total.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over

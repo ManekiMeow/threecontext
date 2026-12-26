@@ -149,11 +149,10 @@ class PairGram:
         model.blocks.extend([submatrix(plus, H), submatrix(minus, H)])
 
 class LeafFour(System):
-    """Leaves with exactly four neighbours on their other side."""
+    """A singleton with two neighbours in reverse and h neighbours on the other side."""
 
-    def __init__(model, m, r, k=None):
+    def __init__(model, m, r, k=None, h=4):
         super().__init__()
-        h = 4
         model.N = [1, r, 9 - r, m, h - m, 10 - h]
         model.t = [model.var('t', g) for g in A]
         model.x = model.var('x')
