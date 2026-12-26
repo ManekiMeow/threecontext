@@ -4,6 +4,8 @@
 every probability equal to 1/10. This holds in every dimension over ℝ or ℂ,
 with arbitrary overlap weights. In particular the entire scalar-defect case
 of [Lemma 3.29](08-scalar-defect.md) is excluded.
+[Theorem 3.28b](17-near-uniform.md) extends the proof to an explicit
+neighbourhood of the uniform distribution.
 
 The proof is analytic. It counts ways in which two events share neighbours
 in **both** other contexts. A local squared-norm inequality on two events
@@ -211,8 +213,10 @@ right of (2) gives v_A/2 + 5w_A/2 when s_A = 0, and at least
 5 − 2s_A + binom(s_A,2) ≥ 2 when s_A > 0. The differences sum to at
 most zero. Consequently every event has type (3,3) and L_X = 5 for
 each X. Every event must therefore be in the first matching and have
-all incident overlaps 1/3. This is the unweighted cubic case excluded
-analytically in [Proposition 3.23](05-uniform-probabilities.md). ∎
+all incident overlaps 1/3. Fix a matched pair x,y and a third event z
+of their context. Taking the inner product of (1) with z gives 2k/3 = 1,
+where k is the number of neighbours common to x and z. This is impossible
+for integer k. ∎
 
 ## Scope and verification
 

@@ -22,6 +22,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [14-pair-reflection](14-pair-reflection.md) | Cubic pairs with arbitrary probabilities and a cyclic inequality for irregular supports | Strengthened Theorem 3.27 and Corollary 3.28 | RESULTS.md §3.4 |
 | [15-uniform-exclusion](15-uniform-exclusion.md) | Analytic exclusion of all uniform thirty-event realizations, including scalar defect | Theorem 3.28a | RESULTS.md §3.4–3.5 |
 | [16-subcubic](16-subcubic.md) | Restrictions on pairs of maximum degree three | Proposition 3.22a | RESULTS.md §3.3 |
+| [17-near-uniform](17-near-uniform.md) | Explicit excluded neighbourhood of uniform probabilities | Theorem 3.28b | RESULTS.md §3.4 |
 
 ## Old section numbers
 
