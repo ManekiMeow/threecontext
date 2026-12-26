@@ -599,6 +599,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   If k is the smaller sign count, at most **4k dimensions** remain outside common trine planes.
   A single eigenvalue of either sign forces exactly seven planes, including the rank-three case.
   The angle comparison has a correction for higher dimensions.
+* **[Theorem 3.48af, Corollary 3.48ag and Proposition 3.48ah](exclusions/121-large-angle.md).**
+  In any dimension **some pair has κ² > 4/15**. Consequently either 2E has an eigenvalue
+  with 0 < |s| < 1 or the span is 19 and 2E has just two nonzero eigenvalues, ±1.
+  A joint inequality charges the deficits of all low events to the small eigenvalues.
+  In the second alternative a low event costs at least 1/4, so there are at most three per
+  context counting both sides together.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

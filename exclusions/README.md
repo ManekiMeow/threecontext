@@ -126,6 +126,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [118-spectral-measures](118-spectral-measures.md) | Condition both the frame and opposite principal angles on the two degrees | Moment tests | RESULTS.md §3.8 |
 | [119-upper-stability](119-upper-stability.md) | Quantitative stability of the three projections at the upper endpoint | Theorem 3.48ac | RESULTS.md §3.8 |
 | [120-signed-angles](120-signed-angles.md) | Each spectral sign controls the principal angles and common trines | Theorems 3.48ad–ae | RESULTS.md §3.8 |
+| [121-large-angle](121-large-angle.md) | A large pair cosine, and the alternative between rank two and small frame eigenvalues | Theorem 3.48af, Corollary 3.48ag, Proposition 3.48ah | RESULTS.md §3.8 |
 
 ## Old section numbers
 
