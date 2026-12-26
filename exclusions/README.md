@@ -30,7 +30,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [22-ten-row-bound](22-ten-row-bound.md) | Simultaneous test on weighted common-neighbour counts | Proposition 3.93b | RESULTS.md §3.10 |
 | [23-degree-moments](23-degree-moments.md) | Edge bound from averaged two-root Gram matrices | Theorem 3.93c | RESULTS.md §3.10 |
 | [24-reflected-profiles](24-reflected-profiles.md) | Reflected profiles for degrees two and three | Propositions 3.22b–c | RESULTS.md §3.3 |
-| [25-projected-pairs](25-projected-pairs.md) | Projection extension excluding all side degrees in {3,4,5} | Theorems 3.93d–e | RESULTS.md §3.10 |
+| [25-projected-pairs](25-projected-pairs.md) | Projection certificates forcing side degree six and total degree ten if the minimum is three or more | Theorems 3.93d–f | RESULTS.md §3.10 |
 | [26-reflected-flows](26-reflected-flows.md) | Reflected flows, leaves and the exclusion of subcubic pairs | Proposition 3.22d, Theorems 3.22e and 3.22g | RESULTS.md §3.3 |
 | [27-thirty-one-edges](27-thirty-one-edges.md) | Five residual graphs and duals on zero rectangles | Proposition 3.22f | RESULTS.md §3.3 |
 

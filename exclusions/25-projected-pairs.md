@@ -195,3 +195,37 @@ contrary to Proposition 3.14. Thus six is the only remaining large
 degree. Its partner degree is three or four by Theorem 3.19. The
 argument applies unchanged to a triangle-free supergraph, since every
 length-three path between two events of one context survives there.
+
+## 6. Forcing total degree ten
+
+**Theorem 3.93f (computer-assisted).** In a (10,10,10) realization
+in which every degree into an individual other context is at least
+three, **some event has total degree ten**. This applies also to
+every triangle-free tripartite supergraph of the support with the
+stated minimum, over either field and in every dimension.
+
+Indeed Theorem 3.19 gives total degree at most ten, even in the
+supergraph. If every total is at most nine, the possible pairs up to
+order are precisely
+
+    (3,3), (3,4), (3,5), (3,6), (4,4), (4,5).
+
+Apply §§1–3, splitting by k in {3,4,5,6}, with the same error bound
+as in §5. Run the [checker](../search/degree30/verify_nine.py) with
+
+    python -S search/degree30/verify_nine.py
+
+There are 62,722 variables and 7,193 PSD blocks. The
+[integer certificate](../search/degree30/nine.json.gz) gives
+
+    0 ≤ 9 × weighted sum ≤ −899737767940801756023 + 492308065665859251620 < 0.
+
+The multipliers were found with the same relaxation as in §5, using
+the indicated degree list. Their verification is independent of the
+solver and its stopping criterion. ∎
+
+Combining §§5–6, some event has type (6,4), or there are **two
+distinct events**, one of type (6,3) and one of type (5,5). In
+either case a pair support has a zero rectangle whose side sizes
+sum to ten. Every perfect matching of this pair must match each
+side of that rectangle onto the complement of the other side.
