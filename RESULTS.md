@@ -542,6 +542,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   both common-neighbour counts of each pair. The fifth trace adds a consistency condition.
 * **[Theorem 3.48j](exclusions/104-angle-overlap.md).** The angle bound tightens away from Q=20.
   In all dimensions **8D ≤ 4Q−69 and 32D ≤ 64−Q**. In dimension 19 also **8D ≤ 44Q−869**.
+* **[Theorem 3.48k](exclusions/105-overlap-range.md).** In all dimensions **Q > 18+1/12**.
+  The excess over 18 is a sum of squares for each choice of a pair. A low row together with
+  the missing pairs among the remaining nine rows forces a positive gap.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

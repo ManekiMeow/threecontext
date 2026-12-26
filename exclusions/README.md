@@ -110,6 +110,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [102-coupled-angles](102-coupled-angles.md) | Joint cost of both common counts and the fifth trace | Proposition 3.48i | RESULTS.md §3.8 |
 | [103-whole](103-whole.md) | Joint degree, path and angle model, with the two-neighbour refinement | Research tool | RESULTS.md §3.10 |
 | [104-angle-overlap](104-angle-overlap.md) | Joint upper bounds on D as a function of Q | Theorem 3.48j | RESULTS.md §3.8 |
+| [105-overlap-range](105-overlap-range.md) | A sum of squares for each pair and Q > 18 + 1/12 | Theorem 3.48k | RESULTS.md §3.8 |
 
 ## Old section numbers
 
