@@ -386,6 +386,10 @@ Proofs: [04-support-structure](exclusions/04-support-structure.md).
   **Every pair of positive ten-event contexts has a vertex of degree at least four in that pair**, in
   every dimension with any third context. For pairs with leaves the proof groups the reflected inner
   products by endpoint degrees and numbers of length-three paths.
+* **[Proposition 3.22f (31-edge pairs, computer-assisted)](exclusions/27-thirty-one-edges.md).**
+  In any two positive ten-event contexts, degree sequence (3⁹,4) on each side forces a four-cycle.
+  Without one, removing the two degree-four vertices and their neighbours leaves just five possible
+  residual graphs. The proof checks integer duals on the corresponding zero rectangles.
 
 ### 3.4 Uniform probabilities
 

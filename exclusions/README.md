@@ -32,6 +32,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [24-reflected-profiles](24-reflected-profiles.md) | Reflected profiles for degrees two and three | Propositions 3.22b–c | RESULTS.md §3.3 |
 | [25-projected-pairs](25-projected-pairs.md) | Projection extension excluding all side degrees in {3,4} | Theorem 3.93d | RESULTS.md §3.10 |
 | [26-reflected-flows](26-reflected-flows.md) | Reflected flows, leaves and the exclusion of subcubic pairs | Proposition 3.22d, Theorem 3.22e | RESULTS.md §3.3 |
+| [27-thirty-one-edges](27-thirty-one-edges.md) | Five residual graphs and duals on zero rectangles | Proposition 3.22f | RESULTS.md §3.3 |
 
 ## Old section numbers
 
