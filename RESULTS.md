@@ -533,6 +533,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48f](exclusions/100-angle-sharp.md).** A weighted commutator estimate strengthens this to
   **D < 11/8**, hence one pair has sum below 11/48 over its nine reduced angles. The weak bound is sharp
   for the projection trace constraints alone if intersections are allowed.
+* **[Theorem 3.48g and Corollary 3.48h](exclusions/101-angle-all.md).** For (10,10,10) the bounds
+  **D < 11/8 and Q ≤ 81/4 hold in every dimension**. Each unit of frame eigenvalue sum beyond the
+  largest nineteen eigenvalues lowers the upper bound on Q by 3/2.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
