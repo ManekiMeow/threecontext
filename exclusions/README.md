@@ -122,6 +122,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [114-rank-trines](114-rank-trines.md) | Common trine dimensions from the rank of the full defect | Theorem 3.48w and Corollary 3.48x | RESULTS.md §3.8 |
 | [115-lower-endpoint](115-lower-endpoint.md) | Excluding the lower spread endpoint in dimension 19 | Theorem 3.48y | RESULTS.md §3.8 |
 | [116-deficit-floor](116-deficit-floor.md) | Uniform probability gap from rigidity facing two ten-event contexts | Theorem 3.2a | RESULTS.md §3.1 |
+| [117-center](117-center.md) | Frame spectrum on both sides of Q = 20 and fifth-moment tangents | Theorem 3.48z, Corollary 3.48aa, Proposition 3.48ab | RESULTS.md §3.8 |
 
 ## Old section numbers
 

@@ -581,6 +581,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   is excluded too, so **3−3√3/2 < Q−39/2 < 3/4**. At the lower endpoint a most probable
   event would have three neighbours with no other shared partner. Interlacing then forces one
   neighbour to violate a weighted Cauchy bound. The polynomial signs are checked exactly.
+* **[Theorem 3.48z, Corollary 3.48aa and Proposition 3.48ab](exclusions/117-center.md).**
+  On the state complement **Q≥20 implies F≤2I** in all dimensions and **Q≤20 implies F≥I**
+  in dimension 19. At Q=20 in dimension 19 either spectral equality forces rank E=2.
+  A most probable event has side degrees three or four. Two fours require an eigenvalue of E
+  strictly between −3/10 and zero. The note gives fifth-moment bounds on both sides of Q=20.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
