@@ -927,6 +927,9 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   at least three neighbours on both sides. Coupled variance tests exclude
   six distinct low events split three and three.
 * **[Theorem 3.93ao (a path against an opposite triple)](exclusions/90-path-pair-against-triple.md).** If three rows have pairs {1,2}, {2,3}, {4,5} on one side, every two-edge path on the other side uses at least one of these rows. Two triples of this form in opposite directions share at least two rows, forcing at least two (2,2) events.
+* [Joint constraints with low events allowed](exclusions/97-global-moments.md) match the degree and
+  probability information of 95 one-context patterns to the pair moments. A second projection strengthens
+  the Gram tests and passes exact controls on H33 and its refinement. The full exclusion remains open.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
