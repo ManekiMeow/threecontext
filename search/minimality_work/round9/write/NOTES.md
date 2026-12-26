@@ -109,3 +109,25 @@ Found 3.120-3.123 (group (1)) already in exclusions/13 (lines ~3249-3380). Conti
   nit applied: sdp_unc.py gives 0.17766 for the 3-path program of 3.92(b) (not 8/45, which is the certified bound).
 - Recomputed 1/(326*0.045) = 0.068166 and (4 - U)U/(1 - U)^2 = 0.195143 at U = 9/200 in python. No gap.
 - All five groups are now written (3.120-3.138). Next: header, file list, section 7 intro, Open questions, README, RESULTS.
+
+### 07:34 UTC: exclusions/13 header, file list and Section 7 introduction updated
+- Statements line: 3.120-3.138 added before 3.57 (types: Lemma 3.123, Lemma 3.125, Theorem 3.126, Theorem 3.137,
+  Corollary 3.138, the rest Propositions).
+- Computation files: two bullets for the round-8 folders d19c, r2gap, r1seven, h8close and verify-* (scripts cited
+  in 3.120-3.138; the referee's binary ref_bb_iv_v named as a compile of round6/verify-rank2/ref_bb_iv.cpp, as in 3.125).
+- Section 7 intro: five bullets for 3.120-3.138 (the 3.117-3.119 bullet now ends with ';'); the proof-folder and
+  referee-report sentence extended by round 8.
+
+### 07:44 UTC: Open questions of Section 7 rewritten; one cross-reference fixed
+- New window 0.006656 < eps < 0.1479 (n_t = 6), 0.00334 < eps < 0.1479 (n_t = 5), citing Theorem 3.126(c); the
+  rank-two conjecture kept ("it always does" = RK2-56DEG-CLOSE, verdict unverifiable as a conjecture). The round-7
+  monotonicity conjecture kept but marked as not supported for n_t = 5 (referee of R2G-NUM); the old "B&B is the next
+  step" replaced by the round-8 dead end (tau = 0.51, 0.505 > 900 s; tau = 0.50 only eps <= 0.0092) and next ideas.
+- Eight planes: two rigid events impossible when varpi_Y < 1/6 or varpi_Z < 1/6, in particular chi_Y < 1/3 or
+  chi_Z < 1/3 (Theorem 3.137); open: two rigid events with varpi_Y, varpi_Z >= 1/6, one, none; "(Y, Z): only 3.119"
+  -> "only 3.119 and 3.133".
+- Rank one: 3.127-3.131 named; escaping configurations and the exact-trine case as open (round-8 notes).
+- Dimension 19: the degree-one alternative now reads "c_a > 0.045 c_b, or c_a <= 1/200, |N_A(b)| = 4, ..." (3.116(f),
+  Corollary 3.138); r_X needs the zero pattern; the second-order count of Theorem 3.94 as the suggested next step.
+- Fixed in the remark after Theorem 3.126: "the monotonicity in eps conjectured after Theorem 3.113" -> "conjectured in
+  round 7 (Open questions)"; there is no conjecture after Theorem 3.113 (it was in the Open questions paragraph).
