@@ -897,6 +897,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   forcing degree sequence (2³,3⁶,4) on at least one side.
   The third context has arbitrary size.
 * **[Theorem 3.93ak (a (7,2) event excludes all singletons)](exclusions/74-seven-singleton.md).** In any triangle-free extension containing a (7,2) event, every other event has both side degrees in 2..6. Four integer certificates eliminate the remaining possible singleton of Theorem 3.93ai, also without global maximality.
+* **[Theorem 3.93al (matching opposite contacts)](exclusions/76-opposite-contacts.md).**
+  In a maximal extension, twelve of the fifteen reverse profiles at a (7,2) event remain.
+  Its two neighbours on the small side cannot both have reverse degree five, and
+  if they share only that event neither has reverse degree five.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
