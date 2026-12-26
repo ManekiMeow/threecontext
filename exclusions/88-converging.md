@@ -101,7 +101,7 @@ a context with a singleton have incomparable neighbourhoods by
 Proposition 3.92. Apply this to T as well.
 
 Use also the following projected zeros, as in
-[Theorem 3.116aa](85-leaf-shape.md). If the two target
+[Proposition 3.116aa](85-leaf-shape.md). If the two target
 contexts differ, a component projected onto a named event α is
 orthogonal to any component of a second source j projected into
 the third context relative to α and j, whenever α and j are

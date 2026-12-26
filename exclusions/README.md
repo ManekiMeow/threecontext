@@ -94,6 +94,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [86-four-shape](86-four-shape.md) | A singleton has only two or three reverse neighbours | Theorem 3.116ab | RESULTS.md §3.10 |
 | [87-double-singleton](87-double-singleton.md) | No event with two singleton sides | Theorem 3.116ac | RESULTS.md §3.10 |
 | [88-converging](88-converging.md) | At most one singleton among all sixty side degrees | Theorem 3.116ad | RESULTS.md §3.10 |
+| [89-three-five](89-three-five.md) | Three reverse contacts leave three or four on the other side | Theorem 3.116ae | RESULTS.md §3.10 |
 
 ## Old section numbers
 
