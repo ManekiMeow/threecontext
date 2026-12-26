@@ -22,6 +22,10 @@ N = 6
 
 
 class Local(System):
+    # Subclasses may use different symmetries of the six fixed vertices.
+    swap = (4, 5)
+    all_blocks = False
+
     def __init__(self, full, double):
         super().__init__()
         self.edges = {(0, 1), (0, 2), (1, 3), (2, 4), (2, 5)}
@@ -125,7 +129,7 @@ class Local(System):
 
         def name(v, w, swap):
             def label(i):
-                return 9-i if swap and i in (4, 5) else i
+                return sum(self.swap)-i if swap and i in self.swap else i
             shape = tuple(sorted(map(label, pat)))
             a, b = tuple(map(label, v)), tuple(map(label, w))
             if len(a) < len(b):
@@ -196,8 +200,8 @@ class Local(System):
             self.pos.append(total(g((i,), ()) for i in fixed)-(len(fixed)-1)*weight)
         for a, fixed in enumerate(cells):
             self.pos.append(self.variance(g, fixed, a))
-        # Under the swap of 4 and 5, use one block per orbit.
-        if 5 not in pat or 4 in pat:
+        # Under the swap, one representative per orbit suffices.
+        if self.all_blocks or self.swap[1] not in pat or self.swap[0] in pat:
             cols = [v for v in base if len(v) < 2 or
                     (possible(*v) and (not extra or v[1] < 0 or N in v))]
             self.blocks.append([[g(v, w) for v in cols] for w in cols])

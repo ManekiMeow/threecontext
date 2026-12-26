@@ -58,6 +58,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [50-path-cover](50-path-cover.md) | Signed witnesses for a two-edge path | Theorem 3.93aa | RESULTS.md §3.10 |
 | [51-reverse-limit](51-reverse-limit.md) | At most four neighbours back from a singleton | Theorem 3.116f | RESULTS.md §3.10 |
 | [52-leaf-four](52-leaf-four.md) | Five neighbours opposite a singleton in maximal extensions | Proposition 3.116g | RESULTS.md §3.10 |
+| [53-nested-seven](53-nested-seven.md) | A (7,2) event forces two intersecting pairs | Theorem 3.93ab | RESULTS.md §3.10 |
 
 ## Old section numbers
 
