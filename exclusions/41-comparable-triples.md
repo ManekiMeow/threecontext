@@ -23,7 +23,8 @@ possibilities left for the three rows are
 
 Each list also applies to the actual neighbourhoods even if the
 (6,3) event was specified in an extension. These are necessary
-conditions only.
+conditions only. [Theorem 3.93t](42-degree-two-star.md) subsequently
+excludes the star at the start of the first line.
 
 ## The comparable cases
 
