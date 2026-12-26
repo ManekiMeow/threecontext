@@ -232,12 +232,11 @@ side of that rectangle onto the complement of the other side.
 
 ## 7. Remaining cases and further equations
 
-An attempt to allow **all** types with minimum three gave a candidate
-numerical separator. Its rounding error was too large to certify a
-contradiction. The large-degree case is still open. One can condition
-separately on the existence of a (6,4) event, or on having both (6,3)
-and (5,5) with no (6,4), and use the
-[local bounds on D](28-six-neighbours.md). The following additional
+The initial rounding attempt with all types of minimum three
+was inconclusive. [Theorem 3.93j](31-minimum-side-degree.md)
+has since excluded this entire case. See the [remaining low-degree
+cases](49-matching-core.md#what-remains-for-thirty-events).
+The following additional
 constraints need no new scalar variables in §3. They are **not used**
 in any certificate above.
 
@@ -272,7 +271,7 @@ these A-neighbours. Here projection is onto the **span of the cell**.
 The two orders of counting have the same normalization since A and C
 both have size ten.
 
-For the other branch, take a maximal triangle-free extension on the
+Take a maximal triangle-free extension on the
 given contexts. If this still has a degree one or two, choose such
 an event x in A with that small neighbourhood in B. Then exactly
 
@@ -280,5 +279,5 @@ an event x in A with that small neighbourhood in B. Then exactly
 
 Indeed a missing edge without a common neighbour could be added.
 So one or two B-rows determine the whole opposite neighbourhood.
-The same equality holds with B and C interchanged. Any extension
-reaching minimum three must instead pass the tests in §§5–6.
+The same equality holds with B and C interchanged. By Theorem 3.93j
+every such extension has a degree one or two.

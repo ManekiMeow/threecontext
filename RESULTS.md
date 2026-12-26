@@ -105,6 +105,10 @@ orthonormal with ψ in each span S_k. Write c_i = |⟨ψ|g_i⟩|², Π_k for the
 * Excluding dimension 19 means excluding every (10,10,10) support with ϑ(H̄) = 3 whose realization has rank 19. A
   negative answer for all (10,10,10) supports would give n_min ≥ 31 as well. §3 collects everything known about that
   case.
+* [The minimum side degree conjecture is proved](exclusions/31-minimum-side-degree.md).
+  Even after maximal triangle-free extension, some event sees only one or two events in
+  another context. [The remaining cases](exclusions/49-matching-core.md#what-remains-for-thirty-events)
+  differ in whether any pair has a forced matching edge.
 * In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 1.9), for which a calibrated
   search found nothing.
 * The partitions (10,10,11), (10,10,12) and (10,11,11) need dimension ≥ 20, and (10,10,12) needs d ≥ 21
@@ -838,6 +842,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In any positive ten-event context, if x sees only b in B and b sees at least
   five rows, each other row seeing b has at least four B-neighbours. There
   are at least 32 edges between these two contexts.
+* **[Corollary 3.93z (forced matching edges)](exclusions/49-matching-core.md).**
+  In any pair in (10,10,10), remove all singleton edges with their endpoints.
+  The remaining graph has strict Hall expansion for every nonempty proper subset.
+  Exactly the singleton edges occur in every perfect matching.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,

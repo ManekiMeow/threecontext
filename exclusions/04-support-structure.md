@@ -164,8 +164,8 @@ is orthogonal to B\\N(S), `P_S ψ = P_S P_N ψ`, hence `c(S) ≤ c(N(S))`. Suppo
 For `1 ≤ |S| ≤ 9`, normalization and Corollary 3.2 give
 `c(S) > (|S|−1)/9 ≥ c(N(S))`. If `|S|=10`, then `c(S)=1` while `c(N(S))<1`. Both are contradictions.
 Hall's theorem supplies a perfect matching. This argument permits allowed edges with zero actual overlap
-and complex realizations. It does not imply that the pair support is connected; connectivity remains a
-dimension-19 restriction. `python search/event30_hall.py` checks the certificate and boundary cases. ∎
+and complex realizations. Connectivity follows separately in every dimension by
+[Proposition 3.82](13-pair-reduction.md). See also [Corollary 3.93z](49-matching-core.md). `python search/event30_hall.py` checks the certificate and boundary cases. ∎
 
 *Consequence.* For an event x of context A, N_B(x) × N_C(x) is a zero block of the B–C support (triangle-freeness).
 A 10×10 support with a perfect matching has no zero block with p + q > 10 (Frobenius–König), so
