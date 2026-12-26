@@ -36,6 +36,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [28-six-neighbours](28-six-neighbours.md) | Four available partners, probability bounds and distinct witnesses | Theorem 3.93g | RESULTS.md §3.10 |
 | [29-five-neighbours](29-five-neighbours.md) | Five rows of degree at least three must reach six columns | Theorem 3.93h | RESULTS.md §3.10 |
 | [30-six-four](30-six-four.md) | Local (6,4) obstruction and minimum side degree at most two | Theorems 3.93i–j | RESULTS.md §3.10 |
+| [31-minimum-side-degree](31-minimum-side-degree.md) | Direct certificate using available neighbours | Theorem 3.93j | RESULTS.md §3.10 |
 
 ## Old section numbers
 

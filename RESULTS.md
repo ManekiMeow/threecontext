@@ -757,7 +757,8 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   In any (10,10,10) realization, **some event has at most two neighbours in one other context**.
   This remains true in every triangle-free tripartite supergraph of the support on the same contexts.
   Theorem 3.93f forces total degree ten under the contrary hypothesis, and Theorems 3.93h–i exclude
-  both possible types.
+  both possible types. A [direct proof](exclusions/31-minimum-side-degree.md) uses a single
+  integer certificate after restricting the neighbourhoods available to common neighbours.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
