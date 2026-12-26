@@ -879,6 +879,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   no outside row contains one of the four pairs. Each of the four rows has an
   actual path through B then A to each outside row. This uses a positive
   semidefinite test for the occurrence of even one containment.
+* **[Theorem 3.93ah (four disjoint pairs)](exclusions/68-path-four.md).**
+  Between two positive ten-event contexts, any four rows with degree two
+  toward the other context have **pairwise disjoint** neighbourhoods.
+  A two-edge path therefore allows at most three such rows in that
+  direction. The third context has arbitrary size.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,

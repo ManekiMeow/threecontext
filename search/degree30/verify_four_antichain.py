@@ -64,7 +64,7 @@ class Four(System):
         self.order = len(self.actions)
         self.fixed = ([0] + [col(j)+a for j in self.U for a in (0,1)]
                       + [row(i)+a for i in D for a in (1,2)])
-        self.g = {mask:self.local(mask) for mask in sorted(masks(code))}
+        self.g = {mask:self.local(mask) for mask in sorted(self.masks())}
 
         # Average f_w, P_w and T_w against invariant sums of anchors.
         if code == "211":
@@ -88,6 +88,9 @@ class Four(System):
         self.blocks = [[ [g*f for f in row] for row in block] for block in self.blocks]
         self.combine()
         self.occurrence()
+
+    def masks(self):
+        return masks(self.code)
 
     def local(self, mask):
         # Use the z vector as in the one-extra-neighbour test, replacing
@@ -115,14 +118,14 @@ class Four(System):
             return a == 1 or bool(mask & self.support[i])
         return bool(mask >> (i-5) & 1) == (a == 0)
 
-    def project(self, mask, g):
+    def project(self, mask, g, key=None):
         keep = [u for u in self.fixed if self.visible(mask,u)]
         def h(u,v):
             if u > v:
                 return h(v,u)
             if u not in keep or v not in keep:
                 return ZERO
-            return self.var("h",mask,u,v) if u else g[row(4)][v]
+            return self.var("h",mask if key is None else key,u,v) if u else g[row(4)][v]
         self.blocks.append([[h(u,v) for v in keep] for u in keep])
         self.pos.append(g[0][0] - 9*total(h(col(j),col(j)) for j in self.U))
         self.pos.append(g[0][0] - 36*total(h(col(j)+1,col(j)+1) for j in self.U))
@@ -178,7 +181,9 @@ class Four(System):
         """At least one outside row contains one of the four pairs."""
         weights = [(5 if any(mask & c == c for c in self.support) else -1, g)
                    for mask,g in self.g.items()]
+        self.weighted(weights)
 
+    def weighted(self, weights):
         @lru_cache(None)
         def entry(u,v):
             mult = Counter((p[u],p[v]) for p in self.actions)
