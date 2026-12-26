@@ -794,6 +794,10 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   have at least two actual B-neighbours. Their B-neighbourhoods are two distinct
   pairs in the three remaining columns, or one pair and the full triple. The
   proof gives a separate inequality for any eight rows missing a common column.
+* **[Theorem 3.93q (triple containing a leaf)](exclusions/39-leaf-triples.md).**
+  In any positive ten-event context, any three rows including one with a single
+  neighbour in B see at least five B-events together. In (10,10,10) this excludes
+  any B-leaf among the three C-neighbours of an event seeing six in B and three in C.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
