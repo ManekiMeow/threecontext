@@ -69,6 +69,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [61-four-antichain](61-four-antichain.md) | When four rows have side degree two | Theorem 3.93ag | RESULTS.md §3.10 |
 | [62-reverse-partition](62-reverse-partition.md) | A singleton feeding a (4,2) column forces two disjoint triples | Proposition 3.116k | RESULTS.md §3.10 |
 | [63-four-balanced](63-four-balanced.md) | Excluding the two disjoint triples | Theorem 3.116l | RESULTS.md §3.10 |
+| [64-two-across](64-two-across.md) | A singleton with two neighbours across | Theorem 3.116m | RESULTS.md §3.10 |
 
 ## Old section numbers
 

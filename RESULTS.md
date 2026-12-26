@@ -1046,6 +1046,11 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   then b sees **exactly three events of A**, all by actual contacts.
   Reflected Bessel inequalities, a difference of projections and the two
   individual A-columns exclude the balanced partition in 3.116k.
+* **[Theorem 3.116m (a singleton with two neighbours across)](exclusions/64-two-across.md).**
+  In a maximal triangle-free extension, if x sees only b in B and b sees
+  just a,c in A, then b sees **exactly three events in C**. These are precisely
+  the events with zero actual overlap with both a and c. Each of a,c sees
+  at most six in C.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
