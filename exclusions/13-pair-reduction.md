@@ -729,7 +729,7 @@ common trine planes and by σ_AY, and closes some of the pieces:
   parts of 3.92 are computer-assisted);
 * in (10,10,x), seven pairwise orthogonal common trine planes force an event with at least four neighbours in another
   context, also for r = 2 (Propositions 3.95–3.97, Lemma 3.98 and Theorem 3.99, computer-assisted);
-* in dimension 19, every probability exceeds 1/326, and the matrices Y_XY − Y_XZY_ZY have rank 9 with all 9 × 9 minors
+* in dimension 19, every probability exceeds 1/132 by [Theorem 3.94a](19-small-probabilities.md), and the matrices Y_XY − Y_XZY_ZY have rank 9 with all 9 × 9 minors
   non-zero (Proposition 3.100);
 * in the eight-plane case of (10,11,11), the graph D_X has at most five edges, forming one star, if ν_X ≤ 1/2, and
   ν_X + χ_X² > 1/50 (Propositions 3.101–3.102, Theorem 3.103); two conditional bounds (Proposition 3.104);
@@ -1950,6 +1950,8 @@ event and a context of the test realizations, 255 with a non-empty far set, equa
 the identity of (c) to 7.7·10⁻¹⁵ and the bound of (c) on all ordered pairs of contexts), `check_sets.py` ((d): with
 nine rigid events 1/12 − Σc_b² is 0 for the 12-event contexts and at most 3.5·10⁻³ for the 13-event contexts) and
 `check_z9d.py` (the admissible (r, s)); the referee's `search/minimality_work/round6/verify-d19/v_far_count.py`.
+
+[Theorem 3.94a](19-small-probabilities.md) below strengthens the following bounds and includes (10,10,12).
 
 **Theorem 3.94 (no small probabilities in a 10-event context).** Let A be a 10-event context of a realization with
 all probabilities positive whose other two contexts B, C have at most 11 events each. Then every event of A has
@@ -3268,8 +3270,8 @@ Theorem 3.81, except for the mixed profiles excluded in Theorem 3.88; mixed prof
 m = 3, …, 6 and in the case (10, 12) for m = 1, …, 6. The sector case q_A ∥ q_B of Theorem 3.77 contains every split of a
 dimension-19 realization. It is also open whether every cross degree is at least 2 in dimension 19; Propositions 3.83,
 3.92, 3.93, 3.100 and 3.114–3.116 give quantitative constraints, and an event a with N_B(a) = {b} remains possible only
-with 1/326 < c_a ≤ 1/25 and either |N_A(b)| = 4 or c_a > 0.045c_b (Proposition 3.116(f)). Theorem 3.94 gives no bound in
-the 10-event contexts of (10,10,12).
+with 1/132 < c_a ≤ 1/25 and c_a/c_b > 3/44 by [Theorem 3.94a](19-small-probabilities.md). This also gives c > 1/400
+in the ten-event contexts of (10,10,12).
 
 ## 8. Which pairs extend
 
