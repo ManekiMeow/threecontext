@@ -97,3 +97,63 @@ It checks all 18,304 equations and compares all 26 grouped matrices
 and 5,015 edge and split matrices to direct calculations. This
 exercises the complex projection formulas and the relabelling of
 profiles independently of the numerical optimizer.
+
+## Exact positive controls on H33 and a refinement
+
+Run the [positive controls](../search/degree30/audit_h33.py) with
+Python 3.10+ and the standard library.
+
+    python -S search/degree30/audit_h33.py
+
+The test substitutes physical realizations into the shared
+[exchange and profile equations](23-degree-moments.md) and
+[projection equations](25-projected-pairs.md) of §§1–3. It checks
+the scalar inequalities and every PSD block by integer arithmetic,
+including the full grouped matrices before taking principal submatrices.
+It also recomputes those matrices directly from the labelled vectors.
+
+For [H33](../H33/README.md), take G to be 72 times the Gram matrix of
+the state-weighted vectors f. The diagonal is 8 on points and 6 on
+lines. Point-line incidences have entry 2 and distinct parallel lines
+from B and C have entry 3. All other off-diagonal entries vanish.
+The checker verifies positive semidefiniteness, rank 20, orthogonality
+within contexts, triangle freedom and the equality of each context's
+column sum with the diagonal vector. This last test in a PSD Gram
+ensures the three context sums are identical.
+
+A second control exercises unequal probabilities and **minimum side
+degree three**. To split f into two events, use
+
+    αf + √(α(1−α))u,     (1−α)f − √(α(1−α))u,
+
+where u is a fresh orthogonal vector with the norm of f. These vectors
+are orthogonal and sum to f. Split one point with α=1/16. In each
+parallel class split two lines on each side in half, and split one
+more line in C in half. Every line now has at least three partners
+among the opposite lines. The result has sizes (10,20,21), rank 38,
+and minimum probability 1/144.
+
+| Sizes | Low events | Observed profiles | Scalar equations | Inequalities | PSD blocks |
+|---|---:|---:|---:|---:|---:|
+| (9,12,12) | 24 | 24 | 7,125 | 2,155 | 62 |
+| (10,20,21) | 0 | 404 | 63,803 | 15,351 | 1,174 |
+
+Counts include all six orders of the contexts and may include redundant
+equations. The orders share one moment table with **fixed physical
+colours**. A partner in a context of size n has n−δ choices,
+with δ=1 in the first root’s context and zero otherwise. Counting through
+an intermediate event in the third colour uses the edge table in the
+exchanged order. The normalization of marks stays 10 times the inner
+product, independently of context sizes.
+
+The function `audit(sizes, G)` accepts an integer matrix G proportional
+to a real state-weighted Gram, with the three contexts contiguous.
+It keeps the observed profiles, computes marked moments by summing
+over all ordered samples without replacement, and checks the
+reverse-degree contributions individually.
+The available-subset bound uses the actual reverse degrees and applies
+only when the corresponding lists are distinct. Splitting events can
+create identical lists. The (10,10,10) degree restrictions, 1/132
+probability floor and length-three path hypothesis are omitted here.
+These checks validate the shared identities on two witnesses. They
+do not establish the correctness of all size-specific exclusions.

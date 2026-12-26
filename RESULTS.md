@@ -767,6 +767,8 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   Theorem 3.93f forces total degree ten under the contrary hypothesis, and Theorems 3.93h–i exclude
   both possible types. A [direct proof](exclusions/31-minimum-side-degree.md) uses a single
   integer certificate after restricting the neighbourhoods available to common neighbours.
+  [Exact positive controls](search/degree30/audit_h33.py) verify the shared identities on H33
+  and on a (10,20,21) refinement with every side degree at least three.
 * **[Theorem 3.93k (middle Hall inequalities)](exclusions/32-middle-hall.md).**
   In any two positive ten-event contexts every set of four, five or six events on one side
   sees strictly more events than its size on the other. The third context is unrestricted.

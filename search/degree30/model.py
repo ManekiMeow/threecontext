@@ -37,13 +37,13 @@ def edge(i, j):
 
 
 @lru_cache(None)
-def key(colours, edges, mark=()):
-    """Relabel vertices and rename contexts. The minimum names the orbit."""
+def key(colours, edges, mark=(), rename=True):
+    """Relabel vertices, optionally renaming contexts. The minimum names the orbit."""
     def names():
         for order in permutations(range(len(colours))):
             inv = {i: k for k, i in enumerate(order)}
             c = tuple(colours[i] for i in order)
-            yield (tuple(tuple(dict.fromkeys(c)).index(a) for a in c),
+            yield (tuple(tuple(dict.fromkeys(c)).index(a) for a in c) if rename else c,
                    tuple(sorted(edge(inv[i], inv[j]) for i, j in edges)),
                    tuple(sorted(inv[i] for i in mark)))
     return min(names())
@@ -64,6 +64,11 @@ def extensions(c, edges, a):
 
 
 class System:
+    # The unequal-size control uses the same identities with named contexts.
+    # This changes sampling counts, never the normalization X = 10 Re G.
+    context_sizes = (10, 10, 10)
+    rename_contexts = True
+
     def __init__(self):
         self.ids = {}
         self.eq, self.pos, self.blocks = [], [], []
@@ -73,7 +78,7 @@ class System:
         return Form({self.ids.setdefault(name, len(self.ids)): 1})
 
     def moment(self, c, edges, mark=()):
-        return self.var('moment', *key(c, edges, mark))
+        return self.var('moment', *key(c, edges, mark, self.rename_contexts))
 
     def exchange(self):
         """One-vertex extensions through order four, including the state equations."""
@@ -94,13 +99,13 @@ class System:
                 for a in range(3):
                     ext = extensions(c, edges, a)
                     for _, d, e in ext:
-                        nxt.add(key(d, e)[:2])
+                        nxt.add(key(d, e, (), self.rename_contexts)[:2])
                     def extra(mark):
                         return total(self.moment(d, e, mark) for _, d, e in ext
                                      if len(mark) != 2 or mark in e)
                     for m in [()] + [(i,) for i in range(n)] + list(edges):
                         self.eq.append(self.moment(c, edges, m) - extra(m))
-                    t = 10 - c.count(a)
+                    t = self.context_sizes[a] - c.count(a)
                     self.eq.append(10*r - total(p[i] for i in range(n) if c[i] == a)
                                    - t*extra((n,)))
                     for i in range(n):
@@ -147,7 +152,7 @@ class System:
             cols = [i+1 for i in (0, 1) if c[i] == a]
             cols += [j+3 for j, (b, _) in enumerate(labels) if b == a]
             rest = 10*r - total(g[0][j] for j in cols)
-            left = 10 - c.count(a) - sum(counts[a])
+            left = self.context_sizes[a] - c.count(a) - sum(counts[a])
             self.mass(rest, left*r)
             for i in (0, 1):
                 if c[i] != a:
@@ -165,7 +170,7 @@ class System:
         result = seen*self.product_moment(c, edges, mark, tail) if seen else Form()
         for nb, d, e in extensions(c, edges, a):
             if sum(1 << i for i in nb if i < 2) == mask:
-                result.add(self.product_moment(d, e, mark, tail), 10-c.count(a))
+                result.add(self.product_moment(d, e, mark, tail), self.context_sizes[a]-c.count(a))
         return result
 
     def match(self, c, edges, table):
@@ -193,7 +198,7 @@ class System:
         for a, mask in cells:
             d = c + (a,)
             e = edges + tuple((i, 2) for i in (0, 1) if mask & (1 << i))
-            t = 10 - c.count(a)
+            t = self.context_sizes[a] - c.count(a)
             link(d, e, (2,), t, (a, mask), (a, mask))
             for i in (0, 1):
                 if (i, 2) in e:
@@ -202,10 +207,11 @@ class System:
                 if b <= a or other & mask:
                     continue
                 ee = e + tuple((i, 3) for i in (0, 1) if other & (1 << i)) + ((2, 3),)
-                link(d+(b,), ee, (2, 3), t*(10-c.count(b)), (a, mask), (b, other))
+                link(d+(b,), ee, (2, 3), t*(self.context_sizes[b]-c.count(b)), (a, mask), (b, other))
 
     def bessel(self, table, degrees):
-        """Group the nine other events of the first context by their profile."""
+        """Group the other events of the first context by their profile."""
+        partners = self.context_sizes[0]-1
         for u, v in degrees:
             top = [[Form() for _ in range(4)] for _ in range(4)]
             cols, diag = [], []
@@ -217,8 +223,8 @@ class System:
                 for i, row in enumerate(groups):
                     for j, col in enumerate(groups):
                         top[i][j].add(total(g[s][t] for s in row for t in col))
-                cols.append([9*total(g[s][2] for s in row) for row in groups])
-                diag.append(9*g[2][2])
+                cols.append([partners*total(g[s][2] for s in row) for row in groups])
+                diag.append(partners*g[2][2])
             # Include the singleton first root alongside the grouped columns.
             cols.append(top[1])
             diag.append(top[1][1])
@@ -228,6 +234,7 @@ class System:
             self.blocks.append(block)
 
     def build(self, degrees, min_edges=0):
+        """The symmetric (10,10,10) problem. See audit_h33.py for named contexts."""
         self.exchange()
         if min_edges:
             self.pos.append(300*self.moment((0, 1), ((0, 1),)) - min_edges*self.one)
@@ -239,7 +246,7 @@ class System:
                 for a in range(3):
                     l, r = [sides[i].get(a, 0) - len(edges)*int(c[1-i] == a) for i in (0, 1)]
                     options.append([(l-m, r-m, m) for m in range(1 if edges else min(l, r)+1)
-                                    if l+r-m <= 10-c.count(a)])
+                                    if l+r-m <= self.context_sizes[a]-c.count(a)])
                 for counts in product(*options):
                     table[counts] = self.profile(c, edges, counts)
             self.match(c, edges, table)

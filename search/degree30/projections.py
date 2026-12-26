@@ -103,6 +103,16 @@ class Projected(System):
             for j, y in enumerate(order[:i+1]):
                 self.eq.append(p.g[i][j] - q.g[x][y])
 
+    def pair_block(self, c, edges, counts):
+        """One projected pair, before any size-specific cuts or identification."""
+        r, g, cells = super().profile(c, edges, counts)
+        p = Pair(counts, c, edges, r, g, cells, {})
+        if c[1] == 0 and not sum(n[2] for n in counts):
+            for i in (1, 2):
+                self.pos.append(10*r - 9*g[0][i] - g[0][3-i])
+        self.add_projections(p)  # g is the block already registered by profile()
+        return p
+
     def profile(self, c, edges, counts):
         if c[1] == 0:
             # There must be a length-three path between the roots (Proposition 3.14).
@@ -111,12 +121,7 @@ class Projected(System):
                 return Form(), [[Form() for _ in range(3)] for _ in range(3)], []
         key = (c, edges, counts)
         if key not in self.pairs:
-            r, g, cells = super().profile(c, edges, counts)
-            p = Pair(counts, c, edges, r, g, cells, {})
-            if c[1] == 0 and not sum(n[2] for n in counts):
-                for i in (1, 2):
-                    self.pos.append(10*r - 9*g[0][i] - g[0][3-i])
-            self.add_projections(p)  # g is the block already registered by profile()
+            p = self.pair_block(c, edges, counts)
             self.pairs[key] = p
             for flip in (0, 1):
                 for exchange in ((0, 1) if c[1] == 0 else (0,)):
@@ -145,7 +150,7 @@ class Projected(System):
         for dest in (0, 1):
             top = [[Form() for _ in range(6)] for _ in range(6)]
             diag, cols = [], []
-            m = 10-int(dest == 0)
+            m = self.context_sizes[dest]-int(dest == 0)
             for p in self.rows(dest, d):
                 groups = [[0], [1], p.neighbours(1), p.neighbours(2), p.proj(0, 1), p.proj(0, 2)]
                 for i, row in enumerate(groups):
@@ -178,11 +183,16 @@ class Projected(System):
                 eq = Form()
                 for p in self.rows(0, d):
                     idx = p.proj(0, a) if use_projection else p.neighbours(a)
-                    eq.add(p.inner(idx, p.proj(1, b)), 9).add(p.inner(idx, [0]), -1)
+                    eq.add(p.inner(idx, p.proj(1, b)), self.context_sizes[0]-1)
+                    eq.add(p.inner(idx, [0]), -1)
                 self.eq.append(eq)
 
     def edge_totals(self, dest, d, mask):
         """Sum over i~z first. Classify z by its degree towards j."""
+        # Picture i,z lying in colours 0,1. The original partner j is now
+        # in colour 0 (dest=0) or 2 (dest=1).
+        nz = self.context_sizes[1]
+        nj = self.context_sizes[0 if dest == 0 else 2]
         totals = {}
         for p in self.rows(1, d):
             if not p.edges:
@@ -190,16 +200,16 @@ class Projected(System):
             g = p.g
             e = self.energy[p.counts]
             k = p.degree(1)[dest]  # z has neighbours of colours 0 and 2
-            n = k - int(dest == 0) if mask == 3 else 10-k
+            n = k - int(dest == 0) if mask == 3 else nj-k
             out = totals.setdefault(k, [Form() for _ in range(7)])
             for j, v in enumerate([p.r, g[1][1], g[2][2], g[1][2], e]):
-                out[j].add(v, 10*n)
+                out[j].add(v, nz*n)
             if mask == 3:
-                out[5].add(g[2][2], 10)
-                out[6].add(g[1][2], 10)
+                out[5].add(g[2][2], nz)
+                out[6].add(g[1][2], nz)
                 if dest == 0:
-                    out[5].add(g[1][2], -10)
-                    out[6].add(e, -10)
+                    out[5].add(g[1][2], -nz)
+                    out[6].add(e, -nz)
         return totals
 
     def split(self, vals, keys, label):
@@ -218,11 +228,14 @@ class Projected(System):
             self.blocks.append([[v[2], v[3], v[5]], [v[3], v[4], v[6]], [v[5], v[6], v[7]]])
             yield k, v
 
-    def through_cell(self, dest, a, d, mask, swapped):
+    def through_cell(self, dest, a, d, mask, swapped, exchanged=None):
         """Double count triples (i,j,z) with z in the specified cell of colour a."""
-        out = self.edge_totals(dest, d if a == 1 else d[::-1], mask)
+        # For named contexts, use the actual table with colours 1,2
+        # exchanged when the middle vertex is in colour 2.
+        source = self if a == 1 or exchanged is None else exchanged
+        out = source.edge_totals(dest, d if a == 1 else d[::-1], mask)
         # Split common cells by the reverse degree. For dest=0 one colour
-        # suffices by symmetry of context names. Keep the others aggregated.
+        # suffices when averaged. Named controls also check the exchanged view.
         split = mask == 3 and a == (1 if dest == 0 else 2)
         groups = out if split else {0: [total(v[j] for v in out.values()) for j in range(7)]}
         for p in self.rows(dest, d):
@@ -242,7 +255,7 @@ class Projected(System):
                 parts = [(0, vals)]
             for k, w in parts:
                 for i, x in enumerate(w[:7]):
-                    groups[k][i].add(x, -(10-int(dest == 0)))
+                    groups[k][i].add(x, -(self.context_sizes[dest]-int(dest == 0)))
                 if dest == 0 and a == 1 and mask == 3:
                     rev = tuple((r, l, m) for l, r, m in p.counts)
                     swapped[p.counts, k] = w
@@ -253,14 +266,17 @@ class Projected(System):
         for v in groups.values():
             self.eq.extend(v)
 
-    def build(self, degrees, min_edges=0):
-        super().build(degrees, min_edges)
+    def edge_energies(self):
         for p in self.rows(1):
             if p.edges:
                 e = self.var('energy', p.counts)
                 self.energy[p.counts] = e
                 self.blocks.append([[p.g[2][2], p.g[1][2]], [p.g[1][2], e]])
                 self.pos.append(p.g[1][1]-e)
+
+    def build(self, degrees, min_edges=0):
+        super().build(degrees, min_edges)
+        self.edge_energies()
         swapped = {}
         for d in degrees:
             self.grouped(d)
