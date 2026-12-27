@@ -1,0 +1,7 @@
+start 88
+round 0 graphs 88 classes 885 size (39410, 7771, 38900, 6907) shift 9.139e-06 AlmostSolved res 4e-09 5e-07 it 62 967s weights [(0.214, 11), (0.068, 6), (0.086, 4), (0.506, 6)]
+   best symmetric 114.41e-6
+   pool max score 2.3e-11 | steps 22398784 allowed 9949258 best 0.00573102046 bo | best 125.94e-6 (recomputed [(0.00012593878197174856, 6)]), margin 45.69e-6, above 16862
+round 1 graphs 71 classes 903 size (39833, 7942, 39315, 6926) shift 9.091e-06 AlmostSolved res 3e-09 4e-07 it 63 660s weights [(0.215, 11), (0.069, 6), (0.086, 4), (0.506, 6)]
+   best symmetric 71.84e-6
+   pool max score 3.4e-11 | steps 25795360 allowed 11403819 best 0.00566603525 b | best 71.84e-6 (recomputed [(7.184172214829126e-05, 1)]), margin 45.46e-6, above 5474

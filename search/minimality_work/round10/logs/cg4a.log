@@ -1,0 +1,31 @@
+start 17
+round 0 graphs 17 classes 353 size (25637, 4336, 26930, 6185) shift 2.958e-05 AlmostSolved res 1e-09 2e-07 it 59 297s weights [(0.054, 10), (0.053, 10), (0.053, 10), (0.139, 9), (0.506, 11), (0.119, 9)]
+   pool max score 1.6e-11 | steps 23092096 allowed 10981052 best 0.00739812444 b | best 736.47e-6 (recomputed [(0.0007364686646368565, 44)]), margin 147.90e-6, above 40000
+round 1 graphs 42 classes 568 size (31090, 5725, 31722, 6493) shift 2.435e-05 AlmostSolved res 5e-09 6e-07 it 59 430s weights [(0.049, 10), (0.049, 10), (0.049, 10), (0.169, 9), (0.524, 11), (0.094, 9)]
+   pool max score 2.6e-11 | steps 30535648 allowed 14162359 best 0.00797945007 b | best 1731.05e-6 (recomputed [(0.001731050004504674, 23)]), margin 121.74e-6, above 40000
+round 2 graphs 50 classes 725 size (35241, 6732, 35302, 6674) shift 2.103e-05 AlmostSolved res 2e-09 3e-07 it 57 544s weights [(0.046, 10), (0.046, 10), (0.046, 10), (0.216, 9), (0.525, 11), (0.067, 9)]
+   pool max score 2.5e-11 | steps 31407584 allowed 14374042 best 0.00611743274 b | best 543.70e-6 (recomputed [(0.0005436980738690112, 10)]), margin 105.13e-6, above 40000
+round 3 graphs 59 classes 793 size (36929, 7207, 36794, 6776) shift 1.997e-05 AlmostSolved res 2e-09 3e-07 it 60 572s weights [(0.046, 10), (0.046, 10), (0.046, 10), (0.232, 9), (0.533, 11), (0.05, 9)]
+   pool max score 2.0e-11 | steps 30727104 allowed 13686649 best 0.00608042885 b | best 309.58e-6 (recomputed [(0.00030957902484275886, 4)]), margin 99.84e-6, above 40000
+round 4 graphs 56 classes 830 size (37810, 7447, 37590, 6830) shift 1.918e-05 AlmostSolved res 6e-09 8e-07 it 60 678s weights [(0.045, 10), (0.045, 10), (0.045, 10), (0.245, 9), (0.536, 11), (0.03, 9)]
+   pool max score 3.7e-11 | steps 30754336 allowed 13482408 best 0.00536177662 b | best 238.44e-6 (recomputed [(0.00023844365854856515, 10)]), margin 95.90e-6, above 40000
+round 5 graphs 55 classes 886 size (39403, 7845, 38939, 6903) shift 1.833e-05 AlmostSolved res 5e-09 7e-07 it 61 869s weights [(0.044, 10), (0.044, 10), (0.044, 10), (0.253, 9), (0.537, 11), (0.025, 9)]
+   pool max score 3.1e-11 | steps 23986144 allowed 10685210 best 0.00555643503 b | best 292.47e-6 (recomputed [(0.000292467699257044, 2)]), margin 91.66e-6, above 40000
+round 6 graphs 60 classes 888 size (39392, 7830, 38957, 6904) shift 1.752e-05 AlmostSolved res 6e-09 8e-07 it 63 865s weights [(0.044, 10), (0.044, 10), (0.044, 10), (0.258, 9), (0.526, 11), (0.052, 9)]
+   pool max score 3.8e-11 | steps 20260960 allowed 8968233 best 0.00629001572 bo | best 135.42e-6 (recomputed [(0.0001354248127835465, 0)]), margin 87.61e-6, above 22788
+round 7 graphs 63 classes 897 size (39601, 7879, 39152, 6914) shift 1.735e-05 AlmostSolved res 4e-09 6e-07 it 58 779s weights [(0.044, 10), (0.044, 10), (0.044, 10), (0.257, 9), (0.525, 11), (0.052, 9)]
+   pool max score 2.8e-11 | steps 27670240 allowed 12234180 best 0.00644715683 b | best 252.92e-6 (recomputed [(0.00025292285470647664, 0)]), margin 86.73e-6, above 37730
+round 8 graphs 66 classes 901 size (39718, 7890, 39232, 6930) shift 1.722e-05 AlmostSolved res 2e-09 2e-07 it 62 875s weights [(0.044, 10), (0.044, 10), (0.044, 10), (0.258, 9), (0.524, 11), (0.053, 9)]
+   pool max score 8.4e-12 | steps 17570176 allowed 7774938 best 0.00701460735 bo | best 86.77e-6 (recomputed [(8.677170919188341e-05, 0)]), margin 86.10e-6, above 7418
+round 9 graphs 64 classes 896 size (39605, 7862, 39120, 6925) shift 1.719e-05 AlmostSolved res 5e-09 6e-07 it 60 1009s weights [(0.045, 10), (0.044, 10), (0.044, 10), (0.256, 9), (0.523, 11), (0.051, 9)]
+   pool max score 3.0e-11 | steps 29830176 allowed 13266173 best 0.00693808192 b | best 73.22e-6 (recomputed [(7.321568950968086e-05, 0)]), margin 85.97e-6, above 2005
+round 10 graphs 64 classes 887 size (39429, 7780, 38946, 6914) shift 1.506e-05 AlmostSolved res 4e-09 5e-07 it 63 1090s weights [(0.04, 10), (0.04, 10), (0.04, 10), (0.196, 9), (0.03, 9), (0.591, 11)]
+   pool max score 2.5e-11 | steps 24313728 allowed 10829920 best 0.00642862635 b | best 105.84e-6 (recomputed [(0.00010583762847200286, 0)]), margin 75.30e-6, above 2844
+round 11 graphs 70 classes 890 size (39523, 7811, 39018, 6917) shift 1.428e-05 AlmostSolved res 4e-09 6e-07 it 62 997s weights [(0.021, 10), (0.021, 10), (0.021, 10), (0.156, 9), (0.63, 11), (0.1, 3)]
+   pool max score 2.7e-11 | steps 24580832 allowed 10920183 best 0.0070344943 bo | best 75.55e-6 (recomputed [(7.55506664157279e-05, 0)]), margin 71.40e-6, above 2353
+round 12 graphs 71 classes 892 size (39537, 7824, 39049, 6919) shift 1.427e-05 AlmostSolved res 1e-08 2e-06 it 58 1019s weights [(0.02, 10), (0.02, 10), (0.02, 10), (0.156, 9), (0.629, 11), (0.1, 3)]
+   pool max score 9.0e-11 | steps 18810240 allowed 8357808 best 0.00709218129 bo | best 84.43e-6 (recomputed [(8.442646177766328e-05, 0)]), margin 71.34e-6, above 1857
+round 13 graphs 68 classes 887 size (39432, 7783, 38948, 6915) shift 1.414e-05 AlmostSolved res 4e-09 5e-07 it 61 1094s weights [(0.021, 10), (0.021, 10), (0.021, 10), (0.152, 9), (0.632, 11), (0.097, 3)]
+   pool max score 2.4e-11 | steps 15696864 allowed 6966972 best 0.00815858151 bo | best 83.22e-6 (recomputed [(8.321615412153378e-05, 1)]), margin 70.70e-6, above 809
+round 14 graphs 71 classes 892 size (39547, 7810, 39048, 6920) shift 1.411e-05 AlmostSolved res 3e-09 4e-07 it 63 1187s weights [(0.021, 10), (0.021, 10), (0.021, 10), (0.153, 9), (0.632, 11), (0.096, 3)]
+   pool max score 2.1e-11 | steps 19121024 allowed 8460013 best 0.00696613179 bo | best 53.78e-6 (recomputed [(5.3784488811443876e-05, 0)]), margin 70.55e-6, above 649

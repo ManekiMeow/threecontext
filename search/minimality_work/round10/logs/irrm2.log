@@ -1,0 +1,3 @@
+mean N0=30 none {(3, 3): 12, (3, 4): 12, (2, 5): 4, (2, 4): 1, (4, 4): 1} classes 296 vars 22925 eq 3959 pos 25640 blocks 5958 setup 2s
+    mean N0=30 shift 1.017e-05 AlmostSolved res 6e-09 8e-07 it 53 171s
+   mean N0=30: shift 1.017e-05, irregular pairs 30.0, one on each side 66.9

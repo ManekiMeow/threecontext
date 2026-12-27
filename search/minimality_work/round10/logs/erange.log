@@ -1,0 +1,4 @@
+edges in [90,96.5] classes 441 shift 1.063e-08 AlmostSolved res 3e-09 1e-07 it 51 edges 96.500 399s
+edges in [90,95] classes 441 shift 1.232e-07 AlmostSolved res 2e-10 1e-08 it 67 edges 95.000 477s
+edges in [102,125] classes 441 shift 9.445e-07 AlmostSolved res 7e-10 4e-08 it 59 edges 101.999 484s
+edges in [104,125] classes 441 shift 1.029e-05 AlmostSolved res 1e-09 6e-08 it 60 edges 103.994 496s

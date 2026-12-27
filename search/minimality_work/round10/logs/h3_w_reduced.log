@@ -1,0 +1,19 @@
+window 90 102 graphs 2130 classes 441 equations 4840 inequalities 28865 blocks 6463 13s
+round 0 graphs 2130 shift 9.032e-07 margin 6.368e-6 AlmostSolved res 7e-10 5e-08 it 64 253s weights [(0.651, 96), (0.036, 99), (0.073, 98), (0.061, 96), (0.022, 98), (0.146, 99)] edges 97.30 slack {'(t, 1, 7)': -0.0309}
+   inequality x1e6: {'(n, 3)': -4.71, '(s, 0, 0)': 1.27, '(s, 0, 2)': -6.82, '(s, 1, 2)': -0.92, '(s, 1, 3)': -0.85, '(s, 2, 2)': 0.81, '(s, 2, 3)': 3.65, '(t, 1, 7)': 60.0, '(t, 2, 3)': 1.75, '(t, 2, 4)': 2.4, '(t, 2, 5)': 11.94, '(t, 2, 6)': 25.04, '(t, 4, 4)': -2.42} <= 19.74
+   search steps 17592704 allowed 9328126 best 6.44562737e-05 b | best above bound 64.734e-6, best symmetric 60.614e-6, margin 6.368e-6, above 53203, added 600
+round 1 graphs 2730 shift 6.120e-07 margin 5.093e-6 AlmostSolved res 6e-10 3e-08 it 72 285s weights [(0.555, 96), (0.068, 96), (0.025, 98), (0.089, 99), (0.199, 96), (0.057, 101)] edges 97.20 slack {'(t, 1, 7)': -0.0339}
+   inequality x1e6: {'(n, 3)': -5.01, '(s, 0, 0)': 1.92, '(s, 0, 2)': -5.82, '(s, 1, 2)': -0.93, '(s, 1, 3)': -1.0, '(s, 2, 2)': 1.08, '(s, 2, 3)': 4.69, '(t, 1, 7)': 60.0, '(t, 2, 3)': 2.39, '(t, 2, 4)': 3.78, '(t, 2, 5)': 12.94, '(t, 4, 4)': -2.96} <= 34.15
+   search steps 17525120 allowed 9481974 best 4.66662245e-05 b | best above bound 12.706e-6, best symmetric 1.478e-6, margin 5.093e-6, above 388, added 370
+round 2 graphs 3100 shift 6.169e-07 margin 4.952e-6 AlmostSolved res 4e-10 3e-08 it 74 304s weights [(0.536, 96), (0.03, 96), (0.087, 99), (0.139, 96), (0.046, 101), (0.099, 96), (0.022, 98)] edges 97.16 slack {'(t, 1, 7)': -0.0311}
+   inequality x1e6: {'(n, 3)': -4.96, '(n, 4)': -11.32, '(s, 0, 0)': 1.89, '(s, 0, 2)': -5.82, '(s, 1, 2)': -0.93, '(s, 1, 3)': -0.93, '(s, 2, 2)': 1.13, '(s, 2, 3)': 4.72, '(t, 1, 7)': 60.0, '(t, 2, 3)': 1.06, '(t, 2, 4)': 3.82, '(t, 2, 5)': 12.93, '(t, 2, 6)': 27.07, '(t, 4, 4)': -2.75} <= 34.48
+   search steps 12221024 allowed 6768749 best 3.58506744e-05 b | best above bound 6.184e-6, best symmetric 0.000e-6, margin 4.952e-6, above 46, added 43
+round 3 graphs 3143 shift 5.748e-07 margin 3.397e-6 AlmostSolved res 1e-09 7e-08 it 66 270s weights [(0.542, 96), (0.026, 99), (0.084, 99), (0.318, 98)] edges 97.17 slack {'(t, 1, 7)': -0.0087}
+   inequality x1e6: {'(n, 3)': -4.75, '(n, 4)': -10.29, '(s, 0, 0)': 1.34, '(s, 0, 2)': -6.03, '(s, 1, 2)': -0.92, '(s, 1, 3)': -0.26, '(s, 2, 2)': 0.74, '(s, 2, 3)': 4.45, '(t, 2, 3)': 2.24, '(t, 2, 4)': 3.57, '(t, 2, 5)': 12.36, '(t, 2, 6)': 25.38, '(t, 3, 5)': 3.61, '(t, 4, 4)': -1.86} <= 31.5
+   search steps 15018432 allowed 8173772 best 3.67779129e-05 b | best above bound 5.273e-6, best symmetric -0.000e-6, margin 3.397e-6, above 25, added 11
+round 4 graphs 3154 shift 3.641e-07 margin 2.071e-6 AlmostSolved res 9e-10 6e-08 it 72 338s weights [(0.328, 96), (0.057, 99), (0.134, 96), (0.458, 97)] edges 96.79 slack {'(t, 1, 7)': -0.0042}
+   inequality x1e6: {'(n, 3)': -4.59, '(s, 0, 0)': 1.96, '(s, 0, 2)': -4.7, '(s, 1, 2)': -0.94, '(s, 2, 2)': 1.73, '(s, 2, 3)': 5.4, '(t, 2, 3)': 1.75, '(t, 2, 4)': 4.8, '(t, 2, 5)': 13.03} <= 44.3
+   search steps 9959456 allowed 5395837 best 4.65667484e-05 bo | best above bound 6.098e-6, best symmetric 6.098e-6, margin 2.071e-6, above 46, added 35
+round 5 graphs 3189 shift 3.667e-07 margin 2.061e-6 AlmostSolved res 2e-09 1e-07 it 69 401s weights [(0.331, 96), (0.054, 99), (0.152, 96), (0.431, 97)] edges 96.77 slack {'(t, 1, 7)': -0.0038}
+   inequality x1e6: {'(n, 3)': -4.56, '(n, 4)': -11.84, '(s, 0, 0)': 1.96, '(s, 1, 2)': -0.86, '(s, 2, 2)': 1.58, '(s, 2, 3)': 5.26, '(t, 2, 3)': 1.77, '(t, 2, 4)': 4.8, '(t, 2, 5)': 13.0, '(t, 3, 5)': 4.72} <= 44.77
+   search steps 8469152 allowed 4576720 best 4.4772968e-05 bou | best above bound 1.599e-6, best symmetric -0.000e-6, margin 2.061e-6, above 6, added 2
