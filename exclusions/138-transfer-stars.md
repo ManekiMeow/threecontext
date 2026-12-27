@@ -158,7 +158,7 @@ entry has magnitude 4|J_ij|. Hence
 A triangle costs at least 3/32. An intersecting family of pairs
 without a triangle is a star, proving the assertion.
 
-In particular, for each fixed context A the strict inclusions of
+In particular, for each fixed context A with R_A≤3/40 the strict inclusions of
 B neighborhoods form an oriented star, with all arrows inwards or all
 outwards by transitivity. For a maximal triangle-free extension these
 inclusions correspond exactly to missing graph paths i→B→C→j.
@@ -166,7 +166,8 @@ Indeed if this path is absent, any B-neighbor of i could be joined
 to j without creating a triangle, so is already a neighbor of j.
 The converse is triangle freedom. Missing paths in the opposite
 ordering give the reverse relation on the C neighborhoods. Thus
-deleting at most one event per context removes all inclusion pairs
+when this bound holds in each context, deleting at most one event
+per context removes all inclusion pairs
 from the original lists in both directions. The neighborhood lists
 here are measured before any deletions.
 

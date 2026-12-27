@@ -716,6 +716,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   Q>18+17/200, e<7/4 and Q+60e/49≤81/4. The fifth-moment lower bound
   in Theorem 3.48ba gains the complete marked correction and a positive
   multiple of the marked energy, raising its right side from 9e/4 to at least 21e/5.
+* **[Theorem 3.48bp and Example 3.48bq](exclusions/143-global-star.md).**
+  All three contexts have the star property of Theorem 3.48bg if R≤1/8,
+  if W−16R/3≥−2/7, or if even one reduced cyclic product has real spectrum.
+  The diagonal transfer equations alone admit an exact real example with
+  two disjoint missing transfers in every context and a support triangle.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

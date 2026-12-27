@@ -148,6 +148,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [140-hermitian](140-hermitian.md) | Classify Hermitian compressed cyclic products in dimension 19 and bound overlap in every dimension | Theorems 3.48bj–bk, Proposition 3.48bl | RESULTS.md §3.8 |
 | [141-sign-range](141-sign-range.md) | Couple opposite spectral extremes, isolate one extremal position and bind all degrees to the same interval | Theorem 3.48bm | RESULTS.md §3.8 |
 | [142-marked-cap](142-marked-cap.md) | Upper bound on the total marked weight and a strengthened joint fifth moment | Theorems 3.48bn–bo | RESULTS.md §3.8 |
+| [143-global-star](143-global-star.md) | One cyclic trace controls all three stars, with an exact counterexample to the diagonal relaxation | Theorem 3.48bp, Example 3.48bq | RESULTS.md §3.8 |
 
 ## Old section numbers
 
