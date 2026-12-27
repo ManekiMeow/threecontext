@@ -726,6 +726,15 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 
 ### 3.9 What remains open, and bounded searches
 
+For (10,10,10) see the [global model, proof checks and numerical
+diagnostics](search/degree30/README.md). In every dimension
+[Theorem 3.48bm](exclusions/141-sign-range.md) requires at least one
+sign of the frame spectrum to have seventh magnitude moment no larger
+than its sixth, on the top eighteen positions. Four previous **relaxed
+points** violate both alternatives. Neither alternative has been excluded. In dimension 19 the remaining overlap range is
+39/2 + 3 − 3√3/2 < Q < 81/4 − 10⁻⁶. The centre Q=20 still allows
+the possibility of rank four or more for E.
+
 Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
 
 * A dimension-19 realization needs a (10,10,10) support with ϑ(H̄) = 3 that meets every constraint above.

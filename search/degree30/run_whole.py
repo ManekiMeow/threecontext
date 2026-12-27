@@ -24,6 +24,22 @@ def report(s, x):
 
     low = total(p.r for p in s.rows(0) if min(p.degree()) <= 2)
     print("Approximate iterate, low events", 30 * value(low))
+    low_types = {}
+    for pair in s.rows(0):
+        d = tuple(sorted(pair.degree()))
+        if d[0] <= 2:
+            low_types[d] = low_types.get(d, 0) + 30 * value(pair.r)
+    print("Fractional low populations by unordered degree", sorted(low_types.items()))
+    if ("four", "frame", "u", 0, 7) in s.ids:
+        def moment(a, j):
+            return 18 * 2**j * x[s.ids["four", "frame", "u", a, j]]
+
+        for a, label in [(0, "positive"), (1, "negative magnitudes")]:
+            sixth, seventh = moment(a, 6), moment(a, 7)
+            print(label, "sixth, seventh, difference", sixth, seventh, seventh - sixth)
+        print("At least one seventh minus sixth must be nonpositive in a single realization.")
+        if ("four", "frame", "u", 2, 1) in s.ids:
+            print("Total marked weight e", 54 * x[s.ids["four", "frame", "u", 2, 1]])
     if ("four", "sum", "Q") in s.ids:
         D, C, Q = [32 * x[s.ids["four", "sum", name]] for name in "DCQ"]
         print("D, C, Q", D, C, Q)
