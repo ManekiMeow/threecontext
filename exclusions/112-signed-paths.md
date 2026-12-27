@@ -284,3 +284,14 @@ On two formal complex examples, one with side degrees one and two,
 this checks 296 equalities, 2,032 word values, 317 blocks and 458
 scalar rows against direct arithmetic. The forms are indefinite.
 For positivity checks use the two physical controls above.
+
+The [integration check](../search/degree30/audit_product_chain.py)
+uses a maximal extension with a degree-two event and a permitted
+edge of zero overlap. It keeps all 321 observed ordered profiles,
+assigns the moments directly and checks the 2,399 equalities of
+this restricted system, plus 794 inequalities and 241 Gram blocks
+involving scalar marks. Its complex input is again indefinite. The
+script separately checks the trace-only inequalities used in
+[note 127](127-rank-two.md).
+
+    python -S search/degree30/audit_product_chain.py
