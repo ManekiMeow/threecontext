@@ -310,6 +310,10 @@ Proofs: [01-basic-bounds](exclusions/01-basic-bounds.md), [03-dimension-19](excl
   **p < 1111/10000** in any dimension, whatever the size of its own context. In particular every
   (10,10,10) deficit 1−9p exceeds 1/10000. Three neighbours would overspend the deficit on
   missing partners. Four on each side would force an integer count too close to 3/2.
+* **[Theorem 3.2b](exclusions/128-discrepancy.md).** An event facing even one ten-event
+  context has **1−9p > 1/2500**. Facing two such contexts gives **1−9p > 1/2000**.
+  In any sizes a rigid event would have at least four neighbours and seven
+  non-neighbours in each other context.
 * **Lemma 3.3 (E-budget).** Σ_{y∈I_l} |⟨g_y|E|g_x⟩|² ≤ (1 − 9c_x)/4 for every event x and context l. The entries are
   explicit: ½⟨g_y|g_x⟩ + (2-path weight) − (3/2)√(c_xc_y). *Idea:* Bessel's inequality and Lemma 1.1.
 * **Corollary 3.4 (covering).** c_x·c(B_0(x)) ≤ 1/9 − c_x and c_x·c(D_2(x)) ≤ 1/9 − c_x. Here B_0(x) (another context)
