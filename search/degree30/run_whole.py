@@ -29,6 +29,15 @@ def report(s, x):
         print("L, O", D - C + Q / 2 - 3 / 8, Q / 2 + 3 / 8 - D - C)
 
 
+def check(s, cert, args):
+    if args.involution:
+        from verify_rank_two import verify as check_rank_two
+
+        check_rank_two(s, cert)
+    else:
+        verify(s, cert)
+
+
 def explore(s, args):
     import numpy as np
     from generate import round_dual, scale, solve
@@ -87,7 +96,7 @@ def explore(s, args):
         multipliers[i] = y
     cert["equalities"] = multipliers
     try:
-        verify(s, cert)
+        check(s, cert, args)
     except ValueError as exc:
         if str(exc) != "no strict separation":
             raise
@@ -131,6 +140,9 @@ def main():
     layers.add_argument(
         "--dimension19", action="store_true", help="also impose the dimension-19 bounds"
     )
+    layers.add_argument(
+        "--involution", action="store_true", help="use the S^3=S system of note 127"
+    )
     choices = parser.add_mutually_exclusive_group()
     choices.add_argument("--solve", action="store_true")
     choices.add_argument("--verify", type=Path, help="read a gzipped integer certificate")
@@ -144,6 +156,8 @@ def main():
         parser.error("Expected positive solver parameters")
     if (args.walks or args.products or args.spectra or args.joint) and args.no_angles:
         parser.error("The path and product tests need the angle layer")
+    if args.involution and (args.paired or args.joint or args.spectra or args.classes):
+        parser.error("--involution uses the fixed model and residual bounds of note 127")
     s = problem(
         paired=args.paired,
         dimension19=args.dimension19,
@@ -153,6 +167,7 @@ def main():
         products=args.products,
         spectra=args.spectra,
         joint=args.joint,
+        involution=args.involution,
     )
     print(
         "Variables, PSD blocks, equations, scalar inequalities",
@@ -165,7 +180,7 @@ def main():
     if args.solve:
         explore(s, args)
     elif args.verify:
-        verify(s, json.loads(gzip.decompress(args.verify.read_bytes())))
+        check(s, json.loads(gzip.decompress(args.verify.read_bytes())), args)
 
 
 if __name__ == "__main__":

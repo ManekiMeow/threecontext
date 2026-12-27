@@ -209,10 +209,15 @@ def problem(
     products=False,
     spectra=False,
     joint=False,
+    involution=False,
 ):
     """One model covering every ordered degree, including both low degrees."""
     spectra = spectra or joint
-    products = products or spectra
+    if involution:
+        import rank_two
+
+        dimension19 = True  # Corollary 3.48ag, on the span
+    products = products or spectra or involution
     s = Whole(paired)
     s.build()
     twice.apply(s)
@@ -223,8 +228,9 @@ def problem(
     marginals.counts(s)
     if angles:
         d19.apply(s, dimension19=dimension19, enhanced=True)
-        variance19.apply(s, enhanced=True)
-        coupled.apply(s, dim=dimension19)
+        probability_cap = rank_two.cap if involution else d19.cap
+        variance19.apply(s, enhanced=True, cap=probability_cap)
+        coupled.apply(s, dim=dimension19, cap=probability_cap)
         if walks or products:
             from walks import apply as add_walks
 
@@ -238,6 +244,8 @@ def problem(
             curvature.apply(s)
             adjacent_mass.apply(s)
             entry = rootwords.apply(s, dim=dimension19)
+            if involution:
+                rank_two.words(s, entry)
             if spectra:
                 import angle_line
                 import angle_measures
@@ -269,4 +277,6 @@ def problem(
     elif dimension19:
         raise ValueError("The dimension-19 option requires the angle layer")
     fan.apply(s, gram=classes)
+    if involution:
+        rank_two.apply(s)
     return s

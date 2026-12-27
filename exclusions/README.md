@@ -132,6 +132,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [124-angle-line](124-angle-line.md) | Every pair constrains the fourth, sixth and signed seventh moments | Theorem 3.48am | RESULTS.md §3.8 |
 | [125-partners](125-partners.md) | Expansion by shared neighbours and a common partner of a maximum | Theorems 3.48an–ao | RESULTS.md §3.8 |
 | [126-common-transfers](126-common-transfers.md) | Many pairs have nonzero transfers on both sides | Theorem 3.48ap | RESULTS.md §3.8 |
+| [127-rank-two](127-rank-two.md) | The frame defect cannot have rank two | Theorem 3.48aq | RESULTS.md §3.8 |
 
 ## Old section numbers
 

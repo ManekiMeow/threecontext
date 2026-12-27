@@ -91,7 +91,7 @@ to O of [note 102](102-coupled-angles.md) is
 For the last identity the top block of the commutator has squared
 norm 8(β²−α²) and the two off-diagonal blocks contribute 4(1−β²)
 together. These formulas constrain an entire central spectral case.
-They do not exclude it.
+The separate [Theorem 3.48aq](127-rank-two.md) excludes it.
 
 ## A quantitative bound without a rank assumption
 

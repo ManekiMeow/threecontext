@@ -5,7 +5,7 @@ from model import Form, total
 from d19 import cap
 
 
-def apply(s, *, enhanced=False):
+def apply(s, *, enhanced=False, cap=cap):
     """Call after d19.apply(s). All extra variables have absolute value <= 1."""
     q, y, w, mass = (defaultdict(Form) for _ in range(4))
     for p in s.rows(1):

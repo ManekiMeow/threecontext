@@ -23,7 +23,7 @@ def pair_names(p, dest):
     return min(label, exchange), exchange < label
 
 
-def apply(s, *, dim=True, local=True):
+def apply(s, *, dim=True, local=True, cap=cap):
     """Set dim=True for the additional dimension-19 constraints."""
     q, w, y, r, t, H, K, U, V, diag = (defaultdict(Form) for _ in range(10))
     # K_d = ||Pi_A Pi_B g_i||^2, U_d=Re Pi_A u . Pi_A v, V_d=||Pi_C Pi_B g_i||^2

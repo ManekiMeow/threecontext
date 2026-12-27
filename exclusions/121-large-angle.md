@@ -209,8 +209,7 @@ At rank two in dimension 19 we can use a=1 by note 114. Each low
 event then costs at least 1/4 of its context's deficit, or 8/11
 for a singleton. In particular there are at most three distinct low
 events per context *counting both directions together*, since other
-deficits are strictly positive. This conditional result does not
-exclude rank two.
+deficits are strictly positive. An [integer certificate](127-rank-two.md) now excludes rank two.
 
 
 ### All entries, including high degrees
