@@ -626,6 +626,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   back for d=4,…,7. In (10,10,10) every maximum-probability event lies on a
   four-cycle through all three contexts. A (4,4) maximum shares neighbours on
   both sides with at least three different events of its own context.
+* **[Theorem 3.48ap (two nonzero transfers)](exclusions/126-common-transfers.md).**
+  At least **47** of the 135 unordered same-context pairs have nonzero
+  projected overlaps through both other contexts, so they share neighbours on both sides.
+  The bound increases to 57 for Q≤19.95 in dimension 19. Every ten-event context
+  contains at least twelve such pairs even when the two other sizes are unrestricted.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
