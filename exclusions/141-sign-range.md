@@ -104,7 +104,7 @@ is increasing in each coordinate. Indeed F_xx=12−6x−2y>0,
 F_yy=12+6y+2x>0 and F_xy=−4−2x+2y<0. Both first derivatives
 are nonnegative at their respective worst corners. Thus if v≥1/2 we
 have d≤1 and F(a,v)≤F(u,v)≤8. If F(a,11/10)>8, bisect the interval
-[1/2,11/10] keeping the upper endpoint on the F>8 side. This needs
+[1/2,11/10] keeping the upper endpoint on the F≥8 side. This needs
 only rational operations and enforces the exact bound v≤1/2 at a=3/2
 in the limit. No assumption on dimension or on the number of signs.
 
@@ -122,7 +122,7 @@ the remaining negative list is supported on [0,min(H,2−L)] by
 [note 101](101-angle-all.md), also when the maximum is repeated.
 
 The alternative `--dimension19 --q-window Qmin Qmax` uses
-[note 117](117-center.md) with x=Q−20 in [l,h]. Use L=0 and
+[note 117](117-center.md) with x=Q−20 in [l,h]. Start with L=0 and
 H=min(3/2,1+3h), valid by the bound in that proof for a negative
 magnitude of E in terms of tr E³. For l≥0 take also c≤1−2l/3.
 With t=2+4x, [note 131](131-four-values.md) gives
@@ -158,3 +158,57 @@ Examples from the repository root, without a numerical solve,
 These are necessary tests. A certificate on one interval only covers
 that interval. A proof by a partition would require verified integer
 certificates on a cover, including all boundary points.
+
+## Tightening Q windows in dimension 19
+
+For x=Q−20, t=2+4x let U,V be the two S-magnitude power sums. If x≥0,
+notes 120 and 124 give
+
+    12x=U₃−V₃≤(8/9)U₃≤(8/9)u U₂≤(2/3)u t.
+
+Hence u≥18x/(2+4x), increasing in x. Use max(0,18lo/(2+4lo)) for
+the left endpoint of the negative window. At x=1/4 this forces u=3/2.
+The symmetric statement gives v≥−18hi/(2+4hi) if hi<0.
+
+For either sign the absolute third moment of all the remaining
+coordinates is bounded by the 3/2 power of their second moment. Hence
+
+    v³ + 12x ≤ (2+4x−v²)^(3/2),
+    u³ − 12x ≤ (2+4x−u²)^(3/2).
+
+The second inequality weakens on replacing x by hi. The first weakens
+on replacing x by lo, since 12−6√(2+4x−v²)>0 and v²≤1.21<1.6.
+For each endpoint solve for a rational upper bound by bisection.
+These tests can be assembled by integer arithmetic.
+
+The implementation takes the tighter of these upper bounds rounded
+up to a multiple of .001 and those of note 117. For example, at
+Q=20.10 the resulting bounds are .75≤u≤1.252 and v≤.913.
+
+## A two-interval test of the diagnostics
+
+Even without a dimension assumption, (2) implies the disjunction
+
+    U₇ ≤ U₆    or    V₇ ≤ V₆.
+
+Indeed u≤1 gives the first term by term. Otherwise v<1 gives the
+second. The same choice applies simultaneously to every degree
+and every nonnegative spectral weight. The following are rounded
+entries from four historical relaxed iterates in the notation above.
+
+| Run | V₆ | V₇ | U₆ | U₇ |
+|---|---:|---:|---:|---:|
+| s19 | .78420430 | .83560591 | 5.53242482 | 8.28413856 |
+| sl | .77443813 | .82411991 | 5.79538650 | 8.68268166 |
+| j19 | .77564614 | .83103357 | 6.05827146 | 9.08365017 |
+| aln | .60849528 | .61977455 | .60849528 | .61977455 |
+
+All violate both alternatives, even varying each displayed number
+independently by .005. This statement concerns the displayed boxes,
+with no assertion that a solver error is bounded by .005. It also
+illustrates why a **single** global solve can be misleading. A convex
+combination can mix points from two sides of a disjunction. Run the
+two closed intervals `--negative-window 0 1` and
+`--negative-window 1 3/2` separately to retain the common choice.
+Other iterates could pass, so the disjunction does not close either
+interval.

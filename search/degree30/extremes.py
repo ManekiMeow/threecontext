@@ -126,4 +126,22 @@ def overlap(s, q_window):
         m = 18 * 2**j * total(s.var("four", "frame", "u", a, j) for a in (0, 1))
         s.pos.append(int(den * intercept) * s.one + int(den * slope) * x - den * m)
 
-    return (F(0), min(F(3, 2), 1 + 3*hi)), (1 - 2*lo/3 if lo >= 0 else F(11, 10))
+
+    def magnitude(x, sign):
+        # The remaining square sum bounds the absolute cubic sum.
+        low, high = 0, 1500
+        while low < high:
+            mid = (low + high)//2
+            z = F(mid, 1000)
+            r = 2 + 4*x - z*z
+            left = z**3 + sign * 12*x
+            if r < 0 or (left >= 0 and left**2 >= r**3):
+                high = mid
+            else:
+                low = mid + 1
+        return F(low, 1000)
+
+    a = max(F(0), 18*lo/(2+4*lo))
+    b = min(1 + 3*hi, magnitude(hi, -1))
+    c = min(1 - 2*lo/3 if lo >= 0 else F(11, 10), magnitude(lo, 1))
+    return (a, b), c
