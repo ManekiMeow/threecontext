@@ -1,0 +1,9 @@
+graphs 593 classes 668 2s
+round 0 graphs 593 classes 668 shift 4.188e-06 margin 20.93e-6 AlmostSolved res 1e-09 2e-07 it 62 502s weights [(0.446, 97, 20), (0.146, 96, 7), (0.146, 97, 21), (0.14, 96, 19), (0.033, 98, 21), (0.013, 95, 12), (0.012, 97, 21)]
+   best above bound 292.22e-6, best symmetric 292.14e-6, margin 20.93e-6, above 80126, added 800, new classes 0
+round 1 graphs 1393 classes 668 shift 4.113e-06 margin 20.56e-6 AlmostSolved res 2e-09 3e-07 it 62 528s weights [(0.44, 97, 20), (0.147, 96, 19), (0.146, 96, 7), (0.145, 97, 21), (0.035, 98, 21), (0.014, 97, 21), (0.013, 95, 11), (0.012, 95, 12)]
+   best above bound 133.56e-6, best symmetric 133.56e-6, margin 20.56e-6, above 18891, added 800, new classes 108
+round 2 graphs 2193 classes 776 shift 3.796e-06 margin 18.97e-6 AlmostSolved res 2e-09 3e-07 it 62 793s weights [(0.436, 97, 20), (0.181, 96, 19), (0.146, 96, 7), (0.126, 97, 21), (0.029, 98, 21), (0.02, 97, 21)]
+   best above bound 54.55e-6, best symmetric 44.80e-6, margin 18.97e-6, above 5289, added 800, new classes 0
+round 3 graphs 2993 classes 776 shift 3.738e-06 margin 18.68e-6 AlmostSolved res 1e-09 2e-07 it 65 776s weights [(0.426, 97, 20), (0.199, 96, 19), (0.149, 96, 7), (0.106, 97, 21), (0.025, 98, 21), (0.018, 97, 21), (0.015, 97, 18)]
+   best above bound 48.82e-6, best symmetric 41.83e-6, margin 18.68e-6, above 2148, added 800, new classes 86

@@ -1,0 +1,80 @@
+// maximize min(Test1,Test2) of note 22 over maximal triangle-free 10+10+10 graphs whose pair types are allowed
+#include <cstdio>
+#include <string>
+#include <cmath>
+#include <vector>
+#include <random>
+#include <algorithm>
+#include <cstring>
+#include <chrono>
+using namespace std; typedef unsigned U;
+struct G{ unsigned short n[30][3]; };
+static bool okS[1<<18], okC[2][1<<15]; static mt19937_64 R; inline double rnd(){return (R()>>11)*0x1.0p-53;}
+inline int pc(U x){return __builtin_popcount(x);} inline bool edge(const G&g,int a,int b){return g.n[a][b/10]>>(b%10)&1;}
+inline void flip(G&g,int a,int b){g.n[a][b/10]^=1<<(b%10); g.n[b][a/10]^=1<<(a%10);}
+inline int deg(const G&g,int v){return pc(g.n[v][0])+pc(g.n[v][1])+pc(g.n[v][2]);}
+int edges(const G&g){int s=0; for(int v=0;v<30;v++) s+=deg(g,v); return s/2;}
+void complete(G&g){ for(;;){ double best=1e9; int A=-1,B=-1; for(int a=0;a<20;a++) for(int b=10*(a/10)+10;b<30;b++){ int t=3-a/10-b/10; if(edge(g,a,b)||(g.n[a][t]&g.n[b][t])) continue; double v=max(deg(g,a),deg(g,b))+rnd()*2; if(v<best){best=v;A=a;B=b;} } if(A<0) return; flip(g,A,B);} }
+int bad(const G&g){ int c=0; for(int X=0;X<3;X++){ int Y=(X+1)%3,Z=(X+2)%3; for(int i=10*X;i<10*X+10;i++){ for(int j=i+1;j<10*X+10;j++){ U a=g.n[i][Y],b=g.n[j][Y],e=g.n[i][Z],f=g.n[j][Z]; int q[6]={pc(a&~b),pc(b&~a),pc(a&b),pc(e&~f),pc(f&~e),pc(e&f)}; int code=0; bool o=true; for(int k=0;k<6;k++){ if(q[k]>7)o=false; code=code*8+(q[k]&7);} if(!o||!okS[code]) c++; }
+   for(int j=10*Y;j<10*Y+10;j++){ int e=edge(g,i,j); U u=g.n[i][Z],w=g.n[j][Z]; int q[5]={pc(g.n[j][X])-e,pc(g.n[i][Y])-e,pc(u&~w),pc(w&~u),pc(u&w)}; int code=0; bool o=true; for(int k=0;k<5;k++){ if(q[k]>7||q[k]<0)o=false; code=code*8+(q[k]&7);} if(!o||!okC[e][code]) c++; } } } return c; }
+void tests(const G&g,double&T1,double&T2){ double z1[30]={0},z2[30]={0},del[30]; for(int v=0;v<30;v++){int X=v/10; int k=min(pc(g.n[v][(X+1)%3]),pc(g.n[v][(X+2)%3])); del[v]=k==1?.64:k==2?1./15:0;}
+  for(int X=0;X<3;X++){ double W[10][10]={{0}}; int L[20]; int c=0; for(int v=0;v<30;v++) if(v/10!=X) L[c++]=v; for(int q=0;q<20;q++){ U s=g.n[L[q]][X]; int k=pc(s); if(!k) {T1=T2=9;return;} double h=1./k; for(U a=s;a;a&=a-1) for(U b=s;b;b&=b-1) W[__builtin_ctz(a)][__builtin_ctz(b)]+=h; }
+    for(int t=0;t<2;t++){ double Q=t?5:4; double*z=t?z2:z1; double M[10][10]; for(int j=0;j<10;j++){ double add=(3-W[j][j])/Q; for(int i=0;i<10;i++) M[i][j]=W[i][j]+add; M[j][j]+=(10-deg(g,10*X+j))/4.+del[10*X+j]; }
+      for(int j=0;j<10;j++){ double s=0; for(int i=0;i<10;i++) s+=M[i][j]*M[i][j]; z[10*X+j]+=s; }
+      for(int q=0;q<20;q++){ int I[10],k=0; for(U s=g.n[L[q]][X];s;s&=s-1) I[k++]=__builtin_ctz(s); double A[10][11]; for(int r=0;r<k;r++){ for(int c2=0;c2<k;c2++) A[r][c2]=M[I[c2]][I[r]]; A[r][k]=1; }
+        bool sing=false; for(int r=0;r<k;r++){ int p=r; for(int s=r+1;s<k;s++) if(fabs(A[s][r])>fabs(A[p][r])) p=s; if(fabs(A[p][r])<1e-12){sing=true;break;} if(p!=r) for(int c2=r;c2<=k;c2++) swap(A[p][c2],A[r][c2]); for(int s=0;s<k;s++) if(s!=r){ double f=A[s][r]/A[r][r]; for(int c2=r;c2<=k;c2++) A[s][c2]-=f*A[r][c2]; } }
+        if(!sing){ double n=0; for(int r=0;r<k;r++){ double b=A[r][k]/A[r][r]; n+=b*b; } z[L[q]]-=1/n; } } } }
+  T1=T2=0; for(int X=0;X<3;X++){ double s=0,m=1e9,s2=0,m2=1e9,d=0; for(int i=10*X;i<10*X+10;i++){ s+=z1[i]; m=min(m,z1[i]); s2+=(1-del[i])*z2[i]; m2=min(m2,z2[i]); d+=del[i]; } T1+=(s-m)/9; T2+=(s2-(1-d)*m2)/9; } }
+
+
+struct Mt{ double m[3][10][10]; }; static double del_[30];
+void setdel(const G&g){ for(int v=0;v<30;v++){int X=v/10; int a=pc(g.n[v][(X+1)%3]),b=pc(g.n[v][(X+2)%3]),k=min(a,b),K=max(a,b); del_[v]=k==1?.64:k==2?(K==2?1./6:K==3?1./13:K==7?.5:1./15):0;} }
+// Lam[v][i]: multiplier in star v for row i (antisymmetric). gradient arrays optional
+double eval(const G&g,const Mt&M,const double Lam[30][30],Mt*Gr,double GL[30][30]){ double z[30]={0}; static double Y[3][20][10],Rr[3][20][10]; static int I[3][20][10],K[3][20],L[3][20];
+  for(int X=0;X<3;X++){ int c=0; for(int v=0;v<30;v++) if(v/10!=X) L[X][c++]=v; for(int j=0;j<10;j++){ double s=0; for(int i=0;i<10;i++) s+=M.m[X][i][j]*M.m[X][i][j]; z[10*X+j]+=s; }
+    for(int q=0;q<20;q++){ int k=0,v=L[X][q]; int*J=I[X][q]; for(U s=g.n[v][X];s;s&=s-1) J[k++]=__builtin_ctz(s); K[X][q]=k; double A[10][20];
+      for(int r=0;r<k;r++) for(int c2=0;c2<k;c2++){ A[r][c2]=M.m[X][J[r]][J[c2]]; A[r][k+c2]=r==c2; }
+      bool sing=false; for(int r=0;r<k;r++){ int p=r; for(int s=r+1;s<k;s++) if(fabs(A[s][r])>fabs(A[p][r])) p=s; if(fabs(A[p][r])<1e-7){sing=true;break;} if(p!=r) for(int c2=0;c2<2*k;c2++) swap(A[p][c2],A[r][c2]); double iv=1/A[r][r]; for(int c2=r;c2<2*k;c2++) A[r][c2]*=iv; for(int s=0;s<k;s++) if(s!=r){ double f=A[s][r]; if(f!=0) for(int c2=r;c2<2*k;c2++) A[s][c2]-=f*A[r][c2]; } }
+      if(sing){ for(int r=0;r<k;r++) Y[X][q][r]=Rr[X][q][r]=0; z[v]+=50; continue; }
+      double t1[10],t2[10],a[10],b[10],sa=0,sb=0; for(int c2=0;c2<k;c2++){ t1[c2]=t2[c2]=0; for(int r=0;r<k;r++){ t1[c2]+=A[r][k+c2]; t2[c2]+=A[r][k+c2]*Lam[v][10*X+J[r]]/2; } } // B^{-T} w
+      for(int r=0;r<k;r++){ a[r]=b[r]=0; for(int c2=0;c2<k;c2++){ a[r]+=A[r][k+c2]*t1[c2]; b[r]+=A[r][k+c2]*t2[c2]; } sa+=a[r]; sb+=b[r]; } double tau=(1+sb)/sa,gg=0; for(int r=0;r<k;r++){ Rr[X][q][r]=tau*a[r]-b[r]; Y[X][q][r]=tau*t1[r]-t2[r]; gg+=Y[X][q][r]*Y[X][q][r]+Lam[v][10*X+J[r]]*Rr[X][q][r]; } z[v]-=gg; } }
+  double p[30],F=0; for(int X=0;X<3;X++){ double d=0; int im=10*X; for(int i=10*X;i<10*X+10;i++){ p[i]=(1-del_[i])/9; d+=del_[i]; if(z[i]<z[im]) im=i; } p[im]-=(1-d)/9; for(int i=10*X;i<10*X+10;i++) F+=p[i]*z[i]; }
+  if(Gr){ memset(GL,0,sizeof(double)*900); for(int X=0;X<3;X++){ for(int i=0;i<10;i++) for(int j=0;j<10;j++) Gr->m[X][i][j]=2*M.m[X][i][j]*p[10*X+j]; for(int q=0;q<20;q++){ int k=K[X][q],v=L[X][q]; double w=p[v]; for(int r=0;r<k;r++){ GL[v][10*X+I[X][q][r]]-=w*Rr[X][q][r]; for(int c2=0;c2<k;c2++) Gr->m[X][I[X][q][r]][I[X][q][c2]]-=2*w*Y[X][q][r]*Rr[X][q][c2]; } } } }
+  return F; }
+double nrm2(const Mt&M){ double s=0; const double*a=&M.m[0][0][0]; for(int i=0;i<300;i++) s+=a[i]*a[i]; return s; }
+static int TI[8][8]; const int NT=43; // side types (a,b), a,b in 1..7, a+b<=9 (others mapped to the last index)
+void types(){ int c=0; for(int a=0;a<8;a++) for(int b=0;b<8;b++) TI[a][b]=NT-1; for(int a=1;a<8;a++) for(int b=1;b<8;b++) if(a+b<=9) TI[a][b]=c++; }
+inline int cls(int b,int c){ if(b>c) swap(b,c); if(b==0) return c==1?0:c==2?1:c==3?2:3; if(b==1) return c==1?4:c==2?5:c==3?6:7; return b+c==4?8:9; }
+const int OQ=NT*NT,OP=2*NT*NT,OS=3*NT*NT,OB=OS+NT,NP=OB+10;
+struct Th{ double p[NP]; };
+void build(const G&g,const Th&t,Mt&M,double Lam[30][30]){ int ty[30][3]; for(int v=0;v<30;v++) for(int Y=0;Y<3;Y++) if(Y!=v/10) ty[v][Y]=TI[pc(g.n[v][Y])&7][pc(g.n[v][3-Y-v/10])&7];
+  memset(&M,0,sizeof M); memset(Lam,0,sizeof(double)*900); for(int X=0;X<3;X++){ for(int v=0;v<30;v++) if(v/10!=X){ int V=v/10,tv=ty[v][X]; U s=g.n[v][X]; for(U a=s;a;a&=a-1){ int j=__builtin_ctz(a); double y=t.p[tv*NT+ty[10*X+j][V]]; for(U b=s;b;b&=b-1){ int i=__builtin_ctz(b); M.m[X][j][i]+=y*t.p[OQ+tv*NT+ty[10*X+i][V]]; } int ti=ty[10*X+j][V]; Lam[v][10*X+j]=t.p[OP+tv*NT+ti]-t.p[OP+ti*NT+tv]; } }
+    int Y=(X+1)%3,Z=(X+2)%3; for(int i=0;i<10;i++){ int I=10*X+i; int a=pc(g.n[I][Y]),b=pc(g.n[I][Z]); M.m[X][i][i]+=t.p[OS+TI[min(a,b)&7][max(a,b)&7]]; for(int j=0;j<10;j++) if(j!=i){ int J=10*X+j; int b1=pc(g.n[I][Y]&g.n[J][Y]),c1=pc(g.n[I][Z]&g.n[J][Z]); if(b1+c1) M.m[X][j][i]+=t.p[OB+cls(b1,c1)]; } } } }
+void back(const G&g,const Th&t,const Mt&D,const double GL[30][30],double w0,double*o){ int ty[30][3]; for(int v=0;v<30;v++) for(int Y=0;Y<3;Y++) if(Y!=v/10) ty[v][Y]=TI[pc(g.n[v][Y])&7][pc(g.n[v][3-Y-v/10])&7];
+  for(int X=0;X<3;X++){ for(int v=0;v<30;v++) if(v/10!=X){ int V=v/10,tv=ty[v][X]; U s=g.n[v][X]; for(U a=s;a;a&=a-1){ int j=__builtin_ctz(a),tj=ty[10*X+j][V]; double y=t.p[tv*NT+tj]; for(U b=s;b;b&=b-1){ int i=__builtin_ctz(b),ti=ty[10*X+i][V]; double q=t.p[OQ+tv*NT+ti],d=w0*D.m[X][j][i]; o[tv*NT+tj]+=d*q; o[OQ+tv*NT+ti]+=d*y; } double d=w0*GL[v][10*X+j]; o[OP+tv*NT+tj]+=d; o[OP+tj*NT+tv]-=d; } }
+    int Y=(X+1)%3,Z=(X+2)%3; for(int i=0;i<10;i++){ int I=10*X+i; int a=pc(g.n[I][Y]),b=pc(g.n[I][Z]); o[OS+TI[min(a,b)&7][max(a,b)&7]]+=w0*D.m[X][i][i]; for(int j=0;j<10;j++) if(j!=i){ int J=10*X+j; int b1=pc(g.n[I][Y]&g.n[J][Y]),c1=pc(g.n[I][Z]&g.n[J][Z]); if(b1+c1) o[OB+cls(b1,c1)]+=w0*D.m[X][j][i]; } } } }
+double value(const G&g,const Th&t){ Mt M; double L[30][30]; build(g,t,M,L); setdel(g); return eval(g,M,L,0,0)*30/nrm2(M); }
+void addgrad(const G&g,const Th&t,double w,double*o){ Mt M,D; double L[30][30],GL[30][30]; build(g,t,M,L); setdel(g); double F=eval(g,M,L,&D,GL),n=nrm2(M); for(int i=0;i<300;i++) (&D.m[0][0][0])[i]=((&D.m[0][0][0])[i]-2*F/n*(&M.m[0][0][0])[i])*30/n; for(int i=0;i<900;i++) GL[0][i]*=30/n; back(g,t,D,GL,w,o); }
+Th init(){ Th t; memset(&t,0,sizeof t); for(int a=1;a<8;a++) for(int b=1;b<8;b++) if(a+b<=9){ int u=TI[a][b]; for(int q=0;q<NT;q++){ t.p[u*NT+q]=1; t.p[OQ+u*NT+q]=1./a; } t.p[OS+TI[min(a,b)][max(a,b)]]=(10.-a-b)/4+.2+(min(a,b)==1?.64:min(a,b)==2?1./15:0); } for(int k=0;k<10;k++) t.p[OB+k]=.1; return t; }
+
+const int NM=35; static double BB[NT*NT][NM], BS[NT][10]; const int NL=3*NM+10+10;
+void basis(){ for(int a=1;a<8;a++) for(int b=1;b<8;b++) if(a+b<=9) for(int c=1;c<8;c++) for(int d=1;d<8;d++) if(c+d<=9){ double x[4]={3./a-1,(b-3.3)/2,(c-3.3)/2,(d-3.3)/2}; int k=0; double*o=BB[TI[a][b]*NT+TI[c][d]]; for(int e=0;e<4;e++) for(int f=0;e+f<4;f++) for(int g=0;e+f+g<4;g++) for(int h=0;e+f+g+h<4;h++) o[k++]=pow(x[0],e)*pow(x[1],f)*pow(x[2],g)*pow(x[3],h); }
+  for(int a=1;a<8;a++) for(int b=a;b<8;b++) if(a+b<=9){ double x=(a-3)/2.,y=(b-3.5)/2.; int k=0; double*o=BS[TI[a][b]]; for(int e=0;e<4;e++) for(int f=0;e+f<4;f++) o[k++]=pow(x,e)*pow(y,f); o[9]=a==1; } }
+struct Lo{ double q[NL]; };
+void expand(const Lo&l,Th&t){ memset(&t,0,sizeof t); for(int T=0;T<3;T++) for(int i=0;i<NT*NT;i++){ double s=0; for(int k=0;k<NM;k++) s+=BB[i][k]*l.q[T*NM+k]; t.p[T*NT*NT+i]=s; } for(int i=0;i<NT;i++){ double s=0; for(int k=0;k<10;k++) s+=BS[i][k]*l.q[3*NM+k]; t.p[OS+i]=s; } for(int k=0;k<10;k++) t.p[OB+k]=l.q[3*NM+10+k]; }
+void contract(const double*g,double*o){ memset(o,0,sizeof(double)*NL); for(int T=0;T<3;T++) for(int i=0;i<NT*NT;i++){ double v=g[T*NT*NT+i]; if(v!=0) for(int k=0;k<NM;k++) o[T*NM+k]+=v*BB[i][k]; } for(int i=0;i<NT;i++) for(int k=0;k<10;k++) o[3*NM+k]+=g[OS+i]*BS[i][k]; for(int k=0;k<10;k++) o[3*NM+10+k]=g[OB+k]; }
+Lo initlo(){ Lo l; memset(&l,0,sizeof l); // Y=1, Q=1/a=(x0+1)/3, psi=(10-a-b)/4+.2
+  l.q[0]=1; int k=0; for(int e=0;e<4;e++) for(int f=0;e+f<4;f++) for(int g=0;e+f+g<4;g++) for(int h=0;e+f+g+h<4;h++){ if(e==0&&f==0&&g==0&&h==0) l.q[NM+k]=1./3; if(e==1&&f==0&&g==0&&h==0) l.q[NM+k]=1./3; k++; }
+  k=0; for(int e=0;e<4;e++) for(int f=0;e+f<4;f++){ if(e==0&&f==0) l.q[3*NM+k]=(10-6.5)/4+.2; if(e==1&&f==0) l.q[3*NM+k]=-.5; if(e==0&&f==1) l.q[3*NM+k]=-.5; k++; } l.q[3*NM+9]=.6; for(int i=0;i<10;i++) l.q[3*NM+10+i]=.1; return l; }
+void readG(const char*fn,vector<G>&S){ FILE*f=fopen(fn,"r"); if(!f) return; int x; for(;;){ G g; bool e=false; for(int i=0;i<90;i++){ if(fscanf(f,"%d",&x)!=1){e=true;break;} g.n[i/3][i%3]=x; } if(e) break; S.push_back(g);} fclose(f); }
+void writeG(FILE*f,const G&g){ for(int i=0;i<30;i++) fprintf(f,"%d %d %d ",g.n[i][0],g.n[i][1],g.n[i][2]); fprintf(f,"\n"); }
+void codes(){ FILE*f=fopen("codes.txt","r"); int t[7]; while(fscanf(f,"%d %d %d %d %d %d %d",t,t+1,t+2,t+3,t+4,t+5,t+6)==7){ int code=0; if(t[0]==0){ for(int k=1;k<7;k++) code=code*8+t[k]; okS[code]=true; } else { for(int k=1;k<6;k++) code=code*8+t[k]; okC[t[0]-1][code]=true; } } fclose(f); }
+int main(int c,char**v){ codes(); types(); basis(); auto t0=chrono::steady_clock::now(); auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();}; string mode=v[1],th=v[2]; double secs=atof(v[3]); Lo lo_=initlo(); FILE*f=fopen(th.c_str(),"r"); if(f){ for(double&x:lo_.q) if(fscanf(f,"%lf",&x)!=1) return 1; fclose(f);} Th t; expand(lo_,t); vector<G> S; 
+  if(mode=="fit"){ double lr=atof(v[4]),tau0=atof(v[5]),tau1=atof(v[6]); int cap=atoi(v[7]); for(int i=8;i<c;i++) readG(v[i],S); vector<pair<double,int>> o; for(size_t i=0;i<S.size();i++) if(!bad(S[i])) o.push_back({value(S[i],t),(int)i}); sort(o.rbegin(),o.rend()); printf("graphs %zu usable %zu; worst before %.5f %.5f %.5f\n",S.size(),o.size(),o[0].first,o[1].first,o[2].first); vector<G> A; for(auto&q:o){ if((int)A.size()>=cap) break; A.push_back(S[q.second]); }
+    static double m1[NL],m2[NL],g[NP],gl[NL]; Lo best=lo_; double bm=1e9; int it=0; vector<double> F(A.size()); double b1=1,b2=1; vector<char> inA(o.size(),0); for(int q=0;q<(int)A.size();q++) inA[q]=1; while(el()<secs){ it++; if(it%250==0&&el()<.8*secs){ vector<pair<double,int>> w; for(size_t q=0;q<o.size();q++) if(!inA[q]) w.push_back({value(S[o[q].second],t),(int)q}); sort(w.rbegin(),w.rend()); int ad=0; for(auto&e:w){ if(ad>=120||e.first<bm-.02) break; A.push_back(S[o[e.second].second]); inA[e.second]=1; ad++; } F.resize(A.size()); if(ad){ bm=1e9; } if(it%1000==0) printf("   outside worst %.4f added %d active %zu\n",w[0].first,ad,A.size()); } double q=el()/secs,tau=tau0*pow(tau1/tau0,q); double mx=-1e9; for(size_t i=0;i<A.size();i++){ F[i]=value(A[i],t); mx=max(mx,F[i]); } if(mx<bm){bm=mx;best=lo_;} double Z=0; memset(g,0,sizeof g); for(size_t i=0;i<A.size();i++) Z+=exp(tau*(F[i]-mx)); for(size_t i=0;i<A.size();i++){ double w=exp(tau*(F[i]-mx))/Z; if(w>1e-4) addgrad(A[i],t,w,g); } b1*=.9;b2*=.999; double l=lr*pow(1-q,1.); contract(g,gl); for(int k=0;k<NL;k++){ double x=gl[k]; m1[k]=.9*m1[k]+.1*x; m2[k]=.999*m2[k]+.001*x*x; if(m2[k]>0) lo_.q[k]-=l*(m1[k]/(1-b1))/(sqrt(m2[k]/(1-b2))+1e-6); } expand(lo_,t); if(it%500==0){ printf("%.0fs it %d max on active set %.5f best %.5f\n",el(),it,mx,bm); fflush(stdout);} }
+    expand(best,t); double worst=-1e9; int neg=0; vector<double> va; for(auto&q:o){ double x=value(S[q.second],t); va.push_back(x); worst=max(worst,x); neg+=x<0; } sort(va.rbegin(),va.rend()); printf("iterations %d; active max %.5f; all usable graphs: worst %.5f %.5f %.5f %.5f, negative %d of %zu\n",it,bm,va[0],va[1],va[2],va[3],neg,va.size()); f=fopen(th.c_str(),"w"); for(double x:best.q) fprintf(f,"%.17g\n",x); fclose(f); }
+  else { double T0=atof(v[4]); int cyc=atoi(v[5]); R.seed(atoi(v[6])); int lo=atoi(v[7]),hi=atoi(v[8]); const char*out=v[9]; double keep=atof(v[10]); for(int i=11;i<c;i++) readG(v[i],S); vector<G> P; for(auto&g:S){ int e=edges(g); if(e>=lo&&e<=hi&&!bad(g)) P.push_back(g);} vector<pair<double,int>> o; for(size_t i=0;i<P.size();i++) o.push_back({value(P[i],t),(int)i}); sort(o.rbegin(),o.rend()); printf("starts %zu best start %.5f\n",P.size(),o[0].first); double gb=-1e9; long n=0; vector<double> ends; FILE*fo=fopen(out,"a"); size_t half=min<size_t>(P.size(),200);
+    while(el()<secs){ G g=P[R()%2?o[R()%half].second:R()%P.size()]; double s=value(g,t)-.02*bad(g),cb=-1e9; G cg=g; for(int k=0;k<cyc&&el()<secs;k++){ double T=T0*(1-(double)k/cyc)+1e-6; G h=g; int m=1+(R()%3==0); if(rnd()<.5){ for(int q=0;q<m;q++){ int a,b2; do{a=R()%30;b2=R()%30;}while(!edge(h,a,b2)); flip(h,a,b2);} } else { int a=R()%30,b2; do b2=R()%30; while(b2/10==a/10); if(!edge(h,a,b2)){ int t3=3-a/10-b2/10; U cm=h.n[a][t3]&h.n[b2][t3]; for(;cm;cm&=cm-1){ int w=10*t3+__builtin_ctz(cm); flip(h,rnd()<.5?a:b2,w);} flip(h,a,b2);} else flip(h,a,b2); }
+        complete(h); int E=edges(h); bool sd=true; for(int q=0;q<30&&sd;q++) for(int y=0;y<3;y++) if(y!=q/10){ int z=pc(h.n[q][y]); if(z<1||z>7) sd=false; } if(!sd||E<lo||E>hi) continue; n++; int bb=bad(h); double w=value(h,t)-.02*bb; if(w>=s||rnd()<exp((w-s)/T)){ g=h;s=w; if(!bb&&w>cb){cb=w;cg=h;} } }
+      if(cb>-1e8){ ends.push_back(cb); if(cb>keep){ writeG(fo,cg);} if(cb>gb){ gb=cb; printf("%.0fs best %.5f edges %d\n",el(),cb,edges(cg)); fflush(stdout);} } }
+    fclose(fo); sort(ends.rbegin(),ends.rend()); printf("steps %ld climbs %zu ends:",n,ends.size()); for(size_t i=0;i<ends.size()&&i<12;i++) printf(" %.4f",ends[i]); printf("\n"); } }

@@ -1,0 +1,4 @@
+window 97 97 graphs 1163 classes 2041 equations 12634 inequalities 64620 blocks 8708 77s
+round 0 graphs 1163 shift 4.627e-07 margin 2.319e-6 AlmostSolved res 1e-09 2e-07 it 74 4254s weights [(0.215, 97), (0.112, 97), (0.46, 97), (0.183, 97)] edges 97.00 slack {}
+   inequality x1e6: {'(n, 3)': -1.26, '(s, 0, 0)': -0.54, '(s, 0, 2)': -1.79, '(s, 1, 2)': -0.89, '(s, 1, 3)': -0.75, '(s, 2, 2)': -0.95, '(s, 2, 3)': -0.58, '(t, 2, 3)': 0.41, '(t, 2, 5)': 1.98, '(t, 2, 6)': 7.01, '(t, 3, 5)': 1.19} <= -12.27
+   search steps 16297696 allowed 4173921 best 5.07129644e-05 b | best above bound 66.714e-6, best symmetric 1.549e-6, margin 2.319e-6, above 40001, added 500

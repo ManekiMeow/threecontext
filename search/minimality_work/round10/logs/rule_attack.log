@@ -1,0 +1,19 @@
+== sym3 rule.txt 60 21 84 135 (graphs with a symmetry)
+steps 3199424 climbs 183 ends: -0.0285 -0.0702 -0.0702 -0.0716 -0.0808 -0.0808 -0.0908 -0.0919 -0.1033 -0.1058 -0.1083 -0.1095
+  -0.02852 rotation edges 114
+  -0.07165 exchange 2 edges 100
+  -0.09190 exchange 3 edges 116
+  -0.11534 order 3 3 3 3 edges 95
+  -0.11832 exchange 4 edges 94
+  -0.12641 order 5 2 2 2 edges 95
+  -0.17156 exchange 5 edges 115
+  -0.20797 order 2 5 5 5 edges 120
+== rule3 climb rule.txt 60 0.002 8000 31 84 135 (from stored graphs)
+starts 17620 best start -0.06924
+1s best -0.06733 edges 93
+2s best -0.06733 edges 93
+3s best -0.05992 edges 91
+4s best -0.05229 edges 105
+13s best -0.02384 edges 105
+56s best -0.02384 edges 105
+steps 2517946 climbs 344 ends: -0.0238 -0.0238 -0.0459 -0.0489 -0.0523 -0.0557 -0.0557 -0.0566 -0.0599 -0.0599 -0.0605 -0.0605

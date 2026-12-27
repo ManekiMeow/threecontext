@@ -1,6 +1,6 @@
 Tests of the averaged model search/degree30 of branch research/ghz-pair-reflection (commit 7f81bfb), sizes (10,10,10), dimension 19.
-Numerical guidance only: nothing here is a proof. "shift" is the common relaxation of all inequalities; about 1e-7 or less means no
-exclusion. "margin" is the optimal value of the dual problem (5 times the shift when no slack is paid): an inequality that every graph
+Numerical guidance only, except the integer certificate of item 2. "shift" is the common relaxation of all inequalities. Compare five times
+the shift with the dual residual of the solver: a ratio well above 4 points to infeasibility, a ratio below 1 means no information. "margin" is the optimal value of the dual problem (5 times the shift when no slack is paid): an inequality that every graph
 satisfies up to less than the margin excludes the model. Both are comparable only within the same type of run.
 "Reduced model" means only the 441 pair types with visible weight in the two relaxed points of item 1. It is a restriction, so
 infeasibility there does not carry over to the full model with 2041 pair types, while feasibility does.
@@ -14,15 +14,26 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    window [0,1]:    shift 4.5e-8, no strict separation in integers
    window [1,3/2]:  shift 3.0e-8, no strict separation in integers
    Both relaxed points have about 98.7 edges, 5.6 low events and 9 irregular pairs; 86 pairs have exactly one common neighbour on each side.
-2. Full model with at least 30 irregular pairs (irrfull.py): shift 1.06e-6, converged, but no strict separation in integers after rounding.
+2. Full model with at least 30 irregular pairs (irrfull.py): shift 1.06e-6. The integer check of that branch (verify.py) charges every leftover
+   coefficient as if its variable could be 10 and fails by a factor of about 300. Its own sharper bound error_cost in verify_rank_two.py (notes
+   118 and 127) is enough. With the same stored multipliers replay.py gives, in exact integers divided by 1e28,
+     at least 41 irregular pairs: constant -3.331, leftover at most 0.995, sum -2.337 < 0;
+     at least 30 irregular pairs: constant -1.0277, leftover at most 0.9947, sum -0.0330 < 0.
+   So a (10,10,10) paradox in dimension 19 has at most 29 irregular pairs, relative to the model of that branch and to the bounds on its
+   variables in notes 118 and 127, which I read but did not prove again. Certificate: irregular.json.gz (the same for both thresholds),
+   checked by verify_irregular.py, which needs only the integers in it.
 3. Reduced model with the number of edges in a window, no information from graphs (window.py)
    [90,95]: 1.2e-7   [90,96.5]: 1.1e-8   [102,125]: 9.4e-7   [104,125]: 1.03e-5
-   So the reduced model leaves about 95 to 101 edges. Not checked with all pair types.
+   So the reduced model leaves about 95 to 101 edges. With all pair types: [103,125]: 1.68e-6 (residuals 9e-10 and 1e-7, one hour), so more
+   than 102 edges look impossible there too. No multipliers were stored, hence no certificate, and the range should end at 135, the largest
+   possible number. The run for [90,94] with all pair types was lost (out of memory).
 4. Genuine triangle-free graphs, edges: fewest irregular pairs found (price5.cpp; replaces the larger numbers of the first version)
    92: 2   93: 2   95: 8   96: 7   97: 13   98: 17   99: 18   101: 27   102: 29
    The reduced model with exactly this number of edges and at least this many irregular pairs is feasible:
    96/7: 1.9e-8   97/13: 1.7e-8   98/17: 9.9e-9   99/18: 8.2e-9
    So the edges and the number of irregular pairs alone exclude nothing.
+   If only stored graphs count that satisfy the conditions of the model on events with at most two neighbours on a side (note 97), the fewest
+   irregular pairs become 95: 12   96: 11   97: 15   98: 19; the other values stay. These four combinations were not run.
 5. Perfectly regular graphs (symsearch.cpp, only graphs with a symmetry of prime order; sizes 6..12, 6..15, 6..15)
    found for (7,7,8) with 55 edges, (8,8,8) with 64, (8,9,9) with 73 and (9,12,12) with 96 edges (H33, also h33reg.py).
    None found for 30, 31 or 32 events; the fewest irregular pairs found for (10,10,10) are 2.
@@ -39,21 +50,26 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
       type is not refuted in the reduced model, but the margin is thin. In units of 1e-6, with nXY events of type (X,Y), Sbc pairs with b and c
       common neighbours, Nm cross non-edges with m common neighbours, no weight on the redundant statistics of item 10, rare types left out:
         1.77 n23 + 4.80 n24 + 13.0 n25 + 4.72 n35 + 1.96 S00 + 1.58 S22 + 5.26 S23 <= 44.77 + 0.86 S12 + 4.56 N3 + 11.84 N4,
-      while the reduced model needs at least 46.83. For a perfectly regular graph with types (3,3), (3,4), (2,4) it says at most 9 events of
-      type (2,4), that is at most 93 edges.
+      while the reduced model needs at least 46.83. For a perfectly regular graph with types (3,3), (3,4), (2,4) it says
+      E <= 93.65 + 0.90 N3 + 1.93 N4 for the number E of edges.
       The same with all 2041 pair types: margin 1.13e-6 (shift 2.3e-7, dual residual 5e-7) with 3,189 graphs. Further graphs can only lower it.
       99 % of the weight sits on five genuine graphs (edges/irregular pairs: 97/21 0.44, 96/7 0.37, 96/19 0.09, 100/23 0.08, 98/21 0.02).
-      So a mixture of real graphs reproduces these statistics of the model up to the numerical error: an inequality of this type, if there is
-      one, is of no practical use for excluding dimension 19.
+      The margin is a dual value, about ten times the numerical error, and the pool of graphs is incomplete: later graphs exceed the fitted
+      bound by up to 2.16e-6, more than the margin. On the other side, the graph 96/7 violates a proved condition (all ten events of one
+      context have a side with two neighbours), so a fit restricted to admissible graphs was not done. Such an inequality is therefore neither
+      excluded nor supported; with this margin it is not a good target.
    c) all pair statistics (fine.py), graphs with at most 40 irregular pairs (item 2 excludes the others numerically)
       margin 20.9, 20.6, 19.0, 18.7 (times 1e-6) over four rounds with 593 to 2,993 graphs; graphs up to 48.8e-6 above the bound are still
-      found. Undecided.
-   d) as b), but with the number of edges fixed (a graph has one number of edges, a mixture need not); reduced model, at most 40 irregular pairs
-      96 edges: 4.41, 4.26, 4.21, 4.04, 4.02, 4.04 (times 1e-6) over six rounds; in the last round no graph above the bound was found
-      97 edges: 9.37, 9.23, 5.06, 4.98, 4.96, 4.74; in the last round eight graphs above the bound, up to 6.0e-6
-      96 edges, last fit (units 1e-6, rare types left out):
-        3.90 n25 + 9.31 n26 + 3.55 n35 + 2.33 S23 + 6.14 <= 2.14 N3 + 4.47 N4 + 0.70 S00 + 0.91 S12 + 0.13 S22 + 0.89 n23,
-      which the reduced model violates by at least 4.0, about one event of type (2,5).
+      found. Undecided. (logs/fine_b_r3.log)
+   d) as b), but with the number of edges fixed (a graph has one number of edges, a mixture need not); at most 40 irregular pairs
+      reduced model, margins over six rounds (times 1e-6):  96 edges 4.41 to 4.04   97 edges 9.37 to 4.74
+      all pair types:                                       96 edges 2.02, 1.95, 1.93   97 edges 2.32 (one round)
+      All these fitted inequalities are false. A stronger search (hb.cpp: one event is taken out and gets a random one of all its maximal
+      neighbourhoods) finds maximal triangle-free graphs with allowed pair types above the bound by 9.16e-6 (96 edges, 35 irregular pairs)
+      and 44.5e-6 (97 edges, 38 irregular pairs) for the reduced fits, and by 6.99e-6 and 21.2e-6 for the fits with all pair types. The
+      search used in the fits (price6.cpp) had missed them. All of them use rare statistics such as events of type (2,2), (3,6), (4,5);
+      without these the largest excess found is 0.72e-6 and 1.09e-6. A refit with these graphs (counter_96.txt, counter_97.txt, the latter also with
+      statistics that the reduced model lacks) is open.
 7. Which information about graphs is missing in the relaxed points A and B of item 1
    - second moments of the numbers of neighbours per degree type (second.py): satisfied, also in integer form;
    - three-event counts, a pair and the type of a common neighbour (triple.py): satisfied;
@@ -62,8 +78,9 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
 8. Lovasz number of the complement (3 = paradox) for 4,730 graphs collected in these tests (theta_pool.py): largest 2.9375, the graph of
    best30_support.json, then 2.9336 (93 edges, 5 irregular pairs) and 2.9309 (93 edges, 6). Medians: 2.91 for 92-98 edges, 2.83 for 99-102,
    2.79 for 103-110, 2.73 above. A local search from the most regular graphs (theta_climb.py, about 43,000 graphs scored) returns to 2.93747.
-   The conditions already proved for dimension 19 (elig.h: matchings, connected pairs, three-step paths, at most 13 orthogonal events, no six
-   events with disjoint neighbourhoods) remove only 12 of the 4,729 graphs of the first pool.
+   The five conditions in elig.h (matchings, connected pairs, three-step paths, at most 13 orthogonal events, no six events with disjoint
+   neighbourhoods) remove only 12 of the 4,729 graphs of the first pool. The conditions of the model on events with at most two neighbours on a
+   side remove 2,877, all conditions on single graphs together 3,184, among them best30_support.json.
 9. Fixed numbers of events per degree type (counts.py, irr.py)
    12 (3,3), 12 (3,4), 4 (2,5), 1 (2,4), 1 (4,4):  shift 6.6e-9; with at least 30 irregular pairs 1.0e-5
    10 (3,3), 11 (3,4), 3 (2,5), 6 (2,4):           shift 9.6e-7; with at least 15, 22, 30 irregular pairs 2.3e-6, 6.1e-6, 2.0e-5
@@ -73,7 +90,40 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    For contexts of any sizes 330 becomes 2(T-P), with T cross pairs and P same-context pairs. Seven such identities hold in the model as well,
    so E, N1, N2, S01, S11, (3,3) and (3,4) are redundant statistics.
 
+11. Finer model: partners split by degree, and the variant --joint of that branch
+   The Gram blocks of one event (whole.py, Whole.grouped, and twice.py) merge all partners with equal common-neighbour counts and forget their
+   degrees. Partners of one event lie in one context and are orthogonal, so every finer partition is valid too. Reduced model, no window
+   (refine.py builds the model, window.py solves it):
+     merged as in the branch                shift 1.3e-9      split by the full degree                      2.2e-8
+     --joint                                shift 2.0e-7      --joint, split by "at most two on a side"     5.8e-7
+     --joint, split by the full degree      shift 8.6e-7 with residuals 1e-9 and 7e-8
+   So the split alone excludes nothing (feasibility carries over to all pair types), while --joint looks infeasible, most clearly with the
+   finest split. Infeasibility of the reduced model does not carry over. full.py runs the model with all pair types, certify.py checks the
+   stored multipliers in integers.
+12. The inequality of note 22 with one fixed rule for all graphs (no dimension, no quantum variables)
+   For real 10 x 10 matrices M_X, one per context, and numbers k(v,i) = -k(i,v) on the edges, a paradox with weights p satisfies
+     sum_i p_i |column i of M_X(i)|^2 >= sum_X sum_{v not in X} p_v min { |M_X[S,S] r|^2 + sum_i k(v,i) r_i : sum_i r_i = 1 },
+   where S is the set of neighbours of v in X. (For the true r_vi = <v|i><i|psi>/<v|psi>, p_v r_vi and p_i r_iv have the same real part, so the
+   k-terms cancel.) With the known upper bounds of p_i (cap in d19.py) a negative maximum of left minus right over p excludes the graph. The bounds
+   and the list of allowed pair types are the same with and without the conditions for dimension 19.
+   Rule (rule3.cpp, rulepy.py, 125 numbers in rule.txt): M_X[j,i] = sum over common neighbours v of Y(v,j) Q(v,i), plus a diagonal term from the
+   side degrees of i, plus a term from the numbers of common neighbours of i and j; k(v,i) = P(v,i) - P(i,v). Y, Q, P are cubic polynomials
+   in the side degrees of the two events.
+   - With this one rule the value is negative for all 17,040 distinct stored graphs with allowed pair types and 1 to 7 neighbours on each side
+     (rule_graphs.txt.gz). The squares of all entries of M are scaled to sum to 30. The largest value in the fit is -0.069.
+   - The previous version of the rule had one exception, +0.031, found among graphs with a symmetry (exchange of two contexts, 109 edges). After
+     the refit with this graph, 183 runs among symmetric graphs (3.2 million steps) and 344 runs from stored graphs (2.5 million steps) reach at
+     most -0.0285 and -0.0238.
+   - Controls: H33 with its true weights gives +0.016 and its 51-event refinement +0.88; both must be nonnegative.
+   Nothing is proved. A proof for all graphs would exclude (10,10,10) in every dimension, that is n_min >= 31 and d_min = 20. The value is a sum of
+   terms that each depend on one event with its neighbours in one context, or on one pair of a context with its common neighbours. So a bound for
+   all graphs is a finite linear program over such local pieces that agree on common edges and pairs. First values for simpler rules, with a
+   heuristic search for the worst piece, hence not yet upper bounds: -0.008 for 96 to 102 edges, about 0 to +0.006 for all numbers from 84.
+
 Scripts: set DEGREE30 to the directory search/degree30 of that branch and H33_WORK to a work directory with subdirectories single and runs;
 build.py none writes the model file. graphs.txt and graphs2.txt list genuine graphs (three bit masks per event), graphs2.txt the ones that
 determine the last fit, the most regular ones and those with the largest Lovasz number; regular.txt lists the perfectly regular graphs.
-Compile price6.cpp, price4.cpp and symsearch.cpp with g++ -O3 -march=native -std=c++17 into the working directory.
+Compile price4.cpp, price5.cpp, price6.cpp, symsearch.cpp, hb.cpp and rule3.cpp with g++ -O3 -march=native -std=c++17 into the working
+directory. mksym.py rule3.cpp sym3.cpp writes the search among symmetric graphs; both programs read codes.txt, the allowed pair types.
+rulecheck.py is a second evaluation of the rule with the controls. full.py TAG THREADS full full full 1 runs the finest --joint model with all pair
+types (about 7 GB), certify.py TAG checks its multipliers in integers. The logs of the solver runs are in logs/.
