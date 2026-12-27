@@ -681,6 +681,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   of Corollary 3.48aw extend to all dimensions on the top eighteen positions,
   with explicit errors proportional to e. For corrected moments the errors
   become gains of at least **16e** for τ(S⁴) and **295e** for τ(S⁶).
+* **[Theorems 3.48bd–be](exclusions/137-missing-factor.md).** For every ordered
+  pair A,B of ten-event contexts some event in A shares a B-neighbour with
+  **at least six** other A events, even with arbitrary third context. More
+  generally when only A has size ten, the graph on A joining pairs with no
+  common B-neighbour cannot admit a fractional 4-factor. The proof combines
+  reflection and incidence inequalities on the same contact coefficients.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
