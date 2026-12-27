@@ -647,6 +647,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   (10,10,10) the events of probability at least .108 within a context share neighbours
   pairwise on both sides. The note also gives an exact trace norm test for completing
   two Gram matrices with prescribed real diagonal of their mixed product.
+* **[Theorem 3.48at](exclusions/130-maximum.md).** Every maximum-probability
+  event in (10,10,10) shares a neighbour with **all nine** other events of
+  its context. This holds on the actual nonzero support, in any dimension.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
