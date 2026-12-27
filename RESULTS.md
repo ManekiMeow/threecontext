@@ -677,6 +677,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   At Q=20 the projection bound is sharp before imposing the event constraints.
   Each marked 3+s is at most two, with a termwise bound from every pair of
   principal cosines. Both tests apply in arbitrary dimension.
+* **[Theorem 3.48bc](exclusions/136-four-all.md).** The three moment inequalities
+  of Corollary 3.48aw extend to all dimensions on the top eighteen positions,
+  with explicit errors proportional to e. For corrected moments the errors
+  become gains of at least **16e** for τ(S⁴) and **295e** for τ(S⁶).
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

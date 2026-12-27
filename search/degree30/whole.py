@@ -279,14 +279,15 @@ def problem(
     fan.apply(s, gram=classes)
     if involution:
         rank_two.apply(s)
-    if spectra and dimension19:
-        import four_values
-
-        four_values.apply(s)
     if spectra:
         import fifth_pair
+        import four_values
         import joint_fourth
 
+        if dimension19:
+            four_values.apply(s)
+        else:
+            four_values.marked(s)
         fifth_pair.apply(s, dim=dimension19)
         joint_fourth.apply(s, dim=dimension19)
     return s
