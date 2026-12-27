@@ -1,31 +1,68 @@
 Tests of the averaged model search/degree30 of branch research/ghz-pair-reflection (commit 7f81bfb), sizes (10,10,10), dimension 19.
 Numerical guidance only: nothing here is a proof. "shift" is the common relaxation of all inequalities; about 1e-7 or less means no
-exclusion. Shifts are comparable only within the same type of run.
+exclusion. "margin" is the optimal value of the dual problem (5 times the shift when no slack is paid): an inequality that every graph
+satisfies up to less than the margin excludes the model. Both are comparable only within the same type of run.
+"Reduced model" means only the 441 pair types with visible weight in the two relaxed points of item 1. It is a restriction, so
+infeasibility there does not carry over to the full model with 2041 pair types, while feasibility does.
+All statements about graphs are "found by search". The searches are not exhaustive; the annealer without symmetry does not even find H33
+at sizes (9,12,12).
 
 A pair of events of one context is called regular if the two events have at most one common neighbour in each other context and at least
-one in total; otherwise irregular. There are 135 such pairs.
+one in total; otherwise irregular. There are 135 such pairs. A graph is perfectly regular if all of them are regular.
 
 1. Full model with the two proposed windows for the largest negative eigenvalue
    window [0,1]:    shift 4.5e-8, no strict separation in integers
    window [1,3/2]:  shift 3.0e-8, no strict separation in integers
    Both relaxed points have about 98.7 edges, 5.6 low events and 9 irregular pairs; 86 pairs have exactly one common neighbour on each side.
-2. H33: 96 edges and all same-context pairs regular (h33reg.py).
-3. Genuine triangle-free graphs found by local search (regular2.py, pareto.py; not exhaustive), edges: fewest irregular pairs
-   95: 10   96: 16   97: 17   98: 17   99: 27   100: 25   102: 34   104: 67
-4. Full model with at least 30 irregular pairs (irrfull.py): shift 1.06e-6, converged, but no strict separation in integers after rounding.
-5. Model whose statistics are a mixture of genuine graphs (chull2.py, 420-450 graphs), only the pair types with visible weight kept
-   common-neighbour counts only:                          shift 1.5e-8   (509 pair types)
-   the same with the numbers of events per degree type:   shift 1.7e-6   (509 pair types), 1.1e-6 (1004 pair types)
-   the same with joint degree types of pairs:             shift 3.1e-6   (509 pair types)
-   all pair types (cg2.py, 36 graphs):                    shift 2.9e-5
-   The first line is conclusive for these statistics: they cannot exclude dimension 19 in this model. The others are upper bounds, since
-   further graphs or pair types can only lower them.
-6. Fixed numbers of events per degree type (counts.py, irr.py)
+2. Full model with at least 30 irregular pairs (irrfull.py): shift 1.06e-6, converged, but no strict separation in integers after rounding.
+3. Reduced model with the number of edges in a window, no information from graphs (window.py)
+   [90,95]: 1.2e-7   [90,96.5]: 1.1e-8   [102,125]: 9.4e-7   [104,125]: 1.03e-5
+   So the reduced model leaves about 95 to 101 edges. Not checked with all pair types.
+4. Genuine triangle-free graphs, edges: fewest irregular pairs found (price5.cpp; replaces the larger numbers of the first version)
+   92: 2   93: 2   95: 8   96: 7   97: 13   98: 17   99: 18   101: 27   102: 29
+   The reduced model with exactly this number of edges and at least this many irregular pairs is feasible:
+   96/7: 1.9e-8   97/13: 1.7e-8   98/17: 9.9e-9   99/18: 8.2e-9
+   So the edges and the number of irregular pairs alone exclude nothing.
+5. Perfectly regular graphs (symsearch.cpp, only graphs with a symmetry of prime order; sizes 6..12, 6..15, 6..15)
+   found for (7,7,8) with 55 edges, (8,8,8) with 64, (8,9,9) with 73 and (9,12,12) with 96 edges (H33, also h33reg.py).
+   None found for 30, 31 or 32 events; the fewest irregular pairs found for (10,10,10) are 2.
+6. Mixtures of genuine graphs in place of the free statistics
+   a) common-neighbour counts only: shift 1.5e-8 in the reduced model, so these counts cannot exclude dimension 19.
+   b) common-neighbour counts and number of events per degree type (hull2.py, hull3.py)
+      The first two fitted inequalities are both false:
+      - the first one (chull2.py) was violated by graphs of a faster search;
+      - the second one, fitted with all 2041 pair types to 2,000 graphs (margin 3.17e-6), is violated by graphs with a symmetry
+        (up to 12.3e-6) and by the best known thirty-event graph search/best30_support.json (7.9e-6).
+      Refit in the reduced model with these graphs included, edges restricted to 90-102, weights capped at 6e-5: over six rounds the margin
+      falls as better graphs are found, 6.4, 5.1, 5.0, 3.4, 2.07, 2.06 (times 1e-6). After the last round the largest violation found is
+      1.6e-6, below the margin, and none of 474 further stored graphs in this range violates the inequality at all. So an inequality of this
+      type is not refuted in the reduced model, but the margin is thin. In units of 1e-6, with nXY events of type (X,Y), Sbc pairs with b and c
+      common neighbours, Nm cross non-edges with m common neighbours, no weight on the redundant statistics of item 10, rare types left out:
+        1.77 n23 + 4.80 n24 + 13.0 n25 + 4.72 n35 + 1.96 S00 + 1.58 S22 + 5.26 S23 <= 44.77 + 0.86 S12 + 4.56 N3 + 11.84 N4,
+      while the reduced model needs at least 46.83. For a perfectly regular graph with types (3,3), (3,4), (2,4) it says at most 9 events of
+      type (2,4), that is at most 93 edges.
+   c) all pair statistics (first version of fine.py)
+      After two rounds with symmetric graphs included (71 graphs, 903 pair types): margin 4.5e-5, largest violation 1.3e-4. Undecided.
+7. Which information about graphs is missing in the relaxed points A and B of item 1
+   - second moments of the numbers of neighbours per degree type (second.py): satisfied, also in integer form;
+   - three-event counts, a pair and the type of a common neighbour (triple.py): satisfied;
+   - statistics of a single pair of contexts (bip.cpp, biphull.py): point A differs from mixtures of 10 x 10 bipartite graphs by 1-2 %
+     per count. So the contradiction needs all three contexts.
+8. Lovasz number of the complement (3 = paradox) for 4,730 graphs collected in these tests (theta_pool.py): largest 2.9375, the graph of
+   best30_support.json, then 2.9336 (93 edges, 5 irregular pairs) and 2.9309 (93 edges, 6). Medians: 2.91 for 92-98 edges, 2.83 for 99-102,
+   2.79 for 103-110, 2.73 above. A local search from the most regular graphs (theta_climb.py, about 43,000 graphs scored) returns to 2.93747.
+   The conditions already proved for dimension 19 (elig.h: matchings, connected pairs, three-step paths, at most 13 orthogonal events, no six
+   events with disjoint neighbourhoods) remove only 12 of the 4,729 graphs of the first pool.
+9. Fixed numbers of events per degree type (counts.py, irr.py)
    12 (3,3), 12 (3,4), 4 (2,5), 1 (2,4), 1 (4,4):  shift 6.6e-9; with at least 30 irregular pairs 1.0e-5
    10 (3,3), 11 (3,4), 3 (2,5), 6 (2,4):           shift 9.6e-7; with at least 15, 22, 30 irregular pairs 2.3e-6, 6.1e-6, 2.0e-5
-7. Identity for every triangle-free graph on 10+10+10 events with E edges (identity.py; follows by double counting)
+10. Identity for every triangle-free graph on 10+10+10 events with E edges (identity.py; follows by double counting)
    sum over events (d1-d2)^2 = 4E - 330 + sum over cross non-edges (m-1)(m-2) - 2 sum over same-context pairs (b-1)(c-1),
    with d1, d2 the degrees into the other contexts, m the common neighbours in the third context, b, c those on the two sides.
+   For contexts of any sizes 330 becomes 2(T-P), with T cross pairs and P same-context pairs. Seven such identities hold in the model as well,
+   so E, N1, N2, S01, S11, (3,3) and (3,4) are redundant statistics.
 
 Scripts: set DEGREE30 to the directory search/degree30 of that branch and H33_WORK to a work directory with subdirectories single and runs;
-build.py none writes the model file, graphs.txt lists the genuine graphs (three bit masks per event).
+build.py none writes the model file. graphs.txt and graphs2.txt list genuine graphs (three bit masks per event), graphs2.txt the ones that
+determine the last fit, the most regular ones and those with the largest Lovasz number; regular.txt lists the perfectly regular graphs.
+Compile price6.cpp, price4.cpp and symsearch.cpp with g++ -O3 -march=native -std=c++17 into the working directory.
