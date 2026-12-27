@@ -687,6 +687,13 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   generally when only A has size ten, the graph on A joining pairs with no
   common B-neighbour cannot admit a fractional 4-factor. The proof combines
   reflection and incidence inequalities on the same contact coefficients.
+* **[Theorems 3.48bf–bg](exclusions/138-transfer-stars.md).** Opposite two
+  ten-event contexts every pair of events in the third has total deficit
+  greater than .0018. In (10,10,10) if ‖A(BC−CB)A‖²_F ≤ 3/40 then all
+  vanishing ordered transfers between distinct A events have a **common endpoint**.
+  In particular all strict neighbourhood inclusions on the two sides in A
+  involve a single event. At total commutator cost R≤.00000729 all six
+  neighbourhood families are antichains.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

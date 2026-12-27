@@ -143,6 +143,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [135-joint-fourth](135-joint-fourth.md) | Joint fourth moment and angle cost with an explicit penalty for the excess dimension | Theorem 3.48bb | RESULTS.md §3.8 |
 | [136-four-all](136-four-all.md) | Four-value bounds with explicit loss after marking the extra dimensions | Theorem 3.48bc | RESULTS.md §3.8 |
 | [137-missing-factor](137-missing-factor.md) | A fractional factor obstruction and six partners on each ordered side | Theorems 3.48bd–be | RESULTS.md §3.8 |
+| [138-transfer-stars](138-transfer-stars.md) | Pair deficits and the commutator cost of disjoint or overlapping missing transfers | Theorems 3.48bf–bg | RESULTS.md §3.8 |
 
 ## Old section numbers
 
