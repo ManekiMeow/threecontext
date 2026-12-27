@@ -63,14 +63,14 @@ class Model:
         if hi<300: s.pos.append({**{i:-c/hi for i,c in E.items()},0:1.})
     def independent(s):
         kp=select_equations([{(-1 if i==0 else i):c for i,c in r.items()} for r in s.eq]); s.eq=[s.eq[i] for i in kp]
-def tables(path,P,f,bound,present,big,qw=0.,lo=0,hi=300):
+def tables(path,P,f,bound,present,big,qw=0.,lo=0,hi=300,imax=135):
     """input of price6: functional f, value -big for statistics that the model does not contain, quadratic penalty outside the edge window"""
     val=lambda n:f.get(n,0) if n in present else -big
     with open(path,'w') as o:
         for a in range(11):
             for b in range(a,11): o.write(f"T {a} {b} {val(('t',a,b)):.15g}\nS {a} {b} {val(('s',a,b)):.15g}\n")
         for m in range(11): o.write(f"N {m} {val(('n',m)):.15g}\n")
-        o.write(f"E {f.get(EDGE,0):.15g}\nB {bound:.15g}\nL 1\nQ {qw:.6g} {lo} {hi}\n")
+        o.write(f"E {f.get(EDGE,0):.15g}\nB {bound:.15g}\nL 1\nQ {qw:.6g} {lo} {hi}\nI {imax} {big:.6g}\n")
         for k,v in P.items():
             if v[0]:
                 n=k[2]

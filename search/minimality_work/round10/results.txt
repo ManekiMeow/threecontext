@@ -45,8 +45,15 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
       99 % of the weight sits on five genuine graphs (edges/irregular pairs: 97/21 0.44, 96/7 0.37, 96/19 0.09, 100/23 0.08, 98/21 0.02).
       So a mixture of real graphs reproduces these statistics of the model up to the numerical error: an inequality of this type, if there is
       one, is of no practical use for excluding dimension 19.
-   c) all pair statistics (first version of fine.py)
-      After two rounds with symmetric graphs included (71 graphs, 903 pair types): margin 4.5e-5, largest violation 1.3e-4. Undecided.
+   c) all pair statistics (fine.py), graphs with at most 40 irregular pairs (item 2 excludes the others numerically)
+      margin 20.9, 20.6, 19.0, 18.7 (times 1e-6) over four rounds with 593 to 2,993 graphs; graphs up to 48.8e-6 above the bound are still
+      found. Undecided.
+   d) as b), but with the number of edges fixed (a graph has one number of edges, a mixture need not); reduced model, at most 40 irregular pairs
+      96 edges: 4.41, 4.26, 4.21, 4.04, 4.02, 4.04 (times 1e-6) over six rounds; in the last round no graph above the bound was found
+      97 edges: 9.37, 9.23, 5.06, 4.98, 4.96, 4.74; in the last round eight graphs above the bound, up to 6.0e-6
+      96 edges, last fit (units 1e-6, rare types left out):
+        3.90 n25 + 9.31 n26 + 3.55 n35 + 2.33 S23 + 6.14 <= 2.14 N3 + 4.47 N4 + 0.70 S00 + 0.91 S12 + 0.13 S22 + 0.89 n23,
+      which the reduced model violates by at least 4.0, about one event of type (2,5).
 7. Which information about graphs is missing in the relaxed points A and B of item 1
    - second moments of the numbers of neighbours per degree type (second.py): satisfied, also in integer form;
    - three-event counts, a pair and the type of a common neighbour (triple.py): satisfied;
