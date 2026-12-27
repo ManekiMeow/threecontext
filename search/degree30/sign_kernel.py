@@ -3,6 +3,8 @@
 from collections import defaultdict
 from functools import lru_cache
 from math import comb
+from fractions import Fraction as F
+import extremes
 from model import Form, total
 
 
@@ -19,27 +21,39 @@ def power(j):
     return tuple((w, c) for w, c in out.items() if c)
 
 
-def apply(s, entry, *, dim=False):
+def apply(s, entry, *, dim=False, window=None, q_window=None):
     from curvature import tables
 
-    return build(s, entry, tables(s)[3], dim=dim)
+    return build(s, entry, tables(s)[3], dim=dim, window=window, q_window=q_window)
 
 
-def build(s, entry, t, *, dim=False):
+def build(s, entry, t, *, dim=False, window=None, q_window=None):
     # x is |s| on each sign of the largest 18 eigenvalues, 3+s on
     # the nine marked positions. The latter are omitted in dim 19.
     parts = range(2 if dim else 3)
     tops = (11, 15, 20)  # 10 * upper bound on x. Marked support by note 135.
+
+    cap = F(11, 10)
+    if q_window is not None:
+        if not dim or window is not None:
+            raise ValueError("Use a Q window only in dimension 19 and without a negative window")
+        window, cap = extremes.overlap(s, q_window)
+    if window is not None:
+        c, b = extremes.bounds(window)
+        limits = min(c, cap), b
+        tops = tuple(10 * x for x in limits) + (20,)
 
     def var(*key):
         return s.var("four", "frame", *key)
 
     def test(seq, top):
         n = len(seq) - 1
+        bound = F(top, 10)
+        hi, unit = (top, 10) if type(top) is int else (bound.numerator, bound.denominator)
         if n % 2:
-            L = [seq[1:], [top * x - 10 * y for x, y in zip(seq, seq[1:])]]
+            L = [seq[1:], [hi * x - unit * y for x, y in zip(seq, seq[1:])]]
         else:
-            L = [seq, [top * x - 10 * y for x, y in zip(seq[1:], seq[2:])]]
+            L = [seq, [hi * x - unit * y for x, y in zip(seq[1:], seq[2:])]]
         for m in L:
             ids = range((len(m) + 1) // 2)
             s.blocks.append([[m[i + j] for i in ids] for j in ids])
@@ -78,7 +92,8 @@ def build(s, entry, t, *, dim=False):
             b = 128 * var("gap", a, j)
             s.eq.append(row - (factor * k * m * (j + 1)) * b)
             seq.append(b)
-        test(seq, tops[a])
+        # The e term is integrated to 11/10 even in a narrower window.
+        test(seq, (11, 15)[a])
 
     # Degree-conditioned spectral weights of the reduced event.
     @lru_cache(None)
@@ -164,7 +179,11 @@ def build(s, entry, t, *, dim=False):
                     def lift(i, j):
                         x = K(a, b, i + u, j + v)
                         if high:
-                            return tops[a if u else b] * K(a, b, i, j) - 10 * x
+                            top = tops[a if u else b]
+                            if type(top) is int:
+                                return top * K(a, b, i, j) - 10 * x
+                            end = top / 10
+                            return end.numerator * K(a, b, i, j) - end.denominator * x
                         return x
 
                     s.blocks.append([[lift(i + k, j + l) for i, j in keys] for k, l in keys])
@@ -178,6 +197,12 @@ def build(s, entry, t, *, dim=False):
         return 2 * B(i, j) - B(i + 1, j) - B(i, j + 1)
 
     s.blocks.append([[gap(i + k, j + l) for i, j in keys] for k, l in keys])
+
+
+    extremes.opposite(s, K)
+    if window is not None:
+        extremes.separate_maximum(s, window, U[1])
+        extremes.localize(s, limits, W, ds, dim=dim)
 
 
 def tangents(s):

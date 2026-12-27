@@ -10,7 +10,7 @@ from audit_h33 import psd_rank
 from model import System
 
 
-def audit(extra, dim):
+def audit(extra, dim, window=None, q_window=None):
     # Eight common trines plus three residual lines. For the planar
     # tail, the first two are orthogonal and the last is (3/5,4/5).
     # In 3D, the first is perpendicular to both others, of overlap 3/5.
@@ -85,10 +85,16 @@ def audit(extra, dim):
         return (u + F(1, 10) * int(d == (25, 25))) * s.one
 
     t = {d: int(d == (25, 25)) * s.one for d in ds}
-    build(s, entry, t, dim=dim)
+    build(s, entry, t, dim=dim, window=window, q_window=q_window)
     vals = {0: F(1)}
     for key, i in s.ids.items():
         if not i:
+            continue
+        if key == ("four", "sum", "Q"):
+            vals[i] = F(20, 32)
+            continue
+        if key[:2] == ("four", "largest_negative"):
+            vals[i] = F(1, 2**key[2])
             continue
         assert key[:2] == ("four", "frame")
         k = key[2:]
@@ -119,3 +125,9 @@ if __name__ == "__main__":
     audit(False, True)
     audit(False, False)
     audit(True, False)
+    for window in [(1, 1), (F(9, 10), F(11, 10)), (1, F(3, 2))]:
+        audit(False, True, window)
+        audit(False, False, window)
+        audit(True, False, window)
+    for q_window in [(20, 20), (20, F(81, 4)), (F(199, 10), 20)]:
+        audit(False, True, q_window=q_window)

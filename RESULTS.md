@@ -706,6 +706,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   the reduced projections split into real blocks of dimension two or four and
   Q≤20+5/2−3·2^(−1/3). This does not imply real event vectors. In arbitrary
   dimension R=0 forces Q≤23−2√2, and Q>20 requires a repeated eigenvalue.
+* **[Theorem 3.48bm](exclusions/141-sign-range.md).** For the largest unmarked
+  negative magnitude u and positive value v of S, one has
+  3v+u+7(u−v)²/12 < 4 and a sharper cubic test near u=v. A single
+  interval for u (or for Q in dimension 19) now constrains every degree
+  and every projection word through length two. At Q=20 in dimension 19,
+  each sign occurs at least twice, so rank E≥4.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

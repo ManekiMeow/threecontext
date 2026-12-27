@@ -210,8 +210,21 @@ def problem(
     spectra=False,
     joint=False,
     involution=False,
+    negative_window=None,
+    q_window=None,
 ):
     """One model covering every ordered degree, including both low degrees."""
+    if q_window is not None:
+        if not dimension19 or negative_window is not None or involution:
+            raise ValueError("A Q window requires dimension 19 and no other spectral restriction")
+        spectra = True
+    if negative_window is not None:
+        if involution:
+            raise ValueError("Use the fixed model for the involution certificate")
+        import extremes
+
+        extremes.bounds(negative_window)
+        spectra = True
     spectra = spectra or joint
     if involution:
         import rank_two
@@ -251,7 +264,9 @@ def problem(
                 import angle_measures
                 import sign_kernel
 
-                sign_kernel.apply(s, entry, dim=dimension19)
+                sign_kernel.apply(
+                    s, entry, dim=dimension19, window=negative_window, q_window=q_window
+                )
                 angle_measures.apply(s, entry, dim=dimension19)
                 angle_line.apply(s, dim=dimension19)
                 if dimension19:

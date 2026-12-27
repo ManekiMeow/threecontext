@@ -8,6 +8,7 @@ does not determine feasibility in either direction.
 import argparse
 import gzip
 import json
+from fractions import Fraction
 from pathlib import Path
 
 from model import System, total
@@ -133,6 +134,14 @@ def main():
     parser.add_argument(
         "--normalize", action="store_true", help="rescale large Gram blocks for the numerical solve"
     )
+    parser.add_argument(
+        "--negative-window", type=Fraction, nargs=2, metavar=("LEFT", "RIGHT"),
+        help="imply --spectra and restrict the largest unmarked negative magnitude of S",
+    )
+    parser.add_argument(
+        "--q-window", type=Fraction, nargs=2, metavar=("LEFT", "RIGHT"),
+        help="imply --spectra and restrict Q in dimension 19",
+    )
     layers = parser.add_mutually_exclusive_group()
     layers.add_argument(
         "--no-angles", action="store_true", help="omit the unweighted angle and frame tests"
@@ -152,6 +161,18 @@ def main():
     parser.add_argument("--regularization", type=float, default=1e-8)
     parser.add_argument("--iterations", type=int, default=120)
     args = parser.parse_args()
+    if args.q_window is not None:
+        a, b = args.q_window
+        if not args.dimension19 or args.negative_window is not None:
+            parser.error("--q-window requires --dimension19 and excludes --negative-window")
+        if not Fraction(199, 10) <= a <= b <= Fraction(81, 4):
+            parser.error("Expected 19.9 <= LEFT <= RIGHT <= 20.25")
+        args.spectra = True
+    if args.negative_window is not None:
+        a, b = args.negative_window
+        if not 0 <= a <= b <= Fraction(3, 2):
+            parser.error("Expected 0 <= LEFT <= RIGHT <= 3/2")
+        args.spectra = True
     if args.penalty <= 0 or args.regularization <= 0 or args.iterations < 1:
         parser.error("Expected positive solver parameters")
     if (args.walks or args.products or args.spectra or args.joint) and args.no_angles:
@@ -168,6 +189,8 @@ def main():
         spectra=args.spectra,
         joint=args.joint,
         involution=args.involution,
+        negative_window=args.negative_window,
+        q_window=args.q_window,
     )
     print(
         "Variables, PSD blocks, equations, scalar inequalities",
