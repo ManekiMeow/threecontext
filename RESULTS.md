@@ -621,6 +621,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   1+17h+48x to the sum of seventh powers of magnitudes. The note includes fourth
   and sixth powers and the extension to all dimensions. The five linear tests
   are active in `--spectra` and `--joint`.
+* **[Theorems 3.48an–ao (partners on the two sides)](exclusions/125-partners.md).**
+  In any two ten-event contexts, the d neighbours of a row see at least d+2 events
+  back for d=4,…,7. In (10,10,10) every maximum-probability event lies on a
+  four-cycle through all three contexts. A (4,4) maximum shares neighbours on
+  both sides with at least three different events of its own context.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
