@@ -212,3 +212,27 @@ two closed intervals `--negative-window 0 1` and
 `--negative-window 1 3/2` separately to retain the common choice.
 Other iterates could pass, so the disjunction does not close either
 interval.
+
+## A quantitative two-sign consequence in dimension 19
+
+**Corollary 3.48br.** Let b≤B be the smaller and larger of the
+second magnitudes on the two signs, padding either side by zeros.
+Write L for the common sum of magnitudes on each sign, x=Q−20 and
+η=10⁻⁶. In dimension 19,
+
+    16 b ≥ B(1−B/L) − 4|x|/L² > η(1−η/L) − 4|x|/L².
+
+In particular throughout |Q−20|≤10⁻⁷ **each sign** has two magnitudes
+above 1/30000000. At Q=20 the second magnitudes differ by a factor
+of at most 32.
+
+Indeed L²≥tr S²/2=1+2x since the squares on each sign sum to
+at most L². By the quantitative rank bound of
+[note 133](133-stability.md), B>η. On the side with second value B
+the largest is at most L−B. Hence (L−B,B) majorizes this side,
+and the cubic sum is at most (L−B)³+B³. On the other side the tail
+after the first value has at most sixteen terms, so its cubic sum
+including the first value is at least (L−16b)₊³≥L³−48L²b.
+The two cubic sums differ by 12|x|. Subtract and use monotonicity of
+B(1−B/L) up to L/2. For the stated interval use L>.999 and
+4|x|/L²<.401η. For x=0 use 1−B/L≥1/2. ∎

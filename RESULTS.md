@@ -721,6 +721,9 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   if W−16R/3≥−2/7, or if even one reduced cyclic product has real spectrum.
   The diagonal transfer equations alone admit an exact real example with
   two disjoint missing transfers in every context and a support triangle.
+* **[Corollary 3.48br](exclusions/141-sign-range.md#a-quantitative-two-sign-consequence-in-dimension-19).**
+  In dimension 19, |Q−20|≤10⁻⁷ forces two magnitudes above 1/30000000 on
+  **each sign** of S. At Q=20 the second magnitudes differ by a factor of at most 32.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
