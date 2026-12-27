@@ -41,6 +41,10 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
         1.77 n23 + 4.80 n24 + 13.0 n25 + 4.72 n35 + 1.96 S00 + 1.58 S22 + 5.26 S23 <= 44.77 + 0.86 S12 + 4.56 N3 + 11.84 N4,
       while the reduced model needs at least 46.83. For a perfectly regular graph with types (3,3), (3,4), (2,4) it says at most 9 events of
       type (2,4), that is at most 93 edges.
+      The same with all 2041 pair types: margin 1.13e-6 (shift 2.3e-7, dual residual 5e-7) with 3,189 graphs. Further graphs can only lower it.
+      99 % of the weight sits on five genuine graphs (edges/irregular pairs: 97/21 0.44, 96/7 0.37, 96/19 0.09, 100/23 0.08, 98/21 0.02).
+      So a mixture of real graphs reproduces these statistics of the model up to the numerical error: an inequality of this type, if there is
+      one, is of no practical use for excluding dimension 19.
    c) all pair statistics (first version of fine.py)
       After two rounds with symmetric graphs included (71 graphs, 903 pair types): margin 4.5e-5, largest violation 1.3e-4. Undecided.
 7. Which information about graphs is missing in the relaxed points A and B of item 1
