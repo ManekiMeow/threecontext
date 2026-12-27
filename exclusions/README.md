@@ -128,6 +128,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [120-signed-angles](120-signed-angles.md) | Each spectral sign controls the principal angles and common trines | Theorems 3.48ad–ae | RESULTS.md §3.8 |
 | [121-large-angle](121-large-angle.md) | A large pair cosine, and the alternative between rank two and small frame eigenvalues | Theorem 3.48af, Corollary 3.48ag, Proposition 3.48ah | RESULTS.md §3.8 |
 | [122-incidence](122-incidence.md) | Neighbour sums and signed frame columns on each degree pair | Moment tests | RESULTS.md §3.8 |
+| [123-cosine-gap](123-cosine-gap.md) | Both principal cosine gaps and a signed transfer threshold | 3.48ai–al | RESULTS.md §3.8 |
 
 ## Old section numbers
 

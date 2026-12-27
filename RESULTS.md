@@ -609,6 +609,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   the two sums of neighbouring event vectors and their projections together with the spectral measures.
   It charges [signed frame entries](exclusions/122-signed-entries.md) to the deficits at both ends of each edge.
   The incidence and sign identities pass the exact H33 and refined H33 controls.
+* **[Theorem 3.48ai through Theorem 3.48al](exclusions/123-cosine-gap.md).**
+  In any dimension every reduced principal cosine lies in **(1/100000,1249/1250)**.
+  In dimension 19 the nine nonzero singular values of the transfer Ξ in Proposition 3.100
+  all exceed 1/30. In every dimension the entries with real part above 1/35 on edges
+  or below −1/35 on nonedges, in state-positive phases, still contain a perfect matching
+  after deletion of any one row and one column.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
