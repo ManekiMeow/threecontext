@@ -184,3 +184,58 @@ wherever T>0. Its correction for extra dimensions has strictly positive
 slack if Δ>0. In dimension 19 equality would require each sign list to
 have at most one nonzero entry by the comparison of third and fourth
 powers in that proof. This would give rank at most two.
+
+## Short independent check of the global trace inequalities
+
+In the rank-two proof the global spectral cuts of coupled.py,
+pencil.spectral, slope_cuts.py and walks.py need only one interval
+0 ≤ D ≤ 68749/50000 and three equalities
+Q=20, 16(D+2C)=310 and X=9/4.
+The [script](../search/degree30/check_rank_two_interval.py) builds all 19 scalar and nine nonzero
+matrix tests using the original code with empty local tables.
+Each entry is affine in D. Both endpoints pass exact rational checks,
+so convexity gives the whole interval. The two d19.py overlap bounds
+are immediate at Q=20 and the rootword spectral bounds follow from the
+reduced frame eigenvalues 1, 3/2, 2.
+
+Here is a short check of the D interval that bypasses the general
+angle bound and its quantitative version. Let S=2E have unit
+eigenvectors u,v of eigenvalues 1,−1 and vanish off these two.
+For each reduced context projection P let
+a_P=‖Pu‖², b_P=‖Pv‖². Then a_P+b_P=1 by the trace of P S².
+Also ∑ b_P=1. The identities of note 102 give
+
+    O = 11/16 − D/2 = ∑ ‖(I−P) E P‖²_F
+      = (1/2)∑ (a_P b_P + |⟨u,Pv⟩|²).
+
+Let A minimize a among the contexts. Then a_A≤∑ a_P b_P≤2O
+and b_B≤1−b_A=a_A for any other B. Consequently
+
+    L_AB = ‖P_A E P_B‖²_F ≤ (√a_A+√b_B)²/4 ≤ 2O.
+
+Theorem 3.48o already gives L_AB>1/1000, hence D<11/8−1/1000.
+For the weaker bound actually used in the code, here is a direct
+argument requiring only the probability floor p>1/132.
+
+Suppose O≤1/100000. Let m_y be the mass of A-neighbours of y in B,
+and r_y=3|1−3m_y|. The sum of S entries at these neighbours with
+weights √p is √p_y(1−3m_y), and that at the complement is its
+negative. Thus ∑ p_y r_y²≤9L_AB by Cauchy and 4m_y(1−m_y)≤1.
+As 1/p≤9+132δ for δ=1−9p, we have ∑_B 1/p_y≤222. It follows
+that ∑_B r_y ≤ √(222·18/100000) < 1/5. Every degree into A is 3
+or 4. Write H for the set of degree-four events in B. Then
+
+    ∑_B r_y=∑_{i∈A} δ_i |N_B(i) △ H|.
+
+Hence some i₀ sees exactly H. This is unique since two identical
+B-neighbourhoods force |(S²)_{ij}|=9√(p_i p_j) by the compression
+A S² A=A+4A(BC+CB)A−9Ψ (now using full context projections), contrary
+to |(S²)_{ij}|≤√(δ_iδ_j) and δ_i+δ_j<1. So the remaining nine
+A events have total deficit below 1/5. Each event in B sees exactly
+three of those nine, covering at most 30 of their 36 unordered pairs.
+
+Take a missing pair i,j among the nine. Since ⟨g_i,Bg_j⟩=0,
+expansion gives (S²)_{ij}−3√(p_i p_j)=2(BS+SB)_{ij}.
+This has magnitude at most 8√L_AB < 1/25. But
+3√(p_i p_j)>√(4/5)/3 and |(S²)_{ij}|≤√(δ_iδ_j)<1/10,
+a contradiction. This proves D<11/8−1/50000 as required.

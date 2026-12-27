@@ -274,3 +274,13 @@ The last two commands include the [walk tests](109-walks.md) and
 the general part of [the curvature calculation](111-upper-endpoint.md).
 They impose no endpoint or degree-pattern specialization. They only
 build a relaxation. No conclusion on existence follows from this step.
+
+An additional check exercises the assembled tables, including the
+intermediate maps from profiles to the Gram blocks and identities.
+
+    python -S search/degree30/audit_products.py
+
+On two formal complex examples, one with side degrees one and two,
+this checks 296 equalities, 2,032 word values, 317 blocks and 458
+scalar rows against direct arithmetic. The forms are indefinite.
+For positivity checks use the two physical controls above.
