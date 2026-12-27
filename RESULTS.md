@@ -667,6 +667,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   **10⁻⁶ < |s| < .999** in every dimension, with upper bound 1/√2 inclusive
   in span 19. The two possible exceptions in Theorem 3.48ay require Q<19.998001.
   The proof bounds the loss of the same integer certificate on a perturbed spectrum.
+* **[Theorem 3.48ba](exclusions/134-fifth-pair.md).** In every dimension for
+  **each pair**, write h=1/4−∑(κ−1/2)² and e=∑(3+s) over the marked eigenvalues
+  of S=2E. Then τ(E⁵)−τ(E⁴)/2 + 5(Q−20)/4 + 5h/12 + 8/125 ≥ 9e/4.
+  A one-variable polynomial certificate verifies the comparison after elimination
+  of the cubic moment. The averaged test enters the full spectral relaxations.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

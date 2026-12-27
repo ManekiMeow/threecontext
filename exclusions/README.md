@@ -139,6 +139,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [131-four-values](131-four-values.md) | Concentrating the frame spectrum into four values bounds every even moment | Theorem 3.48au and Corollaries 3.48av–aw | RESULTS.md §3.8 |
 | [132-small-spectrum](132-small-spectrum.md) | The small eigenvalue and the two exceptional span dimensions | Theorems 3.48ax–ay | RESULTS.md §3.8 |
 | [133-stability](133-stability.md) | A robust separation from both zero and one via the same integer dual | Theorem 3.48az | RESULTS.md §3.8 |
+| [134-fifth-pair](134-fifth-pair.md) | A fifth moment inequality retaining both the fourth moment and each pair spectrum | Theorem 3.48ba | RESULTS.md §3.8 |
 
 ## Old section numbers
 

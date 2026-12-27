@@ -283,4 +283,8 @@ def problem(
         import four_values
 
         four_values.apply(s)
+    if spectra:
+        import fifth_pair
+
+        fifth_pair.apply(s, dim=dimension19)
     return s
