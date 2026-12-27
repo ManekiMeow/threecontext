@@ -694,6 +694,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   In particular all strict neighbourhood inclusions on the two sides in A
   involve a single event. At total commutator cost R≤.00000729 all six
   neighbourhood families are antichains.
+* **[Theorem 3.48bh and Proposition 3.48bi](exclusions/139-robust-commutator.md).**
+  In any dimension Q−20 ≤ 3(1−W)/8 + 18000 R, with W the average squared Frobenius
+  norm of the three compressions of S² and R the total squared commutator cost.
+  Four diagnostic points lie strictly inside the convex hull of (Q,W,R,D) of ordinary
+  projection triples with the required cyclic trace. Linear tests on those four
+  coordinates alone using only this projection geometry cannot separate them.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
