@@ -1,0 +1,31 @@
+Tests of the averaged model search/degree30 of branch research/ghz-pair-reflection (commit 7f81bfb), sizes (10,10,10), dimension 19.
+Numerical guidance only: nothing here is a proof. "shift" is the common relaxation of all inequalities; about 1e-7 or less means no
+exclusion. Shifts are comparable only within the same type of run.
+
+A pair of events of one context is called regular if the two events have at most one common neighbour in each other context and at least
+one in total; otherwise irregular. There are 135 such pairs.
+
+1. Full model with the two proposed windows for the largest negative eigenvalue
+   window [0,1]:    shift 4.5e-8, no strict separation in integers
+   window [1,3/2]:  shift 3.0e-8, no strict separation in integers
+   Both relaxed points have about 98.7 edges, 5.6 low events and 9 irregular pairs; 86 pairs have exactly one common neighbour on each side.
+2. H33: 96 edges and all same-context pairs regular (h33reg.py).
+3. Genuine triangle-free graphs found by local search (regular2.py, pareto.py; not exhaustive), edges: fewest irregular pairs
+   95: 10   96: 16   97: 17   98: 17   99: 27   100: 25   102: 34   104: 67
+4. Full model with at least 30 irregular pairs (irrfull.py): shift 1.06e-6, converged, but no strict separation in integers after rounding.
+5. Model whose statistics are a mixture of genuine graphs (chull2.py, 420-450 graphs), only the pair types with visible weight kept
+   common-neighbour counts only:                          shift 1.5e-8   (509 pair types)
+   the same with the numbers of events per degree type:   shift 1.7e-6   (509 pair types), 1.1e-6 (1004 pair types)
+   the same with joint degree types of pairs:             shift 3.1e-6   (509 pair types)
+   all pair types (cg2.py, 36 graphs):                    shift 2.9e-5
+   The first line is conclusive for these statistics: they cannot exclude dimension 19 in this model. The others are upper bounds, since
+   further graphs or pair types can only lower them.
+6. Fixed numbers of events per degree type (counts.py, irr.py)
+   12 (3,3), 12 (3,4), 4 (2,5), 1 (2,4), 1 (4,4):  shift 6.6e-9; with at least 30 irregular pairs 1.0e-5
+   10 (3,3), 11 (3,4), 3 (2,5), 6 (2,4):           shift 9.6e-7; with at least 15, 22, 30 irregular pairs 2.3e-6, 6.1e-6, 2.0e-5
+7. Identity for every triangle-free graph on 10+10+10 events with E edges (identity.py; follows by double counting)
+   sum over events (d1-d2)^2 = 4E - 330 + sum over cross non-edges (m-1)(m-2) - 2 sum over same-context pairs (b-1)(c-1),
+   with d1, d2 the degrees into the other contexts, m the common neighbours in the third context, b, c those on the two sides.
+
+Scripts: set DEGREE30 to the directory search/degree30 of that branch and H33_WORK to a work directory with subdirectories single and runs;
+build.py none writes the model file, graphs.txt lists the genuine graphs (three bit masks per event).
