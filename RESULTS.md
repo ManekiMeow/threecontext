@@ -662,6 +662,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   A nonzero eigenvalue of magnitude at most 1/√2 is forced except possibly in
   spans 20 and 21 with **seven common trines**, Q<20 and just two nonzero
   unmarked eigenvalues. The note gives the exact moment curve in this exception.
+* **[Theorem 3.48az (stability)](exclusions/133-stability.md).** At least three
+  eigenvalues of S have magnitude above 10⁻⁶. Some eigenvalue satisfies
+  **10⁻⁶ < |s| < .999** in every dimension, with upper bound 1/√2 inclusive
+  in span 19. The two possible exceptions in Theorem 3.48ay require Q<19.998001.
+  The proof bounds the loss of the same integer certificate on a perturbed spectrum.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

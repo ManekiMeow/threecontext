@@ -138,6 +138,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [130-maximum](130-maximum.md) | A probability maximum covers its own context in two steps | Theorem 3.48at | RESULTS.md §3.8 |
 | [131-four-values](131-four-values.md) | Concentrating the frame spectrum into four values bounds every even moment | Theorem 3.48au and Corollaries 3.48av–aw | RESULTS.md §3.8 |
 | [132-small-spectrum](132-small-spectrum.md) | The small eigenvalue and the two exceptional span dimensions | Theorems 3.48ax–ay | RESULTS.md §3.8 |
+| [133-stability](133-stability.md) | A robust separation from both zero and one via the same integer dual | Theorem 3.48az | RESULTS.md §3.8 |
 
 ## Old section numbers
 
