@@ -239,11 +239,13 @@ def problem(
             adjacent_mass.apply(s)
             entry = rootwords.apply(s, dim=dimension19)
             if spectra:
+                import angle_line
                 import angle_measures
                 import sign_kernel
 
                 sign_kernel.apply(s, entry, dim=dimension19)
                 angle_measures.apply(s, entry, dim=dimension19)
+                angle_line.apply(s, dim=dimension19)
                 if dimension19:
                     sign_kernel.tangents(s)
             edge_tables = {} if joint else None

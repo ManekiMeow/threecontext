@@ -615,6 +615,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   all exceed 1/30. In every dimension the entries with real part above 1/35 on edges
   or below −1/35 on nonedges, in state-positive phases, still contain a perfect matching
   after deletion of any one row and one column.
+* **[Theorem 3.48am (simultaneous spectral bounds)](exclusions/124-angle-line.md).**
+  In dimension 19, for every pair put h=1/4−∑(κ−1/2)² and x=Q−20.
+  Then h≥max(x,−5x/2) and the negative eigenvalues of S=2E contribute at most
+  1+17h+48x to the sum of seventh powers of magnitudes. The note includes fourth
+  and sixth powers and the extension to all dimensions. The five linear tests
+  are active in `--spectra` and `--joint`.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
