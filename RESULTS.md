@@ -656,6 +656,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   τ(E⁴) ≤ T²/2 + 9(T−1/2)²/(16T), halving the correction in Proposition 3.48v.
   For every pair in dimension 19 the fourth, sixth and negative seventh powers of
   S=2E obey stronger linear inequalities in Q and the pair's angle deviations.
+* **[Theorems 3.48ax–ay](exclusions/132-small-spectrum.md).** Mark the q smallest
+  eigenvalues of S=2E on the state complement in span 19+q. If k of the remaining
+  eighteen are negative, then q≤2k and there are at least 9−2k common trine planes.
+  A nonzero eigenvalue of magnitude at most 1/√2 is forced except possibly in
+  spans 20 and 21 with **seven common trines**, Q<20 and just two nonzero
+  unmarked eigenvalues. The note gives the exact moment curve in this exception.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
