@@ -279,4 +279,8 @@ def problem(
     fan.apply(s, gram=classes)
     if involution:
         rank_two.apply(s)
+    if spectra and dimension19:
+        import four_values
+
+        four_values.apply(s)
     return s

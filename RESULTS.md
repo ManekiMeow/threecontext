@@ -650,6 +650,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
 * **[Theorem 3.48at](exclusions/130-maximum.md).** Every maximum-probability
   event in (10,10,10) shares a neighbour with **all nine** other events of
   its context. This holds on the actual nonzero support, in any dimension.
+* **[Theorem 3.48au and Corollaries 3.48av–aw](exclusions/131-four-values.md).**
+  In dimension 19 a list of four numbers with the same second and third moments as E
+  bounds **every even moment** from above. In all dimensions with T=Q−39/2>0,
+  τ(E⁴) ≤ T²/2 + 9(T−1/2)²/(16T), halving the correction in Proposition 3.48v.
+  For every pair in dimension 19 the fourth, sixth and negative seventh powers of
+  S=2E obey stronger linear inequalities in Q and the pair's angle deviations.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
