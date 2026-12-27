@@ -18,6 +18,15 @@ def check():
     assert 75*F(9, 16)**2/4 < 6
     assert 4*3+72*F(1, 12) == 18
     assert 3*9+150*e == F("64.5")
+    # Verify both partial derivatives after implicit differentiation of
+    # r=3c(t-4c²), t=2D²+4c², a=D+c. After clearing denominators the
+    # identities have degree at most three in each of D,c.
+    for D in map(F, range(9, 13)):
+        for c in map(F, range(4)):
+            t = 2*D**2+4*c**2
+            slope = 1-2*c/D
+            assert 1/(4*D)-slope*c/(t-12*c*c) == 1/(4*(D+2*c))
+            assert slope/(3*(t-12*c*c)) == 1/(6*D*(D+2*c))
     assert 21*a**5 < 160
     assert 4*a**3+F("4.32")+2*(18-F(45, 4)) < 32
     assert 6*a**5+max(F("14.4"), 6+2*(F("64.5")-30)) < 125

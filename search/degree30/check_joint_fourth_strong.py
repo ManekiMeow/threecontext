@@ -1,7 +1,6 @@
 """Scalar inequalities and coefficient check for the joint angle and fourth moment bound."""
 
 from fractions import Fraction as F
-from math import comb
 
 from model import System
 
@@ -9,24 +8,17 @@ import joint_fourth
 
 
 def check():
-    # Interpolate after multiplying by the displayed denominator.
-    # The numerator has degree at most nine by substitution.
-    c = [30, 328, -2079, 3877, -2542, -1092, 2776, -1628, 2400, -2400]
-    for i in range(10):
-        w = F(50 + i, 100)
-        x = w * (F(1, 2) - w**2) / (1 - w)
-        lhs = 15 * (F(1, 2) + x / 2 + 9 * x / (16 * (F(1, 2) + x)))
-        rhs = F("11.6") + 3 * x**2 / (4 * w**2 * (w - x))
-        den = 80 * w * (1 - w) * (1 - 2 * w**3) * (2 * w**2 - 2 * w + 1)
-        assert den * (rhs - lhs) == sum(a * w**j for j, a in enumerate(c))
-    a = F(".55")
-    t = [sum(comb(j, i) * c[j] * a ** (j - i) for j in range(i, 10)) for i in range(10)]
-    assert t[0] > F(".070") and abs(t[1]) < F("2.42") and t[2] > 521
-    high = [189, 2276, 7584, 16705, 17204, 9480, 2400]
-    assert all(abs(x) <= b for x, b in zip(t[3:], high, strict=True))
-    assert 521 - sum(b * F(".16") ** i for i, b in enumerate(high, 1)) >= 350
-    assert F("2.42") ** 2 < 4 * F(".070") * 350
-    assert F(".71") ** 2 > F(1, 2)
+    # Compare by the tangent to the convex difference at w=11/20.
+    w = F(11, 20)
+    x = w * (F(1, 2) - w*w) / (1 - w)
+    dw = 1 / (1 + 2*w - F(1, 2)/(1-w)**2)
+    assert x == F(869, 3600) and dw == F(-810, 299)
+    u = F(1, 2) + x
+    g = 3*x*x / (4*w*w*(w-x))
+    value = F("11.6") + g - 15*(F(1, 2) + x/2 + 9*x/(16*u))
+    slope = g*(2/x - 2*dw/w + (1-dw)/(w-x)) - 15*(F(1, 2) + 9/(32*u*u))
+    assert value > F(".01") and F("-1.1") < slope < 0
+    assert F(".01") > F("1.1")*(F(1, 4)-x)
     assert F(113, 40) - F("1.4") - F("1.1") * F(9, 16) >= F(".8")
 
     assert F("13.3125") * F(".75") / F("2.8") > F("2.425")

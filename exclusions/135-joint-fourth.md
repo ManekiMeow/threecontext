@@ -102,16 +102,22 @@ for all three pairs. Substituting these estimates in (2) leaves
 
     15[1/2 + x/2 + 9x/(16(1/2+x))] ≤ 11.6 + 3x²/[4W²(W−x)].
 
-Substitute x=W(1/2−W²)/(1−W). The right minus left times the positive
-quantity 80W(1−W)(1−2W³)(2W²−2W+1) becomes
+For a short comparison, let F(x) be the right side minus the left.
+The map
 
-    30+328W−2079W²+3877W³−2542W⁴−1092W⁵+2776W⁶−1628W⁷+2400W⁸−2400W⁹.
+    x = f(W) = W(1/2−W²)/(1−W) = W²+W+1/2−1/[2(1−W)]
 
-At v=W−.55, the constant term exceeds .070, the linear coefficient
-has magnitude below 2.42, and the quadratic coefficient exceeds 521.
-The remaining coefficient magnitudes starting with degree three
-are bounded by 189,2276,7584,16705,17204,9480,2400. Since |v|<.16
-the polynomial is at least .070−2.42|v|+350v²>0.
+is decreasing and concave on [1/2,1/√2], since f′(1/2)=0 and
+f″(W)=2−(1−W)⁻³<0. Hence its inverse W(x) is also decreasing and
+concave. The product x² W⁻² (W−x)⁻¹ is convex because each factor
+is nonnegative, nondecreasing and convex. The remaining nonlinear
+term of F is a negative multiple of x/(1/2+x), also convex.
+
+Use the tangent at W₀=11/20, x₀=f(W₀)=869/3600. Direct substitution
+gives F(x₀)>1/100 and −1.1<F′(x₀)<0, using W′(x₀)=−810/299.
+Thus on the entire interval
+
+    F(x) ≥ F(x₀)+F′(x₀)(x−x₀) > .01−1.1·31/3600 > 0.
 
 ## Lower overlap
 

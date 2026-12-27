@@ -101,10 +101,14 @@ three-to-one comparison.
 To see monotonicity of a in both inputs use
 a=D+c, D=√(t/2−2c²), 3c(t−4c²)=r. Differentiating gives
 
-    ∂a/∂t=1/[4(D+2c)],     ∂a/∂r=1/[6(D+2c)]
+    ∂a/∂t=1/[4(D+2c)],     ∂a/∂r=1/[6D(D+2c)]
 
 in the interior, and the function is continuous at the boundary.
-Increase t′ first and then r. Also B₇′(z)=21a⁶/(D+2c)≤21(3/2)⁵<160.
+Increase t′ first and then r. Along the curve t=2+4z, r=12z
+we have c≤1/2 and z−c²=c(1/2−c)/(1−c)≥0, so D≥1. Thus
+
+    B₇′(z)=7a⁶(1+2/D)/(D+2c) ≤ 21a⁵ ≤ 21(3/2)⁵ < 160.
+
 Now use 7(3/2)⁶+2(160−50)<300 as above. This proves (1) for
 small e.
 
