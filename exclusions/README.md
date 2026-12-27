@@ -145,6 +145,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [137-missing-factor](137-missing-factor.md) | A fractional factor obstruction and six partners on each ordered side | Theorems 3.48bd–be | RESULTS.md §3.8 |
 | [138-transfer-stars](138-transfer-stars.md) | Pair deficits and the commutator cost of disjoint or overlapping missing transfers | Theorems 3.48bf–bg | RESULTS.md §3.8 |
 | [139-robust-commutator](139-robust-commutator.md) | Overlap versus commutator cost and a convex hull obstruction | Theorem 3.48bh, Proposition 3.48bi | RESULTS.md §3.8 |
+| [140-hermitian](140-hermitian.md) | Classify Hermitian compressed cyclic products in dimension 19 and bound overlap in every dimension | Theorems 3.48bj–bk, Proposition 3.48bl | RESULTS.md §3.8 |
 
 ## Old section numbers
 

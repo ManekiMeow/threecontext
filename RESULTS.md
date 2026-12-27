@@ -700,6 +700,12 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   Four diagnostic points lie strictly inside the convex hull of (Q,W,R,D) of ordinary
   projection triples with the required cyclic trace. Linear tests on those four
   coordinates alone using only this projection geometry cannot separate them.
+* **[Theorems 3.48bj–bk and Proposition 3.48bl](exclusions/140-hermitian.md).**
+  In dimension 19 two Hermitian cyclic compressions imply Q≥20, with equality
+  exactly for simultaneous principal alignment. If all three are Hermitian (R=0),
+  the reduced projections split into real blocks of dimension two or four and
+  Q≤20+5/2−3·2^(−1/3). This does not imply real event vectors. In arbitrary
+  dimension R=0 forces Q≤23−2√2, and Q>20 requires a repeated eigenvalue.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
