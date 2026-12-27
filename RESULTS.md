@@ -640,6 +640,13 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   an eigenvalue with 0 < |s| < 1. In dimension 19 one can require 0 < |s| ≤ 1/√2.
   At Q=20 the reduced frame sum then has spectrum strictly inside (1,2) in
   dimension 19. Higher ranks at Q=20 remain open.
+* **[Theorems 3.48ar–as](exclusions/129-missing-projection.md).** Every graph of pairs
+  without a common neighbour on one side obeys a matrix inequality for **every** positive
+  definite correlation matrix supported on the graph. A missing pair has probability
+  sum at most 27/125, strictly less when the third context has ten events. Thus in
+  (10,10,10) the events of probability at least .108 within a context share neighbours
+  pairwise on both sides. The note also gives an exact trace norm test for completing
+  two Gram matrices with prescribed real diagonal of their mixed product.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

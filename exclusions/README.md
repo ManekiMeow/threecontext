@@ -134,6 +134,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [126-common-transfers](126-common-transfers.md) | Many pairs have nonzero transfers on both sides | Theorem 3.48ap | RESULTS.md §3.8 |
 | [127-rank-two](127-rank-two.md) | The frame defect cannot have rank two | Theorem 3.48aq | RESULTS.md §3.8 |
 | [128-discrepancy](128-discrepancy.md) | Quantitative gap from rigidity facing one or two ten-event contexts | Theorem 3.2b | RESULTS.md §3.1 |
+| [129-missing-projection](129-missing-projection.md) | Matrix tests on arbitrary graphs of missing common neighbours | Theorems 3.48ar–as | RESULTS.md §3.8 |
 
 ## Old section numbers
 
