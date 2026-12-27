@@ -617,8 +617,8 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   after deletion of any one row and one column.
 * **[Theorem 3.48am (simultaneous spectral bounds)](exclusions/124-angle-line.md).**
   In dimension 19, for every pair put h=1/4−∑(κ−1/2)² and x=Q−20.
-  Then h≥max(x,−5x/2) and the negative eigenvalues of S=2E contribute at most
-  1+17h+48x to the sum of seventh powers of magnitudes. The note includes fourth
+  Then h≥max(x/5,−6x/5) and the negative eigenvalues of S=2E contribute at most
+  1+38h+54x to the sum of seventh powers of magnitudes. The note includes fourth
   and sixth powers and the extension to all dimensions. The five linear tests
   are active in `--spectra` and `--joint`.
 * **[Theorems 3.48an–ao (partners on the two sides)](exclusions/125-partners.md).**

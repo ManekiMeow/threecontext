@@ -5,10 +5,10 @@ in a positive (10,10,10) realization. In dimension 19 put
 x=Q−20=−tr S³/12. For **each** pair let q=∑(κ−1/2)² sum over
 its nine principal cosines and h=1/4−q. Then simultaneously
 
-    h ≥ max(x,−5x/2),
-    tr S⁴ ≤ 2 +  4h + 12x,
-    tr S⁶ ≤ 2 + 12h + 28x,
-    tr (−S)₊⁷ ≤ 1 + 17h + 48x.                                   (1)
+    h ≥ max(x/5,−6x/5),
+    tr S⁴ ≤ 2 +  9h + 12x,
+    tr S⁶ ≤ 2 + 27h + 31x,
+    tr (−S)₊⁷ ≤ 1 + 38h + 54x.                                   (1)
 
 These are linear inequalities on the moments in
 [note 118](118-spectral-measures.md). Thus even after averaging,
@@ -20,7 +20,7 @@ cancellation against the positive spectrum.
 **All dimensions.** Mark the smallest eigenvalues beyond the top
 eighteen as in [note 101](101-angle-all.md), put e=∑_{marked}(3+s)
 and let S₀ be the restriction to the eighteen unmarked positions.
-Replace S in (1) by S₀, x by z=−tr S₀³/12, and h by H=h+7e/5.
+Replace S in (1) by S₀, x by z=−tr S₀³/12, and h by H=h+6e/5.
 The resulting bounds still hold. In particular z is determined
 by the two unmarked third moments even in higher dimensions.
 
@@ -94,16 +94,34 @@ S′. With r the spread of the pair cosines it gives
 In detail, if a_i,b_j are the diagonal entries of A₀ and I−A₀ on
 the positive and negative halves of L, couple them by c_ij≥0 as
 their sums agree. Then t′/4−2q=2∑ c_ij(κ_i+κ_j) and z′ is the
-same sum with the extra factor κ_j−κ_i. Minimizing as in that note
-gives
+same sum with the extra factor κ_j−κ_i.
+In particular (2) of [note 106](106-spread.md) bounds **q−r²/2**.
+It cannot be applied to q alone. At the formal upper endpoint
+z=1/4, q=1/8, r=1/2, so the stronger claim h≥z in the first
+version of this note was incorrect. We keep r in the argument.
+Since q≤1/4 we have r≤1/√2. In particular
 
-    q ≤ t′/8 − (3/2^(5/3)) |z′|^(2/3).
+    z ≤ 2rh/(1−r) + (.81+.3r)e/(1−r) ≤ 5(h+6e/5),
+   −z ≤ 2rh/(1+r) + .3re/(1+r) ≤ (5/6)(h+6e/5).
 
-If z≥0, the subtracted term is at least 3z′/2 since z′≤1/4,
-including when z′<0. Thus h≥z−1.365e. If z≤0, then z′≤z and
-|z|≤1/10, so the subtracted term is at least 2|z|. Hence
-h≥−5z/2−.15e. This proves H≥max(z,−5z/2). For e>7/10 that
-inequality is immediate from h≥0 and −1/10≤z≤1/2.
+This proves H≥max(z/5,−6z/5). For e>7/10, the same bound follows
+from H≥.84 and −1/10≤z≤1/2.
+
+Here is a useful sharpening for z≥.165, still assuming e≤7/10:
+
+    H ≥ (9/32)z.
+
+Otherwise write a=9/32, w=h/z∈[0,a]. Then (6/5)e < (a−w)z.
+A tangent to the square root gives
+
+    r ≤ √(.5−2h) ≤ .64+(.0452−.165w)/.64 =: R(w).
+
+Consequently the preceding upper bound on z would require
+
+    1 ≤ R(w)(1+2w)+(.81+.3R(w))(5/6)(a−w).
+
+The right side is a concave quadratic with positive derivative at
+a, and its value there is below one. This proves the sharpening.
 
 ## Fourth, sixth and seventh moments
 
@@ -121,31 +139,36 @@ For the second use M₆≤U₃²+V₃² and
 (U₃+V₃)²≤t M₄≤d f(d).
 
 Both right sides in (3) are convex in z. On [−1/10,0] their
-endpoint values give M₄≤2+2z and M₆≤2−2z. On [0,1/4] the
-first gives M₄≤2+16z. The second gives M₆≤2+40z on [0,1/5].
-On [1/5,1/4] use instead
+endpoint values give M₄≤2+1.2z, M₆≤2−1.4z. For positive z put
+a=1/5 up to .165 and a=9/32 thereafter. It suffices to show
+M₄≤2+(12+9a)z, M₆≤2+(31+27a)z. For M₄ use f up to .192.
+From .192 to 1/4 use the convex bound
+
+    M₄ ≤ U₂²+V₂² ≤ 5d²/8
+
+since U₂,V₂≤3d/4 and U₂+V₂≤d. For M₆ use g up to .195, then
 
     M₆ ≤ (3d/4)³ + ((3d/4)^(3/2)−12z)²,
 
 since U₃≤U₂^(3/2)≤(3d/4)^(3/2). The squared bracket has
-nonnegative convex base, so the right side is convex. Both
-endpoints give M₆≤2+40z. These estimates and the bounds on H
-give the fourth and sixth inequalities in (1).
+nonnegative convex base, so the right side is convex. In each
+comparison it suffices to check the endpoints of the pieces
+including .165. These checks give the required bounds.
 
 Finally U₇≤U₃^(7/3). By (3),
 
     U₃ ≤ (√(d³/2+72z²)+12z)/2.                                    (4)
 
 For −1/10≤z≤0 the radicand is at most four, giving
-U₇≤(1+6z)^(7/3)≤1+8z by convexity. For 0≤z≤1/5 the right
+U₇≤(1+6z)^(7/3)≤1+8.4z by convexity. For 0≤z≤1/5 the right
 side of (4) is convex, being half the Euclidean norm of
 (d^(3/2)/√2,√72 z) plus a linear function. Its 7/3 power
-is at most 1+65z by the endpoints. For 1/5≤z≤1/4 use the
-same chord test on U₇≤(3d/4)^(7/2). Thus U₇≤1+17H+48z in
-both signs.
+is at most 1+(54+38a)z by the endpoints including .165.
+For 1/5≤z≤1/4 use the same chord test on U₇≤(3d/4)^(7/2).
+Thus U₇≤1+38H+54z in both signs.
 
 For e>7/10, use M₄≤(3/2)²d, M₆≤(3/2)⁴d and U₇≤(3/2)⁵d.
-The target lines with H≥.98 dominate these on [−1/10,1/2],
+The target lines with H≥.84 dominate these on [−1/10,1/2],
 as is seen at the endpoints. ∎
 
 ### Corrected trace form
@@ -154,17 +177,17 @@ With the corrected trace τ subtracting one value at −3 per marked
 position in the S convention, and x=Q−20, the fourth and sixth
 inequalities imply in any dimension
 
-    τ(S⁴) ≤ 2 + 4h + 12x − (62/5)e,
-    τ(S⁶) ≤ 2 + 12h + 28x − (1026/5)e.
+    τ(S⁴) ≤ 2 + 9h + 12x − (36/5)e,
+    τ(S⁶) ≤ 2 + 27h + 31x − (3747/20)e.
 
 Indeed a marked magnitude a contributes (27−a³)/12 to z−x.
 Now (81−a⁴)−(27−a³)≥18(3−a), and
-(729−a⁶)−(7/3)(27−a³)≥222(3−a) by factoring out 3−a.
+(729−a⁶)−(31/12)(27−a³)≥(879/4)(3−a) by factoring out 3−a.
 
 The five inequalities in (1), with the indicated substitutions in
 all dimensions, are used by both `--spectra` and `--joint`. For
 the average over pairs, h=μ₁−Q/6−1 where μ₁ is the average sum of
-principal cosines. The implementation uses 60 times each difference
+principal cosines. The implementation uses 60 times each cleared difference (multiplying the first two by five first)
 and introduces no variables. Run
 `python -S search/degree30/check_angle_line.py` from the repository
 root for the scalar comparisons and a coefficient-by-coefficient
