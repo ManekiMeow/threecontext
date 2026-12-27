@@ -712,6 +712,10 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   interval for u (or for Q in dimension 19) now constrains every degree
   and every projection word through length two. At Q=20 in dimension 19,
   each sign occurs at least twice, so rank E≥4.
+* **[Theorems 3.48bn–bo](exclusions/142-marked-cap.md).** In all dimensions
+  Q>18+17/200, e<7/4 and Q+60e/49≤81/4. The fifth-moment lower bound
+  in Theorem 3.48ba gains the complete marked correction and a positive
+  multiple of the marked energy, raising its right side from 9e/4 to at least 21e/5.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

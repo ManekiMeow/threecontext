@@ -298,6 +298,7 @@ def problem(
         import fifth_pair
         import four_values
         import joint_fourth
+        import marked_cap
 
         if dimension19:
             four_values.apply(s)
@@ -305,4 +306,5 @@ def problem(
             four_values.marked(s)
         fifth_pair.apply(s, dim=dimension19)
         joint_fourth.apply(s, dim=dimension19)
+        marked_cap.apply(s, dim=dimension19, joint=joint)
     return s

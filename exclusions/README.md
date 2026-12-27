@@ -147,6 +147,7 @@ they use. Statement numbers are those of RESULTS.md; see [Statement numbers](#st
 | [139-robust-commutator](139-robust-commutator.md) | Overlap versus commutator cost and a convex hull obstruction | Theorem 3.48bh, Proposition 3.48bi | RESULTS.md §3.8 |
 | [140-hermitian](140-hermitian.md) | Classify Hermitian compressed cyclic products in dimension 19 and bound overlap in every dimension | Theorems 3.48bj–bk, Proposition 3.48bl | RESULTS.md §3.8 |
 | [141-sign-range](141-sign-range.md) | Couple opposite spectral extremes, isolate one extremal position and bind all degrees to the same interval | Theorem 3.48bm | RESULTS.md §3.8 |
+| [142-marked-cap](142-marked-cap.md) | Upper bound on the total marked weight and a strengthened joint fifth moment | Theorems 3.48bn–bo | RESULTS.md §3.8 |
 
 ## Old section numbers
 
