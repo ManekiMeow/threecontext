@@ -33,7 +33,7 @@ the padding and markings. Use a distinct class for each of
 |---|---|---|
 | Unmarked positive | s | [0,11/10] |
 | Unmarked negative | −s | [0,3/2] |
-| Marked | 3+s | [0,3] |
+| Marked | 3+s | [0,2] by [Theorem 3.48bb](135-joint-fourth.md) |
 
 Assign unmarked zeros to either sign. The bounds are from
 [notes 101](101-angle-all.md) and [106](106-spread.md). Keep

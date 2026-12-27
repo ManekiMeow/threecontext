@@ -29,7 +29,7 @@ def build(s, entry, t, *, dim=False):
     # x is |s| on each sign of the largest 18 eigenvalues, 3+s on
     # the nine marked positions. The latter are omitted in dim 19.
     parts = range(2 if dim else 3)
-    tops = (11, 15, 30)  # 10 * upper bound on x
+    tops = (11, 15, 20)  # 10 * upper bound on x. Marked support by note 135.
 
     def var(*key):
         return s.var("four", "frame", *key)

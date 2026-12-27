@@ -672,6 +672,11 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   of S=2E. Then τ(E⁵)−τ(E⁴)/2 + 5(Q−20)/4 + 5h/12 + 8/125 ≥ 9e/4.
   A one-variable polynomial certificate verifies the comparison after elimination
   of the cubic moment. The averaged test enters the full spectral relaxations.
+* **[Theorem 3.48bb](exclusions/135-joint-fourth.md).** With Δ=∑(9/4−v²) over
+  the marked eigenvalues −v of E, **640 τ(E⁴) + 40 D + 480 Δ ≤ 135 + 464(Q−20)**.
+  At Q=20 the projection bound is sharp before imposing the event constraints.
+  Each marked 3+s is at most two, with a termwise bound from every pair of
+  principal cosines. Both tests apply in arbitrary dimension.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 

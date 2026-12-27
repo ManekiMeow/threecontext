@@ -285,6 +285,8 @@ def problem(
         four_values.apply(s)
     if spectra:
         import fifth_pair
+        import joint_fourth
 
         fifth_pair.apply(s, dim=dimension19)
+        joint_fourth.apply(s, dim=dimension19)
     return s
