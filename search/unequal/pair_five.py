@@ -10,10 +10,17 @@ from verify import residual
 FILE = Path(__file__).with_suffix(".json.gz")
 
 
-def problem(counts):
-    n = [1, 1, 8, 5, *counts, *([None] * 4)]
-    colors = (0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2)
-    masks = (1, 2, 0, 3, 1, 2, 0, 3, 1, 2, 0)
+def partition(rows, left, right, order=None):
+    # rows lists singleton roots then the remainder. The other sizes use mask order.
+    # None allows an arbitrary size, including zero.
+    k = len(rows) - 1
+    if order is None:
+        order = tuple(range(1 << k))
+    if sorted(order) != list(range(1 << k)) or len(left) != len(order) or len(right) != len(order):
+        raise ValueError("mask order")
+    n = list(rows) + list(left) + list(right)
+    colors = [0] * len(rows) + [1] * len(left) + [2] * len(right)
+    masks = [1 << i for i in range(k)] + [0] + list(order) + list(order)
     cols = range(3)
     groups = [g for g in range(len(n)) if n[g] != 0]
     G = [[g for g in groups if colors[g] == i] for i in cols]
@@ -22,9 +29,9 @@ def problem(counts):
         g, t = sorted((g, t))
         if colors[g] == colors[t]:
             return False
-        if g < 2:
+        if g < k:
             return bool(masks[g] & masks[t])
-        return g == 2 or not (masks[g] & masks[t])
+        return g == k or not (masks[g] & masks[t])
 
     N = {i: [j for j in groups if adj(i, j)] for i in groups}
     s = Bank((10, 10, 11))
@@ -38,7 +45,7 @@ def problem(counts):
         s.eq.append(total(p[i] for i in g) - r)
     nodes = [(g, g) for g in groups] + [(g, t) for g in groups for t in N[g]]
 
-    def a(x, y):
+    def coordinate(x, y):
         return s.var("g", *sorted((x, y)))
 
     def gram(x, y):
@@ -55,7 +62,7 @@ def problem(counts):
                 return gram((i, i), (j, j))
             if j == g and i != g:
                 return gram((i, i), (j, j))
-        return a(x, y)
+        return coordinate(x, y)
 
     M = [[gram(x, y) for x in nodes] for y in nodes]
     s.blocks.append(M)
@@ -66,9 +73,7 @@ def problem(counts):
                 s.eq.append(gram(x, (b, g)) - gram(x, (b, b)))
         for c in cols:
             if c != colors[g]:
-                s.eq.append(
-                    gram(x, (g, g)) - total(gram(x, (b, g)) for b in G[c] if b in N[g])
-                )
+                s.eq.append(gram(x, (g, g)) - total(gram(x, (b, g)) for b in G[c] if b in N[g]))
     for i in groups:
         if n[i] is None or n[i] == 1:
             continue
@@ -101,7 +106,12 @@ def problem(counts):
                 - 8 * total(gram(i, j) for i in X for j in Y)
             )
     s.dedup()
-    s.pos.append(711 * (p[0] + p[1]) - 109 * r)
+    return s
+
+
+def problem(counts):
+    s = partition((1, 1, 8), (5, *counts), (None,) * 4, order=(3, 1, 2, 0))
+    s.pos.append(711 * (s.var("p", 0) + s.var("p", 1)) - 109 * s.one)
     return s
 
 
