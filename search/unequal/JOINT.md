@@ -341,7 +341,7 @@ Suppose all six directions have degrees three or four. Rebuild the eighth model 
 
 This contradiction excludes the whole class without choosing any edges or probabilities. It leaves the degree-two and degree-five directions as immediate obstacles to extending the proof. A leaf also forces a degree of at least five by the partition identity above. The theorem alone gives no new lower bound on the number of events.
 
-Run `python3 -B -S joint_cert.py` from this directory to check all seventeen tests in order. The [checker](joint_cert.py) uses only standard-library integer arithmetic.
+Run `python3 -B -S joint_cert.py` from this directory to check all seventeen tests in order. The [checker](joint_cert.py) uses only standard-library integer arithmetic. A [second implementation](AUDIT_JOINT_CERT.md) checks the catalogs, count domains, final hypotheses and integer combinations. It shares the row construction.
 
 ## Allowing degree two
 
