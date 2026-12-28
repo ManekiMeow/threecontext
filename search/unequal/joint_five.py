@@ -204,3 +204,15 @@ def paths(s):
     review_joint_defect.apply(s)
     if len(s.ids) != n:
         raise ValueError("unmatched path coordinate")
+
+
+def frames(s):
+    """Two projected lists and the four two-step paths at one root."""
+    import joint_triples_paths
+    import review_joint_frame
+
+    n = len(s.ids)
+    review_joint_frame.apply(s)
+    joint_triples_paths.apply(s)
+    if len(s.ids) != n:
+        raise ValueError("unmatched frame coordinate")

@@ -447,6 +447,9 @@ def main():
         action="store_true",
         help="include the added path, centered amplitude and defect constraints",
     )
+    parser.add_argument(
+        "--frames", action="store_true", help="add projected neighbor and four-path Gram blocks"
+    )
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -464,9 +467,9 @@ def main():
     )
     args = parser.parse_args()
     args.fixed = {g: getattr(args, g) for g in "XYZ" if getattr(args, g) is not None}
-    if (args.localize or args.cycles or args.triples or args.paths or args.intervals) and (
-        not args.case or args.case in SHORT
-    ):
+    if (
+        args.localize or args.cycles or args.triples or args.paths or args.frames or args.intervals
+    ) and (not args.case or args.case in SHORT):
         parser.error("these additions require a directional model, including case 34")
     if args.intervals and args.model:
         parser.error("--intervals requires a certificate")
@@ -516,7 +519,15 @@ def main():
         if args.case and args.case not in SHORT:
             flags = [
                 f"--{name}"
-                for name in ("localize", "cycles", "triples", "paths", "intervals", "model")
+                for name in (
+                    "localize",
+                    "cycles",
+                    "triples",
+                    "paths",
+                    "frames",
+                    "intervals",
+                    "model",
+                )
                 if getattr(args, name)
             ]
             if args.edges is not None:

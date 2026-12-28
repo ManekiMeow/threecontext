@@ -33,6 +33,7 @@ def parse():
     p.add_argument("--cycles", action="store_true")
     p.add_argument("--triples", action="store_true")
     p.add_argument("--paths", action="store_true")
+    p.add_argument("--frames", action="store_true")
     p.add_argument("--intervals", action="store_true")
     for g in "XYZ":
         p.add_argument("--" + g, type=int)
@@ -57,6 +58,8 @@ def finish(s, args):
         joint_triples.apply(s)
     if args.paths:
         joint_five.paths(s)
+    if args.frames:
+        joint_five.frames(s)
     return units
 
 

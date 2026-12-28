@@ -36,6 +36,8 @@ def lean_proposal(args):
     joint_triples.apply(t)
     if args.paths:
         joint_five.paths(t)
+    if args.frames:
+        joint_five.frames(t)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
     sizes = np.array([len(b) for b in t.blocks])
     take = np.repeat(keep, sizes * (sizes + 1) // 2)
