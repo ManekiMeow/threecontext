@@ -10,6 +10,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **[The entire degree-three-or-four case is impossible](JOINT.md#exclusion-of-the-entire-three-or-four-case)** at 31 events. Every maximal triangle-free extension must have a degree at most two or at least five in one of the six directions. The last two of [seventeen integer certificates](joint_cert.py) force at least 14 and at most 13 degree-four directions out of the two tens. The proof allows arbitrary probabilities and dimension. [Allowing degree two while retaining the upper bound four](JOINT.md#allowing-degree-two) permits at most four double fours in the eleven.
 
+* **[Sign Gram defect at least 192](TT_SIGN_DESIGN.md)** between two tens when the mutual degrees are at most five. In particular, 515 exact rectangle tests exclude the class containing the 34-edge numerical example from round 11 for every third size.
+
 * **[The binary adjacency matrix of two tens is invertible](TT_SIGN_RANK.md)** for any third size. Its complement and sign matrix are invertible too, even if every optional cell is independently interpolated. The sum of the entries of the inverse adjacency matrix lies in $(2,5]$. This is a restriction on the support alone.
 
 * **[Ten vertex-disjoint paths through the third context](TT_TRANSFER.md)** exist for two tens and any third size. Both the two-step overlap and the direct overlap minus the two-step overlap are invertible off the state. Every nine-by-nine minor of the full difference has absolute value above 0.00008. In particular, both tens intersect the third span only on the state, and the dimension is at least the third size plus nine.
