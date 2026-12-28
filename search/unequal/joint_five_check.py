@@ -27,7 +27,7 @@ def verify(s, cert, *, rounds=4):
 
 def parse():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("case", choices=("34", *joint_five.CASES))
+    p.add_argument("case", choices=("34", "YZ55", *joint_five.CASES))
     p.add_argument("--edges", type=int)
     p.add_argument("--localize", action="store_true")
     p.add_argument("--cycles", action="store_true")

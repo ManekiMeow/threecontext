@@ -45,14 +45,14 @@ def families(o, d):
 
 
 def records(case):
-    if case not in CASES + ("34",):
+    if case not in CASES + ("34", "YZ55"):
         raise ValueError(case)
     rows = joint_screen.screened(3, 4 if case == "34" else 5)
     return joint_catalog.prune(
         {
             r
             for r in rows
-            if all(all(g in case for g in families(o, d)) for o, d in joint_catalog.marks(r))
+            if all(allowed(case, o, d) for o, d in joint_catalog.marks(r))
         }
     )
 
@@ -154,7 +154,7 @@ def model(case, fixed=None, edges=None, *, unit=True):
         raise ValueError("the 3–4 control has no counts fixed")
     s = base(case)
     if case != "34":
-        presence(s, case, fixed, edges)
+        presence(s, "YZ" if case == "YZ55" else case, fixed, edges)
     if unit:
         unit_rows(s, cross=True)
     return s
@@ -226,7 +226,7 @@ def conditional(s, case, fixed=None, edges=None):
     import review_joint_total
 
     n = len(s.ids)
-    joint_five_marks.apply(s, case, fixed, edges)
+    joint_five_marks.apply(s, "YZ" if case == "YZ55" else case, fixed, edges)
     joint_triples_private.apply(s)
     review_joint_total.apply(s)
     joint_defect_pair.apply(s)
@@ -278,3 +278,11 @@ def transfer(s):
     review_joint_contact.apply(s)
     if len(s.ids) != n:
         raise ValueError("unmatched transfer coordinate")
+
+
+def allowed(case, o, d):
+    """In YZ55 only double fives in the tens can supply either family."""
+    locations = families(o, d)
+    if case == "YZ55":
+        return locations in ("", "YZ")
+    return all(g in case for g in locations)

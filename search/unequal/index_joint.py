@@ -39,6 +39,8 @@ def profiles(case, no44=False):
     out = set()
 
     def fits(b, c, i, j):
+        if case == "YZ55" and 5 in (i, j) and i != j:
+            return False
         if i + j > b + c - 11 or (no44 and i == j == 4):
             return False
         for target, degree in ((b, i), (c, j)):
@@ -76,7 +78,7 @@ def domain_check():
     import joint_five
 
     assert set(joint_five.CASES) == {"X", "Y", "Z", "XY", "XZ", "YZ", "XYZ"}
-    for case in ("34", *joint_five.CASES):
+    for case in ("34", "YZ55", *joint_five.CASES):
         expected = profiles(case)
         if expected != joint_five.records(case):
             raise ValueError(f"{case} profile domain changed")
@@ -444,7 +446,7 @@ def main():
     import joint_five
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=(*SHORT, "34", *joint_five.CASES))
+    parser.add_argument("--case", choices=(*SHORT, "34", "YZ55", *joint_five.CASES))
     parser.add_argument("--file", type=Path, help="custom certificate, requires --case")
     parser.add_argument("--edges", type=int)
     parser.add_argument("--localize", action="store_true", help="add bounds marked by root degree")
