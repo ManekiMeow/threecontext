@@ -176,3 +176,31 @@ If there is just one event of maximum degree five, it belongs to a ten and has d
 There are 761 ordered pair profiles before identifying symmetries. [The independent domain check](index_joint.py) reaches the same list by deleting all singly occurring fives from the 1,856 profiles of $YZ$. This additional test overlaps the directional split. Its exclusion would force a five at an event whose other degree is three or four, and would therefore force at least two distinct events reaching five.
 
 **A local consequence independent of this test.** Any event $i$ of a ten with degrees $(5,5)$ forces at least seven four-cycles between the other two contexts when all degrees are at least three. In fact let $U,V$ be its five neighbors in the opposite ten $B$ and the eleven $C$ respectively. Triangle freedom forbids every edge between $U,V$. The five members of $U$ have at least 15 incidences with $C\setminus V$, which has six positions. By convexity the sum of pairwise intersections of their lists is at least $3\binom32+3\binom22=12$. Among ten unordered pairs this gives at least two four-cycles, since $\binom m2\ge m-1$ for every nonnegative integer $m$. In the reverse direction $V$ has at least 15 incidences in the five positions $B\setminus U$. The same argument gives at least $5\binom32-10=5$ four-cycles there. These two collections are disjoint. The count is for the actual pair of contexts opposite $i$ before averaging over the two tens.
+
+## A five from a ten to the eleven is compulsory
+
+**Proved.** Every maximal triangle-free extension at $(10,10,11)$ whose directed degrees are in $[3,5]$ has
+$$
+Y\ge 1,\qquad Z\ge 1 .
+$$
+The only directional cases left in this regime are $YZ$ and $XYZ$. The two required directions start in the tens. The statement does not specify which ten or assert that both tens contain a five.
+
+**Proof.** [The first five certificates](#a-five-between-the-tens-and-another-direction-involving-the-eleven) yield $Z\ge1$ and $X+Y\ge1$. If $Y=0$ we are in case $XZ$. In this case [one integer file](joint_five_XZ.json.gz) excludes all positive counts $X,Z$, with no condition fixing either total or the number of contacts. Use the same field and probability hypotheses as above.
+
+The model has 32,401 coordinates, 8,526 equations, 52,175 scalar inequalities and 6,919 Gram blocks. Use the following commands for the [original](joint_five_check.py) and [independent](audit_five.py) arithmetic.
+
+```sh
+python3 -B -S joint_five_check.py XZ --localize --cycles --triples --paths --frames --conditional --coverage --packing --intervals
+python3 -B -S audit_five.py XZ --localize --cycles --triples --paths --frames --conditional --coverage --packing --compare
+```
+
+With $D=2^{50}$ the two implementations agree on all residual coefficients, all interval endpoints and the bound
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_j x_j\right)
+&\le -109528797903901978878710651766324592640\\
+&\quad+6330937394057297891844857919683975040\\
+&=-103197860509844680986865793846640617600<0.
+\end{aligned}
+$$
+This is the first of these certificates to use the conditional, coverage and packing groups. It uses neither the common-neighbor inequalities requiring a maximum of four between the tens nor the optional transfer group. For numerical generation use the first command with `joint_five_solve.py` instead of `joint_five_check.py`, omit `-S` and add `--lean --out XZ.json.gz`. The improved numerical shift was about $9.75\cdot10^{-6}$. The preliminary model without the new constraints had failed the integer check.
