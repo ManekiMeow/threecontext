@@ -25,7 +25,11 @@ HERE = Path(__file__).resolve().parent
 SHORT = ("short44", "short12", "short15", "short34", "tt31", "disp", "min13", "sum14")
 
 
-DIRECTIONAL = {"34": ("localize", "cycles"), "X": ("localize",)}
+DIRECTIONAL = {
+    "34": ("localize", "cycles"),
+    "X": ("localize",),
+    "XY": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
+}
 
 
 def profiles(case, no44=False):
