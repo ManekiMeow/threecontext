@@ -46,3 +46,17 @@ $$
  Db+\sum_j\max(r_j\ell_j,r_j u_j)<0
 $$
 for the resulting integer endpoints. Run `python -B -S control_intervals.py` to check two rational boundary points and the zero-diagonal implication.
+
+## One certificate for degrees three and four
+
+**Proved.** No positive $(10,10,11)$ realization over either field in any dimension has a maximal triangle-free extension with all directed degrees three or four. This is the conclusion of the [eight-test proof](JOINT_SHORT.md), now obtained directly. No prior inventory, threshold, sign design or exclusion of double fours is used.
+
+Run `python3 -B -S joint_five_check.py 34 --localize --cycles` in this directory. The [single file](joint_five_34.json.gz) has 15,123 variables and 2,993 Gram blocks in its model. Including the two four-cycle rows and the frequency bounds above, the check gives
+$$
+0\le b+\sum_j r_j x_j
+\le -95726897408320852025389+89195047382248321685590
+=-6531850026072530339799<0.
+$$
+The [independent factor-column arithmetic](audit_joint_cert.py) returned the same integers. As a cross-check, `--intervals` also succeeds, starting unbounded with no blanket coordinate cap. There were no forced zero coordinates after four sweeps.
+
+The numerical proposal used `joint_five_solve.py 34 --localize --cycles --triples`. The eight last multipliers for the three-list tests were all zero, so they and those rows were removed before the final replays. The solver reported `AlmostSolved` for the shifted model. The first attempt with diagonal corrections alone and no new scalar rows failed to separate.
