@@ -81,3 +81,14 @@ $$
 \le -216110398376027374332572 + 2106832674634533939610 < 0 .
 $$
 No solver tolerance enters. In particular any two events from the eleven sharing three neighbors in **each** ten must now have types $(3,4)$ and $(4,3)$, in some order. Indeed, equal lists are impossible, and a strict inclusion on one side reverses on the other by maximality. For two degree-four lists on both sides one would have had two $(4,4)$ events.
+
+### At most 35 edges between the tens
+
+Under the same degree hypotheses the number of edges between the tens lies between **31 and 35**. The lower bound follows from [Theorem 3.22e](../../exclusions/96-subcubic-independent.md) since every degree is at least three. In each ten exactly $u=|E(A,B)|-30$ events have degree four towards the other. Thus $u$ equals ten times the total frequency of types $(4,3),(4,4)$ in order $(10,10,11)$, even after averaging the two orders.
+
+Append $u-6\ge0$ to the same system as above, independently of the first certificate. The [second certificate](joint_tt36.json.gz) checked by the same command gives
+$$
+0\le -687950352514363078263815 + \sum_{i>0} c_i x_i
+\le -687950352514363078263815 + 4828110427357404467770 < 0.
+$$
+This bounds the size of the **extension**. In particular it leaves at least five degree-three events toward the opposite ten on each side.

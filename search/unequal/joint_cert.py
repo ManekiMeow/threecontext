@@ -24,6 +24,8 @@ def test(name):
     s = joint.problem(A, 3, 4, refine="full", covariance="full")
     if name == "c44":
         s.pos.append(count(s, C, lambda d: d == (4, 4)) - 2 * s.one)
+    elif name == "tt36":
+        s.pos.append(count(s, A, lambda d: d[0] == 4) - 6 * s.one)
     else:
         raise ValueError(name)
     return s
@@ -43,3 +45,4 @@ def check(name):
 
 if __name__ == "__main__":
     check("c44")
+    check("tt36")

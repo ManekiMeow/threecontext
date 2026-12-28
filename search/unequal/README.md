@@ -8,7 +8,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
-* **At most one event of the eleven sees four members of both tens**, if a maximal extension at 31 events has all degrees in $\{3,4\}$. [The first joint certificate](JOINT.md#the-first-integer-separation-at-31-events) uses all three contexts at arbitrary probabilities.
+* **At most one event of the eleven sees four members of both tens**, if a maximal extension at 31 events has all degrees in $\{3,4\}$. The [joint certificates](JOINT.md#the-first-integer-separation-at-31-events) also restrict the pair of tens to **31 through 35 edges**. Both results allow arbitrary probabilities.
 
 * **Every probability in either of two positive tens exceeds $2413/120000>1/50$.** [The proof](TT_HIGH_FLOOR.md) deletes one row of the reflected pair matrix and bounds the sum of singular values of a weighted sign matrix. It applies for arbitrary third size, weights and dimension.
 
