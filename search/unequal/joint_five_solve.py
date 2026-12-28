@@ -44,6 +44,8 @@ def lean_proposal(args):
         joint_five.coverage(t)
     if args.packing:
         joint_five.packing(t)
+    if args.transfer:
+        joint_five.transfer(t)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
     if args.compact:
         extra = {
