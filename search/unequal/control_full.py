@@ -1,6 +1,7 @@
 """Exercise all compatible joint constraints together on three integer examples."""
 
 from math import lcm
+import joint_refine
 from joint import build, extend
 from control import asymmetric_h33, assignment, h33, observe, refined_h33, second_projections
 from control_joint import assignment_joint_density, verify
@@ -17,6 +18,7 @@ def check(sizes, gram):
     values, _ = assignment(named, orders, s, matrices)
     values = {i: x * data.G[-1][-1] ** 2 for i, x in values.items()}
     extend(s, 1, max(sizes), minimal=False)
+    joint_refine.apply(s)
     assignment_joint_density(s, data, values)
     values.update(spectral_values(named, orders, s, values[0]))
     assignment_incidence(s, data, values)

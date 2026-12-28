@@ -5,6 +5,7 @@ from profiles import CASES
 from joint_catalog import records
 from unequal import build
 import joint_counts
+import joint_refine
 import joint_density
 import joint_middle
 import joint_spectral
@@ -24,7 +25,7 @@ def extend(s, lo, hi, *, minimal=True, require_leaf=False, high=None):
     return s
 
 
-def problem(shape, lo, hi, *, require_leaf=False, high=None):
+def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None):
     if shape not in CASES or not 1 <= lo <= hi <= max(shape):
         raise ValueError("Check shape and degree interval")
     if require_leaf and lo > 1:
@@ -33,10 +34,13 @@ def problem(shape, lo, hi, *, require_leaf=False, high=None):
         not any(o[:2] == high[:2] for o in permutations(shape)) or high[2] > hi
     ):
         raise ValueError("Check ordered sizes and degree threshold")
-    return extend(
+    s = extend(
         build(shape, records(shape, lo, hi), twice=True, star=True),
         lo,
         hi,
         require_leaf=require_leaf,
         high=high,
     )
+    if refine:
+        joint_refine.apply(s, refine)
+    return s
