@@ -92,3 +92,16 @@ $$
 \le -687950352514363078263815 + 4828110427357404467770 < 0.
 $$
 This bounds the size of the **extension**. In particular it leaves at least five degree-three events toward the opposite ten on each side.
+
+### At least 32 between the tens and at most 71 incident with the eleven
+
+Two more integer tests under the **same degree-three-or-four hypothesis** improve the lower endpoint and restrict the eleven simultaneously. They use the same base rows without the previously added tests. For the [lower endpoint](joint_tt31.json.gz), append $1-u\ge0$. This gives
+$$
+0\le -174909789274947915668752+1069296676212390036710<0.
+$$
+For the [other two pairs](joint_mixed72.json.gz) take $v$ to be ten times the total frequency of $(3,4),(4,4)$ in order $(10,10,11)$. This averages the two counts of degree four towards the eleven. Thus the number of edges incident with the eleven is $60+2v$. Append $v-6\ge0$, obtaining
+$$
+0\le -176723899666078263812164+1895290244897531140130<0.
+$$
+
+Consequently the pair of tens has **32 to 35 edges**, and the eleven has **66 to 71** incident edges. Each event in the eleven sends at least three edges to each ten. The number of degree-four directions out of the eleven is at most five, so at least six events there have both degrees three. If one event has both degrees four, at least seven have both degrees three. Each ten has at least three degree-four events towards the eleven since that pair has at least 33 edges. These are constraints on a maximal extension, with no numerical closeness to uniformity required.
