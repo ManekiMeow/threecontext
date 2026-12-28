@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Degree and probability.** [A simplex identity](SIMPLEX.md) gives $p\le2209/23425$ at every event of degree two on either side, with extra costs for shared neighbors. This holds for arbitrary sizes and probabilities. [Six further inequalities](NOFIVE.md) exclude five neighbors in a ten when the two tens have probability floors $0.0991$ and the event has probability at least $0.09$.
+
 * **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. For $(10,10,11)$, [the ordered overlap sum](Q.md) satisfies $Q>18+3/250$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
 
 * **No near-uniform 31-event example.** [The tightened count](NEAR31.md) now excludes the entire relative radius $1/2000$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
@@ -38,7 +40,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex nofive four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
