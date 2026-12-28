@@ -43,7 +43,7 @@ The index independently reconstructs all ordered profiles. For these degree rang
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Ordered profiles | 611 | 979 | 1,073 | 1,034 | 1,511 | 1,486 | 1,856 | 2,420 |
 
-Here X is from the eleven, Y towards the eleven, Z between tens. This table allows each listed family, without requiring its presence. These are counts of ordered pair types across all three size orders, before identifying equivalent profiles. The no-double-four 3–4 catalogue has 348. The additional [YZ55 test](JOINT_FIVE.md#can-one-event-supply-both-required-fives) forbids all events of type $(5,k)$ or $(k,5)$ for $k<5$ in the $YZ$ domain. Its catalogue has 761 profiles. The two positive counts then coincide. Run `python3 -B -S index_joint.py --domains` to check these sets without assembling any matrices. No claim is made that any pair type extends to a full graph.
+Here X is from the eleven, Y towards the eleven, Z between tens. This table allows each listed family, without requiring its presence. These are counts of ordered pair types across all three size orders, before identifying equivalent profiles. The no-double-four 3–4 catalogue has 348. The additional [YZ55 test](JOINT_FIVE.md#can-one-event-supply-both-required-fives) forbids all events of type $(5,k)$ or $(k,5)$ for $k<5$ in the $YZ$ domain. Its catalogue has 761 profiles. The two positive counts then coincide. The analogous XYZ55 test has 1,171 profiles and also permits fives in the eleven, with $X$ required positive. Run `python3 -B -S index_joint.py --domains` to check these sets without assembling any matrices. No claim is made that any pair type extends to a full graph.
 
 ## Sampling and branch dependencies
 

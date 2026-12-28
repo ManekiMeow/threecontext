@@ -45,7 +45,7 @@ def families(o, d):
 
 
 def records(case):
-    if case not in CASES + ("34", "YZ55"):
+    if case not in CASES + ("34", "YZ55", "XYZ55"):
         raise ValueError(case)
     rows = joint_screen.screened(3, 4 if case == "34" else 5)
     return joint_catalog.prune(
@@ -154,7 +154,7 @@ def model(case, fixed=None, edges=None, *, unit=True):
         raise ValueError("the 3–4 control has no counts fixed")
     s = base(case)
     if case != "34":
-        presence(s, "YZ" if case == "YZ55" else case, fixed, edges)
+        presence(s, case.removesuffix("55"), fixed, edges)
     if unit:
         unit_rows(s, cross=True)
     return s
@@ -226,7 +226,7 @@ def conditional(s, case, fixed=None, edges=None):
     import review_joint_total
 
     n = len(s.ids)
-    joint_five_marks.apply(s, "YZ" if case == "YZ55" else case, fixed, edges)
+    joint_five_marks.apply(s, case.removesuffix("55"), fixed, edges)
     joint_triples_private.apply(s)
     review_joint_total.apply(s)
     joint_defect_pair.apply(s)
@@ -281,8 +281,8 @@ def transfer(s):
 
 
 def allowed(case, o, d):
-    """In YZ55 only double fives in the tens can supply either family."""
+    """With suffix 55, a five in a ten requires a double five."""
     locations = families(o, d)
-    if case == "YZ55":
+    if case.endswith("55") and o[0] == 10:
         return locations in ("", "YZ")
     return all(g in case for g in locations)
