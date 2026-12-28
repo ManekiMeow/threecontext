@@ -376,3 +376,40 @@ Run `python3 -B -S joint_low_c.py` for the [integer certificate](joint_low_c.jso
 [Signed matching matrices](JOINT_HARMONIC.md) test higher powers of common-neighbor counts against the event vectors, projected vectors and masses in the joint model. These conditions add no variables.
 
 [Tensor tests](JOINT_TENSOR.md) take products of two positive kernels before averaging over the degree classes, using only existing pair moments.
+
+### Four units above five when all degrees are at least three
+
+**Theorem.** In any maximal triangle-free extension at $(10,10,11)$
+with all six directional degrees at least three, let $d(x)$ be the
+larger of the two degrees out of $x$. Then
+$$
+\boxed{\sum_{x\in A\cup B\cup C}(d(x)-5)_+\le4.}
+$$
+In particular at least 27 events have both degrees in $\{3,4,5\}$.
+At least one event reaches five by the three-or-four exclusion.
+The statement allows arbitrary probabilities, dimension and field.
+
+Indeed every row must miss at least four columns. Otherwise all of
+its neighbors in the remaining context have their own lists confined
+to the same three or fewer columns. Those lists have size at least
+three, so they coincide, contrary to [distinctness](MODEL.md#coverage).
+Consequently only an event of a ten can reach seven and no event
+can reach eight. Count all events reaching six and count those
+reaching seven once more. In the average over exchanges of the tens
+each ten count has multiplier two and the eleven count multiplier
+one. The [checker](joint_min_three.py) takes the joint model with
+lower bound three and no upper restriction beyond the context sizes.
+It adds the original probability floors, [angle tests](JOINT_ANGLES.md),
+[variable-degree correlation inequalities](JOINT_CORR_ANY.md) and
+the explicit unit bounds on projection words, incidence entries and
+common-cell products used above. There is no restriction from
+the degree-three-or-four case in this upper bound.
+
+Requiring at least five units gives a strict contradiction using
+58,304 variables and 7,643 PSD matrices,
+$$
+0\le -287880580600388873310928+74526785791170914029670<0.
+$$
+Run **python3 -B -S joint_min_three.py** for the [integer
+certificate](joint_min_three.json.gz). Only this arithmetic is used.
+The optimizer used for the last refinement reported a numerical error.
