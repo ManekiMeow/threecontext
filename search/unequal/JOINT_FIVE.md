@@ -30,6 +30,8 @@ Run `python -B -S control_five.py` for direct rational population checks of all 
 
 For `--localize` multiply each pointwise bound below by the indicator of the root degree, then average. If $x$ is the corresponding averaged coordinate and $f$ its class frequency, add $Kf\pm x\ge0$.
 
+The [direct control](review_joint_localize.py) evaluates every added scalar row on H33, the asymmetric split and the all-unequal split. All 276, 1,236 and 3,016 comparisons respectively pass. The degree and minimality filters are disabled for these controls.
+
 * $K=1$ for [words](JOINT_SPECTRAL.md) and [incidence](JOINT_INCIDENCE.md) entries `inc_A`. The words act on a unit vector by contractions. The incidence entries are inner products of projections of event vectors or orthogonal partial sums of event vectors. Both arguments have norm at most one.
 * $K=10$ for [simplex](JOINT_SIMPLEX.md) entries. Each ordinary column is an orthogonal partial sum or a projection of such a sum. The cross entries scale by ten. The split diagonal quantities are also bounded by ten since $\sum_y\|P_y R\|^2\le1$ and $\sum_{y,b}\|P_y f_b\|^2\le\sum_b p_b\le1$ on a side.
 * $K=10$ for [simplex energy](JOINT_SIMPLEX_ENERGY.md). Before scaling, $|D_G|\le\sum_b|\alpha_b|\le1$, $|U_G|\le1$ by contraction and $0\le Z_D\le p_x\sum_b z_{xb}\le1$.
