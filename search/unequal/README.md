@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Every event in either of two positive tens misses at least three members of the remaining context.** In particular **degree nine from a ten to the eleven is impossible** at 31 events. A [singleton followed by a doubleton](MIXED_HIGH_LEAF.md) requires probability below $1/40$ at its start, contradicting the floor below. This also reduces degree eight between tens to a singleton and a doubleton in the eleven.
+
 * **Any two events of one ten miss at least seven columns in total opposite another ten.** The [two-step inequality](MIXED_HIGH.md) applies through a ten with arbitrary other sizes. In particular any two degrees from a ten to the eleven sum to at most 15. At most two events of the eleven can have degree at least eight towards either ten.
 
 * **At most one event of the eleven sees four members of both tens**, if a maximal extension at 31 events has all degrees in $\{3,4\}$. The [joint certificates](JOINT.md#the-first-integer-separation-at-31-events) also restrict the pair of tens to **32 through 35 edges**, with **66 through 71** incident with the eleven. Both results allow arbitrary probabilities.
