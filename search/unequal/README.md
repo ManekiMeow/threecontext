@@ -6,6 +6,10 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **At least 85 edges at 31 events.** [The refined reflected-flow test](TT_29.md) forces at least 29 edges between any two positive tens. The [ten-to-eleven bound](EDGE_28.md) gives at least 28 for each of the other pairs. These counts apply to actual nonzero products.
+
+* **Disjoint neighborhoods are compulsory** [in both tens](ALL_INTERSECT.md) if all mutual degrees are three or four and all common counts are at most two. This holds at arbitrary probabilities and arbitrary third size. In the flat-tens case with an eleven, at least one endpoint of every disjoint pair must have degree three.
+
 * **No 31-event example within 2% of uniformity.** [The combined proof](INTERVAL31.md) forces some $|s_i p_i-1|>1/50$, where $s_i$ is the context size. It uses two- through four-event Gram matrices and the exact count of pairs in each ten. It allows arbitrary dimension and assumes no symmetry.
 
 * **Any two degree-four lists must intersect between nearly uniform tens of degrees three and four.** [The block argument](FLAT_HOLES.md) assumes $|10p-1|\le 1/50000$ only on the two tens. Each degree-three event lies on at most one four-cycle. Together with [the four-regular result](REGULAR_DEFECT.md) this forces an irregular pair in the flat-tens case below.
@@ -14,7 +18,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Two flat tens, arbitrary probabilities in the eleven.** [The two tens must have all mutual degrees three or four](FLAT_FIVE.md). Any two events in a ten have at most two common neighbors in the opposite ten. Degree five forces equality in a sector estimate. Its neighborhood in the eleven would have mass exactly $1/4$ and must contain three or four events. Both choices give contradictions.
 
-* **Low degrees out of the eleven at arbitrary probabilities.** [At most six](SIX_LOW.md) events can have degree at most two toward either fixed ten. [Each low event costs](LOW_COST.md) more than $3/8$ in combined probability deficit on average, counting each endpoint just once. A tree of seven two-neighbor lists is impossible. [Component bounds](EDGE_27.md) and [reflected flows](EDGE_28.md) force at least 28 edges between them, hence at least 84 edges in total in a 31-event example by [the two-ten bound](../../exclusions/72-disjoint-four.md).
+* **Low degrees out of the eleven at arbitrary probabilities.** [At most six](SIX_LOW.md) events can have degree at most two toward either fixed ten. [Each low event costs](LOW_COST.md) more than $3/8$ in combined probability deficit on average, counting each endpoint just once. A tree of seven two-neighbor lists is impossible. [Component bounds](EDGE_27.md) and [reflected flows](EDGE_28.md) force at least 28 edges between the ten and eleven.
 
 * **Packing $K_{3,3}$ in $(10,10,11)$.** A complete three-by-three block between the tens [costs more than $3/4$ of their combined deficit](DISJOINT33.md). At most two are vertex-disjoint. For two blocks at least one of the opposite cross patterns is a perfect matching. In a maximal extension, [a triple meeting only four members of the eleven](FOUR_INSIDE.md#what-if-the-lighter-side-sees-only-four) must have a degree-two row toward it.
 
@@ -70,7 +74,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect flat_holes four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect flat_holes all_intersect four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
