@@ -245,3 +245,4 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O for exact verification")
     check(5, DATA, "--generate" in sys.argv)
+    check(8, DATA.with_name("tt_sign_high.json.gz"), "--generate" in sys.argv)

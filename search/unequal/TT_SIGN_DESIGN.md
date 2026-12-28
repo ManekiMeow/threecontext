@@ -1,9 +1,8 @@
 # A gap above the two smallest sign Gram defects
 
-**Theorem under a degree cap.** In a positive three-context GHZ realization,
+**Theorem.** In a positive three-context GHZ realization,
 let $H$ be the adjacency matrix between two tens in any triangle-free
-extension. Suppose the degrees between the tens are at most five in
-both directions. Write $S=J-2H$ where $J$ is all ones. Then
+extension. Write $S=J-2H$ where $J$ is all ones. Then
 $$
 \boxed{\mathcal V=\|SS^\top-10I\|_F^2\ge192.}
 $$
@@ -87,7 +86,7 @@ of permuted matrices after making one column positive by row flips
 allow reuse of all row orientations. The remaining choices are the
 row signs $u$. Put $S=\operatorname{diag}(u)S_0\operatorname{diag}(v)$.
 
-Retain only degrees from one to five, [30 to 47 edges](UPPER_47.md)
+Retain only degrees from one to [eight](NO_CONSECUTIVE.md), [30 to 47 edges](UPPER_47.md)
 and the exact necessary inequality
 $$
 v^\top S_0^{-1}u=\mathbf1^\top S^{-1}\mathbf1\ge5/3
@@ -97,10 +96,31 @@ At this stage equality up to permutations or transposition is
 sufficient to reuse a certificate. No sign changes are allowed
 when comparing the final physical graphs.
 
+Handle maximum degree at most five separately. For the larger
+degrees also apply the following necessary tests in both directions.
+
+* At most [three degrees at most two](../../exclusions/72-disjoint-four.md),
+  at most [three at least six](MIXED_HIGH_SIX.md), and
+  [at most four units](MIXED_HIGH_TENS.md) of excess over five.
+  At most [one degree one](MIXED_LOW_OPPOSED.md) occurs across both sides.
+* Charge degrees one through eight respectively
+  $640,151,0,0,47,181,388,658$ units against a budget of $1000$ in
+  each ten. These are lower bounds on $1000(1-9p_i)$.
+  Use the [singleton and doubleton estimates](SIMPLEX.md)
+  $p_i\le1/25,2209/23425$ and the
+  [three large-degree bounds](MIXED_HIGH_TENS.md)
+  $1000p_i<91,68,38$. For degree five the neighbor mass
+  $m$ is at least $4/9$ by the cap on the five missed events.
+  The [three-sector inequality](MODEL.md#coverage) gives
+  $9p_i\le 9m(1-m)/(1+3m)\le20/21$, since the latter function
+  decreases from $m=1/3$ onwards.
+
 ## Positive integer certificates
 
 Each remaining matrix has an exact [zero-rectangle dual](FOUR_CYCLE.md#exact-certificates).
-There are 26 tests at maximum degree four and 489 at five.
+There are 26 tests at maximum degree four, 489 at five and
+[another 7,066](tt_sign_high.json.gz) at degrees six through eight
+(3,950, 2,938 and 178). This gives 7,581 in total.
 For clarity, the dual is a symmetric integer matrix $D$ of order
 twenty, zero on its diagonal and $-20$ at the cross contacts.
 For the Gram $G$ of the twenty weighted event vectors,
