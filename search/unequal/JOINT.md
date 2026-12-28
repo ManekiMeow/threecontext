@@ -246,3 +246,17 @@ $$
 $$
 
 [The principal cosines of the two tens](JOINT_ANGLES.md) obey a joint dispersion bound at degrees three and four. The tenth certificate implies that each **squared** cosine off the state is strictly below $79/100$.
+
+## No double four in the eleven
+
+**Proposition.** Suppose a positive $(10,10,11)$ realization over either field in any dimension has a maximal triangle-free extension with all six directed degrees in $\{3,4\}$. Every event in the eleven has degree three towards at least one ten. There are exactly $V-66$ events of the eleven with a degree four, and the other $77-V\ge6$ events all have two threes. The two tens are still allowed up to three double fours between them.
+
+To verify this, run `python3 -B -S joint_cert.py`. The [eleventh certificate](joint_no_c44.json.gz) uses the first six bounds and the eighth. It is independent of the ninth and tenth. Start from the eighth model before its last test. Use [the general intersection counts](JOINT_CORR_ANY.md), [both terminal degree panels](JOINT_TERMINAL.md), [the projection off the common endpoint](JOINT_TERMINAL_PROJECTION.md) in degree mode, [the full squared-amplitude equalities](JOINT_SCATTER.md) with both $E$ and $Z$, and the [213 count possibilities](JOINT_INVENTORY.md) without the optional mass lift.
+
+For the last rounding step include $1-x,1+x\ge0$ for the following two kinds of unscaled coordinates. A [projection word](JOINT_SPECTRAL.md) is a real part of an inner product of a unit vector with its image under a product of contractions. An [incidence entry](JOINT_INCIDENCE.md) with key `inc_A` is a real Gram entry of vectors from $f_i$, either neighbor sum or their successive orthogonal projections, all projected onto the root context. Each has norm at most one. Taking averages with indicators preserves both bounds. This lets the generator cancel the remaining coefficients there using nonnegative integer weights.
+
+Finally require the number of double fours in the eleven to be at least one. With 14,982 variables and 2,727 PSD blocks, the contradiction is
+$$
+0\le -269822034267878692518586 + 203061661027275235641260 <0 .
+$$
+Combining this with the ninth result leaves 142 possible populations up to interchange. Use $12\le q\le15$ and $h=0$ in the inventory notation.

@@ -191,6 +191,14 @@ def convert(system, dual):
         factors.append([[round(float(x) * D) for x in line[: j + 1]] for j, line in enumerate(r.T)])
     assert off == len(yb)
     cert = dict(equalities=eq, nonnegative=pos, factors=factors)
+    if hasattr(system, "unit_cols"):
+        # The last scalar test is preceded by pairs (1-x,1+x). Cancel
+        # these residual coordinates exactly after rounding the Gram factors.
+        _, r = residual(system, cert)
+        first = len(pos) - 1 - 2 * len(system.unit_cols)
+        for k, j in enumerate(system.unit_cols):
+            t = r.get(j, 0)
+            pos[first + 2 * k + int(t < 0)] += abs(t)
     c, r = residual(system, cert)
     print("constant,error", c / D**2, 10 * sum(map(abs, r.values())) / D**2)
     verify(system, cert)
@@ -211,6 +219,11 @@ def run():
     s = test(args.case)
     row = s.pos.pop()
     q = {i: w for i, w in row.items() if i}
+    extra = []
+    if hasattr(s, "unit_cols"):
+        n = 2 * len(s.unit_cols)
+        extra = s.pos[-n:]
+        del s.pos[-n:]
     if args.load:
         with np.load(args.load, allow_pickle=False) as data:
             dual = dict(data)
@@ -220,6 +233,9 @@ def run():
         with args.save.open("xb") as f:
             np.savez(f, **dual)
     polish(s, q, dual)
+    if extra:
+        s.pos.extend(extra)
+        dual["yp"] = np.pad(dual["yp"], (0, len(extra)))
     s.pos.append(row)
     ans = convert(s, dual)
     if args.out:
