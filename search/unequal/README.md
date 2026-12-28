@@ -22,6 +22,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Low degrees out of a ten.** [At most four](FIVEANY.md) events have degree at most two towards any fixed opposite context, giving at least 26 edges. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md) and extends [the eleven-column test](FIVE11.md). Towards an eleven, [four such rows must cover at least seven columns](TWO11.md). Three degree-two rows forming a triangle on the columns require at least twelve events in the third context.
 
+* **Two-percent interval.** [The two tens have all their mutual degrees in $\{3,4\}$](TEN_FIVE.md) throughout relative radius $1/50$. This leaves degrees two through four out of the eleven.
+
 * **Degree and probability.** [A simplex identity](SIMPLEX.md) gives $p\le2209/23425$ at every event of degree two on either side, with extra costs for shared neighbors. This holds for arbitrary sizes and probabilities. [Five inequalities](FIVE.md) exclude five neighbors from the eleven to either ten throughout relative radius $7/300$. See also [six other inequalities](NOFIVE.md) valid at arbitrary weights.
 
 * **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. With the same two context sizes [the ordered overlap sum](Q.md) satisfies $Q>18+1/36$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
@@ -56,7 +58,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps five11 fiveany triangle two11 wider nofive five ten_five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
