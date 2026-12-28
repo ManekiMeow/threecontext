@@ -31,6 +31,18 @@ DIRECTIONAL = {
     "Y": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
     "Z": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
     "XY": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
+    "XZ": (
+        "localize",
+        "cycles",
+        "triples",
+        "paths",
+        "frames",
+        "conditional",
+        "coverage",
+        "packing",
+        "intervals",
+    ),
+    "YZ55": ("localize", "cycles", "triples", "paths", "frames", "conditional", "intervals"),
 }
 
 
