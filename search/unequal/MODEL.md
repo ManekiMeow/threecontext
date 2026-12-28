@@ -58,3 +58,14 @@ $$
 0\le c+\sum r_ix_i\le c+10\sum|r_i|<0.
 $$
 This integer check alone decides separation. In particular a small positive numerical objective cannot settle a case.
+
+## Two 32-event uniform tests
+
+With uniform weights in each context, the same single-profile test excludes 328 of 1,078 orbits in $(10,10,12)$ and 418 of 1,435 in $(10,11,11)$, using maximal extensions. [local.py](local.py) checks [the first](uniform32a.json.gz) and [the second](uniform32b.json.gz) with the same integer procedure. In either case two events in a ten sharing at least two neighbors on each side share exactly two on each. In the first case order the targets by increasing size. In the second the degrees can also be exchanged simultaneously. Writing $ij$ for $(i,j)$, the remaining unordered type pairs for those intersections are
+
+| Sizes | Possible endpoint types after these tests |
+|---|---|
+| $(10,10,12)$ | 34 with 44, 35 with 43, 35 with 44, 44 with 44 |
+| $(10,11,11)$ | 34 with 44, 35 with 53, 44 with 44, up to exchange |
+
+The [three- and four-root argument](UNIFORM.md) is only claimed for the 31-event triple.

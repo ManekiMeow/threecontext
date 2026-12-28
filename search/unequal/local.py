@@ -5,12 +5,15 @@ import json
 from pathlib import Path
 from collections import Counter
 
-from profiles import catalog, sym
+from profiles import CASES, catalog, sym
 from unequal import Bank, View
 from verify import residual
 
 SHAPE = (10, 10, 11)
-FILE = Path(__file__).with_name("uniform31.json.gz")
+FILES = {
+    shape: Path(__file__).with_name(name + ".json.gz")
+    for shape, name in zip(CASES[1:], ("uniform31", "uniform32a", "uniform32b"), strict=True)
+}
 
 
 def orbit(entry):
@@ -32,11 +35,11 @@ def verdict(s, cert):
     return c + 10 * sum(map(abs, r.values())) < 0
 
 
-def generate():
+def generate(shape=SHAPE):
     from generate import solve, round_dual
 
     bad = []
-    for entry in sorted({orbit(e) for e in catalog(SHAPE, 1, 12, True, True)}):
+    for entry in sorted({orbit(e) for e in catalog(shape, 1, 12, True, True)}):
         s = make(entry)
         result = solve(s)
         if result.z[0] < -1e-8:
@@ -46,11 +49,12 @@ def generate():
     return bad
 
 
-def check():
-    records = catalog(SHAPE, 1, 12, True, True)
+def check(shape=SHAPE):
+    print(shape)
+    records = catalog(shape, 1, 12, True, True)
     cases = {orbit(e) for e in records}
     bad = set()
-    with gzip.open(FILE) as f:
+    with gzip.open(FILES[shape]) as f:
         for (o, dest, edge, n), cert in json.load(f):
             entry = tuple(o), dest, edge, tuple(map(tuple, n))
             if entry not in cases or entry in bad or not verdict(make(entry), cert):
@@ -79,4 +83,5 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    for shape in FILES:
+        check(shape)
