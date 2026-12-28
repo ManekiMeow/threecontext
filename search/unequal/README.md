@@ -6,11 +6,13 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Common neighbors.** [The common list bounds](COMMON.md) forbid $K_{2,6}, K_{3,5}, K_{4,4}$ between the tens, and $K_{2,7}, K_{3,6}, K_{4,5}, K_{5,4}$ from a ten into an eleven. These restrictions apply to all probabilities.
+
 * **From a ten to an eleven.** [At most four](FIVE11.md) events of the ten have degree at most two towards the eleven. Thus there are at least 26 edges between them, for any third context. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md).
 
 * **Degree and probability.** [A simplex identity](SIMPLEX.md) gives $p\le2209/23425$ at every event of degree two on either side, with extra costs for shared neighbors. This holds for arbitrary sizes and probabilities. [Five inequalities](FIVE.md) exclude five neighbors from the eleven to either ten throughout relative radius $7/300$. See also [six other inequalities](NOFIVE.md) valid at arbitrary weights.
 
-* **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. With the same two context sizes [the ordered overlap sum](Q.md) satisfies $Q>18+1/48$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
+* **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. With the same two context sizes [the ordered overlap sum](Q.md) satisfies $Q>18+1/36$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
 
 * **No near-uniform 31-event example.** [The wider interval proof](WIDER.md) excludes the entire relative radius $1/200$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
 
@@ -42,7 +44,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex rowcaps five11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common rowcaps five11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
