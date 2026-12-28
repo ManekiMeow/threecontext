@@ -370,3 +370,5 @@ $$
 Run `python3 -B -S joint_low_c.py` for the [integer certificate](joint_low_c.json.gz).
 
 [Balances for the simplex matrices](JOINT_SIMPLEX_TWO.md) determine all four cross products for a two-neighbor root in a maximal extension and add projection matrices without introducing new variables.
+
+[Energy and projected-root columns](JOINT_SIMPLEX_ENERGY.md) add products of the projected root against every multiplicity group and keep the covariance of edge amplitudes with squared overlaps.
