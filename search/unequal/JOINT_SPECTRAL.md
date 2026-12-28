@@ -274,3 +274,49 @@ the compression are at least one. Their total with the remaining $m-1$
 eigenvalues is $a-9$. The sum of squares is minimized by taking the
 first $a-m$ at one and the others equal, as $(m-9)/(m-1)<1$.
 `rank_cut(s)` implements this with the existing `B` root sums.
+
+## Projecting entire degree classes
+
+The [population moments](JOINT.md#counts-and-conditional-second-moments)
+provide the Gram of $W_U=10\sum_{i\in U}(f_i-p_i\psi)$ for classes $U$
+specified by a physical context and both ordered degrees. Each $W_U$
+lies in its own context and is orthogonal to the state. The sum over
+all classes of one context vanishes, so we may drop the last class of
+each. Use all ordered degrees in `full` mode or clip both to $[2,4]$ in
+`side` mode.
+
+The same pair data determine
+$$
+G_X(U,V)=(W_U,XW_V),\qquad H_X(U,V)=(YW_U,ZW_V)
+$$
+where $H_X$ uses classes of $X$ and the other two physical projections
+$Y,Z$ in increasing label order. Each pair contributes $100$ times
+its uncentered product minus $t_i t_j$. Thus $G_X$ uses
+$100(f_i,X f_j)-t_i t_j$. If either event belongs to $X$, this is
+the original centered Gram contribution. Otherwise the projection
+product is present in the two-root data. On the diagonal use
+$10t_i\|Xg_i\|^2-t_i^2$.
+For $H_X$ the contribution is $100(Yf_i,Zf_j)-t_i t_j$, whose first
+term vanishes on the diagonal by triangle freedom. Multiply off-diagonal
+profile averages by $a(a-1)$ or $ab$ and root averages by $a$.
+
+`population_projections(s, mode)` first uses the Grams of $XW_U$ and
+$(I-X)W_U$, omitting the identically zero columns of the latter.
+Then take all $W_U$ and append $YW_U,ZW_U$ for the classes of $X$.
+Every entry of the resulting Gram $M$ is an original product, an entry
+of $G$ or an entry of $H$. Assign each column to its own context or
+the projection that produced it. Let $D$ keep entries of $M$ between
+columns assigned to the same context and set the others to zero.
+Use both
+$$
+M\succeq 0,\qquad H_{\rm cap}D-20 M\succeq 0,
+$$
+where $H_{\rm cap}$ bounds $20F$ off the state. Indeed the restriction
+of the addition map from the direct sum of the three reduced contexts
+has squared norm $\|F|_{\psi^\perp}\|$. The bound applies even though
+the columns in each context need not be orthogonal.
+
+One representative $X$ of each size suffices to add necessary
+conditions. No new variables are needed. The direct calculation in
+`control_spectral.py` compares each matrix entry for both groupings
+with products of explicit projected vectors in all physical orders.

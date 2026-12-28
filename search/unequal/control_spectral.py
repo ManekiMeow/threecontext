@@ -181,6 +181,98 @@ def check_frame(data, bank, values):
     assert sum(c * values[k] for k, c in expression.items()) == 2 * values[0] * expected
 
 
+def check_population(data, bank, values, mode):
+    """Check all class-projection entries on vectors formed in physical orders."""
+    from collections import Counter
+
+    G, E = data.G, data.E
+    D, L = G[-1][-1], data.L
+    m = G[-1]
+    classes = []
+    for order in bank.aut:
+        ctx = tuple(data.C[i] for i in order)
+        members = defaultdict(list)
+        for side, side_members in enumerate(ctx):
+            for i in side_members:
+                degree = tuple(
+                    len(E[i].intersection(g)) for j, g in enumerate(ctx) if j != side
+                )
+                if mode == "side":
+                    degree = tuple(min(4, max(2, n)) for n in degree)
+                members[side, degree].append(i)
+        classes.append((ctx, members))
+    all_keys = {u for _, members in classes for u in members}
+    group = [sorted(u for u in all_keys if u[0] == side)[:-1] for side in range(3)]
+    kept = [u for part in group for u in part]
+    if not kept:
+        return
+    start, size = len(bank.blocks), len(bank.ids)
+    joint_spectral.population_projections(bank, mode)
+    assert len(bank.ids) == size
+    expected = Counter()
+    for ctx, members in classes:
+        vectors = {}
+        for u in kept:
+            mass = sum(m[i] for i in members[u])
+            for side, group_members in enumerate(ctx):
+                vectors[side, u] = [
+                    (
+                        j,
+                        10
+                        * (L // m[j])
+                        * (D * sum(G[j][i] for i in members[u]) - m[j] * mass),
+                    )
+                    for j in group_members
+                ]
+
+        @cache
+        def dot(u, v, vectors=vectors):
+            return sum(x * y * G[i][j] for i, x in vectors[u] for j, y in vectors[v])
+
+        index = 0
+
+        def record(columns, complement=False, frame=False):
+            nonlocal index
+            for i, u in enumerate(columns):
+                for j, v in enumerate(columns):
+                    value = dot(u, v)
+                    if complement:
+                        value = dot((u[1][0], u[1]), (v[1][0], v[1])) - value
+                    if frame:
+                        # All three larger controls use the trivial 20 F <= 60.
+                        value *= 40 if u[0] == v[0] else -20
+                    expected[index, i, j] += value
+            index += 1
+
+        for x in range(3):
+            if data.sizes.index(data.sizes[x]) != x:
+                continue
+            record([(x, u) for u in kept])
+            others = [(x, u) for u in kept if u[0] != x]
+            if others:
+                record(others, complement=True)
+            if group[x]:
+                columns = [(u[0], u) for u in kept] + [
+                    (y, u) for y in range(3) if y != x for u in group[x]
+                ]
+                record(columns)
+                record(columns, frame=True)
+        assert index == len(bank.blocks) - start
+        dot.cache_clear()
+    scale = D**3 * L**2 * len(bank.aut)
+    for k, block in enumerate(bank.blocks[start:]):
+        for i, row in enumerate(block):
+            for j, form in enumerate(row):
+                val = sum(v * values[t] for t, v in form.items())
+                assert val * scale == values[0] * expected[k, i, j], (
+                    data.sizes,
+                    mode,
+                    k,
+                    i,
+                    j,
+                )
+
+
 def check(sizes, gram):
     named, orders, records = observe(sizes, gram)
     data = named.data
@@ -194,6 +286,8 @@ def check(sizes, gram):
     assignment_joint_density(s, data, values)
     values.update(spectral_values(named, orders, s, values[0]))
     check_frame(data, s, values)
+    for mode in ("full", "side"):
+        check_population(data, s, values, mode)
     verify(s, values)
 
 

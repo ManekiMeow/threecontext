@@ -581,3 +581,117 @@ def rank_cut(s):
                 row.add(root(s, o, d, name), a * weight)
         bound = (a - m) * (m - 1) + (m - 9) ** 2
         s.pos.append((m - 1) * row - 100 * bound * s.one)
+
+
+def population_projections(s, mode="full"):
+    """Compress the three projections to sums of centered degree classes.
+
+    Grouping follows joint_population.rows. No new coordinates are needed
+    after apply. Use mode='side' to keep the largest Gram order at most 40.
+    """
+    from joint_population import rows
+
+    if mode not in ("full", "side"):
+        raise ValueError(mode)
+    shape = s.context_sizes
+    _, centre = rows(s, mode)
+    groups = [sorted({u for u, _ in centre if u[0] == side})[:-1] for side in range(3)]
+    kept = [k for group in groups for k in group]
+    if not kept:
+        return
+
+    def label(order, side, d):
+        x = order[side]
+        if [i for i in order if i != x] != sorted({0, 1, 2} - {x}):
+            d = d[::-1]
+        if mode == "side":
+            d = tuple(max(2, min(k, 4)) for k in d)
+        return x, d
+
+    # G[x,u,v] = <W_u, P_x W_v>. For classes u,v in X,
+    # H[u,v] = <P_y W_u, P_z W_v>, y < z the other two labels.
+    G, H = defaultdict(Form), defaultdict(Form)
+    for x, a in enumerate(shape):
+        order = x, *sorted({0, 1, 2} - {x})
+        o = tuple(shape[i] for i in order)
+        v = s.views[o]
+        for p in v.rows(0):
+            i, j = (label(order, 0, p.degree(h)) for h in (0, 1))
+            if i not in groups[x] or j not in groups[x]:
+                continue
+            prod = pair(s, o, p, "product")
+            for k in (1, 2):
+                m = p.inner([2], p.proj(0, k))
+                G[order[k], i, j].add(10 * m - prod, a * (a - 1))
+            h = p.inner(p.proj(0, 1), p.proj(1, 2))
+            H[i, j].add(10 * h - prod, a * (a - 1))
+        for d in degrees(v):
+            i = label(order, 0, d)
+            if i not in groups[x]:
+                continue
+            t2 = second(v, d)
+            for k, u in ((1, (o, d)), (2, reversed_root(o, d))):
+                G[order[k], i, i].add(10 * root(s, *u, "w") - t2, a)
+            H[i, i].add(t2, -a)
+        for y in range(x + 1, 3):
+            z = 3 - x - y
+            order = x, y, z
+            o = a, shape[y], shape[z]
+            for p in s.views[o].rows(1):
+                i, j = (label(order, h, p.degree(h)) for h in (0, 1))
+                if i not in groups[x] or j not in groups[y]:
+                    continue
+                m = p.inner([2], p.proj(0, 2))
+                prod = pair(s, o, p, "product")
+                G[z, i, j].add(10 * m - prod, a * shape[y])
+
+    def base(i, j):
+        return centre[min(i, j), max(i, j)]
+
+    def projection(x, i, j):
+        if x in (i[0], j[0]):
+            return base(i, j)
+        return G[x, min(i, j), max(i, j)]
+
+    def gram(keys, fn):
+        return [[fn(i, j) for j in keys] for i in keys]
+
+    high, _ = bounds(shape)
+    for x in range(3):
+        if shape.index(shape[x]) != x:
+            continue
+        y, z = sorted({0, 1, 2} - {x})
+        # The class Gram projected onto X and onto its orthogonal complement.
+        other = [k for k in kept if k[0] != x]
+        s.blocks.append(gram(kept, lambda i, j, x=x: projection(x, i, j)))
+        if other:
+            s.blocks.append(
+                gram(other, lambda i, j, x=x: base(i, j) - projection(x, i, j))
+            )
+        if not groups[x]:
+            continue
+
+        # All W classes, followed by their two projections from X.
+        cols = [(None, k) for k in kept] + [(p, k) for p in (y, z) for k in groups[x]]
+
+        def entry(left, right):
+            p, i = left
+            q, j = right
+            if p is None and q is None:
+                return base(i, j)
+            if p is None or q is None or p == q:
+                return projection(q if p is None else p, i, j)
+            return H[i, j] if p < q else H[j, i]
+
+        block = gram(cols, entry)
+        s.blocks.append(block)
+        owners = [k[0] if p is None else p for p, k in cols]
+        s.blocks.append(
+            [
+                [
+                    ((high if u == v else 0) - 20) * value
+                    for v, value in zip(owners, line)
+                ]
+                for u, line in zip(owners, block)
+            ]
+        )
