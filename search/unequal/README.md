@@ -8,11 +8,13 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Any two events of one ten miss at least seven columns in total opposite another ten.** The [two-step inequality](MIXED_HIGH.md) applies through a ten with arbitrary other sizes. In particular any two degrees from a ten to the eleven sum to at most 15. At most two events of the eleven can have degree at least eight towards either ten.
+
 * **At most one event of the eleven sees four members of both tens**, if a maximal extension at 31 events has all degrees in $\{3,4\}$. The [joint certificates](JOINT.md#the-first-integer-separation-at-31-events) also restrict the pair of tens to **32 through 35 edges**, with **66 through 71** incident with the eleven. Both results allow arbitrary probabilities.
 
 * **Every probability in either of two positive tens exceeds $2413/120000>1/50$.** [The proof](TT_HIGH_FLOOR.md) deletes one row of the reflected pair matrix and bounds the sum of singular values of a weighted sign matrix. It applies for arbitrary third size, weights and dimension.
 
-* **A sharp seventh-degree trace inequality for two tens.** For a third size $10+r$ with $r=1,2$, the [new frame polynomial](JOINT_SPECTRAL.md#a-sharp-seventh-degree-trace-inequality-for-two-tens) satisfies $\operatorname{tr}_{\psi^\perp} F P(2F-3I)\le191-27r$. The spectral relaxation attains the bound. The proof and projection-word expansion have an [integer and rational check](check_frame_cut.py). This uses no additional averaged coordinates.
+* **A sharp seventh-degree trace inequality for two tens.** For a third size $10+r$ with $r=1,2$, the [new frame polynomial](JOINT_SPECTRAL.md#a-sharp-seventh-degree-trace-inequality-for-two-tens) satisfies $\operatorname{tr}_{\psi^\perp} F P(2F-3I)\le191-27r$. The spectral relaxation attains the bound. The proof and projection-word expansion have an [integer and rational check](check_frame_cut.py). A [second sharp polynomial](JOINT_SPECTRAL.md#a-second-sharp-trace-bound-using-the-largest-positive-eigenvalue) also uses the comparison between the largest positive and the leading negative eigenvalues. Neither requires additional averaged coordinates.
 
 * **Every event of a ten has a two-step path that branches at the second step.** In either order of the other contexts, [some actual neighbor has at least two onward contacts](NO_SINGLETON_COVER.md). In particular when only two columns are missed, some third-context neighbor has exactly those two contacts. [A stronger bound](SINGLETON_MASS.md) forces positive total signed contribution through nonsingletons and controls the total probability of leaves whose targets are missed.
 
