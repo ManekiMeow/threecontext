@@ -227,3 +227,5 @@ $$
 [Counting three or more common neighbors](JOINT_CORR_ANY.md) extends the correlation argument to the full degree range. The rows use how many events in the third context the common list must reach. Run `python3 -B -S control_corr_any.py` for scalar checks and controls with large common lists.
 
 [Counting degrees at the two ends of a path](JOINT_TERMINAL.md) and [removing their common endpoint before centering](JOINT_TERMINAL_PROJECTION.md) give two families of Gram matrices. Neither family needs new variables or a degree restriction. Run `python3 -B -S control_terminal.py` and `python3 -B -S control_terminal_projection.py` to compare with direct sums.
+
+[Counting ordered paths with a squared amplitude](JOINT_SCATTER.md) distinguishes singleton lists, where Cauchy is exact, from longer lists. It also recovers a mixed moment involving the shared neighbors in both contexts. Run `python3 -B -S control_scatter.py` for direct counts.
