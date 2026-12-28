@@ -806,7 +806,7 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   (11,11,16) and (11,11,14) (50, 38 and 36 events; realizations of dimension 48, 36 and 34), built on pieces of PG(2,3).
   So 10+11 and 11+11 pairs occur, and no pair-level argument can exclude (10,11,11) or (11,11,11).
 * **Census (numerical).** Among pieces of PG(2,3): no (10,10) piece extends (best value 2.99450, a triangle and its sides
-  removed); one (10,11) piece, five of seven (11,11), four of six (10,12) and all three (11,12) pieces extend; among the
+  removed; the best (10,10) pattern found from random starts reaches 2.99676, `search/minimality_work/round11/`); one (10,11) piece, five of seven (11,11), four of six (10,12) and all three (11,12) pieces extend; among the
   nine (9,12) pieces only AG(2,3) extends, as Theorem 1.2 requires.
 * **Conjecture 3.58.** Any two contexts have at least 21 events together. This would give d_min = 20 and leave only
   (10,11,11) below 33 events.

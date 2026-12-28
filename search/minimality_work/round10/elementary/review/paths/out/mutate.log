@@ -1,0 +1,37 @@
+swapped        unchanged source: rows  1154  differing from the statement 0  the same set of rows as the stored ones: True
+swapped_twice  unchanged source: rows    45  differing from the statement 0  the same set of rows as the stored ones: True
+pathcov        unchanged source: rows  2241  differing from the statement 0  the same set of rows as the stored ones: True
+wedges         unchanged source: rows  4120  differing from the statement 0  the same set of rows as the stored ones: True
+0 swapped        '10 * d[0])' -> '9 * d[0])' : noticed in 1 rows {'E 89': 1}
+1 swapped        '10 * d[1])' -> '10 * d[0])' : noticed in 1 rows {'E 89': 1}
+2 swapped        'd[dest] - int(not dest)' -> 'd[dest]' : noticed in 44 rows {'I 90': 44}
+3 swapped        '10 * (10 - d[dest])' -> '10 * (9 - d[dest])' : noticed in 53 rows {'I 91': 53}
+4 swapped        'freq = 9 + dest' -> 'freq = 10' : noticed in 89 rows {'E 89': 2, 'I 90': 43, 'I 91': 44}
+5 swapped        'for dest, k in enumerate([h, (0, h[0])])' -> 'for dest, k in enumerate([h, (0, h[1])])' : noticed in 18 rows {'I 90 AssertionError': 9, 'I 91 AssertionError': 9}
+6 swapped        '10 * p.counts[2][2])' -> '9 * p.counts[2][2])' : noticed in 1 rows {'E 89': 1}
+7 swapped        'p.proj(0, 1)), 9 * m)' -> 'p.proj(0, 2)), 9 * m)' : noticed in 1 rows {'E 89': 1}
+8 swapped        't - 2 * x + a' -> 't - x + a' : noticed in 44 rows {'I 91': 44}
+9 swapped        'den // (k - m)' -> 'den // k' : noticed in 44 rows {'I 91': 44}
+10 swapped        'den // m)' -> 'den)' : noticed in 43 rows {'I 90': 43}
+11 swapped        'A, B, C = -1 * s.one, -1 * s.one, Form()' -> 'A, B, C = -1 * s.one, Form(), Form()' : noticed in 1 rows {'E 89': 1}
+12 swapped_twice  '10 * p.degree()[1]' -> '10 * p.degree()[0]' : noticed in 1 rows {'E 43': 1}
+13 swapped_twice  '9 * m)' -> '10 * m)' : noticed in 1 rows {'E 43': 1}
+14 swapped_twice  's.rows(1, d[::-1])' -> 's.rows(1, d)' : noticed in 40 rows {'G 42 AssertionError': 17, 'G 42 ValueError': 23}
+15 swapped_twice  'k = 1 if d <= d[::-1] else 2' -> 'k = 1' : noticed in 20 rows {'G 42': 20}
+16 swapped_twice  'min(4, e[1])' -> 'min(4, e[0])' : noticed in 44 rows {'G 42 AssertionError': 44}
+17 pathcov        'd[0] * B[d] - H[d], a' -> 'd[1] * B[d] - H[d], a' : noticed in 40 rows {'I 35': 40}
+18 pathcov        'a * (d[0] * z[d] - t[d])' -> 'a * (d[0] * z[d] - 2 * t[d])' : noticed in 44 rows {'I 35': 44}
+19 pathcov        'm * p.r, p.g[j][j]' -> 'p.r, p.g[j][j]' : noticed in 154 rows {'G 63': 154}
+20 pathcov        '2 * total(d[dest] * H[d] for d in t)' -> 'total(d[dest] * H[d] for d in t)' : noticed in 1 rows {'G 71': 1}
+21 pathcov        '+ 2 * total(H.values())' -> '+ total(H.values())' : noticed in 1 rows {'G 71': 1}
+22 pathcov        'a * s.energy[p.renamed(True, False).counts] - b * u' -> 'a * s.energy[p.counts] - b * u' : noticed in 1212 rows {'I 28': 1212}
+23 wedges         '10 * a - 9 * u, 10 * b - 9 * v' -> '10 * a - 9 * v, 10 * b - 9 * u' : noticed in 1212 rows {'I 60': 1212}
+24 wedges         'h[d] - d[0] * H' -> 'h[d] - d[1] * H' : noticed in 40 rows {'E 70': 40}
+25 wedges         'p.degree(i)[::-1] if dest else p.degree(i)' -> 'p.degree(i)' : noticed in 14 rows {'I 132 AssertionError': 11, 'I 132': 3}
+26 wedges         '(9 + dest) * total' -> '9 * total' : noticed in 15 rows {'I 132': 15}
+27 wedges         'sums.add(f[d, a], -1)' -> 'sums.add(f[d, a], -2)' : noticed in 5 rows {'E 130': 1, 'I 132': 4}
+28 wedges         'if not dest and a == b:' -> 'if a == b:' : noticed in 5 rows {'I 132': 5}
+29 wedges         '(den // m) * x' -> 'x' : noticed in 29 rows {'I 132': 29}
+30 wedges         'int(flip)' -> 'int(not flip)' : noticed in 30 rows {'E 130': 1, 'I 132': 29}
+31 wedges         'for b in A[e])\n            )' -> 'for b in A[d])\n            )' : noticed in 84 rows {'I 85': 84}
+32 wedges         'if d[1] <= 2:' -> 'if d[1] <= 3:' : noticed in 329 rows {'E 82': 60, 'I 80 AssertionError': 6, 'I 85': 156, 'I 90': 69, 'I 132': 11, 'I 132 AssertionError': 3, 'G 101': 24}

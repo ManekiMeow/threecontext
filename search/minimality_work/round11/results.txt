@@ -5,17 +5,19 @@ For fixed G this is one convex problem (pair.py).  Its value is the largest squa
 third context whose events form no triangle with G.  The value is 1 exactly when a paradox exists.  Check: 1.0000000 for both pairs
 of H33 (points-lines 9,12 and lines-lines 12,12).
 
-1. Ten and eleven events: possible.  ten_eleven.json (35 edges) has value 1.0000000002.  robust.py: all linear conditions hold with every
-   matrix block positive definite (smallest eigenvalue 2.5e-6, equation residual 1e-15), so exact solutions exist nearby.  With this
-   pattern the smallest third context found has about 29 events (small.py), far more than eleven.
+The same reduction is Proposition 3.52 (search/pair_reduction.py computes theta, 3 = paradox); pair.py was written without looking it up.
+
+1. Ten and eleven events: possible.  Known since Proposition 3.57 (certified graph with contexts 10, 11, 29).  Found again from a random start:
+   ten_eleven.json (35 edges) has value 1.0000000002.  robust.py: all linear conditions hold with every matrix block positive definite
+   (smallest eigenvalue 2.5e-6, equation residual 1e-15).  The smallest third context found for this pattern has about 29 events (small.py).
    Consequence: statements "for any third context" cannot settle (10,11,11).  The size of the third context has to be used.
 
-2. Two tens: apparently impossible, by a small margin.  Best value 0.986498 (ten_ten.json): 34 edges, in each context six events of
-   degree 3 and four of degree 4, probabilities 0.0974, 0.0984, 0.1029, two four-cycles.  Four of eight random starts end at this
-   pattern, and none of its 2,344 single changes (one edge added, removed or moved) exceeds 0.9832 (swaps.py).
-   If proved, this excludes (10,10,11) and (10,10,12) together.
-   For comparison: the best known 30-event near miss has top eigenvalue 2.916 of the sum of the three projections (3 = paradox).
-   Two tens with an unrestricted third context reach at least 2.9865.  So limiting the third context gives much more room.
+2. Two tens: apparently impossible, by a small margin.  Best value 0.986498, theta 2.99676 (ten_ten.json): 34 edges, in each context six
+   events of degree 3 and four of degree 4, probabilities 0.0974, 0.0984, 0.1029, two four-cycles.  Four of eight random starts end at this
+   pattern, and none of its 2,344 single changes (one edge added, removed or moved) exceeds 0.9832 (swaps.py).  It is a better near miss than
+   the best piece of PG(2,3) in the census of RESULTS.md (a triangle and its sides removed: value 0.978263, theta 2.99450).
+   This supports Conjecture 3.58 (any two contexts have at least 21 events together).  If two tens are excluded, so are (10,10,11) and
+   (10,10,12).  For comparison: the best known 30-event near miss has theta 2.916.  Limiting the third context gives much more room.
 
 3. The individual events of the third context are needed.  If the third context is replaced by one operator 0 <= P <= 1 with
    P psi = psi and <g_a|P|g_b> = 0 on every edge (rel.py), two tens reach 1.0000 within seconds from random starts.

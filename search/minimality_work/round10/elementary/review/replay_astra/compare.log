@@ -1,0 +1,6 @@
+Original keep agrees leaf 3234
+Original keep agrees noleaf 1646
+Original negative-weight test [] rejected
+Original negative-weight test ['-O'] -17592186044416 0 True
+Leaf (1,9), 10p bound 80/297
+Original cap check with deliberately false leaf cap (1, 9) 1 4 0.25 0.26936026936026936 True

@@ -1,0 +1,32 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+0 H33 (9,12,12) [9, 12, 12] support edges 96 max of q_B+q_C 0.7500 max p 0.1111
+0 H33 (9,12,12) [9, 12, 12] completed edges 96 max of q_B+q_C 0.7500 max p 0.1111
+1 blow-up point-C (10, 12, 13) [10, 12, 13] support edges 110 max of q_B+q_C 0.9100 max p 0.1111
+1 blow-up point-C (10, 12, 13) [10, 12, 13] completed edges 110 max of q_B+q_C 0.9100 max p 0.1111
+2 blow-up point-B (10, 13, 12) [10, 13, 12] support edges 110 max of q_B+q_C 0.9100 max p 0.1111
+2 blow-up point-B (10, 13, 12) [10, 13, 12] completed edges 110 max of q_B+q_C 0.9100 max p 0.1111
+3 blow-up B-C (9, 13, 13) [9, 13, 13] support edges 107 max of q_B+q_C 0.9100 max p 0.1111
+3 blow-up B-C (9, 13, 13) [9, 13, 13] completed edges 107 max of q_B+q_C 0.9100 max p 0.1111
+4 double point-C (11,12,14) [11, 12, 14] support edges 124 max of q_B+q_C 0.9244 max p 0.1111
+4 double point-C (11,12,14) [11, 12, 14] completed edges 124 max of q_B+q_C 0.9244 max p 0.1111
+5 point-C+point-B (11,13,13) [11, 13, 13] support edges 125 max of q_B+q_C 0.9494 max p 0.1111
+5 point-C+point-B (11,13,13) [11, 13, 13] completed edges 125 max of q_B+q_C 0.9494 max p 0.1111
+6 complex point-C (10,12,13) [10, 12, 13] support edges 110 max of q_B+q_C 0.9275 max p 0.1111
+6 complex point-C (10,12,13) [10, 12, 13] completed edges 110 max of q_B+q_C 0.9275 max p 0.1111
+10 blow certified 10_11_29 on ctx1-ctx2 [10, 12, 30] support edges 232 max of q_B+q_C 0.8641 max p 0.1041
+10 blow certified 10_11_29 on ctx1-ctx2 [10, 12, 30] completed edges 232 max of q_B+q_C 0.8641 max p 0.1041
+11 blow certified 10_11_29 on ctx0-ctx1 [11, 12, 29] support edges 238 max of q_B+q_C 0.8951 max p 0.1041
+11 blow certified 10_11_29 on ctx0-ctx1 [11, 12, 29] completed edges 238 max of q_B+q_C 0.8951 max p 0.1041
+12 blow certified 11_11_16 on ctx1-ctx2 [11, 12, 17] support edges 153 max of q_B+q_C 0.8904 max p 0.0952
+12 blow certified 11_11_16 on ctx1-ctx2 [11, 12, 17] completed edges 153 max of q_B+q_C 0.8904 max p 0.0952
+13 blow certified 11_11_16 on ctx0-ctx1 [12, 12, 16] support edges 156 max of q_B+q_C 0.8897 max p 0.0952
+13 blow certified 11_11_16 on ctx0-ctx1 [12, 12, 16] completed edges 156 max of q_B+q_C 0.8897 max p 0.0952
+largest |sum| per equation line: {'E swapped.py:apply:89': '1.9e-15', 'E swapped_twice.py:apply:43': '2.9e-15', 'E wedges.py:apply:70': '1.1e-16', 'E wedges.py:apply:82': '3.5e-18', 'E wedges.py:apply:130': '1.4e-17', 'E swapped.py:apply:83': '6.9e-17'} pathcov 71: 2.2e-13
+line 130, classes with pairs that have several common neighbours (no equation claimed): 1.5e-02
+lowest value per inequality line: {'I swapped.py:apply:90': '0.0e+00', 'I swapped.py:apply:91': '0.0e+00', 'I pathcov.py:apply:28': '-1.0e-17', 'I wedges.py:apply:60': '-1.3e-16', 'I wedges.py:apply:63': '0.0e+00', 'I pathcov.py:apply:35': '0.0e+00', 'I wedges.py:apply:85': '0.0e+00', 'I wedges.py:apply:90': '0.0e+00', 'I wedges.py:apply:80': '0.0e+00', 'I wedges.py:apply:132': '0.0e+00'}
+{'E swapped.py:apply:89': 66, 'I swapped.py:apply:90': 386, 'I swapped.py:apply:91': 386, 'E swapped_twice.py:apply:43': 22, 'I pathcov.py:apply:28': 1134, 'I wedges.py:apply:60': 2268, 'I wedges.py:apply:63': 1134, 'I pathcov.py:apply:35': 556, 'E wedges.py:apply:70': 278, 'E wedges.py:apply:82': 556, 'I wedges.py:apply:85': 1390, 'I wedges.py:apply:90': 1390, 'I wedges.py:apply:80': 13900, 'I wedges.py:apply:132': 438, 'E wedges.py:apply:130': 144, 'E swapped.py:apply:83': 104, 'configurations': 22, 'complex': np.int64(2)}
+
+real	0m4.081s
+user	0m4.022s
+sys	0m0.036s
