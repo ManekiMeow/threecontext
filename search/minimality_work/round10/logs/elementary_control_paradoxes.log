@@ -1,0 +1,320 @@
+forms 51 rank 16
+eq rows with these forms 106 rows with partial sums, not corrected 148
+pos rows with these forms 82 rows with partial sums, not corrected 56
+blk rows with these forms 628 rows with partial sums, not corrected 78
+0 H33 (9,12,12) types and classes (12, 3)
+
+== 0 H33 (9,12,12) [9, 12, 12] row sums 3e-16 lowest eigenvalue -9e-17 max p 0.1111
+types 12 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 759 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         6 of 6, worst -0.083
+      fan.py:apply:127                           3 of 21, worst -0.091
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          351 of 351, worst -1.125
+      projections.py:grouped:171                 21 of 21, worst -0.096
+      projections.py:through_cell:265            1 of 9, worst -0.063
+      projections.py:through_cell:267            35 of 80, worst -0.200
+pos : conditions that hold in all 341 nonzero rows: 44
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.421
+      coupled.py:Q:159                           1 of 1, worst -0.085
+      curvature.py:apply:71                      1 of 1, worst -0.002
+blk : conditions that hold in all 127 nonzero rows: 42
+   violated:
+
+SUMMARY n = 12 nonzero rows {'eq': 759, 'pos': 341, 'blk': 127}
+inequalities : lines that hold everywhere 44 , lines that fail: ['coupled.py:D:159', 'coupled.py:Q:159', 'curvature.py:apply:71']
+Gram blocks : lines that hold everywhere 42 , lines that fail: []
+forms 136 rank 37
+eq rows with these forms 187 rows with partial sums, not corrected 394
+pos rows with these forms 163 rows with partial sums, not corrected 392
+blk rows with these forms 1574 rows with partial sums, not corrected 638
+1 blow-up point-C (10, 12, 13) types and classes (88, 8)
+
+== 1 blow-up point-C (10, 12, 13) [10, 12, 13] row sums 3e-16 lowest eigenvalue -6e-17 max p 0.1111
+types 88 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 1321 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         10 of 16, worst -0.013
+      fan.py:apply:127                           16 of 56, worst -0.130
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          352 of 352, worst -1.000
+      projections.py:grouped:171                 42 of 56, worst -0.130
+      projections.py:grouped:173                 8 of 71, worst -0.114
+      projections.py:through_cell:267            55 of 200, worst -0.244
+pos : conditions that hold in all 1470 nonzero rows: 46
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.522
+      coupled.py:Q:159                           1 of 1, worst -0.124
+      curvature.py:apply:71                      1 of 1, worst -0.004
+blk : conditions that hold in all 431 nonzero rows: 42
+   violated:
+forms 136 rank 37
+eq rows with these forms 187 rows with partial sums, not corrected 394
+pos rows with these forms 163 rows with partial sums, not corrected 392
+blk rows with these forms 1574 rows with partial sums, not corrected 638
+2 blow-up point-B (10, 13, 12) types and classes (88, 8)
+
+== 2 blow-up point-B (10, 13, 12) [10, 13, 12] row sums 3e-16 lowest eigenvalue -8e-17 max p 0.1111
+types 88 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 1321 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         10 of 16, worst -0.013
+      fan.py:apply:127                           16 of 56, worst -0.130
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          352 of 352, worst -1.000
+      projections.py:grouped:171                 42 of 56, worst -0.130
+      projections.py:grouped:173                 8 of 71, worst -0.114
+      projections.py:through_cell:267            55 of 200, worst -0.244
+pos : conditions that hold in all 1470 nonzero rows: 46
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.522
+      coupled.py:Q:159                           1 of 1, worst -0.124
+      curvature.py:apply:71                      1 of 1, worst -0.004
+blk : conditions that hold in all 431 nonzero rows: 42
+   violated:
+forms 102 rank 32
+eq rows with these forms 154 rows with partial sums, not corrected 354
+pos rows with these forms 125 rows with partial sums, not corrected 275
+blk rows with these forms 1238 rows with partial sums, not corrected 424
+3 blow-up B-C (9, 13, 13) types and classes (57, 6)
+
+== 3 blow-up B-C (9, 13, 13) [9, 13, 13] row sums 3e-16 lowest eigenvalue -5e-17 max p 0.1111
+types 57 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 1146 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         12 of 12, worst -0.114
+      fan.py:apply:127                           18 of 42, worst -0.130
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          356 of 356, worst -1.000
+      projections.py:grouped:171                 42 of 42, worst -0.137
+      projections.py:grouped:173                 12 of 56, worst -0.134
+      projections.py:through_cell:267            67 of 157, worst -0.286
+pos : conditions that hold in all 1070 nonzero rows: 46
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.522
+      coupled.py:Q:159                           1 of 1, worst -0.124
+      curvature.py:apply:71                      1 of 1, worst -0.004
+blk : conditions that hold in all 309 nonzero rows: 42
+   violated:
+4 double point-C (11,12,14) has a larger context, skipped
+forms 204 rank 53
+eq rows with these forms 271 rows with partial sums, not corrected 531
+pos rows with these forms 241 rows with partial sums, not corrected 731
+blk rows with these forms 2246 rows with partial sums, not corrected 1357
+5 point-C+point-B (11,13,13) types and classes (171, 12)
+
+== 5 point-C+point-B (11,13,13) [11, 13, 13] row sums 3e-16 lowest eigenvalue -6e-17 max p 0.1111
+types 171 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 1814 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         24 of 24, worst -0.017
+      fan.py:apply:127                           36 of 84, worst -0.130
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          356 of 356, worst -1.000
+      projections.py:grouped:171                 84 of 84, worst -0.124
+      projections.py:grouped:173                 20 of 105, worst -0.136
+      projections.py:through_cell:267            125 of 296, worst -0.286
+pos : conditions that hold in all 2547 nonzero rows: 46
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.593
+      coupled.py:Q:159                           1 of 1, worst -0.161
+      curvature.py:apply:71                      1 of 1, worst -0.005
+blk : conditions that hold in all 681 nonzero rows: 42
+   violated:
+forms 136 rank 37
+eq rows with these forms 187 rows with partial sums, not corrected 394
+pos rows with these forms 163 rows with partial sums, not corrected 392
+blk rows with these forms 1574 rows with partial sums, not corrected 638
+6 complex point-C (10,12,13) types and classes (88, 8)
+
+== 6 complex point-C (10,12,13) [10, 12, 13] row sums 3e-16 lowest eigenvalue -9e-17 max p 0.1111
+types 88 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 1321 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         10 of 16, worst -0.013
+      fan.py:apply:127                           16 of 56, worst -0.130
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          352 of 352, worst -1.000
+      projections.py:grouped:171                 42 of 56, worst -0.130
+      projections.py:grouped:173                 8 of 71, worst -0.114
+      projections.py:through_cell:267            55 of 200, worst -0.244
+pos : conditions that hold in all 1470 nonzero rows: 46
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.522
+      coupled.py:Q:159                           1 of 1, worst -0.124
+      curvature.py:apply:71                      1 of 1, worst -0.004
+blk : conditions that hold in all 431 nonzero rows: 42
+   violated:
+
+SUMMARY n = 13 nonzero rows {'eq': 6923, 'pos': 8027, 'blk': 2283}
+inequalities : lines that hold everywhere 46 , lines that fail: ['coupled.py:D:159', 'coupled.py:Q:159', 'curvature.py:apply:71']
+Gram blocks : lines that hold everywhere 42 , lines that fail: []
+forms 187 rank 48
+eq rows with these forms 250 rows with partial sums, not corrected 510
+pos rows with these forms 222 rows with partial sums, not corrected 699
+blk rows with these forms 1964 rows with partial sums, not corrected 1234
+4 double point-C (11,12,14) types and classes (165, 11)
+
+== 4 double point-C (11,12,14) [11, 12, 14] row sums 3e-16 lowest eigenvalue -6e-17 max p 0.1111
+types 165 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 1726 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         22 of 22, worst -0.045
+      fan.py:apply:127                           33 of 77, worst -0.167
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          352 of 352, worst -1.000
+      projections.py:grouped:171                 77 of 77, worst -0.159
+      projections.py:grouped:173                 18 of 96, worst -0.144
+      projections.py:through_cell:267            115 of 272, worst -0.286
+pos : conditions that hold in all 2457 nonzero rows: 46
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.593
+      coupled.py:Q:159                           1 of 1, worst -0.161
+      curvature.py:apply:71                      1 of 1, worst -0.005
+blk : conditions that hold in all 643 nonzero rows: 42
+   violated:
+
+SUMMARY n = 14 nonzero rows {'eq': 1726, 'pos': 2457, 'blk': 643}
+inequalities : lines that hold everywhere 46 , lines that fail: ['coupled.py:D:159', 'coupled.py:Q:159', 'curvature.py:apply:71']
+Gram blocks : lines that hold everywhere 42 , lines that fail: []
+forms 221 rank 64
+eq rows with these forms 296 rows with partial sums, not corrected 884
+pos rows with these forms 270 rows with partial sums, not corrected 2177
+blk rows with these forms 2520 rows with partial sums, not corrected 5099
+13 blow certified 11_11_16 on ctx0-ctx1 types and classes (492, 13)
+
+== 13 blow certified 11_11_16 on ctx0-ctx1 [12, 12, 16] row sums 3e-16 lowest eigenvalue -3e-17 max p 0.0952
+types 492 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 2625 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         26 of 26, worst -0.030
+      fan.py:apply:127                           39 of 91, worst -0.231
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          356 of 356, worst -1.000
+      projections.py:grouped:171                 91 of 91, worst -0.213
+      projections.py:grouped:173                 24 of 118, worst -0.235
+      projections.py:through_cell:267            139 of 336, worst -0.615
+pos : conditions that hold in all 6184 nonzero rows: 48
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.045
+      coupled.py:Q:159                           1 of 1, worst -0.079
+blk : conditions that hold in all 1280 nonzero rows: 42
+   violated:
+
+SUMMARY n = 16 nonzero rows {'eq': 2625, 'pos': 6184, 'blk': 1280}
+inequalities : lines that hold everywhere 48 , lines that fail: ['coupled.py:D:159', 'coupled.py:Q:159']
+Gram blocks : lines that hold everywhere 42 , lines that fail: []
+forms 459 rank 112
+eq rows with these forms 596 rows with partial sums, not corrected 1183
+pos rows with these forms 539 rows with partial sums, not corrected 2902
+blk rows with these forms 4656 rows with partial sums, not corrected 6624
+10 blow certified 10_11_29 on ctx1-ctx2 types and classes (675, 27)
+
+== 10 blow certified 10_11_29 on ctx1-ctx2 [10, 12, 30] row sums 3e-16 lowest eigenvalue -2e-17 max p 0.1041
+types 675 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 4016 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         38 of 54, worst -0.050
+      fan.py:apply:127                           58 of 189, worst -0.500
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          352 of 352, worst -1.000
+      projections.py:grouped:171                 140 of 189, worst -0.500
+      projections.py:grouped:173                 30 of 232, worst -0.505
+      projections.py:through_cell:267            223 of 656, worst -1.000
+      whole.py:split:142                         180 of 180, worst -1.000
+pos : conditions that hold in all 8705 nonzero rows: 48
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.009
+      coupled.py:Q:159                           1 of 1, worst -0.060
+      curvature.py:apply:71                      1 of 1, worst -0.009
+blk : conditions that hold in all 1917 nonzero rows: 42
+   violated:
+forms 476 rank 120
+eq rows with these forms 618 rows with partial sums, not corrected 1356
+pos rows with these forms 561 rows with partial sums, not corrected 3700
+blk rows with these forms 4935 rows with partial sums, not corrected 8588
+11 blow certified 10_11_29 on ctx0-ctx1 types and classes (840, 28)
+
+== 11 blow certified 10_11_29 on ctx0-ctx1 [11, 12, 29] row sums 3e-16 lowest eigenvalue -3e-17 max p 0.1041
+types 840 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 4422 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         56 of 56, worst -0.050
+      fan.py:apply:127                           84 of 196, worst -0.487
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          356 of 356, worst -1.000
+      projections.py:grouped:171                 196 of 196, worst -0.474
+      projections.py:grouped:173                 45 of 243, worst -0.489
+      projections.py:through_cell:267            307 of 686, worst -1.000
+      whole.py:split:142                         207 of 207, worst -1.000
+pos : conditions that hold in all 10431 nonzero rows: 48
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.009
+      coupled.py:Q:159                           1 of 1, worst -0.060
+      curvature.py:apply:71                      1 of 1, worst -0.009
+blk : conditions that hold in all 2200 nonzero rows: 42
+   violated:
+forms 255 rank 72
+eq rows with these forms 343 rows with partial sums, not corrected 913
+pos rows with these forms 310 rows with partial sums, not corrected 2350
+blk rows with these forms 2862 rows with partial sums, not corrected 5583
+12 blow certified 11_11_16 on ctx1-ctx2 types and classes (551, 15)
+
+== 12 blow certified 11_11_16 on ctx1-ctx2 [11, 12, 17] row sums 3e-16 lowest eigenvalue -5e-18 max p 0.0952
+types 551 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 2841 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         30 of 30, worst -0.021
+      fan.py:apply:127                           45 of 105, worst -0.259
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          356 of 356, worst -1.000
+      projections.py:grouped:171                 105 of 105, worst -0.249
+      projections.py:grouped:173                 27 of 135, worst -0.256
+      projections.py:through_cell:267            161 of 384, worst -0.672
+pos : conditions that hold in all 6928 nonzero rows: 48
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.045
+      coupled.py:Q:159                           1 of 1, worst -0.079
+blk : conditions that hold in all 1429 nonzero rows: 42
+   violated:
+forms 221 rank 64
+eq rows with these forms 296 rows with partial sums, not corrected 884
+pos rows with these forms 270 rows with partial sums, not corrected 2177
+blk rows with these forms 2526 rows with partial sums, not corrected 5099
+13 blow certified 11_11_16 on ctx0-ctx1 types and classes (492, 13)
+
+== 13 blow certified 11_11_16 on ctx0-ctx1 [12, 12, 16] row sums 3e-16 lowest eigenvalue -3e-17 max p 0.0952
+types 492 not in the list 0 weight outside 0.000 [] values without variable 0 []
+eq : conditions that hold in all 2625 nonzero rows: 33
+   violated:
+      elem.py:counts:100                         26 of 26, worst -0.030
+      fan.py:apply:127                           39 of 91, worst -0.231
+      model.py:exchange:107                      1 of 1, worst -1.000
+      model.py:exchange:109                      1 of 1, worst -1.000
+      model.py:link:191                          356 of 356, worst -1.000
+      projections.py:grouped:171                 91 of 91, worst -0.213
+      projections.py:grouped:173                 24 of 118, worst -0.235
+      projections.py:through_cell:267            139 of 336, worst -0.615
+pos : conditions that hold in all 6184 nonzero rows: 48
+   violated:
+      coupled.py:D:159                           1 of 1, worst -0.045
+      coupled.py:Q:159                           1 of 1, worst -0.079
+blk : conditions that hold in all 1280 nonzero rows: 42
+   violated:
+
+SUMMARY n = 30 nonzero rows {'eq': 13904, 'pos': 32248, 'blk': 6826}
+inequalities : lines that hold everywhere 48 , lines that fail: ['coupled.py:D:159', 'coupled.py:Q:159', 'curvature.py:apply:71']
+Gram blocks : lines that hold everywhere 42 , lines that fail: []

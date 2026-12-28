@@ -154,7 +154,16 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
        On the edge from a leaf x to its single neighbour y the model has two tangents of c_x <= c_y (1 - 9 c_y)/(1 - 5 c_y) (Proposition 3.83b).
    verify.py derives the lists of pair types from the facts, builds the model and checks the certificate with integers only.
    (a) alone says: a (10,10,10) paradox has an event with a single neighbour in another context, provided that every condition of the model is
-   valid. The conditions were read line by line once; an independent check of them is still missing, so RESULTS.md does not use this.
+   valid. The conditions were read line by line once, and there is a numerical control of the whole model (directory elementary/control):
+   evalmodel.py computes every averaged variable from its definition for given vectors, without using the code of the model. Then
+   - formal.py: on formal (10,10,10) configurations (genuine graphs, random Hermitian Gram matrices with the right zeros and row sums, not
+     positive) all 27,630 equations hold; the trace row 10 N - 3 Y of curvature.py and the row for Q agree with their definitions to ten
+     digits; the rows that count events hold.
+   - realtest.py: the context size n is made a parameter; n = 10 gives back the model row by row, except for the degree caps. On
+     eleven true paradoxes with contexts of at most n = 12, 13, 14, 16, 30 events (H33, six blow-ups of it, blow-ups of the certified
+     (10,11,29) and (11,11,16) paradoxes) every inequality and every Gram block holds: 48 and 42 code lines, about 50,000 nonzero rows.
+   Not covered by this control: the facts used as input, that is the degree caps, the leaf bound and its tangents, the path facts, strict
+   expansion and Q <= 81/4. They rest on written proofs. A review by a second reader is still missing, so RESULTS.md does not use this.
    The exact controls of the branch for these modules (audit_*.py: H33, a refinement of it, and a formal Hermitian (10,10,10) configuration on
    which all identities must hold) were rerun and pass.
 
