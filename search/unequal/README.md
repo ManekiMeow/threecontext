@@ -10,7 +10,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. For $(10,10,11)$, [the ordered overlap sum](Q.md) satisfies $Q>18+3/250$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
 
-* **No near-uniform 31-event example.** [The tightened count](NEAR31.md) now excludes the entire relative radius $1/2000$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
+* **No near-uniform 31-event example.** [The wider interval proof](WIDER.md) excludes the entire relative radius $1/200$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
 
 * **$(10,10,11)$.** [At least two of the eleven-event context's 22 directed degrees must be two or five](UNIFORM.md) if $|s p_i-1|\le1/2000$ in every size $s$ context. This includes actual nonzero supports. Two exceptional directions could belong to one event. Equation (1) gives a stronger bound depending on degrees in both tens. The proof couples local three- and four-event Gram matrices to a global count of common neighbors.
 * **$(10,11,11)$.** [Every maximal triangle-free extension has some event of degree at least four towards another context](SUBCUBIC.md), for arbitrary probabilities. The [integer dual](maximal.json.gz) uses 552 positive semidefinite blocks. The word maximal matters since additional permitted edges can carry zero amplitude.
@@ -40,7 +40,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex nofive four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex wider nofive four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done

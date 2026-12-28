@@ -36,13 +36,13 @@ def inputs():
         raise ValueError("distant pair")
 
 
-def mass(s, w, n, k):
+def mass(s, w, n, k, denom=D):
     # w = ten times the mass of k events in a size n context
-    value = D * (n * w - 10 * k * s.one)
+    value = denom * (n * w - 10 * k * s.one)
     s.pos.extend([10 * k * s.one - value, 10 * k * s.one + value])
 
 
-def pair(entry):
+def pair(entry, denom=D, *, complement=False, two=False):
     o, dest, edge, n = entry
     s = Bank(o)
     v = View(s, o)
@@ -50,19 +50,29 @@ def pair(entry):
     v.limit(p, False)
     s.eq.append(p.r - s.one)
     for i in (1, 2):
-        mass(s, p.g[i][i], 10, 1)
+        mass(s, p.g[i][i], 10, 1, denom)
     for i, (side, mask) in enumerate(p.cells, 3):
-        mass(s, p.g[i][i], o[side], n[side][mask - 1])
+        mass(s, p.g[i][i], o[side], n[side][mask - 1], denom)
+    if complement:
+        for side in (1, 2):
+            rows = [j for j, (a, _) in enumerate(p.cells, 3) if a == side]
+            w = 10 * s.one - fans.total(p.g[j][j] for j in rows)
+            mass(s, w, o[side], o[side] - sum(n[side]), denom)
+    if two:
+        if n[2][2] != 1:
+            raise ValueError("the common cell must be a singleton")
+        j = p.cell(2, 3)
+        s.eq.append(p.g[1][j] + p.g[2][j] - p.g[j][j])
     return s
 
 
-def fan(k, b, c):
+def fan(k, b, c, denom=D):
     s = fans.gram(k, b, c)
     g = s.blocks[0]
     for i in range(1, k + 1):
         p = s.var("prob", i)
         g[0][i] = g[i][0] = g[i][i] = p
-        mass(s, p, 10, 1)
+        mass(s, p, 10, 1, denom)
     # Rebuild cell masses and state equations with the perturbed diagonals.
     s.eq = []
     start = k + 1
@@ -70,7 +80,7 @@ def fan(k, b, c):
         j = start
         for w in counts:
             if w:
-                mass(s, g[j][j], side, w)
+                mass(s, g[j][j], side, w, denom)
                 j += 1
         for i in range(1, k + 1):
             s.eq.append(g[i][i] - fans.total(g[i][h] for h in range(start, j)))
