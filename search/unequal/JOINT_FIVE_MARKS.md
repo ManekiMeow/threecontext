@@ -51,3 +51,46 @@ The scalar rows follow from these pointwise inequalities, always with weight $I_
 Run `python3 -B -S control_five_marks.py`. The three realizations are H33 and its asymmetric and all-unequal refinements. They have different sizes from the target. For testing class membership the point context plays the role of the eleven and the two line contexts play the tens. Use degree thresholds $(4,3,2),(5,4,3),(8,4,4)$ for X,Y,Z respectively on the three examples. Compare all available weighted products to direct physical counts, including the correct fixed count and the fixed count increased by one. Test the actual line-to-line contact totals and check every resulting Gram with integer elimination. The special 31-event floor and two-step conditions are disabled on these examples and the [general sector cap](MODEL.md#coverage) is used instead. Rational local examples exercise all projection-availability patterns and the 31-event scalar inequalities separately. These local examples make no claim of joint realizability.
 
 On the preliminary numerical Y and Z solutions, each single-family test adds 93 scalar inequalities and 24 positive semidefinite blocks. In Y a ten-event root of degree $(3,4)$ has weighted list mass $n\approx-0.01802$ and a two-column Gram minimum eigenvalue about $-0.01832$. In Z an eleven-event root of degree $(3,4)$ has $30r-9m\approx-0.14303$, and a ten-event root of degree $(4,3)$ has a probability moment Gram minimum eigenvalue about $-0.001129$. These are diagnostics on approximate shifted solutions. Neither is an infeasibility certificate.
+
+## Recovering a projection by reversing a mixed contact count
+
+The separate optional function `joint_five_marks.contacts(s)` uses a ten-event root $i\in A$ with ordered degree $d$ towards $B,C$, where $B$ has ten events and $C$ eleven. It only requires degree at least three out of $C$ in both directions. For $H=A,B$ take the weight
+$$
+L_H=E_{HC}-3c=\sum_{j\in C}(d_H(j)-3)\ge0,\qquad c=|C|.
+$$
+For each choice of $H$, form the seven averages from the first section with $L=L_H$. In the sum over $C$, weight the pair with $j$ by $c(d_H(j)-3)$ to account for the sampling denominator. This gives all but the last mark. The last mark $Z_C$ is hidden in precisely this pair table.
+
+To compute $v$ only, reverse the count. The following identity is pointwise.
+$$
+L_H=\sum_{j\in H,\ j\ne i} (d_C(j)-3)
+    +3(|H|-c)+\mathbf 1_{H=A}(d_C(i)-3).
+$$
+Every partner in that sum is outside $C$, so its pair table includes $Z_C$. Multiply the pair average by $|H|-\mathbf 1_{H=A}$ and add the last two terms times the original degree-restricted average of $Z_C$. This procedure gives all marks at the same weight $I_i L_H$. In particular the following two Grams, using the $C$ and complementary sectors above, are available without new coordinates.
+$$
+\begin{pmatrix}n&t\\t&v\end{pmatrix}\succeq0,\qquad
+\begin{pmatrix}10r-m-n&t\\t&t-u-v\end{pmatrix}\succeq0 .
+$$
+
+The implementation strengthens both matrices while keeping the same coordinates. Once the total $v$ is known, return to the pair table of $i,j$ with $j\in C$. Perform the following operations separately in each summand, with weight $d_H(j)-3$ and the same sampling factor $c$.
+
+* On an edge $ij$, project both columns of the first Gram away from the single event $j$. For $P_j$ the projector onto its ray, subtract the Gram of $f_j,P_j f_i$ with scale ten. Its entries are exactly the partner diagonal, real pair product and directed edge energy. Leave both columns unchanged on nonedges. The result is a Gram with the marked list member removed whenever present.
+* Append $P_0 f_j$ to the second Gram. This is zero on edges. On a nonedge $P_C f_j=0$ by orthogonality within $C$, so $P_0f_j=f_j-P_B f_j$. The projection onto the root's $B$ list sees only its intersection with the partner's list. The [pair projections](../degree30/projections.py) give all three entries of this new column. In order, before weighting and taking the real part, these are
+  $$
+  10\big(\langle P_B\psi,f_j\rangle-p_j\big),\qquad
+  -10\langle f_i,P_B f_j\rangle,\qquad
+  10\big(p_j-\|P_B f_j\|^2\big).
+  $$
+  In the middle entry $\langle f_i,f_j\rangle=0$ on a nonedge.
+
+The controls use the actual point context for $C$. Its members see at least three events on each side in all three realizations. They check all seven marks for both choices of $H$ against the actual physical edge totals before averaging. This also tests the sign of the correction $3(|H|-c)$, since the line contexts are larger than the point context in these controls. Direct sums over the integer event Grams check the six changed entries in each pair of matrices. In total 312 scalar comparisons and 48 positive semidefinite checks pass.
+
+For each of Y, Z, XY and XZ this adds twelve matrices of order two and twelve of order three. The most negative eigenvalues on the preliminary numerical solutions were as follows.
+
+| Case | $d$ | $H$ | Sector | Least eigenvalue |
+|---|---|---|---|---:|
+| Y | $(3,3)$ | $A$ | Complement with projected partner | $-0.002777$ |
+| Z | $(5,3)$ | $B$ | $C$ after removing the partner | $-0.001068$ |
+| XY | $(3,3)$ | $A$ | $C$ after removing the partner | $-0.001583$ |
+| XZ | $(3,3)$ | $A$ | $C$ after removing the partner | $-0.004404$ |
+
+These are diagnostics on shifted solutions, with a reduced set of Gram blocks for XY and XZ. The Y and Z violations involve different root degrees from the count violations above. The tests justify further checks on all four cases. They do not prove any exclusion.

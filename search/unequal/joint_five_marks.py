@@ -111,3 +111,61 @@ def apply(s, case, fixed=None, edges=None):
                 _fixed_edges(s, o, d, tuple(i for i, size in enumerate(o) if size == 10), edges)
     if len(s.ids) != old:
         raise ValueError("missing root or pair moments")
+
+
+def _excess(s, o, d, side):
+    """Seven marks with weight E_{side,C} - 3c for side A or B."""
+    out = [Form() for _ in range(7)]
+    # Count from C with nonnegative weights. Only the projection onto C is hidden.
+    for degree, marks in _pairs(s, o, d, 2):
+        if degree[side] != 3:
+            for f, x in zip(out[:6], marks[:6], strict=True):
+                f.add(x, o[2] * (degree[side] - 3))
+
+    # Reverse the contact count only for that projection, still subtracting 3c.
+    correction = 3 * (o[side] - o[2]) + (d[1] - 3 if side == 0 else 0)
+    out[6].add(_moments(s, o, d)[6], correction)
+    n = o[side] - int(side == 0)
+    for degree, marks in _pairs(s, o, d, side):
+        if degree[1] != 3:
+            out[6].add(marks[6], n * (degree[1] - 3))
+    return out
+
+
+def _contact_blocks(s, o, d, side, values):
+    r, t, _, m, n, u, v = values
+    a, b, c = o
+    view = s.views[a, c, b]
+    mass, cross, energy = Form(n), Form(t), Form(v)
+    y, z, w = Form(), Form(), Form()
+    for pair in view.rows(1, d[::-1]):
+        factor = c * (pair.degree(1)[side] - 3)
+        if not factor:
+            continue
+        if pair.edges:
+            # Remove the marked partner j from the C list for this summand.
+            mass.add(pair.g[2][2], -factor)
+            cross.add(pair.g[1][2], -factor)
+            energy.add(view.energy[pair.counts], -factor)
+        else:
+            # Add the component of f_j orthogonal to the two lists of the root.
+            y.add(pair.inner([2], pair.neighbours(2)) - pair.g[2][2], factor)
+            w.add(pair.g[2][2], factor)
+            common = pair.projections.get((1, 2, 3))
+            if common is not None:
+                z.add(pair.g[1][common], -factor)
+                w.add(pair.g[common][common], -factor)
+    s.blocks.append([[mass, cross], [cross, energy]])
+    s.blocks.append([[10 * r - m - n, t, y], [t, t - u - v, z], [y, z, w]])
+
+
+def contacts(s):
+    """Optional mixed contact tests, independent of apply()."""
+    if s.context_sizes != SHAPE or any(min(p.degree()) < 3 for p in s.views[11, 10, 10].rows(0)):
+        raise ValueError("requires at least three neighbors from the eleven to each ten")
+    old = len(s.ids)
+    for d in sorted({p.degree() for p in s.views[SHAPE].rows(0)}):
+        for side in (0, 1):
+            _contact_blocks(s, SHAPE, d, side, _excess(s, SHAPE, d, side))
+    if len(s.ids) != old:
+        raise ValueError("missing root or pair moments")

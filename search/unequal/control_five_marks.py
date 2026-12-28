@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction as Q
-from itertools import product
+from itertools import permutations, product
 from math import lcm
 from types import SimpleNamespace
 
@@ -18,6 +18,36 @@ def verify(s, ev):
     assert all(ev(row) >= 0 for row in s.pos)
     for block in s.blocks:
         psd_rank([[ev(row) for row in line] for line in block])
+
+
+def corrections(data, o):
+    """Direct event sums for the deleted and appended columns."""
+    g, e = data.G, data.E
+    scale = lcm(data.L, g[-1][-1])
+    out = Counter()
+    for order in permutations(range(3)):
+        if tuple(data.sizes[j] for j in order) != o:
+            continue
+        a, b, c = (set(data.C[j]) for j in order)
+        for i in a:
+            neighbors = e[i] & b
+            d = len(neighbors), len(e[i] & c)
+            for j in c:
+                for side, home in enumerate((a, b)):
+                    k = 10 * (len(e[j] & home) - 3)
+                    assert k >= 0
+                    if j in e[i]:
+                        out[d, side, 0] += k * scale * g[j][j]
+                        out[d, side, 1] += k * scale * g[i][j]
+                        out[d, side, 2] += k * (scale // g[j][j]) * g[i][j] ** 2
+                    else:
+                        out[d, side, 3] -= k * scale * g[j][j]
+                        out[d, side, 5] += k * scale * g[j][j]
+                        for z in neighbors:
+                            out[d, side, 3] += k * scale * g[j][z]
+                            out[d, side, 4] -= k * (scale // g[z][z]) * g[i][z] * g[j][z]
+                            out[d, side, 5] -= k * (scale // g[z][z]) * g[j][z] ** 2
+    return out
 
 
 def check(sizes, gram, thresholds):
@@ -71,6 +101,33 @@ def check(sizes, gram, thresholds):
     assert len(s.ids) == len(values)
     verify(s, ev)
     print(sizes, counts, "marks", marks, "edge equalities", len(s.eq), "blocks", len(s.blocks))
+    marks, s.eq, s.blocks, s.pos = 0, [], [], []
+    for o, view in s.views.items():
+        if o[2] != sizes[0]:
+            continue
+        extra = corrections(data, o)
+        ref = Counter()
+        for d, e, vals in physical(data, o):
+            for side in (0, 1):
+                weight = e[side, 2] - 3 * o[2]
+                assert weight >= 0
+                for j, t in enumerate(vals):
+                    ref[d, side, j] += t * weight
+        for d in sorted({p.degree() for p in view.rows(0)}):
+            for side in (0, 1):
+                row = test._excess(s, o, d, side)
+                for j, f in enumerate(row):
+                    assert den * o[0] * ev(f) == values[0] * ref[d, side, j]
+                    marks += 1
+                test._contact_blocks(s, o, d, side, row)
+                first, second = s.blocks[-2:]
+                changes = [row[4] - first[0][0], row[1] - first[0][1], row[6] - first[1][1]]
+                for j, f in enumerate(changes + second[2]):
+                    assert den * o[0] * ev(f) == values[0] * extra[d, side, j]
+                    marks += 1
+    assert len(s.ids) == len(values)
+    verify(s, ev)
+    print(sizes, "excess marks", marks, "blocks", len(s.blocks))
 
 
 def local():
