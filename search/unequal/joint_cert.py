@@ -20,9 +20,30 @@ def count(s, o, predicate):
     )
 
 
+def strengthen(s):
+    """The stronger conditions using all six previous results."""
+    import joint_neighbor_frame
+    import joint_squares
+    import joint_neighbor_root
+    import joint_split
+    import tt_high_residual
+    import joint_rectangles
+
+    joint_neighbor_frame.apply(s, lift=True)
+    joint_squares.apply(s, selected=True, full=True)
+    joint_neighbor_root.apply(s)
+    joint_split.apply(s)
+    s.dedup()
+    tt_high_residual.apply(s, complement=True)
+    s.dedup()
+    joint_rectangles.apply(s)
+    # Keep both tip weights also when the two endpoint sizes agree.
+    joint_rectangles._panel(s, C, 1, "w")
+
+
 def test(name):
-    s = joint.problem(A, 3, 4, refine="full", covariance="full")
-    if name in ("a44", "cycles3"):
+    s = joint.problem(A, 3, 4, refine="full", covariance="full", screen=name == "sum20")
+    if name in ("a44", "cycles3", "sum20"):
         import joint_strength
         import joint_range
         import joint_quotient
@@ -45,6 +66,11 @@ def test(name):
             joint_frame.apply(s)
             joint_neighbor_center.apply(s)
             joint_cycles.apply(s)
+            if name == "sum20":
+                strengthen(s)
+                fours = count(s, A, lambda d: d[0] == 4) + count(s, A, lambda d: d[1] == 4)
+                s.pos.append(2 * fours - 20 * s.one)
+                return s
             selected = 90 * total(
                 p.r for p in s.views[A].rows(0) if p.counts[1][2] == p.counts[2][2] == 3
             )
@@ -82,3 +108,4 @@ if __name__ == "__main__":
     check("mixed72")
     check("a44")
     check("cycles3")
+    check("sum20")

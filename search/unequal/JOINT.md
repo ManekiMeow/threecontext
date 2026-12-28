@@ -186,3 +186,25 @@ Use `joint_split.apply(s)` after joint covariance. There are no additional unkno
 [Two-step orthogonal remainders](JOINT_RESIDUAL.md) project off both neighbor lists of every intermediate event. They separate the energy bound according to whether the intermediate event meets the root.
 
 [Correlated intersections](JOINT_CORRELATION.md) limits how often pairs share several neighbors in both other contexts when all degrees are at most four. The proof counts only contacts and allows degree two.
+
+## The two tens together have more double threes than double fours
+
+Assume a positive $(10,10,11)$ realization over either field in any dimension with a maximal extension having all six directed degrees in $\{3,4\}$. Write $D_{ij}$ for the number of events in the two tens combined with degree $i$ to the opposite ten and $j$ to the eleven. Then
+$$
+\boxed{D_{33}\ge D_{44}+1.}
+$$
+In particular at least one of the tens contains an event of degree three in both directions. Let $U$ count edges between the tens, and $V$ count all edges incident with the eleven. Equivalently **$2U+V\le139$**. With $V\le71$ the total number of edges is at most 105.
+
+Indeed the number of degree-four directions out of the tens is $D_{34}+D_{43}+2D_{44}=20-D_{33}+D_{44}$. Counting by targets instead gives $2(U-30)+V-60$. In physical order $(10,10,11)$ with the ten first chosen uniformly, twice the sum of its degree-four counts towards the other ten and towards the eleven is the desired statistic after averaging.
+
+Run `python3 -B -S joint_cert.py` to check the seven results in order. The new [integer certificate](joint_sum20.json.gz) excludes at least twenty such directions. Use full refinement and covariance as before, with [screening](JOINT_SCREEN.md) enabled. After the inequalities for [the sixth result](JOINT_CYCLES.md#at-most-two-selected-pairs-in-the-two-tens-combined) use the following.
+
+* The [neighborhood frame](JOINT_NEIGHBOR_FRAME.md) with the count lift, both [square bounds](JOINT_SQUARES.md) including the [strengthening](JOINT_SQUARES_FULL.md), and the sixth result itself.
+* The [rooted neighborhood moments](JOINT_NEIGHBOR_ROOT.md), [split covariance](#split-the-covariance-by-adjacency) and [rescaled deficit Grams](TT_HIGH_RESIDUAL.md), including the complementary source list.
+* The [rectangle tests](JOINT_RECTANGLES.md) with all three deficit weights on distinct endpoint contexts. For endpoints in the same context only one endpoint weight is needed.
+
+All new variables have absolute value at most ten, as required by the integer check. The last check has 12,890 variables and 2,692 PSD blocks. It gives
+$$
+0\le -421670823692265720708730+57105146183036627514110<0.
+$$
+The numerical polishing step reported an error. The displayed contradiction uses only the integer data.
