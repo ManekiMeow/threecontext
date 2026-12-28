@@ -230,3 +230,31 @@ $$
 \end{aligned}
 $$
 The second arithmetic check agreed on every coefficient and endpoint. The absolute bound ten alone fails on this file, as on $XZ$. The numerical proposal used `--lean` and the displayed model flags, with shift about $0.004197$. No assumed number of double fives or forced four-cycle count is used. This subcase does not remove all of $YZ$.
+
+## The two events can be chosen in the tens
+
+**Proved.** Let $U$ be the set of events in the tens seeing five events in the opposite ten and $V$ the set seeing five in the eleven. For a maximal triangle-free extension of a positive $(10,10,11)$ realization over either field in any dimension, with all directed degrees in $[3,5]$, we have
+$$
+ |U|\ge1,\qquad |V|\ge1,\qquad |U\mathbin{\triangle}V|\ge1 .
+$$
+Thus there are **distinct** $u\in U,v\in V$ with at least one of the two having its other degree three or four. They may lie in the same ten. This does not imply $|U|\ne|V|$, exclude other double fives or restrict the number of fives in the eleven. If the eleven also has a five, at least three events in total attain five.
+
+**Proof.** The [six directional tests](#a-five-from-a-ten-to-the-eleven-is-compulsory) give the first two inequalities. If $U=V$ then all fives in the tens are double fives. With $X=0$, [YZ55](#two-distinct-events-must-reach-five) excludes this possibility. With $X>0$ the [XYZ55 certificate](joint_five_XYZ55.json.gz) excludes it using all 1,171 allowed ordered pair profiles for this subcase. If $U\setminus V$ is nonempty, choose $u$ there and any $v\in V$. Otherwise choose $v\in V\setminus U$ and any $u\in U$.
+
+There are 26,509 variables, 7,469 equations, 42,179 nonnegative forms and 5,362 Gram blocks in the last test. Run
+
+```sh
+python3 -B -S joint_five_check.py XYZ55 --localize --cycles --triples --paths --frames --conditional --intervals
+python3 -B -S audit_five.py XYZ55 --localize --cycles --triples --paths --frames --conditional --compare
+```
+
+With $D=2^{50}$ the two arithmetic checks agree on every residual coefficient, every interval endpoint and the estimate
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_jx_j\right)
+&\le -38725190707493826077361223488339710050304\\
+&\quad+117015884522458769571710078938077836310\\
+&=-38608174822971367307789513409401632213994<0 .
+\end{aligned}
+$$
+The numerical proposal used `--lean` and the displayed verification flags, with shift about $0.003440$. Both tests of coincident sets allow every positive multiplicity. Neither uses the new list variance rows or fixes the contact totals.
