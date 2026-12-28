@@ -52,11 +52,11 @@ def quads():
 
 
 def model(C):
-    """Projection triples on marked rows and the exact nonempty column cells."""
+    """Projection triples. A None count means an unrestricted cell, possibly empty."""
     a = len(C).bit_length() - 1
     s = System()
     X = range(a)
-    k = [(m, r) for m, r in enumerate(C) if r]
+    k = [(m, r) for m, r in enumerate(C) if r != 0]
     Y = range(a, a + len(k))
     G = range(a + len(k))
     n = [1] * a + [r for m, r in k]
@@ -94,12 +94,13 @@ def model(C):
     L = [None] + [(i, u) for i in G for u in range(3)]
     s.blocks.append([[g(x, y) for y in L] for x in L])
     for i in G:
-        s.pos.append(n[i] * s.one - 9 * p(i))
+        if n[i] is not None:
+            s.pos.append(n[i] * s.one - 9 * p(i))
     for u in range(3):
         for x in L:
             s.eq.append(g(x, None) - total(g(x, (i, u)) for i in Y))
     for i in Y:
-        if n[i] > 1:
+        if n[i] is not None and n[i] > 1:
             s.pos.append((n[i] - 1) * p(i) - 8 * g((i, 1), (i, 2)))
     mass = total(p(i) for i in X)
     s.pos.append((10 - a) * s.one - 9 * (s.one - mass))

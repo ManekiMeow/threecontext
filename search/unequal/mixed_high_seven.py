@@ -120,6 +120,8 @@ def local(B):
 
 
 def short(B, absent, w, caps=None):
+    """The target B has size 10 or 11, and the other target has the remaining size."""
+    third = 21 - sum(B)
     H = len(w)
     Btags = absent + [i for i, b in enumerate(B) if i & 1 and b]
     Bn = [1] * 3 + [B[i] for i in Btags[3:]]
@@ -133,7 +135,8 @@ def short(B, absent, w, caps=None):
     n = [1] * H
     for hit in [0, 2, 4, 6]:
         max_count = min(
-            [7] + [4 - sum(bool(m & i) for m in q[:H]) for i in [2, 4] if hit & i]
+            [third - 4]
+            + [third - 7 - sum(bool(m & i) for m in q[:H]) for i in [2, 4] if hit & i]
         )
         poss = [j for j in Btags if not j & hit]
         z = hit
@@ -176,7 +179,7 @@ def short(B, absent, w, caps=None):
                     ([mark], 1000, ns[i] * (0 if not size else 40 if size == 1 else 95))
                 )
     # Optional rows based on certified degree caps only
-    for i, x in enumerate([68, 91, 91]):
+    for i, x in enumerate([68, 91, 91] if third == 11 else [63, 88, 88]):
         limits.append(([i], 1000, x))
     return proj(Btags + q, Bn, n, bc, limits)
 
