@@ -1,7 +1,7 @@
 """Round multipliers of polish.py to integers and check them exactly. usage: roundE.py DIM19 IN.npz OUT.json.gz KEEP.txt [leaf]"""
 import sys,json,gzip,time,resource; import numpy as np; t=time.time(); dim,inp,out,keep=sys.argv[1:5]
 import checkE; s=checkE.model(bool(int(dim)),*sys.argv[5:6]); d=np.load(inp); D=10**14; print('model %.0fs'%(time.time()-t),flush=True); K={int(x) for x in open(keep).read().split()}; zero=checkE.vanish(s,checkE.conditions(s),K); live=lambda f:any(c and j not in zero for j,c in f.items()); print('zeros %.0fs'%(time.time()-t),flush=True)
-I=lambda y:round(float(y)*2**60)*D**2//2**60; eq={i:I(y) for i,y in enumerate(d['ye']) if y and live(s.eq[i])}; pos={i:I(max(0.,float(y))) for i,y in enumerate(d['yp']) if y>0 and live(s.pos[i])}; F={}; o=0; low=0.; Yb=d['yb']; print('rows %.0fs'%(time.time()-t),flush=True)
+I=lambda y:round(float(y)*2**60)*D**2//2**60; eq={i:I(y) for i,y in enumerate(d['ye']) if y and live(s.eq[i])}; pos={i:I(max(0.,float(y))) for i,y in enumerate(d['yp']) if y>0 and live(s.pos[i]) and checkE.line(s.pos.tags[i]) not in checkE.UNCHECKED}; F={}; o=0; low=0.; Yb=d['yb']; print('rows %.0fs'%(time.time()-t),flush=True)
 for n,b in enumerate(s.blocks):
     k=len(b); v=Yb[o:o+k*(k+1)//2]; o+=k*(k+1)//2
     if not v.any(): continue

@@ -6,7 +6,7 @@
 Conditions named in UNCHECKED are never used."""
 import sys; from math import isqrt; from collections import Counter,defaultdict
 import elem; from elem import line
-UNCHECKED={'coupled.py:apply:%d'%i for i in range(158,164)}|{'pencil.py:pencil:19','pencil.py:pencil:21','pencil.py:spectral:41','pencil.py:spectral:42','pencil.py:spectral:50','fastcancel.py:apply:58'}
+UNCHECKED={'coupled.py:apply:%d'%i for i in range(158,164)}|{'pencil.py:pencil:19','pencil.py:pencil:21','pencil.py:spectral:41','pencil.py:spectral:42','pencil.py:spectral:50','fastcancel.py:apply:58','coupled.py:D:159'}
 ONE=1<<44
 def classes(): return sorted((a,b) for a in range(1,10) for b in range(1,10) if a+b<=10 and max(a,b)>1)
 def model(dim,case=''): return elem.problem(classes(),dim,case)

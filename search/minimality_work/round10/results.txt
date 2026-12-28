@@ -141,7 +141,9 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    2 <= s <= 8; notes 32, 33 and 35 of the branch, re-derived line by line, integer matrices re-verified). They leave 3,234 pair types (elem.py,
    filt.py), of which counting leaves 3,031 (supp.py); all 2,041 types of the branch are among them. graphtest.py: random graphs that satisfy
    the premises have no other type.
-   Only modules read line by line without finding an error are used; of the spectral bounds only Q <= 81/4 (Corollary 3.48h).
+   Only modules read line by line without finding an error are used. Spectral bounds used: Q <= 81/4 (Corollary 3.48h of the branch) and
+   F <= 41/20 off the state (its note 106); not used: D <= 11/8 and p >= 1/132. elementary/conditions.txt lists all facts and conditions with
+   the places of their proofs, for a second reader.
    The exact checker (checkE.py) needs no definitions of variables: zeros and bounds of all variables follow from the rows of the model
    (vanish, interval), then an integer combination of the rows is compared with zero.
    Test of the method: no solution on 916 of the types (integer certificate, -0.986 + 0.078 < 0).
@@ -149,7 +151,7 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    exactly one neighbour in another context, with a total frequency of about 0.6 %, although a single leaf is already 1/30 of the events.
    So the model is solved in two cases:
    (a) No leaf: 1,646 pair types. NO SOLUTION in any dimension, exact integer certificate cert_noleaf.json.gz
-       (verify.py noleaf: -0.922311 + 0.446431 < 0; 9,678 equations, 48,860 inequalities, 7,307 Gram blocks; about two minutes).
+       (verify.py noleaf: -0.922311 + 0.705205 < 0; 9,678 equations, 48,859 inequalities, 7,307 Gram blocks; about two minutes).
    (b) At least one leaf: 3,234 pair types and the condition P(a random event is a leaf) >= 1/30. Being solved.
        On the edge from a leaf x to its single neighbour y the model has two tangents of c_x <= c_y (1 - 9 c_y)/(1 - 5 c_y) (Proposition 3.83b).
    verify.py derives the lists of pair types from the facts, builds the model and checks the certificate with integers only.

@@ -2,7 +2,7 @@
 usage: red.py MODEL ACTIVE.txt OUT THREADS [drop=mod,mod] [its=150]   ACTIVE.txt: representative variable ids of the active types; writes OUT.npz (multipliers) and OUT.act"""
 import sys,os,time,pickle,resource; import numpy as np, clarabel; from scipy import sparse; from collections import defaultdict
 H=os.environ.get('H33_WORK','.')+'/'; sys.path.insert(0,os.environ['DEGREE30'])
-ALWAYS={f'coupled:{i}' for i in range(158,164)}|{'pencil:pencil:19','pencil:pencil:21','pencil:spectral:41','pencil:spectral:42','pencil:spectral:50','fastcancel:apply:58'}   # conditions that are not verified and not needed
+ALWAYS={f'coupled:{i}' for i in range(158,164)}|{'coupled:D:159','pencil:pencil:19','pencil:pencil:21','pencil:spectral:41','pencil:spectral:42','pencil:spectral:50','fastcancel:apply:58'}   # conditions that are not verified and not needed
 class M: pass
 def load(name):
     m=M(); a=np.load(H+name+'.npz'); d=pickle.load(open(H+name+'.pkl','rb')); m.ids,m.pairs,m.labels,m.tags=d['ids'],d['pairs'],d['labels'],d['tags']; m.n=len(m.ids)
