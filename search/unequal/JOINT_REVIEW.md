@@ -297,3 +297,26 @@ score rows agree with direct counts over the labeled events. The
 scores use no low-degree corrections on this input. These combinatorial
 tests are valid even on the formal example because they only need
 triangle freedom, the list sizes and the probability bounds.
+
+## Conditional integration and uncentered determinants
+
+[The check](review_joint_conditional.py) installs `--conditional` via
+the directional checker's final assembly routine, using only the actual
+records of the formal input and fixing its three counts and edge total.
+Run `python3 -B -S review_joint_conditional.py`. It compares 265 available
+[weighted marks](JOINT_FIVE_MARKS.md) to the direct products and checks
+all fixed-count equations. No extra coordinates are needed.
+
+For a separate derivation of the [ordered pair test](JOINT_DEFECT_PAIR.md)
+put $y=f_i-2\sum_{k\in N(i)}P_k f_i$, where the sum runs over both
+neighbor lists. Then $\|y\|^2=p_i$ by orthogonality of the union and
+$\psi^*y=-3p_i$. Set $z=f_j^*y$. The Gram determinant of
+$\psi,y,f_j$ is
+$$
+p_i p_j-9p_i^2 p_j-p_i p_j^2-|z|^2-6p_i p_j\operatorname{Re}z.
+$$
+This is nonnegative in a Hilbert space. Divide by $p_i p_j$ and
+multiply by 100. All 443 profile comparisons agree exactly, even
+on the formal input where the determinants may be negative.
+[The exterior-square condition](JOINT_REVIEW_WEDGE.md) couples the
+two ordered tests when the partners belong to the same context.
