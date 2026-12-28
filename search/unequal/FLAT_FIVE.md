@@ -1,6 +1,6 @@
 # Degree five between flat tens with arbitrary weights in the eleven
 
-**Theorem.** In a positive three-context GHZ realization of sizes $10,10,11$, suppose both tens have all probabilities $1/10$. Every degree from either ten to the other is three or four, in any triangle-free extension. No restriction is imposed on the eleven probabilities beyond the GHZ hypotheses. The proof works in any dimension over either field.
+**Theorem.** In a positive three-context GHZ realization of sizes $10,10,11$, suppose both tens have all probabilities $1/10$. Every degree from either ten to the other is three or four, in any triangle-free extension. Two events in a ten have at most two common neighbors in the other ten. No restriction is imposed on the eleven probabilities beyond the GHZ hypotheses. The proof works in any dimension over either field.
 
 Write $A,B$ for the tens and $C$ for the eleven. Use state-weighted vectors $f_i$ of squared norms $p_i$ summing to the unit state $\psi$ in each context. Use real parts of Hermitian products throughout. For a set $S$, write $F_S=\sum_{i\in S} f_i$.
 
@@ -93,6 +93,8 @@ For the last test take $y,z\in W$ of degree four with disjoint $A$ lists $G,H$. 
 $$
 \psi, f_x, f_y, f_z, F_U, F_G, F_H
 $$
-and eight $C$ sums grouped by membership in $V$ and by the four masks toward $y,z$. Every diagonal is the product with the state. The first seven scaled diagonals are $10,1,1,1,5,4,4$. Distinct groups of one context are orthogonal. The $x$ vector misses $y,z$ and all $C$ groups outside $V$. The $U$ sum misses $V$. The two marks $y,z$ miss the opposite lists $H,G$ respectively and all cells missing their own bit. The sums on $G,H$ are orthogonal to cells containing the corresponding bit by triangle freedom. Each mark has scaled product one with its own list sum. Pair (1) and the sum of all $C$ cells equaling $\psi$ with every vector. This gives the last contradiction.
+and eight $C$ sums grouped by membership in $V$ and by the four masks toward $y,z$. Every diagonal is the product with the state. The first seven scaled diagonals are $10,1,1,1,5,4,4$. Distinct groups of one context are orthogonal. The $x$ vector misses $y,z$ and all $C$ groups outside $V$. The $U$ sum misses $V$. The two marks $y,z$ miss the opposite lists $H,G$ respectively and all cells missing their own bit. The sums on $G,H$ are orthogonal to cells containing the corresponding bit by triangle freedom. Each mark has scaled product one with its own list sum. Pair (1) and the sum of all $C$ cells equaling $\psi$ with every vector. This proves the second local fact.
 
-Run `python3 -B -S flat_five.py` to verify [all fifteen certificates](flat_five.json.gz). For the two-neighbor input see [the squared-norm proof](DOUBLETON.md).
+Finally, the degree bound and noncontainment leave just two degree-four rows with three common neighbors as a possible violation of the common-neighbor claim. Use the first two-mark test with $B$ cell masses $1,1,3$ after scaling and omit (1), which need not hold now. This gives another strict contradiction.
+
+Run `python3 -B -S flat_five.py` to verify [all sixteen certificates](flat_five.json.gz). For the two-neighbor input see [the squared-norm proof](DOUBLETON.md).

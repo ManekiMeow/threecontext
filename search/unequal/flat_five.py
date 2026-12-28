@@ -14,10 +14,10 @@ from unequal import Bank, Form, total
 FILE = Path(__file__).with_suffix(".json.gz")
 
 
-def same(e, m, test):
-    # Scaled by ten. Two A marks x,z with B degrees five and e,
+def same(e, m, test, d=5):
+    # Scaled by ten. Two A marks x,z with B degrees d and e,
     # sharing m B neighbors. The three C cells can have arbitrary mass.
-    B = (5 - m, e - m, m)
+    B = (d - m, e - m, m)
     s = gram(2, B, (1, 1, 1))
     g = s.blocks[0]
     b = {mask: j + 3 for j, mask in enumerate(i for i, t in enumerate(B, 1) if t)}
@@ -29,6 +29,8 @@ def same(e, m, test):
     for row in g[1:3]:
         s.eq.append(total(row[j] for j in b.values()) - s.one)
         s.eq.append(total(row[start:]) - s.one)
+    if d == 4:
+        return s
     for row in g:
         s.eq.append(
             5 * row[1] + 2 * row[0] - 3 * total(row[j] for j in u) - 4 * total(row[j] for j in v)
@@ -116,6 +118,7 @@ def models():
             for test in tests:
                 yield (e, m, test), same(e, m, test)
     yield "opposite", opposite()
+    yield "three common", same(4, 3, "common", d=4)
 
 
 def run(create=False):
