@@ -3,7 +3,7 @@
 Lines: model.py E 107, 109, 116, 191, 159; G 160; I 91, 93, 96, 130, 131, 132, 141, 156.  projections.py E 104, 171, 173, 188, 265, 267; G 177, 274; I 112, 275.
 refine.py/twice.py G twice_split:arrow:29.  Result: all 25 lines are valid; no error was found.
 
-Input facts used (numbers of section B of conditions.txt): 1 (p_i <= 1/9) for the upper bounds, 3 (9 p_i + p_j <= 1 at distance at least three) for line 112, and
+Input facts used (numbers as in section 3 of ../14-ten-ten-ten.md): 1 (p_i <= 1/9) for the upper bounds, 3 (9 p_i + p_j <= 1 at distance at least three) for line 112, and
 2, 4, 6 (only Hall's condition: s events have at least s neighbours) and 7 for the list of pair types (Lemma 2), on which all equations between different types rest.
 The two spectral facts and the degree caps are not used.
 
@@ -140,7 +140,7 @@ different events.  In [f_T,f_T'] pairs y, y' that are not adjacent contribute 0.
 ## 3. projections.py
 
 **E identify:104.**  Let s be the exchange of i and j, or (i, j in A) of the names B and C, or both, and suppose that s maps the type t to itself.  Then M_t does not change if its rows and columns are permuted
-by f_i <-> f_j, T_X^1 <-> T_X^2 (first exchange) and T_B^m <-> T_C^m (second exchange) in all vectors, and the rows say this entry by entry.
+as follows, in all vectors, and the rows say this entry by entry. Exchange of i and j: f_i <-> f_j and T_X^1 <-> T_X^2 for i, j in A; for i in A, j in B it is f_i <-> f_j, T_A^2 <-> T_B^1, T_C^1 <-> T_C^2. Exchange of the names B and C: T_B^m <-> T_C^m.
 *Proof.*  (o,i,j) -> (o,j,i), respectively (o,i,j) -> ((A,C,B),i,j) and for i in A, j in B (o,i,j) -> ((B,A,C),j,i), is a permutation of the triples; it maps the triples of type t onto themselves and permutes the vectors.  QED
 (334 of the 4,924 names have such a symmetry.)
 
@@ -235,19 +235,21 @@ the factors 9 or 10 of (0), are averages of products in the pair (i,j):
 
 ## 6. How it was confirmed
 
-All scripts are in this directory and use the stored model only as data.  They were run with one thread.
+All scripts are in search/minimality_work/round10/elementary/review/base/ and use the stored model only as data.  They were run with one thread.
 
 1. types_own.py: own enumeration of the list of Lemma 2; it equals the list of the model (13,406 types, 4,924 names).  types_walk.py, types_random.py: random maximal triangle-free graphs with facts 2, 4 and Hall's condition, tested on the graph itself;
    see the numbers below; no pair outside the list.
 2. entries.py, check_forms.py: every stored row was compared with a form written down from the statements above (variables only by their definition in evalmodel.py), as integer vectors, modulo the equalities identify:104.
-   All 134,080 rows of the 25 lines agree.  This covers all types, classes and shapes.
+   All 134,368 rows of the 25 lines agree.  This covers all types, classes and shapes.
 3. check_num.py: the vectors f_k were built from the matrix F in an indefinite space C^30, all projections as matrices; every row that is not trivially zero was compared with the direct value of the witness, equations separately for the part of every pair type.
 4. check_types.py: the same comparison for every one of the 4,924 names on synthetic graphs that contain a pair of this type, for every row and every type in it.
 5. mutations.py: after changing one coefficient by one unit in each of the 25 lines the comparison of 3. reports all 25.
 
-RESULTS_TABLE
+Results of 3: 103 graphs (57 of graphs2.txt, 20 of graphs.txt, 26 random ones with a single-neighbour event), no failure.
+Results of 4: 422 synthetic graphs contain every one of the 4,924 named types; no failure, largest deviation 1.8e-13. In the 19 lines that belong to single types nearly all rows were met with a nonzero value. Not met with one:
+22 of the 3,350 rows of identify:104, 1,042 of the 29,544 rows of profile:156, 457 of the 570,668 pairs (row, type) of link:191 and 86 of the 153,578 of through_cell:267 (summary_types.txt).
 
 ## 7. What rests on trust
 
 * Facts 1, 2, 3, 4, 6, 7 as input (proved elsewhere); Lemma 2 needs 2, 4, 6 (Hall), 7.  Facts 1 and 3 have the short proofs indicated at line 112 (4|E g_i|^2 = 1 - 9 p_i >= 0 is Lemma 1.1).
-* That the stored rows (review/rows) are the rows of the model used by the checker of the certificate; the store was written by the bench from elem.problem and was not rebuilt here.
+* That the stored rows are the rows of the model used by the checker of the certificate. For the write-up they were built again (search/ten_ten_ten/second/rows.py): identical.

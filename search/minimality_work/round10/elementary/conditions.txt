@@ -1,3 +1,9 @@
+SUPERSEDED (28 December 2026) by exclusions/14-ten-ten-ten.md, sections 3 and 4, and its appendices, which contain all proofs. The programs named here (verify.py, elem.py, filt.py, checkE.py,
+the certificates) are now in search/ten_ten_ten/. This list was the input of the review. Corrections found by it, none of which changes a condition of the model:
+A: only "no realization has fewer than 30 events" is proved and used, not that 30 is attained. B.5: the caps need both bounds (a-1)/9 <= x <= a/9; Proposition 3.17 alone gives less. B.2 and B.6 hold for
+contexts of ten events. B.8: ordered pairs of events from different contexts. C, adjacent_mass.py: 9 times the mass of a neighbourhood N lies between |N| - 1 and |N|; the deficit lies between 0 and 1.
+C, last item: coupled.py 159 makes two rows, the one for Q is used, the one for D is refused. D describes earlier controls.
+
 What the certificates in this directory assume, with the place of each proof. For a second reader.
 
 Claim to be checked. There is no realization with three contexts of ten events, in any dimension, real or complex.

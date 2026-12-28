@@ -1,6 +1,6 @@
 # Review, part "types": the list of pair types and the rows that count
 
-Result: all thirteen code lines are valid, given facts 1 to 7 of section B of conditions.txt (each statement names the facts it uses). The list of pair
+Result: all thirteen code lines are valid, given facts 1 to 7 of section 3 of ../14-ten-ten-ten.md (each statement names the facts it uses). The list of pair
 types is complete: every pair of events of a genuine realization has a type in the list (Theorem 2). No error found. Remarks that do not matter for the proof
 are in section 7.
 
@@ -14,8 +14,8 @@ the support graph (pairs with nonzero overlap).
   P_X = projection onto the span of the context X, P_S = projection onto the span of the g_s, s in S.
 - "Order" = one of the six orders (A,B,C) of the three contexts. The class of i in A is the ordered pair (d_B(i), d_C(i)).
 - E[h] = (1/60) sum over the six orders and the ten i in A of h. 1_d = 1 if the class of i is d, else 0. w stands for one of the two weights 1 and 10 p_i.
-- An ordered pair (i,j), i in A, j in A different from i, has weight 1/540; an ordered pair with j in B has weight 1/600. So for a fixed i
-  sum over j of 9/540, or of 10/600, is 1/60 times the number... i.e. 9 (weight 1/540) = 10 (weight 1/600) = 1/60.
+- An ordered pair (i,j), i in A, j in A different from i, has weight 1/540; an ordered pair with j in B has weight 1/600. So the nine
+  partners j in A of a fixed root i have together the weight 9/540 = 1/60, and so have the ten partners in B: 10/600 = 1/60. This is the weight of the root.
 - Leaf: an event with exactly one neighbour in at least one of the two other contexts.
 
 Type (name) of an ordered pair (i,j), i in A, j in A or B: the information "same context / different contexts, adjacent or not" and for every context X the three numbers

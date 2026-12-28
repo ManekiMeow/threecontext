@@ -1,0 +1,10 @@
+(K): kappa = 1/21 at three neighbours; coefficients -122/7 7 12/7 -4
+formal identity exact in all 2401 patterns (rows 0,1,2 and 6 see any non-empty subsets of the three columns); c6 for K=1,2,3: ['17153/3781008 = 0.0045', '1643393/3781008 = 0.4346', '3269633/3781008 = 0.8648']
+closed case: (K) at e=9/4, c=e^2/9: -1/14
+kappa (m=5,a=1) (Fraction(1, 15), 3)  (m=4,a=3/4) (Fraction(1, 32), 2)  (m=6,a=4/3) (Fraction(1, 18), 3)
+m=4: (Fraction(81, 8), Fraction(-65, 32), Fraction(-1, 1))  m=6: (Fraction(481, 16), Fraction(-17, 9), Fraction(-7, 2))
+2*(m=4)+(m=6): 0 <= 29/16 + -9/16 d + -1/9 u;  at d=u=3: -5/24
+m=5, a=1: 0 <= 9 - 1/15 d - s^2/9
+genuine realizations: 2520 cases; largest error of the identities 1.7e-13; smallest slack of (1) 0.1875, of the Bessel step 0.0000, of (3) 0.8438
+genuine realizations: 320 choices of rows, columns, a further row and random weights; largest relative error of the general identity 6.2e-16; smallest v-e 0.750
+exit 0

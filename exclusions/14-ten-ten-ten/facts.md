@@ -1,8 +1,9 @@
 # Facts 1 to 7: the graph and probability facts that enter the model
 
-Referee report, part "facts". Every statement of section B of conditions.txt except no. 8 (spectral bounds), with a complete proof.
-The proofs were derived by the referee, with one exception: the first proof in section 9(i) is taken from inputs.md and was checked. The comparison with the authors' proofs and with the second set of proofs (inputs.md) is in section 13.
-Scripts named here are in this directory. They use integers or fractions unless "numerical" is said.
+Every fact of section 3 of ../14-ten-ten-ten.md except no. 8 (spectral bounds, section 5 of incidence.md), with a complete proof.
+The proofs were derived for the review of the exclusion, independently of the older notes, with one exception: the first proof in section 9(i) is taken from the second audit (branch research/ghz31-32, commit 1a039a9, search/audit30/input/inputs.md, called
+"inputs.md" below) and was checked. "The authors" are the authors of the notes and of the model. Section 13 compares the three sets of proofs.
+The five scripts that belong to the proofs are in search/ten_ten_ten/facts/, all scripts in search/minimality_work/round10/elementary/review/facts/. They use integers or fractions unless "numerical" is said.
 
 Status: complete. Sections 1 to 11 are the twelve entries (a) to (l); section 12 says where the facts enter the model, section 13 compares, section 14 lists the scripts.
 
@@ -149,7 +150,7 @@ In either case the two Y-neighbourhoods differ, and the two Z-neighbourhoods dif
 Conversely, in a maximal G let y be in N_Y(i) but not in N_Y(j). By maximality the non-adjacent events y and j have a common neighbour z in Z, and i - y - z - j is a path. QED
 
 **Which minimality is used.** Only that no realization with 29 events exists, and this is proved in (b3); more directly, only (b2): a context of nine cannot have a partner of ten. It is not used, and need not be known, that 30 is attained.
-The phrase "30 is the smallest possible number of events" in conditions.txt should read "no realization has fewer than 30 events". The argument also works for one pair of contexts and a third one of any size:
+The argument also works for one pair of contexts and a third one of any size:
 if |X| = 10 and |Y| <= 11, two events of X have different neighbourhoods in Y (merging two events with equal neighbourhoods in Y creates no triangle). This form is used in section 10.
 
 ## 6. Entry (f): degree caps
@@ -415,8 +416,8 @@ hence d_X(y) <= 1 by the bound for y, so x and y are the single neighbours of ea
 | " | d_Z(x) + d_Z(y) <= 10 | (l5) |
 | x in X, y in Y not adjacent | the number m of common neighbours in Z is >= 1; m <= 10-d_Y(x), d_Y(x) <= 10-m, m <= 10-d_X(y), d_X(y) <= 10-m, strict | (l1); no edge between N_Y(x) and the common neighbours |
 
-After the strict form only the degree classes with a+b <= 9 and (1,9), (9,1) remain. An enumeration written from this table only (typelist.py, by my predecessor in this part) gives the same list as the stored model: 3,234 types, 1,646 without events with a single neighbour.
-Leaving out sizes (typecount.py) gives 4,924 (no strictness), 3,637 (without 3, 7), 3,934 (without 4, 5, 6), 4,417 (without 3 to 7), 3,619 (without 2, 8); the numbers of conditions.txt B.6 are right. Random maximal triangle-free graphs show no type outside the list (graphs.py: 831 graphs with the properties of facts 2, 4 and 6 among 2,716; 5,563 of the 8,657 ordered types were met).
+After the strict form only the degree classes with a+b <= 9 and (1,9), (9,1) remain. An enumeration written from this table only (typelist.py) gives the same list as the stored model: 3,234 types, 1,646 without events with a single neighbour.
+Leaving out sizes (typecount.py) gives 4,924 (no strictness), 3,637 (without 3, 7), 3,934 (without 4, 5, 6), 4,417 (without 3 to 7), 3,619 (without 2, 8); so sizes 2 to 8 are all needed for the list used. Random maximal triangle-free graphs show no type outside the list (graphs.py: 831 graphs with the properties of facts 2, 4 and 6 among 2,716; 5,563 of the 8,657 ordered types were met).
 
 **Rows** (r = frequency of the pair type, t = 10 p summed over the type; line numbers of elem.py unless another file is named).
 
@@ -441,9 +442,9 @@ All rows are used in the non-strict form, which is weaker than what is proved.
 
 **With the authors' notes** (exclusions/01, 02, 04, 13 and notes 32, 33, 35). No error that affects a row was found. Differences:
 
-1. conditions.txt A calls 30 "the smallest possible number of events". Only "no realization has fewer than 30 events" is proved, and only this is used (section 5).
+1. The older list of conditions calls 30 "the smallest possible number of events". Only "no realization has fewer than 30 events" is proved, and only this is used (section 5).
 2. Statement 3.17 is quoted for the caps, but its function uses only the lower bounds of the masses and gives weaker numbers (for example 10 p <= 10/9 for the degrees (2,2)). The caps need the two-sided bounds (a-1)/9 <= x <= a/9 of section 6. The numbers in the code are right; only the reference is incomplete.
-3. The function check_caps in elem.py (usage "elem.py caps") evaluates a grid and does not test classes with a single neighbour. It is no proof; section 6 and captable.py are.
+3. The caps were first checked on a grid only, which is no proof. Section 6 is one; "elem.py caps" and captable.py now repeat it with fractions.
 4. 3.82(b) in the notes excludes |N(M)| = |M|-1 by the statement that no event of a (10,10,10) realization has p = 1/9. For what the model uses (one and nine events) the absence of twins is enough (section 7).
 5. 3.83(b) is written there as p_x/(1-p_x) <= p_y(1-9p_y)/(1-3p_y)^2. This is equivalent to p_x <= phi(p_y).
 6. 3.92(b): the notes use 17 rational multipliers. Section 9 has two shorter proofs. The bound is strict; the model uses the non-strict form.
@@ -473,4 +474,4 @@ There is no difference in a hypothesis, a constant or a strict sign that would c
 Exact, needed for the proofs: matrices.py (two squares and matrices of section 9, matrix of 10.5), three.py (10.4), captable.py (section 6), hall_mid.py (numbers of 10.3), dim.py (section 3: lemma, H33).
 Exact, further control: caps.py, path_cert.py, path_check.py, hall2.py, hall3.py, note35.py, basic.py, typelist.py, typecount.py, capuse.py, struct_rows.py.
 Numerical control on genuine realizations (H33, refinements, solutions of semidefinite problems with other context sizes): real.py, graphs.py, usage.py (log: usage.log), formal_test.py; exact optima of local problems (numerical): leaf_sdp.py, local_sdp.py. The directory explore holds searches only; nothing in this report rests on it.
-Not rerun by me, results taken from the log of my predecessor in this part: usage.py, graphs.py, formal_test.py, leaf_sdp.py, local_sdp.py. No proof depends on them.
+Not rerun for the final version of this text, results taken from the logs: usage.py, graphs.py, formal_test.py, leaf_sdp.py, local_sdp.py. No proof depends on them.

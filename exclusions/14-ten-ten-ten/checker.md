@@ -1,9 +1,13 @@
 # Part "checker": the exact check of the two certificates
 
+The programs are in search/ten_ten_ten/: checkE.py and verify.py (first verification, section 1), second/rows.py and second/verify2.py with pairtypes.py, apriori.py, wsum.py (second verification,
+section 2). "The authors" are the authors of the model and of the first verification. In the review the files of the second one were called compact.py, myverify.py and mytypes.py; the scripts of
+section 3 and of the controls are in search/minimality_work/round10/elementary/review/checker/.
+
 ## 0. Result
 
 * The procedure of checkE.py / verify.py is sound (section 1). It assumes that EVERY row that is not refused is valid, not only the rows with a multiplier.
-* A second program (myverify.py, own code, no import from the authors) confirms both contradictions with integers and fractions only (section 2). It uses only the
+* A second program (verify2.py, own code, no import from the authors) confirms both contradictions with integers and fractions only (section 2). It uses only the
   rows with a multiplier. The leftover is bounded by a priori bounds that follow from the definition of the variables; no interval arithmetic and no zero
   propagation on rows is needed.
 
@@ -12,12 +16,12 @@
       leaf      -8588222078753947367015002585    4385167862547116999344621563       -4203054216206830367670381022      0.5106
 
 * No wrong certificate passed: 52 + 47 mutations of the two certificates, and 6,000 random models with a known solution (section 3).
-* One gap in the organisation of the review, not in the proof: five lines that carry no multiplier are used by checkE.py but were not assigned to a referee. One of
-  them, rootwords.py:root:161, is indispensable for the official check of the case "leaf" (section 1.8). It is valid, and section 2 does not need it.
+* Five lines carry no multiplier but are used by checkE.py; one of them, rootwords.py:root:161, is indispensable for the first verification of the case "leaf" (section 1.8). They are valid
+  (words.md; one line has empty rows only). search/ten_ten_ten/lines.txt lists all 145 lines with the place of the proof, and both programs stop if a row comes from another line.
 
 Terms. Three contexts A, B, C of ten events; g_i unit vectors, f_i = g_i<g_i|psi>, p_i = |f_i|^2; graph = maximal triangle-free completion of
 the graph of the nonzero inner products between different contexts, so events that are not adjacent are orthogonal; N_X(i) = neighbours of i in the context X. "Leaf" = event with exactly one neighbour in one of the two other contexts. x = vector of the n = 152,959 averages defined in
-control/evalmodel.py, x_0 = 1. A row is an integer linear form in x: equation E(x) = 0, inequality I(x) >= 0, or symmetric matrix G(x) of forms, positive semidefinite.
+search/ten_ten_ten/definitions.py, x_0 = 1. A row is an integer linear form in x: equation E(x) = 0, inequality I(x) >= 0, or symmetric matrix G(x) of forms, positive semidefinite.
 
 ## 1. Soundness of checkE.py and verify.py
 
@@ -31,7 +35,7 @@ j uniform among the nine other events of the first context (type of two events o
 The function frequencies() returns exactly these 4,924 variables and asserts the coefficient 1. Types that differ by exchanging i and j, or the two contexts
 that are not fixed, have equal frequencies, because the average runs over all orders; they share one variable.
 verify.keep returns the types that satisfy the graph facts, in the case "noleaf" only those without a leaf. A type that contradicts a fact occurs in no realization, so
-its frequency is an average over the empty set: 0. The list is complete: my own enumeration from facts 2, 4, 6, 7 (mytypes.py) gives the same 3,234 and 1,646 variables,
+its frequency is an average over the empty set: 0. The list is complete: my own enumeration from facts 2, 4, 6, 7 (pairtypes.py) gives the same 3,234 and 1,646 variables,
 and every type that satisfies the facts has a variable in the model.
 The variables ('four','edge_comm',d,e,a,b) are averages over the adjacent pairs with the degrees d and e. The type of an adjacent pair is determined by its degrees (no
 common neighbour), so these variables are 0 if this type does not occur.
@@ -77,8 +81,7 @@ because tr(L^T G L) = sum_k (L e_k)^T G (L e_k) >= 0. The matrix L L^T is never 
 the program uses the factor 1 on and 2 below the diagonal and asserts G_ac = G_ca as forms, the shape (row a has a+1 entries, as many rows as the block) and type int.
 Collecting coefficients, S(x) = c + sum_{j != 0} v_j x_j with integers c, v_j. Dead variables contribute 0, and for the others ONE v_j x_j <= max(v_j lo_j, v_j hi_j).
 A live variable with v_j != 0 but without bounds raises a KeyError, it is not skipped. So 0 <= ONE S(x) <= ONE c + e, which contradicts ONE c + e < 0. QED
-All numbers are Python integers. For the multipliers and factors the program asserts this, for the coefficients of the rows it does not. I tested it: partial models, built by the official code for three
-sets of degree classes, contain all 151 code lines that make rows, and all of their 1.7 million coefficients have the type int; the code that makes rows contains no division, float or fraction.
+All numbers are Python integers. The program asserts this for the multipliers, for the factors and for the coefficients of all rows it uses.
 
 ### 1.6 Refused rows
 
@@ -102,8 +105,7 @@ case "noleaf" the list ends before it, and the certificate does not use it (inde
 
 ### 1.8 Rows without a multiplier
 
-vanish() and interval() use all 195,546 rows that are not refused (195,545 without leaves). Five lines have no multiplier in either certificate, are not refused and are missing in the list of used
-lines that was divided among the referees (used_lines.json, parts.txt):
+vanish() and interval() use all 195,546 rows that are not refused (195,545 without leaves). Five lines have no multiplier in either certificate and are not refused:
    coupled.py:apply:132 (20 rows, all identically 0 = 0), edge_commutator.py:build:82 (44), :85 (1), :140 (1), rootwords.py:root:161 (8).
 Official check on the stored rows with these lines refused in addition:
    noleaf, all five refused:            same result, (c ONE + e)/|c ONE| = -0.235393;
@@ -113,16 +115,15 @@ So root:161 is indispensable for the official check of the case "leaf". It says 
 variables comm_uz(1,b) have coefficients of about 36,000 |c| in the weighted sum.
 Proof of the row. x_j is the average of Re<g_i|P_B P_A P_C P_B|g_i> over the events i with a single neighbour y in B. There P_B g_i is a multiple of g_y, and <g_y|P_A P_C|g_y> =
 sum over a in A, z in C of <g_y|g_a><g_a|g_z><g_z|g_y> = 0, because a nonzero term would be a triangle. QED
-Lines 82, 85, 140 and 161 are proved in the report of the part "words", which calls them "not used"; for 161 and the official check this is wrong. The program of section 2
-uses none of the five lines, so the list of used lines is complete for it.
+Lines 82, 85, 140 and 161 are proved in words.md. The program of section 2 uses none of the five lines.
 
-## 2. Independent verification (myverify.py)
+## 2. Independent verification (verify2.py)
 
 ### 2.1 Input
 
-The stored rows of the model (27,630 equations, 147,775 inequalities, 20,188 Gram blocks), the names of the variables, and the certificate. Every used row must belong to a line that
-is not refused and that is assigned to a referee. Rows used: noleaf 9,678 equations, 48,859 inequalities, 7,307 blocks from 137 lines; leaf 16,630, 91,571, 13,068 from
-140 lines. The set of lines equals used_lines.json. The weighted sum is formed with my own integer arithmetic (matrix products split into 18-bit parts); two evaluations of
+The stored rows of the model (27,630 equations, 147,775 inequalities, 20,188 Gram blocks), the names of the variables, and the certificate. Every used row must belong to a line of
+lines.txt. Rows used: noleaf 9,678 equations, 48,859 inequalities, 7,307 blocks from 137 lines; leaf 16,630, 91,571, 13,068 from
+140 lines. The weighted sum is formed with my own integer arithmetic (matrix products split into 18-bit parts); two evaluations of
 both sides at random integer points modulo 2^61-1 and 2^31-1 agree.
 The stored rows are the official model: the official functions, applied to them, reproduce the logs of verify.py exactly in both cases (c ONE and e, 42 digits, and 57,932 and 100,512
 vanishing variables); e depends on all rows through interval().
@@ -168,7 +169,7 @@ Control: 586 stored graphs and 9 random graphs with a leaf that satisfy all fact
 
 Every variable x_j is an average over an event S_j (a set of oriented pair types, or roots i of a degree class); P(S_j) = its probability. If no type of S_j can occur, x_j = 0.
 Otherwise lo_j P(S_j) <= x_j <= hi_j P(S_j) with lo_j <= 0 <= hi_j from the following table. Only p_i <= 1/9, |<u|v>| <= |u||v| and |P u| <= |u| are used, and |S_N|^2 = p(N) <= min(1,|N|/9) for
-the sum S_N of the f_y over a set N of events of one context. Definitions as in control/evalmodel.py: i is a root in A, P_X the projection to the context X, t_i = 10 p_i <= 10/9, Z_ij = |<g_i|g_j>|^2 <= 1.
+the sum S_N of the f_y over a set N of events of one context. Definitions as in definitions.py: i is a root in A, P_X the projection to the context X, t_i = 10 p_i <= 10/9, Z_ij = |<g_i|g_j>|^2 <= 1.
 
    pair entries (type, ...)      10 Re<u|v>, u, v among psi, f_i, f_j, sums S over cells, projections P_T f_i, P_T f_j to cells T: |x| <= 10|u||v|, |f|^2 <= 1/9, |P_T f| <= 1/3; squares >= 0.
                                  If S is the sum over the complete neighbourhood of the root in a context, <S|f_i> = <psi|f_i> = p_i, so the entry lies in [0, 10/9].
@@ -218,7 +219,7 @@ Time 16 s and 28 s, 270 MB.  0 <= S(x) < 0 in both cases, a contradiction.
 
 The certificates give free weights to everything that belongs to an excluded type, so every exclusion matters. Leftover/|c| if one ingredient is dropped:
    noleaf: without (6): 19,619.   leaf: without R1: 333,591; R2: 7,974; R3: 6,457; R4: 14,852; without the zeros "no triangle": 18,084; without <S|f_i> = p_i: 1.82.
-The write-up should therefore state Lemma 1 with all its rules, or say that the program derives these zeros from the rows.
+So Lemma 1 is needed with all its rules in the second verification; the first one derives these zeros from the rows.
 
 ## 3. Attack
 
@@ -236,31 +237,34 @@ negative multiplier, a refused row, a changed sign, a missing row.
 No conclusion (the bound is positive): empty certificate (0); changed sign of single equations, doubled weight of single inequalities, heaviest inequality moved to another row, factors of two blocks exchanged, one live entry of a factor
 doubled or with changed sign, one of the three parts removed (45 to 7,400,000 times |c|).
 Accepted, and rightly so, since they are valid certificates: all signs of a factor changed; everything multiplied by 3 and 9; every entry of every factor changed by +-1 (ratio unchanged to four digits); a row number written as "05" or as -1 for the
-last row; an additional unknown section. 52 tests for leaf, 47 for noleaf, no unexpected result. myverify.py refuses in addition negative or non-canonical row numbers and lines without a referee.
+last row; an additional unknown section. 52 tests for leaf, 47 for noleaf, no unexpected result. verify2.py refuses in addition negative or non-canonical row numbers.
 A wrong certificate cannot pass by section 1: whatever is accepted is a proof that the non-refused rows have no common solution. The risk lies in the rows.
 
 ## 4. Comparison with the audit of the other author (search/audit30/arithmetic.py, INTEGER.md), read after my program was finished
 
    same certificates (SHA-256), same constants, same numbers of rows: 9,678 / 48,859 / 7,307 and 16,630 / 91,571 / 13,068, the same 25 types from the counting part.
-   leftover/|c|:            checkE.py    audit30     myverify.py
+   leftover/|c|:            checkE.py    audit30     verify2.py
      noleaf                 0.764607     0.801573    0.053471
      leaf                   0.297501     0.318218    0.510603
 checkE.py and audit30 both use zero propagation and intervals from all permitted rows; the third column is independent of both.
 
-## 5. Remarks for the authors
+## 5. Remarks
 
-1. State that the official check uses all non-refused rows, and add the five lines of 1.8 to the list of used lines; or cite myverify.py, for which the list of 140 lines is complete.
-2. The words "not used" for rootwords.py:root:161 (part "words") should be corrected.
-3. countcert.py (floating-point linear program, then rounding) only produces the counting part. Nothing in the proof depends on it.
-4. checkE.check accepts row numbers in any form that int() accepts. Harmless, see 3.2. It should also assert that the coefficients of the rows are of type int; they are (1.5).
-5. degree30 also contains a file verify.py. It does not disturb the command "python verify.py", but "import verify" after "import elem" finds the wrong one.
+1. The first verification uses all rows that are not refused, the second one only the rows with a multiplier.
+2. countcert.py (floating-point linear program, then rounding) only produced the counting part of the certificate. Nothing in the proof depends on it.
+3. checkE.check accepts row numbers in any form that int() accepts. Harmless, see 3.2.
+4. After the review: refusal to run with "python -O" (which would remove the assert statements), the test that all coefficients are integers, and lines.txt were added; the model is built from
+   search/ten_ten_ten/model/ instead of another branch. The rows are the same, and both programs give the same numbers as before.
 
-## 6. Files (all scripts run as they are, in this order)
+## 6. Files
 
-compact.py               stored rows to arrays (model.npz, model.json)
-mytypes.py, apriori.py   Lemma 1 and the table of 2.3
-wsum.py, myverify.py     exact weighted sum; THE VERIFICATION: python3 myverify.py noleaf leaf (45 s, 270 MB, exit code 0 if both are confirmed; myverify.log)
-ablation.py              2.5 and malformed input to myverify.py
+search/ten_ten_ten/second/:
+rows.py                  writes the rows as arrays (model.npz, model.json, names.pkl)
+pairtypes.py, apriori.py Lemma 1 and the table of 2.3
+wsum.py, verify2.py      exact weighted sum; THE VERIFICATION: python3 verify2.py (45 s, 270 MB, exit code 0 if both cases are confirmed)
+
+Scripts of the review, with their old names and with paths of a temporary directory:
+ablation.py              2.5 and malformed input
 test_types.py, test_psd.py, test_bounds.py, test_identities.py, test_leftover.py      controls of 2.2, 2.3 and 2.4
 official.py, official_without.py, refused.py, five_lines.py, test_integers.py         official functions on the stored rows; 1.5, 1.6, 1.8
 closure.py, zeros.py     my own propagation of zeros on the rows: the same 100,512 and 57,932 zeros as the official program, 57,918 without the five lines of 1.8, and the lists of Lemma 1 (zeros.log)

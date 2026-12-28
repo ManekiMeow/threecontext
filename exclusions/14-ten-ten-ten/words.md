@@ -1,7 +1,7 @@
 # Part "words": edge_commutator.py and rootwords.py
 
-Result. All code lines of this part are valid, and so are the lines 82, 85, 140 (edge_commutator.py) and root:161 (rootwords.py), which the certificates do
-not use. Apart from the setting (orthonormal contexts of exactly ten events, psi in the span of each, zeros of the completed graph, no triangle) the only
+Result. All code lines of this part are valid, and so are the lines 82, 85, 140 (edge_commutator.py) and root:161 (rootwords.py), which have no
+multiplier in the certificates. (The first verification program uses all rows to find variables that vanish; for this it needs root:161 in the case with a single neighbour. The second program does not.) Apart from the setting (orthonormal contexts of exactly ten events, psi in the span of each, zeros of the completed graph, no triangle) the only
 scalar input is F <= 41/20 on the orthogonal complement of psi (fact 8). It is used in one of the six blocks per class of line matrix:136, see 2.3(ii) and
 section 3. The facts 2, 4, 6, 7 enter only through the list of pair types: every sum over partners below is written in the model as a sum over the pair types of the
 list, so the list must contain every type that occurs. The bound p <= 1/9 is not used.
@@ -115,7 +115,7 @@ sigma = (1,1,1,-1,-1) one has S(h,d)_ab = sigma_a sigma_b S(d,h)_{tau a, tau b}.
 Proof. conj(c_0) = <g|g_j> vanishes for j in B outside N_B. So the sum over j in N_B of conj(c_0) c_b is the sum over all of B, that is <u|U>, <u|V>, <u|z> for b = 2, 3, 4.
 These are |u|^2-|Au|^2, -<Au|Av> and |z|^2 by (F3).  QED
 
-### 1.3 Line 84 (one equation) and line 85 (not used)
+### 1.3 Line 84 (one equation) and line 85 (one equation, no multiplier)
 
     sum_d a_d = sum_d X_d     and     sum_d b_d = sum_d X_d.
 
@@ -162,7 +162,7 @@ Proof of the entries. <y_a|y_b> - <By_a|By_b> with Bg = u, Bv = w and the produc
 In the lower corner (U, V, z) the matrix 10 [<By_a|By_b>]_d is the sum over all j in B, i.e. over the neighbours and the other events, (G_d)_ab + (N_d)_ab. It is subtracted from
 10(q_d-K_d), -10 J_d, 10(C_d-a_d); 10(q_d'-K_d'), -10 b_d'; 10 C_d.  QED
 
-### 1.7 Line 139 (three equations; line 140, not used, is similar)
+### 1.7 Line 139 (three equations; line 140, without a multiplier, is similar)
 
     sum_d ( (N_d)_a3 + (N_d)_a4 - (N_d)_a0 ) = 0     for a = 0, 1, 2.
 
@@ -212,7 +212,7 @@ By (F4) the entries are 8 t_d - 40 [ <Yx|Zy> + <Zx|Yy> ]_d, with Y, Z the two co
 (vi) The vectors u, v. Block (d_1+d_2) [<x|y>]_d - [<x|T|y>]_d. Both vectors lie in the span of the orthonormal set N_B and N_C of d_1+d_2 events, so (F6)(a) applies. By (F4) and (F3) the entries are
 (d_1+d_2-1) q_d - 8 a_d, (d_1+d_2-1) q_d' - 8 a_d' and off the diagonal -4 (b_d + b_d' + X_d).
 
-### 2.4 Lines root:163, root:164, root:167 (inequalities) and root:161 (equation, not used)
+### 2.4 Lines root:163, root:164, root:167 (inequalities) and root:161 (equation, no multiplier)
 
 For every class d <= d' and each side: "B" with o = d and the vectors u = Bg, w = BCg, and "C" with o = d' and v = Cg, z = CBg. By the exchange rule it is enough to state side B. Let h = o_1 be the number of neighbours of i on this side.
 

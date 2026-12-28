@@ -4,11 +4,18 @@
    exclude(): a weighted sum of rows that contain only frequencies shows that further pair types have frequency 0 (optional part 'counting');
 2. interval(): bounds for all other variables follow from the rows (interval arithmetic, |x_ij|^2 <= x_ii x_jj for Gram entries), rounded outwards;
 3. the weighted sum of the rows is constant + leftover, and the intervals bound the leftover.
-Conditions named in UNCHECKED are never used."""
-import sys; from math import isqrt; from collections import Counter,defaultdict
+Rows of the lines in UNCHECKED are never used; every other row must come from a line that is proved (lines.txt). Soundness: exclusions/14-ten-ten-ten/checker.md."""
+import sys,os; from math import isqrt; from collections import Counter,defaultdict
+__debug__ or sys.exit('run without -O: the checks are assert statements')
 import elem; from elem import line
 UNCHECKED={'coupled.py:apply:%d'%i for i in range(158,164)}|{'pencil.py:pencil:19','pencil.py:pencil:21','pencil.py:spectral:41','pencil.py:spectral:42','pencil.py:spectral:50','fastcancel.py:apply:58','coupled.py:D:159'}
+PROVED={(k,l):p for k,l,_,_,_,p in (r.split() for r in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lines.txt')) if r[0]!='#')}; assert len(PROVED)==145 and not UNCHECKED&{l for k,l in PROVED}
 ONE=1<<44
+def allowed(kind,tag):
+    """may the row be used? kind E, I, G"""
+    l=line(tag)
+    if l in UNCHECKED: return False
+    assert (kind,l) in PROVED,('no proof listed',kind,l); return True
 def classes(): return sorted((a,b) for a in range(1,10) for b in range(1,10) if a+b<=10 and max(a,b)>1)
 def model(dim,case=''): return elem.problem(classes(),dim,case)
 def frequencies(s):
@@ -19,13 +26,14 @@ def frequencies(s):
     return rep
 def conditions(s):
     """(kind, terms, pair of diagonals): 0 equation, 1 nonnegative sum, 2 off-diagonal Gram entry"""
-    used=lambda tags,i:line(tags[i]) not in UNCHECKED; cl=lambda f:{j:c for j,c in f.items() if c}; cons=[]
+    cons=[]
+    def cl(f): assert all(type(c) is int for c in f.values()); return {j:c for j,c in f.items() if c}
     for i,f in enumerate(s.eq):
-        if used(s.eq.tags,i): cons.append((0,cl(f),None))
+        if allowed('E',s.eq.tags[i]): cons.append((0,cl(f),None)); assert PROVED['E',line(s.eq.tags[i])]!='empty' or not cons[-1][1]
     for i,f in enumerate(s.pos):
-        if used(s.pos.tags,i): cons.append((1,cl(f),None))
+        if allowed('I',s.pos.tags[i]): cons.append((1,cl(f),None))
     for b,M in enumerate(s.blocks):
-        if not used(s.blocks.tags,b): continue
+        if not allowed('G',s.blocks.tags[b]): continue
         o=len(cons); cons+=[(1,cl(M[a][a]),None) for a in range(len(M))]
         for a in range(len(M)):
             for c in range(a):
@@ -100,7 +108,7 @@ def exclude(s,cons,zero,cert):
     res=Counter(); nn=set(frequencies(s).values())|{j for k,f,_ in cons if k==1 and len(f)==1 for j,c in f.items() if c>0}
     for n,rows in (('equalities',s.eq),('nonnegative',s.pos)):
         for i,y in cert[n].items():
-            assert type(y) is int and (n=='equalities' or y>=0) and line(rows.tags[int(i)]) not in UNCHECKED
+            assert type(y) is int and (n=='equalities' or y>=0) and allowed('E' if n=='equalities' else 'I',rows.tags[int(i)])
             for j,c in rows[int(i)].items(): res[j]+=c*y
     out={j for j,v in res.items() if v and j not in zero}; assert 0 not in out and all(res[j]<0 and j in nn for j in out); return out
 def check(s,cert,keep):
@@ -109,10 +117,10 @@ def check(s,cert,keep):
     lo,hi=interval(cons,zero,set(frequencies(s).values())-zero); res=Counter(); assert s.one=={0:1}
     for n,rows in (('equalities',s.eq),('nonnegative',s.pos)):
         for i,y in cert[n].items():
-            assert type(y) is int and (n=='equalities' or y>=0) and line(rows.tags[int(i)]) not in UNCHECKED
+            assert type(y) is int and (n=='equalities' or y>=0) and allowed('E' if n=='equalities' else 'I',rows.tags[int(i)])
             for j,c in rows[int(i)].items(): res[j]+=c*y
     for i,L in cert['factors'].items():
-        b=s.blocks[int(i)]; assert line(s.blocks.tags[int(i)]) not in UNCHECKED and len(L)==len(b)
+        b=s.blocks[int(i)]; assert allowed('G',s.blocks.tags[int(i)]) and len(L)==len(b)
         for a,row in enumerate(L):
             assert len(row)==a+1 and all(type(x) is int for x in row)
             for c in range(a+1):

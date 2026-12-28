@@ -1,6 +1,6 @@
 # Part "angles": overlaps through a third context, local Gram matrices, four-cycles, neighbourhood sums
 
-Lines of coupled.py, pencil.py, fastcancel.py, adjacent_mass.py. B1, ..., B8 are the facts of section B of conditions.txt.
+Lines of coupled.py, pencil.py, fastcancel.py, adjacent_mass.py. B1, ..., B8 are the facts 1 to 8 of section 3 of ../14-ten-ten-ten.md.
 Result: every line of the part is valid. No error found. What rests on trust is listed in section 7.
 
 ## 1. Notation

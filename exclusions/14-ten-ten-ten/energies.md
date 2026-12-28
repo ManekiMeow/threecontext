@@ -5,7 +5,7 @@ Lines of d19.py (8), variance19.py (4), curvature.py (6), pair_charge.py (3).
 **Result.** All 21 lines are valid. No error was found. Section 2 has the five lemmas, section 3 one statement with proof per line,
 section 4 the confirmation, section 5 the special cases and the rows that no test reaches, section 6 what is taken over from other parts.
 
-Input facts used (numbers of section B of conditions.txt): 1 (p <= 1/9), 4 and 5 (caps on p by degree). Facts 2, 6, 7 enter only through the
+Input facts used (numbers as in section 3 of ../14-ten-ten-ten.md): 1 (p <= 1/9), 4 and 5 (caps on p by degree). Facts 2, 6, 7 enter only through the
 list of pair types: every pair type that occurs in a realization has to be in the model, otherwise the sums over partners are incomplete.
 Fact 8 (Q <= 81/4, F <= 41/20) is not used by any line of this part.
 
@@ -253,7 +253,7 @@ Proof that this is the block of the code.
 2. *The witnesses are identities.* direct.py computes the right-hand sides of section 3 (the explicit vectors, the products of nonnegative factors, the two vectors of Lemma 3, |(1-P_X) H P_X|^2 for curvature.py:71) from G_ij, p_i and the graph only, with projections
    applied to coefficient vectors. compare.py compares them with M.value(row,x) for all rows on formal configurations (complex F).
    - 296 graphs (cov.npz) found by a random walk over maximal triangle-free graphs whose pair types all belong to the model (walk.py, cover.py). They contain 4,546 of the 4,924 pair types and 42 of the 44 degree classes.
-   - @BENCH@
+   - 28 configurations of the common test bench (stored and random graphs, with and without single-neighbour events): largest relative deviation 4.3e-15 (bench.log).
    - forced.py, forced4.py: triangle-free graphs built around each pair type that was still missing. After that every row of a single pair type has been compared with a nonzero value.
    Largest deviation relative to the size of the terms: 8.4e-15 over all lines. Numbers per line (tests with a nonzero value on the 296 graphs, largest relative deviation):
 
@@ -295,4 +295,4 @@ Remarks, without effect on any row. The function `cap` in d19.py is replaced by 
     shapes.py     coverage by shape                        small.py      the code on 14 classes
     traces.py     curvature.py:69, :71                     sos49.py      Lemma 3 (sos49_find.py: how it was found)
     caps.py       Lemma 5                                  positive.py   true paradoxes
-Every script runs with one thread and less than 0.4 GB; run them in this directory with python3, compare.py on many graphs in the background.
+Every script runs with one thread and less than 0.4 GB; run them in search/minimality_work/round10/elementary/review/energies/ with python3, compare.py on many graphs in the background.

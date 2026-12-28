@@ -1,0 +1,33 @@
+ok  tr Phi = 27
+ok  tr S = -3q
+ok  tr S^2 (S+3) = 6 in every dimension
+ok  Q = 6 + 2T = 39/2 + (tr S^2 - 9q)/4, so Q <= 81/4 iff tr S^2 - 9q <= 3
+ok  Lemma 1.4 with ranks 9,9,9 and trace -1: -8 >= 27 - 2 dim W, that is 2q+1 >= 0, so q >= 0 for an integer q
+ok  negative part of 8T-1 on a block is at least -2
+ok  p(-x)+p(x-2) = 4
+ok  p(-x) = 3x^2-x^3 increases on [0,2]
+ok  three (six) equal positive parts with sum u contribute u^2+u^3/9 (u^2/2+u^3/36)
+ok  derivative in a on a >= 3-e: sum of nonnegative terms for 3/2 <= a <= 3
+ok  derivative in a on a <= 3-e is concave in a
+ok  it is 9/4+2u+u^2/3 at a=3/2, u=3/2-e >= 0
+ok  it is e(4-5e/3) >= 0 at a=3-e, 0<=e<=3/2
+ok  e >= a: value at least 3a^2 >= 27/4 > 6
+ok  value at a=3/2 is 6+e(21/4-9e/2+8e^2/9)
+ok  this is above 6 for 0<e<=3/2
+ok  e=0: 4a^2-8a^3/9 <= 6 means a <= 3/2
+ok  4+e(3-e)^2+(2-e)^2/2 = 6+e(2-e)(7/2-e)
+ok  h = p-2s^2, h(s)+18 = (s+3)(s^2-2s+6)
+ok  s^2-2s+6 >= 9 for s <= -1
+ok  3h(u/3) = u^2/3+u^3/9
+ok  f' <= 7/4 on [0,3/2]
+ok  f(a)-a^2(a-1) = 4a^2(3-2a)/9 >= 0 for a <= 3/2
+ok  p(6/5) = 756/125 > 6
+ok  tangent: p(x)-p(t)-p'(t)(x-t) = (x-t)^2 (x+2t+3)
+ok  x+2t+3 > 0 for x >= -3/2, t >= -2/5
+ok  p(b)+3p(-b/3) = 4b^2+8b^3/9
+ok  at b=11/10: 6776/1125 > 6
+ok  F = (3+S)/2 < 41/20
+ok  the spectrum -3/2,1/2,1/2,1/2,0,.. satisfies all trace conditions with tr S^2 = 3
+largest eigenvalue allowed by the argument: 2.0490381 = (3+b)/2 with b = 1.0980762
+30 steps verified
+exit 0

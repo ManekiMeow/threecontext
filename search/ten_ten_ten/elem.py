@@ -1,8 +1,8 @@
-"""Astra's averaged model on every pair type that elementary facts allow, with the hand-checked modules only.
-Facts used: 0 < p <= 1/9 (Lemma 1.1), perfect matchings (3.82b), three-paths (3.14, 3.92, 3.93a), leaves (3.83), maximality of the completed graph, the sector bound on p.
-usage: elem.py OUT DIM19 [key=value]   keys: sum=, deg=, leaf=0/1 (restrict the degree classes), case=leaf (at least one leaf)   writes OUT.npz (rows), OUT.pkl (names, tags, pair data)"""
+"""The averaged model for three contexts of ten events, on every pair type that the graph facts allow (exclusions/14-ten-ten-ten.md, sections 3 and 4).
+Every statement here and in model/ that adds a row is proved in exclusions/14-ten-ten-ten/, quoted by the line number of the program: do not insert or remove lines.
+usage: elem.py caps (exact proof of the table of degree caps)   |   elem.py OUT DIM19 [key=value]   keys: sum=, deg=, leaf=0/1 (restrict the degree classes), case=leaf   writes OUT.npz, OUT.pkl"""
 import sys,os,time,pickle; from fractions import Fraction as F; from collections import defaultdict
-HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.environ['DEGREE30'],os.path.dirname(HERE)]; sys.setrecursionlimit(10000)   # DEGREE30: search/degree30 of the branch research/ghz-pair-reflection (7f81bfb); refine.py is one level up
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.join(HERE,'model')]; sys.setrecursionlimit(10000); __debug__ or sys.exit('run without -O: the checks are assert statements')   # model/: modules of the branch research/ghz-pair-reflection (7f81bfb), unchanged
 import d19
 def cap(d,enhanced=False):
     """10 p <= num/den: maximum of 1/(1/x+1/y+1/z), x+y+z=1, (a-1)/9<=x<=a/9, (b-1)/9<=y<=b/9 (concave), and 2/5 for a leaf"""
@@ -10,16 +10,16 @@ def cap(d,enhanced=False):
     if a==1: return (80,297) if b==9 else (2,5)
     return T.get((a,b),(10,9))
 def check_caps():
-    for a in range(1,10):
-        for b in range(a,11-a):
-            if a==b==1: continue
-            best=0
-            for i in range(0,201):
-                x=F(a-1,9)+F(i,1800)
-                for j in range(0,201):
-                    y=F(b-1,9)+F(j,1800); z=1-x-y
-                    if x>0 and y>0 and z>0: best=max(best,1/(1/x+1/y+1/z))
-            n,m=cap((a,b)); print((a,b),n,m,float(F(n,m)),float(10*best),10*best<=F(n,m) or a==1)
+    """exact proof of the table: for l+m+n=1 the bound p <= l^2 x + m^2 y + n^2 (1-x-y) is linear in x and y, so its maximum over (a-1)/9 <= x <= a/9, (b-1)/9 <= y <= b/9, x+y <= 1 is at a corner
+    (exclusions/14-ten-ten-ten/facts.md, section 6). A single neighbour (a = 1, b < 9) has 2/5 from section 8 there; the degrees (1,1) do not occur."""
+    W={(1,9):(16,1,16),(2,2):(5,5,2),(2,3):(6,4,3),(2,4):(7,4,4),(2,5):(6,3,4),(2,6):(5,2,5),(2,7):(4,1,4),(2,8):(7,1,7),(3,5):(8,5,8),(3,6):(5,2,5),(3,7):(3,1,6),(4,5):(4,3,6),(4,6):(5,3,15),(5,5):(1,1,4)}
+    for a,b in [(a,b) for a in range(1,10) for b in range(a,11-a)]:
+        if a==1 and b<9: assert (a,b)==(1,1) or cap((a,b))==(2,5); continue
+        l,m,n=W.get((a,b),(1,1,1)); s=l+m+n; corners=[(x,y) for x in (a-1,a) for y in (b-1,b) if x+y<=9]
+        best=max(F(10*(l*l*x+m*m*y+n*n*(9-x-y)),9*s*s) for x,y in corners)
+        assert best==F(*cap((a,b)))==F(*cap((b,a)))
+        print((a,b),'weights',(l,m,n),'10 p <=',best)
+    print('all caps proved')
 d19.cap=cap
 import refine,model,whole,twice,variance19,coupled,marginals,swapped,swapped_twice,pathcov,wedges,fastcancel,curvature,adjacent_mass,rootwords,edge_commutator,incidence,incidence_projection,pair_charge,fan,inspect
 from model import Form,total; from projections import Projected; from math import comb

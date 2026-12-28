@@ -305,11 +305,11 @@ Lemma 1.4 and Corollary 1.5 enter only through dim W >= 18 and are proved in ste
 
 ## 6. How it was confirmed
 
-The scripts are in this directory. They use the authors' files only through bench.py (stored rows, values of the variables by definition). All run without arguments or with those given here.
+The scripts are in search/minimality_work/round10/elementary/review/incidence/. They use the authors' files only through bench.py (stored rows, values of the variables by definition). All run without arguments or with those given here.
 
 | script | what it does | result |
 |---|---|---|
-| witness.py | computes the vectors and sums of sections 3 and 4 directly from the 30 x 30 matrix of products, for all orders and events, and compares with every row (equations: also each side separately) | @TOTAL@ |
+| witness.py | computes the vectors and sums of sections 3 and 4 directly from the 30 x 30 matrix of products, for all orders and events, and compares with every row (equations: also each side separately) | 81 configurations, 50 of them with a single-neighbour event, 42 of the 44 ordered classes; no failure in the 351 rows and blocks |
 | shapes.py SEED | every one of the 13,406 ordered pair types of the model gets random local data, also types never met in a graph; all 351 rows and blocks are assembled a second time from the formulas of sections 2-4 | seeds 1, 2, 3: largest deviation 6e-11 at values up to 6e5. All 74,511 variables of these rows have values above 4e-9 in magnitude, so a change of any one coefficient by 1 would show |
 | columns.py | meaning of the 3,573 columns s_kappa of the 24 blocks G 102, from the names of the variables | no contradiction |
 | walk.py | graphs containing prescribed degree classes, for witness.py | 23 of the 24 classes |
@@ -320,7 +320,23 @@ The scripts are in this directory. They use the authors' files only through benc
 
 Largest deviation |row - witness| in the direct comparison, and the size of the values:
 
-@TABLE@
+| line | rows | nonzero | largest value | largest deviation |
+|---|---|---|---|---|
+| E incidence.py 55 | 44 | 42 | 0.373 | 2e-16 |
+| I incidence.py 58 | 44 | 42 | 39.6 | 1e-13 |
+| G incidence.py 64 | 1 | 1 | 13.5 | 7e-15 |
+| G incidence.py 72 | 2 | 2 | 14.8 | 8e-15 |
+| G incidence.py 79 | 1 | 1 | 48.1 | 2e-13 |
+| E incidence_projection.py 48 | 2 | 2 | 0.177 | 6e-17 |
+| E incidence_projection.py 49 | 4 | 4 | 4.33 | 1e-13 |
+| G incidence_projection.py 54 | 1 | 1 | 889 | 5e-13 |
+| G incidence_projection.py 102 | 24 | 23 | 2.33 | 3e-15 |
+| G incidence_projection.py 103 | 24 | 23 | 7.39 | 1e-14 |
+| G incidence_projection.py 104 | 24 | 23 | 0.768 | 1e-15 |
+| G incidence_projection.py 124 | 44 | 42 | 12.2 | 9e-14 |
+| G incidence_projection.py 130 | 44 | 42 | 1.33e+03 | 1e-11 |
+| I incidence_projection.py 131 | 44 | 42 | 27.2 | 9e-14 |
+| G incidence_projection.py 145 | 48 | 46 | 264 | 3e-13 |
 
 The class (1,2) (rows with h = (1,2) or (2,1)) is the only one that never occurred with a nonzero value in a graph. It cannot occur in a realization: let x in A have the single neighbour y in B and the neighbours z1, z2 in C. By maximality
 (fact 7) each other z in C has a common neighbour with x in B, so y is adjacent to it, and y is adjacent to neither z1 nor z2. Hence every neighbour x' of y in A has its neighbours in C among z1, z2. By strict expansion (fact 6) two events of A have at

@@ -36,9 +36,9 @@ A Gram block is proved by naming vectors: the real part of a Gram matrix is posi
 
 The type of a pair (i,j) consists of the contexts of i and j, whether they are adjacent, and for every context the numbers of events (other than i and j) that are adjacent to i only, to j only, to both. The model has variables for the 13,406 types
 (4,924 up to exchange of i and j and of the two other contexts) that satisfy the conditions below. A sum over all pairs of a class is therefore written as a sum over the listed types of the class. This is correct because every pair of a genuine
-realization satisfies the conditions; call this (T). Numbers "fact n" refer to section B of conditions.txt.
+realization satisfies the conditions; call this (T). Numbers "fact n" refer to section 3 of ../14-ten-ten-ten.md.
 
-By facts 4 and 6 there is at most one event per context with a single neighbour in some other context, and an event x whose only neighbour in a context is y has p_x < p_y (3.83a).
+By fact 4 there is at most one event per context with a single neighbour in some other context, and an event x whose only neighbour in a context is y has p_x < p_y (3.83a).
 Fact 7 says: c in C is adjacent to i in A if and only if c has no neighbour in N_B(i). All three facts hold for the support graph and pass to the completed graph, which has more edges, still no triangle, and is maximal.
 
 - Degrees: d_B(i) + d_C(i) <= 10, because the d_B(i) events of N_B(i) have at least d_B(i) neighbours in C (fact 6, Hall form), all outside N_C(i).
