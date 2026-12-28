@@ -20,7 +20,7 @@ def count(s, o, predicate):
     )
 
 
-def strengthen(s):
+def strengthen(s, split=False):
     """The stronger conditions using all six previous results."""
     import joint_neighbor_frame
     import joint_squares
@@ -37,13 +37,24 @@ def strengthen(s):
     tt_high_residual.apply(s, complement=True)
     s.dedup()
     joint_rectangles.apply(s)
-    # Keep both tip weights also when the two endpoint sizes agree.
-    joint_rectangles._panel(s, C, 1, "w")
+    if split:
+        import joint_rectangle_cov
+        import joint_correlation
+        import joint_residual
+
+        joint_rectangles.split(s)
+        joint_rectangle_cov.apply(s, mode="joint")
+        joint_correlation.apply(s)
+        joint_residual.apply(s)
+        s.dedup()
+    else:
+        # Keep both tip weights also when the two endpoint sizes agree.
+        joint_rectangles._panel(s, C, 1, "w")
 
 
 def test(name):
-    s = joint.problem(A, 3, 4, refine="full", covariance="full", screen=name == "sum20")
-    if name in ("a44", "cycles3", "sum20"):
+    s = joint.problem(A, 3, 4, refine="full", covariance="full", screen=name in ("sum20", "sum16"))
+    if name in ("a44", "cycles3", "sum20", "sum16"):
         import joint_strength
         import joint_range
         import joint_quotient
@@ -66,10 +77,10 @@ def test(name):
             joint_frame.apply(s)
             joint_neighbor_center.apply(s)
             joint_cycles.apply(s)
-            if name == "sum20":
-                strengthen(s)
+            if name in ("sum20", "sum16"):
+                strengthen(s, split=name == "sum16")
                 fours = count(s, A, lambda d: d[0] == 4) + count(s, A, lambda d: d[1] == 4)
-                s.pos.append(2 * fours - 20 * s.one)
+                s.pos.append(2 * fours - int(name[3:]) * s.one)
                 return s
             selected = 90 * total(
                 p.r for p in s.views[A].rows(0) if p.counts[1][2] == p.counts[2][2] == 3
@@ -109,3 +120,4 @@ if __name__ == "__main__":
     check("a44")
     check("cycles3")
     check("sum20")
+    check("sum16")

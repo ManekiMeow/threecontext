@@ -210,3 +210,16 @@ $$
 The numerical polishing step reported an error. The displayed contradiction uses only the integer data.
 
 [Rectangle covariance](JOINT_RECTANGLE_COV.md) retains the real overlaps and the two endpoint probabilities alongside the reverse degrees.
+
+## The difference is at least five
+
+Under precisely the same degree-three-or-four hypotheses as in the previous section,
+$$
+\boxed{D_{33}\ge D_{44}+5,\qquad 2U+V\le135.}
+$$
+This gives $32\le U\le34$, since each event of the eleven has two degrees of at least three. In increasing order of $U$, the limits on $V$ are $71,69,67$. There are at most 103 edges in total. At $U=34$ the eleven has at most one degree-four direction among all its events, so at least ten double threes.
+
+The [eighth certificate](joint_sum16.json.gz) excludes at least sixteen degree-four directions out of the tens. It depends only on the first six results. In the seventh model, replace the extra rectangle panel for equal endpoint sizes by the [reverse-degree split](JOINT_RECTANGLES.md), [joint rectangle covariance](JOINT_RECTANGLE_COV.md), [intersection counts](JOINT_CORRELATION.md) and [two-step remainders](JOINT_RESIDUAL.md). The variables introduced by the split are averages over subclasses, with the same bound ten. Run `python3 -B -S joint_cert.py` to check all prerequisites and this contradiction on 13,376 variables and 2,723 PSD blocks,
+$$
+0\le -466971499815243673348598+69661961642575336795650<0.
+$$
