@@ -458,6 +458,7 @@ def main():
     parser.add_argument(
         "--conditional", action="store_true", help="add count and private-list tests"
     )
+    parser.add_argument("--coverage", action="store_true", help="add threshold and witness tests")
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -482,6 +483,7 @@ def main():
         or args.paths
         or args.frames
         or args.conditional
+        or args.coverage
         or args.intervals
     ) and (not args.case or args.case in SHORT):
         parser.error("these additions require a directional model, including case 34")

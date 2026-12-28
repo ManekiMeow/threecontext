@@ -40,6 +40,8 @@ def lean_proposal(args):
         joint_five.frames(t)
     if args.conditional:
         joint_five.conditional(t, args.case, counts(args), args.edges)
+    if args.coverage:
+        joint_five.coverage(t)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
     if args.compact:
         extra = {

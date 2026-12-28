@@ -123,3 +123,5 @@ In particular, among extensions with all degrees in $[3,5]$, the **only** remain
 ### A smaller numerical option
 
 With `--lean --compact` the numerical proposal also omits Gram blocks from `degree30/twice.py`, `joint_tensor.py`, `joint_split.py`, `joint_simplex_two.py` and the refinement blocks whose first row vanishes past index eight. All omitted multipliers start at zero in the full model. This option is for memory and time constraints. No equivalence to the full relaxation is assumed. The proofs of `34`, `X` and `XY` did not use this option. Use `--save-only --save FILE` to stop after recording a numerical proposal, which is not an integer certificate.
+
+The optional `--coverage` adds [private-list thresholds](JOINT_TRIPLES_THRESHOLD.md), [witness counts](JOINT_TRIPLES_WITNESS.md), [projected partners at mixed contacts](JOINT_FIVE_MARKS.md) and [exterior products](JOINT_REVIEW_WEDGE.md). It can be combined with `--conditional`. The two triple tests use maximality. The contact weights require at least three neighbors from the eleven to each ten. Each test uses only existing coordinates.

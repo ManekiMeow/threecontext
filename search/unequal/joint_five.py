@@ -232,3 +232,19 @@ def conditional(s, case, fixed=None, edges=None):
     joint_defect_pair.apply(s)
     if len(s.ids) != n:
         raise ValueError("unmatched conditional coordinate")
+
+
+def coverage(s):
+    """Match thresholds and witnesses and use the projected marked partner."""
+    import joint_five_marks
+    import joint_triples_threshold
+    import joint_triples_witness
+    import review_joint_wedge
+
+    n = len(s.ids)
+    joint_five_marks.contacts(s)
+    joint_triples_threshold.apply(s)
+    joint_triples_witness.apply(s)
+    review_joint_wedge.apply(s)
+    if len(s.ids) != n:
+        raise ValueError("unmatched coverage coordinate")

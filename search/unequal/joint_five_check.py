@@ -35,6 +35,7 @@ def parse():
     p.add_argument("--paths", action="store_true")
     p.add_argument("--frames", action="store_true")
     p.add_argument("--conditional", action="store_true")
+    p.add_argument("--coverage", action="store_true")
     p.add_argument("--intervals", action="store_true")
     for g in "XYZ":
         p.add_argument("--" + g, type=int)
@@ -63,6 +64,8 @@ def finish(s, args):
         joint_five.frames(s)
     if args.conditional:
         joint_five.conditional(s, args.case, counts(args), args.edges)
+    if args.coverage:
+        joint_five.coverage(s)
     return units
 
 
