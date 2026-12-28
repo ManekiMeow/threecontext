@@ -1,0 +1,42 @@
+"""Assemble the joint GHZ relaxation in all three physical contexts."""
+
+from itertools import permutations
+from profiles import CASES
+from joint_catalog import records
+from unequal import build
+import joint_counts
+import joint_density
+import joint_middle
+import joint_spectral
+import joint_swapped
+import joint_incidence
+
+
+def extend(s, lo, hi, *, minimal=True, require_leaf=False, high=None):
+    joint_counts.apply(s, lo, hi, minimal=minimal, require_leaf=require_leaf, high=high)
+    joint_density.apply(s)
+    joint_middle.apply(s)
+    joint_spectral.apply(s)
+    joint_swapped.apply(s)
+    joint_incidence.apply(s)
+    joint_spectral.pair_charge(s)
+    s.dedup()
+    return s
+
+
+def problem(shape, lo, hi, *, require_leaf=False, high=None):
+    if shape not in CASES or not 1 <= lo <= hi <= max(shape):
+        raise ValueError("Check shape and degree interval")
+    if require_leaf and lo > 1:
+        raise ValueError("A required leaf must have degree one in some direction")
+    if high is not None and (
+        not any(o[:2] == high[:2] for o in permutations(shape)) or high[2] > hi
+    ):
+        raise ValueError("Check ordered sizes and degree threshold")
+    return extend(
+        build(shape, records(shape, lo, hi), twice=True, star=True),
+        lo,
+        hi,
+        require_leaf=require_leaf,
+        high=high,
+    )

@@ -39,3 +39,15 @@ Use [joint_catalog.py](joint_catalog.py) for a smallest counterexample in a **ma
 * To require a singleton anywhere, sum the expected counts over all six physical orders and require at least two, since each root context comes first twice. For an ordered pair of sizes and a degree threshold count across all physical orders matching the direction and require at least one. Thus one may test high degrees without capping any other direction.
 
 The positive controls bypass distinct-list and maximality conditions but exercise the size-dependent inequalities that apply on the observed supports.
+
+## Full model
+
+Build with `joint.problem(shape,lo,hi)`, using a sorted tuple from [profiles.py](profiles.py). For a split at degree five the branches are `lo=2,hi=5` and `lo=1,hi=5,require_leaf=True`. The higher-degree complement at 31 events is covered by three tests with `lo=1,hi=11` and `high=(a,b,6)` for $(a,b)=(10,10),(10,11),(11,10)$. These overlap. A test requires a checked contradiction before it can exclude its branch.
+
+The following notes give the remaining families and their independent controls.
+
+* [Projection products, square defects, trace and word inequalities](JOINT_SPECTRAL.md)
+* [Exchanging marks, path moments and four-cycles](JOINT_SWAPPED.md)
+* [Incident edge and projected neighborhood sums](JOINT_INCIDENCE.md)
+
+Run `python3 -B -S control_full.py` for the integrated check. With the observed profiles of the three witnesses, the same labelled vector data must assign all shared coordinates consistently. After clearing denominators the checker tests the coordinate bound, all equations, signs and PSD blocks by integer arithmetic. The tests on larger witnesses use generic bounds on the frame. The sharper [target-specific spectral inequalities](SPECTRUM.md) require their own proofs. Passing these tests cannot establish necessity on its own.
