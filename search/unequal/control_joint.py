@@ -13,6 +13,7 @@ from control import (
 from unequal import build
 import joint_density
 import joint_middle
+import joint_counts
 
 
 def assignment_joint_density(s, data, values):
@@ -95,6 +96,7 @@ def check(sizes, gram):
     values = {i: x * data.G[-1][-1] ** 2 for i, x in values.items()}
     joint_density.apply(s)
     joint_middle.apply(s)
+    joint_counts.apply(s, minimal=False)
     assignment_joint_density(s, data, values)
     verify(s, values)
 
