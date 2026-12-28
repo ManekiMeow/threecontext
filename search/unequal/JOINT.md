@@ -166,3 +166,5 @@ Use case name `a44` for the optional numerical generator. In particular at least
 The [four-cycle inequalities](JOINT_CYCLES.md) use the five integer bounds to count pairs with three shared neighbors on each side.
 
 [The neighborhood frame test](JOINT_NEIGHBOR_FRAME.md) retains the incidence identities after multiplication by each population count and applies the spectral upper bound to all class neighborhoods together. The state correction uses the deficit-weighted count Gram.
+
+[Rooted moments and class counts](JOINT_NEIGHBOR_ROOT.md) couple both neighbor masses with the counts by degree class. They also retain the mass of one endpoint in the two ways of summing length-two paths. Run `python3 -B -S control_neighbor_root.py` for direct entry checks.
