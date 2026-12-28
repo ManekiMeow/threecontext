@@ -216,3 +216,19 @@ def frames(s):
     joint_triples_paths.apply(s)
     if len(s.ids) != n:
         raise ValueError("unmatched frame coordinate")
+
+
+def conditional(s, case, fixed=None, edges=None):
+    """Retain the counts at each root and the forced triples in maximal extensions."""
+    import joint_defect_pair
+    import joint_five_marks
+    import joint_triples_private
+    import review_joint_total
+
+    n = len(s.ids)
+    joint_five_marks.apply(s, case, fixed, edges)
+    joint_triples_private.apply(s)
+    review_joint_total.apply(s)
+    joint_defect_pair.apply(s)
+    if len(s.ids) != n:
+        raise ValueError("unmatched conditional coordinate")

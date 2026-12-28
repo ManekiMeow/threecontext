@@ -374,6 +374,7 @@ def inspect(case, args, sources, columns):
             # Inherit defaults for any additional optional tests the checker learns.
             options = parse().parse_args([case])
             vars(options).update(vars(args))
+            options.case = case
             finish(s, options)
             if args.localize:
                 check_localized(s)
@@ -450,6 +451,9 @@ def main():
     parser.add_argument(
         "--frames", action="store_true", help="add projected neighbor and four-path Gram blocks"
     )
+    parser.add_argument(
+        "--conditional", action="store_true", help="add count and private-list tests"
+    )
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -468,7 +472,13 @@ def main():
     args = parser.parse_args()
     args.fixed = {g: getattr(args, g) for g in "XYZ" if getattr(args, g) is not None}
     if (
-        args.localize or args.cycles or args.triples or args.paths or args.frames or args.intervals
+        args.localize
+        or args.cycles
+        or args.triples
+        or args.paths
+        or args.frames
+        or args.conditional
+        or args.intervals
     ) and (not args.case or args.case in SHORT):
         parser.error("these additions require a directional model, including case 34")
     if args.intervals and args.model:
