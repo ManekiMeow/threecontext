@@ -7,7 +7,7 @@ import gzip
 import json
 from math import isqrt
 
-from pair_types import admitted, diagrams, orbit
+from pair_types import admitted, diagrams, orbit, two_forced_leaves
 
 
 def require(condition, payload):
@@ -103,7 +103,12 @@ def filter_pairs(s, case, cert, disabled):
         for i, z in enumerate(weight):
             if z:
                 require(i in freq.values() and (i not in allowed or z < 0), ("counting", i, z))
-        allowed = {i for i in allowed if weight[i] == 0}
+        forbidden = {freq[orbit(t)] for t in admitted() if two_forced_leaves(t)}
+        require(
+            len(forbidden) == 25 and forbidden == {i for i, z in enumerate(weight) if z},
+            "hand proof and counting certificate disagree",
+        )
+        allowed -= forbidden
         print("after counting", len(allowed), flush=True)
     return {t for t in diagrams() if freq[orbit(t)] in allowed}
 
@@ -154,6 +159,10 @@ def collapse(s, disabled, zero):
         return [(i, c) for i, c in row.items() if c and i not in zero]
 
     for row, both, diag in all_rows(s, disabled):
+        require(
+            all(type(j) is int and 0 <= j < len(s.ids) and type(c) is int for j, c in row.items()),
+            "bad model coefficient",
+        )
         q = compact(row)
         if not q:
             continue
@@ -270,6 +279,7 @@ def box(s, zero, forms, minors, v, rounds=22):
 
 
 def verify(s, file, case):
+    require(set(s.ids.values()) == set(range(len(s.ids))), "wire labels are not bijective")
     cert = read_certificate(file)
     disabled = exclusions(s)
     require(s.ids["moment", (), (), ()] == 0 and len(s.ids) == 152959, "unexpected model")

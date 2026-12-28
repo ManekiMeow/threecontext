@@ -23,6 +23,15 @@ Reversal exchanges the private cells and, for cross roots, their context labels.
 
 Excluding every record with a leaf endpoint leaves 1,646 orbits. This restriction is made only for the no-leaf certificate.
 
+### A direct proof of the additional 25 deletions
+
+Only the leaf certificate has a counting subcertificate. Its four equations and two nonnegative rows have **exactly 25 nonzero coefficients**, all negative frequency coefficients. The following two elementary rules give the same deletions.
+
+1. Suppose $x\in A$ has degrees $(1,9)$ towards $B,C$. Its unique $B$ neighbor has degree one to $C$ by B7. Every **non-neighbor** of $x$ in $B$ is a different vertex, hence cannot be a leaf by B4. This excludes 24 nonedge orbits. A leaf in $B$ with degrees $(1,k)$ for $2\le k\le9$ has either $k-1$ or $k$ common $C$ neighbors with $x$, giving sixteen. Degrees $(k,1)$ for the same eight values require one common neighbor and give eight more.
+2. Suppose $x\in A,y\in B$ are adjacent and both have ordered degrees $(9,1)$, with the other endpoint's context first. Their unique $C$ neighbors must be distinct by triangle freedom. Each has degree one to the opposite endpoint's context by B7. These are two leaves in $C$, impossible. This excludes one edge orbit.
+
+[arithmetic.py](arithmetic.py) requires exact agreement between the support of the six-row sum and these two rules in [pair_types.py](pair_types.py), before using the 3,209 remaining orbits. These exclusions require no numerical optimization and no chaining of other derived zeros.
+
 ## Elementary rows and partner refinements
 
 Use $t_i=10p_i$, $\delta_i=1-9p_i$. See [the input proof](input/inputs.md) for all probability and path bounds.
@@ -52,9 +61,9 @@ To see the last three equalities in `swapped.py`, use the following unnormalized
 
 | Statistic | After resolving the partner projection |
 |---|---|
-| $9E_s|v_B|^2$ | $10\|P_A S_B(i)\|^2-t_i$ |
+| $9E_s\lvert v_B\rvert^2$ | $10\|P_A S_B(i)\|^2-t_i$ |
 | $9E_s\operatorname{Re}(\overline v_B v_C)$ | $10\operatorname{Re}(S_B(i)^*P_A S_C(i))-t_i$ |
-| $10E_c|v_C|^2$ | $10\|P_B S_C(i)\|^2$ |
+| $10E_c\lvert v_C\rvert^2$ | $10\|P_B S_C(i)\|^2$ |
 
 The subtractions remove $j=i$, whose expectation is one. Expand both sums $S$ in each right side. A diagonal event $z$ contributes $d_A(z)t_z\|P_J g_z\|^2$ after rerooting, with $J=A$ or $B$ the partner context. Each ordered off-diagonal pair $z,w$ contributes $10\operatorname{Re}(f_w^*P_J f_z)$ once per common $A$ neighbor. The new partner factor is nine on the first and third rows and ten on the second. On the second row there is no diagonal and a common neighbor forces a nonedge. This gives all the coefficients, including the two different diagonal degrees.
 

@@ -98,6 +98,16 @@ def admitted(strict=STRICT, leaf=True):
     }
 
 
+def two_forced_leaves(k):
+    """Two distinct leaves in one context. See MIDDLE.md for the two proofs."""
+    if k[0][1] == 0:
+        return False
+    d, h, _ = diagrams()[k]
+    if k[1]:
+        return d == h == (9, 1)
+    return (d == (1, 9) and min(h) == 1) or (h == (1, 9) and min(d) == 1)
+
+
 def counts():
     for omit in [STRICT, {3, 7}, {4, 5, 6}, set(range(3, 8)), set()]:
         shapes = admitted(STRICT - omit)

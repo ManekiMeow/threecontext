@@ -65,6 +65,8 @@ def edge(t, v, coeff):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
     # Degree <= 2 in t, <= 3 in m after clearing m, affine in q,k.
     for t, k, m, q in product(map(Q, (1, 2, 3)), (1, 9), map(Q, (1, 2, 3, 4)), (0, 1)):
         sector(t, k, m, q)

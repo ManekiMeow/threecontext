@@ -121,6 +121,8 @@ def check(seed, sizes):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
     for s, sizes in enumerate(((3, 4, 4), (2, 3, 6), (5, 4, 2), (4, 2, 5))):
         check(s, sizes)
         print("pass", s, sizes)
