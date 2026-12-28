@@ -208,3 +208,5 @@ $$
 0\le -421670823692265720708730+57105146183036627514110<0.
 $$
 The numerical polishing step reported an error. The displayed contradiction uses only the integer data.
+
+[Rectangle covariance](JOINT_RECTANGLE_COV.md) retains the real overlaps and the two endpoint probabilities alongside the reverse degrees.
