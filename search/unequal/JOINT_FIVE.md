@@ -175,7 +175,7 @@ The optional `--variance` tests [the variance of the projected lists](JOINT_LIST
 
 If there is just one event of maximum degree five, it belongs to a ten and has degrees $(5,5)$. This follows from $Z\ge1$ and $X+Y\ge1$. The auxiliary test `YZ55` allows **any positive number** of such events and forbids a five at every other type of event. In particular $X=0$, and $Y=Z$ count the very same events. Use the $YZ$ presence and conditional rows unchanged. Their products continue to hold for coincident counts. The common-neighbor bounds requiring degrees at most four between the tens are unavailable.
 
-There are 761 ordered pair profiles before identifying symmetries. [The independent domain check](index_joint.py) reaches the same list by deleting all singly occurring fives from the 1,856 profiles of $YZ$. This additional test overlaps the directional split. Its exclusion would force a five at an event whose other degree is three or four, and would therefore force at least two distinct events reaching five.
+There are 761 ordered pair profiles before identifying symmetries. [The independent domain check](index_joint.py) reaches the same list by deleting all singly occurring fives from the 1,856 profiles of $YZ$. This additional test overlaps the directional split. Its [exclusion below](#two-distinct-events-must-reach-five) forces a five at an event whose other degree is three or four and therefore at least two distinct events reaching five.
 
 For the analogous question about two distinct events **in the tens**, include the test `XYZ55`. Require $X,Y,Z$ all positive and restrict fives in the tens to $(5,5)$. Fives in the eleven are allowed in either direction. The domain check produces 1,171 ordered profiles. The two labels with suffix `55` test coincidence of the *sets* counted by $Y,Z$, a stronger hypothesis than $Y=Z$ as numbers. They do not assume that there is only one double five.
 
@@ -257,4 +257,4 @@ $$
 &=-38608174822971367307789513409401632213994<0 .
 \end{aligned}
 $$
-The numerical proposal used `--lean` and the displayed verification flags, with shift about $0.003440$. Both tests of coincident sets allow every positive multiplicity. Neither uses the new list variance rows or fixes the contact totals.
+The numerical proposal used `--lean` and the displayed verification flags, with shift about $0.003440$. The absolute bound ten alone fails on this file. Both tests of coincident sets allow every positive multiplicity. Neither uses the new list variance rows or fixes the contact totals.
