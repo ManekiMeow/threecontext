@@ -51,7 +51,8 @@ requirement in (1) is that some $v\perp t$ simultaneously satisfy
 $|v_j|^2=\epsilon_j$ and $|(Fv)_i|^2=\delta_i$.
 
 For either field, when using the **real parts** for the disks, a
-failure imposes two additional restrictions.
+failure forces both original channels $T,K$ to be real and imposes
+two additional restrictions.
 
 1. Each of the lists $(\sqrt{p_i\delta_i})_i$ and
    $(\sqrt{q_j\epsilon_j})_j$ has a partition into two parts of
@@ -117,12 +118,21 @@ column argument is the same. Therefore $Dt=0$ supplies a balanced
 partition on the columns for each row and $D^*s=0$ does so on
 the rows for each column.
 
+In fact if real parts were taken, the original channels were
+already real. Write $F+iY$ for the original reflection compression.
+At $d=1$, $F$ is orthogonal and hence $Y=0$ by contraction. For
+$d<1$ take $u,v$ real in the two rank-one defect identities.
+Applying contraction to real vectors in $v^\perp$ and the adjoint
+to real vectors in $u^\perp$ gives $Y=cuv^\top$ for real $c$.
+By disjoint support the imaginary part of the original $D$ is
+$c\,\operatorname{diag}(u)(J-2H)\operatorname{diag}(v)$.
+This matrix kills $t$. But all $u_i$ and $t_j$ are nonzero and
+$J-2H$ is [invertible](TT_SIGN_RANK.md). Hence $c=0$.
+Disjoint support now gives the assertion for both channels.
+
 If either partition is unique, $D$ has rank one, since the sign
 vectors on that side can only differ by an overall sign. At $d=1$
-this is impossible. Indeed $F$ is orthogonal, so the original complex
-reflection compression, if real parts were taken, is already real.
-By disjoint support the same holds for the two original channels.
-Then $DF^*=I+2TF^*-3ss^*$ is Hermitian by
+this is impossible. Indeed $DF^*=I+2TF^*-3ss^*$ is Hermitian by
 [the unitary endpoint calculation](TT_UNITARY.md). A rank-one
 Hermitian matrix of Frobenius norm one has eigenvalue $1$ or $-1$.
 Thus $F-D$ or $F+D$ is singular. Both maps are invertible since
@@ -139,7 +149,12 @@ entire imaginary part separately in each channel.
 
 There is more structure if exactly the column-side partition is
 unique. Write $D=d\,a v^\top$ with $a_i=\eta_i u_i$ for
-$\eta_i\in\{-1,1\}$. In row $i$ let $N_i$ be the contacts in $H$,
+$\eta_i\in\{-1,1\}$. Since the channels are real, the
+[frame identity](TT_TRANSFER.md#a-trace-budget-with-a-matrix-identity)
+gives $(SB)^*SB=I-F^\top F+D^\top D=vv^\top$, where $S$ here is
+the frame defect from that identity. Thus there are exactly
+[seven common trine planes](TT_TRANSFER.md#consequences).
+In row $i$ let $N_i$ be the contacts in $H$,
 $k_i=|N_i|$, $m_i=\sum_{N_i}q_j$, $\rho_i=\sum_{N_i}\epsilon_j$.
 Then
 $$
