@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Degree at most seven between the two tens at 31 events.** The [remaining two-neighbor pattern](MIXED_HIGH_DOUBLE.md) forces one probability below the new floor. The proof uses all nine remaining rows and 207 integer contradictions, with no restriction on the dimension or other degrees.
+
 * **Every event in either of two positive tens misses at least three members of the remaining context.** In particular **degree nine from a ten to the eleven is impossible** at 31 events. A [singleton followed by a doubleton](MIXED_HIGH_LEAF.md) requires probability below $1/40$ at its start, contradicting the floor below. This also reduces degree eight between tens to a singleton and a doubleton in the eleven.
 
 * **Any two events of one ten miss at least seven columns in total opposite another ten.** The [two-step inequality](MIXED_HIGH.md) applies through a ten with arbitrary other sizes. In particular any two degrees from a ten to the eleven sum to at most 15. At most two events of the eleven can have degree at least eight towards either ten.

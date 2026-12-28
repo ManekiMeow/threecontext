@@ -13,14 +13,25 @@ from unequal import Form, System, total
 FILE = Path(__file__).with_suffix(".json.gz")
 
 
-def model(n):
+def model(n, *, second=False, light=None, bound=(1, 40)):
+    """If second, x also sees r with sole B neighbour b1.
+
+    An optional light mark has mass at most 9/100. Its index is
+    in the list of nonempty A groups other than x, starting at 1.
+    """
     a0, a1, a2, a3 = n
     assert a0 and sum(n) == 10
-    # context A: x, A0,...,A3. Context B: b1,b2,other. T: q; T0,..,T3
+    # A has x, A0,...,A3. B has b1,b2,other. T has q, optional r, T0,..,T3.
     groups = [(0, 1, -1)] + [(0, k, i) for i, k in enumerate((a0 - 1, a1, a2, a3)) if k]
+    if light is not None:
+        _, z, k = groups[light]
+        groups[light : light + 1] = [(0, 1, k)] + ([(0, z - 1, k)] if z > 1 else [])
     groups += [(1, 1, 1), (1, 1, 2), (1, 0, 0)]
-    c = len(groups)
-    groups += [(2, 1, 3)] + [(2, 0, i) for i in range(4)]
+    groups += [(2, 1, 3)]
+    if second:
+        groups.append((2, 1, 1))
+    bulk = len(groups)
+    groups += [(2, 0, i) for i in range(4)]
     R = range(len(groups))
     K = range(3)
     d = [x for x, y, z in groups]
@@ -35,15 +46,15 @@ def model(n):
         if h == t:
             return False
         if not i:
-            return k == 0 if t == 1 else j == c
+            return k == 0 if t == 1 else j < bulk
         if h == 0:
             if t == 1:
                 return bool(m & k) if k else None
-            if j == c:
-                return not m
+            if j < bulk:
+                return not (m & k)
             return False if m & k else None
-        if j == c:
-            return bool(m)
+        if j < bulk:
+            return bool(m & k)
         if m:
             return bool(m & k)
         return None
@@ -95,11 +106,15 @@ def model(n):
         if z > 1:
             val = total(gram((i, 1), (j, 2)) for i in H for j in H)
             s.pos.append((z - 1) * total(p(i) for i in H) - 8 * val)
-    # P_T f_x is a multiple of f_q. Use the mask to choose a vector
-    # orthogonal to that whole line.
+    # P_T f_x is in the span of q and (if present) r.
     for i in by[0][1:]:
-        s.eq.append(gram((0, 2), (i, 0 if groups[i][2] else 1)))
-    s.pos.append(40 * p(0) - s.one)
+        mask = groups[i][2]
+        if not second or mask != 2:
+            s.eq.append(gram((0, 2), (i, 0 if mask else 1)))
+    if light is not None:
+        s.pos.append(9 * s.one - 100 * p(light))
+    num, den = bound
+    s.pos.append(den * p(0) - num * s.one)
     return s
 
 
