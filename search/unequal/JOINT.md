@@ -278,3 +278,5 @@ $$
 0\le -354873983179715884669018+307946512746133006969570<0.
 $$
 Together with the eleventh result this leaves 123 possible populations up to interchange, split as 26, 43 and 54 in increasing order of $q$.
+
+[Counting edges from either end with a marked root](JOINT_EDGE_TOTALS.md) retains the root probability, its square, both neighbor masses and projected energies. The identities work for arbitrary sizes. The inventory gives extra weighted probability matrices in the three-or-four case.
