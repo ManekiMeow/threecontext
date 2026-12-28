@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **No 31-event example within 2% of uniformity.** [The combined proof](INTERVAL31.md) forces some $|s_i p_i-1|>1/50$, where $s_i$ is the context size. It uses two- through four-event Gram matrices and the exact count of pairs in each ten. It allows arbitrary dimension and assumes no symmetry.
 
+* **Two flat tens, arbitrary probabilities in the eleven.** [The two tens must have all mutual degrees three or four](FLAT_FIVE.md). Degree five forces equality in a sector estimate. Its neighborhood in the eleven would have mass exactly $1/4$ and must contain three or four events. Both choices give contradictions.
+
 * **Low degrees out of the eleven at arbitrary probabilities.** [At most seven](LOW_COST.md) events can have degree at most two toward either fixed ten. Each low event costs more than $3/8$ in combined probability deficit on average, counting each endpoint just once. A tree of seven two-neighbor lists is impossible.
 
 * **Packing $K_{3,3}$ in $(10,10,11)$.** A complete three-by-three block between the tens [costs more than $3/4$ of their combined deficit](DISJOINT33.md). At most two are vertex-disjoint. For two blocks at least one of the opposite cross patterns is a perfect matching. In a maximal extension, [a triple meeting only four members of the eleven](FOUR_INSIDE.md#what-if-the-lighter-side-sees-only-four) must have a degree-two row toward it.
@@ -64,7 +66,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost five11 fiveany triangle two11 wider nofive five ten_five c_doubletons c_degree double_charge far_fifty c_block four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
