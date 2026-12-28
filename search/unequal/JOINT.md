@@ -356,3 +356,5 @@ $$
 The optimizer used to polish the multipliers reported a numerical error. Only the integer inequality enters the proof.
 
 [Three-scalar capacity tests](JOINT_CAPACITY.md) retain both endpoint amplitudes and subtract a middle event with a two-element list at its exact opposite degree. These tests are available independently of the certificates above.
+
+[Coupled simplex matrices](JOINT_SIMPLEX.md) use the same cross products with opposite signs in two Gram tests. They keep the individual events in the third context, give four exact sums from changing the marked pair, and work for any size triple.
