@@ -37,6 +37,13 @@ def cases():
         "two supersets without singleton 1",
         partition(triple, (x, 0, 1, 0, x, 0, 0, x), (x, 0, 0, x, 0, x, 0, x)),
     )
+    s = partition(pair, (x, 1, 1, x), (x, 1, 1, x))
+    s.pos.append(200 * (s.var("p", 0) + s.var("p", 1)) - 37 * s.one)
+    yield "four singletons", s
+    add = (x, 1, 1, 0, 1, 0, 0, x)
+    delete = (x, 0, 0, 1, 0, 1, 1, x)
+    yield "three deletions both sides", partition(triple, delete, delete)
+    yield "three deletions one side", partition(triple, add, delete)
 
 
 def check(s, cert):

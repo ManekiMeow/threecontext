@@ -6,7 +6,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
-* **At most one inclusion by a single neighbor in a ten.** [The seven tests](ONE_STEP.md) work for arbitrary opposite sizes. In a maximal extension with all degrees three or four, a nested pair uses over $343/500$ of the unit probability deficit.
+* **At most one inclusion by a single neighbor in a ten.** [The ten tests](ONE_STEP.md) work for arbitrary opposite sizes. In a maximal extension with all degrees three or four, a nested pair uses over $343/500$ of the unit probability deficit. A pair with exactly one private neighbor in each direction per row costs over $67/200$.
 
 * **No $K_{3,3}$ between tens of mutual degrees at most four in $(10,10,11)$.** Without a degree restriction the [heavier triple](THREE_BY_THREE.md) in such a block has just 13 possible lists up to relabeling, with each degree at least four and some degree at least five. In a maximal extension [it sees at least five events in the eleven](FOUR_INSIDE.md).
 
