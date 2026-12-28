@@ -105,3 +105,7 @@ $$
 $$
 
 Consequently the pair of tens has **32 to 35 edges**, and the eleven has **66 to 71** incident edges. Each event in the eleven sends at least three edges to each ten. The number of degree-four directions out of the eleven is at most five, so at least six events there have both degrees three. If one event has both degrees four, at least seven have both degrees three. Each ten has at least three degree-four events towards the eleven since that pair has at least 33 edges. These are constraints on a maximal extension, with no numerical closeness to uniformity required.
+
+## Completing degree-class projections
+
+The optional [quotient extension](JOINT_QUOTIENT.md) retains the full Gram of all projections of centered degree classes. It resolves the state column on nonedges by partner class, so that the three missing cross products enter both the local and the global tests. Call `joint_quotient.apply(s)` after building the full model. In the degrees-three-and-four case this costs 42 more scalar coordinates. Run `python3 -B -S control_quotient.py` for direct entry checks on the witnesses.
