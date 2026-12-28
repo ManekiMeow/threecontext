@@ -38,6 +38,7 @@ def parse():
     p.add_argument("--coverage", action="store_true")
     p.add_argument("--packing", action="store_true")
     p.add_argument("--transfer", action="store_true")
+    p.add_argument("--variance", action="store_true")
     p.add_argument("--intervals", action="store_true")
     for g in "XYZ":
         p.add_argument("--" + g, type=int)
@@ -72,6 +73,10 @@ def finish(s, args):
         joint_five.packing(s)
     if args.transfer:
         joint_five.transfer(s)
+    if args.variance:
+        import joint_list_variance
+
+        joint_list_variance.apply(s)
     return units
 
 

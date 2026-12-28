@@ -169,6 +169,8 @@ For `--packing` use [the packing of almost disjoint lists](JOINT_TRIPLES_PACKING
 
 The optional `--transfer` adds [endpoint-resolved transfer energies](JOINT_PATH_ENERGY.md), [centered labels for all three sources](JOINT_TRIPLES_ANCHOR.md), [missed four-cycles](JOINT_TRIPLES_MISSED.md), [projected partner lines](JOINT_REVIEW_BESSEL.md) and [the covariance of the marked partner](JOINT_REVIEW_CONTACT.md). It can follow any preceding group, including in an exact-count test. It adds no new coordinates and makes no further graph restrictions.
 
+The optional `--variance` tests [the variance of the projected lists](JOINT_LIST_VARIANCE.md) around their actual mean over all roots. It adds two matrices of order six and one explicit squared norm per matrix without adding variables.
+
 ## Can one event supply both required fives?
 
 If there is just one event of maximum degree five, it belongs to a ten and has degrees $(5,5)$. This follows from $Z\ge1$ and $X+Y\ge1$. The auxiliary test `YZ55` allows **any positive number** of such events and forbids a five at every other type of event. In particular $X=0$, and $Y=Z$ count the very same events. Use the $YZ$ presence and conditional rows unchanged. Their products continue to hold for coincident counts. The common-neighbor bounds requiring degrees at most four between the tens are unavailable.

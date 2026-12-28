@@ -46,6 +46,10 @@ def lean_proposal(args):
         joint_five.packing(t)
     if args.transfer:
         joint_five.transfer(t)
+    if args.variance:
+        import joint_list_variance
+
+        joint_list_variance.apply(t)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
     if args.compact:
         extra = {
