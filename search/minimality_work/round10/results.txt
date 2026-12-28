@@ -169,8 +169,10 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    - realtest.py: the context size n is made a parameter; n = 10 gives back the model row by row, except for the degree caps. On
      eleven true paradoxes with contexts of at most n = 12, 13, 14, 16, 30 events (H33, six blow-ups of it, blow-ups of the certified
      (10,11,29) and (11,11,16) paradoxes) every inequality and every Gram block holds: 48 and 42 code lines, about 50,000 nonzero rows.
-   Not covered by this control: the facts used as input, that is the degree caps, the leaf bound and its tangents, the path facts, strict
-   expansion, Q <= 81/4 and F <= 41/20. They rest on written proofs. No test paradox has a leaf, so the inequalities for leaves are only
+   - spectral.py: maximization of Q and of the largest eigenvalue of F off psi over three 9-dimensional subspaces with tr PQR = -1, real and
+     complex, dimensions 19 to 28: 20.250000 and 2.049038, so no violation of Q <= 81/4 and F <= 41/20.
+   Not covered by this control: the graph facts used as input, that is the degree caps, the leaf bound and its tangents, the path facts and
+   strict expansion. They rest on written proofs. No test paradox has a leaf, so the inequalities for leaves are only
    covered by the hand derivation. A review by a second reader is still missing, so RESULTS.md does not use this.
    The exact controls of the branch for these modules (audit_*.py: H33, a refinement of it, and a formal Hermitian (10,10,10) configuration on
    which all identities must hold) were rerun and pass.

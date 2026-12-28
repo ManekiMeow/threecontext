@@ -11,7 +11,7 @@ A. Setting
    maximal triangle-free graph. "Neighbour" always refers to the completed graph. f_i = sqrt(p_i) g_i, t_i = 10 p_i, F = P_A + P_B + P_C.
    All variables are averages over the six orders of the contexts, the ten events i of the first one and the partners j.
 
-B. Facts used as input (not covered by the numerical control)
+B. Facts used as input (only no. 8 has a numerical control)
    1. p_i <= 1/9 (Lemma 1.1).
    2. No two events of a context have the same neighbours; any two of them are joined by a path through the two other contexts (3.14).
    3. Without such a path in one of the two orders p_i + p_j < 8/45 (3.92b); at distance three or more 9 p_i + p_j <= 1 (3.93a, also for sets).
@@ -22,11 +22,12 @@ B. Facts used as input (not covered by the numerical control)
       other contexts, (a-1)/9 <= x <= a/9 for a neighbours. It is Bessel's inequality for the orthogonal vectors P_N psi, P_N' psi and
       psi - P_N psi - P_N' psi (3.17). elem.py caps recomputes the numbers.
    6. Strict expansion: every s events of a context have more than s neighbours in any other context, 2 <= s <= 8 (notes 32: s = 4, 5, 6;
-      33: s = 2 and 8; 35: s = 3 and 7), and at least s for s = 1, 9 (3.82b).
+      33: s = 2 and 8; 35: s = 3 and 7), and at least s for s = 1, 9 (3.82b). All three notes are needed for the list below: 4,924 types without
+      them; 3,637, 3,934 and 4,417 types if only s = 3, 7 or s = 4, 5, 6 or s = 3, ..., 7 is left out.
    7. Maximality: events of different contexts are adjacent or have a common neighbour in the third context. So the neighbours of an event in
       one context determine those in the other, and a leaf x with neighbour y has degree 10 - d(y) in the third context.
    8. Spectrum in every dimension: sum over all ordered pairs of |<g_i|g_j>|^2 is Q <= 81/4 (note 101, Corollary 3.48h), and F <= 41/20 off psi
-      (note 106).
+      (note 106). control/spectral.py: numerical maxima 81/4 and 2.04904 over three 9-dimensional subspaces with tr PQR = -1.
    Facts 2, 4, 6, 7 give the list of pair types (Elem.possible in elem.py and ok in filt.py): 3,234, and 1,646 without leaves. graphtest.py finds no
    other type on random graphs with these properties.
 
@@ -58,6 +59,7 @@ C. Conditions of the model. Each is a linear identity, a sum of nonnegative term
 D. What was checked
    - Every module was read line by line against a derivation by hand; no error found (one reader).
    - control/formal.py and control/realtest.py: numerical control of all equations, inequalities and Gram blocks (../results.txt, item 13).
+   - control/spectral.py: attempt to violate the two spectral bounds, about 1,600 runs, real and complex, dimensions 19 to 28; none does.
    - The exact controls audit_*.py of the branch for these modules pass.
    - verify.py uses integers only. Its bounds of the variables follow from the rows of the model and 0 <= frequency <= 1.
 
