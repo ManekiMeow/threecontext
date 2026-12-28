@@ -4,6 +4,8 @@ The [audited thirty-event exclusion](../audit30/README.md) leaves exactly three 
 
 The same method of averaging marked configurations and certifying an integer contradiction works on restricted classes. Several inputs need to change with the sizes. The results here concern real or complex vectors in arbitrary dimension.
 
+[Joint model for unequal sizes](JOINT.md) develops the stronger averaged conditions and positive controls.
+
 ## New restrictions
 
 * **Every event of a ten has a two-step path that branches at the second step.** In either order of the other contexts, [some actual neighbor has at least two onward contacts](NO_SINGLETON_COVER.md). In particular when only two columns are missed, some third-context neighbor has exactly those two contacts. [A stronger bound](SINGLETON_MASS.md) forces positive total signed contribution through nonsingletons and controls the total probability of leaves whose targets are missed.
