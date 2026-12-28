@@ -122,3 +122,16 @@ Call [joint_strength.apply(s)](joint_strength.py) after building the full model.
 ### Reusing the four integer results
 
 Only for the degrees-three-and-four problem at 31 events, [joint_range.apply(s)](joint_range.py) can use all four certificates above as prerequisites. In the population scalar Gram use the counts $u$ above, $h$ of double fours in the eleven, and $t$ of all degree-four directions out of the eleven. These counts lie in $[2,5],[0,1],[0,5]$, respectively. Multiply their endpoint slacks together and by $1,n_H,T_H,10n_H-9T_H$ for each physical class. Use consecutive-integer inequalities for each count, $h^2=h$, and zero frequency for every pair of distinct double fours in the eleven. The [compulsory four-cycle](FOUR_CYCLE.md) gives at least two ordered pairs sharing at least two neighbors on each side between the tens. These rows play no role in the four certificates from which their hypotheses follow.
+
+## Joint checks on neighborhoods of degree classes
+
+The [neighborhood tests](joint_neighbors.py) add no variables. For each physical class $H$ and context $X$ put $D_H(i)=|N(i)\cap H|$ for $i\in X$. If $H$ belongs to $X$ instead, put $D_H(i)=1_{i\in H}$. Use $L_H(i)$ for the corresponding sum of $t_j$ over these neighbors or the marked member. Let
+$$
+V_{H,X}=\sqrt{10}\sum_{i\in X} D_H(i) f_i.
+$$
+
+* Use the Gram of $\sqrt{10}\psi$ and all $V_{H,X}$ together. To evaluate the entries, write each class vector as the sum over $j\in H$ of its neighborhood vector $\sqrt{10}S_X(j)$, using $\sqrt{10}f_j$ for its own context. Products for distinct $j,k$ are present in the two-mark Gram, including the opposite mark itself on edges. Multiply by $a(a-1)$ or $ab$ before summing profiles. On the diagonal, the two neighborhoods are orthogonal, each pairs with its root to give $t_j$ at this scale, and its own diagonal is its scaled mass.
+* For each fixed $X$ use the sum over its members $i$ of the scalar Gram of all $D_H(i),L_H(i)$. An ordered pair $j,k$ contributes $1,t_j,t_k,t_jt_k$ multiplied by its common count into $X$. If one endpoint is in $X$, the multiplier is the adjacency bit. For two distinct endpoints in $X$ the multiplier is zero. On the diagonal use the degree into $X$ or one for a member of $X$ itself.
+* The same-target vector products are exactly $\sum_{i\in X}t_i D_H(i)D_K(i)$. Thus both Grams together give the scalar count Gram with each summand weighted by $10-9t_i$. For either ten in a two-tens problem also use $12000t_i-2413$. These matrices are PSD and have nonnegative entries. Also $D_H(i)(D_H(i)-1)\ge0$, with the linear term obtained by summing against the indicators of all root classes.
+
+Use `joint_neighbors.apply(s)` for the first two steps and `joint_neighbors.weighted(s)` for the last. Each may take `"side"` as a second argument to group by clipped degree. The code takes principal submatrices to limit cost and uses one representative target per size for scalar blocks. Run `python3 -B -S control_neighbors.py` to check the entries against explicit vectors and counts on the three witnesses. The direct comparisons include omitted columns, with **9,801** ordered entries across the two groupings. The two-tens floor has its own proof and does not apply to these controls.

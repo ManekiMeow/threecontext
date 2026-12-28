@@ -13,7 +13,7 @@ from control_spectral import spectral_values
 from control_incidence import assignment_incidence
 
 
-def check(sizes, gram):
+def instance(sizes, gram):
     named, orders, records = observe(sizes, gram)
     data = named.data
     s = build(sizes, records, twice=True, star=True)
@@ -36,6 +36,11 @@ def check(sizes, gram):
     den = lcm(*(x.denominator for x in values.values()))
     exact = {i: int(den * x) for i, x in values.items()}
     assert all(den * x == exact[i] and abs(x) <= 10 * values[0] for i, x in values.items())
+    return data, s, exact
+
+
+def check(sizes, gram):
+    _, s, exact = instance(sizes, gram)
     verify(s, exact)
 
 
