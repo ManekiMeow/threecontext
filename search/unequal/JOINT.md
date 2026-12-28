@@ -147,3 +147,8 @@ OPENBLAS_NUM_THREADS=1 python3 joint_solve.py c44 --out /tmp/separator.json.gz
 The other original case names are `tt31`, `tt36` and `mixed72`. The last inequality in each test is the proposed violation. The script maximizes its nonconstant part, using a subset of equations and relaxing scaled scalar inequalities and PSD diagonals by a small amount. It projects the numerical dual blocks onto the PSD cone and uses a linear program to improve the residual with the scalar constraints and PSD diagonals. It rounds scalar multipliers at scale $10^{24}$ and triangular factors at $10^{12}$. Use `--save` or `--load` for raw numerical iterates.
 
 Solver convergence and the choice of a numerical basis do not enter verification. A reported numerical error can still leave usable multipliers. The program writes the proposed certificate only after passing the full integer test and refuses to overwrite an existing file. For the published results, run `python3 -B -S joint_cert.py` without any numerical packages.
+
+Two further neighborhood conditions require no new coordinates.
+
+* [Scalar centering](JOINT_NEIGHBOR_CENTER.md) uses exact degree-weighted sums of the population moments, including when grouping by clipped degrees. Run `python3 -B -S control_neighbor_center.py`.
+* [Projection products](JOINT_NEIGHBOR_PROJECTION.md) put neighborhood sums together with projected degree classes. This uses all mixed products available from a marked pair for selected target contexts, with more columns if the quotient variables are present. Run `python3 -B -S control_neighbor_projection.py`.
