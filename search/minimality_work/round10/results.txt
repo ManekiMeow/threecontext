@@ -98,8 +98,22 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
      --joint                                shift 2.0e-7      --joint, split by "at most two on a side"     5.8e-7
      --joint, split by the full degree      shift 8.6e-7 with residuals 1e-9 and 7e-8
    So the split alone excludes nothing (feasibility carries over to all pair types), while --joint looks infeasible, most clearly with the
-   finest split. Infeasibility of the reduced model does not carry over. full.py runs the model with all pair types, certify.py checks the
-   stored multipliers in integers.
+   finest split. Infeasibility of the reduced model does not carry over, so the finest variant was solved with all 2,041 pair types
+   (full.py, 70,130 variables, 9,672 Gram blocks, about 6 GB, 40 to 70 minutes):
+     dimension 19                           shift 4.8e-7, residuals 1e-9 and 4e-7
+     every dimension                        shift 4.75e-7, residuals 7e-10 and 3.4e-7
+   A linear program over the rows, the diagonal Gram entries and the bounds of the model (lp_arrays.py, lp_polish.py) absorbs the leftovers of
+   the multipliers. Rounded to integers (lp_exact.py) and checked without floating point (verify_joint.py):
+     dimension 19 (joint19.json.gz)         0 <= weighted sum <= -0.896 + 0.071 < 0
+     every dimension (joint_all.json.gz)    0 <= weighted sum <= -0.987 + 0.015 < 0
+   So the averaged model has no solution. IF every condition of that model holds for genuine realizations, there is no (10,10,10) paradox in
+   any dimension, that is n_min >= 31 and d_min = 20. This is not claimed as a theorem yet, and RESULTS.md is unchanged:
+   - Read line by line, no error found: the model and projection identities, d19, variance19, coupled, twice, marginals, wedges, pathcov, swapped,
+     swapped_twice, fastcancel (given the lower bound on p), curvature, adjacent_mass, rootwords, edge_commutator, incidence,
+     incidence_projection, pair_charge, signed_paths, the rows of whole.py, the spectral bounds of notes 94, 100 and 101.
+   - Not checked here: the local graph theorems of notes 14 to 93 behind the list of allowed pair types and the caps on p, and the modules that
+     carry little weight in the certificate (angle_measures, countmat, pencil, budget, neighbour_sums, extremes, walks, four_values,
+     fifth_pair, joint_fourth, signed_angles, angle_line, slope_cuts, marked_cap, sign_kernel).
 12. The inequality of note 22 with one fixed rule for all graphs (no dimension, no quantum variables)
    For real 10 x 10 matrices M_X, one per context, and numbers k(v,i) = -k(i,v) on the edges, a paradox with weights p satisfies
      sum_i p_i |column i of M_X(i)|^2 >= sum_X sum_{v not in X} p_v min { |M_X[S,S] r|^2 + sum_i k(v,i) r_i : sum_i r_i = 1 },
@@ -125,5 +139,6 @@ build.py none writes the model file. graphs.txt and graphs2.txt list genuine gra
 determine the last fit, the most regular ones and those with the largest Lovasz number; regular.txt lists the perfectly regular graphs.
 Compile price4.cpp, price5.cpp, price6.cpp, symsearch.cpp, hb.cpp and rule3.cpp with g++ -O3 -march=native -std=c++17 into the working
 directory. mksym.py rule3.cpp sym3.cpp writes the search among symmetric graphs; both programs read codes.txt, the allowed pair types.
-rulecheck.py is a second evaluation of the rule with the controls. full.py TAG THREADS full full full 1 runs the finest --joint model with all pair
-types (about 7 GB), certify.py TAG checks its multipliers in integers. The logs of the solver runs are in logs/.
+rulecheck.py is a second evaluation of the rule with the controls. full.py TAG THREADS full full full 1 [all=1] runs the finest --joint model with all
+pair types (about 7 GB) in dimension 19 or in every dimension, lp_arrays.py, lp_polish.py and lp_exact.py turn its multipliers into an integer
+certificate, verify_joint.py [all|19] checks the stored certificates. The logs of the solver runs are in logs/.
