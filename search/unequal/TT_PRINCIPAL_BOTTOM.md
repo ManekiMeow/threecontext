@@ -8,6 +8,8 @@ The third context has arbitrary size. This holds in every dimension over either 
 
 [Theorem 3.48ai](../../exclusions/123-cosine-gap.md) gives a stronger numerical bound when all three sizes equal ten, using the rank of the third reduced projection. [Theorem 3.76](../../exclusions/13-pair-reduction.md) already excludes the exact eight-trine endpoint for the triples with two tens up to 32 events. The argument here needs neither size restriction.
 
+[The sharper argument](TT_PRINCIPAL_FLOOR.md) below uses the same identities and improves the lower bound to $1/50000$.
+
 ## A deficit count and its target
 
 Use the full isometries $A,B$ of the two tens with columns phased toward the unit state $\psi$. Write $g_i$ for an individual column, on either side. Use any triangle-free extension. At a row $i$ let
