@@ -188,3 +188,19 @@ def localize(s, *, cycles=False):
         import joint_triples_cycles
 
         joint_triples_cycles.apply(s)
+
+
+def paths(s):
+    """Additional triple, list and defect constraints using existing variables."""
+    import joint_triples_amplitude
+    import joint_triples_outside
+    import joint_triples_stars
+    import review_joint_defect
+
+    n = len(s.ids)
+    joint_triples_stars.apply(s)
+    joint_triples_outside.apply(s)
+    joint_triples_amplitude.apply(s)
+    review_joint_defect.apply(s)
+    if len(s.ids) != n:
+        raise ValueError("unmatched path coordinate")

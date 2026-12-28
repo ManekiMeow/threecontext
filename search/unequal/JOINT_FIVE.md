@@ -76,3 +76,9 @@ $$
 The independent factor-column expansion returned the same integers. There is no assumed bound on the number of contacts beyond the model constraints and no fixed count. The basic two-ten square rows apply because the degrees between the tens are at most four. The $X$ certificate does not invoke the 3–4 result. Only the displayed implication combining the two cases needs both.
 
 For generation use `joint_five_solve.py X --threads 2 --localize --cycles --triples`. The numerical shift was about $0.0001465$ with status `AlmostSolved`. All ten extra multipliers for cycles and triples were zero and omitted with their rows in the final file. The check is independent of the optimizer and the shift.
+
+## Larger proposals and optional tests
+
+The [source and proof index](JOINT_INDEX.md) traces the rows of each test. The [independent review](JOINT_REVIEW.md) checks the complex algebra of the newer conditions. The flag `--paths` adds [marked paths](JOINT_TRIPLES_STARS.md), [outside deficits](JOINT_TRIPLES_OUTSIDE.md), [centered amplitudes](JOINT_TRIPLES_AMPLITUDE.md) and [neighbor differences](JOINT_REVIEW_DEFECT.md). It introduces no coordinates.
+
+For larger cases `joint_five_solve.py --lean --cycles --triples` followed by the case label retains the equations and scalar rows of the core model. It omits selected Gram families in the numerical SDP only. These are the five neighborhood modules, the harmonic and quotient modules and both terminal modules listed in `lean_proposal`. The two four-cycle rows and eight three-list rows enter this SDP, as do the extra path tests if requested. The proposal restores the omitted matrix slots with zeros before the LP, which sees the full model including the applicable bounds. The integer checker always reconstructs the complete requested model. Failure of a restricted numerical proposal gives no feasibility conclusion.

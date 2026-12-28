@@ -442,6 +442,11 @@ def main():
     parser.add_argument("--edges", type=int)
     parser.add_argument("--localize", action="store_true", help="add bounds marked by root degree")
     parser.add_argument("--cycles", action="store_true", help="add the four-cycle deficit rows")
+    parser.add_argument(
+        "--paths",
+        action="store_true",
+        help="include the added path, centered amplitude and defect constraints",
+    )
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -459,7 +464,7 @@ def main():
     )
     args = parser.parse_args()
     args.fixed = {g: getattr(args, g) for g in "XYZ" if getattr(args, g) is not None}
-    if (args.localize or args.cycles or args.triples or args.intervals) and (
+    if (args.localize or args.cycles or args.triples or args.paths or args.intervals) and (
         not args.case or args.case in SHORT
     ):
         parser.error("these additions require a directional model, including case 34")
@@ -511,7 +516,7 @@ def main():
         if args.case and args.case not in SHORT:
             flags = [
                 f"--{name}"
-                for name in ("localize", "cycles", "triples", "intervals", "model")
+                for name in ("localize", "cycles", "triples", "paths", "intervals", "model")
                 if getattr(args, name)
             ]
             if args.edges is not None:
