@@ -14,6 +14,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Two tens with any third size.** The [ordered overlap sum](Q_UPPER.md) now satisfies $18+1/36<Q<22-1/75$. With a degree at most two between the tens, $18+17/200<Q<22-1/25$. The proof also gives a linear upper bound on the fourth moment of the two tens coupled to the third projection.
 
+* **[At a degree-two event between the tens](MIXED_LOW_REVERSE.md)** the two neighbors have reverse degrees summing to at most twelve. Equality occurs at most once across both tens, for any third size. The same calculation gives costs for individual reverse degrees that apply to other context sizes.
+
 * **[At most one of the twenty events has a single neighbor in the opposite ten](MIXED_LOW_OPPOSED.md)** for any third size. [That neighbor has reverse degree at most four](TT_LEAF_REVERSE.md) at 31 events. The proof uses a shifted sign column to rule out the last possibility from [the first test](TT_LEAF.md).
 
 * **Each ten also has a joint bound on large degrees.** With **arbitrary** other sizes, [at most three events of a ten miss at most four members of a fixed target](MIXED_HIGH_ANY.md), generalizing [the ten-column result](MIXED_HIGH_SIX.md). At 31 events [a seven permits at most one six towards the other ten](MIXED_HIGH_SEVEN.md), and [an eight permits at most one seven towards the eleven](MIXED_HIGH_EIGHT.md). The excess over five towards the other ten and over six towards the eleven are therefore at most three each. When two tens are present, let $m$ be the smaller count of missed positions on either side of an event. [The sum of $(5-m)_+$ over a ten is at most four](MIXED_HIGH_TENS.md), for arbitrary third size. At 31 this permits at most four events per ten seeing at least six members of the other ten or at least seven members of the eleven.
@@ -27,6 +29,8 @@ The same method of averaging marked configurations and certifying an integer con
 * **Any two events of one ten miss at least seven columns in total opposite another ten.** The [two-step inequality](MIXED_HIGH.md) applies through a ten with arbitrary other sizes. In particular any two degrees from a ten to the eleven sum to at most 15. At most two events of the eleven can have degree at least eight towards either ten.
 
 * **Every probability in either of two positive tens exceeds $2431/90000>0.027$.** A [shorter proof](TT_HIGH_FLOOR.md) gives $2413/120000>1/50$. The [minor argument](TT_HIGH_MINOR.md) reaches $47/1875>1/40$. The [strict bound](TT_HIGH_STRICT.md) handles two exceptional sign matrices with both row sums of the reflected matrix. It also bounds the combined mass of any two events in an eleven facing a ten. These bounds allow arbitrary third size, weights and dimension.
+
+* **[At a degree-two event between the tens](MIXED_LOW_REVERSE.md)** the two neighbors have reverse degrees summing to at most twelve. Equality occurs at most once across both tens, for any third size. The same calculation gives costs for individual reverse degrees that apply to other context sizes.
 
 * **[At most one of the twenty events in two tens can miss only three positions in the third context](MIXED_LOW.md)**, regardless of its size. This limits degree eight toward the eleven at 31 events and degree nine toward the twelve at 32 events. The argument charges one- and two-element lists to the deficits on both sides.
 
