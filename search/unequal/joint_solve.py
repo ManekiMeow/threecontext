@@ -47,7 +47,7 @@ def arrays(s):
     return E, P, G, sizes, diag, offsets
 
 
-def solve(s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100):
+def solve(s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100, *, shift=False):
     E, P, G, sizes, diag, offsets = arrays(s)
     n = len(s.ids)
     info("matrices", n, E.shape, P.shape, G.shape, max(sizes), E.nnz + P.nnz + G.nnz)
@@ -69,6 +69,9 @@ def solve(s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100):
     rhs = -A[:, [0]].toarray().ravel()
     K = A[:, 1:]
     ne, nn = len(keep), P.shape[0]
+    if shift:
+        relax = np.concatenate([np.zeros(ne), pp, diag * gg])
+        K = sparse.hstack([K, sparse.csc_matrix(-relax[:, None])], format="csc")
     if eps:
         rhs[ne : ne + nn] += eps
         rhs[ne + nn :] += eps * diag * gg
@@ -76,6 +79,8 @@ def solve(s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100):
     for j, v in q.items():
         assert j > 0
         c[j - 1] = -v
+    if shift:
+        c[-1] = 1
     cones = [cl.ZeroConeT(ne), cl.NonnegativeConeT(nn)] + [
         cl.PSDTriangleConeT(int(k)) for k in sizes
     ]
@@ -171,11 +176,11 @@ def polish(s, q, dual):
     yb[keep] += w3 * np.maximum(0, z[i : i + len(keep)])
 
 
-def convert(system, dual):
-    D = 10**12
+def round_dual(system, dual, D, *, target):
+    """Integer triangular factors and row multipliers, optionally with one final target."""
     ye, yp, yb = (dual[k] for k in ("ye", "yp", "yb"))
     eq = [round(float(v) * D**2) for v in ye]
-    pos = [round(float(max(0, v)) * D**2) for v in yp] + [D**2]
+    pos = [round(float(max(0, v)) * D**2) for v in yp] + ([D**2] if target else [])
     factors = []
     off = 0
     for b in system.blocks:
@@ -192,13 +197,19 @@ def convert(system, dual):
     assert off == len(yb)
     cert = dict(equalities=eq, nonnegative=pos, factors=factors)
     if hasattr(system, "unit_cols"):
-        # The last scalar test is preceded by pairs (1-x,1+x). Cancel
+        # The last scalar tests before any target are pairs (1-x,1+x). Cancel
         # these residual coordinates exactly after rounding the Gram factors.
         _, r = residual(system, cert)
-        first = len(pos) - 1 - 2 * len(system.unit_cols)
+        first = len(pos) - int(target) - 2 * len(system.unit_cols)
         for k, j in enumerate(system.unit_cols):
             t = r.get(j, 0)
             pos[first + 2 * k + int(t < 0)] += abs(t)
+    return cert
+
+
+def convert(system, dual):
+    D = 10**12
+    cert = round_dual(system, dual, D, target=True)
     c, r = residual(system, cert)
     print("constant,error", c / D**2, 10 * sum(map(abs, r.values())) / D**2)
     verify(system, cert)

@@ -19,3 +19,30 @@ Use the full [population table](joint_population.py), with labels $i$ specifying
 Fixing $N=m$ replaces the first group by equalities $(N-m)u=0$. Fixing the number $E$ of contacts between the tens adds $(\sum_{i\text{ in first ten}}d_{i,0}n_i-E)u=0$ for $u=1,n_i,t_i$. The sum equals the contact count on either side. None of these products multiplies two separately averaged values.
 
 Run `python -B -S control_five.py` for direct rational population checks of all seven directions, including swapped tens and deliberately inconsistent fixed totals. These synthetic populations test the formulas only.
+
+## Numerical proposal and integer check
+
+[The proposal script](joint_five_solve.py) minimizes a common scalar and diagonal relaxation with Clarabel. It uses no test specific to the earlier 3–4 proof. After projecting the proposed multiplier matrices onto the PSD cone, [a linear program](joint_five_polish.py) tries to bound the remaining linear form by adding equations, scalar inequalities, Gram diagonals and selected squared norms of sums and differences of two columns. These last additions change the proposed matrices only. The final proof uses integer triangular factors rounded after this step. Numerical convergence, equality selection, chosen directions and the LP bounds used in fitting are irrelevant to validity.
+
+[The verifier](joint_five_check.py) rebuilds the exact model and uses the [integer residual routine](../degree30/verify.py). Each accepted file gives unrestricted integer equation multipliers, nonnegative integer inequality multipliers and integer factors $L$ for the matrix multipliers $LL^\top$. The resulting form $b+\sum_j r_j x_j$ is nonnegative. By default the check requires $b+10\sum_j|r_j|<0$ as [before](JOINT_SHORT.md). It includes [unit bounds](JOINT.md#regenerating-the-integer-certificates) for words, projected incidence entries and cross terms. No interval computation is needed in this mode.
+
+### Optional bounds proportional to class frequency
+
+For `--localize` multiply each pointwise bound below by the indicator of the root degree, then average. If $x$ is the corresponding averaged coordinate and $f$ its class frequency, add $Kf\pm x\ge0$.
+
+* $K=1$ for [words](JOINT_SPECTRAL.md) and [incidence](JOINT_INCIDENCE.md) entries `inc_A`. The words act on a unit vector by contractions. The incidence entries are inner products of projections of event vectors or orthogonal partial sums of event vectors. Both arguments have norm at most one.
+* $K=10$ for [simplex](JOINT_SIMPLEX.md) entries. Each ordinary column is an orthogonal partial sum or a projection of such a sum. The cross entries scale by ten. The split diagonal quantities are also bounded by ten since $\sum_y\|P_y R\|^2\le1$ and $\sum_{y,b}\|P_y f_b\|^2\le\sum_b p_b\le1$ on a side.
+* $K=10$ for [simplex energy](JOINT_SIMPLEX_ENERGY.md). Before scaling, $|D_G|\le\sum_b|\alpha_b|\le1$, $|U_G|\le1$ by contraction and $0\le Z_D\le p_x\sum_b z_{xb}\le1$.
+* $K=4$ for [rectangle mixtures](JOINT_RECTANGLE_COV.md) by the pointwise Cauchy bound there.
+
+The flags `--cycles` and `--triples` add the [four-cycle](JOINT_TRIPLES.md) and [three-list](JOINT_TRIPLES_LISTS.md) rows respectively.
+
+### Optional interval arithmetic
+
+With `--intervals` the checker instead starts all unknowns unbounded, fixing just the constant to one. It runs four sweeps of [outward interval propagation](joint_intervals.py), using integer endpoints divided by $D=2^{50}$. In a scalar constraint $\sum c_j x_j\ge -s/D$, let $B$ be the sum of $s$ and the upper bounds on all terms in units of $1/D$. For $c_j>0$, subtract $\lceil B/c_j\rceil$ from the current upper endpoint to obtain a lower bound. For $c_j<0$ add $\lceil B/|c_j|\rceil$ to the lower endpoint to obtain an upper bound. With just one unbounded term, use the other terms directly and round outwards. A single pass uses only the maximizing endpoints for that row, which it leaves unchanged.
+
+Use both signs of equations and nonnegativity of Gram diagonals. If the upper bounds for two diagonals are $u/D,v/D$, use both signs of the off-diagonal with $s=\lceil\sqrt{uv}\rceil$. A zero diagonal suffices even when the other upper bound is infinite. No discretization of the unknowns is assumed. The verifier requires
+$$
+ Db+\sum_j\max(r_j\ell_j,r_j u_j)<0
+$$
+for the resulting integer endpoints. Run `python -B -S control_intervals.py` to check two rational boundary points and the zero-diagonal implication.

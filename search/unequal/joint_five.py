@@ -158,3 +158,33 @@ def model(case, fixed=None, edges=None, *, unit=True):
     if unit:
         unit_rows(s, cross=True)
     return s
+
+
+def localize(s, *, cycles=False):
+    """Bound each indicated average by a constant times its own class frequency."""
+    from joint_spectral import root
+    from unequal import Form
+
+    n = len(s.ids)
+    caps = {"inc_A": 1, "simplex": 10, "simplex_energy": 10, "rect_mix": 4}
+    for k, j in list(s.ids.items()):
+        if k[:2] == ("spectral", "word"):
+            o, d = k[2:4]
+            cap = 1
+        elif k[0] in caps:
+            o, d = k[1:3]
+            cap = caps[k[0]]
+        else:
+            continue
+        u = cap * root(s, o, d, "r")
+        x = Form({j: 1})
+        s.pos.extend([u + x, u - x])
+    if len(s.ids) != n:
+        raise ValueError("unmatched root degree")
+    # 1 ± x are still included, but they no longer end the list of inequalities.
+    if hasattr(s, "unit_cols"):
+        del s.unit_cols
+    if cycles:
+        import joint_triples_cycles
+
+        joint_triples_cycles.apply(s)
