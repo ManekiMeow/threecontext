@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Each ten also has a joint bound on large degrees.** When two tens are present, let $m$ be the smaller count of missed positions on either side of an event. [The sum of $(5-m)_+$ over a ten is at most four](MIXED_HIGH_TENS.md), for arbitrary third size. At 31 this permits at most four events per ten seeing at least six members of the other ten or at least seven members of the eleven.
+
 * **The eleven has at most four units of degree above six.** With $h$ the larger of the two degrees at each event, [the new bounds](MIXED_HIGH_BUDGET.md) are $\sum(h-6)_+\le4$ and $\sum(h-7)_+\le2$. Thus any two maxima sum to at most 16 and any three to at most 22, even with directions chosen separately.
 
 * **Degree at most seven between the two tens at 31 events.** The [remaining two-neighbor pattern](MIXED_HIGH_DOUBLE.md) forces one probability below the new floor. The proof uses all nine remaining rows and 207 integer contradictions, with no restriction on the dimension or other degrees. In fact [at most one event of each ten](MIXED_HIGH_PAIR.md) can miss only three neighbors on either side, counting both directions together.
