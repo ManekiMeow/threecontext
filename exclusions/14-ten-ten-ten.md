@@ -1,6 +1,6 @@
 # No paradox with three contexts of ten events
 
-Full proof for [RESULTS.md](../RESULTS.md) §1.2. It is computer-assisted: everything except the last step is proved by
+Full proof for [RESULTS.md](../RESULTS.md) §1.4. It is computer-assisted: everything except the last step is proved by
 hand, and the last step is a contradiction between 195,546 linear conditions, certified by exact integers.
 
 **Statements:** Theorem 1.16, Corollary 1.17, Corollary 1.18.
@@ -102,7 +102,7 @@ squares; both identities are short enough to be checked by hand.
 single neighbour in another context. Every pair of a genuine paradox has a type of this list (types, Theorem 2). Four programs written
 independently of the model (facts, types, checker, second audit) give the same list.
 
-**Variables.** Averages over the pairs (i, j) of a type, or over the events i with given numbers of neighbours, of
+**Variables.** Averages over the pairs (i, j) of a type, over the events i with given numbers of neighbours, or over up to four events with a given graph, of
 * the indicator of the type (its frequency);
 * 10 Re⟨u|v⟩ for u, v among ψ, f_i, f_j, the sums of f_y over the events y adjacent to i only, to j only or to both, and first and second
   projections of these vectors onto the contexts;
@@ -130,7 +130,8 @@ independently of the model (facts, types, checker, second audit) give the same l
 A typical proof is short. For example, the rows of `pair_charge.py` are averages of the Cauchy–Schwarz inequality |⟨2Eg_i|2Eg_j⟩|² ≤ ‖2Eg_i‖²‖2Eg_j‖² with fact 1. What needs care is
 the bookkeeping: which pairs a sum runs over, and the weights 9, 10 and 10 − a of the partners.
 
-Thirteen further program lines (45 inequalities and 2 Gram blocks) are not proved and are never used. The programs refuse them.
+Six further lines of the model programs (45 inequalities and 2 Gram blocks) are not proved. The verification programs refuse them, so no
+certificate can use them.
 
 ## 5. The contradiction
 
