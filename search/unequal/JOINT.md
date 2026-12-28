@@ -282,3 +282,17 @@ Together with the eleventh result this leaves 123 possible populations up to int
 [Counting edges from either end with a marked root](JOINT_EDGE_TOTALS.md) retains the root probability, its square, both neighbor masses and projected energies. The identities work for arbitrary sizes. The inventory gives extra weighted probability matrices in the three-or-four case.
 
 [Both neighbor masses at the marked root](JOINT_MARKED_POPULATION.md) extend the preceding inventory covariance matrices from order eight to order ten. The new products use the counts with the root's two list masses.
+
+## Five possible pairs of edge totals
+
+For the positive maximal-extension case at degrees three and four, the two tens now have $q=13$ or $14$ degree-four directions. Equivalently
+$$
+\boxed{D_{33}-D_{44}\in\{6,7\},\qquad (U,V)\in\{(32,69),(32,70),(33,67),(33,68),(34,66)\}.}
+$$
+In particular there are at most 102 edges in total. The eleven contains at least seven double threes. If $U=34$, it consists entirely of double threes.
+
+The [thirteenth certificate](joint_sum15.json.gz) excludes $q\ge15$. Take the eleventh model before its final test and use the 200 inventories with $q\ge12$. Include the [unrestricted angle bounds](Q_UPPER.md), the tenth result $80M\le23$, and its [individual squared-cosine bound](JOINT_ANGLES.md#using-an-individual-spectral-bound) with $r=79/100$. Include the cross-entry inequalities as in the twelfth test. This uses the first six results and the eighth through tenth. With 14,969 variables and 2,740 PSD blocks,
+$$
+0\le -963102435593752000976744 +15055333164674658454180 <0.
+$$
+Now combine with the eleventh and twelfth results. The 69 remaining class populations split into 26 at $q=13$ and 43 at $q=14$. This is a necessary list. It does not assert existence of any of the associated graphs.

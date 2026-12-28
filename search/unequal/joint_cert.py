@@ -67,43 +67,45 @@ def unit_rows(s, *, cross=False):
     s.unit_cols = cols
 
 
+def spectral_cap(s):
+    """Use the dispersion bound and the unrestricted two-tens inequalities."""
+    import joint_angles
+
+    joint_angles.apply(s)
+    s.pos.append(23 * s.one - 5 * joint_angles.dispersion(s, A))
+    joint_angles.localize(s, (10, 10), 79, 100)
+
+
+def terminal_tests(s, flow):
+    import joint_corr_any
+    import joint_terminal
+    import joint_terminal_projection
+    import joint_scatter
+
+    joint_corr_any.apply(s)
+    joint_terminal.apply(s)
+    joint_terminal_projection.apply(s, mode="degree")
+    joint_scatter.apply(s, flow=flow, z=flow, compact=not flow)
+
+
 def test(name):
-    if name == "min12":
-        import joint_corr_any
-        import joint_terminal
-        import joint_terminal_projection
-        import joint_scatter
+    if name in ("no_c44", "min12", "sum15"):
         import joint_inventory
 
         s = test("sum16")
         q = s.pos.pop() + 16 * s.one
-        joint_corr_any.apply(s)
-        joint_terminal.apply(s)
-        joint_terminal_projection.apply(s, mode="degree")
-        joint_scatter.apply(s, compact=True)
-        joint_inventory.apply(s, qmin=12)
+        terminal_tests(s, flow=name != "min12")
+        joint_inventory.apply(s, qmin=10 if name == "no_c44" else 12)
+        if name == "sum15":
+            spectral_cap(s)
         s.dedup()
-        unit_rows(s, cross=True)
-        s.pos.append(12 * s.one - q)
-        return s
-
-    if name == "no_c44":
-        import joint_corr_any
-        import joint_terminal
-        import joint_terminal_projection
-        import joint_scatter
-        import joint_inventory
-
-        s = test("sum16")
-        s.pos.pop()
-        joint_corr_any.apply(s)
-        joint_terminal.apply(s)
-        joint_terminal_projection.apply(s, mode="degree")
-        joint_scatter.apply(s, flow=True, z=True)
-        joint_inventory.apply(s)
-        s.dedup()
-        unit_rows(s)
-        s.pos.append(count(s, C, lambda d: d == (4, 4)) - s.one)
+        unit_rows(s, cross=name != "no_c44")
+        if name == "no_c44":
+            s.pos.append(count(s, C, lambda d: d == (4, 4)) - s.one)
+        elif name == "min12":
+            s.pos.append(12 * s.one - q)
+        else:
+            s.pos.append(q - 15 * s.one)
         return s
 
     if name == "disp":
@@ -200,3 +202,4 @@ if __name__ == "__main__":
     check("disp")
     check("no_c44")
     check("min12")
+    check("sum15")
