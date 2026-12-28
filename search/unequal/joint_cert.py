@@ -22,7 +22,7 @@ def count(s, o, predicate):
 
 def test(name):
     s = joint.problem(A, 3, 4, refine="full", covariance="full")
-    if name == "a44":
+    if name in ("a44", "cycles3"):
         import joint_strength
         import joint_range
         import joint_quotient
@@ -32,7 +32,23 @@ def test(name):
         joint_range.apply(s)
         joint_quotient.apply(s)
         joint_neighbors.apply(s)
-        s.pos.append(2 * count(s, A, lambda d: d == (4, 4)) - 4 * s.one)
+        if name == "a44":
+            s.pos.append(2 * count(s, A, lambda d: d == (4, 4)) - 4 * s.one)
+        else:
+            import joint_neighbor_projection
+            import joint_frame
+            import joint_neighbor_center
+            import joint_cycles
+
+            joint_neighbors.weighted(s)
+            joint_neighbor_projection.apply(s, quotient=True)
+            joint_frame.apply(s)
+            joint_neighbor_center.apply(s)
+            joint_cycles.apply(s)
+            selected = 90 * total(
+                p.r for p in s.views[A].rows(0) if p.counts[1][2] == p.counts[2][2] == 3
+            )
+            s.pos.append(selected - 3 * s.one)
         return s
     if name == "c44":
         s.pos.append(count(s, C, lambda d: d == (4, 4)) - 2 * s.one)
@@ -65,3 +81,4 @@ if __name__ == "__main__":
     check("tt31")
     check("mixed72")
     check("a44")
+    check("cycles3")

@@ -22,3 +22,11 @@ Finally each selected pair in the eleven accounts for three four-cycles towards 
 ## Implementation
 
 Use [joint_cycles.apply(s)](joint_cycles.py) after the [range constraints](joint_range.py). For a source with size $n$, multiply the probability of a selected pair by $\binom n2$. For the number of cycles multiply the expectation of $\binom m2$ by the same factor, where $m$ is the common count towards the target. For $G,I$ multiply again by two since the order starting with the two tens gives the mean over both choices. The two orientations of the order starting with the eleven give the same $J$ and average the two cycle counts to $H$. Finally multiply $3-a\ge0$ by the class counts, scaled class masses and $a$ itself. Those products use the scalar population Gram. These additional rows require no new variables.
+
+## At most two selected pairs in the two tens combined
+
+In the same degree regime **$G\le2$**. Start with the system for the [double-four bound](JOINT.md#at-most-three-double-fours-in-the-two-tens-combined), including its conclusion. Add the weighted neighborhood rows, the neighborhood projection test with the quotient, the second frame inequality, the centered neighborhood tests and the preceding four-cycle inequalities. The assumption $G\ge3$ gives an integer contradiction by [this certificate](joint_cycles3.json.gz). Run `python3 -B -S joint_cert.py` to check all six results in dependency order. For the last check the weighted sum is nonnegative, yet at most
+$$
+-256453475272439018651821+26603838244037952087270<0.
+$$
+Only the integer combination matters. The numerical optimizer reported a numerical error while producing the preliminary multipliers.
