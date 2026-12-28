@@ -358,3 +358,13 @@ The optimizer used to polish the multipliers reported a numerical error. Only th
 [Three-scalar capacity tests](JOINT_CAPACITY.md) retain both endpoint amplitudes and subtract a middle event with a two-element list at its exact opposite degree. These tests are available independently of the certificates above.
 
 [Coupled simplex matrices](JOINT_SIMPLEX.md) use the same cross products with opposite signs in two Gram tests. They keep the individual events in the third context, give four exact sums from changing the marked pair, and work for any size triple.
+
+### When low events occur only in the eleven
+
+**Corollary.** In the maximum-four setting above, if both tens have all their degrees at least three, the number of events in the eleven with degree two in at least one direction belongs to $[1,8]$. Count a $(2,2)$ event just once.
+
+The lower bound uses the three-or-four exclusion. For the upper bound keep the degree range two through four, applying [screening](JOINT_SCREEN.md) and removing each pair type with a degree two at a mark in a ten. Use the full joint conditions, including the two [common-neighbor inequalities](JOINT_SQUARES.md) valid under the maximum-four hypothesis, the [capacity tests](JOINT_CAPACITY.md), the [angle bounds](JOINT_ANGLES.md) without a numerical cap on the largest cosine, and the bound of four double fours just proved. The [checker](joint_low_c.py) specifies the complete ordered list. No bounds on the degree populations from the three-or-four case enter this upper bound. Requiring at least nine low events in the eleven gives, with 23,820 variables and 4,685 PSD blocks,
+$$
+0\le -63234858639147641168267 + 30678812341433666278780 <0 .
+$$
+Run `python3 -B -S joint_low_c.py` for the [integer certificate](joint_low_c.json.gz).
