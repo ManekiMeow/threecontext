@@ -41,6 +41,18 @@ def lean_proposal(args):
     if args.conditional:
         joint_five.conditional(t, args.case, counts(args), args.edges)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
+    if args.compact:
+        extra = {
+            "../degree30/twice.py",
+            "joint_tensor.py",
+            "joint_split.py",
+            "joint_simplex_two.py",
+        }
+        for j, (key, block) in enumerate(zip(t.blocks.origins, t.blocks, strict=True)):
+            if key[0] in extra or (
+                key[0] == "joint_refine.py" and not any(any(r.values()) for r in block[0][9:])
+            ):
+                keep[j] = False
     sizes = np.array([len(b) for b in t.blocks])
     take = np.repeat(keep, sizes * (sizes + 1) // 2)
     t.blocks = [b for b, k in zip(t.blocks, keep) if k]
@@ -70,12 +82,22 @@ def main():
     p.add_argument(
         "--lean", action="store_true", help="omit selected Gram blocks in the SDP proposal"
     )
+    p.add_argument(
+        "--compact", action="store_true", help="omit further Gram blocks in the lean proposal only"
+    )
+    p.add_argument(
+        "--save-only", action="store_true", help="write the numerical proposal and skip polishing"
+    )
     p.add_argument("--diagonal", action="store_true", help="omit two-column cuts")
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--load", type=Path, help="Reuse a numerical proposal")
     p.add_argument("--save", type=Path, help="Save a numerical proposal before polishing")
     p.add_argument("--out", type=Path, help="Write an integer certificate after exact verification")
     args = p.parse_args()
+    if args.save_only and (not args.save or args.out or args.load):
+        p.error("--save-only requires --save and cannot be combined with --load or --out")
+    if args.compact and not args.lean:
+        p.error("--compact requires --lean")
     s = joint_five.model(args.case, counts(args), args.edges, unit=False)
     if args.lean and not (args.cycles and args.triples):
         p.error("--lean requires --cycles and --triples")
@@ -89,6 +111,8 @@ def main():
     if args.save:
         with args.save.open("xb") as f:
             np.savez(f, **dual)
+    if args.save_only:
+        return
     base = len(s.pos)
     joint_five.unit_rows(s, cross=True)
     extra_start = finish(s, args)

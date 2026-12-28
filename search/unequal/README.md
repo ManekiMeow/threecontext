@@ -8,6 +8,8 @@ The [updated plan after round 12](PLAN31.md) prioritizes degrees three through f
 
 ## New restrictions
 
+* **[A five in the eleven forces one between the tens](JOINT_FIVE.md#a-five-in-the-eleven-forces-one-between-the-tens)** at 31 events when every directed degree of the maximal extension is in $[3,5]$. An integer certificate with interval bounds excludes fives in both directions involving the eleven while all degrees between the tens are at most four. The only remaining way to avoid a five between the tens in this regime has fives exclusively from a ten towards the eleven.
+
 * **[Degree five cannot occur only in the eleven](JOINT_FIVE.md#degree-five-confined-to-the-eleven)** when all directed degrees of the maximal extension lie in $[3,5]$. At least one five must then start in a ten.
 
 * **[The entire degree-three-or-four case is impossible](JOINT.md#exclusion-of-the-entire-three-or-four-case)** at 31 events. Every maximal triangle-free extension must have a degree at most two or at least five in one of the six directions. [One integer certificate](JOINT_FIVE.md#one-certificate-for-degrees-three-and-four) now covers the entire regime in a single test. The [earlier proof in eight integer certificates](JOINT_SHORT.md) rules out double fours first. Its last two tests force at least 14 and at most 13 degree-four directions out of the two tens. The proof allows arbitrary probabilities and dimension. [Allowing degree two while retaining the upper bound four](JOINT.md#allowing-degree-two) permits at most four double fours in the eleven.

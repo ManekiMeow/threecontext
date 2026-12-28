@@ -86,3 +86,40 @@ For larger cases `joint_five_solve.py --lean --cycles --triples` followed by the
 The optional `--frames` uses the [two projected lists](JOINT_REVIEW_FRAME.md) and [four two-edge path sums](JOINT_TRIPLES_PATHS.md) at a root. These use existing coordinates. In a lean proposal the path and frame flags are also used in the initial SDP.
 
 The optional `--conditional` adds [count-weighted sector Grams](JOINT_FIVE_MARKS.md), [private list consistency](JOINT_TRIPLES_PRIVATE.md), [frame and trace bounds on both lists](JOINT_REVIEW_TOTAL.md) and [the ordered defect determinant](JOINT_DEFECT_PAIR.md). All four use existing coordinates. In particular the triple subtraction assumes the extension is maximal. The frame bounds use the target shape. The same flag works with exact counts and the 33-contact diagnostic. In a lean proposal it acts before the numerical solve. The single proofs for `34` and `X` are unchanged.
+
+## A five in the eleven forces one between the tens
+
+**Proved.** Suppose a positive $(10,10,11)$ realization over either field in any dimension has a maximal triangle-free extension whose directed degrees are in $[3,5]$. If some event in the eleven has five neighbors in a ten, then some event in a ten has five neighbors in the opposite ten.
+
+To prove this, assume $X>0$ and $Z=0$. The case $Y=0$ was excluded by [the X certificate](#degree-five-confined-to-the-eleven). The only other case is $XY$, meaning $X,Y\ge1$ simultaneously, without prescribed counts or a fixed contact total. The [XY certificate](joint_five_XY.json.gz) excludes exactly this case. The common-neighbor tests apply between the tens since $Z=0$. This proof of the $XY$ exclusion itself uses no preceding directional result.
+
+Run the two checks from this directory.
+
+```sh
+python3 -B -S joint_five_check.py XY --localize --cycles --triples --paths --frames --intervals
+python3 -B -S audit_five.py XY --localize --cycles --triples --paths --frames --compare
+```
+
+The system has 33,004 coordinates, 8,494 equations, 49,700 scalar inequalities and 6,289 Gram blocks. Use [outward interval propagation](#optional-interval-arithmetic) with $D=2^{50}$. The resulting integer upper bound is
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_j x_j\right)
+&\le -137331624228728177347096117325292634112\\
+&\quad+43607806070576901712932954631757614021\\
+&=-93723818158151275634163162693535020091<0 .
+\end{aligned}
+$$
+[Independent factor-column and interval arithmetic](AUDIT_FIVE.md) reproduced every residual coefficient, every endpoint and the final bound. No coordinate was forced to zero. The uniform absolute cap ten alone does **not** certify this particular file.
+
+For the proposal, the lean SDP included the cycle and three-list constraints. The LP then added localization, the path and frame checks. This corresponds to the following two commands. Only the integer checks above decide success.
+
+```sh
+python3 -B joint_five_solve.py XY --lean --cycles --triples --save XY.npz --save-only
+python3 -B joint_five_solve.py XY --load XY.npz --localize --cycles --triples --paths --frames --intervals --out XY.json.gz
+```
+
+In particular, among extensions with all degrees in $[3,5]$, the **only** remaining alternative to a five between the tens is $Y$ alone. The result gives no restriction on the location of fives when a degree one, two or at least six occurs.
+
+### A smaller numerical option
+
+With `--lean --compact` the numerical proposal also omits Gram blocks from `degree30/twice.py`, `joint_tensor.py`, `joint_split.py`, `joint_simplex_two.py` and the refinement blocks whose first row vanishes past index eight. All omitted multipliers start at zero in the full model. This option is for memory and time constraints. No equivalence to the full relaxation is assumed. The proofs of `34`, `X` and `XY` did not use this option. Use `--save-only --save FILE` to stop after recording a numerical proposal, which is not an integer certificate.
