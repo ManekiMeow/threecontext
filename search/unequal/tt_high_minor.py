@@ -124,7 +124,7 @@ def factor(g):
     return piv, a
 
 
-def extensions(g, cost, piv, a):
+def extensions(g, piv, a, max_extra):
     """Build h one entry at a time, checking all bordered leading minors."""
 
     def rec(h, z, p, weight):
@@ -135,7 +135,7 @@ def extensions(g, cost, piv, a):
             return
         for y in (1, -3, 5, -7, 9):
             w = weight + (y * y - 1) // 8
-            if cost == 6 and w > 3:
+            if max_extra is not None and w > max_extra:
                 continue
             if any(abs(h[j] - y) > 9 - g[j][i] or abs(h[j] + y) > 9 + g[j][i] for j in range(i)):
                 continue
@@ -178,7 +178,7 @@ def inv(g):
     return last, adj
 
 
-def candidates(cost):
+def candidates(cost, *, narrow=True):
     for edges in cases(cost):
         g = gram(edges)
         fact = factor(g)
@@ -197,7 +197,8 @@ def candidates(cost):
             for i, j in combinations(range(9), 2)
             if all(g[i][k] == g[j][k] for k in range(9) if k not in (i, j))
         ]
-        for h in extensions(g, cost, piv, a):
+        limit = 3 if narrow and cost == 6 else None
+        for h in extensions(g, piv, a, limit):
             if any(h[i] > h[j] for i, j in twins):
                 continue
             last = (dot(h, h) - 9) // 8
