@@ -68,3 +68,16 @@ $$
 t_i,\ M_B,\ M_C,\ t_j,\ (1_{j\text{ in partner class }K})_K
 $$
 over the $a-1$ or $b$ partners. The first three columns use the existing mass moments. The fourth against these three uses $\sum_j t_j=10-t_i$ or $10$, and against itself uses the new second moments in reverse. The class indicators are orthogonal. Their entries are partner sums of the profile marks, grouping by adjacency, partner degrees and common counts capped at two. This tests that variation in the conditional means fits the same root variance across both partner choices. The [full control](control_full.py) uses these rows and the [direct labelled calculation](control_swapped.py) of the extra second moments.
+
+## The first integer separation at 31 events
+
+**Proposition.** Suppose a positive $(10,10,11)$ realization in any real or complex dimension has a maximal triangle-free extension in which every directed degree is three or four. Then at most one event of the eleven has degree four towards both tens. There is no assumption on the probabilities. The extension hypothesis includes the lower bound of three.
+
+Indeed, two identical lists in a maximal extension would allow merging a pair, giving a paradox on thirty events, ruled out by the [audit](../audit30/README.md). Thus the maximal catalogue applies. Use the full partner refinement, population and covariance constraints above with $l=3,h=4$. For order $(11,10,10)$ let $r_{44}$ be the frequency of roots of degree $(4,4)$. On both physical orders $11r_{44}$ counts the very same events after averaging over the root. To require two such events append $11r_{44}-2\ge0$.
+
+Run `python3 -B -S joint_cert.py`. The [checker](joint_cert.py) rebuilds the model and checks [integer multipliers and factors](joint_c44.json.gz) against 10,404 variables and 1,775 positive semidefinite blocks. All scalar coordinates have modulus at most ten by the bounds in the linked derivations. The combination of equalities, nonnegative inequalities and PSD factors gives
+$$
+0\le -216110398376027374332572 + \sum_{i>0} c_i x_i
+\le -216110398376027374332572 + 2106832674634533939610 < 0 .
+$$
+No solver tolerance enters. In particular any two events from the eleven sharing three neighbors in **each** ten must now have types $(3,4)$ and $(4,3)$, in some order. Indeed, equal lists are impossible, and a strict inclusion on one side reverses on the other by maximality. For two degree-four lists on both sides one would have had two $(4,4)$ events.

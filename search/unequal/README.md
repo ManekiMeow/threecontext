@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **At most one event of the eleven sees four members of both tens**, if a maximal extension at 31 events has all degrees in $\{3,4\}$. [The first joint certificate](JOINT.md#the-first-integer-separation-at-31-events) uses all three contexts at arbitrary probabilities.
+
 * **Every probability in either of two positive tens exceeds $2413/120000>1/50$.** [The proof](TT_HIGH_FLOOR.md) deletes one row of the reflected pair matrix and bounds the sum of singular values of a weighted sign matrix. It applies for arbitrary third size, weights and dimension.
 
 * **A sharp seventh-degree trace inequality for two tens.** For a third size $10+r$ with $r=1,2$, the [new frame polynomial](JOINT_SPECTRAL.md#a-sharp-seventh-degree-trace-inequality-for-two-tens) satisfies $\operatorname{tr}_{\psi^\perp} F P(2F-3I)\le191-27r$. The spectral relaxation attains the bound. The proof and projection-word expansion have an [integer and rational check](check_frame_cut.py). This uses no additional averaged coordinates.
