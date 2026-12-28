@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Every four-cycle needs at least three degree-four corners** [between nearly flat tens of degrees three and four](LOWSQUARE.md). This applies to two flat tens facing an eleven with arbitrary weights. A cycle with a degree-three event leaves 24 local patterns.
+
 * **At least 85 edges at 31 events.** [The refined reflected-flow test](TT_29.md) forces at least 29 edges between any two positive tens. The [ten-to-eleven bound](EDGE_28.md) gives at least 28 for each of the other pairs. These counts apply to actual nonzero products.
 
 * **Disjoint neighborhoods are compulsory** [in both tens](ALL_INTERSECT.md) if all mutual degrees are three or four and all common counts are at most two. This holds at arbitrary probabilities and arbitrary third size. In the flat-tens case with an eleven, at least one endpoint of every disjoint pair must have degree three.
@@ -14,7 +16,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Any two degree-four lists must intersect between nearly uniform tens of degrees three and four.** [The block argument](FLAT_HOLES.md) assumes $|10p-1|\le 1/50000$ only on the two tens. Each degree-three event lies on at most one four-cycle. Together with [the four-regular result](REGULAR_DEFECT.md) this forces an irregular pair in the flat-tens case below.
 
-* **Four-regular pairs, arbitrary weights and third size.** A [signed triangle bound](FOUR_REGULAR.md) excludes the closed Petersen support between two tens. If every pair of rows and every pair of columns shares one or two neighbors, [the triangle requirement forces a contradiction](REGULAR_DEFECT.md). The two sides have the same number of exceptional pairs with zero or three common neighbors. That number is [at least two](ONE_DEFECT.md) and [at most five](REGULAR_BUDGET.md).
+* **Four-regular pairs, arbitrary weights and third size.** A [signed triangle bound](FOUR_REGULAR.md) excludes the closed Petersen support between two tens. If every pair of rows and every pair of columns shares one or two neighbors, [the triangle requirement forces a contradiction](REGULAR_DEFECT.md). The two sides have the same number of exceptional pairs with zero or three common neighbors. That number is [at least two](ONE_DEFECT.md) and [at most four](REGULAR_SMALL.md), using [a spectral bound](REGULAR_BUDGET.md).
 
 * **Two flat tens, arbitrary probabilities in the eleven.** [The two tens must have all mutual degrees three or four](FLAT_FIVE.md). Any two events in a ten have at most two common neighbors in the opposite ten. Degree five forces equality in a sector estimate. Its neighborhood in the eleven would have mass exactly $1/4$ and must contain three or four events. Both choices give contradictions.
 
@@ -74,7 +76,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect one_defect flat_holes all_intersect four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect one_defect flat_holes lowsquare all_intersect four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
