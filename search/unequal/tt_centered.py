@@ -116,6 +116,7 @@ def row_test(m, a, b, c, d, g, gamma):
 
             curvature = g / low + 8 * lam / (1 + 3 * l) ** 3
             if min(at(l), at(r)) - curvature * (r - l) ** 2 / 8 >= gamma:
+                assert lam <= 9  # Sensitivity bound for TT_CENTERED_STABLE.md
                 return 1
         return prove(k, l, mid, depth + 1) + prove(k, mid, r, depth + 1)
 
