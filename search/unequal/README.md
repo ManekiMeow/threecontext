@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Every probability in either of two positive tens exceeds $2413/120000>1/50$.** [The proof](TT_HIGH_FLOOR.md) deletes one row of the reflected pair matrix and bounds the sum of singular values of a weighted sign matrix. It applies for arbitrary third size, weights and dimension.
+
 * **A sharp seventh-degree trace inequality for two tens.** For a third size $10+r$ with $r=1,2$, the [new frame polynomial](JOINT_SPECTRAL.md#a-sharp-seventh-degree-trace-inequality-for-two-tens) satisfies $\operatorname{tr}_{\psi^\perp} F P(2F-3I)\le191-27r$. The spectral relaxation attains the bound. The proof and projection-word expansion have an [integer and rational check](check_frame_cut.py). This uses no additional averaged coordinates.
 
 * **Every event of a ten has a two-step path that branches at the second step.** In either order of the other contexts, [some actual neighbor has at least two onward contacts](NO_SINGLETON_COVER.md). In particular when only two columns are missed, some third-context neighbor has exactly those two contacts. [A stronger bound](SINGLETON_MASS.md) forces positive total signed contribution through nonsingletons and controls the total probability of leaves whose targets are missed.
