@@ -135,3 +135,15 @@ $$
 * The same-target vector products are exactly $\sum_{i\in X}t_i D_H(i)D_K(i)$. Thus both Grams together give the scalar count Gram with each summand weighted by $10-9t_i$. For either ten in a two-tens problem also use $12000t_i-2413$. These matrices are PSD and have nonnegative entries. Also $D_H(i)(D_H(i)-1)\ge0$, with the linear term obtained by summing against the indicators of all root classes.
 
 Use `joint_neighbors.apply(s)` for the first two steps and `joint_neighbors.weighted(s)` for the last. Each may take `"side"` as a second argument to group by clipped degree. The code takes principal submatrices to limit cost and uses one representative target per size for scalar blocks. Run `python3 -B -S control_neighbors.py` to check the entries against explicit vectors and counts on the three witnesses. The direct comparisons include omitted columns, with **9,801** ordered entries across the two groupings. The two-tens floor has its own proof and does not apply to these controls.
+
+## Regenerating the integer certificates
+
+[The optional proposal script](joint_solve.py) needs NumPy, SciPy and Clarabel. From this directory use, for example,
+
+```
+OPENBLAS_NUM_THREADS=1 python3 joint_solve.py c44 --out /tmp/separator.json.gz
+```
+
+The other original case names are `tt31`, `tt36` and `mixed72`. The last inequality in each test is the proposed violation. The script maximizes its nonconstant part, using a subset of equations and relaxing scaled scalar inequalities and PSD diagonals by a small amount. It projects the numerical dual blocks onto the PSD cone and uses a linear program to improve the residual with the scalar constraints and PSD diagonals. It rounds scalar multipliers at scale $10^{24}$ and triangular factors at $10^{12}$. Use `--save` or `--load` for raw numerical iterates.
+
+Solver convergence and the choice of a numerical basis do not enter verification. A reported numerical error can still leave usable multipliers. The program writes the proposed certificate only after passing the full integer test and refuses to overwrite an existing file. For the published results, run `python3 -B -S joint_cert.py` without any numerical packages.
