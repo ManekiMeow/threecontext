@@ -296,3 +296,5 @@ $$
 0\le -963102435593752000976744 +15055333164674658454180 <0.
 $$
 Now combine with the eleventh and twelfth results. The 69 remaining class populations split into 26 at $q=13$ and 43 at $q=14$. This is a necessary list. It does not assert existence of any of the associated graphs.
+
+[Integer counts of neighbors by class](JOINT_DEGREE_LISTS.md) require the neighborhood Grams to agree with whole lists of neighbors in the allowed populations. The two versions retain masses and probability deficits separately, or use unweighted counts alone.
