@@ -1,8 +1,8 @@
 # A lower overlap bound from distances between lists
 
-In any positive realization with two tens and a third context of size 11,
+In any positive realization with two tens and an arbitrary third context,
 
-    Q > 18 + 3/250,
+    Q > 18 + 1/48,
 
 where Q sums the squared Frobenius overlaps of the six ordered pairs. If a
 side degree at most two occurs between the tens, then **Q > 18 + 17/200**.
@@ -17,7 +17,7 @@ no low event. Work on the actual support or a triangle-free extension.
 
 ## A floor conditional on small Q
 
-Put t=3/2000 and suppose Q≤18+8t. For either order A,B of the tens
+Put t=1/384 and suppose Q≤18+8t. For either order A,B of the tens
 write A,B,C for the state-reduced projections, E=A+B+C−3I/2 on the
 state complement and zero on the state. By (1)–(3) of note 105,
 
@@ -30,66 +30,126 @@ In particular, writing δ_i=1−9p_i, ρ_i=|3−9m_i|,
 
     ∑_{i∈A}(1−δ_i)ρ_i² ≤ 81t.                               (2)
 
-Select an event x of smallest probability among the twenty and put
-ε=9p_x. Assume ε≤16/25, with x in A. By
-[note 19](../../exclusions/19-small-probabilities.md) ε>9/200.
-All other nine A-events together have deficit ε.
-A B-column meeting five or more of these nine would have m≥(5−ε)/9,
-so (1) gives
+Select any event x among the twenty and put ε=9p_x. Assume ε≤11/20,
+with x in A. All other nine A-events together have deficit ε.
+Each B-column meeting at least four of these nine has m≥(4−ε)/9,
+so two such columns with combined probability at least 1/9 would give
 
-    t≥ε(2−ε)²/81≥(9/200)(2−9/200)²/81>t,
+    t≥φ((4−11/20)/9)/9>t.
 
-using monotonicity up to ε=2/3. Each column meeting four has
-m≥(4−ε)/9 and φ(m)≥9(1−ε)²/80. Two such columns have combined
-probability at least 1/9, impossible since (1−16/25)²/80>t.
+Use (5)–(7) of note 105 on the matrix K=AEBA+ABEA. These give
 
-Thus at least four pairs of the nine have no common B-neighbor.
+    ‖K‖_F≤(1+2√t)√t<.057,
+
+and for l=4,9 missing unordered pairs of the nine,
+
+    ‖K‖_F≥(l/3−λ ε/2)/√(8l),   λ=16/5,11/2 respectively.
+
+If all columns meet at most four, at least four such pairs are missing.
 Indeed the maximum witness count is 33. At 33 with no repetitions,
 all four points on the unique four-set have odd numbers of partners,
-so each misses one of the other five. Now use (5)–(7) of note 105
-with four missing pairs, on the matrix K=AEB A+ABE A. This gives
+so each misses one of the other five. Hence ‖K‖_F>.08, impossible.
 
-    (1+2√t)√t ≥ ‖K‖_F ≥ (4/3−8ε/5)/√32,
+If one column b meets five or more, subtract its contribution
+Π_A g_b g_b† Π_A from K, writing Π_A for the full projection.
+As in the last case in note 105, the remaining columns witness at
+most 27 pairs, and the same off-diagonal bound applies to the new
+matrix with l=9. Its norm thus exceeds .17. But the subtracted
+column contribution has norm
 
-impossible since the left side is below .043 and the right side is
-above .054 for ε≤16/25. Hence 1−δ_i>16/25 throughout the tens.
+    q_b≤4t+p_b (5−9m)/(1−m)≤4t[1+ε(5−ε)/(2−ε)²]<.024.
 
-## A two-sided distance test
+Here m≥(5−ε)/9 and the first inequality is derived in note 105 from
+(1) alone. For the second use p_b φ(m)≤t when 5−9m is positive,
+then substitute the lower bound on m in 4m(5−9m)/(3m−1)². This
+contradicts the triangle inequality. Hence 1−δ_i>a=11/20 throughout
+the tens.
 
-By (2) all degrees between the tens are three or four. Indeed a
-degree below three or above four gives ρ_i≥1 by the probability cap
-and ∑δ=1 on the opposite side. Let H be the set of degree-four rows
-in A, and let N_j be the A-neighbors of each B-column j. Put
-D_j=N_j △ H. Then
+## A weighted count of all missing pairs
 
-    ρ_i = ∑_{j: i∈D_j} δ_j.                                 (3)
+All degrees between the tens are three or four. Indeed a degree below
+three or above four gives ρ_i≥1 by the probability cap and ∑δ=1 on
+the opposite side, contradicting (2). Let k be the number of degree-four
+events on either side, the same by edge counting. Call these events high.
+Distinct rows have distinct lists. Otherwise merging the two corresponding
+events by adding their state-weighted vectors preserves triangle freedom,
+giving a nine-event context alongside a ten, impossible by
+the [nine-event bound](../audit30/input/inputs.md).
 
-For degree three the error is the deficit on neighbors and for degree
-four it is the deficit on non-neighbors. Distinct columns have distinct
-lists. Otherwise merging the two corresponding events by adding their
-state-weighted vectors preserves triangle freedom, giving a nine-event
-context alongside a ten and an eleven, which is impossible by the
-[nine-event bound](../audit30/input/inputs.md).
+Write S for the total deficit of the high A-events. For each B-column
+j set D_j=∑_{i∼j}δ_i, so that ρ_j=D_j for degree three and ρ_j=1−D_j
+for degree four. Put V=∑_{j high}ρ_j. By Cauchy and (2),
 
-For nonnegative row weights w_i≤1, Cauchy applied to (2)–(3) gives
+    V²≤81t(k+1/a),
 
-    (∑_j δ_j ∑_{i∈D_j}w_i)²
-      ≤ 81t ∑_i w_i²/(1−δ_i)
-      ≤ 81t (∑_i w_i²+25/16).                              (4)
+using ∑_{j high}1/(1−δ_j)≤k+1/a. Also ∑_j D_j=3+S, giving
+V≥k−3−S≥k−4. Thus k≤5.
 
-Here the error term uses ∑δ_i=1. First suppose every D_j is nonempty.
-At most five rows occur as singletons D_j. Indeed a singleton obtained
-by deleting from H requires |H|=4 or 5. Addition requires |H|=2 or 3,
-and at most four columns can contain H by the row degree bound. Give
-the singleton rows weight one and all others weight 1/2. Then (4)
-gives 1≤81t(25/4+25/16)<1.
+For an unordered pair of rows i,l in A write h for its number of
+common columns and s=δ_i+δ_l. Two counts, each over all 45 pairs, give
 
-It remains that some D_j is empty. If another D_k is a singleton,
-the reverse masses satisfy |9m_j−9m_k|>16/25 since the two lists
-differ by just one event. By (2) in the reverse direction,
+    ∑(1−h)=15−3k,       ∑(1−h)s=3−k+V−2S.                    (3)
 
-    81t ≥ (16/25)(ρ_j²+ρ_k²) > (16/25)³/2,
+Indeed ∑ h=30+3k, ∑ s=9, and ∑ hs=∑_j (deg(j)−1)D_j
+=2(3+S)+k−V.
 
-which fails. Thus every other D_k has size at least two. Set all w_i=1
-in (4). The left side is at least 4(1−δ_j)²>4(16/25)² and the right
-side is at most 81t(10+25/16)<4(16/25)². This finishes the proof.
+Put c=21/10 and b=19/20. On a missing pair h=0, (5) of note 105 gives
+
+    12|K_il|≥√((1−δ_i)(1−δ_l))−3√(δ_iδ_l)≥1−cs.
+
+For the last inequality use √(1−δ)≥1−3δ/5 on [0,9/20] and
+the arithmetic-geometric mean inequality. The tangent at 1/10 to
+the square of the positive part gives (1−cs)₊²≥(b−cs)/5.
+Thus the signed sum on missing pairs satisfies
+
+    L=∑_{h=0}(b−cs)≤360‖K‖_F²<1.17,                          (4)
+
+counting both matrix orientations.
+
+## Controlling repeated witnesses
+
+Since 0≤δ_i≤9/20 and ∑δ_i=1,
+
+    ∑_{i<l}(cs−b)₊ ≤ 1.35.
+
+Indeed the left side is convex. Every vertex of the capped simplex
+permutes (.45,.45,.10,0,...,0), giving .94+2(.205).
+Each single row i also satisfies
+
+    ∑_{l≠i}(cs−b)₊ ≤ 2c δ_i.
+
+With δ_i fixed, the same convexity argument on the other nine positions
+leaves at most two nonzero contributions. If three deficits are positive,
+the smallest is .10−δ_i and contributes zero. Each contribution is at
+most cδ_i since .45c≤b.
+
+The distinct lists imply h≤3, with h=3 possible only if at least
+one endpoint is high. Thus in passing from ∑(1−h)(b−cs) to L,
+one can lose at most 1.35 from the first extra witness per pair, and
+at most min(1.35,2cS) from the second. Hence (3) gives
+
+    L≥b(15−3k)+c(k−3−V+2S)−1.35−min(1.35,2cS).
+
+For k≤4 use the bound 2cS and V<1.11 to get
+L≥3b+c(1−1.11)−1.35>1.17. For k=5 use 1.35, V<1.21 and
+S≥2−V>.79, giving L≥3c(.79)−2.70>1.17. Both contradict (4).
+This completes the proof.
+
+## A sharper bound for complete rectangles
+
+For any two sets of events in different contexts with every cross
+edge present, let their probability masses be u and v. Then
+
+    √[uv/((1−u)(1−v))] ≤ 1/4 + √((Q−18)/8)/2.
+
+Indeed on the state complement
+
+    2ACB = AEB + A(C−I/2)B,
+
+so ‖ACB‖op ≤ 1/4 + ‖AEB‖_F/2, by the projection identity. On full
+projections the cross block through the other context vanishes by
+triangle freedom. Thus the product of ACB against the two centered
+weighted sums is −uv, and the squared norms of the sums are u(1−u)
+and v(1−v). Apply (1) with t=(Q−18)/8 and permute the contexts as needed.
+In particular a complete three-by-three block between the tens gives
+u,v≥2/9, hence Q≥18+2/49.

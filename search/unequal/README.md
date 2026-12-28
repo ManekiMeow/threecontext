@@ -8,7 +8,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Degree and probability.** [A simplex identity](SIMPLEX.md) gives $p\le2209/23425$ at every event of degree two on either side, with extra costs for shared neighbors. This holds for arbitrary sizes and probabilities. [Five inequalities](FIVE.md) exclude five neighbors from the eleven to either ten throughout relative radius $7/300$. See also [six other inequalities](NOFIVE.md) valid at arbitrary weights.
 
-* **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. For $(10,10,11)$, [the ordered overlap sum](Q.md) satisfies $Q>18+3/250$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
+* **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. With the same two context sizes [the ordered overlap sum](Q.md) satisfies $Q>18+1/48$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
 
 * **No near-uniform 31-event example.** [The wider interval proof](WIDER.md) excludes the entire relative radius $1/200$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
 
