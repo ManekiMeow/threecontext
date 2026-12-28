@@ -1,0 +1,43 @@
+Round 12 (28 December 2026): how far is the averaged model for contexts (10,10,11) from excluding small degrees?  Numerical guidance, no proofs.
+
+Model.  Branch research/ghz31-32 at be3d0e3d.  strong.py collects all its families that are stated without a restriction of the degrees
+(joint, strength, quotient, neighbours, frame, split, rectangles, residual, terminal, capacity, angles, simplex, edge totals, reverse degrees,
+limits, harmonic, tensor).  Left out: everything that uses integer lists of class counts, and the bound 192 on the sign defect (see 5).
+Measure.  "shift" is the smallest number that has to be added to every inequality and Gram block (each scaled to size about one) to make the
+model solvable.  Positive: impossible.  Zero: the model admits the case.  The second number is the dual value, a lower bound up to the dual
+residual (1e-6 to 9e-6 in the largest coordinate).  Clarabel stopped with "AlmostSolved" every time, so values near the residual decide nothing.
+"At least one" event of a kind is used in the strong form: N >= 1 multiplied by every class count and every class mass, and
+(N-k)(N-k-1) >= 0 for k = 1..11.
+
+1. All degrees 3 or 4.  shift 8.7e-5 (8.5e-5).  Excluded in one test, without the eight certificates and without integer steps.
+   This is the yardstick for the other cases.  A first rounding to integers failed (constant 1, leftover 3.1 after the linear clean-up), so
+   the dual has to be more accurate, or the variables that must vanish have to be removed first (as in round10/elementary).
+
+2. Degrees 3 to 5, at least one degree five:
+   a. only out of the eleven                          1.5e-4 (1.5e-4)   excluded, more clearly than case 1
+   b. only from a ten towards the eleven              3.2e-5 (3.0e-5)   probably excluded; the common-neighbour rows (squares) are included
+   c. only between the two tens                       1.5e-5 (1.3e-5)   undecided, still falling by a factor 1.6 per step when the solver stopped
+   d. anywhere, the other degree of the event three
+      and no event 4-4                                5.6e-6 (4.3e-6)   undecided, still falling; more degree pairs can only lower it
+   The light model (rows of joint_min_three.py) admits degrees 3 to 5: 5e-8.
+   joint_excess.py multiplies its two equations by the counts and masses, but uses "at least one degree five" only as a plain inequality.  The
+   multiplied form is never weaker and needs no new variables.  The two forms were not compared numerically.
+
+3. Degrees 2 to 4, degree two only out of the eleven, at least one such event:  2.2e-6 (0.8e-6), falling fast.  No sign of an exclusion.
+   The point has 4.6 such events.  Rows used: strong.py, squares, multiplied form.  Not used: joint_correlation and the bounds of
+   joint_max4.py and joint_low_c.py.
+
+4. Size.  Degrees 3 to 5 with all pairs of degrees: 939 pair types, 50,410 variables, 9,387 blocks, largest 117.  The factorization needs more than
+   11 GB, so this case was not run.  The restricted cases have 20,000 to 26,000 variables and take 13 to 25 minutes with two threads.
+
+5. The points that almost survive in 2c and 2d (look.py, gap.py).  33 contacts between the tens; sign defect 450 and 442, far above the proved minimum 192.
+   So the bounds known for two tens (contacts 30 to 46, defect, determinants) are not active there.  In a ten 43 of the 45 pairs of events share
+   at most one neighbour in the other ten (34 to 36 exactly one), towards the eleven 43 to 44.  Both degrees are three for 9 events of the eleven
+   and for 8 of the 20 events of the tens.
+
+Reading.  The first of the nine cases of joint_excess.py (all degrees 3 to 5) is at the limit of the present conditions and should be split by the direction in
+which degree five occurs.  The cases with a degree two are beyond them.
+
+Reproduce.  UNEQUAL=<checkout of be3d0e3d>/search/unequal; python3 -B store.py 3 5 "k==11 or max(d)<=4" a.pkl five; python3 -B sol.py a.pkl a.npz 2 shift tol=1e-9
+  b: "(d[0]<=4) if k==10 else max(d)<=4" five squares    c: "(d[1]<=4) if k==10 else max(d)<=4" five    d: "min(d)==3" five
+  1: store.py 3 4 True    3: store.py 2 4 "min(d)>=3 or k==11" low squares    Final lines of all runs: runs.txt
