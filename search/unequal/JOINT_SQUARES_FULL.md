@@ -204,3 +204,5 @@ They cannot both see distinct triples in $D$. Thus one is $w$ and
 the other sees a triple containing both contacts of $w$ in $D$.
 This gives a fourth cycle, distinct from those among the four triples.
 Hence $U\ge4$ as needed, completing the proof.
+
+[Two dense blocks are impossible](JOINT_SQUARES_DENSE.md). Thus the graph on pairs with three common neighbors, joining opposite pairs when they form a four-cycle, has at most one cycle per connected component.
