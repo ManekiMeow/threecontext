@@ -30,7 +30,16 @@ def extend(s, lo, hi, *, minimal=True, require_leaf=False, high=None):
 
 
 def problem(
-    shape, lo, hi, *, require_leaf=False, high=None, refine=None, covariance=None, screen=False
+    shape,
+    lo,
+    hi,
+    *,
+    require_leaf=False,
+    high=None,
+    refine=None,
+    covariance=None,
+    screen=False,
+    omit44=(),
 ):
     if shape not in CASES or not 1 <= lo <= hi <= max(shape):
         raise ValueError("Check shape and degree interval")
@@ -48,6 +57,12 @@ def problem(
         rows = joint_screen.screened(lo, hi)
     else:
         rows = records(shape, lo, hi)
+    if omit44:
+        from joint_catalog import prune, marks
+
+        rows = prune(
+            {r for r in rows if not any(o[0] in omit44 and d == (4, 4) for o, d in marks(r))}
+        )
     s = extend(
         build(shape, rows, twice=True, star=True),
         lo,

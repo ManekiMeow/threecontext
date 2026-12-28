@@ -298,3 +298,16 @@ $$
 Now combine with the eleventh and twelfth results. The 69 remaining class populations split into 26 at $q=13$ and 43 at $q=14$. This is a necessary list. It does not assert existence of any of the associated graphs.
 
 [Integer counts of neighbors by class](JOINT_DEGREE_LISTS.md) require the neighborhood Grams to agree with whole lists of neighbors in the allowed populations. The two versions retain masses and probability deficits separately, or use unweighted counts alone.
+
+## No double four anywhere
+
+**Theorem.** Suppose a positive $(10,10,11)$ realization over either field in any dimension has a maximal triangle-free extension with all six degrees in $\{3,4\}$. Then every event has at least one degree three. The two tens together have six or seven double threes.
+
+The [fourteenth certificate](joint_no_a44.json.gz) excludes even one double four in the tens combined. Work from the screened profile catalogue. Delete profiles where **either** mark is in the eleven and has degrees $(4,4)$, by the eleventh result. Apply the same [partner-existence pruning](joint_catalog.py) as in the main catalogue. This is the option `omit44=(11,)` in [joint.problem](joint.py). Rebuild the eighth model before its final test on this reduced list. Then use the compact terminal and path tests and the 200 inventories as in the twelfth model, the [third count moments](JOINT_INVENTORY_COV.md), and the [principal-cosine tests](JOINT_ANGLES.md) as in the thirteenth. Use the same unit bounds as in the twelfth result. The inventory equations themselves assign weight zero to populations with a nonzero class missing in the catalogue. The proof uses the first six results and the eighth through eleventh, with no reliance on either subsequent bound on $q$.
+
+Run `python3 -B -S joint_cert.py`. The last inequality for this test requires $D_{44}\ge1$. With 11,790 variables and 2,377 PSD blocks the contradiction is
+$$
+0\le -58235508445923098028316+8990436870970676062790 < 0.
+$$
+
+Now combine all the results. Only **nine populations** remain up to interchange. For each of the five edge totals in the preceding section, let $v,w$ count the degrees four sent by the eleven toward the respective tens, so $v+w=V-66$. Any unordered split determines all three populations by [the count formulas](JOINT_INVENTORY.md) with $g=j=h=0$. The numbers of splits are respectively $2,3,1,2,1$. None of these conditions excludes degrees below three or above four.

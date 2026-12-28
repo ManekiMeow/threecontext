@@ -56,9 +56,7 @@ def unit_rows(s, *, cross=False):
     """Bound unscaled word and incidence coordinates directly by one."""
     from unequal import Form
 
-    cols = sorted(
-        j for k, j in s.ids.items() if k[:2] == ("spectral", "word") or k[0] == "inc_A"
-    )
+    cols = sorted(j for k, j in s.ids.items() if k[:2] == ("spectral", "word") or k[0] == "inc_A")
     if cross:
         cols.extend(sorted(j for k, j in s.ids.items() if len(k) == 4 and k[2] == "cross"))
     for j in cols:
@@ -89,6 +87,21 @@ def terminal_tests(s, flow):
 
 
 def test(name):
+    if name == "no_a44":
+        import joint_inventory
+        import joint_inventory_cov
+
+        s = early("sum16", omit44=(11,))
+        s.pos.pop()
+        terminal_tests(s, flow=False)
+        joint_inventory.apply(s, qmin=12)
+        joint_inventory_cov.apply(s)
+        spectral_cap(s)
+        s.dedup()
+        unit_rows(s, cross=True)
+        s.pos.append(2 * count(s, A, lambda d: d == (4, 4)) - s.one)
+        return s
+
     if name in ("no_c44", "min12", "sum15"):
         import joint_inventory
 
@@ -130,7 +143,19 @@ def test(name):
         s.pos.append(11 * s.one - q)
         return s
 
-    s = joint.problem(A, 3, 4, refine="full", covariance="full", screen=name in ("sum20", "sum16"))
+    return early(name)
+
+
+def early(name, omit44=()):
+    s = joint.problem(
+        A,
+        3,
+        4,
+        refine="full",
+        covariance="full",
+        screen=name in ("sum20", "sum16"),
+        omit44=omit44,
+    )
     if name in ("a44", "cycles3", "sum20", "sum16"):
         import joint_strength
         import joint_range
@@ -203,3 +228,4 @@ if __name__ == "__main__":
     check("no_c44")
     check("min12")
     check("sum15")
+    check("no_a44")
