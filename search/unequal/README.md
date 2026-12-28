@@ -8,7 +8,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
-* **[The entire degree-three-or-four case is impossible](JOINT.md#exclusion-of-the-entire-three-or-four-case)** at 31 events. Every maximal triangle-free extension must have a degree at most two or at least five in one of the six directions. The last two of [seventeen integer certificates](joint_cert.py) force at least 14 and at most 13 degree-four directions out of the two tens. The proof allows arbitrary probabilities and dimension.
+* **[The entire degree-three-or-four case is impossible](JOINT.md#exclusion-of-the-entire-three-or-four-case)** at 31 events. Every maximal triangle-free extension must have a degree at most two or at least five in one of the six directions. The last two of [seventeen integer certificates](joint_cert.py) force at least 14 and at most 13 degree-four directions out of the two tens. The proof allows arbitrary probabilities and dimension. [Allowing degree two while retaining the upper bound four](JOINT.md#allowing-degree-two) permits at most four double fours in the eleven.
 
 * **Two tens with any third size.** The [ordered overlap sum](Q_UPPER.md) now satisfies $18+1/36<Q<22-1/75$. With a degree at most two between the tens, $18+17/200<Q<22-1/25$. The proof also gives a linear upper bound on the fourth moment of the two tens coupled to the third projection.
 

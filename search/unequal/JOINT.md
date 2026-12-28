@@ -342,3 +342,15 @@ Suppose all six directions have degrees three or four. Rebuild the eighth model 
 This contradiction excludes the whole class without choosing any edges or probabilities. It leaves the degree-two and degree-five directions as immediate obstacles to extending the proof. A leaf also forces a degree of at least five by the partition identity above. The theorem alone gives no new lower bound on the number of events.
 
 Run `python3 -B -S joint_cert.py` from this directory to check all seventeen tests in order. The [checker](joint_cert.py) uses only standard-library integer arithmetic.
+
+## Allowing degree two
+
+**Theorem.** Suppose a positive $(10,10,11)$ realization over either field in any dimension has a maximal triangle-free extension with maximum degree four. Then **at most four events of the eleven have degree four toward both tens**.
+
+Indeed, degree one is impossible by the partition identity since the remaining size is at least ten, exceeding twice the maximum degree. Use [the joint model](joint.py) at degrees two through four, with full [partner refinement](joint_refine.py), [population](joint_population.py) and [covariance](joint_covariance.py). No screening is required. Add [the strengthening rows](joint_strength.py), [unweighted and weighted neighborhood blocks](joint_neighbors.py) and [class projections](joint_neighbor_projection.py) grouped separately by whether each degree is at least four. Use [the second frame inequality](JOINT_SPECTRAL.md#a-second-sharp-trace-bound-using-the-largest-positive-eigenvalue), [centered scalar blocks](JOINT_NEIGHBOR_CENTER.md) and the unit bounds of the twelfth test. This argument is independent of all seventeen earlier certificates.
+
+Require the indicated number of events to be at least five. Run `python3 -B -S joint_max4.py`. The [integer certificate](joint_max4.json.gz) has 35,242 variables and 5,652 PSD blocks. It gives
+$$
+0\le -638650565001875872060035+18162052990797068001230<0 .
+$$
+The optimizer used to polish the multipliers reported a numerical error. Only the integer inequality enters the proof.
