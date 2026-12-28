@@ -8,9 +8,9 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Every event of a ten has a two-step path that branches at the second step.** In either order of the other contexts, [some actual neighbor has at least two onward contacts](NO_SINGLETON_COVER.md). In particular when only two columns are missed, some third-context neighbor has exactly those two contacts. The proof uses orthogonal planes and a scalar inequality.
 
-* **One degree three and nine degrees four on each side.** At arbitrary weights such a pair of tens must have [15 to 19 squares](TT39_TWO.md) and [two degree-four events sharing zero or three neighbors](TT39_HIGH.md) on at least one side. The [spectral bound](TT39_BOUND.md) and [simultaneous test for potential columns](TT39_ONE.md) use no third size assumption.
+* **One degree three and nine degrees four on each side.** At arbitrary weights such a pair of tens must have [15 to 19 squares](TT39_TWO.md) and [two degree-four events sharing zero or three neighbors](TT39_BOTH.md) on each side. The [spectral bound](TT39_BOUND.md) and [simultaneous test for potential columns](TT39_ONE.md) use no third size assumption.
 
-* **30 to 48 edges between any two positive tens.** [The upper bound](UPPER_48.md) uses the Gram matrices of two marked events and a double count of ordered pairs in the common list. It applies to every triangle-free extension for any third size and weights. [If one side is cubic](CUBIC_OPPOSITE.md), the opposite degrees have counts $m,10-2m,m$ at degrees two, three and four with $1\le m\le3$.
+* **30 to 47 edges between any two positive tens.** [The upper bound](UPPER_47.md) uses [compact reflected flows](DENSE_COMPACT.md), the Gram matrices of two marked events and a double count of ordered pairs in the common list. It applies to every triangle-free extension for any third size and weights. [If one side is cubic](CUBIC_OPPOSITE.md), the opposite degrees have counts $m,10-2m,m$ at degrees two, three and four with $1\le m\le3$.
 
 * **Every event of a ten misses at least two members of each opposite context.** A [single squared norm](NO_CONSECUTIVE.md) excludes consecutive singleton steps out of a ten for arbitrary other sizes. In $(10,10,11)$, [at most one event per ten](TWO_SEVENS.md) sees seven or eight events of the other ten. Both results hold in all triangle-free extensions.
 
@@ -92,7 +92,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 tt_30 cubic_opposite upper_48 two_sevens five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect one_defect regular_moment final_defects tt39_bound tt39_one tt39_high tt39_two flat_holes lowsquare near_five all_intersect high_squares two_tens four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 tt_30 cubic_opposite upper_48 upper_47 two_sevens five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect one_defect regular_moment final_defects tt39_bound tt39_one tt39_high tt39_two tt39_both flat_holes lowsquare near_five all_intersect high_squares two_tens four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
