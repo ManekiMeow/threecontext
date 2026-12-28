@@ -135,3 +135,43 @@ class sums and checks every entry and the scalar combination.
 Run `python3 -B -S control_list_strata.py`. The control covers 392
 formal complex entries and 816 physical entries, including seven
 integer PSD checks on H33 and its splits.
+
+## Reusing the rejected points
+
+[YZ](proposal_YZ.json.gz) and [XYZ](proposal_XYZ.json.gz) contain the
+floating-point coordinates of two shifted relaxations. Each file
+stores the variable names as strings so changes to coordinate order
+are harmless. The files are **neither graphs nor certificates**. Both
+fail several necessary conditions, including the scalar tests here.
+They are useful for quickly testing a proposed new condition in both
+open directional cases.
+
+Run the following with the standard library from this directory.
+
+```sh
+python3 -B -S probe_five.py YZ
+python3 -B -S probe_five.py XYZ
+```
+
+[The probe](probe_five.py) checks equality of the coordinate sets and
+reports the counts and the two scalar differences. To test another
+form use `s, x = probe_five.load("YZ")` and evaluate the form on
+`x` before applying any fit. For $XYZ$ the differences on a ten
+and the eleven were approximately $-207.75,-216.85$ in the first
+test and $-399.31,-305.18$ with the degree-dependent coefficients.
+
+The proposals were made with Clarabel 0.11.1. To request new numerical
+points using the same options, run the following separately in an
+environment with NumPy, SciPy and Clarabel. These solves are expensive
+and unnecessary for checking the archived coordinates. Solver iterates
+can vary with hardware and numerical libraries.
+
+```sh
+python3 -B joint_five_solve.py YZ --lean --cycles --triples --paths --frames --save-only --save YZ.npz
+python3 -B joint_five_solve.py XYZ --lean --compact --cycles --triples --paths --frames --conditional --threads 2 --save-only --save XYZ.npz
+```
+
+The `x` array of each saved proposal contains the primal variables
+after the shift coordinate is discarded and the initial constant one
+is restored. The other arrays are numerical multipliers. Only `x`
+was retained in the two archives.
