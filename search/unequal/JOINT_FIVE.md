@@ -125,3 +125,42 @@ In particular, among extensions with all degrees in $[3,5]$, the **only** remain
 With `--lean --compact` the numerical proposal also omits Gram blocks from `degree30/twice.py`, `joint_tensor.py`, `joint_split.py`, `joint_simplex_two.py` and the refinement blocks whose first row vanishes past index eight. All omitted multipliers start at zero in the full model. This option is for memory and time constraints. No equivalence to the full relaxation is assumed. The proofs of `34`, `X` and `XY` did not use this option. Use `--save-only --save FILE` to stop after recording a numerical proposal, which is not an integer certificate.
 
 The optional `--coverage` adds [private-list thresholds](JOINT_TRIPLES_THRESHOLD.md), [witness counts](JOINT_TRIPLES_WITNESS.md), [projected partners at mixed contacts](JOINT_FIVE_MARKS.md) and [exterior products](JOINT_REVIEW_WEDGE.md). It can be combined with `--conditional`. The two triple tests use maximality. The contact weights require at least three neighbors from the eleven to each ten. Each test uses only existing coordinates.
+
+## A five between the tens and another direction involving the eleven
+
+**Proved.** For a positive $(10,10,11)$ realization over either field in any dimension, take any maximal triangle-free extension with all directed degrees in $[3,5]$. Then
+$$
+Z\ge 1,\qquad X+Y\ge 1.
+$$
+This forces **two directions** with degree five. In case $YZ$ a single event of a ten with degrees $(5,5)$ could contribute to both counts. The conclusion alone does not force distinct events.
+
+**Proof.** If $Z=0$, then [the preceding result](#a-five-in-the-eleven-forces-one-between-the-tens) gives $X=0$. The [3–4 result](#one-certificate-for-degrees-three-and-four) gives $Y\ge1$. This is precisely case $Y$, contradicted by [the first file](joint_five_Y.json.gz) below. Now $Z>0$. If $X+Y=0$ we have precisely case $Z$, contradicted by [the second file](joint_five_Z.json.gz). These five direct tests leave only $XZ,YZ,XYZ$. There is no restriction to a particular number of contacts or fives.
+
+Each of the two new files is a direct separation. No earlier directional exclusion or fixed population is used in their construction. The basic common-neighbor inequalities apply only to $Y$ here. Rebuild the models and run the [separate arithmetic audit](AUDIT_FIVE.md) as follows.
+
+```sh
+for case in Y Z; do
+    python3 -B -S joint_five_check.py "$case" --localize --cycles --triples --paths --frames --intervals
+    python3 -B -S audit_five.py "$case" --localize --cycles --triples --paths --frames --compare
+done
+```
+
+| Case | Coordinates | Equations | Scalar inequalities | Gram blocks |
+|---|---:|---:|---:|---:|
+| $Y$ | 24,353 | 7,004 | 36,255 | 4,665 |
+| $Z$ | 23,462 | 6,884 | 35,256 | 4,551 |
+
+For each row of this table the combination is nonnegative, yet after multiplication by $D=2^{50}$ it is bounded above as follows.
+$$
+\begin{aligned}
+Y:\quad &-445945113605185698371905418523207270400\\
+        &\quad+6672676878293314037636831776337869159\\
+        &=-439272436726892384334268586746869401241<0,\\[4pt]
+Z:\quad &-13604645088217446406476369332065533952\\
+        &\quad+1988784623842368181634267668392225448\\
+        &=-11615860464375078224842101663673308504<0.
+\end{aligned}
+$$
+The independent comparison agreed on all residual coefficients and interval endpoints. Neither file passes the absolute bound ten alone. Four sweeps starting with unbounded coordinates suffice without any forced zero coordinate.
+
+For either case the proposal used `joint_five_solve.py CASE --lean --localize --cycles --triples --paths --frames --intervals`. The first attempts without the additional path and frame conditions in the SDP had failed to separate. The improved shifts were approximately $3.96\cdot10^{-5}$ and $1.22\cdot10^{-6}$ respectively. These numerical values are not inputs to the proof.
