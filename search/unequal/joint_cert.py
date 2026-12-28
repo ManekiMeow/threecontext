@@ -86,7 +86,37 @@ def terminal_tests(s, flow):
     joint_scatter.apply(s, flow=flow, z=flow, compact=not flow)
 
 
+def final_counts(s, *, cap=False):
+    """Use the first fourteen tests and optionally U <= 33."""
+    import joint_inventory as iv
+    import joint_edge_totals
+    import joint_marked_population
+    import joint_degree_lists
+    from joint_population import rows
+
+    terminal_tests(s, flow=True)
+    inventories = [
+        n
+        for n in iv.inventories(qmin=13, qmax=14)
+        if not (n[3] + n[7] + n[11]) and (not cap or n[2] <= 3)
+    ]
+    iv._couple(s, rows(s)[0], inventories, True)
+    joint_edge_totals.apply(s, mode="full")
+    joint_marked_population.apply(s)
+    spectral_cap(s)
+    joint_degree_lists.apply(s)
+    s.dedup()
+    unit_rows(s, cross=True)
+
+
 def test(name):
+    if name in ("min13", "sum14"):
+        s = early("sum16", omit44=(10, 11))
+        q = s.pos.pop() + 16 * s.one
+        final_counts(s, cap=name == "sum14")
+        s.pos.append(13 * s.one - q if name == "min13" else q - 14 * s.one)
+        return s
+
     if name == "tt34":
         import joint_inventory
         import joint_edge_totals
@@ -247,3 +277,5 @@ if __name__ == "__main__":
     check("sum15")
     check("no_a44")
     check("tt34")
+    check("min13")
+    check("sum14")

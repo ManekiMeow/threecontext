@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **[The entire degree-three-or-four case is impossible](JOINT.md#exclusion-of-the-entire-three-or-four-case)** at 31 events. Every maximal triangle-free extension must have a degree at most two or at least five in one of the six directions. The last two of [seventeen integer certificates](joint_cert.py) force at least 14 and at most 13 degree-four directions out of the two tens. The proof allows arbitrary probabilities and dimension.
+
 * **Two tens with any third size.** The [ordered overlap sum](Q_UPPER.md) now satisfies $18+1/36<Q<22-1/75$. With a degree at most two between the tens, $18+17/200<Q<22-1/25$. The proof also gives a linear upper bound on the fourth moment of the two tens coupled to the third projection.
 
 * **Each ten also has a joint bound on large degrees.** In particular [at most three events in a ten can see six or more events of the other ten](MIXED_HIGH_SIX.md). At 31 events [a seven permits at most one six](MIXED_HIGH_SEVEN.md), so the total excess over five towards the other ten is at most three. When two tens are present, let $m$ be the smaller count of missed positions on either side of an event. [The sum of $(5-m)_+$ over a ten is at most four](MIXED_HIGH_TENS.md), for arbitrary third size. At 31 this permits at most four events per ten seeing at least six members of the other ten or at least seven members of the eleven.
@@ -19,8 +21,6 @@ The same method of averaging marked configurations and certifying an integer con
 * **Every event in either of two positive tens misses at least three members of the remaining context.** In particular **degree nine from a ten to the eleven is impossible** at 31 events. A [singleton followed by a doubleton](MIXED_HIGH_LEAF.md) requires probability below $1/40$ at its start, contradicting the floor below. This also reduces degree eight between tens to a singleton and a doubleton in the eleven.
 
 * **Any two events of one ten miss at least seven columns in total opposite another ten.** The [two-step inequality](MIXED_HIGH.md) applies through a ten with arbitrary other sizes. In particular any two degrees from a ten to the eleven sum to at most 15. At most two events of the eleven can have degree at least eight towards either ten.
-
-* **[No double four anywhere](JOINT.md#no-double-four-anywhere)** if a maximal extension at 31 events has all degrees in $\{3,4\}$. Each event then has at least one degree three. The two tens combined have six or seven double threes. There are just [four pairs of edge totals](JOINT.md#the-tens-have-32-or-33-edges) and eight possible populations of degree classes up to swapping the tens. The [nine squared principal cosines off the state](JOINT_ANGLES.md) are all below $79/100$. These results allow arbitrary probabilities.
 
 * **Every probability in either of two positive tens exceeds $2431/90000>0.027$.** A [shorter proof](TT_HIGH_FLOOR.md) gives $2413/120000>1/50$. The [minor argument](TT_HIGH_MINOR.md) reaches $47/1875>1/40$. The [strict bound](TT_HIGH_STRICT.md) handles two exceptional sign matrices with both row sums of the reflected matrix. It also bounds the combined mass of any two events in an eleven facing a ten. These bounds allow arbitrary third size, weights and dimension.
 

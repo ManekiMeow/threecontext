@@ -321,3 +321,24 @@ $$
 0\le -641320294112693508437780+173321625542754871490 <0 .
 $$
 Thus the possible pairs $(U,V)$ are $(32,69),(32,70),(33,67),(33,68)$. Combining with the fourteenth result eliminates the last of the nine populations above, leaving eight. Each mixed pair has at least 33 edges, so at least one of the mixed pairs has 34 or more.
+
+## Exclusion of the entire three-or-four case
+
+**Theorem.** For any positive $(10,10,11)$ realization over the reals or complexes, in every dimension, **every maximal triangle-free extension contains a directional degree at most two or at least five**. The qualification on maximality matters. Edges added to reach maximality may carry zero amplitude.
+
+Suppose all six directions have degrees three or four. Rebuild the eighth model before its last test, this time deleting profiles with either mark a double four in **any** context by the eleventh and fourteenth results. Use the same terminal tests and full squared-amplitude identities as in the eleventh model. Use [the inventory with class masses](JOINT_INVENTORY.md) with $13\le q\le14$ by the twelfth and thirteenth results. Keep only the nine populations with $g=j=h=0$. Add [all five edge-total bounds](JOINT_EDGE_TOTALS.md), [both neighbor masses at a marked root](JOINT_MARKED_POPULATION.md), the angle constraints of the thirteenth test, [integer neighbor counts by degree class](JOINT_DEGREE_LISTS.md) and the unit bounds in the twelfth test.
+
+* The [sixteenth certificate](joint_min13.json.gz) appends $13-q\ge0$. With 10,448 variables and 1,942 PSD blocks the exact check gives
+  $$
+  0\le -270986027069132185749660+79201825000361372110<0.
+  $$
+  Hence $q\ge14$ by integrality. This step does not use the fifteenth result.
+* Independently of the sixteenth result, use $U\le33$ by the fifteenth, retaining eight populations in the same model. The number of $(4,3)$ events in the first ten equals $U-30$, since double fours are absent. The [seventeenth certificate](joint_sum14.json.gz) appends $q-14\ge0$. With 10,441 variables and 1,942 PSD blocks,
+  $$
+  0\le -341902265885945762226118+140475344257514826770<0.
+  $$
+  Hence $q\le13$.
+
+This contradiction excludes the whole class without choosing any edges or probabilities. It leaves the degree-two and degree-five directions as immediate obstacles to extending the proof. A leaf also forces a degree of at least five by the partition identity above. The theorem alone gives no new lower bound on the number of events.
+
+Run `python3 -B -S joint_cert.py` from this directory to check all seventeen tests in order. The [checker](joint_cert.py) uses only standard-library integer arithmetic.
