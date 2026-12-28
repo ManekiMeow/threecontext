@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Packing $K_{3,3}$ in $(10,10,11)$.** A complete three-by-three block between the tens [costs more than $3/4$ of their combined deficit](DISJOINT33.md). At most two are vertex-disjoint. For two blocks at least one of the opposite cross patterns is a perfect matching. In a maximal extension, [a triple meeting only four members of the eleven](FOUR_INSIDE.md#what-if-the-lighter-side-sees-only-four) must have a degree-two row toward it.
+
 * **At most one inclusion by a single neighbor in a ten.** [The ten tests](ONE_STEP.md) work for arbitrary opposite sizes. In a maximal extension with all degrees three or four, a nested pair uses over $343/500$ of the unit probability deficit. A pair with exactly one private neighbor in each direction per row costs over $67/200$.
 
 * **No $K_{3,3}$ between tens of mutual degrees at most four in $(10,10,11)$.** Without a degree restriction the [heavier triple](THREE_BY_THREE.md) in such a block has just 13 possible lists up to relabeling, with each degree at least four and some degree at least five. In a maximal extension [it sees at least five events in the eleven](FOUR_INSIDE.md).
@@ -54,7 +56,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done

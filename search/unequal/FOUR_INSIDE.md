@@ -72,3 +72,32 @@ so this bit never changes an intersection test. The
 combination test from the earlier projection calculations. Run
 `python3 -B -S four_inside.py` from this directory. The result is
 `[32, 61]`.
+
+## What if the lighter side sees only four?
+
+The same test without the mass order proves a further restriction.
+If either triple sees only four C-events, its degrees toward C must
+be $(2,2,3)$ or $(2,3,3)$, and each member still has a private
+neighbor in the other ten relative to the other two marks. As a result,
+when the six marked rows each have degree at least three toward C,
+each triple sees five or six C-events. At most one C-event can then
+miss both triples.
+
+Here use the 59 B-profiles left by the [first stage](THREE_BY_THREE.md)
+before imposing the mass order. All multisets of four nonzero masks
+in C are tried up to permutations of the marks. Impose nonempty,
+distinct neighborhoods on C, with any two seeing at least three
+columns by expansion. A repeated list would allow a merger even if
+the lists are in the eleven, giving a nine opposite a ten. Use
+Theorems 3.93t,u,w as before, excluding a singleton alongside a
+pair and the case of three pairs. This leaves 16 multisets. Apply
+the witness and disjointness filters above, now also requiring every
+missing incidence of a mark with one of the four C-events to have a
+possible B-witness. The projected Gram argument with forced witnesses,
+omitting any mass comparison, excludes 89 of the 107 joint profiles.
+The 18 remaining profiles are listed in
+[the checker](four_light.py), which verifies both assertions on
+their counts. Run `python3 -B -S four_light.py` for the
+[certificates](four_light.json.gz) after the earlier three-by-three
+checks. The checker reads the first-stage certificate list to recover
+the 59 inputs.
