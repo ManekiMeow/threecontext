@@ -223,3 +223,5 @@ The [eighth certificate](joint_sum16.json.gz) excludes at least sixteen degree-f
 $$
 0\le -466971499815243673348598+69661961642575336795650<0.
 $$
+
+[Counting three or more common neighbors](JOINT_CORR_ANY.md) extends the correlation argument to the full degree range. The rows use how many events in the third context the common list must reach. Run `python3 -B -S control_corr_any.py` for scalar checks and controls with large common lists.
