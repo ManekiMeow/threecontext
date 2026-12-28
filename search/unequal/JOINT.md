@@ -231,3 +231,16 @@ $$
 [Counting ordered paths with a squared amplitude](JOINT_SCATTER.md) distinguishes singleton lists, where Cauchy is exact, from longer lists. It also recovers a mixed moment involving the shared neighbors in both contexts. Run `python3 -B -S control_scatter.py` for direct counts.
 
 [Coupling all twelve class counts](JOINT_INVENTORY.md) leaves 213 possible populations after the first eight certificates, up to exchange of the tens. Match their full count Gram and optionally the products with class masses. Run `python3 -B -S control_inventory.py` for direct tests on all 213.
+
+## The difference is at most eight
+
+In the same maximal-extension case at degrees three and four,
+$$
+\boxed{5\le D_{33}-D_{44}\le8,\qquad132\le 2U+V\le135.}
+$$
+In particular there are 99 to 103 edges in total. At $U=32$ the range of $V$ is now $68$ to $71$. At $U=33$ it is $66$ to $69$ and at $U=34$ it is $66$ to $67$. For the [population test](JOINT_INVENTORY.md) use `qmin=12` to leave 200 possibilities.
+
+The [ninth certificate](joint_min11.json.gz) excludes at most eleven degree-four directions out of the tens. Use the eighth model before imposing its last test, add the general common-list inequalities, terminal degree matrices and path inequalities above, and append $11-(20-D_{33}+D_{44})\ge0$. This proof does not yet use the population test. The command `python3 -B -S joint_cert.py` gives the following contradiction on 13,376 variables and 2,725 PSD blocks,
+$$
+0\le -722756197610445687886717+68301838026145379571360<0.
+$$

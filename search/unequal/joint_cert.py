@@ -53,6 +53,20 @@ def strengthen(s, split=False):
 
 
 def test(name):
+    if name == "min11":
+        import joint_corr_any
+        import joint_terminal
+        import joint_scatter
+
+        s = test("sum16")
+        q = s.pos.pop() + 16 * s.one
+        joint_corr_any.apply(s)
+        joint_terminal.apply(s)
+        joint_scatter.apply(s)
+        s.dedup()
+        s.pos.append(11 * s.one - q)
+        return s
+
     s = joint.problem(A, 3, 4, refine="full", covariance="full", screen=name in ("sum20", "sum16"))
     if name in ("a44", "cycles3", "sum20", "sum16"):
         import joint_strength
@@ -121,3 +135,4 @@ if __name__ == "__main__":
     check("cycles3")
     check("sum20")
     check("sum16")
+    check("min11")
