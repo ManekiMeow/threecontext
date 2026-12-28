@@ -248,3 +248,15 @@ def coverage(s):
     review_joint_wedge.apply(s)
     if len(s.ids) != n:
         raise ValueError("unmatched coverage coordinate")
+
+
+def packing(s):
+    """Use degree-three list packing and conditional second moments of the two marks."""
+    import joint_triples_packing
+    import review_joint_centered
+
+    n = len(s.ids)
+    joint_triples_packing.apply(s)
+    review_joint_centered.apply(s)
+    if len(s.ids) != n:
+        raise ValueError("unmatched packing coordinate")

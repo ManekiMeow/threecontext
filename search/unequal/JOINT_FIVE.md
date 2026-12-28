@@ -164,3 +164,5 @@ $$
 The independent comparison agreed on all residual coefficients and interval endpoints. Neither file passes the absolute bound ten alone. Four sweeps starting with unbounded coordinates suffice without any forced zero coordinate.
 
 For either case the proposal used `joint_five_solve.py CASE --lean --localize --cycles --triples --paths --frames --intervals`. The first attempts without the additional path and frame conditions in the SDP had failed to separate. The improved shifts were approximately $3.96\cdot10^{-5}$ and $1.22\cdot10^{-6}$ respectively. These numerical values are not inputs to the proof.
+
+For `--packing` use [the packing of almost disjoint lists](JOINT_TRIPLES_PACKING.md) and [centered pair Grams](JOINT_REVIEW_CENTERED.md). The packing uses distinct neighbor lists by minimality and a degree floor of three towards the final ten. Centering uses the first and second moments of both events in each pair and the full quotient coordinates. Neither option adds new coordinates.

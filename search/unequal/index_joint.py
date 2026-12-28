@@ -28,6 +28,8 @@ SHORT = ("short44", "short12", "short15", "short34", "tt31", "disp", "min13", "s
 DIRECTIONAL = {
     "34": ("localize", "cycles"),
     "X": ("localize",),
+    "Y": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
+    "Z": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
     "XY": ("localize", "cycles", "triples", "paths", "frames", "intervals"),
 }
 
@@ -459,6 +461,9 @@ def main():
         "--conditional", action="store_true", help="add count and private-list tests"
     )
     parser.add_argument("--coverage", action="store_true", help="add threshold and witness tests")
+    parser.add_argument(
+        "--packing", action="store_true", help="add list packing and centered Grams"
+    )
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -484,6 +489,7 @@ def main():
         or args.frames
         or args.conditional
         or args.coverage
+        or args.packing
         or args.intervals
     ) and (not args.case or args.case in SHORT):
         parser.error("these additions require a directional model, including case 34")
