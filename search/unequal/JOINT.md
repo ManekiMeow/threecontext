@@ -109,3 +109,16 @@ Consequently the pair of tens has **32 to 35 edges**, and the eleven has **66 to
 ## Completing degree-class projections
 
 The optional [quotient extension](JOINT_QUOTIENT.md) retains the full Gram of all projections of centered degree classes. It resolves the state column on nonedges by partner class, so that the three missing cross products enter both the local and the global tests. Call `joint_quotient.apply(s)` after building the full model. In the degrees-three-and-four case this costs 42 more scalar coordinates. Run `python3 -B -S control_quotient.py` for direct entry checks on the witnesses.
+
+## Strengthening without new coordinates
+
+Call [joint_strength.apply(s)](joint_strength.py) after building the full model. The two-tens conditions are activated only with two contexts of size ten.
+
+1. For a root in either ten, $12000t_i-2413>0$ by the [sign argument](TT_HIGH_FLOOR.md). Multiply by one, the partner mark $t_j$, the partner cap slack and the root cap slack. For every cell inside a ten sum the same floor over its members. Use $36Q\ge649$ by the [overlap bound](Q.md) and $20(t_i+t_j)\le37$ on double exchanges by the [one-step bound](ONE_STEP.md).
+2. Keep the nine leading columns in the [incidence](JOINT_INCIDENCE.md) table after projecting them onto the root context $A$. Append the same-side refined partner columns. Their entries against the leading vectors are unchanged by this projection and the whole Gram uses scale 100.
+3. For each root $i$, expand $P_A S_B(i)$ and $P_A S_C(i)$ along the events $j\in A$. The $j=i$ contribution to each of their inner products is $p_i$. Consequently for $k=1,2$ the difference $\mathcal A_{1k}-\mathcal A_{00}$ in the rooted projected Gram, summed over degrees in a fixed clipped class, equals $10(a-1)$ times the sum over corresponding [swap profiles](JOINT_SWAPPED.md) of the norm ($k=1$) or mixed moment ($k=2$). The latter moments use scale ten. These equalities hold before summing over the clipped classes.
+4. Include the [degree-class projection tests](JOINT_SPECTRAL.md#projecting-entire-degree-classes). The integrated control exercises the projection steps on the observed witnesses.
+
+### Reusing the four integer results
+
+Only for the degrees-three-and-four problem at 31 events, [joint_range.apply(s)](joint_range.py) can use all four certificates above as prerequisites. In the population scalar Gram use the counts $u$ above, $h$ of double fours in the eleven, and $t$ of all degree-four directions out of the eleven. These counts lie in $[2,5],[0,1],[0,5]$, respectively. Multiply their endpoint slacks together and by $1,n_H,T_H,10n_H-9T_H$ for each physical class. Use consecutive-integer inequalities for each count, $h^2=h$, and zero frequency for every pair of distinct double fours in the eleven. The [compulsory four-cycle](FOUR_CYCLE.md) gives at least two ordered pairs sharing at least two neighbors on each side between the tens. These rows play no role in the four certificates from which their hypotheses follow.

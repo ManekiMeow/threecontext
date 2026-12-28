@@ -4,6 +4,7 @@ from math import lcm
 import joint_refine
 import joint_population
 import joint_covariance
+import joint_strength
 from joint import build, extend
 from control import asymmetric_h33, assignment, h33, observe, refined_h33, second_projections
 from control_joint import assignment_joint_density, verify
@@ -23,6 +24,7 @@ def check(sizes, gram):
     joint_refine.apply(s)
     joint_population.apply(s)
     joint_covariance.apply(s)
+    joint_strength.apply(s)
     assignment_joint_density(s, data, values)
     values.update(spectral_values(named, orders, s, values[0]))
     assignment_incidence(s, data, values)

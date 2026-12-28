@@ -384,3 +384,4 @@ def apply(s):
                     s.eq.append(T[i][j] - parts[rev][0][flip(i)][flip(j)])
     joins(s, degrees, parts, N)
     s.incidence_G, s.incidence_N = G, N
+    s.incidence_parts = parts
