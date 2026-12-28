@@ -262,3 +262,19 @@ $$
 Combining this with the ninth result leaves 142 possible populations up to interchange. Use $12\le q\le15$ and $h=0$ in the inventory notation.
 
 [Third count moments with one marked event](JOINT_INVENTORY_COV.md) combine the probability of the event with all class sizes in the same Gram matrix. Use the existing inventory weights, with eight blocks before removing absent classes.
+
+## Thirteen through fifteen degree-four directions
+
+Under the same degree-three-or-four hypotheses, the number $q$ of degree-four directions out of the tens satisfies
+$$
+13\le q=2U+V-120=20-D_{33}+D_{44}\le15.
+$$
+This narrows the total edge count to 100 through 103. The [twelfth certificate](joint_min12.json.gz) uses the first six, eighth and ninth results. In the eleventh model use the compact signed [path bounds](JOINT_SCATTER.md) in place of exact energy matching, and use the 200 inventories with $q\ge12$. Keep the original variable for the double fours in the eleven. The twelfth result is independent of the eleventh.
+
+In addition to the unscaled coordinates bounded in the preceding section, include $1\pm x\ge0$ for the [cross entries](../degree30/projections.py) of two projections onto a common cell. The two event vectors $g_i,g_j$ are orthogonal whenever the common cell is nonempty, by the context condition or triangle freedom. With $P$ its projection, $2P-I$ is an isometry, hence $|g_i^*P g_j|\le1/2$. Thus the scaled absolute value $10|f_i^*P f_j|$ is at most $5/9$ and averaging preserves the bound.
+
+Append $12-q\ge0$. The exact check on 13,576 variables and 2,727 PSD blocks gives
+$$
+0\le -354873983179715884669018+307946512746133006969570<0.
+$$
+Together with the eleventh result this leaves 123 possible populations up to interchange, split as 26, 43 and 54 in increasing order of $q$.

@@ -52,13 +52,15 @@ def strengthen(s, split=False):
         joint_rectangles._panel(s, C, 1, "w")
 
 
-def unit_rows(s):
+def unit_rows(s, *, cross=False):
     """Bound unscaled word and incidence coordinates directly by one."""
     from unequal import Form
 
     cols = sorted(
         j for k, j in s.ids.items() if k[:2] == ("spectral", "word") or k[0] == "inc_A"
     )
+    if cross:
+        cols.extend(sorted(j for k, j in s.ids.items() if len(k) == 4 and k[2] == "cross"))
     for j in cols:
         x = Form({j: 1})
         s.pos.extend([s.one - x, s.one + x])
@@ -66,6 +68,25 @@ def unit_rows(s):
 
 
 def test(name):
+    if name == "min12":
+        import joint_corr_any
+        import joint_terminal
+        import joint_terminal_projection
+        import joint_scatter
+        import joint_inventory
+
+        s = test("sum16")
+        q = s.pos.pop() + 16 * s.one
+        joint_corr_any.apply(s)
+        joint_terminal.apply(s)
+        joint_terminal_projection.apply(s, mode="degree")
+        joint_scatter.apply(s, compact=True)
+        joint_inventory.apply(s, qmin=12)
+        s.dedup()
+        unit_rows(s, cross=True)
+        s.pos.append(12 * s.one - q)
+        return s
+
     if name == "no_c44":
         import joint_corr_any
         import joint_terminal
@@ -178,3 +199,4 @@ if __name__ == "__main__":
     check("min11")
     check("disp")
     check("no_c44")
+    check("min12")
