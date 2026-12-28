@@ -12,6 +12,8 @@ The following bounds hold in **every dimension**, real or complex.
 | $(10,11,11)$ | $89/4$ | $9/4$ |
 
 The bounds on $Q$ are sharp for the rank and triple-trace relaxation.
+For realized contexts, the [principal-plane argument](Q_UPPER.md)
+gives $Q<22-1/75$ for the first two rows.
 For the third row that relaxation permits an eigenvalue $\sqrt5$ of $F$
 off the state, exceeding $41/20$. This matters for the positive operators
 used in both the root-word and the coupled matrices.

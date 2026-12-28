@@ -8,6 +8,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Two tens with any third size.** The [ordered overlap sum](Q_UPPER.md) now satisfies $18+1/36<Q<22-1/75$. With a degree at most two between the tens, $18+17/200<Q<22-1/25$. The proof also gives a linear upper bound on the fourth moment of the two tens coupled to the third projection.
+
 * **Each ten also has a joint bound on large degrees.** When two tens are present, let $m$ be the smaller count of missed positions on either side of an event. [The sum of $(5-m)_+$ over a ten is at most four](MIXED_HIGH_TENS.md), for arbitrary third size. At 31 this permits at most four events per ten seeing at least six members of the other ten or at least seven members of the eleven.
 
 * **The eleven has at most four units of degree above six.** With $h$ the larger of the two degrees at each event, [the new bounds](MIXED_HIGH_BUDGET.md) are $\sum(h-6)_+\le4$ and $\sum(h-7)_+\le2$. Thus any two maxima sum to at most 16 and any three to at most 22, even with directions chosen separately.
