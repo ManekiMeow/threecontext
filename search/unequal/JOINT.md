@@ -164,3 +164,5 @@ $$
 Use case name `a44` for the optional numerical generator. In particular at least one ten contains at most one double four. Together with the original certificate for the eleven, there are at most four double fours across all 31 events.
 
 The [four-cycle inequalities](JOINT_CYCLES.md) use the five integer bounds to count pairs with three shared neighbors on each side.
+
+[The neighborhood frame test](JOINT_NEIGHBOR_FRAME.md) retains the incidence identities after multiplication by each population count and applies the spectral upper bound to all class neighborhoods together. The state correction uses the deficit-weighted count Gram.
