@@ -1,0 +1,54 @@
+# Three-context GHZ below 33 events
+
+The [audited thirty-event exclusion](../audit30/README.md) leaves exactly three triples. **All three remain open.** The current bounds are $31\le n_{\min}\le33$ and $d_{\min}=20$. These notes develop the next cases on a branch based on the audit. They retain the source theorem numbers.
+
+The same method of averaging marked configurations and certifying an integer contradiction works on restricted classes. Several inputs need to change with the sizes. The results here concern real or complex vectors in arbitrary dimension.
+
+## New restrictions
+
+* **$(10,10,11)$.** [At least two of the eleven-event context's 22 directed degrees must be two or five](UNIFORM.md) if $|s p_i-1|\le1/2000$ in every size $s$ context. This includes actual nonzero supports. Two exceptional directions could belong to one event. Equation (1) gives a stronger bound depending on degrees in both tens. The proof couples local three- and four-event Gram matrices to a global count of common neighbors.
+* **$(10,11,11)$.** [Every maximal triangle-free extension has some event of degree at least four towards another context](SUBCUBIC.md), for arbitrary probabilities. The [integer dual](maximal.json.gz) uses 552 positive semidefinite blocks. The word maximal matters since additional permitted edges can carry zero amplitude.
+* **All three.** [The two-event tests](MODEL.md) exclude 230, 328 and 418 local profile orbits for uniform probabilities within contexts, in the order of the three unequal rows below. In any maximal extension, if two events in a ten share at least two neighbors in each other context, both common counts equal two. This last assertion uses uniform weights.
+* **Expansion.** [Any nonempty zero rectangle](SHIFTED_HALL.md) between two positive contexts leaves at least eleven events outside its two sides combined, except possibly when the two outside counts are one and nine. In particular any two through eight events in a ten see at least one more neighbor than their number, even into a larger context.
+* **Nested lists.** [Five small Gram certificates](CHAIN.md) bound the probability on chains of nested neighborhoods. In maximal completions, contexts of sizes 10, 11 and 12 contain subsets of at least 8, 7 and 6 events respectively in which each pair admits both orders of length-three paths.
+* **Spectral inputs.** [The ordered cross-context squared-overlap sum and frame bounds](SPECTRUM.md) replace the equal-size bounds. Both triples with two tens retain $F<41I/20$ on the state complement. For $(10,11,11)$ the bound proved here is $F<9I/4$. The rank and triple-trace conditions alone permit $\sqrt5$ in that case. The example is a projection model only.
+
+## Scale and strategy
+
+The [profile catalogue](profiles.py) assumes a smallest positive example and a maximal extension. An exclusion using this convention at 32 events would still need to handle 31 to prove minimality of 33. The unfiltered support mode of [the model](MODEL.md) allows both nonmaximality and mergers. Root orders retain the three physical sizes, and identifying equally sized contexts uses averaging, with no automorphism hypothesis on the graph.
+
+| Sizes | Oriented records | Profile orbits | Uniform orbits before local duals | Base variables | PSD blocks |
+|---|---:|---:|---:|---:|---:|
+| 10,10,10 | 8,657 | 3,234 | 178 | 78,541 | 4,172 |
+| 10,10,11 | 37,487 | 13,492 | 737 | 332,458 | 17,182 |
+| 10,10,12 | 50,974 | 18,132 | 1,078 | 452,087 | 22,775 |
+| 10,11,11 | 51,970 | 18,453 | 1,435 | 459,528 | 23,208 |
+
+[estimate.py](estimate.py) counts coordinates and blocks before optional constraints in the same model for all four rows. The last two columns use arbitrary probabilities. The equal-size row reproduces the audited catalogue before the 25 extra leaf deletions. The counts concern local data, and give neither a graph count nor a run time. The larger global models in the table have not been solved. The base system implements the order-four labelled moments, pair projections and grouped sums. Higher families of the full thirty-event proof, including the coupled spectral constraints, are still to be transferred.
+
+**Next target.** Prioritize $(10,10,11)$ because this is the only 31-event triple. Condition on a degree-two or degree-five event in the eleven. Its two lists, the common neighbors and their complements have very few sizes in the near-uniform regime. Use those marks to couple the two ten-context counts to the same eleven-event distribution. For general probabilities use the interval-mass certificates of [robust.py](robust.py) as templates. The cases where a weight leaves its interval need separate constraints. The near-uniform exception count cannot be assumed there.
+
+## Reproduction
+
+Run in this directory with CPython 3.12 and ordinary assertions. The proof checks need only the standard library and the adjacent repository files.
+
+```sh
+set -e
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust subcubic control estimate
+do
+    python3 -B -S "$name.py"
+done
+```
+
+[control.py](control.py) constructs exact assignments to the general, nonuniform equations on H33, an asymmetric split with two size-13 contexts, and a refinement with three different sizes. These controls supply observed profiles, bypassing the small-example catalogue. Both first and second projections pass. The 120 second-projection blocks also agree entry by entry with direct vector calculations.
+
+Optional numerical generation used Clarabel 0.11.1, SciPy 1.18.1 and NumPy 2.5.4. The small pair and fan modules expose `generate` functions. For restricted global models the CLI below prints dimensions and only saves a dual after integer verification. Choose a new output file. Cases 1, 2 and 3 are the three unequal rows in table order. The next two arguments restrict every directed degree.
+
+```sh
+python3 -B pilot.py 3 1 3 --out candidate.json.gz
+python3 -B pilot.py 1 1 12 --uniform --local --star --build
+```
+
+In $(10,10,11)$ the initial global run with maximal degrees restricted to three and four did not produce a verified separator. Neither did the uniform run with the 230 local orbits removed and additional root counts, or a uniform run adding second projections before those removals. The local combinatorial argument above adds information absent from those runs. Failure of an integer check establishes no feasibility claim.
+
+For $(10,11,11)$, dropping maximality and allowing mergers increases the degree-at-most-three model from 396 to 833 profile orbits. Neither the first-projection test, its variant with root counts, nor the second-projection test separated that class by integer arithmetic. A degree-four event on the actual support remains an open strengthening.
