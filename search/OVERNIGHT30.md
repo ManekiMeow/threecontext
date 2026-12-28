@@ -33,6 +33,9 @@ documentation conflicts, verify and push. Do not discard unrelated user edits.
 
 ## Scientific baseline and priorities
 
+**Superseded on 28 December 2026:** contexts (10,10,10) are impossible (RESULTS.md, Theorem 1.16), so `31 <= n_min <= 33` and
+`d_min = 20`, and this campaign has no target any more. The text below is the state at the time of the campaign.
+
 The current global bounds remain `30 <= n_min <= 33`, `19 <= d_min <= 20`.
 Keep Claude's theorem numbering in `RESULTS.md`; Theorem 38 was the last result
 at campaign setup. The latest numbered result is now Theorem 58. Results

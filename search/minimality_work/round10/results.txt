@@ -160,7 +160,8 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    verify.py derives the lists of pair types from the facts, builds the model and checks the certificate with integers only.
    Together: there is no paradox with three contexts of ten events, in any dimension, real or complex, PROVIDED that every fact and condition in
    elementary/conditions.txt is valid. It would follow that a three-context paradox needs at least 31 events and that its smallest dimension
-   is 20 (30 events and dimension 19 both force ten events per context). NOT YET A THEOREM: only one reader has checked the conditions.
+   is 20 (30 events and dimension 19 both force ten events per context). Update 28 December 2026: the review is finished, this is now
+   Theorem 1.16 (exclusions/14-ten-ten-ten.md). verify.py, checkE.py, elem.py, filt.py and the certificates are now in search/ten_ten_ten/.
    The conditions were read line by line once, and there is a numerical control of the whole model (directory elementary/control):
    evalmodel.py computes every averaged variable from its definition for given vectors, without using the code of the model. Then
    - formal.py: on formal (10,10,10) configurations (genuine graphs, random Hermitian Gram matrices with the right zeros and row sums, not
@@ -173,7 +174,7 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
      complex, dimensions 19 to 28: 20.250000 and 2.049038, so no violation of Q <= 81/4 and F <= 41/20.
    Not covered by this control: the graph facts used as input, that is the degree caps, the leaf bound and its tangents, the path facts and
    strict expansion. They rest on written proofs. No test paradox has a leaf, so the inequalities for leaves are only
-   covered by the hand derivation. A review by a second reader is still missing, so RESULTS.md does not use this.
+   covered by the hand derivation, which was repeated in the review.
    The exact controls of the branch for these modules (audit_*.py: H33, a refinement of it, and a formal Hermitian (10,10,10) configuration on
    which all identities must hold) were rerun and pass.
 

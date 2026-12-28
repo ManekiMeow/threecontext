@@ -1,5 +1,7 @@
 # Uniform-probability support enumeration
 
+(28 December 2026: the case (10,10,10) is now excluded completely, RESULTS.md Theorem 1.16. The text below is older.)
+
 The first exhaustive stage proves **Theorem 77**: a uniform thirty-event
 realization cannot have a cubic pair support, in any dimension, even with
 arbitrary complex weights. All 1,165 pair classes are covered by exact

@@ -1,5 +1,5 @@
-leaf 3234 pair types, 152959 variables, 27630 equations, 147775 inequalities, 20188 Gram blocks 41s
-used: 16630 equations, 91571 inequalities, 13068 Gram blocks; 57932 variables vanish 154s
+leaf 3234 pair types, 152959 variables, 27630 equations, 147775 inequalities, 20188 Gram blocks 50s
+used: 16630 equations, 91571 inequalities, 13068 Gram blocks; 57932 variables vanish 158s
 0 <= weighted sum <= -151085600600200562164673516519139164815360 + 44948129380382212735207711804367214709915 = -0.702499 of its constant
-no solution
+no solution      (158s, 1694 MB)
 exit 0

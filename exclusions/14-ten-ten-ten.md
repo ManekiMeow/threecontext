@@ -160,15 +160,16 @@ All numbers in both programs are integers or fractions. Section 1 of [checker](1
 
 ```sh
 cd search/ten_ten_ten
-python3 verify.py noleaf          # ends with "no solution"; about 2 minutes, 1.1 GB
-python3 verify.py leaf            # ends with "no solution"; about 3 minutes, 1.5 GB
-python3 second/rows.py            # writes the rows of the model for the second program; 1 minute
+python3 verify.py noleaf          # ends with "no solution"; about 2 minutes, 1.6 GB of memory
+python3 verify.py leaf            # ends with "no solution"; about 3 minutes, 1.7 GB
+python3 second/rows.py            # writes the rows of the model for the second program; 1 minute, 1.1 GB
 python3 second/verify2.py         # ends with "all confirmed"; 1 minute
 python3 elem.py caps              # table of fact 5
 for f in matrices three captable hall_mid dim spectral_exact; do python3 facts/$f.py; done    # exact calculations of the appendices "facts" and "incidence"
 ```
 
-`verify.py` needs only Python 3, the programs in `second/` also NumPy, those in `facts/` also SymPy. The logs of the runs are in the same directory.
+`verify.py` needs only Python 3, the programs in `second/` also NumPy, those in `facts/` also SymPy. The logs in the
+same directory are from a run in a fresh clone of the repository.
 
 ## 7. What was checked, and what was not
 

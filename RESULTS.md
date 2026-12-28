@@ -1461,7 +1461,7 @@ d ≤ 5 by SAT.
   * no two rays are orthogonal to a common (d − 1)-clique;
   * the span equalities forced by internal bases hold (B_k \ A_k and B′ \ A_k have the same orthogonal rays);
   * no common coordinate subspace exists (Lemma 5.4);
-  * every ray lies in a K4 (valid for d ≤ 19, Corollary 1.18).
+  * every ray lies in a K4 (valid for d ≤ 19, Corollary 1.17).
 
   UNSAT would prove that no four-context KS set exists in ℂ^d.
 * **Validation, d = 3 and d = 4:** the same encoding is UNSAT for d = 3 (instantly) and for d = 4 (17 s). This
