@@ -22,7 +22,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Low degrees out of a ten.** [At most four](FIVEANY.md) events have degree at most two towards any fixed opposite context, giving at least 26 edges. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md) and extends [the eleven-column test](FIVE11.md). Towards an eleven, [four such rows must cover at least seven columns](TWO11.md). Three degree-two rows forming a triangle on the columns require at least twelve events in the third context.
 
-* **Counting double pairs.** At relative radius $1/50$, [each degree-two direction out of the eleven](C_DEGREE.md) uses two endpoints in a ten unavailable to far pairs or double pairs. At $1/61$ one or both have type $34$, and at [$1/75$ both do](C_DOUBLETONS.md). A [counting argument](DOUBLE_CHARGE.md) charges all double pairs to types $34,35,44$ and slots with at least three common neighbors.
+* **Counting double pairs.** At relative radius $1/50$, [each degree-two direction out of the eleven](C_DEGREE.md) uses two endpoints in a ten unavailable to far pairs or double pairs. At $1/61$ one or both have type $34$, and at [$1/75$ both do](C_DOUBLETONS.md). [At most one degree-two event points to each ten](C_BLOCK.md), precluding any far pair there. [At most one far pair](FAR_FIFTY.md) occurs in either ten. A [counting argument](DOUBLE_CHARGE.md) charges all double pairs to types $34,35,44$ and slots with at least three common neighbors.
 
 * **Two-percent interval.** [The two tens have all their mutual degrees in $\{3,4\}$](TEN_FIVE.md) throughout relative radius $1/50$. This leaves degrees two through four out of the eleven.
 
@@ -60,7 +60,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps five11 fiveany triangle two11 wider nofive five ten_five c_doubletons c_degree double_charge four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps five11 fiveany triangle two11 wider nofive five ten_five c_doubletons c_degree double_charge far_fifty c_block four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
