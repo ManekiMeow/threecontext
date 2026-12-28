@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **No $K_{3,3}$ between tens of mutual degrees at most four in $(10,10,11)$.** Without a degree restriction the [heavier triple](THREE_BY_THREE.md) in such a block has just 13 possible lists up to relabeling, with each degree at least four and some degree at least five.
+
 * **At most one $K_{2,5}$ per orientation between two tens.** [The uniqueness result](UNIQUE_COMMON.md) works for any fixed target with five events outside the common list. Between tens [such a pair has mass below $109/711$](PAIR_FIVE.md), leaving eight incomparable rows and at most one far pair among them. [Eleven deficit bounds](COMMON_MASS.md) control the cost of common lists for sets of two through six rows.
 
 * **No $K_{3,4}$ between the tens in $(10,10,11)$.** [Three marked rows](THREE_BY_FOUR.md) with four common columns force at least five distinct nonempty contact patterns in the third context, independent of its size. When the third context has eleven events, the remaining 19 multisets all have exact contradictions. This holds for arbitrary probabilities and in every triangle-free extension.
@@ -50,7 +52,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five three_by_four three_by_four_masks three_by_four_eleven far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five three_by_four three_by_four_masks three_by_four_eleven three_by_three far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
