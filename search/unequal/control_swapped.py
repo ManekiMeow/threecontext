@@ -86,6 +86,8 @@ def direct(data, orders):
                             for side in ctx
                         )
                         e = degree(j)
+                        if j not in E[i]:
+                            result["pair_t2", dest, o, n] += factor * t**2
                         if j in E[i]:
                             key = (o, 1, True, n)
                             result["joint", "square", key] += factor * z(i, j)

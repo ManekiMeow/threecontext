@@ -6,6 +6,8 @@ from joint_catalog import records
 from unequal import build
 import joint_counts
 import joint_refine
+import joint_population
+import joint_covariance
 import joint_density
 import joint_middle
 import joint_spectral
@@ -25,7 +27,7 @@ def extend(s, lo, hi, *, minimal=True, require_leaf=False, high=None):
     return s
 
 
-def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None):
+def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None, covariance=None):
     if shape not in CASES or not 1 <= lo <= hi <= max(shape):
         raise ValueError("Check shape and degree interval")
     if require_leaf and lo > 1:
@@ -43,4 +45,8 @@ def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None):
     )
     if refine:
         joint_refine.apply(s, refine)
+    if covariance:
+        joint_population.apply(s, covariance)
+        joint_covariance.apply(s, covariance)
+        s.dedup()
     return s
