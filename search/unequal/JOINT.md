@@ -368,3 +368,5 @@ $$
 0\le -63234858639147641168267 + 30678812341433666278780 <0 .
 $$
 Run `python3 -B -S joint_low_c.py` for the [integer certificate](joint_low_c.json.gz).
+
+[Balances for the simplex matrices](JOINT_SIMPLEX_TWO.md) determine all four cross products for a two-neighbor root in a maximal extension and add projection matrices without introducing new variables.
