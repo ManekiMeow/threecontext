@@ -67,7 +67,7 @@ $$
 $$
 Exchange $A,B$ to get the second inequality with $v$ in place of $w$. Add them and use $v=n_{34}(A)+2n_{35}(A)+n_{44}(A)$ and the corresponding expression for $w$. This proves (1).
 
-Run `python3 -B -S fans.py`. The checker regenerates the pair and mask choices, reads the integer factors, and requires one strict contradiction per excluded case. No solver is used for verification. The result leaves open uniform supports with sufficiently many exceptional degrees and general nonuniform weights.
+Run `python3 -B -S fans.py`. The checker regenerates the pair and mask choices, reads the integer factors, and requires one strict contradiction per excluded case. No solver is used for verification. The remaining near-uniform supports are excluded in [the follow-up](NEAR31.md).
 
 ## Stability for unequal weights
 

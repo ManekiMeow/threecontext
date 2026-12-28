@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **No near-uniform 31-event example.** [The tightened count](NEAR31.md) now excludes the entire relative radius $1/2000$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
+
 * **$(10,10,11)$.** [At least two of the eleven-event context's 22 directed degrees must be two or five](UNIFORM.md) if $|s p_i-1|\le1/2000$ in every size $s$ context. This includes actual nonzero supports. Two exceptional directions could belong to one event. Equation (1) gives a stronger bound depending on degrees in both tens. The proof couples local three- and four-event Gram matrices to a global count of common neighbors.
 * **$(10,11,11)$.** [Every maximal triangle-free extension has some event of degree at least four towards another context](SUBCUBIC.md), for arbitrary probabilities. The [integer dual](maximal.json.gz) uses 552 positive semidefinite blocks. The word maximal matters since additional permitted edges can carry zero amplitude.
 * **All three.** [The two-event tests](MODEL.md) exclude 230, 328 and 418 local profile orbits for uniform probabilities within contexts, in the order of the three unequal rows below. In any maximal extension, if two events in a ten share at least two neighbors in each other context, both common counts equal two. This last assertion uses uniform weights.
@@ -26,7 +28,7 @@ The [profile catalogue](profiles.py) assumes a smallest positive example and a m
 
 [estimate.py](estimate.py) counts coordinates and blocks before optional constraints in the same model for all four rows. The last two columns use arbitrary probabilities. The equal-size row reproduces the audited catalogue before the 25 extra leaf deletions. The counts concern local data, and give neither a graph count nor a run time. The larger global models in the table have not been solved. The base system implements the order-four labelled moments, pair projections and grouped sums. Higher families of the full thirty-event proof, including the coupled spectral constraints, are still to be transferred.
 
-**Next target.** Prioritize $(10,10,11)$ because this is the only 31-event triple. Condition on a degree-two or degree-five event in the eleven. Its two lists, the common neighbors and their complements have very few sizes in the near-uniform regime. Use those marks to couple the two ten-context counts to the same eleven-event distribution. For general probabilities use the interval-mass certificates of [robust.py](robust.py) as templates. The cases where a weight leaves its interval need separate constraints. The near-uniform exception count cannot be assumed there.
+**Next target.** The 31-event case at arbitrary probabilities remains the priority. The argument in [NEAR31.md](NEAR31.md) suggests controlling the mass of degree-two events and charging large degrees to nonedges with multiple common neighbors. The small Gram matrices allow variable cell masses.
 
 ## Reproduction
 
@@ -34,7 +36,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
