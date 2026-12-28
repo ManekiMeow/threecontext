@@ -272,3 +272,28 @@ Run `python3 -B -S review_joint_strong.py`. This command and the
 earlier column check overlap. Their counts should not be added as
 numbers of different constraints. No positivity claim is made for
 this formal assignment.
+
+## Directed two-edge paths and list intersections
+
+Run `python3 -B -S review_joint_paths.py` for a separate
+[check of the path rows](review_joint_paths.py) on the same formal
+input. For each physical root and each eligible intermediate event,
+follow every possible last event. Accumulate the corresponding
+[marked sums](JOINT_TRIPLES_STARS.md) and compare to both formulas
+for each sum. All 270 comparisons agree. Take the vector at the last
+event with its full multiplicity to form the
+[path columns](JOINT_TRIPLES_PATHS.md), including backtracks to the root.
+All 1,452 entries across the three size orders agree.
+
+For the [transfer amplitudes](JOINT_TRIPLES_AMPLITUDE.md) at a center
+$i$, work directly with the vectors $f_i$ and $P_i f_y$ in the line
+of $g_i$. A factor ten on their Gram supplies the same products as
+the two scaled scalar coordinates. Sum the Grams of the individual
+column differences, including padded zeros. All 534 entries agree.
+
+The two [cycle slacks](JOINT_TRIPLES.md) and twelve
+[ordinary](JOINT_TRIPLES_LISTS.md) and [outside](JOINT_TRIPLES_OUTSIDE.md)
+score rows agree with direct counts over the labeled events. The
+scores use no low-degree corrections on this input. These combinatorial
+tests are valid even on the formal example because they only need
+triangle freedom, the list sizes and the probability bounds.
