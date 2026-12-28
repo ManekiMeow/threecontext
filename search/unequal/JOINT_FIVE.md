@@ -206,3 +206,25 @@ $$
 \end{aligned}
 $$
 This is the first of these certificates to use the conditional, coverage and packing groups. It uses neither the common-neighbor inequalities requiring a maximum of four between the tens nor the optional transfer group. For numerical generation use the first command with `joint_five_solve.py` instead of `joint_five_check.py`, omit `-S` and add `--lean --out XZ.json.gz`. The improved numerical shift was about $9.75\cdot10^{-6}$. The preliminary model without the new constraints had failed the integer check.
+
+## Two distinct events must reach five
+
+**Proved.** Under the same $[3,5]$ hypothesis there are at least two distinct events attaining five. At least one of them has its other degree three or four. Indeed we now have $Y\ge 1$ and $Z\ge 1$. If $X>0$, any event counted by $X$ is distinct from those counted by $Y,Z$ and has only one five by strict expansion. If $X=0$, the only way to avoid a single five is the [coincidence test YZ55](#can-one-event-supply-both-required-fives). Excluding this test forces a member of one of $Y,Z$ outside the other. The other family is nonempty, giving a second event.
+
+The [YZ55 certificate](joint_five_YZ55.json.gz) has 18,397 variables, 6,032 equations, 29,006 scalar inequalities and 3,789 Gram blocks. Use
+
+```sh
+python3 -B -S joint_five_check.py YZ55 --localize --cycles --triples --paths --frames --conditional --intervals
+python3 -B -S audit_five.py YZ55 --localize --cycles --triples --paths --frames --conditional --compare
+```
+
+With $D=2^{50}$ the exact contradiction is
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_j x_j\right)
+&\le -47249142361317900299633847364914851610624\\
+&\quad+133112066770407295984796484811426618916\\
+&=-47116030294547493003649050880103424991708<0.
+\end{aligned}
+$$
+The second arithmetic check agreed on every coefficient and endpoint. The absolute bound ten alone fails on this file, as on $XZ$. The numerical proposal used `--lean` and the displayed model flags, with shift about $0.004197$. No assumed number of double fives or forced four-cycle count is used. This subcase does not remove all of $YZ$.
