@@ -14,7 +14,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **The two tens have all nine principal cosines off the state strictly between [1/50000](TT_PRINCIPAL_FLOOR.md) and [4999/5000](TT_PRINCIPAL_SHARP.md)** for any third size. Hence the overlap is invertible and the two spans intersect only on the state, with explicit margins. Both proofs use the probability deficits on one side and the sums of deficits over neighbors on the other.
 
-* **Two tens with any third size.** The ordered overlap sum [has lower bounds](Q_UPPER.md) and [stronger polar upper bounds](Q_POLAR.md) giving $18+1/36<Q<22-1/\sqrt{18}$. With a degree at most two between the tens, $18+17/200<Q<22-\sqrt{17}/10$. The lower-bound argument also gives a linear upper bound on the fourth moment of the two tens coupled to the third projection.
+* **Two tens with any third size.** The ordered overlap sum [has lower bounds](Q_UPPER.md) and [reflected-plane upper bounds](Q_REFLECTED.md) giving $18+1/36<Q<22-1/\sqrt{18}$. With a degree at most two between the tens, $18+17/200<Q<22-\sqrt{17}/10$. For the off-state compression of $I+2P_C$ between the tens, of Frobenius norm $d$, the full relation is $18+2d^2\le Q\le22-2d$ with $d$ as defined in the linked note.
 
 * **[At a degree-two event between the tens](MIXED_LOW_REVERSE.md)** the two neighbors have reverse degrees summing to at most twelve. Equality occurs at most once across both tens, for any third size. The same calculation gives costs for individual reverse degrees that apply to other context sizes.
 
