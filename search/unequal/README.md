@@ -10,7 +10,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **The eleven has at most four units of degree above six.** With $h$ the larger of the two degrees at each event, [the new bounds](MIXED_HIGH_BUDGET.md) are $\sum(h-6)_+\le4$ and $\sum(h-7)_+\le2$. Thus any two maxima sum to at most 16 and any three to at most 22, even with directions chosen separately.
 
-* **Degree at most seven between the two tens at 31 events.** The [remaining two-neighbor pattern](MIXED_HIGH_DOUBLE.md) forces one probability below the new floor. The proof uses all nine remaining rows and 207 integer contradictions, with no restriction on the dimension or other degrees.
+* **Degree at most seven between the two tens at 31 events.** The [remaining two-neighbor pattern](MIXED_HIGH_DOUBLE.md) forces one probability below the new floor. The proof uses all nine remaining rows and 207 integer contradictions, with no restriction on the dimension or other degrees. In fact [at most one event of each ten](MIXED_HIGH_PAIR.md) can miss only three neighbors on either side, counting both directions together.
 
 * **Every event in either of two positive tens misses at least three members of the remaining context.** In particular **degree nine from a ten to the eleven is impossible** at 31 events. A [singleton followed by a doubleton](MIXED_HIGH_LEAF.md) requires probability below $1/40$ at its start, contradicting the floor below. This also reduces degree eight between tens to a singleton and a doubleton in the eleven.
 

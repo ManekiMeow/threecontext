@@ -11,7 +11,7 @@ from unequal import Form, System, total
 FILE = Path(__file__).with_suffix(".json.gz")
 
 
-def marked(ab, ac, bc, closed_b, closed_c, row_target, counts=()):
+def marked(ab, ac, bc, closed_b, closed_c, row_target, counts=(), *, sizes=(11, 10, 10)):
     """Each adjacency is 0 for absent, 1 for complete, None for optional.
 
     A mark in A with target h has its whole list on side h displayed.
@@ -19,7 +19,7 @@ def marked(ab, ac, bc, closed_b, closed_c, row_target, counts=()):
     counts, when present, specify groups covering the entire eleven.
     """
     a, b, c = len(ab), len(bc), len(ac[0])
-    sizes = [11, 10, 10]
+    assert sorted(sizes) == [10, 10, 11]
     ranges = [range(a), range(a, a + b), range(a + b, a + b + c)]
     A = ranges[0]
     d = [0] * a + [1] * b + [2] * c
@@ -69,7 +69,7 @@ def marked(ab, ac, bc, closed_b, closed_c, row_target, counts=()):
     s.blocks.append([[gram(x, y) for x in L] for y in L])
     for i in R:
         s.pos.append(n[i] * s.one - 9 * p(i))
-        if d[i]:
+        if sizes[d[i]] == 10:
             s.pos.append(1000 * p(i) - 27 * s.one)
     closed = {(a + j, 2) for j in closed_b} | {(a + b + j, 1) for j in closed_c}
     for i, h in enumerate(row_target):
@@ -134,7 +134,7 @@ def pair(k, light=None):
     return s
 
 
-def render(roots, left, right, third=False):
+def render(roots, left, right, third=False, *, sizes=(11, 10, 10)):
     """Encode two high events by their short lists (1=B, 2=T).
 
     left and right give the full B to T and T to B lists of their
@@ -169,7 +169,7 @@ def render(roots, left, right, third=False):
     if third:
         ab.append([None] * b)
         ac.append([None] * c)
-    s, x = marked(ab, ac, bc, list(left), list(right), [h for h, _ in roots])
+    s, x = marked(ab, ac, bc, list(left), list(right), [h for h, _ in roots], sizes=sizes)
     if third:
         z = s.var("p", 2)
         s.pos.append(59 * s.one - 2000 * z)
