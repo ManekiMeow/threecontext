@@ -320,3 +320,31 @@ One representative $X$ of each size suffices to add necessary
 conditions. No new variables are needed. The direct calculation in
 `control_spectral.py` compares each matrix entry for both groupings
 with products of explicit projected vectors in all physical orders.
+
+## A second sharp trace bound using the largest positive eigenvalue
+
+For the same sizes $(10,10,10+r)$, $r=1,2$, one also has
+$$
+\operatorname{tr}_{\psi^\perp} F R(2F-3I)\le148+11(r-1),\qquad
+R(z)=29z-100z^3-z^4+84z^5+25z^6.
+$$
+This gives another supporting inequality at the same extremal spectrum. That spectrum attains both bounds since $R(1)=37$ and $R(-1)=11$. Call [joint_frame.apply(s)](joint_frame.py) to add this inequality. No new coordinates are needed.
+
+Use the eigenvalue groups from the [first polynomial](#a-sharp-seventh-degree-trace-inequality-for-two-tens). Call the eighteen entries in $[-2,11/10]$ the main entries, the next $r$ the exceptional entries, and the final nine the tail. With $v=v_1$, write $U$ for the three largest negative magnitudes among the main entries, padding with zeros, and $X$ for the sum of magnitudes of the exceptional entries. In addition to $v_1+v_2\ge x-1-e$ use
+$$
+X+\sum_{u\in U}u\ge r+v
+$$
+from [comparison (1)](SPECTRUM.md#two-ten-event-contexts). Put $L(z)=(3+z)(a+bz^2-R(z))$. It suffices to show
+$$
+\sum_z L(z)\ge 2\big(a(27+r)+b(3+r)-148-11(r-1)\big).
+$$
+All univariate estimates below are checked by `python3 -B -S check_joint_frame.py` using [rational polynomial substitution](check_joint_frame.py), including the intervals between evaluation points.
+
+* **$x\le27/10$, $v\le1$.** Use $(a,b)=(40,31)$. The bounds on $[-2,1],[-27/10,-1],[-3,-1]$ are $231/2,120,-1/20$ respectively. Hence the sum is at least $18\cdot231/2+120r-9/20$.
+* **$x\le27/10$, $v\ge1$.** Use $(87,76)$. On all main entries $L\ge261$. On $[-2,0]$ also $L(z)+28z\ge1299/5$, and on $[1,11/10]$ this improves to $449$. Use the improved estimate on the leading entry, and the negative-argument estimate on the three positions in $U$. For a padded zero use any remaining nonnegative entry, with $L\ge261>1299/5$ and no linear correction. On the exceptional entries $L(z)+28z\ge2759/10$, and on the tail $L\ge0$. This gives at least
+  $14\cdot261+3\cdot1299/5+449+r\cdot2759/10+28r$
+  by the comparison involving $U$.
+* **$x\ge27/10$.** Use $(87,900)$. The main entries satisfy $L\ge261$ and $L(z)\ge6970\max(z,0)-3170$. Use the latter on the two leading entries. On $[-3,-27/10]$ we have $L(z)\ge6970(3+z)$, and on $[-2,-1]$ we have $L\ge1952$. Apply the first of these to $-x$ and the tail, the second to $-y$ if present. Since $v_1+v_2+3-x+e\ge2$, the result is at least
+  $16\cdot261-2\cdot3170+2\cdot6970+1952(r-1)$.
+
+The first two lower bounds exceed the required one. The third equals it. The equality example is for the spectral relaxation alone.
