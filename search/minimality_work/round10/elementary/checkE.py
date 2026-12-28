@@ -9,7 +9,7 @@ import elem; from elem import line
 UNCHECKED={'coupled.py:apply:%d'%i for i in range(158,164)}|{'pencil.py:pencil:19','pencil.py:pencil:21','pencil.py:spectral:41','pencil.py:spectral:42','pencil.py:spectral:50','fastcancel.py:apply:58'}
 ONE=1<<44
 def classes(): return sorted((a,b) for a in range(1,10) for b in range(1,10) if a+b<=10 and max(a,b)>1)
-def model(dim): return elem.problem(classes(),dim)
+def model(dim,case=''): return elem.problem(classes(),dim,case)
 def frequencies(s):
     """variable of the frequency of every pair type"""
     rep={}

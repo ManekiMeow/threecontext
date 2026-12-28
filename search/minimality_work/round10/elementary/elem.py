@@ -1,6 +1,6 @@
 """Astra's averaged model on every pair type that elementary facts allow, with the hand-checked modules only.
 Facts used: 0 < p <= 1/9 (Lemma 1.1), perfect matchings (3.82b), three-paths (3.14, 3.92, 3.93a), leaves (3.83), maximality of the completed graph, the sector bound on p.
-usage: elem.py OUT DIM19 [key=value]   keys: sum=, deg=, leaf=0/1 (restrict the degree classes)   writes OUT.pkl (forms, tags, pair data)"""
+usage: elem.py OUT DIM19 [key=value]   keys: sum=, deg=, leaf=0/1 (restrict the degree classes), case=leaf (at least one leaf)   writes OUT.npz (rows), OUT.pkl (names, tags, pair data)"""
 import sys,os,time,pickle; from fractions import Fraction as F; from collections import defaultdict
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.environ['DEGREE30'],os.path.dirname(HERE)]; sys.setrecursionlimit(10000)   # DEGREE30: search/degree30 of the branch research/ghz-pair-reflection (7f81bfb); refine.py is one level up
 import d19
@@ -79,6 +79,9 @@ class Elem(whole.Whole):
                 need=max(0,m-sum(comb(u,k) for k in range(3,u+1)))
                 if need:
                     j=3+l.index((a,3)); deficit=10*m*r-9*g[j][j]; self.pos.append(15*deficit-10*need*r if u!=1 else 25*deficit-160*r)
+        if edges and c[1]:                      # x a leaf with the single neighbour y: c_x <= phi(c_y), phi concave (3.83b); tangents at c_y = 1/9 and 4/45
+            for u,x,y in ((d,1,2),(e,2,1)):
+                if u[0]==1: self.pos.extend([10*r-4*g[x][x]-9*g[y][y],128*r-125*g[x][x]-99*g[y][y]])
         for i,typ in enumerate((d,e),1):
             a,b=cap(typ)
             if (a,b)!=(10,9): self.pos.append(a*r-b*g[i][i])
@@ -98,11 +101,14 @@ def counts(s):
             leaf=lambda rows:total(f(p) for p in rows if min(p.degree(1))==1)
             if min(d)>1: s.pos.append(q-9*leaf(A))
             s.pos.extend([q-10*leaf(B),q-10*leaf(C)])
-def problem(D,dim):
+def problem(D,dim,case=''):
+    """case 'leaf': at least one of the thirty events is a leaf, so a uniform root is a leaf with probability at least 1/30"""
     s=Elem(); s.build(D); twice.apply(s); marginals.capacity(s); counts(s); d19.apply(s,dimension19=dim,enhanced=True); variance19.apply(s,enhanced=True,cap=cap); coupled.apply(s,dim=dim,cap=cap)
     swapped.apply(s,mode='medium'); swapped_twice.apply(s); pathcov.apply(s,same=False); wedges.apply(s); fastcancel.apply(s); curvature.apply(s); adjacent_mass.apply(s); entry=rootwords.apply(s,dim=dim)
     et={}; G,N=edge_commutator.apply(s,edge_tables=et); rootwords.link(s,entry,G,N); aux=incidence.apply(s,G,N); incidence_projection.apply(s,G,N,aux,entry); pair_charge.apply(s,G,N,et); fan.apply(s,gram=False)
     i=[k for k,x in enumerate(s.pos.tags) if line(x)=='coupled.py:apply:159']; s.pos.tags[i[0]]=('coupled.py:D:159',); s.pos.tags[i[1]]=('coupled.py:Q:159',); assert dict(s.pos[i[0]])[0]==11 and dict(s.pos[i[1]])[0]==81
+    if case=='leaf': s.pos.append(30*total(p.r for p in s.rows(0) if min(p.degree())==1)-s.one)
+    else: assert not case
     s.base=base(s,G,N); return s
 def base(s,G,N):
     """sums over all partners of an event that occur in many conditions"""
@@ -121,7 +127,7 @@ def line(t):
 if __name__=='__main__':
     if sys.argv[1]=='caps': check_caps(); sys.exit()
     t=time.time(); out,dim=sys.argv[1],bool(int(sys.argv[2])); o=dict(a.split('=') for a in sys.argv[3:]); smax,dmax,leaf=int(o.get('sum',10)),int(o.get('deg',9)),int(o.get('leaf',1))
-    D=sorted((a,b) for a in range(1,dmax+1) for b in range(1,dmax+1) if a+b<=smax and max(a,b)>1 and (leaf or min(a,b)>1)); s=problem(D,dim); print(len(D),'classes, variables',len(s.ids),'blocks',len(s.blocks),'equations',len(s.eq),'inequalities',len(s.pos),'%.0fs'%(time.time()-t),flush=True)
+    D=sorted((a,b) for a in range(1,dmax+1) for b in range(1,dmax+1) if a+b<=smax and max(a,b)>1 and (leaf or min(a,b)>1)); s=problem(D,dim,o.get('case','')); print(len(D),'classes, variables',len(s.ids),'blocks',len(s.blocks),'equations',len(s.eq),'inequalities',len(s.pos),'%.0fs'%(time.time()-t),flush=True)
     P=[p for p in s.pairs.values() if p.r]; print('types',len(P),'orbits',len({next(iter(p.r)) for p in P}),'largest blocks',sorted((len(b) for b in s.blocks),reverse=True)[:8])
     from array import array; import numpy as np; assert all(len(x)==len(x.tags) for x in (s.eq,s.pos,s.blocks))
     def rows(rs):
