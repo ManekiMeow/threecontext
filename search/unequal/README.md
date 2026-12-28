@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **Pairs with no common neighbors.** If an event in a ten has $h>0$ such partners, its degree into any other context of size $s$ is [at most $s-2-h$](FAR_GROUPS.md). With five such partners it has at least sixteen nonneighbors across the two other contexts combined.
+
 * **Common neighbors.** [The common list bounds](COMMON.md) forbid $K_{2,6}, K_{3,5}, K_{4,4}$ between the tens, and $K_{2,7}, K_{3,6}, K_{4,5}, K_{5,4}$ from a ten into an eleven. These restrictions apply to all probabilities.
 
 * **Low degrees out of a ten.** [At most four](FIVEANY.md) events have degree at most two towards any fixed opposite context, giving at least 26 edges. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md) and extends [the eleven-column test](FIVE11.md). Towards an eleven, [four such rows must cover at least seven columns](TWO11.md). Three degree-two rows forming a triangle on the columns require at least twelve events in the third context.
@@ -44,7 +46,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
