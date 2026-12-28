@@ -50,6 +50,10 @@ def lean_proposal(args):
         import joint_list_variance
 
         joint_list_variance.apply(t)
+    if args.strata:
+        import joint_list_variance
+
+        joint_list_variance.split(t)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
     if args.compact:
         extra = {

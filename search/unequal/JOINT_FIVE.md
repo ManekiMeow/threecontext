@@ -169,7 +169,7 @@ For `--packing` use [the packing of almost disjoint lists](JOINT_TRIPLES_PACKING
 
 The optional `--transfer` adds [endpoint-resolved transfer energies](JOINT_PATH_ENERGY.md), [centered labels for all three sources](JOINT_TRIPLES_ANCHOR.md), [missed four-cycles](JOINT_TRIPLES_MISSED.md), [projected partner lines](JOINT_REVIEW_BESSEL.md) and [the covariance of the marked partner](JOINT_REVIEW_CONTACT.md). It can follow any preceding group, including in an exact-count test. It adds no new coordinates and makes no further graph restrictions.
 
-The optional `--variance` tests [the variance of the projected lists](JOINT_LIST_VARIANCE.md) around their actual mean over all roots. It adds two matrices of order six and one explicit squared norm per matrix without adding variables.
+The optional `--variance` tests [the variance of the projected lists](JOINT_LIST_VARIANCE.md) around their actual mean over all roots. It adds two matrices of order six and one explicit squared norm per matrix without adding variables. The stronger `--strata` option [retains the root degrees](JOINT_LIST_VARIANCE.md#keeping-each-root-degree-separately) in the two transfer columns. It can be used alone or with `--variance` for both scalar tests.
 
 ## Can one event supply both required fives?
 

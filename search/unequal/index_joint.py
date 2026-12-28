@@ -480,6 +480,7 @@ def main():
     )
     parser.add_argument("--transfer", action="store_true", help="couple path energies and labels")
     parser.add_argument("--variance", action="store_true", help="center lists over root events")
+    parser.add_argument("--strata", action="store_true", help="split transfers by root degree")
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -508,6 +509,7 @@ def main():
         or args.packing
         or args.transfer
         or args.variance
+        or args.strata
         or args.intervals
     ) and (not args.case or args.case in SHORT):
         parser.error("these additions require a directional model, including case 34")

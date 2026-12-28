@@ -82,3 +82,56 @@ values for the scalar comparison, with no count fixed.
 These are evaluations on an approximate solution of a reduced model.
 They motivate adding `--variance` in the [directional model](JOINT_FIVE.md).
 They give no lower bound on the violation after reoptimization.
+
+## Keeping each root degree separately
+
+The stronger option `--strata` lets the coefficients of $Bf_i,Cf_i$
+depend on the ordered degree $d$ of $i$. Use the following columns
+for each $i\in A$, all projected by $I-A$.
+$$
+ \left(n_i-\frac{W_B}{a},\ m_i-\frac{W_C}{a},\ CBf_i,\ BCf_i,\
+    \left(\mathbf1_{d(i)=d}Bf_i,\mathbf1_{d(i)=d}Cf_i\right)_d\right).
+$$
+Take $100a$ times their real Gram summed over $i$ and averaged over
+physical orders. The leading block is the corresponding part of $K$.
+Different degree pairs give zero cross blocks. The last columns have
+**no** mean subtracted. Only their sums across all degree classes
+necessarily have zero mean after projection. Summing them back and
+reordering gives $K$.
+
+All products with the uncorrected columns come from the same
+incidence data, now retaining the indicator of $d$. For a mixed
+entry with the first column we need to subtract
+$$
+ 100\sum_{i\in A:\ d(i)=d}\operatorname{Re}\langle Y f_i,(I-A)W_B\rangle,
+ \qquad Y\in\{B,C\}.
+$$
+Put $J=\psi\psi^*$. We can subtract $3\psi$ from $W_B$ since
+$(I-A)\psi=0$. Thus the correction is a sum over $i$ as above
+and $j\in B$ of $100(d_A(j)-3)$ times
+$$
+ \operatorname{Re}\left(
+ \langle Y f_i,f_j\rangle-p_ip_j
+ -\langle (Y-J)f_i,(A-J) f_j\rangle\right).
+$$
+For $Y=B$ the first product is $\langle f_i,f_j\rangle$.
+For $Y=C$ use the shared projection onto $C$. Both centered products
+with $A-J$ are in the [full quotient](JOINT_QUOTIENT.md), already
+summed over the two ordered degree classes. Multiply the direct pair
+average by $ab$, with no further multiplier on the quotient.
+Exchange $B,C$ for the second column, reversing the root degree.
+
+Also include an explicit scalar square with coefficients $3,3,2,2$
+and, for degree $(h,k)$, the pair
+$(20-3h-2k,20-2h-3k)$. This is one choice of linear combination for
+the fit. The matrix permits arbitrary real coefficients. The $YZ$
+proposal above gives approximately $-335.76$ and $-329.97$ in this
+direction for root sizes ten and eleven. As before the violations
+concern that point only.
+
+The [degree check](control_list_strata.py) constructs all columns with
+their actual vector means, reconstructs the quotient from projected
+class sums and checks every entry and the scalar combination.
+Run `python3 -B -S control_list_strata.py`. The control covers 392
+formal complex entries and 816 physical entries, including seven
+integer PSD checks on H33 and its splits.

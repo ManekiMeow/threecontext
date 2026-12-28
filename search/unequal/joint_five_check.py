@@ -39,6 +39,7 @@ def parse():
     p.add_argument("--packing", action="store_true")
     p.add_argument("--transfer", action="store_true")
     p.add_argument("--variance", action="store_true")
+    p.add_argument("--strata", action="store_true")
     p.add_argument("--intervals", action="store_true")
     for g in "XYZ":
         p.add_argument("--" + g, type=int)
@@ -77,6 +78,10 @@ def finish(s, args):
         import joint_list_variance
 
         joint_list_variance.apply(s)
+    if args.strata:
+        import joint_list_variance
+
+        joint_list_variance.split(s)
     return units
 
 
