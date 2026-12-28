@@ -184,3 +184,5 @@ Use `joint_split.apply(s)` after joint covariance. There are no additional unkno
 [Reverse degrees in rectangles](JOINT_RECTANGLES.md) gives three ways to count the same triples and quadruples, weighting by the deficit at a chosen position. These give both new Grams without extra variables and a linear split by reverse degree.
 
 [Two-step orthogonal remainders](JOINT_RESIDUAL.md) project off both neighbor lists of every intermediate event. They separate the energy bound according to whether the intermediate event meets the root.
+
+[Correlated intersections](JOINT_CORRELATION.md) limits how often pairs share several neighbors in both other contexts when all degrees are at most four. The proof counts only contacts and allows degree two.
