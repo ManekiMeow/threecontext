@@ -190,3 +190,26 @@ of the other triple go to degree fives. Separately test $K\ge7$.
 Run `python3 -B -S balanced_47.py` for the [two integer
 certificates](balanced_47.json.gz) and [checker](balanced_47.py).
 The other six counts are unresolved by this argument.
+
+## Linking the two tests
+
+An exact link to the [projected Gram test](UPPER_48.md) holds with
+the same scaling. For distinct marks $i,j$ on the same side,
+$$
+w_i\sum_{b\in N_j}g_{ib}
+=2W(i,N_j)-X(i,N_i\cap N_j).
+$$
+Indeed expand the reflection and use the support of the unprojected
+product. For each degree pair and common count the total group moment
+$Z$ over both orientations and any finer labels therefore equals 90
+times the corresponding sum on the right in the averaged Gram test,
+taking both mark orders. The factor 90 is the number of unordered
+pairs across the two tens. The same link holds between group masses
+$M$ and the scaled mass of the first mark.
+
+Adding these links in a pilot did not give an integer exclusion of
+the balanced 47-edge case. The next step is to charge both tests to
+the same eleven witnesses. In a maximal extension their eleven zero
+rectangles must cover every missing edge. For example, a witness
+seeing both marks can see at most $10-d_i-d_j+|N_i\cap N_j|$
+opposite events. The full coupled exclusion remains open.
