@@ -6,6 +6,10 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **No regular pair of tens in any dimension, at arbitrary probabilities.** [The last two spectral cases](FINAL_DEFECTS.md) exclude all four-regular supports. Each side must have a degree at most four. The result holds for actual supports and any triangle-free extension, for any third size.
+
+* **Near uniformity in two tens alone forces all mutual degrees to be three or four.** [The new degree-five proof](NEAR_FIVE.md) assumes $|10p-1|\le 1/50000$ on the tens only. It applies for arbitrary size and weights in the third context.
+
 * **Some four-cycle contains a degree-three event** [under the same nearly uniform hypotheses](HIGH_SQUARES.md). A [single integer matrix](PARTIAL_DUAL.md) can test all completions of a partially specified incidence pattern. The proof uses 168 such matrices.
 
 * **Every four-cycle needs at least three degree-four corners** [between nearly flat tens of degrees three and four](LOWSQUARE.md). This applies to two flat tens facing an eleven with arbitrary weights. A cycle with a degree-three event leaves 24 local patterns.
@@ -78,7 +82,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect one_defect regular_moment flat_holes lowsquare all_intersect high_squares four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside four_light k33budget disjoint33 far_groups rowcaps low_cost six_low edge_27 edge_28 tt_29 five11 fiveany triangle two11 wider nofive five ten_five flat_five c_doubletons c_degree double_charge far_fifty c_block regular_defect one_defect regular_moment final_defects flat_holes lowsquare near_five all_intersect high_squares four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
