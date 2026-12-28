@@ -24,6 +24,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Two tens with any third size.** The ordered overlap sum [has lower bounds](Q_UPPER.md) and [reflected-plane upper bounds](Q_REFLECTED.md) giving $18+1/36<Q<22-1/\sqrt{18}$. With a degree at most two between the tens, $18+17/200<Q<22-\sqrt{17}/10$. For the off-state compression of $I+2P_C$ between the tens, of Frobenius norm $d$, the full relation is $18+2d^2\le Q\le22-2d$ with $d$ as defined in the linked note.
 
+* **[If the reflection carries one ten onto the other](TT_UNITARY.md)**, then all six directions have incomparable lists after merging identical third lists. No three two-element lists from the third context into one ten can form a triangle. This is conditional on the endpoint $d=1$.
+
 * **[At a degree-two event between the tens](MIXED_LOW_REVERSE.md)** the two neighbors have reverse degrees summing to at most twelve. Equality occurs at most once across both tens, for any third size. The same calculation gives costs for individual reverse degrees that apply to other context sizes.
 
 * **[At most one of the twenty events has a single neighbor in the opposite ten](MIXED_LOW_OPPOSED.md)** for any third size. [That neighbor has reverse degree at most four](TT_LEAF_REVERSE.md) at 31 events. The proof uses a shifted sign column to rule out the last possibility from [the first test](TT_LEAF.md).
