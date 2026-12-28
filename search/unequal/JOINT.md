@@ -178,3 +178,5 @@ The [four-cycle inequalities](JOINT_CYCLES.md) use the five integer bounds to co
 Use `joint_split.apply(s)` after joint covariance. There are no additional unknowns. Run `python3 -B -S control_split.py` for direct comparison of all 5,394 entries on the three controls.
 
 [Orthogonal components of each deficit](TT_HIGH_RESIDUAL.md) yield pairwise Bessel tests on the products of deficits, in all dimensions and without fixed sizes. The rescaled Gram version simultaneously tests all cell signs. Run `python3 -B -S tt_high_control.py` for direct comparison on the three controls.
+
+[Screening at 31 events](JOINT_SCREEN.md) uses the improved probability floors and ceilings, joint degree budgets and an inclusion-exclusion count of possible lists for each cell. It is optional and leaves the published certificate inputs unchanged.

@@ -29,7 +29,9 @@ def extend(s, lo, hi, *, minimal=True, require_leaf=False, high=None):
     return s
 
 
-def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None, covariance=None):
+def problem(
+    shape, lo, hi, *, require_leaf=False, high=None, refine=None, covariance=None, screen=False
+):
     if shape not in CASES or not 1 <= lo <= hi <= max(shape):
         raise ValueError("Check shape and degree interval")
     if require_leaf and lo > 1:
@@ -38,8 +40,16 @@ def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None, covari
         not any(o[:2] == high[:2] for o in permutations(shape)) or high[2] > hi
     ):
         raise ValueError("Check ordered sizes and degree threshold")
+    if screen:
+        import joint_screen
+
+        if shape != joint_screen.SHAPE or not covariance:
+            raise ValueError("Screening requires (10,10,11) and covariance")
+        rows = joint_screen.screened(lo, hi)
+    else:
+        rows = records(shape, lo, hi)
     s = extend(
-        build(shape, records(shape, lo, hi), twice=True, star=True),
+        build(shape, rows, twice=True, star=True),
         lo,
         hi,
         require_leaf=require_leaf,
@@ -50,5 +60,7 @@ def problem(shape, lo, hi, *, require_leaf=False, high=None, refine=None, covari
     if covariance:
         joint_population.apply(s, covariance)
         joint_covariance.apply(s, covariance)
+        if screen:
+            joint_screen.apply(s, lo, hi)
         s.dedup()
     return s
