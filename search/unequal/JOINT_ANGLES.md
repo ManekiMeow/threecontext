@@ -79,3 +79,32 @@ H33 the point-line pair has eight squared cosines $1/4$, by the
 [nine-event identity](../audit30/input/inputs.md). The two split
 controls add only zero cosines on this pair. Neither the two-tens
 hypothesis nor its numerical cutoffs are imposed on these controls.
+
+## Additional global bounds in the same moment coordinates
+
+Use [joint_limits.apply(s)](joint_limits.py) after the spectral
+conditions at $(10,10,c)$, $c\ne10$. No new variables are needed.
+The following inequalities average over both orders of the tens.
+
+* For two distinct rows with degrees $k,l$ toward the other ten
+  and intersection $h$, the sign inner product is $10-2k-2l+4h$.
+  Thus 90 times the mean of its square is precisely the
+  [sign Gram defect](TT_SIGN_DESIGN.md). The default imposes the
+  full lower bound 192. With `sign_gap=False` use only that a sum of
+  squares is nonnegative, so no sign classification is required.
+* Write $D=d^2=m_1-4+4\operatorname{tr}(ACBC)$ on the state
+  complement. The [reflected planes](Q_REFLECTED.md) give
+  $Q\ge18+2D$, $22-Q\ge 2d_0$ and
+  $(1+d_0)(22-Q)\ge2D+2d_0$. Use $d_0=117/1000$ generally or
+  $206/1000$ only with a known low event between the tens.
+  The optional principal tests use
+  [the strict upper bound](TT_PRINCIPAL_SHARP.md) on the cosine,
+  since $(4999/5000)^2<9997/10000$.
+* For every mark in a ten let $t_i=10p_i$. Use the
+  [lower bound](TT_HIGH_STRICT.md) $9000t_i\ge2431$ alone and
+  multiplied by $t_j$ and by the slack in the partner's
+  [upper cap](JOINT.md#frame-moments). Use the same product at
+  the root with its own cap. Apply the floor summed over each
+  displayed cell in a ten. For two distinct marks of an eleven,
+  use $9000(t_i+t_j)\ge2431$. All products are taken inside
+  the profile indicator before averaging.
