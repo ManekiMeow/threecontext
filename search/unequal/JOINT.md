@@ -372,3 +372,5 @@ Run `python3 -B -S joint_low_c.py` for the [integer certificate](joint_low_c.jso
 [Balances for the simplex matrices](JOINT_SIMPLEX_TWO.md) determine all four cross products for a two-neighbor root in a maximal extension and add projection matrices without introducing new variables.
 
 [Energy and projected-root columns](JOINT_SIMPLEX_ENERGY.md) add products of the projected root against every multiplicity group and keep the covariance of edge amplitudes with squared overlaps.
+
+[Signed matching matrices](JOINT_HARMONIC.md) test higher powers of common-neighbor counts against the event vectors, projected vectors and masses in the joint model. These conditions add no variables.
