@@ -173,3 +173,50 @@ As $s^\top u=s^\top a=0$, the row weights
 $\sqrt{p_i\delta_i}$ therefore balance **separately on the degrees
 at most three and at least four**. The reversed statement follows
 by exchange.
+
+## Reconstructing the third event projections
+
+Still assume failure for the real-part disks and uniqueness of
+the column-side partition. Then the **entire Gram matrix is real**
+in the state phase. More precisely, for each unit third event $g$
+write $z=\psi^*g>0$, $x=A^*g$, $y=B^*g$. The list
+$J_g=\operatorname{supp}y$ of its actual contacts in $B$ alone
+determines both $x/z$ and $y/z$ from the two-ten data above.
+
+Indeed, with the same frame defect $S$, the identity
+$(SB)^*SB=vv^\top$ gives $B^*Sg=vr$ for some scalar $r$.
+On the other hand
+$$
+B^*Sg=y+2T^\top x-3tz.
+$$
+On $J_g$ the middle term vanishes by triangle freedom, so
+$y_j=3t_jz+v_jr$ there. Since $t^\top y=z$,
+$$
+\frac rz=\frac{1-3\sum_{j\in J_g}q_j}
+                 {\sum_{j\in J_g}t_jv_j}.
+$$
+The numerator is nonzero by the strict mass comparison, so the
+denominator cannot vanish either. This determines $y/z$ over the
+reals.
+
+For $R=2C-I$ we have $RAw=BF^\top w$ whenever $w\perp u$,
+since $F^\top=B^*RA$ preserves norms there. As $Rg=g$, this
+implies $x=Fy+u\beta$ for some scalar $\beta$. Take an index $i$
+with $(Ty)_i\ne0$, which exists since $s^\top Ty=z$.
+Triangle freedom forces $x_i=0$. Thus
+$$
+\frac{\beta}{z}=-\frac{(Fy)_i}{u_i z}
+$$
+is defined and real, giving the second reconstruction. In
+particular, the ratios $(Fy)_i/u_i$ must agree on the entire
+support of $Ty$. The reconstructed projections and the real
+overlaps $T$ give a real Gram matrix, hence a real realization
+of the same rank.
+
+Repeated lists in $B$ can be merged while preserving $T,K$.
+Within each class replace the events by the single unit vector
+$\sum_g z_g g/\sqrt{\sum_g z_g^2}$. Its state amplitude is the
+square root in the denominator, so the state stays in the third
+span. The normalized projections are unchanged by this replacement,
+preserving all contacts and the class contribution $\sum_g x_g y_g^*$
+to $K$.
