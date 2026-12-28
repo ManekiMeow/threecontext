@@ -60,3 +60,17 @@ $$
 The [independent factor-column arithmetic](audit_joint_cert.py) returned the same integers. As a cross-check, `--intervals` also succeeds, starting unbounded with no blanket coordinate cap. There were no forced zero coordinates after four sweeps.
 
 The numerical proposal used `joint_five_solve.py 34 --localize --cycles --triples`. The eight last multipliers for the three-list tests were all zero, so they and those rows were removed before the final replays. The solver reported `AlmostSolved` for the shifted model. The first attempt with diagonal corrections alone and no new scalar rows failed to separate.
+
+## Degree five confined to the eleven
+
+**Proved.** Suppose a positive $(10,10,11)$ realization over either field in any dimension has a maximal triangle-free extension whose directed degrees are all in $[3,5]$. Then **some event of a ten has five neighbors in another context**.
+
+Indeed, otherwise either all degrees are three or four, excluded above, or at least one five occurs in the eleven and all such events belong to the eleven. The latter is exactly case $X$. Run `python3 -B -S joint_five_check.py X --localize`. The [certificate](joint_five_X.json.gz) covers every positive value of the count $X$ together, with 22,398 variables and 4,314 Gram blocks. Ordinary residual arithmetic gives
+$$
+0\le b+\sum_j r_j x_j
+\le -1092483883578955090776703+101245020589994567332360
+=-991238862988960523444343<0.
+$$
+The independent factor-column expansion returned the same integers. There is no assumed bound on the number of contacts beyond the model constraints and no fixed count. The basic two-ten square rows apply because the degrees between the tens are at most four. The $X$ certificate does not invoke the 3–4 result. Only the displayed implication combining the two cases needs both.
+
+For generation use `joint_five_solve.py X --threads 2 --localize --cycles --triples`. The numerical shift was about $0.0001465$ with status `AlmostSolved`. All ten extra multipliers for cycles and triples were zero and omitted with their rows in the final file. The check is independent of the optimizer and the shift.
