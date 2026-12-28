@@ -182,3 +182,5 @@ Use `joint_split.apply(s)` after joint covariance. There are no additional unkno
 [Screening at 31 events](JOINT_SCREEN.md) uses the improved probability floors and ceilings, joint degree budgets and an inclusion-exclusion count of possible lists for each cell. It is optional and leaves the published certificate inputs unchanged.
 
 [Reverse degrees in rectangles](JOINT_RECTANGLES.md) gives three ways to count the same triples and quadruples, weighting by the deficit at a chosen position. These give both new Grams without extra variables and a linear split by reverse degree.
+
+[Two-step orthogonal remainders](JOINT_RESIDUAL.md) project off both neighbor lists of every intermediate event. They separate the energy bound according to whether the intermediate event meets the root.
