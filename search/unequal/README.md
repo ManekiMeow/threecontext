@@ -8,7 +8,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **At most one inclusion by a single neighbor in a ten.** [The seven tests](ONE_STEP.md) work for arbitrary opposite sizes. In a maximal extension with all degrees three or four, a nested pair uses over $343/500$ of the unit probability deficit.
 
-* **No $K_{3,3}$ between tens of mutual degrees at most four in $(10,10,11)$.** Without a degree restriction the [heavier triple](THREE_BY_THREE.md) in such a block has just 13 possible lists up to relabeling, with each degree at least four and some degree at least five.
+* **No $K_{3,3}$ between tens of mutual degrees at most four in $(10,10,11)$.** Without a degree restriction the [heavier triple](THREE_BY_THREE.md) in such a block has just 13 possible lists up to relabeling, with each degree at least four and some degree at least five. In a maximal extension [it sees at least five events in the eleven](FOUR_INSIDE.md).
 
 * **At most one $K_{2,5}$ per orientation between two tens.** [The uniqueness result](UNIQUE_COMMON.md) works for any fixed target with five events outside the common list. Between tens [such a pair has mass below $109/711$](PAIR_FIVE.md), leaving eight incomparable rows and at most one far pair among them. [Eleven deficit bounds](COMMON_MASS.md) control the cost of common lists for sets of two through six rows.
 
@@ -54,7 +54,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common common_mass unique_common pair_five one_step three_by_four three_by_four_masks three_by_four_eleven three_by_three four_inside far_groups rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
