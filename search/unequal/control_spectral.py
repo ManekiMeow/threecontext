@@ -161,6 +161,26 @@ def spectral_values(named, orders, bank, unit=None):
     return values
 
 
+def check_frame(data, bank, values):
+    """Power traces from an integer matrix similar to the unit event Gram."""
+    G, L = data.G, data.L
+    N = sum(data.sizes)
+    # K is L times the event Gram in an unnormalized basis.
+    K = [[x * (L // G[i][i]) for x in G[i][:-1]] for i in range(N)]
+    B = [
+        [(j, 2 * x - (3 * L if i == j else 0)) for j, x in enumerate(row) if x]
+        for i, row in enumerate(K)
+    ]
+    expected = Q(0)
+    W = K
+    for j, w in enumerate(joint_spectral.FRAME_POLYNOMIAL):
+        tr = Q(sum(W[i][i] for i in range(N)), L ** (j + 1))
+        expected += w * (tr - 3 ** (j + 1))
+        W = [[sum(x * W[k][i] for k, x in row) for i in range(N)] for row in B]
+    expression = joint_spectral.frame_trace(bank, joint_spectral.FRAME_POLYNOMIAL)
+    assert sum(c * values[k] for k, c in expression.items()) == 2 * values[0] * expected
+
+
 def check(sizes, gram):
     named, orders, records = observe(sizes, gram)
     data = named.data
@@ -170,8 +190,10 @@ def check(sizes, gram):
     values = {i: x * data.G[-1][-1] ** 2 for i, x in values.items()}
     joint_density.apply(s)
     joint_spectral.apply(s)
+    joint_spectral.rank_cut(s)
     assignment_joint_density(s, data, values)
     values.update(spectral_values(named, orders, s, values[0]))
+    check_frame(data, s, values)
     verify(s, values)
 
 

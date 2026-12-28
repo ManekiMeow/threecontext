@@ -184,3 +184,93 @@ these controls. `python3 -B -S control_incidence.py` checks the
 integration including pair charges. The controls exercise unequal
 sampling and normalization. Their larger shapes use the generic frame
 bounds and do not test the sharp spectral inputs for the target shapes.
+
+## A sharp seventh-degree trace inequality for two tens
+
+For sizes $(10,10,10+r)$ with $r=1,2$ restrict to the state complement
+and set $s=2F-3I$ there. Then
+$$
+\boxed{\quad\operatorname{tr}_{\psi^\perp} F\,P(s)\le191-27r,\quad
+P(z)=53z-170z^3-43z^4+151z^5+50z^6.\quad}
+$$
+This strengthens the shape inputs to the relaxation. It is not an
+exclusion. The projection examples at the end of [SPECTRUM.md](SPECTRUM.md)
+for these ranks attain equality. Their only nonzero contributions are two
+lines with $F=2$, and $r-1$ lines with $F=1$. Here $P(1)=41$ and
+$P(-1)=-27$.
+
+**Proof.** Pad the reduced space by zero projections to dimension $27+r$.
+The sum of the reduced ranks bounds the dimension of their span.
+Use $d=18+r$ and the eigenvalue order, notation and comparisons in
+[the two-tens spectral argument](SPECTRUM.md#two-ten-event-contexts).
+Thus the eigenvalues of $s$ comprise
+
+* eighteen entries in $[-2,11/10]$,
+* the entry $-x$ with $1\le x\le3$, and also $-y$ with $1\le y<2$ when $r=2$,
+* nine discarded entries in $[-3,-x]$.
+
+Write $e=\sum_{\rm discarded}(3+s)$ and let $v_1,v_2$ be the two
+largest positive parts among the first eighteen. The comparison we need
+is $v_1+v_2\ge x-1-e$. We also have
+$\operatorname{tr}F=27+r$ and $\operatorname{tr}Fs^2=3+r$ on the complement.
+
+Put $L(z)=(3+z)(122+57z^2-P(z))$ and
+$H(z)=(3+z)(159+1500z^2-P(z))$. The following polynomial bounds have a
+[short exact verification](check_frame_cut.py).
+
+| Interval | Lower bounds |
+|---|---|
+| $[-2,11/10]$ | $L\ge364,\ H\ge477,\ H-11914\max(z,0)\ge-5442$ |
+| $[-27/10,-1]$ | $L\ge412$ |
+| $[-3,-1]$ | $L\ge-1/5$ |
+| $[-2,-1]$ | $H\ge3372$ |
+| $[-3,-27/10]$ | $H\ge11914(3+z)$ |
+
+On any interval $[l,h]$ the check for $p\ge0$ verifies nonnegative
+coefficients of $(1+t)^n p((l+ht)/(1+t))$ for $n=\deg p$, bisecting
+first where needed. This covers $t\ge0$ and the endpoint by continuity.
+
+For $x\le27/10$, sum the first three bounds on $L$ to obtain
+$$
+\operatorname{tr}L(s)\ge18\cdot364+r\cdot412-9/5 .
+$$
+Subtraction from $2(122(27+r)+57(3+r))$ gives an upper bound strictly
+below $2(191-27r)$ on twice the desired trace.
+
+For $x\ge27/10$, apply the positive-part bound on $H$ to the two
+selected entries and the constant bound to the other sixteen.
+Apply the last bound to $-x$ and all nine discarded entries. Thus
+$$
+\begin{aligned}
+\operatorname{tr}H(s)
+&\ge16\cdot477-2\cdot5442+3372(r-1)+11914(v_1+v_2+3-x+e)\\
+&\ge16\cdot477-2\cdot5442+3372(r-1)+2\cdot11914 .
+\end{aligned}
+$$
+Subtract this from $2(159(27+r)+1500(3+r))$ to get the claimed bound.
+
+`frame_cut(s)` uses the projection words already present after
+`joint_spectral.apply(s)`. The form `frame_trace` sums the word expansion
+of $P(2F-3I)$ over roots, so it computes **twice** the full trace with
+a leading $F$, and then subtracts the state contribution $6P(3)$.
+`python3 -B -S check_frame_cut.py` verifies the scalar proof and the
+word expansion. The H33 controls also check the trace expression directly
+from the powers of a matrix similar to the normalized event Gram.
+
+## A rank bound on the squared defect
+
+Let $m=\min(b,c)$ and suppose $a>m$. Then
+$$
+\operatorname{tr}((ATA)^2)\ge (a-m)+\frac{(m-9)^2}{m-1}.
+$$
+For $a=11,m=10$ this gives $10/9$. To see this, on the state complement
+let $D=B+C$. Each of $B,C$ acts injectively on the spectral subspace of
+$D$ for $(0,1)$. Indeed $Bu=0$ would imply
+$(u,D^2u)=\|Cu\|^2=(u,Du)$, impossible there for a nonzero $u$.
+Hence $(2D-I)^2$ has at most $m-1$ eigenvalues below one. Its compression
+to $\operatorname{ran}(A)\cap\psi^\perp$ agrees with that of $T$, since
+$Su=(2D-I)u$ on this subspace. By min-max at least $a-m$ eigenvalues of
+the compression are at least one. Their total with the remaining $m-1$
+eigenvalues is $a-9$. The sum of squares is minimized by taking the
+first $a-m$ at one and the others equal, as $(m-9)/(m-1)<1$.
+`rank_cut(s)` implements this with the existing `B` root sums.

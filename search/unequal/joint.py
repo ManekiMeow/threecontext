@@ -20,6 +20,8 @@ def extend(s, lo, hi, *, minimal=True, require_leaf=False, high=None):
     joint_density.apply(s)
     joint_middle.apply(s)
     joint_spectral.apply(s)
+    joint_spectral.rank_cut(s)
+    joint_spectral.frame_cut(s)
     joint_swapped.apply(s)
     joint_incidence.apply(s)
     joint_spectral.pair_charge(s)

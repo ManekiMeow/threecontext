@@ -522,3 +522,62 @@ def pair_charge(s):
             other = tuple((b - 9) * x - z for x, z in zip(full, edge))
             charge_group(s, s.incidence_G[o, d], *edge, True)
             charge_group(s, s.incidence_N[o, d], *other, False)
+
+
+FRAME_POLYNOMIAL = (0, 53, 0, -170, -43, 151, 50)
+
+
+@cache
+def expand(coefficients):
+    """Expand p(2F-3I) from the right, reducing projection products."""
+    layer = {"": 1}
+    out = defaultdict(int)
+    for c in coefficients:
+        nxt = defaultdict(int)
+        for u, weight in layer.items():
+            out[simplify(u)] += c * weight
+            nxt[u] -= 3 * weight
+            for b in "abc":
+                v = u if u[:1] == b else b + u
+                nxt[v] += 2 * weight
+        layer = nxt
+    return tuple(sorted((u, v) for u, v in out.items() if v))
+
+
+def frame_trace(s, coefficients):
+    """Twice the trace of F p(2F-3I) restricted to the state complement."""
+    terms = expand(tuple(coefficients))
+    result = (-6 * sum(w for _, w in terms)) * s.one
+    for o, v in s.views.items():
+        factor = len(s.aut) * o[0]
+        for d in degrees(v):
+            for u, w in terms:
+                result.add(word(s, o, d, u), factor * w)
+    return result
+
+
+def frame_cut(s):
+    """Add the sharp polynomial cut for two tens and an eleven or twelve."""
+    shape = tuple(sorted(s.context_sizes))
+    if shape not in ((10, 10, 11), (10, 10, 12)):
+        return
+    r = shape[2] - 10
+    size = len(s.ids)
+    moment = frame_trace(s, FRAME_POLYNOMIAL)
+    assert len(s.ids) == size, "Call frame_cut only after rootwords"
+    s.pos.append(2 * (191 - 27 * r) * s.one - moment)
+
+
+def rank_cut(s):
+    """A rank lower bound on the squared Frobenius norm of ATA."""
+    for o, v in s.views.items():
+        a, b, c = o
+        m = min(b, c)
+        if b > c or a <= m:
+            continue
+        row = Form()
+        for d in degrees(v):
+            for name, weight in (("r", 100), ("t", -180), ("second", 81), ("B", 100)):
+                row.add(root(s, o, d, name), a * weight)
+        bound = (a - m) * (m - 1) + (m - 9) ** 2
+        s.pos.append((m - 1) * row - 100 * bound * s.one)
