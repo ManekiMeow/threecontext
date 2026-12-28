@@ -5,10 +5,12 @@ from itertools import combinations_with_replacement, product
 from edge_28 import System
 
 
-def problem(order, level=1, extra=True):
+def problem(order, level=1, extra=True, *, split=False):
     """order contains two degree-count dictionaries. Level 1 splits
     each root degree by the sum of neighboring degree deviations.
     """
+    if split and (not level or list(order) != [{4: 3, 5: 7}] * 2):
+        raise ValueError("the internal-degree split requires three fours and seven fives")
     system = System()
     eq, pos = system.eq, system.pos
 
@@ -44,11 +46,17 @@ def problem(order, level=1, extra=True):
                         continue
                     eq["count", n, f][n] = -m + int(f == d)
                     for s in range(max(0, d + f - 10), min(d, f) - int(d == f) + 1):
-                        M = system.var()
-                        G.append((s, f, M))
-                        eq["count", n, f][M] = 1
-                        eq["deg", M][M] = -f
-                        eq["share", M][M] = -s
+                        for r in range(max(0, s - d + h), min(s, h) + 1) if split else (0,):
+                            M = system.var()
+                            G.append((s, f, r, M))
+                            eq["count", n, f][M] = 1
+                            eq["deg", M][M] = -f
+                            eq["share", M][M] = -s
+                            if split:
+                                eq["low", M][M] = -r
+                            # the other row can have f-s further contacts only outside the root's list.
+                            for k, rem in [(4, 3 - h), (5, 7 - d + h)] if split else []:
+                                pos["free", M, k][M] = rem
                 flux = [{} for _ in G]
                 for e, columns in q.items():
                     pos["neigh", side, e][0] = e * columns
@@ -88,8 +96,16 @@ def problem(order, level=1, extra=True):
                             if t2.count(f0) > inc * int(f0 == d):
                                 for V in [u, z, b]:
                                     eq["others", V, f0][V] = -1
-                        for i, (s, f, M) in enumerate(G):
+                        for i, (s, f, r, M) in enumerate(G):
                             if s < inc or f - s < 1 - inc or t2.count(f) <= inc * int(f == d):
+                                continue
+                            if split and (r if e == 4 else s - r) == 0 and inc:
+                                continue
+                            if (
+                                split
+                                and not inc
+                                and ((e == 4 and h == 3) or (e == 5 and d - h == 7))
+                            ):
                                 continue
                             j, k, energy = [system.var() for _ in range(3)]
                             for V, T in zip((u, z, b), (j, k, energy)):
@@ -98,10 +114,19 @@ def problem(order, level=1, extra=True):
                             factor = t2.count(f) - inc * int(f == d)
                             eq["deg", M][j] = factor
                             eq["share", M][j] = inc * factor
-                            eq["p3", K][k] = (1 - 2 * side) * (s - inc) * factor
+                            if split:
+                                eq["low", M][j] = inc * factor * (e == 4)
+                                pos["free", M, e][j] = -(1 - inc) * factor
+                                for bdeg, nshare in [(4, r), (5, s - r)]:
+                                    key = (bdeg, f) if not side else (f, bdeg)
+                                    eq["p3", K, key][k] = (
+                                        (1 - 2 * side) * (nshare - inc * (e == bdeg)) * factor
+                                    )
+                            else:
+                                eq["p3", K][k] = (1 - 2 * side) * (s - inc) * factor
                             flux[i][k] = factor
                             system.energy(j, 1, {k: 1}, energy)
-                for i, (s, f, M) in enumerate(G):
+                for i, (s, f, r, M) in enumerate(G):
                     E = system.var()
                     pos["sum", side, f][E] = -1
                     system.energy(M, 1, flux[i], E)

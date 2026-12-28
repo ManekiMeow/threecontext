@@ -148,3 +148,45 @@ In particular $n\le9$, $M_i,u_c\le90$, $b_c\le9$ and $E_i\le90$
 by (1). The sampled moments have $j_{ci}\le u_c$, $l_{ci}\le b_c$
 because the sampling probabilities are at most one. All off-diagonal
 bounds follow from the corresponding two-by-two matrices.
+
+## The balanced 47-edge case
+
+**Theorem.** Suppose each positive ten has three degree-four events
+and seven degree-five events toward the other ten. Of the nine possible
+edges between the two triples of degree-four events, **at least one
+and at most six** occur. As above, this holds for arbitrary third
+size, dimension and probabilities, including triangle-free extensions.
+
+Use level one. The label $h$ now counts the degree-four neighbors.
+Split each group by the number $r$ of degree-four common neighbors,
+so $\max(0,s-d+h)\le r\le\min(s,h)$. In addition to the shared
+incidence equation, the sum of $\eta m_f j_{ci}$ restricted to
+$e=4$ is $rM_i$. For incident columns of degree four require $r>0$
+for a sampled neighbor, and for incident columns of degree five
+require $s-r>0$. For nonincident columns the sum of $m_f j_{ci}$
+in either degree is bounded by the supply outside the root's
+list times $M_i$. These supplies are $3-h$ and $7-d+h$ respectively.
+A zero supply forbids the corresponding nonincidence.
+
+Match the simple path fluxes by *both* internal degrees. For the
+path $x,b,v,y$ with $v$ the sampled neighbor, $\deg v=f$.
+The number of possible $b$ of degree four is $r-\eta[e=4]$,
+and the number of degree five is $s-r-\eta[e=5]$. Multiply the
+respective count by $m_f k_{ci}$ and sum. Reverse the internal
+degree order on reversal of the path.
+
+Let $T_{dh}$ count roots of each label, summing to $P_d$ at fixed
+degree. The reverse column classes with this endpoint label satisfy
+$\sum u_c=9T_{dh}$, since each endpoint is counted against the
+entire other side. The incident terms restricted to degree-four
+and degree-five reverse roots sum to at most $hT_{dh}$ and
+$(d-h)T_{dh}$ respectively, by the weight cap one. Apply the
+degree caps and sector tangents separately on each label, using
+the same incident sums. These additional counts are at most ten.
+
+The number in question is $K=\sum_h h T_{4h}$ on either side.
+Test $K=0$ with $\sum_h h T_{5h}=12$ since all twelve incidences
+of the other triple go to degree fives. Separately test $K\ge7$.
+Run `python3 -B -S balanced_47.py` for the [two integer
+certificates](balanced_47.json.gz) and [checker](balanced_47.py).
+The other six counts are unresolved by this argument.
