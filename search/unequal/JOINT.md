@@ -180,3 +180,5 @@ Use `joint_split.apply(s)` after joint covariance. There are no additional unkno
 [Orthogonal components of each deficit](TT_HIGH_RESIDUAL.md) yield pairwise Bessel tests on the products of deficits, in all dimensions and without fixed sizes. The rescaled Gram version simultaneously tests all cell signs. Run `python3 -B -S tt_high_control.py` for direct comparison on the three controls.
 
 [Screening at 31 events](JOINT_SCREEN.md) uses the improved probability floors and ceilings, joint degree budgets and an inclusion-exclusion count of possible lists for each cell. It is optional and leaves the published certificate inputs unchanged.
+
+[Reverse degrees in rectangles](JOINT_RECTANGLES.md) gives three ways to count the same triples and quadruples, weighting by the deficit at a chosen position. These give both new Grams without extra variables and a linear split by reverse degree.
