@@ -134,12 +134,12 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    all graphs is a finite linear program over such local pieces that agree on common edges and pairs. First values for simpler rules, with a
    heuristic search for the worst piece, hence not yet upper bounds: -0.008 for 96 to 102 edges, about 0 to +0.006 for all numbers from 84.
 
-13. The same averaged model with elementary graph facts only (directory elementary/)
+13. The same averaged model with elementary graph facts only (directory elementary/): no solution, in any dimension
    Item 11 rests on about sixty local graph theorems of the branch. This version replaces them by facts with short proofs: no two events with the
    same neighbours, perfect matchings, three-paths, leaves (at most one per context, p <= 1/25), maximality of the completed graph, the sector
    bound 1/p >= 1/x + 1/y + 1/z, and strict expansion (every s events of a context have more than s neighbours in any other context,
    2 <= s <= 8; notes 32, 33 and 35 of the branch, re-derived line by line, integer matrices re-verified). They leave 3,234 pair types (elem.py,
-   filt.py), of which counting leaves 3,031 (supp.py); all 2,041 types of the branch are among them. graphtest.py: random graphs that satisfy
+   filt.py), of which counting leaves 3,031 (supp.py, exact: countcert.py); all 2,041 types of the branch are among them. graphtest.py: random graphs that satisfy
    the premises have no other type.
    Only modules read line by line without finding an error are used. Spectral bounds used: Q <= 81/4 (Corollary 3.48h of the branch) and
    F <= 41/20 off the state (its note 106); not used: D <= 11/8 and p >= 1/132. elementary/conditions.txt lists all facts and conditions with
@@ -152,11 +152,16 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
    So the model is solved in two cases:
    (a) No leaf: 1,646 pair types. NO SOLUTION in any dimension, exact integer certificate cert_noleaf.json.gz
        (verify.py noleaf: -0.922311 + 0.705205 < 0; 9,678 equations, 48,859 inequalities, 7,307 Gram blocks; about two minutes).
-   (b) At least one leaf: 3,234 pair types and the condition P(a random event is a leaf) >= 1/30. Being solved.
-       On the edge from a leaf x to its single neighbour y the model has two tangents of c_x <= c_y (1 - 9 c_y)/(1 - 5 c_y) (Proposition 3.83b).
+   (b) At least one leaf: 3,234 pair types and the condition P(a random event is a leaf) >= 1/30. NO SOLUTION in any dimension, exact integer
+       certificate cert_leaf.json.gz (verify.py leaf: -0.858822 + 0.255501 < 0; 16,630 equations, 91,571 inequalities, 13,068 Gram blocks;
+       about three minutes). Zeros and a counting argument with six rows first exclude 203 of the types; the 22 types that need the counting
+       would force two leaves in one context. On the edge from a leaf x to its single neighbour y the model has two tangents of
+       c_x <= c_y (1 - 9 c_y)/(1 - 5 c_y) (Proposition 3.83b).
    verify.py derives the lists of pair types from the facts, builds the model and checks the certificate with integers only.
-   (a) alone says: a (10,10,10) paradox has an event with a single neighbour in another context, provided that every condition of the model is
-   valid. The conditions were read line by line once, and there is a numerical control of the whole model (directory elementary/control):
+   Together: there is no paradox with three contexts of ten events, in any dimension, real or complex, PROVIDED that every fact and condition in
+   elementary/conditions.txt is valid. It would follow that a three-context paradox needs at least 31 events and that its smallest dimension
+   is 20 (30 events and dimension 19 both force ten events per context). NOT YET A THEOREM: only one reader has checked the conditions.
+   The conditions were read line by line once, and there is a numerical control of the whole model (directory elementary/control):
    evalmodel.py computes every averaged variable from its definition for given vectors, without using the code of the model. Then
    - formal.py: on formal (10,10,10) configurations (genuine graphs, random Hermitian Gram matrices with the right zeros and row sums, not
      positive) all 27,630 equations hold; the trace row 10 N - 3 Y of curvature.py and the row for Q agree with their definitions to ten
@@ -165,7 +170,8 @@ one in total; otherwise irregular. There are 135 such pairs. A graph is perfectl
      eleven true paradoxes with contexts of at most n = 12, 13, 14, 16, 30 events (H33, six blow-ups of it, blow-ups of the certified
      (10,11,29) and (11,11,16) paradoxes) every inequality and every Gram block holds: 48 and 42 code lines, about 50,000 nonzero rows.
    Not covered by this control: the facts used as input, that is the degree caps, the leaf bound and its tangents, the path facts, strict
-   expansion and Q <= 81/4. They rest on written proofs. A review by a second reader is still missing, so RESULTS.md does not use this.
+   expansion, Q <= 81/4 and F <= 41/20. They rest on written proofs. No test paradox has a leaf, so the inequalities for leaves are only
+   covered by the hand derivation. A review by a second reader is still missing, so RESULTS.md does not use this.
    The exact controls of the branch for these modules (audit_*.py: H33, a refinement of it, and a formal Hermitian (10,10,10) configuration on
    which all identities must hold) were rerun and pass.
 

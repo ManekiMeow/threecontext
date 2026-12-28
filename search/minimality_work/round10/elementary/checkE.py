@@ -1,6 +1,7 @@
 """Exact integer check of a certificate for the elementary model (elem.py) on a list of pair types. Only integers, and only the rows of the model:
 0. the frequencies of the pair types lie between 0 and 1, and the types outside the list have frequency 0;
 1. vanish(): zeros propagate (a sum of nonnegative terms that is <= 0 vanishes, and so does a Gram entry next to a zero diagonal);
+   exclude(): a weighted sum of rows that contain only frequencies shows that further pair types have frequency 0 (optional part 'counting');
 2. interval(): bounds for all other variables follow from the rows (interval arithmetic, |x_ij|^2 <= x_ii x_jj for Gram entries), rounded outwards;
 3. the weighted sum of the rows is constant + leftover, and the intervals bound the leftover.
 Conditions named in UNCHECKED are never used."""
@@ -94,8 +95,18 @@ def interval(cons,zero,freq,rounds=14):
             else: ch+=tighten(f,0,1)+(tighten(f,0,-1) if k==0 else 0)
         if ch<200: break
     return lo,hi
+def exclude(s,cons,zero,cert):
+    """frequencies that vanish by counting: the weighted sum of the rows is >= 0 and has only negative multiples of nonnegative variables"""
+    res=Counter(); nn=set(frequencies(s).values())|{j for k,f,_ in cons if k==1 and len(f)==1 for j,c in f.items() if c>0}
+    for n,rows in (('equalities',s.eq),('nonnegative',s.pos)):
+        for i,y in cert[n].items():
+            assert type(y) is int and (n=='equalities' or y>=0) and line(rows.tags[int(i)]) not in UNCHECKED
+            for j,c in rows[int(i)].items(): res[j]+=c*y
+    out={j for j,v in res.items() if v and j not in zero}; assert 0 not in out and all(res[j]<0 and j in nn for j in out); return out
 def check(s,cert,keep):
-    cons=conditions(s); zero=vanish(s,cons,keep); lo,hi=interval(cons,zero,set(frequencies(s).values())-zero); res=Counter(); assert s.one=={0:1}
+    cons=conditions(s); zero=vanish(s,cons,keep)
+    if 'counting' in cert: zero=vanish(s,cons,set(keep)-exclude(s,cons,zero,cert['counting']))
+    lo,hi=interval(cons,zero,set(frequencies(s).values())-zero); res=Counter(); assert s.one=={0:1}
     for n,rows in (('equalities',s.eq),('nonnegative',s.pos)):
         for i,y in cert[n].items():
             assert type(y) is int and (n=='equalities' or y>=0) and line(rows.tags[int(i)]) not in UNCHECKED
