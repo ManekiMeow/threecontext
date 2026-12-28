@@ -10,6 +10,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **[The entire degree-three-or-four case is impossible](JOINT.md#exclusion-of-the-entire-three-or-four-case)** at 31 events. Every maximal triangle-free extension must have a degree at most two or at least five in one of the six directions. The last two of [seventeen integer certificates](joint_cert.py) force at least 14 and at most 13 degree-four directions out of the two tens. The proof allows arbitrary probabilities and dimension. [Allowing degree two while retaining the upper bound four](JOINT.md#allowing-degree-two) permits at most four double fours in the eleven.
 
+* **[Ten vertex-disjoint paths through the third context](TT_TRANSFER.md)** exist for two tens and any third size. Both the two-step overlap and the direct overlap minus the two-step overlap are invertible off the state. Every nine-by-nine minor of the full difference has absolute value above 0.00008. In particular, both tens intersect the third span only on the state, and the dimension is at least the third size plus nine.
+
 * **The two tens have all nine principal cosines off the state strictly between [1/50000](TT_PRINCIPAL_FLOOR.md) and [4999/5000](TT_PRINCIPAL_SHARP.md)** for any third size. Hence the overlap is invertible and the two spans intersect only on the state, with explicit margins. Both proofs use the probability deficits on one side and the sums of deficits over neighbors on the other.
 
 * **Two tens with any third size.** The [ordered overlap sum](Q_UPPER.md) now satisfies $18+1/36<Q<22-1/75$. With a degree at most two between the tens, $18+17/200<Q<22-1/25$. The proof also gives a linear upper bound on the fourth moment of the two tens coupled to the third projection.
