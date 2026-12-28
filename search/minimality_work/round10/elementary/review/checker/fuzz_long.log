@@ -1,0 +1,1 @@
+ORIGINAL           errors none {'models': 6000, 'impossible': 1373, 'no bound': 934, 'checked': 15693, 'zeros': 28121, 'intervals': 40463, 'excluded': 311, 'tight': 10297}

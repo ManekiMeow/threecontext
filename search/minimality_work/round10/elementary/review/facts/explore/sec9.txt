@@ -1,0 +1,27 @@
+## 9. Entries (i) and (j): pairs without a path, pairs far apart
+
+**(i) Statement (3.92b).** Let x, z be two events of a context X in any realization (any sizes of the contexts), and let Y, Z be the two others in one of the two orders. If there is no path x - y' - z' - z with y' in Y, z' in Z, then p_x + p_z <= 1228250/6911641 < 8/45.
+This applies in particular if N_Y(x) is contained in N_Y(z), or N_Z(z) in N_Z(x).
+
+*Proof by two squares* (found by the author of inputs.md; I checked it by hand and by a formal computation). Let x and z also denote f_x and f_z, p = p_x, q = p_z, and take real parts of all inner products. Let P = P_Y, T = P_Z,
+r = 2P-1, t = 2T-1 (reflections: self-adjoint isometries that fix psi) and
+
+    u = (x, r x, t x),     v = (z, t z, r z)          (note the exchange of r and t in v).
+
+* |u_k|^2 = <psi|u_k> = p and |v_k|^2 = <psi|v_k> = q for k = 1, 2, 3.
+* u_1+u_2+u_3 = 2(P+T)x - x has the squared norm p (remark in section 1). So 3p + 2(<u_1|u_2>+<u_1|u_3>+<u_2|u_3>) = p, and the sum of the three inner products is -p; for v it is -q.
+* <u_1|v_1> = <x|z> = 0, <u_2|v_3> = <r x|r z> = 0, <u_3|v_2> = <t x|t z> = 0. With g = <x|(P+T)z>: <u_1|v_2>+<u_2|v_1> = 2<x|Tz>+2<Px|z> = 2g and <u_1|v_3>+<u_3|v_1> = 2g.
+  Finally <u_2|v_2> = <(2P-1)x|(2T-1)z> = 4D - 2g with D = Re<Px|Tz>. Only <u_3|v_3> is unknown.
+
+Let b = (847, 1017, 765), a = (539, 369, 765), R = sum_k b_k (u_k+v_k), R' = sum_k a_k (u_k-v_k). Here b_k b_l + a_k a_l = 1060290 for each of the three pairs k < l, and |b|^2+|a|^2 = 3348830. In the cross terms the weights b_k b_l - a_k a_l
+occur: 662508 for (1,2), 235620 for (1,3), 898128 for (2,2), 0 for (3,3). Therefore
+
+    |R|^2 + |R'|^2 = (3348830 - 2*1060290)(p+q) + 2[662508*2g + 235620*2g + 898128(4D-2g)] = 1228250 (p+q) + 7185024 D.                       (9.1)
+
+D = Re<x|P_Y P_Z z> is a sum over the paths x - y' - z' - z, so D = 0. And |R|^2 >= <psi|R>^2 = (847+1017+765)^2 (p+q)^2 = 2629^2 (p+q)^2. Hence 2629^2 (p+q) <= 1228250, and 45*1228250 = 55271250 < 55293128 = 8*2629^2.
+If N_Y(x) is contained in N_Y(z), a path x - y' - z' - z would give the triangle z, y', z'; the other case is the same. QED
+
+*Second proof* (mine, by positive definite matrices, independent of the first). Let U be the four vectors psi, x+z, Px+Tz, Tx+Pz and W the three vectors x-z, Px-Tz, Tx-Pz. The 4x4 matrix A (rows 272 549 -1193 -892 / 549 1109 -2409 -1801 / -1193 -2409 5234 3913 / -892 -1801 3913 2926)
+has the leading minors 272, 247, 51, 18, the 3x3 matrix B (rows 433 -518 -1125 / -518 620 1346 / -1125 1346 2926) has 433, 136, 408, and tr(A Gram U) + tr(B Gram W) = 272 - 1530(p+q) + 9228 D. For D = 0 the left side is positive, so p+q < 272/1530 = 8/45.
+
+Checks: matrices.py proves both identities coefficient by coefficient; path_check.py verifies the authors' certificate (17 rational multipliers) as well. The exact optimum of this local problem is 0.177660600 (numerical), so 8/45 = 0.17777... is nearly sharp.

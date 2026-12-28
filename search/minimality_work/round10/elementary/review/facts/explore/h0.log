@@ -1,0 +1,6 @@
+case 0 ['cap', 'one', 'A7'] [1.5] start -0.06236543796457905
+  2.9s 16+5  slack=-0.0624  removed T1+-T2
+  5.0s 16+4  slack=-0.0624  removed P1+-P2
+  6.9s 16+3  slack=-0.0598  removed f1+-f2
+no further removal, best 0.39236660567866544
+left: psi f0 P0 T0 f3 P3 T3 f6 P6 T6 f1+f2 P1+P2 T1+T2 f4+f5 P4+P5 T4+T5 | f4+-f5 P4+-P5 T4+-T5

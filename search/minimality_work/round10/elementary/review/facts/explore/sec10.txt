@@ -1,0 +1,116 @@
+
+## 10. Entry (k): strict expansion
+
+**Statement.** Let B and C be contexts of ten events each, all of positive probability, in a realization whose third context A has any size. Let M be a set of s events of one of B, C with 2 <= s <= 8. Then M has at least s+1 neighbours in the other one of B, C.
+
+All neighbourhoods in this section are those of S; N_G(M) contains N_S(M), so the statement for S implies the one for G.
+
+**Reduction.** Suppose that M in C has s events and at most s neighbours in B. Then at least 10-s events of B are not neighbours of M, and all their neighbours lie in the 10-s events of C outside M. So a failure for s in one direction is a failure for 10-s in the other direction.
+B and C play the same role. Hence it is enough to exclude s = 2, 3, 4, 5: there is no D in C and U in B with |D| = |U| = s and N_B(D) contained in U.
+
+### 10.1 Rules
+
+[v,w] = 9 Re<v|w>, |v|^2 = [v,v], t_i = [f_i,f_i] = 9 p_i. So [psi,psi] = 9, 0 < t_i <= 1 by section 1, and the t_i of a context have the sum 9 (the code uses 10 p_i instead). P = P_A. For i in B put T f_i = P_C f_i, for i in C put T f_i = P_B f_i, linear within each of the two contexts.
+
+* (R1) [psi,f_i] = [psi,Pf_i] = [psi,Tf_i] = t_i.
+* (R2) [f_i,f_j] = 0 for different i, j of one context and for non-adjacent i in B, j in C.
+* (R3) [f_i,Pf_j] = [Pf_i,Pf_j] for all i, j. This is 0 if i in B and j in C are adjacent, by (0.2). Also [Pf_i,Tf_i] = 0 by (0.2).
+* (R4) [f_i,Tf_j] = [Tf_i,Tf_j] for i, j in one context; [f_i,Tf_j] = [f_i,f_j] for i, j in different contexts, because f_i lies in the range of the projection.
+* (R5) If all neighbours of i in the opposite context lie in a set U, then [f_i, sum_U f_j] = [f_i,psi] = t_i.
+* (R6) V_i = 2(P+T)f_i - f_i satisfies |V_i|^2 = t_i (section 1, remark), [V_i,psi] = 3t_i, and for i, j in different contexts [V_i,f_j] = [f_i,f_j] + 2[Pf_i,Pf_j]. The second term is 0 if i and j are adjacent, the first one is 0 if they are not.
+
+### 10.2 The basic inequality
+
+Let D in C and U in B be sets, all neighbours of D in B contained in U, |U| = m. X = sum of f_j over D, Y = sum of f_i over U, d = |X|^2, u = |Y|^2, c = [PX,PY]. By (R5) [X,Y] = d, so |X-Y|^2 = u-d >= 0. For real a let kappa(m,a) be the smallest of the numbers (m-(1+a)k)^2/(mk), k = 1,...,m. Then
+
+    (10.1)   kappa(m,a) d <= 9a^2 + (2a-1)d + (m-6a)u - 4c,
+    (10.2)   4c >= (d+u)^2/9 - (u-d),
+    (10.3)   0 <= 9a^2 + (2a-2-kappa(m,a))d + (m+1-6a)u - (d+u)^2/9.
+
+*Proof.* Put Z_i = V_i - (X+a psi)/m for i in U. By (R4) sum_U [V_i,X] = 2[PY,X] + 2[TY,X] - [Y,X] = 2c + d. So m sum_U |Z_i|^2 = m u - 2(2c + d + 3a u) + (d + 2a d + 9a^2), which is the right side of (10.1).
+For the left side let j in D have k_j neighbours; they lie in U. By (R6) and (R5) the sum of [Z_i,f_j] over the neighbours i of j is t_j - k_j(1+a)t_j/m. The f_j are orthogonal, so |Z_i|^2 >= sum over the neighbours j of i in D of [Z_i,f_j]^2/t_j. Summing over i and using
+(sum of k_j numbers)^2 <= k_j (sum of the squares), m sum_U |Z_i|^2 >= sum_D m (t_j - k_j(1+a)t_j/m)^2/(k_j t_j) = sum_D t_j (m-(1+a)k_j)^2/(m k_j) >= kappa d.
+(10.2): 4c = |P(X+Y)|^2 - |P(X-Y)|^2; the first term is at least [P(X+Y),psi]^2/9 = (d+u)^2/9, the second one at most |X-Y|^2 = u-d. (10.3) follows from both. QED
+
+*Complements.* The events of B outside U have neighbours only in C outside D. So the inequalities also hold with (m; d, u, c) replaced by (10-m; 9-u, 9-d, 9-d-u+c), if |C|-|D| = 10-m: the two sums are psi-Y and psi-X, and [P(psi-X),P(psi-Y)] = 9-d-u+c.
+
+### 10.3 Five events, four events
+
+s = 5: take a = 1, m = 5. kappa = min of 9/5, 1/10, 1/15, 9/20, 1 is 1/15, and (10.3) reads (d+u)^2/9 <= 9 - d/15 < 9. So d+u < 9. The complement gives (9-u)+(9-d) < 9, i.e. d+u > 9. Contradiction.
+
+s = 4: for every b we have -(d+u)^2/9 <= (b^2 - 2b(d+u))/9.
+(10.3) with m = 4, a = 3/4, b = 27/4 and kappa = min of 81/64, 1/32, 25/192, 9/16 = 1/32 gives 0 <= 81/8 - (65/32)d - u.
+The complement with m = 6, a = 4/3, b = 45/4 and kappa = min of 121/54, 4/27, 1/18, 25/54, 289/270, 16/9 = 1/18 gives 0 <= 481/16 - (17/9)(9-u) - (7/2)(9-d).
+Twice the first plus the second is 0 <= 29/16 - (9/16)d - (1/9)u. But d, u >= 9-6 = 3, because the six other events have t <= 1. So the right side is at most 29/16 - 27/16 - 1/3 = -5/24. Contradiction.
+
+### 10.4 Three events
+
+Let |D| = |U| = 3. (10.1) for the complement with a = 5/3, m = 7 has kappa = min over k <= 7 of (21-8k)^2/(63k) = 1/21 (k = 3) and reads 0 <= 25 + (7/3 - 1/21)(9-u) - 3(9-d) - 4(9-d-u+c), i.e.
+
+    (10.4)   0 <= -122/7 + 7d + (12/7)u - 4c.
+
+**Case 1: some event r of C outside D has a neighbour in U.** The six other events of C outside D have t <= 1, so
+
+    (10.5)   d + t_r - 3 >= 0.
+
+For i in U let e_i = -1 if i is adjacent to r and e_i = +1 otherwise; K >= 1 is the number of neighbours of r in U. Put Q = (2P-1)Y and
+
+    S1 = sum over i in U of |V_i - (6/31)psi - (3/10)X - (e_i/16) f_r|^2,        S2 = |psi - 2X - (10/33) f_r - (11/6) Q|^2.
+
+The inner products are: sum_U [V_i,psi] = 3u; sum_U [V_i,X] = 2c+d; [psi,X] = d; [psi,f_r] = t_r; [X,f_r] = 0; |Q|^2 = u; [Q,psi] = u; [Q,X] = 2c-d; and h := [Q,f_r] = sum_U (2[Pf_i,Pf_r] - [f_i,f_r]) = sum_U e_i [V_i,f_r], by (R6), term by term.
+Expanding, with sum_U e_i = 3-2K:
+
+    (80/9) S1 = 8640/961 + (76/465) d - (400/279) u + (5/48 + (20/93)(3-2K)) t_r - (32/3) c - (10/9) h,
+    S2        = 9 - (22/3) d - (11/36) u - (560/1089) t_r + (44/3) c + (10/9) h.
+
+Now add (10.4), 4/21 times (10.5), (80/9) S1 and S2. All four are >= 0, h and c cancel, and the sum is
+
+    -9/961 + (67/3255) d - (65/2604) u - c_K t_r,        c_1 = 0.0045..., c_2 = 0.43..., c_3 = 0.86...                                      (10.6)
+
+Since d <= u and 67/3255 = 0.0205... < 65/2604 = 0.0249..., this is negative. Contradiction.
+(Constants: -122/7 - 12/21 + 8640/961 + 9 = -9/961. d: 7 + 4/21 + 76/465 - 22/3 = 67/3255. u: 12/7 - 400/279 - 11/36 = -65/2604. c: -4 - 32/3 + 44/3 = 0. t_r for K = 1: 4/21 + 5/48 + 20/93 - 560/1089 = -17153/3781008.)
+
+**Case 2: no event of C outside D has a neighbour in U.** Then (R5) holds in both directions, d = [X,Y] = u, so X = Y and TX = X. The sum of V_i over D is 2PX + 2TX - X = 2PX + X, its square is 8|PX|^2 + d, and it is at most 3 sum_D |V_i|^2 = 3d. So c = |PX|^2 <= d/4.
+Also c >= [PX,psi]^2/9 = d^2/9, hence d <= 9/4. (10.4) gives 0 <= -122/7 + (61/7)d - (4/9)d^2. The right side increases for d <= 9/4 and is -1/14 at d = 9/4. Contradiction. QED
+
+### 10.5 Two events
+
+Let D = {x,y}, U = {b,e} contain all neighbours of x and y in B; the letters also denote the vectors f. Since |C| = 10 and |B| = 10, x and y have different neighbourhoods in B (section 5, last paragraph), and by (h4) not both have a single neighbour.
+So, up to names, x has the single neighbour e and y has exactly the neighbours b, e. Then [x,e] = t_x, [y,b]+[y,e] = t_y, and c = [Px,Pb], because (x,e), (y,b), (y,e) are edges.
+
+*An inequality from the eight other events of C.* W = sum of V_i over C minus D = 2psi + 2psi - psi - (2PX + 2TX - X) = 3psi - 2(P+T)X + X. [W,psi] = 27-3d and [W,Y] = 3u - 2c - 2d + d = 3u - d - 2c. With H = (11psi - 2Y)/4,
+
+    0 <= 8 sum |V_i - H/8|^2 = 8(9-d) - 2[W,H] + |H|^2 = (120d + 8u - 32c - 135)/16.                                                        (10.7)
+
+*The certificate.* Take the nine vectors psi, x, y, b, e, Pb, Pe, Tb, Te and the symmetric integer matrix M (lower triangle)
+
+    psi    465
+    x      243   3398
+    y     -574   2694   3722
+    b     1148   -207  -1750   3668
+    e     1186    304  -2444   1961   4818
+    Pb   -2150    496   3143  -7249  -3086  14498
+    Pe   -2528   -510   5040  -4669  -9522   7755  19044
+    Tb    -956  -2111  -1397  -3656    541   7752      0   7312
+    Te   -1191  -4106   -703   -532  -5298      0  10025     -9  10596
+
+Its leading principal minors are 465, 1521021, 415350958, 13317849774, 48703981982, 231805836711, 706150766212, 997674676656, 1647406022208, so M is positive definite. For the Gram matrix of the nine vectors
+
+    sum of M_vw [v,w] = 4185 - 3720 d - 248 u + 992 c = 31 (135 - 120d - 8u + 32c).                                                              (10.8)
+
+The left side is positive because psi is not 0. This contradicts (10.7). QED
+
+*Coefficients of (10.8) by hand.* By 10.1 the inner products are linear in t_x, t_y, t_b, t_e, q = [y,b], c, |Pb|^2, |Pe|^2, |Tb|^2, |Te|^2, [Pb,Pe], [Tb,Te], [Pb,Te], [Pe,Tb], with [y,e] = t_y - q, [x,Te] = [x,e] = t_x, [y,Tb] = q, [y,Te] = t_y - q, [x,Pb] = c, and
+[x,y] = [b,e] = [x,b] = [x,Tb] = [x,Pe] = [y,Pb] = [y,Pe] = [Pb,Tb] = [Pe,Te] = 0.
+constant 9*465 = 4185; t_x: 3398 + 2(243+304-4106) = -3720; t_y: 3722 + 2(-574-2444-703) = -3720; t_b: 3668 + 2(1148-2150-956) = -248; t_e: 4818 + 2(1186-2528-1191) = -248; c: 2*496 = 992; q: 2(-1750+2444-1397+703) = 0;
+|Pb|^2: 14498-2*7249 = 0; |Pe|^2: 19044-2*9522 = 0; |Tb|^2: 7312-2*3656 = 0; |Te|^2: 10596-2*5298 = 0; [Pb,Pe]: 2(-4669-3086+7755) = 0; [Tb,Te]: 2(-532+541-9) = 0; [Pb,Te] and [Pe,Tb]: the entries are 0.
+
+*Remark.* This is the only place in section 10 where a matrix is needed, and the most delicate one: the largest possible value of 120d+8u-32c for this pattern is 134.672 (numerical), only 0.33 below the bound 135 (in the units of (10.7) the room is 0.02; with the sharper inequality 8[P(psi-X),T(psi-X)] <= 7|psi-X|^2 instead of (10.7) it is 0.04).
+
+### 10.6 What was checked
+
+matrices.py: minors (Bareiss, integers) and (10.8). three.py: (10.4), the expansion (10.6) in exact arithmetic for all 2401 patterns of edges between D, r and U, the numbers of case 2, and the identities behind S1, S2 for random weights on 320 choices in genuine realizations (H33 and its refinements; relative error 6e-16).
+hall_mid.py: the numbers of 10.3 exactly, (10.1) to (10.3) on 2520 cases of genuine realizations without a violation.
+The hypothesis of ten events is essential: in H33, with contexts of 9, 12, 12 events, three parallel lines have exactly three neighbours in the other context of twelve (case 2 with d = 9/4, where only (10.4) fails).
+
+*The authors' proof for three events* (note 35) first uses two further degree patterns, then the six-cycle and two 22x22 integer matrices. I verified these too (note35.py: minors positive, identities exact; hall3.py: all numbers of the note). They are not needed any more. The proof in 10.4 also does not use the result for s = 2.

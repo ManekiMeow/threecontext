@@ -1,0 +1,14 @@
+planted 164 of 167 no graph for 3 [((0, 0), (), ((0, 0, 0), (5, 5, 0), (5, 5, 0))), ((0, 1), (), ((0, 9, 0), (4, 0, 0), (0, 0, 1))), ((0, 1), (), ((0, 9, 0), (5, 0, 0), (0, 0, 1)))] 40s
+coupled:96                         comparisons    426 nonzero    426 largest relative deviation 2.3e-13 deviating 0
+coupled:108                        comparisons    127 nonzero    127 largest relative deviation 3.5e-18 deviating 0
+coupled:112                        comparisons    106 nonzero    106 largest relative deviation 1.7e-17 deviating 0
+coupled:114                        comparisons     22 nonzero     22 largest relative deviation 1.7e-18 deviating 0
+curvature:46                       comparisons     40 nonzero     40 largest relative deviation 1.3e-14 deviating 0
+curvature:47                       comparisons     40 nonzero     40 largest relative deviation 6.1e-16 deviating 0
+curvature:49                       comparisons     80 nonzero     80 largest relative deviation 5.6e-17 deviating 0
+curvature:62                       comparisons     40 nonzero     40 largest relative deviation 1.4e-15 deviating 0
+coupled:110                        comparisons     15 nonzero     15 largest relative deviation 2.2e-19 deviating 0
+d19:43                             comparisons     84 nonzero     84 largest relative deviation 5.6e-17 deviating 0
+d19:51                             comparisons     22 nonzero     22 largest relative deviation 2.2e-16 deviating 0
+d19:52                             comparisons     22 nonzero     22 largest relative deviation 8.7e-19 deviating 0
+d19:48                             comparisons      2 nonzero      2 largest relative deviation 7.0e-15 deviating 0

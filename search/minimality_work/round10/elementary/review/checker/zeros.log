@@ -1,0 +1,15 @@
+coupled.py:apply:132 20 rows, of these without any term 20
+edge_commutator.py:build:82 44 rows, of these without any term 0
+edge_commutator.py:build:85 1 rows, of these without any term 0
+edge_commutator.py:build:140 1 rows, of these without any term 0
+rootwords.py:root:161 8 rows, of these without any term 0
+noleaf all permitted rows    zeros before counting 100512 after 100512 types left 1580 6s
+noleaf without the five lines zeros before counting 100512 after 100512 types left 1580 13s
+   equal to the official zero set True | types left = Lemma 1 with all rules True
+   the types excluded by rules come from 12 rows {'marginals.py:capacity:82': 66}
+   zeros that need the five lines (variable, line, coefficient/|constant|): []
+leaf all permitted rows    zeros before counting 57427 after 57932 types left 3031 23s
+leaf without the five lines zeros before counting 57413 after 57918 types left 3031 33s
+   equal to the official zero set True | types left = Lemma 1 with all rules True
+   the types excluded by rules come from 13 rows {'projections.py:through_cell:267': 138, 'marginals.py:capacity:82': 7, 'counting part': 22, 'projections.py:grouped:171': 36}
+   zeros that need the five lines (variable, line, coefficient/|constant|): [(('four', 'word', (1, 3), 'bacb'), 'rootwords.py:root:161', -35454.4), (('four', 'word', (1, 4), 'bacb'), 'rootwords.py:root:161', -35356.3), (('four', 'word', (1, 5), 'bacb'), 'rootwords.py:root:161', -35164.7), (('four', 'word', (1, 6), 'bacb'), 'rootwords.py:root:161', -35534.1), (('four', 'word', (1, 7), 'bacb'), 'rootwords.py:root:161', -35849.5), (('four', 'word', (1, 8), 'bacb'), 'rootwords.py:root:161', -36004.4), (('four', 'word', (1, 9), 'bacb'), 'rootwords.py:root:161', -36271.8), (('four', 'comm_uz', (1, 3)), 'rootwords.py:link:224', 36118.9), (('four', 'comm_uz', (1, 4)), 'rootwords.py:link:224', 36125.1), (('four', 'comm_uz', (1, 5)), 'rootwords.py:link:224', 36117.0), (('four', 'comm_uz', (1, 6)), 'rootwords.py:link:224', 36328.0), (('four', 'comm_uz', (1, 7)), 'rootwords.py:link:224', 36309.5), (('four', 'comm_uz', (1, 8)), 'rootwords.py:link:224', 36222.5), (('four', 'comm_uz', (1, 9)), 'rootwords.py:link:224', 36061.3)]

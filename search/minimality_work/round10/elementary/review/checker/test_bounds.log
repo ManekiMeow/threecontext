@@ -1,0 +1,73 @@
+{'seed': 1} done 13s
+{'seed': 2} done 17s
+{'seed': 3} done 23s
+{'seed': 4} done 30s
+{'seed': 5} done 35s
+{'seed': 20, 'leaf': True} done 60s
+{'seed': 21, 'leaf': True} done 62s
+{'seed': 22, 'leaf': True} done 92s
+{'seed': 23, 'leaf': True} done 97s
+{'seed': 24, 'leaf': True} done 100s
+{'seed': 25, 'leaf': True} done 109s
+{'seed': 26, 'leaf': True} done 110s
+{'seed': 27, 'leaf': True} done 118s
+{'seed': 28, 'leaf': True} done 122s
+{'seed': 40, 'leaf': False} no graph found for this seed
+{'seed': 41, 'leaf': False} no graph found for this seed
+{'seed': 42, 'leaf': False} no graph found for this seed
+{'seed': 43, 'leaf': False} no graph found for this seed
+{'seed': 44, 'leaf': False} no graph found for this seed
+{'seed': 45, 'leaf': False} no graph found for this seed
+{'seed': 0, 'file': 'graphs2.txt'} done 173s
+{'seed': 25, 'file': 'graphs2.txt'} done 173s
+{'seed': 50, 'file': 'graphs2.txt'} done 174s
+{'seed': 75, 'file': 'graphs2.txt'} done 174s
+{'seed': 100, 'file': 'graphs2.txt'} done 175s
+{'seed': 125, 'file': 'graphs2.txt'} done 176s
+{'seed': 0, 'file': 'graphs.txt'} done 176s
+{'seed': 100, 'file': 'graphs.txt'} done 177s
+{'seed': 200, 'file': 'graphs.txt'} done 177s
+{'seed': 300, 'file': 'graphs.txt'} done 178s
+configurations {(None, None): 5, 'with leaf': 14, (True, None): 9, (None, 'graphs2.txt'): 6, (None, 'graphs.txt'): 4} nonzero values of variables whose class does not occur: 0
+  d19:half_product     variables seen    334  largest value/bound 0.871
+  d19:half_second      variables seen     22  largest value/bound 0.882
+  d19:square           variables seen    334  largest value/bound 1.386
+  energy               variables seen    653  largest value/bound 1.220
+  four:C               variables seen     40  largest value/bound 4.036
+  four:X               variables seen     22  largest value/bound 0.411
+  four:comm_uw         variables seen     40  largest value/bound 0.400
+  four:comm_uz         variables seen     34  largest value/bound 0.577
+  four:diag            variables seen     40  largest value/bound 5.464
+  four:diag_mix        variables seen     22  largest value/bound 2.683
+  four:edge2           variables seen    653  largest value/bound 0.925
+  four:edge4           variables seen    334  largest value/bound 1.922
+  four:edge_comm       variables seen   3948  largest value/bound 7.313
+  four:fifth           variables seen      1  largest value/bound 0.076
+  four:incA            variables seen    624  largest value/bound 5.461
+  four:inter           variables seen    324  largest value/bound 1.476
+  four:intra           variables seen    415  largest value/bound 2.024
+  four:marked_energy   variables seen    334  largest value/bound 1.072
+  four:mass2           variables seen     40  largest value/bound 0.814
+  four:mass_mix        variables seen     22  largest value/bound 0.257
+  four:mix             variables seen    394  largest value/bound 0.331
+  four:nonedge_comm    variables seen    240  largest value/bound 5.559
+  four:norm            variables seen   1834  largest value/bound 1.433
+  four:path_mix        variables seen   1036  largest value/bound 0.158
+  four:path_norm       variables seen    725  largest value/bound 0.450
+  four:pathcov         variables seen    435  largest value/bound 0.881
+  four:product         variables seen   1523  largest value/bound 0.903
+  four:qm              variables seen     80  largest value/bound 1.897
+  four:sum             variables seen      3  largest value/bound 1.236
+  four:swap            variables seen   1137  largest value/bound 0.365
+  four:word            variables seen    802  largest value/bound 20.330
+  moment               variables seen    132  largest value/bound 1.000
+  pair:cell            variables seen   4407  largest value/bound 1.070
+  pair:cross           variables seen   1858  largest value/bound 0.939
+  pair:diag            variables seen   8744  largest value/bound 0.962
+  pair:entry           variables seen   5948  largest value/bound 1.199
+  pair:norm            variables seen   8359  largest value/bound 2.877
+  pair:p               variables seen   3714  largest value/bound 0.962
+  pair:r               variables seen   1857  largest value/bound 1.000
+  pair:root            variables seen  10602  largest value/bound 1.124
+  pair:x               variables seen    334  largest value/bound 0.960
+  twice                variables seen    164  largest value/bound 3.620

@@ -1,0 +1,6 @@
+classes [(1, 5), (2, 3), (2, 5), (3, 2), (3, 3), (3, 5), (5, 1), (5, 2), (5, 3)] rows 3344 9560 1549 1s
+coefficients 433753 not int: none | lines seen 151 of 151 | missing [] | new [] 1s 78 MB
+classes [(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4), (4, 2), (4, 3), (4, 4)] rows 3895 10656 1794 1s
+coefficients 528101 not int: none | lines seen 148 of 151 | missing [('E', 'rootwords.py:root:161'), ('I', 'elem.py:problem:110'), ('I', 'elem.py:profile:84')] | new [] 1s 88 MB
+classes [(1, 3), (1, 4), (2, 6), (2, 7), (3, 1), (3, 6), (3, 7), (4, 1), (4, 6), (6, 2), (6, 3), (6, 4), (7, 2), (7, 3)] rows 4876 17966 2747 2s
+coefficients 784431 not int: none | lines seen 150 of 151 | missing [('I', 'd19.py:apply:48')] | new [] 2s 113 MB

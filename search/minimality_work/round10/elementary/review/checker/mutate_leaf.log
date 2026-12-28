@@ -1,0 +1,54 @@
+leaf unchanged: c -151085600600200562164673516519139164815360 e 44948129380382212735207711804367214709915 ratio -0.7024989198055811 31s
+1   inequality with the largest weight: negative multiplier                        refused        AssertionError
+2   another inequality: multiplier -1                                              refused        AssertionError
+3   multiplier of an inequality as float                                           refused        AssertionError
+4   multiplier of an equation as float                                             refused        AssertionError
+5   multiplier True                                                                refused        AssertionError
+6   multiplier as string                                                           refused        AssertionError
+7   refused inequality coupled.py:D:159, row 135515, multiplier 1 (1 rows)         refused        AssertionError
+8      the same row addressed by a negative index                                  refused        AssertionError
+9   refused inequality coupled.py:apply:158, row 135514, multiplier 1 (1 rows)     refused        AssertionError
+10     the same row addressed by a negative index                                  refused        AssertionError
+11  refused inequality coupled.py:apply:163, row 135517, multiplier 1 (1 rows)     refused        AssertionError
+12     the same row addressed by a negative index                                  refused        AssertionError
+13  refused inequality fastcancel.py:apply:58, row 140303, multiplier 1 (42 rows)  refused        AssertionError
+14     the same row addressed by a negative index                                  refused        AssertionError
+15  refused block pencil.py:pencil:19, number 11758, unit matrix of size 3         refused        AssertionError
+16  refused block pencil.py:pencil:21, number 11759, unit matrix of size 2         refused        AssertionError
+17  row number = number of inequalities                                            refused        IndexError: list index out of range
+18  row number = number of equations                                               refused        IndexError: list index out of range
+19  row number "1.5"                                                               refused        ValueError: invalid literal for int() with base 10: '1.5'
+20  factor (size 304) without its last row                                         refused        AssertionError
+21  factor with an additional row                                                  refused        AssertionError
+22  factor as full square matrix                                                   refused        AssertionError
+23  factor with a float entry                                                      refused        AssertionError
+24  factor moved to a block of another size                                        refused        AssertionError
+25  equation 21292 (rank 0 by weight): changed sign                                no conclusion  (c+e)/|c0| = 1270
+26  equation 21336 (rank 10 by weight): changed sign                               no conclusion  (c+e)/|c0| = 1041
+27  equation 550 (rank 100 by weight): changed sign                                no conclusion  (c+e)/|c0| = 1178
+28  equation 13528 (rank 1000 by weight): changed sign                             no conclusion  (c+e)/|c0| = 9442
+29  equation 6189 (rank 8315 by weight): changed sign                              no conclusion  (c+e)/|c0| = 416.7
+30  inequality 146952 (rank 0 by weight): weight doubled                           no conclusion  (c+e)/|c0| = 3004
+31  inequality 8897 (rank 10 by weight): weight doubled                            no conclusion  (c+e)/|c0| = 78.7
+32  inequality 13441 (rank 100 by weight): weight doubled                          no conclusion  (c+e)/|c0| = 468.5
+33  inequality 100844 (rank 1000 by weight): weight doubled                        no conclusion  (c+e)/|c0| = 74.14
+34  heaviest inequality 146952 moved to the row 146990                             accepted       (c+e)/|c0| = -0.7025
+35  all inequalities removed                                                       no conclusion  (c+e)/|c0| = 5.825e+05
+36  all equations removed                                                          no conclusion  (c+e)/|c0| = 5.464e+06
+37  all factors removed                                                            no conclusion  (c+e)/|c0| = 5.021e+06
+38  empty certificate                                                              no conclusion  (c+e)/|c0| = 0
+39  factors of the blocks 8173 (coupled.py:apply:108) and 11621 (coupled.py:apply:145), both of size 3, exchanged no conclusion  (c+e)/|c0| = 7279
+40  one factor with all signs changed (same matrix L L^T)                          accepted       (c+e)/|c0| = -0.7025
+41  every entry of every factor changed by +-1                                     accepted       (c+e)/|c0| = -0.7025
+42  largest live entry [0][0] of a factor (block 18318) doubled                    no conclusion  (c+e)/|c0| = 3.132e+04
+43  sign of the entry [1][0] of the same factor changed                            no conclusion  (c+e)/|c0| = 3622
+44  everything multiplied by 3 (rows by 9)                                         accepted       (c+e)/|c0| = -6.322
+45  row number with a leading zero (the same row)                                  accepted       (c+e)/|c0| = -0.7025
+46  last inequality addressed as -1 (the same row)                                 accepted       (c+e)/|c0| = -0.7025
+47  unknown additional section                                                     accepted       (c+e)/|c0| = -0.7025
+48  counting: negative multiplier of an inequality                                 refused        AssertionError
+49  counting: refused row                                                          refused        AssertionError
+50  counting: sign of an equation changed                                          refused        AssertionError
+51  counting: one equation missing                                                 refused        AssertionError
+52  counting: one inequality missing                                               refused        AssertionError
+tests 52 unexpected [] 79s 1377 MB

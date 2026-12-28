@@ -1,0 +1,9 @@
+block eigenvalues of 8T-1: 4t^2+-4t-1; lambda_- + 2 = (2t-1)^2, sum + 2 = 8t^2
+trace inequality on 4000 random triples: smallest slack -0.0000
+largest number of events 2d-7 for d=18,19,20: [29, 31, 33]
+context sizes with at most 32 events: [(10, 10, 10), (10, 10, 11), (10, 10, 12), (10, 11, 11)]
+31 events in dimension 19, context sizes 9+x+y, 9+x+z, 9+y+z: [(9, 11, 11), (10, 10, 11)]
+k with 0 <= (k-3)/9 <= 1/9: [3, 4]
+events needed in the classes [1, 3, 3, 4] sum 11
+nine events: at least 12 events in each other context; dimension at least 17+3 = 20
+H33: 33 events, positive semidefinite, no triangle, exact rank (dimension) 20

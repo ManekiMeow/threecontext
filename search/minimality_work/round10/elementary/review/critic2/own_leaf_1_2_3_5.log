@@ -1,0 +1,18 @@
+E wedges 130                     nonzero (row,class)    0  largest  2.73e-17  relative deviation 2.7e-17
+G edge_commutator 68             nonzero (row,class)  198  largest     0.594  relative deviation 3.5e-16
+G edge_commutator 68 d=h         nonzero (row,class)    9  largest     0.244  relative deviation 4.8e-17
+G incidence_projection 130       nonzero (row,class)   36  largest       599  relative deviation 3.2e-14
+G incidence_projection 145       nonzero (row,class)   40  largest      64.5  relative deviation 1.8e-14
+G incidence_projection 54        nonzero (row,class)    1  largest       815  relative deviation 5.0e-16
+G marginals 83                   nonzero (row,class)  365  largest       1.8  relative deviation 7.5e-16
+G pathcov 63                     nonzero (row,class)  116  largest         1  relative deviation 2.2e-16
+G pathcov 71                     nonzero (row,class)    0  largest  6.61e-15  relative deviation 6.6e-15
+G rootwords 219                  nonzero (row,class)   20  largest     0.332  relative deviation 6.9e-17
+G swapped_twice 42               nonzero (row,class)   36  largest     0.629  relative deviation 1.4e-16
+I incidence_projection 131       nonzero (row,class)   35  largest      8.79  relative deviation 1.8e-14
+I marginals 82                   nonzero (row,class) 1460  largest      1.97  relative deviation 1.1e-14
+I rootwords 167                  nonzero (row,class)   35  largest      1.76  relative deviation 4.2e-15
+I swapped 90                     nonzero (row,class)   38  largest  1.26e+03  relative deviation 1.4e-13
+I swapped 91                     nonzero (row,class)   39  largest  2.06e+03  relative deviation 1.2e-12
+I wedges 132                     nonzero (row,class)   28  largest       313  relative deviation 7.8e-16
+configurations 4 last leaf 5 ordered degree classes 36 {'wedges 130': ((0, 0, 0), 1, {1})} 30s

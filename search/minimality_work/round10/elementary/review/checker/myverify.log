@@ -1,0 +1,19 @@
+noleaf : rows used {'equalities': 9678, 'nonnegative': 48859, 'factors': 7307}
+   lines used 137 all assigned to a referee True none refused True
+   constant -9223109343727058174710262033 4s
+   self-test of the weighted sum modulo 2305843009213693951 passed
+   self-test of the weighted sum modulo 2147483647 passed
+   pair types that can occur 1580 (names 4263 ); variables with a coefficient 133863 of these alive 51887 vanish by definition {'empty class': 81952, 'no triangle': 24}
+   leftover <= 493172992742349654872742370 = 0.053471 of |constant|: without event 0.046501, same context 0.006726, two contexts 0.000244
+   largest types [((0, 0), (), ((0, 0, 0), (2, 2, 1), (2, 2, 1))), ((0, 1), (), ((0, 3, 0), (3, 0, 0), (1, 1, 2)))]
+   0 <= weighted sum <= -8729936350984708519837519663 < 0 : contradiction, no realization 16s 228 MB
+leaf : rows used {'equalities': 16630, 'nonnegative': 91571, 'factors': 13068}
+   lines used 140 all assigned to a referee True none refused True
+   constant -8588222078753947367015002585 5s
+   self-test of the weighted sum modulo 2305843009213693951 passed
+   self-test of the weighted sum modulo 2147483647 passed
+   pair types that can occur 3031 (names 8175 ); variables with a coefficient 145657 of these alive 94764 vanish by definition {'empty class': 50848, 'no triangle': 45}
+   leftover <= 4385167862547116999344621563 = 0.510603 of |constant|: without event 0.486382, same context 0.003997, two contexts 0.020224
+   largest types [((0, 0), (), ((0, 0, 0), (0, 3, 1), (5, 0, 4))), ((0, 1), ((0, 1),), ((0, 8, 0), (0, 0, 0), (9, 1, 0)))]
+   0 <= weighted sum <= -4203054216206830367670381022 < 0 : contradiction, no realization 27s 268 MB
+all confirmed
