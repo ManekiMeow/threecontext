@@ -244,3 +244,5 @@ The [ninth certificate](joint_min11.json.gz) excludes at most eleven degree-four
 $$
 0\le -722756197610445687886717+68301838026145379571360<0.
 $$
+
+[The principal cosines of the two tens](JOINT_ANGLES.md) obey a joint dispersion bound at degrees three and four. The tenth certificate implies that each **squared** cosine off the state is strictly below $79/100$.

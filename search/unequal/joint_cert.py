@@ -53,6 +53,14 @@ def strengthen(s, split=False):
 
 
 def test(name):
+    if name == "disp":
+        import joint_angles
+
+        s = test("sum16")
+        s.pos.pop()
+        s.pos.append(5 * joint_angles.dispersion(s, A) - 23 * s.one)
+        return s
+
     if name == "min11":
         import joint_corr_any
         import joint_terminal
@@ -136,3 +144,4 @@ if __name__ == "__main__":
     check("sum20")
     check("sum16")
     check("min11")
+    check("disp")
