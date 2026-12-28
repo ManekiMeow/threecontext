@@ -87,6 +87,23 @@ def terminal_tests(s, flow):
 
 
 def test(name):
+    if name == "tt34":
+        import joint_inventory
+        import joint_edge_totals
+        import joint_inventory_cov
+
+        s = early("sum16", omit44=(11,))
+        s.pos.pop()
+        terminal_tests(s, flow=True)
+        joint_inventory.apply(s, qmin=13, marked=True)
+        joint_edge_totals.apply(s, mode="full")
+        joint_inventory_cov.apply(s)
+        spectral_cap(s)
+        s.dedup()
+        unit_rows(s, cross=True)
+        s.pos.append(count(s, A, lambda d: d[0] == 4) - 4 * s.one)
+        return s
+
     if name == "no_a44":
         import joint_inventory
         import joint_inventory_cov
@@ -229,3 +246,4 @@ if __name__ == "__main__":
     check("min12")
     check("sum15")
     check("no_a44")
+    check("tt34")

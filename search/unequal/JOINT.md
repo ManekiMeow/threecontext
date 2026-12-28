@@ -311,3 +311,13 @@ $$
 $$
 
 Now combine all the results. Only **nine populations** remain up to interchange. For each of the five edge totals in the preceding section, let $v,w$ count the degrees four sent by the eleven toward the respective tens, so $v+w=V-66$. Any unordered split determines all three populations by [the count formulas](JOINT_INVENTORY.md) with $g=j=h=0$. The numbers of splits are respectively $2,3,1,2,1$. None of these conditions excludes degrees below three or above four.
+
+## The tens have 32 or 33 edges
+
+At degrees three and four under the same assumptions, $U=34$ is impossible. The [fifteenth certificate](joint_tt34.json.gz) uses the eleventh result to delete double fours in the eleven as above. From the eighth model before its final test, use the common-list and terminal conditions and the full squared-amplitude equalities of the eleventh model. Use [the inventory with class masses](JOINT_INVENTORY.md) with $13\le q\le15$. Then add [all five edge-total bounds](JOINT_EDGE_TOTALS.md), [the conditional count matrices](JOINT_INVENTORY_COV.md), the same angle constraints as in the thirteenth model, and the same unit bounds as in the twelfth. This uses the first six and eighth through twelfth results.
+
+Append $U-30\ge4$. For 14,130 variables and 2,657 PSD blocks, the integer check gives
+$$
+0\le -641320294112693508437780+173321625542754871490 <0 .
+$$
+Thus the possible pairs $(U,V)$ are $(32,69),(32,70),(33,67),(33,68)$. Combining with the fourteenth result eliminates the last of the nine populations above, leaving eight. Each mixed pair has at least 33 edges, so at least one of the mixed pairs has 34 or more.
