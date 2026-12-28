@@ -152,3 +152,13 @@ Two further neighborhood conditions require no new coordinates.
 
 * [Scalar centering](JOINT_NEIGHBOR_CENTER.md) uses exact degree-weighted sums of the population moments, including when grouping by clipped degrees. Run `python3 -B -S control_neighbor_center.py`.
 * [Projection products](JOINT_NEIGHBOR_PROJECTION.md) put neighborhood sums together with projected degree classes. This uses all mixed products available from a marked pair for selected target contexts, with more columns if the quotient variables are present. Run `python3 -B -S control_neighbor_projection.py`.
+
+## At most three double fours in the two tens combined
+
+Under the same maximal-extension and degree-three-or-four hypotheses as in the four original integer tests, write $a$ for the **total** number of events in the two tens with degrees $(4,4)$. Then $a\le3$. The [fifth certificate](joint_a44.json.gz) applies all four previous results through `joint_range`, along with `joint_strength`, `joint_quotient` and the unweighted `joint_neighbors.apply` blocks. In the order $(10,10,11)$ twice the mean count gives $a$, so append $20r_{44}-4\ge0$ in this order.
+
+The command `python3 -B -S joint_cert.py` checks the four prerequisites before this test. On 10,446 variables and 1,807 PSD blocks the final contradiction is
+$$
+0\le -614306135485947341876519+5054815339007704455040<0.
+$$
+Use case name `a44` for the optional numerical generator. In particular at least one ten contains at most one double four. Together with the original certificate for the eleven, there are at most four double fours across all 31 events.

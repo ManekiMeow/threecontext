@@ -22,6 +22,18 @@ def count(s, o, predicate):
 
 def test(name):
     s = joint.problem(A, 3, 4, refine="full", covariance="full")
+    if name == "a44":
+        import joint_strength
+        import joint_range
+        import joint_quotient
+        import joint_neighbors
+
+        joint_strength.apply(s)
+        joint_range.apply(s)
+        joint_quotient.apply(s)
+        joint_neighbors.apply(s)
+        s.pos.append(2 * count(s, A, lambda d: d == (4, 4)) - 4 * s.one)
+        return s
     if name == "c44":
         s.pos.append(count(s, C, lambda d: d == (4, 4)) - 2 * s.one)
     elif name == "tt31":
@@ -52,3 +64,4 @@ if __name__ == "__main__":
     check("tt36")
     check("tt31")
     check("mixed72")
+    check("a44")
