@@ -260,3 +260,5 @@ $$
 0\le -269822034267878692518586 + 203061661027275235641260 <0 .
 $$
 Combining this with the ninth result leaves 142 possible populations up to interchange. Use $12\le q\le15$ and $h=0$ in the inventory notation.
+
+[Third count moments with one marked event](JOINT_INVENTORY_COV.md) combine the probability of the event with all class sizes in the same Gram matrix. Use the existing inventory weights, with eight blocks before removing absent classes.
