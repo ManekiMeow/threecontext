@@ -157,8 +157,11 @@ def leaf():
     return proj(classes, [1, None, None, 1, None, None, 3], edge)
 
 
-def coupled(h, first=None, second=None):
-    """Opposite leaves x, X. Optional reverse degrees at Y,v are first, second."""
+def coupled(h, first=None, second=None, *, arbitrary=False):
+    """Opposite leaves x, X. Optional reverse degrees at Y,v are first, second.
+
+    With arbitrary=True, h marks a nonempty intersection, with its size unused.
+    """
     r = None if first is None else first - 1 - int(h == 0)
     t = None if second is None else second - 1 - int(h == 0)
     K = [
@@ -171,9 +174,9 @@ def coupled(h, first=None, second=None):
         ("A", t),
         ("B", None if t is None else 8 - t),
         ("z", None),
-        ("l", 3 - h),
-        ("r", 3 - h),
-        ("k", h),
+        ("l", None if arbitrary else 3 - h),
+        ("r", None if arbitrary else 3 - h),
+        ("k", None if arbitrary and h else h),
     ]
     K = [(x, i) for x, i in K if i != 0]
     T = [x for x, i in K]
