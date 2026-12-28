@@ -229,3 +229,5 @@ $$
 [Counting degrees at the two ends of a path](JOINT_TERMINAL.md) and [removing their common endpoint before centering](JOINT_TERMINAL_PROJECTION.md) give two families of Gram matrices. Neither family needs new variables or a degree restriction. Run `python3 -B -S control_terminal.py` and `python3 -B -S control_terminal_projection.py` to compare with direct sums.
 
 [Counting ordered paths with a squared amplitude](JOINT_SCATTER.md) distinguishes singleton lists, where Cauchy is exact, from longer lists. It also recovers a mixed moment involving the shared neighbors in both contexts. Run `python3 -B -S control_scatter.py` for direct counts.
+
+[Coupling all twelve class counts](JOINT_INVENTORY.md) leaves 213 possible populations after the first eight certificates, up to exchange of the tens. Match their full count Gram and optionally the products with class masses. Run `python3 -B -S control_inventory.py` for direct tests on all 213.
