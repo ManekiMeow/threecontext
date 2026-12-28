@@ -101,13 +101,14 @@ def gram(k, b, c):
     return s
 
 
-def problems():
+def problems(records=None):
     # Even on actual support, all oriented same-ten profiles are covered.
     raw = {x for x in diagrams(SHAPE, 1, 12, False, True) if x[0] == 0}
     maximal = {x for x in diagrams(SHAPE, 1, 12, True, True) if x[0] == 0}
     if not raw <= maximal:
         raise ValueError("coverage")
-    records = check()
+    if records is None:
+        records = check()
     for degrees, b, c in sorted(triples(records)):
         h, h2 = b[5] + b[6], c[5] + c[6]
         if degrees == ((4, 4),) * 3 and h == h2 and (h, b[6], c[6]) in ALLOWED:

@@ -68,3 +68,24 @@ $$
 Exchange $A,B$ to get the second inequality with $v$ in place of $w$. Add them and use $v=n_{34}(A)+2n_{35}(A)+n_{44}(A)$ and the corresponding expression for $w$. This proves (1).
 
 Run `python3 -B -S fans.py`. The checker regenerates the pair and mask choices, reads the integer factors, and requires one strict contradiction per excluded case. No solver is used for verification. The result leaves open uniform supports with sufficiently many exceptional degrees and general nonuniform weights.
+
+## Stability for unequal weights
+
+**Inequality (1) holds throughout a relative radius of $1/2000$ around the contextwise uniform distribution.** More precisely put $\varepsilon=1/2000$ and assume $|s p_i-1|\le\varepsilon$ for each event in each size $s$ context. All probabilities in the contexts still sum to one. The proof uses [robust.py](robust.py) and [203 new certificates](robust.json.gz).
+
+First the degree lists do not enlarge. For a degree pair $(d,e)$ out of size $a$ into sizes $b,c$ write $x=d/b,y=e/c$. The three sector masses are bounded above by $x(1+\varepsilon),y(1+\varepsilon),1-(x+y)(1-\varepsilon)$ respectively. All upper bounds must be positive and the sum of their reciprocals times $1-\varepsilon$ cannot exceed $a$. The checker compares these rational tests with the original degree lists. The private cell condition in either ten remains valid since $2(1-\varepsilon)/10>8/45$.
+
+The case of no common neighbor needs care, since its uniform argument used equality. If $i,j$ in a ten have no common neighbor on either side, put $D=2F-3I-3\psi\psi^*$ as in [the pair calculation](MODEL.md), and $W=Dg_i+(g_j-\sqrt{p_j}\psi)/3$. Then
+$$
+\|W\|^2=1-9p_i+(1-p_j)/9-2\sqrt{p_i p_j}\le10\varepsilon/9.
+$$
+Let $S$ sum the weighted vectors of the $k$ neighbors of $i$ in the eleven, of total mass $t=\|S\|^2$. Triangle freedom gives $S^*Dg_i=\sqrt{p_i}(1-3t)$ and the missing intersection gives $S^*g_j=0$. Hence
+$$
+\left|1-\left(3+\tfrac13\sqrt{p_j/p_i}\right)t\right|
+\le\sqrt{100\varepsilon/(9(1-\varepsilon))}.
+$$
+But $|\sqrt{p_j/p_i}-1|\le3\varepsilon$, $|t-k/11|\le\varepsilon$, and $|1-10k/33|\ge1/11$ for integer $k$. The left hand side is at least $1/11-10\varepsilon/3-\varepsilon$, strictly above the right hand side.
+
+Finally, replace every fixed scaled cell mass $w$ for $k$ members of a size $s$ context by the bounds $|s w-10k|\le10k\varepsilon$. This includes the roots as singletons. Give each marked root its variable diagonal, use the same variable in its product with the state, and replace the right hand sides of the neighbor sum equations by those diagonals. The checker uses the original uniform exclusions only as a list of profiles to try. It checks fresh integer contradictions for 87 of the 88 same-ten exclusions, allowing the profile with two $(3,5)$ roots and common counts $(0,2)$ back in. This profile is not a double pair, and neither endpoint can occur in a double pair. The checker verifies that the triple catalogue is unchanged. The remaining 88 triple and 28 four-root exclusions all hold with the new intervals. The counting argument is unchanged.
+
+Run `python3 -B -S robust.py`. The radius is a sufficient one. No optimality claim is intended.
