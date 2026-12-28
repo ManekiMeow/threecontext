@@ -280,3 +280,5 @@ $$
 Together with the eleventh result this leaves 123 possible populations up to interchange, split as 26, 43 and 54 in increasing order of $q$.
 
 [Counting edges from either end with a marked root](JOINT_EDGE_TOTALS.md) retains the root probability, its square, both neighbor masses and projected energies. The identities work for arbitrary sizes. The inventory gives extra weighted probability matrices in the three-or-four case.
+
+[Both neighbor masses at the marked root](JOINT_MARKED_POPULATION.md) extend the preceding inventory covariance matrices from order eight to order ten. The new products use the counts with the root's two list masses.
