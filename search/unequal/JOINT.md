@@ -162,3 +162,5 @@ $$
 0\le -614306135485947341876519+5054815339007704455040<0.
 $$
 Use case name `a44` for the optional numerical generator. In particular at least one ten contains at most one double four. Together with the original certificate for the eleven, there are at most four double fours across all 31 events.
+
+The [four-cycle inequalities](JOINT_CYCLES.md) use the five integer bounds to count pairs with three shared neighbors on each side.
