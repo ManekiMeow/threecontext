@@ -374,3 +374,5 @@ Run `python3 -B -S joint_low_c.py` for the [integer certificate](joint_low_c.jso
 [Energy and projected-root columns](JOINT_SIMPLEX_ENERGY.md) add products of the projected root against every multiplicity group and keep the covariance of edge amplitudes with squared overlaps.
 
 [Signed matching matrices](JOINT_HARMONIC.md) test higher powers of common-neighbor counts against the event vectors, projected vectors and masses in the joint model. These conditions add no variables.
+
+[Tensor tests](JOINT_TENSOR.md) take products of two positive kernels before averaging over the degree classes, using only existing pair moments.
