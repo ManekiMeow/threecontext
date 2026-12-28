@@ -25,7 +25,9 @@ The full model retains the context sizes as parameters. Only the indicated tripl
 * There are [ten vertex-disjoint paths](TT_TRANSFER.md) through the third context between the tens. At least [27 direct](MIXED_LOW_POSITIVE_FOUR.md) and [54 two-step](TT_CENTERED_STABLE.md) state-weighted real overlaps are quantitatively positive. They occupy disjoint cells.
 * The tens have [30](TT_30.md) to [46](TT_CENTERED.md) contacts. At 46, the [complement determinant](TT_CENTERED46.md) has magnitude at least 277. Every third event has [at most three neighbors in one ten](TT_DISTANCE.md). If it sees at least two in each, the total is at most seven. At 31 events and minimum degree three, a [degree six between the tens](TT_STAR.md) at this endpoint requires $|\det(J-H)|\le288$.
 
-## Next decisive test
+## Original nine-case proposal
+
+The [updated plan after round 12](PLAN31.md) prioritizes $(0,0)$ and defers the other eight cases. The proposal below records how the count split was obtained.
 
 Try to prove that **every maximal extension at 31 has a degree at most two**. This would dispose of the entire first row of the table. Use the existing excess bound as an integer constraint. With $e$ events reaching six and $f$ reaching seven, one has $0\le f\le e$ and $e+f\le4$, hence only nine count pairs before any sampling of the graph. The pair $(0,0)$ is the degree-three-through-five model. The other eight should retain separate marks for the exceptional events and their opposite lists. A marginal count slack by itself permits fractional mixtures of incompatible distributions, the obstacle addressed by the inventory and marked-population matrices in the solved case.
 

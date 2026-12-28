@@ -4,7 +4,7 @@ The [audited thirty-event exclusion](../audit30/README.md) leaves exactly three 
 
 The same method of averaging marked configurations and certifying an integer contradiction works on restricted classes. Several inputs need to change with the sizes. The results here concern real or complex vectors in arbitrary dimension.
 
-The [28 December checkpoint](CHECKPOINT31.md) summarizes the proof, open cases, exact checks and the nine possible excess counts. The [joint model for unequal sizes](JOINT.md) develops the stronger averaged conditions and positive controls.
+The [updated plan after round 12](PLAN31.md) prioritizes degrees three through five. The [28 December checkpoint](CHECKPOINT31.md) summarizes the proof, open cases, exact checks and the nine possible excess counts. The [joint model for unequal sizes](JOINT.md) develops the stronger averaged conditions and positive controls.
 
 ## New restrictions
 
@@ -128,7 +128,7 @@ The [profile catalogue](profiles.py) assumes a smallest positive example and a m
 
 [estimate.py](estimate.py) counts coordinates and blocks before optional constraints in the same model for all four rows. The last two columns use arbitrary probabilities. The equal-size row reproduces the audited catalogue before the 25 extra leaf deletions. The counts concern local data, and give neither a graph count nor a run time. The larger global models in the table have not been solved. The base system implements the order-four labelled moments, pair projections and grouped sums. Higher families of the full thirty-event proof, including the coupled spectral constraints, are still to be transferred.
 
-**Next target.** The 31-event case at arbitrary probabilities remains the priority. The argument in [NEAR31.md](NEAR31.md) suggests controlling the mass of degree-two events and charging large degrees to nonedges with multiple common neighbors. The small Gram matrices allow variable cell masses.
+**Next target.** Test [where degree five occurs](PLAN31.md#the-seven-degree-five-cases) in a maximal extension with all degrees between three and five at 31 events. Even a complete exclusion of this range leaves the low-degree and higher-degree cases open.
 
 ## Reproduction
 
