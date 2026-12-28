@@ -8,7 +8,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Common neighbors.** [The common list bounds](COMMON.md) forbid $K_{2,6}, K_{3,5}, K_{4,4}$ between the tens, and $K_{2,7}, K_{3,6}, K_{4,5}, K_{5,4}$ from a ten into an eleven. These restrictions apply to all probabilities.
 
-* **From a ten to an eleven.** [At most four](FIVE11.md) events of the ten have degree at most two towards the eleven. Thus there are at least 26 edges between them, for any third context. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md).
+* **Low degrees out of a ten.** [At most four](FIVEANY.md) events have degree at most two towards any fixed opposite context, giving at least 26 edges. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md) and extends [the eleven-column test](FIVE11.md). Towards an eleven, [four such rows must cover at least seven columns](TWO11.md). Three degree-two rows forming a triangle on the columns require at least twelve events in the third context.
 
 * **Degree and probability.** [A simplex identity](SIMPLEX.md) gives $p\le2209/23425$ at every event of degree two on either side, with extra costs for shared neighbors. This holds for arbitrary sizes and probabilities. [Five inequalities](FIVE.md) exclude five neighbors from the eleven to either ten throughout relative radius $7/300$. See also [six other inequalities](NOFIVE.md) valid at arbitrary weights.
 
@@ -44,7 +44,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common rowcaps five11 wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex common rowcaps five11 fiveany triangle two11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
