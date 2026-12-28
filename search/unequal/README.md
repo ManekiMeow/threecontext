@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **From a ten to an eleven.** [At most four](FIVE11.md) events of the ten have degree at most two towards the eleven. Thus there are at least 26 edges between them, for any third context. The proof uses [probability bounds on small neighborhoods](ROWCAPS.md).
+
 * **Degree and probability.** [A simplex identity](SIMPLEX.md) gives $p\le2209/23425$ at every event of degree two on either side, with extra costs for shared neighbors. This holds for arbitrary sizes and probabilities. [Five inequalities](FIVE.md) exclude five neighbors from the eleven to either ten throughout relative radius $7/300$. See also [six other inequalities](NOFIVE.md) valid at arbitrary weights.
 
 * **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. With the same two context sizes [the ordered overlap sum](Q.md) satisfies $Q>18+1/48$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
@@ -40,7 +42,7 @@ Run in this directory with CPython 3.12 and ordinary assertions. The proof check
 
 ```sh
 set -e
-for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex wider nofive five four_cycle subcubic control estimate
+for name in verify_shifted_hall chain_bounds check_spectrum check_catalog local fans robust doubleton simplex rowcaps five11 wider nofive five four_cycle subcubic control estimate
 do
     python3 -B -S "$name.py"
 done
