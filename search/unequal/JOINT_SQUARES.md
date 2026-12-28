@@ -21,3 +21,5 @@ For the second, start from each pair counted in $L_3$, writing $i$ for its degre
 ## Implementation
 
 Use [joint_squares.apply(s)](joint_squares.py) with the joint model. These two inequalities use only the ordinary marked-pair frequencies. The optional argument `selected=True` additionally assumes all six directions have degrees three or four, maximality, and the [six integer checks](joint_cert.py). It then adds [the bound of two](JOINT_CYCLES.md#at-most-two-selected-pairs-in-the-two-tens-combined) for the subset of $N_3$ whose pairs also have three common neighbors in the eleven.
+
+Under the stronger hypothesis of degrees three and four throughout a maximal extension, [the full inequality](JOINT_SQUARES_FULL.md) is $N_2\ge N_3$. Use `full=True` after verification of the upper bound on edges between the tens.
