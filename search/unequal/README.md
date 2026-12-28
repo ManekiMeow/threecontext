@@ -6,6 +6,8 @@ The same method of averaging marked configurations and certifying an integer con
 
 ## New restrictions
 
+* **No 31-event example within 2% of uniformity.** [The combined proof](INTERVAL31.md) forces some $|s_i p_i-1|>1/50$, where $s_i$ is the context size. It uses two- through four-event Gram matrices and the exact count of pairs in each ten. It allows arbitrary dimension and assumes no symmetry.
+
 * **Packing $K_{3,3}$ in $(10,10,11)$.** A complete three-by-three block between the tens [costs more than $3/4$ of their combined deficit](DISJOINT33.md). At most two are vertex-disjoint. For two blocks at least one of the opposite cross patterns is a perfect matching. In a maximal extension, [a triple meeting only four members of the eleven](FOUR_INSIDE.md#what-if-the-lighter-side-sees-only-four) must have a degree-two row toward it.
 
 * **At most one inclusion by a single neighbor in a ten.** [The ten tests](ONE_STEP.md) work for arbitrary opposite sizes. In a maximal extension with all degrees three or four, a nested pair uses over $343/500$ of the unit probability deficit. A pair with exactly one private neighbor in each direction per row costs over $67/200$.
@@ -30,7 +32,7 @@ The same method of averaging marked configurations and certifying an integer con
 
 * **Two tens at arbitrary probabilities.** If the minimum degree between them is at least three, [they contain a four-cycle](FOUR_CYCLE.md), regardless of the third size. The proof uses 49 new small integer matrices. With the same two context sizes [the ordered overlap sum](Q.md) satisfies $Q>18+1/36$, improving to $Q>18+17/200$ if a degree at most two occurs between the tens.
 
-* **No near-uniform 31-event example.** [The wider interval proof](WIDER.md) excludes the entire relative radius $1/200$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
+* **Earlier interval.** [The wider interval proof](WIDER.md) excludes the entire relative radius $1/200$ around the contextwise uniform probabilities, including exact uniformity. This supersedes the earlier necessary condition below.
 
 * **$(10,10,11)$.** [At least two of the eleven-event context's 22 directed degrees must be two or five](UNIFORM.md) if $|s p_i-1|\le1/2000$ in every size $s$ context. This includes actual nonzero supports. Two exceptional directions could belong to one event. Equation (1) gives a stronger bound depending on degrees in both tens. The proof couples local three- and four-event Gram matrices to a global count of common neighbors.
 * **$(10,11,11)$.** [Every maximal triangle-free extension has some event of degree at least four towards another context](SUBCUBIC.md), for arbitrary probabilities. The [integer dual](maximal.json.gz) uses 552 positive semidefinite blocks. The word maximal matters since additional permitted edges can carry zero amplitude.
