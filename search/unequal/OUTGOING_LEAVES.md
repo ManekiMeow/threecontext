@@ -153,3 +153,13 @@ the 175 certificates and six width certificates. The two
 [arithmetic implementations](audit_five.py) share the generators of
 the conditions. Check the marked inequality separately with
 `python3 -B -S marked_seven.py`.
+
+For all 853 profiles the second check also derives the forced contacts
+from the two singleton lists, the masks and the stated completions.
+It closes these contacts under triangle freedom and checks every
+specified relation in the grouped test. Run
+`python3 -B -S control_leaf_width.py` for six formal examples with
+nonuniform rational masses. The [control](control_leaf_width.py)
+solves the state sum equations on signed supports and checks all
+6,060 generated equations and 4,374 entries of the aggregate Gram.
+These examples test identities only. The forms can be indefinite.
