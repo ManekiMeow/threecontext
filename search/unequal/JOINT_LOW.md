@@ -104,3 +104,52 @@ The original 35,242-coordinate solve and an intermediate matched
 test retaining auxiliary covariance were stopped by the memory guard
 while sharing the machine with the sixes test. Neither produced a
 certificate. The compact matched model has 29,447 coordinates.
+
+## Result of the matched test
+
+The 2,145-profile compact test returned `AlmostSolved` at iteration
+38 after 2,822 solver seconds. The shifted objective was approximately
+$3.02\cdot10^{-10}$. After fitting and rounding, the integer upper bound
+at scale $2^{50}$ was $110207090392135188895339938922536408>0$.
+This **fails to exclude maximum four**. The trial point assigned
+about 8.51 events a two, with about 4.58 of them in the eleven.
+These are moments of a numerical relaxation. They do not specify
+a graph and do not prove exact feasibility.
+
+The eight [degree-class projection blocks](JOINT_SPECTRAL.md#projecting-entire-degree-classes)
+omitted from this test all had eigenvalues below $-10^{-5}$ on the
+trial point. The smallest eigenvalue was approximately $-6.07$.
+The [projected partner tests](JOINT.md#strengthening-without-new-coordinates)
+grouped by the two low-degree indicators had a least eigenvalue
+near $-.0551$. The trial point also violated the projected balance
+equations by about $.00066$ after dividing rows by their largest
+absolute coefficient. For these numerical diagnostics use
+`python3 -B joint_trial.py matched slim.npz`.
+
+## Test with projected classes
+
+The `--frames` version keeps the matched data and adds the projected
+partner tests including those balances, using `mode="flags"`, and
+the full degree-class projections. It also uses the
+[rooted neighborhood](JOINT_NEIGHBOR_ROOT.md),
+[neighborhood-frame](JOINT_NEIGHBOR_FRAME.md) and
+[neighborhood projection](JOINT_NEIGHBOR_PROJECTION.md) tests with
+threshold three. Group each of the two degrees by whether it is at
+least three. The first test omits its optional augmentation.
+
+To keep the memory requirement down, omit the 75 original second
+projection blocks and the 52 threshold and 50 witness blocks. Keep
+the equations and scalar inequalities from those families. The
+resulting 29,447-coordinate test uses 9,288 equations, 40,200
+nonnegative forms and 4,254 PSD blocks. It retains both degree-two
+subtractions. This test and the previous one use different subsets
+of the necessary conditions.
+
+```sh
+python3 -B -S joint_six.py --frames
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
+    --frames --threads 1 --sdp-seconds 8500 --save frames4.npz --out frames4.json.gz
+```
+
+If a certificate is written run
+`python3 -B -S joint_six.py --frames --file frames4.json.gz --compare`.

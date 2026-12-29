@@ -145,6 +145,7 @@ def base(*, witness=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--frames", action="store_true", help="matched model with class projections")
     mode.add_argument(
         "--matched", action="store_true", help="maximum four with degree-two pair matching"
     )
@@ -155,10 +156,10 @@ def main():
     args = parser.parse_args()
     if not __debug__ or (args.compare and not args.file):
         parser.error("enable assertions and supply a file for comparison")
-    if args.low or args.matched:
+    if args.low or args.matched or args.frames:
         import joint_low
 
-        s = joint_low.base(matched=args.matched)
+        s = joint_low.frames() if args.frames else joint_low.base(matched=args.matched)
     else:
         s = base(witness=args.witness)
     joint_high.finish(s)

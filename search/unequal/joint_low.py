@@ -114,3 +114,29 @@ def direction_caps(s):
         for i in labels:
             n, t = slack((i, 0)), slack((i, 1))
             s.pos.extend([n, t, 10 * n - 9 * t])
+
+
+def frames():
+    """Alternative matched model with projected class and neighborhood Grams."""
+    import index_joint
+    import joint_neighbor_frame
+    import joint_neighbor_projection
+    import joint_neighbor_root
+    import joint_spectral
+    import joint_strength
+
+    with index_joint.trace():
+        s = base(matched=True)
+    # Omit only these Gram blocks. Keep the underlying variables and all other rows.
+    omit = {"../degree30/twice.py", "joint_triples_threshold.py", "joint_triples_witness.py"}
+    s.blocks = [b for k, b in zip(s.blocks.origins, s.blocks, strict=True) if k[0] not in omit]
+    n = len(s.ids)
+    joint_strength.projected(s, mode="flags")
+    joint_spectral.population_projections(s, "full")
+    joint_neighbor_root.apply(s, threshold=3, augment=False)
+    joint_neighbor_frame.apply(s, threshold=3)
+    joint_neighbor_projection.apply(s, threshold=3)
+    if n != len(s.ids):
+        raise ValueError("unmatched variable")
+    s.dedup()
+    return s
