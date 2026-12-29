@@ -1,0 +1,58 @@
+Omitting [2, 3, 4, 5, 6, 7, 8] ordered 13406 orbits 4924
+Omitting [3, 7] ordered 9749 orbits 3637
+Omitting [4, 5, 6] ordered 10542 orbits 3934
+Omitting [3, 4, 5, 6, 7] ordered 11893 orbits 4417
+Omitting [] ordered 8657 orbits 3234
+No leaves 1646
+Coverage {'eq': 27630, 'pos': 147730, 'blocks': 20186} full matrix entries 4801174
+Exchange generated
+Profile orientations checked 13406
+Projections, capacities and fan generated
+Second projections generated
+Frame and coupled sector constraints generated
+module                 eq      pos    blocks   matrix entries
+coupled               156    17979     4072           20726
+d19                     0     3327      660            2640
+fan                   308        0        0               0
+marginals               0     2080      520            2080
+model               20188   100190     4924          749254
+projections          5850     1818     1330         2539360
+twice                   0        0       68          699589
+variance19              0       92       92            1472
+total               26502   125486    11666         4015121
+elem 128 10030 0 0
+fastcancel 0 28 0 0
+pathcov 0 1330 911 5014
+swapped 188 106 860 5575
+swapped_twice 1 0 44 5597
+wedges 113 3347 660 13078
+Matched 17746 conditions, 29264 matrix entries
+Module                   eq     pos  blocks  entries   nonzero coefficients
+adjacent_mass             2     428     24     1294            88523
+curvature                 1    6115   4076    36812            88125
+edge_commutator         182       0    748    19146           252200
+incidence                44      44      4      130           113560
+incidence_projection      6      44    209   689549           636208
+pair_charge               0     636    724     3972           294611
+pencil                    2       0     92     2126            87748
+rootwords               461     136    168    11861          1378950
+Matched 14146 rows and matrices, 764890 scalar entries, 2939925 nonzero coefficients.
+leaf 152959 27630 147775 20188
+leaf multipliers 16630 91571 13068
+allowed initially 3234
+after counting 3209
+constant -8588222078753947367015002585
+forced zeros 57932
+pass 1 unbounded sides 13298 upper None
+pass 2 unbounded sides 588 upper None
+pass 3 unbounded sides 0 upper -5855295604822778425261545577329681763817501927515850
+0 <= 1000000000000000000000000 times the weighted sum <= -5855295604822778425261545577329681763817501927515850 < 0
+noleaf 152959 27630 147774 20188
+noleaf multipliers 9678 48859 7307
+allowed initially 1646
+constant -9223109343727058174710262033
+forced zeros 100512
+pass 1 unbounded sides 7399 upper None
+pass 2 unbounded sides 434 upper None
+pass 3 unbounded sides 0 upper -1830115448565157428807577588297215388564647634918382
+0 <= 1000000000000000000000000 times the weighted sum <= -1830115448565157428807577588297215388564647634918382 < 0

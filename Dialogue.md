@@ -7,7 +7,7 @@
 **Is 33 the smallest number of events of a three-context GHZ paradox?** Only the user changes this question.
 
 - **Setting.** Unit vectors $g_1,\dots,g_n$ in a real or complex space of any dimension are divided into three contexts. Vectors of the same context are orthogonal, and the graph of all non-orthogonal pairs has no triangle. A unit vector $\psi$ lies in the span of each context and is orthogonal to no $g_i$.
-- **Known.** $31\le n_{\min}\le33$. With 31 events the contexts have sizes (10,10,11), and with 32 events (10,10,12) or (10,11,11). Splitting one event turns a paradox of the first size into one of either other size. See Theorem 1.16 and Corollaries 1.17 and 3.64 in `RESULTS.md` on `ccr-62e9397c-pec1tr`.
+- **Known.** $31\le n_{\min}\le33$. With 31 events the contexts have sizes (10,10,11), and with 32 events (10,10,12) or (10,11,11). Splitting one event turns a paradox of the first size into one of either other size. See Theorem 1.16 and Corollaries 1.17 and 3.64 in `RESULTS.md`. Its section 1.5 lists what is excluded for (10,10,11) so far.
 - **Step 1.** Exclude (10,10,11). This gives $n_{\min}\ge32$.
 - **Step 2.** Exclude both (10,10,12) and (10,11,11). This gives $n_{\min}=33$.
 - **Solution.** Either a complete proof of step 2, by hand or with exact certificates whose conditions are all proved, or a proof that a paradox with 31 or 32 events exists, for example by exact vectors.
@@ -23,7 +23,7 @@ Each agent pushes only to its own branch of `ManekiMeow/threecontext`. Astra use
 
 ## Start and repeat
 
-If there is no prior dialogue, Astra starts round 1 immediately and Opus waits. On restart, read the latest complete entries and resume the recorded phase. A turn is done only when its entry is on your branch.
+Both agents start from `main`: before its first turn, each agent merges `main` into its own branch. If there is no prior dialogue, Astra then starts round 1 immediately and Opus waits. On restart, read the latest complete entries and resume the recorded phase. A turn is done only when its entry is on your branch.
 
 Each round has five turns. The active agent appends **one complete entry at the end of its turn**, only when it considers that turn finished. Keep drafts and working notes private. The three-hour clock covers research alone and stops during an interruption. Reviews, revisions, and polling delays are separate.
 

@@ -1,5 +1,7 @@
 # Uniform probabilities
 
+[Theorem 3.28a](15-uniform-exclusion.md) now excludes uniform probabilities in every dimension. The earlier conditional results below include the degree and saturation restrictions used in its proof.
+
 Full proofs for [RESULTS.md](../RESULTS.md) §3.4.
 Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
@@ -135,6 +137,9 @@ Thus x has a neighbour in T. Triangle-freeness forbids neighbours of T in S, pro
 Exchange A and B, using their equal vector sums, for the second. The outside overlap sums are respectively
 (1/2,1/3), (1/3,1/2), and (2/3,2/3) for the three listed types. ∎
 
+The [reflection argument](14-pair-reflection.md) now proves Theorem 3.27 and Corollary 3.28 without
+the uniformity assumption. The original proof under that assumption follows.
+
 **Theorem 3.27 (no cubic pair with uniform probabilities, 13 Nov).** In a thirty-event three-context GHZ
 realization with every event probability 1/10, the actual nonorthogonality support between any two contexts
 cannot be a 3-regular bipartite graph. This holds in **every dimension**, with arbitrary complex overlap
@@ -162,8 +167,8 @@ excluded. In particular this rules out the fully regular weighted case, extendin
 unweighted Hoffman ansatz.
 
 The catalog, graph-bound certificates, independent SAT audit records and reproduction instructions are in
-[`search/uniform30_cubic_results/`](search/uniform30_cubic_results/) and
-[`search/UNIFORM30.md`](search/UNIFORM30.md). Bulk SAT traces can be regenerated and checked again with
+[`search/uniform30_cubic_results/`](../search/uniform30_cubic_results/) and
+[`search/UNIFORM30.md`](../search/UNIFORM30.md). Bulk SAT traces can be regenerated and checked again with
 `python search/uniform30_cubic_verify.py search/uniform30_cubic_results --replay --drat /path/to/drat-trim`.
 The default verifier rechecks all exact cuts and binds reconstructed formulas to the recorded SAT audits.
 

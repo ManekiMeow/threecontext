@@ -42,8 +42,8 @@ prune candidates; pair perfect matchings are now required globally by Theorem 3.
 remains a separate dimension-19 restriction. A first
 asymmetric seed with numerical θ ≈ 2.9122785 is already excluded by an explicit proper coloring of sizes
 (9,10,11), and is retained only as a mutation seed. No new realization or global exclusion is claimed.
-See [`search/OVERNIGHT30.md`](search/OVERNIGHT30.md) for the deadline, checkpoint branches and continuation
-procedure, and [`search/overnight30_obstructions.md`](search/overnight30_obstructions.md) for the screening proofs.
+See [`search/OVERNIGHT30.md`](../search/OVERNIGHT30.md) for the deadline, checkpoint branches and continuation
+procedure, and [`search/overnight30_obstructions.md`](../search/overnight30_obstructions.md) for the screening proofs.
 The saved graphs encode the allowed nonzero-overlap support H. The numerical theta scores and certificates
 in this campaign concern its exclusivity complement, `θ(complement(H))`; a GHZ realization requires value three.
 

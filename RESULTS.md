@@ -17,7 +17,8 @@ exclusivity graph is `G = complement(H)`. A three-context GHZ paradox is the sam
 Because `theta(Hbar) <= chi(H) = 3`, only the inequality `theta(Hbar) >= 3` needs a certificate.
 
 **Layout.**
-* §1: **H33 and the minimality bounds**, the main results, including extremal realizations (n = 2d − 7).
+* §1: **H33 and the minimality bounds**, the main results, including extremal realizations (n = 2d − 7) and the state of the
+  open sizes below 33 events (§1.5).
 * §2: **applications** of H33: self-testing and one-way communication.
 * §3: **exclusions**. Every proved obstruction appears there in condensed form: statement and idea of proof. The full
   proofs, their checks and the computation files they use are in [`exclusions/`](exclusions/README.md).
@@ -36,7 +37,7 @@ were renumbered on 8 December 2026. Scripts, logs and briefings still use the ol
 | (1) smaller graph than Perkel (57 vertices) | **H33: 33 events, dimension 20** (exact; §1.1). Built from the affine plane AG(2,3): the 9 points form one context and two copies of the 12 lines the other two. Its realization is unique, so dimension 20 is forced, real or complex. It came from the equality case of Theorem 1.2, not from a search. Previous records: the 36-vertex tri-Cayley graph H36 (dimension 26) and Perkel (57 vertices, dimension 37); see §4. |
 | (2) minimality | **n_min ∈ [31, 33] and d_min = 20** (§1.2). Every three-context GHZ graph has at least 30 events (Corollary 1.3), and 30 events would need contexts (10,10,10). **These are impossible in every dimension** (Theorem 1.16, §1.4; computer-assisted, with exact integer certificates). The projection bound **n ≤ 2d − 7** (Corollary 1.5) rules out dimension 18, and its equality case shows that dimension 19 would also force contexts (10,10,10) (Theorem 1.6). H33 attains both n = 2d − 7 and d = max_k\|I_k\| + 8. Equality n = 2d − 7 has a rigid normal form, and in dimension 20 it allows only H33 or contexts (11,11,11) (Corollary 1.9; §1.3). In every d ≥ 21 it is attained by edge blow-ups of H33 (Proposition 1.10). Whether 31 or 32 events are possible is open; the contexts would be (10,10,11), (10,10,12) or (10,11,11). Two contexts at a time (§3.10): a pair of contexts occurs in some GHZ graph iff one semidefinite program on its events has value 3 (Proposition 3.52); pairs of 10 and 11 or 11 and 11 events do occur (Proposition 3.57), so a proof of n_min = 33 must use all three contexts. Any two contexts satisfy dim(S_k ∩ S_l) ≤ min(\|I_k\|, \|I_l\|) − 8, with a local trine normal form at equality (Theorem 3.53); consequently **(10,10,12) needs d ≥ 21** (Corollary 3.56). For a 10-event context the case of eight blocks is excluded, so in all partitions below 33 events every pair with a 10-event context has exactly nine principal-angle blocks (Corollary 3.62). Vertex splitting makes the open partitions upward closed: **n_min ≤ 32 iff (10,10,12) or (10,11,11) is realizable**, and n_min = 31 iff (10,10,11) is (Corollary 3.64). Below 33 events no pair of contexts is exact (Π_ZEΠ_X = 0; Lemma 3.65, Corollary 3.66). In dimension 20 the three projections cannot have eight common trine planes in (10,10,10) or (10,10,11), and in (10,11,11) only in one open sub-case (Theorems 3.70, 3.71). In any dimension, a 10-event context of (10,10,10), (10,10,11) or (10,10,12) has no eight common trine planes, so rank-one Ω forces exactly seven (Theorem 3.76, Proposition 3.78); aligned pairs (σ = 0) satisfy a strict 3-path positivity and are excluded near the isoclinic case (Theorems 3.80, 3.81). In that seven-plane case the pair support of the other two contexts has maximum degree at least 4 (Corollary 3.85), and aligned pairs whose principal cosines take exactly the two values 1/3 and 2/3 are excluded when the third context has 10 events, and for some multiplicities otherwise (Theorem 3.88). With computer assistance, seven common trine planes force an event with at least four neighbours in another context also when Ω has rank two (Theorem 3.99). For rank-two Ω with five or six common trine planes the same holds when the tilt of the tail is at most 1/680 (Theorem 3.113, computer-assisted). In the eight-plane case of (10,11,11) both 11-event contexts X satisfy 4‖Π_XEl‖² > 1/50 for the tail vector l (Theorem 3.103). |
 | (3) applications | §2. H33 self-tests its realization (Theorem 2.1) with error O(√ε) and an explicit constant (Proposition 2.2). The three H33 measurements give an N-player parity game with quantum optimum (2 + √3)/4 and local optimum [1 + (2/3)^(N−1)]/2 (Theorem 2.3). Two H33 measurements implement the readouts for 2D hidden linear function circuits (Proposition 2.4). One copy admits exact one-way costs of 33 private-coin classical values, 21 public-coin classical values, and quantum dimension 20. The public-coin classical optimum for k copies is 21^k (Theorem 2.5). |
-| (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). **Contexts (10,10,10), and with them dimension 19, are excluded completely (Theorem 1.16).** The earlier partial results on this case do not use the computer-assisted theorem: a dimension-19 realization would have no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). In all four partitions below 33 events, every pair involving a 10-event context meets only in ψ and has exactly nine principal-angle blocks (Corollaries 3.56, 3.62, 3.66), and no pair of contexts is exact (Lemma 3.65). In these partitions, with all probabilities positive, pair supports with a 10-event context are connected in every dimension (Proposition 3.82), and a 10-event context has at most one event with a single neighbour in another context, of probability at most 1/25 (Proposition 3.83). If Ω has rank one on a context of a dimension-19 realization, the three subspaces are real in a suitable basis, and the pair support of the other two contexts has maximum degree at least 4 (Proposition 3.84, Corollary 3.85). In dimension 19 every probability would exceed 1/326, and each combination Y_XY − Y_XZY_ZY of overlap matrices would have rank 9 with no vanishing 9 × 9 minor (Theorem 3.94, Proposition 3.100). An event a with a single neighbour b in another context would be joined by 3-paths to at least eight of the other nine events of its context, and b would have exactly four neighbours in the context of a unless c_a > 0.045c_b (Proposition 3.116). |
+| (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). **Contexts (10,10,10), and with them dimension 19, are excluded completely (Theorem 1.16).** The earlier partial results on this case do not use the computer-assisted theorem: a dimension-19 realization would have no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). In all four partitions below 33 events, every pair involving a 10-event context meets only in ψ and has exactly nine principal-angle blocks (Corollaries 3.56, 3.62, 3.66), and no pair of contexts is exact (Lemma 3.65). In these partitions, with all probabilities positive, pair supports with a 10-event context are connected in every dimension (Proposition 3.82), and a 10-event context has at most one event with a single neighbour in another context, of probability at most 1/25 (Proposition 3.83). If Ω has rank one on a context of a dimension-19 realization, the three subspaces are real in a suitable basis, and the pair support of the other two contexts has maximum degree at least 4 (Proposition 3.84, Corollary 3.85). In dimension 19 every probability would exceed 1/326, and each combination Y_XY − Y_XZY_ZY of overlap matrices would have rank 9 with no vanishing 9 × 9 minor (Theorem 3.94, Proposition 3.100). An event a with a single neighbour b in another context would be joined by 3-paths to at least eight of the other nine events of its context, and b would have exactly four neighbours in the context of a unless c_a > 0.045c_b (Proposition 3.116). Further partial results have numbers that end in a letter (from the branch `research/ghz31-32`, see the note in §3): for example, in (10,10,10) every event has total degree at most nine (Theorem 3.93m), and between any two contexts of ten events some event has at least four neighbours (Theorem 3.22e). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. The pair reduction gives certified GHZ graphs with contexts (11,11,14) (36 events), (11,11,16) and (10,11,29) (§3.10). |
 | (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 31 rays in the other bases, and the dimension must be at least 20 (Corollary 1.18; the GHZ bound can never give more than 20, the dimension of H33). In dimension 20 every ray would have 10 or 11 neighbours in each other basis (§5.9). The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.3, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.6–5.7):**
 * e = 2 and e = 3 give no example for any p (Theorem 5.15, Corollary 5.17).
@@ -107,6 +108,7 @@ number of events is open.
   (Theorem 1.6).
 * A paradox with 31 or 32 events has contexts (10,10,11), (10,10,12) or (10,11,11). It exists iff (10,10,12) or
   (10,11,11) is realizable, and one with 31 events iff (10,10,11) is (Corollary 3.64).
+* (10,10,11) is excluded in part (§1.5).
 * In dimension 20 itself, 33 events means H33 or the open (11,11,11) case (Corollary 1.9), for which a calibrated
   search found nothing.
 * (10,10,12) needs d ≥ 21 (Corollary 3.56).
@@ -177,6 +179,24 @@ Proof: [`exclusions/14-ten-ten-ten.md`](exclusions/14-ten-ten-ten.md). Programs 
   neighbours in each other context.
 * **Status.** The proof was checked by independent readings, by a second program and by a separate audit on the branch
   `research/ghz31-32`, all of them by AI systems. No person has refereed it yet, and it is not formalised.
+
+### 1.5 Contexts (10,10,11): excluded in part
+
+Statements and proofs: [`search/unequal/JOINT_FIVE.md`](search/unequal/JOINT_FIVE.md), with an
+[index of all conditions](search/unequal/JOINT_INDEX.md). Report: [`ROUND13.md`](search/unequal/ROUND13.md).
+
+Complete the graph of a (10,10,11) paradox to a maximal triangle-free one, and count the neighbours of every event in each
+of the two other contexts.
+
+* **Theorem 1.19 (computer-assisted, exact certificates).** Suppose that all these numbers lie between 3 and 5. Then some
+  event u of a ten-event context has five neighbours in the other ten-event context, and some event v of a ten-event
+  context has five neighbours in the eleven-event context. One can choose u ≠ v so that at least one of them has five
+  neighbours in one context only. In particular the numbers are not all 3 or 4, and there are at least 32 edges between
+  the two contexts of ten events. *Idea:* the averages of Theorem 1.16 for three different sizes. Eight integer
+  certificates exclude the other distributions of the fives.
+* **Open for (10,10,11).** The two distributions with fives from the tens in both directions (with or without fives in the
+  context of eleven), and every graph in which one of the numbers is at most 2 or at least 6.
+* **Status.** CHECK IN PROGRESS.
 
 ---
 
@@ -312,6 +332,12 @@ contexts (10,10,10), as forced in dimension 19. By Theorem 1.16 there is none. T
 and do not use Theorem 1.16; some are inputs of its proof, and many also hold for 31 and 32 events. Unless stated otherwise, the results hold in every dimension, with
 arbitrary probabilities and complex overlaps.
 
+**Statements whose number ends in a letter** (3.2a–b, 3.22a–g, 3.28a–b, 3.48a–br, 3.93a–ao, 3.94a, 3.116a–ah), the
+strengthened Theorem 3.27 and Corollary 3.28, and the sharpening in Propositions 3.115 and 3.116 come from the branch
+`research/ghz31-32` (26–27 December). They were checked on that branch only. Theorem 1.16 supersedes those that assume
+contexts (10,10,10), and "open" in them refers to the time before it. Those on contexts of ten events with an arbitrary
+third context also restrict (10,10,11) and (10,10,12).
+
 ### 3.1 Rigid and near-rigid events
 
 Proofs: [01-basic-bounds](exclusions/01-basic-bounds.md), [03-dimension-19](exclusions/03-dimension-19.md),
@@ -325,6 +351,14 @@ Proofs: [01-basic-bounds](exclusions/01-basic-bounds.md), [03-dimension-19](excl
 * **Corollary 3.2.** In (10,10,10), (10,10,11) and (10,10,12) no event is rigid; in (10,11,11) only the 10-event context
   can contain one. *Idea:* a rigid event has neighbourhood weight 1/3 in a 10-event context, which forces three rigid
   events there.
+* **[Theorem 3.2a](exclusions/116-deficit-floor.md).** Every event facing two ten-event contexts has
+  **p < 1111/10000** in any dimension, whatever the size of its own context. In particular every
+  (10,10,10) deficit 1−9p exceeds 1/10000. Three neighbours would overspend the deficit on
+  missing partners. Four on each side would force an integer count too close to 3/2.
+* **[Theorem 3.2b](exclusions/128-discrepancy.md).** An event facing even one ten-event
+  context has **1−9p > 1/2500**. Facing two such contexts gives **1−9p > 1/2000**.
+  In any sizes a rigid event would have at least four neighbours and seven
+  non-neighbours in each other context.
 * **Lemma 3.3 (E-budget).** Σ_{y∈I_l} |⟨g_y|E|g_x⟩|² ≤ (1 − 9c_x)/4 for every event x and context l. The entries are
   explicit: ½⟨g_y|g_x⟩ + (2-path weight) − (3/2)√(c_xc_y). *Idea:* Bessel's inequality and Lemma 1.1.
 * **Corollary 3.4 (covering).** c_x·c(B_0(x)) ≤ 1/9 − c_x and c_x·c(D_2(x)) ≤ 1/9 − c_x. Here B_0(x) (another context)
@@ -393,10 +427,38 @@ Proofs: [04-support-structure](exclusions/04-support-structure.md).
 * **Corollary 3.22 (closed small neighbourhoods).** No set of events containing a whole context can have every member
   with a neighbourhood of at most two events, inside the set, in some other context. Hence some event has at least
   three neighbours in each other context, and some pair support has a 3×3 zero rectangle.
+* **[Proposition 3.22a (subcubic pairs)](exclusions/16-subcubic.md).** A pair with all degrees at most three
+  needs at least four degree-three events on each side and at least 23 edges. With 29 edges it must contain
+  a four-cycle. These tests use a stochastic matrix on disjoint neighbourhoods and a shifted reflection bound.
+  Theorem 3.27 rules out 30 edges. Theorem 3.22e below now excludes all subcubic pairs.
+* **[Proposition 3.22b (reflected profiles, computer-assisted)](exclusions/24-reflected-profiles.md).**
+  In any two positive ten-event contexts, if every degree in their pair support is two or three then
+  there is a four-cycle. This holds for any third context. The proof combines the reflected pair
+  contraction with local counts of common neighbours and verifies eighteen rational certificates.
+
+* **[Proposition 3.22c (repeated intersections, computer-assisted)](exclusions/24-reflected-profiles.md).**
+  In any two positive ten-event contexts the degrees cannot all be in {2,3}, even with four-cycles.
+  The proof matches reflected inner products in the two orientations and counts pairs with two common neighbours.
+* **[Proposition 3.22d (one-sided cubic, computer-assisted)](exclusions/26-reflected-flows.md).**
+  If each event on one side of such a pair has three neighbours in the other, there must be a four-cycle.
+* **[Theorem 3.22e (no subcubic pair, computer-assisted)](exclusions/26-reflected-flows.md).**
+  **Every pair of positive ten-event contexts has a vertex of degree at least four in that pair**, in
+  every dimension with any third context. For pairs with leaves the proof groups the reflected inner
+  products by endpoint degrees and numbers of length-three paths.
+  An [independent proof](exclusions/96-subcubic-independent.md) uses the analytic cubic result and nine
+  integer certificates covering all other degree sequences, including those with leaves.
+* **[Proposition 3.22f (31-edge pairs, computer-assisted)](exclusions/27-thirty-one-edges.md).**
+  In any two positive ten-event contexts, degree sequence (3⁹,4) on each side forces a four-cycle.
+  Without one, removing the two degree-four vertices and their neighbours leaves just five possible
+  residual graphs. The proof checks integer duals on the corresponding zero rectangles.
+* **[Theorem 3.22g (one-sided cubic, computer-assisted)](exclusions/26-reflected-flows.md).**
+  In any two positive ten-event contexts, if all ten degrees on one side equal three then at least one degree
+  on the other side is five or more. The proof handles repeated intersections using the full list of
+  intersection sizes at the three neighbours of a root.
 
 ### 3.4 Uniform probabilities
 
-Proofs: [05-uniform-probabilities](exclusions/05-uniform-probabilities.md).
+Proofs in [05-uniform-probabilities](exclusions/05-uniform-probabilities.md) and [15-uniform-exclusion](exclusions/15-uniform-exclusion.md).
 
 * **Proposition 3.23.** With all probabilities 1/10: every event's cross-degrees are (2,4), (3,3), (3,4), (4,2), (4,3)
   or (4,4); not all events are (4,4); and no regular unweighted Hoffman construction I + A/r exists on 30 events.
@@ -406,11 +468,27 @@ Proofs: [05-uniform-probabilities](exclusions/05-uniform-probabilities.md).
   three degree-two events.
 * **Corollary 3.25.** No isoclinic reduced pair with closed-Petersen support I + P, in any dimension.
 * **Lemma 3.26.** A saturated event's empty rectangle is maximal on both sides.
-* **Theorem 3.27 (no cubic pair; computer-assisted).** With all probabilities 1/10, no pair support is 3-regular. The
-  proof covers 1,165 cubic pair supports: 494 have twins, and 671 are exhausted by SAT, with 8 independent-set cuts and
-  275 integer theta certificates; every UNSAT proof is checked by drat-trim.
-* **Corollary 3.28.** At least two pair supports are irregular. This closes 154 of 8,854 degree-profile classes;
-  uniform probabilities alone are not excluded.
+* **Theorem 3.27 (no cubic pair, strengthened).** Two contexts of ten positive events cannot have a
+  3-regular pair support, in any dimension, with arbitrary probabilities and any third-context size.
+  The [reflection proof](exclusions/14-pair-reflection.md) gives an exact rational inequality violated by
+  1,163 of the 1,165 cubic pairs. Equality forces incompatible third-context neighbourhoods in the other two.
+  An [analytic proof covering all pairs, including four-cycles](exclusions/95-cubic-analytic.md) uses
+  a contraction estimate weighted by the number of repeated intersections. The earlier uniform proof is in
+  [05-uniform-probabilities](exclusions/05-uniform-probabilities.md).
+* **Corollary 3.28 (strengthened).** In any thirty-event realization at least two pair supports are irregular
+  by Theorems 3.18 and 3.27. For uniform probabilities this closes 154 of 8,854 degree-profile classes.
+* **[Theorem 3.28a (no uniform realization)](exclusions/15-uniform-exclusion.md).** No thirty-event realization has
+  every probability 1/10, over ℝ or ℂ in any dimension. *Idea:* in one context count pairs that share at least
+  two neighbours in each of the other two. Two explicit squared-norm inequalities force these pairs to form a
+  matching of opposite degree types. Pairs without common neighbours form a second matching, on flat events.
+  Double counting around all three contexts forces a nonintegral common-neighbour count.
+  This proof uses neither a support catalogue nor an SDP solver.
+* **[Theorem 3.28b (quantitative version, strengthened)](exclusions/18-weighted-local.md).** Every thirty-event
+  realization has some event with |c_x − 1/10| > 1/2000, fifty times the [earlier radius](exclusions/17-near-uniform.md).
+  The weighted two- and four-event inequalities also apply away from uniformity. For example, two disjoint
+  pairs in one context, each pair without common neighbours, have combined probability below 2/5−1/810.
+  Within the excluded interval four events cannot form two such pairs. The remaining positive terms
+  in the double count form a matching by the two- and three-event inequalities.
 
 ### 3.5 The scalar-defect case
 
@@ -428,8 +506,8 @@ and Y³ = (7/9)Y + (2/9)(J − I).
   form a cross-context matching of flat (3,3) events. *Idea:* the frame budget 9/200 > 1/24, and the reflection 6E.
 * **Lemma 3.33.** The eigenprojections of Y are linear in Y and Y², so row norms lie in [1/2, 4/5]. The total squared
   deviation of the rows from flat is exactly T/6. Real realizations satisfy Y_AB⁻¹ = J − 9Y_BCY_CA.
-* **Status.** 55 degree profiles remain, with every pair support irregular and 31–39 edges. Bounded SAT probes were
-  inconclusive, and the pair catalogue (10⁵–10⁸ supports) is too large to enumerate as it stands.
+* **Closed.** Theorem 3.28a and Lemma 3.29 exclude all 55 previously remaining degree profiles at once.
+  A nonuniform realization, if it exists, must have nonscalar E² on the reduced span.
 
 ### 3.6 Symmetric supports
 
@@ -488,11 +566,222 @@ slackness for ϑ(H̄) = 3. They constrain dimension-19 supports from the other s
   components. Tight at H33.
 * **Lemma 3.47.** dim(S_k ∩ S_l) ≤ 1 + (|I_k| + |I_l| − 18)/2; the triple intersection is span ψ for N ≤ 53.
 * **Proposition 3.48.** α(H) ≤ N − d + k₁, where k₁ counts eigenvalues of A_A + A_B + A_C that are ≤ 1. In dimension 19
-  this gives **α(H) ≤ 13**.
+  this gives α(H) ≤ 13 using the original trace estimate.
+* **[Theorem 3.48a and Corollary 3.48b](exclusions/94-dimension-spectral.md).** For three pairwise complementary
+  nine-planes in dimension 18, the k largest negative deviations of the sum of the projections from 3/2
+  are bounded in magnitude sum by the 3k largest positive ones, and conversely. In dimension 19 the frame
+  spectrum off the state lies in **[3/4, 41/20)** with at most one eigenvalue ≤ 1 and **45/112 ≤ tr E² ≤ 3/4**.
+* **[Proposition 3.48c](exclusions/94-dimension-spectral.md#4-a-dimension-free-independent-set-bound).**
+  In (10,10,10), **α(H) ≤ 11 in every dimension**. An independent set of size 11 leaves total deficit
+  at most one outside it and meets each context in two through seven events.
+* **[Proposition 3.48d](exclusions/98-frame-cuts.md).** The weighted edge energies and products of
+  endpoint probabilities constrain the unweighted sum Q of squared overlaps over directed edges.
+  In dimension 19 the same moments must satisfy **2229/112 ≤ Q ≤ 81/4**. Sector inequalities
+  and a compressed spectral test give further joint constraints.
+* **[Theorem 3.48e (angle budget)](exclusions/99-angle-budget.md).** In dimension 19 the sum D of
+  **(κ²−1/4)² over all 54 reduced principal cosines of ordered pairs is strictly below 3/2**.
+  The fifth moments of the three sums of two projections control how much E moves each context out of
+  itself. In event coordinates each ordered pair i,j missing a common neighbour on one side contributes
+  9p_i p_j/16 to D.
+* **[Theorem 3.48f](exclusions/100-angle-sharp.md).** A weighted commutator estimate strengthens this to
+  **D < 11/8**, hence one pair has sum below 11/48 over its nine reduced angles. The weak bound is sharp
+  for the projection trace constraints alone if intersections are allowed.
+* **[Theorem 3.48g and Corollary 3.48h](exclusions/101-angle-all.md).** For (10,10,10) the bounds
+  **D < 11/8 and Q ≤ 81/4 hold in every dimension**. Each unit of frame eigenvalue sum beyond the
+  largest nineteen eigenvalues lowers the upper bound on Q by 3/2.
+* **[Proposition 3.48i](exclusions/102-coupled-angles.md).** The total squared norm C of the six
+  products of three distinct context projections plus the squared norm sum L of the three differences
+  compressed to the remaining context satisfies **C+L < 1+Q/2 ≤ 89/8**. Their joint lower bounds use
+  both common-neighbour counts of each pair. The fifth trace adds a consistency condition.
+* **[Theorem 3.48j](exclusions/104-angle-overlap.md).** The angle bound tightens away from Q=20.
+  In all dimensions **8D ≤ 4Q−69 and 32D ≤ 64−Q**. In dimension 19 also **8D ≤ 44Q−869**.
+* **[Theorem 3.48k](exclusions/105-overlap-range.md).** In all dimensions **Q > 18+1/12**.
+  The excess over 18 is a sum of squares for each choice of a pair. A low row together with
+  the missing pairs among the remaining nine rows forces a positive gap.
+* **[Theorem 3.48l and Propositions 3.48m–n](exclusions/106-spread.md).** The spread of each pair's
+  nine principal cosines forces **3−3√3/2 ≤ Q−39/2 ≤ 3/4** in dimension 19. At either endpoint
+  the three contexts have seven shared trine planes. In all dimensions
+  **256(D+2C) ≤ 11769−340Q** and **80(D+2C) ≤ 1173+20Q**.
+* **[Theorem 3.48o and Corollary 3.48p](exclusions/107-pair-gap.md).** In every dimension, each
+  (10,10,10) pair satisfies ‖P_X E P_Y‖²_F > 1/1000. This quantitative gap from an exact pair
+  improves the global angle bound to **D < 11/8 − 1/50000**.
+* **[Theorem 3.48q](exclusions/108-commutator-spread.md).** In every dimension
+  **D+C+Q ≤ 243/8**, with a further cubic improvement for Q>20.
+  This couples the angle error and the fourth moment of the cross-context products.
+* **[Theorem 3.48r](exclusions/110-joint-line.md).** Retaining the contributions of each opposite pair
+  improves this to **D+C+Q+(2/5) max(0,Q−20) ≤ 243/8** in every dimension, strictly when Q>20.
+* **[Theorem 3.48s](exclusions/111-upper-endpoint.md).** In every dimension **Q < 81/4**.
+  The equality geometry would force a two-coordinate identity on every pair of events,
+  incompatible with the joint degree and projection moments by an exact integer certificate.
+  An [analytic proof](exclusions/111-weighted-proof.md) uses the weight δ+4j/5. The event of
+  maximum probability would force three distinct missing partners that cost too much in this weight.
+* **[Proposition 3.48t](exclusions/112-signed-paths.md).** The two orders of projection obey
+  **C² ≤ (Q−L)(C−2X−R)** and **(C−4X)² ≤ O (C+2X−(213+Y)/16)** in all dimensions.
+  Here R and Y measure the compressed commutator and the compression of 4E².
+  The support gives lower bounds on both. The new edge and product checks pass on H33.
+* **[Theorem 3.48u and Proposition 3.48v](exclusions/113-fifth-line.md).** In all dimensions,
+  with T=Q−39/2, **τ(E⁵) ≥ (7/9)(81/4−Q)−15/64 + max(0,45/112−T)**.
+  For T>0, **τ(E⁴) ≤ T²/2+9(T−1/2)²/(8T)**, giving 1/8 at Q=20.
+* **[Theorem 3.48w and Corollary 3.48x](exclusions/114-rank-trines.md).** For any three projections,
+  the space outside common trine planes has dimension at most **2 rank E**. In dimension 19,
+  global rank two forces exactly seven trine planes and Q=20. More generally the tail of the
+  absolute frame spectrum bounds each pair’s tail of deviations from cosine 1/2.
+* **[Theorem 3.48y](exclusions/115-lower-endpoint.md).** In dimension 19 the lower endpoint
+  is excluded too, so **3−3√3/2 < Q−39/2 < 3/4**. At the lower endpoint a most probable
+  event would have three neighbours with no other shared partner. Interlacing then forces one
+  neighbour to violate a weighted Cauchy bound. The polynomial signs are checked exactly.
+* **[Theorem 3.48z, Corollary 3.48aa and Proposition 3.48ab](exclusions/117-center.md).**
+  On the state complement **Q≥20 implies F≤2I** in all dimensions and **Q≤20 implies F≥I**
+  in dimension 19. At Q=20 in dimension 19 either spectral equality forces rank E=2.
+  A most probable event has side degrees three or four. Two fours require an eigenvalue of E
+  strictly between −3/10 and zero. The note gives fifth-moment bounds on both sides of Q=20.
+* **[Spectral measures](exclusions/118-spectral-measures.md).** The `--spectra` tests link each
+  ordered degree to both signs of the frame spectrum and the two principal lines at each angle of
+  the opposite pair. The sign comparisons hold jointly through order seven, including a correction
+  for extra dimensions. The two new measure constructions have exact checks on projection triples.
+* **[Theorem 3.48ac](exclusions/119-upper-stability.md).** In every dimension **Q < 20.249999**.
+  The distance from 81/4 splits into three nonnegative terms controlling the two extreme cosines,
+  the remaining deviations and the third projection. The resulting comparison of event bases
+  preserves enough of the weighted-deficit argument to exclude an explicit interval.
+* **[Theorems 3.48ad–ae](exclusions/120-signed-angles.md).** In dimension 19 the deviations
+  |2κ−1| of each pair are weakly majorized by **each** sign list of 2E in magnitude.
+  If k is the smaller sign count, at most **4k dimensions** remain outside common trine planes.
+  A single eigenvalue of either sign forces exactly seven planes, including the rank-three case.
+  The angle comparison has a correction for higher dimensions.
+* **[Theorem 3.48af, Corollary 3.48ag and Proposition 3.48ah](exclusions/121-large-angle.md).**
+  In any dimension **some pair has κ² > 4/15**. Consequently either 2E has an eigenvalue
+  with 0 < |s| < 1 or the span is 19 and 2E has just two nonzero eigenvalues, ±1.
+  A joint inequality charges the deficits of all low events to the small eigenvalues.
+  In the second alternative a low event costs at least 1/4, so there are at most three per
+  context counting both sides together. Theorem 3.48aq below excludes this second alternative.
+* **[Joint projection and incidence tests](exclusions/122-incidence.md).** The `--joint` model keeps
+  the two sums of neighbouring event vectors and their projections together with the spectral measures.
+  It charges [signed frame entries](exclusions/122-signed-entries.md) to the deficits at both ends of each edge.
+  The incidence and sign identities pass the exact H33 and refined H33 controls.
+* **[Theorem 3.48ai through Theorem 3.48al](exclusions/123-cosine-gap.md).**
+  In any dimension every reduced principal cosine lies in **(1/100000,1249/1250)**.
+  In dimension 19 the nine nonzero singular values of the transfer Ξ in Proposition 3.100
+  all exceed 1/30. In every dimension the entries with real part above 1/35 on edges
+  or below −1/35 on nonedges, in state-positive phases, still contain a perfect matching
+  after deletion of any one row and one column.
+* **[Theorem 3.48am (simultaneous spectral bounds)](exclusions/124-angle-line.md).**
+  In dimension 19, for every pair put h=1/4−∑(κ−1/2)² and x=Q−20.
+  Then h≥max(x/5,−6x/5) and the negative eigenvalues of S=2E contribute at most
+  1+38h+54x to the sum of seventh powers of magnitudes. The note includes fourth
+  and sixth powers and the extension to all dimensions. The five linear tests
+  are active in `--spectra` and `--joint`.
+* **[Theorems 3.48an–ao (partners on the two sides)](exclusions/125-partners.md).**
+  In any two ten-event contexts, the d neighbours of a row see at least d+2 events
+  back for d=4,…,7. In (10,10,10) every maximum-probability event lies on a
+  four-cycle through all three contexts. A (4,4) maximum shares neighbours on
+  both sides with at least three different events of its own context.
+* **[Theorem 3.48ap (two nonzero transfers)](exclusions/126-common-transfers.md).**
+  At least **47** of the 135 unordered same-context pairs have nonzero
+  projected overlaps through both other contexts, so they share neighbours on both sides.
+  The bound increases to 57 for Q≤19.95 in dimension 19. Every ten-event context
+  contains at least twelve such pairs even when the two other sizes are unrestricted.
+* **[Theorem 3.48aq (integer certificate)](exclusions/127-rank-two.md).**
+  In any dimension the frame defect E has **rank at least three** and S=2E has
+  an eigenvalue with 0 < |s| < 1. In dimension 19 one can require 0 < |s| ≤ 1/√2.
+  At Q=20 the reduced frame sum then has spectrum strictly inside (1,2) in
+  dimension 19. Higher ranks at Q=20 remain open.
+* **[Theorems 3.48ar–as](exclusions/129-missing-projection.md).** Every graph of pairs
+  without a common neighbour on one side obeys a matrix inequality for **every** positive
+  definite correlation matrix supported on the graph. A missing pair has probability
+  sum at most 27/125, strictly less when the third context has ten events. Thus in
+  (10,10,10) the events of probability at least .108 within a context share neighbours
+  pairwise on both sides. The note also gives an exact trace norm test for completing
+  two Gram matrices with prescribed real diagonal of their mixed product.
+* **[Theorem 3.48at](exclusions/130-maximum.md).** Every maximum-probability
+  event in (10,10,10) shares a neighbour with **all nine** other events of
+  its context. This holds on the actual nonzero support, in any dimension.
+* **[Theorem 3.48au and Corollaries 3.48av–aw](exclusions/131-four-values.md).**
+  In dimension 19 a list of four numbers with the same second and third moments as E
+  bounds **every even moment** from above. In all dimensions with T=Q−39/2>0,
+  τ(E⁴) ≤ T²/2 + 9(T−1/2)²/(16T), halving the correction in Proposition 3.48v.
+  For every pair in dimension 19 the fourth, sixth and negative seventh powers of
+  S=2E obey stronger linear inequalities in Q and the pair's angle deviations.
+* **[Theorems 3.48ax–ay](exclusions/132-small-spectrum.md).** Mark the q smallest
+  eigenvalues of S=2E on the state complement in span 19+q. If k of the remaining
+  eighteen are negative, then q≤2k and there are at least 9−2k common trine planes.
+  A nonzero eigenvalue of magnitude at most 1/√2 is forced except possibly in
+  spans 20 and 21 with **seven common trines**, Q<20 and just two nonzero
+  unmarked eigenvalues. The note gives the exact moment curve in this exception.
+* **[Theorem 3.48az (stability)](exclusions/133-stability.md).** At least three
+  eigenvalues of S have magnitude above 10⁻⁶. Some eigenvalue satisfies
+  **10⁻⁶ < |s| < .999** in every dimension, with upper bound 1/√2 inclusive
+  in span 19. The two possible exceptions in Theorem 3.48ay require Q<19.998001.
+  The proof bounds the loss of the same integer certificate on a perturbed spectrum.
+* **[Theorem 3.48ba](exclusions/134-fifth-pair.md).** In every dimension for
+  **each pair**, write h=1/4−∑(κ−1/2)² and e=∑(3+s) over the marked eigenvalues
+  of S=2E. Then τ(E⁵)−τ(E⁴)/2 + 5(Q−20)/4 + 5h/12 + 8/125 ≥ 9e/4.
+  A one-variable polynomial certificate verifies the comparison after elimination
+  of the cubic moment. The averaged test enters the full spectral relaxations.
+* **[Theorem 3.48bb](exclusions/135-joint-fourth.md).** With Δ=∑(9/4−v²) over
+  the marked eigenvalues −v of E, **640 τ(E⁴) + 40 D + 480 Δ ≤ 135 + 464(Q−20)**.
+  At Q=20 the projection bound is sharp before imposing the event constraints.
+  Each marked 3+s is at most two, with a termwise bound from every pair of
+  principal cosines. Both tests apply in arbitrary dimension.
+* **[Theorem 3.48bc](exclusions/136-four-all.md).** The three moment inequalities
+  of Corollary 3.48aw extend to all dimensions on the top eighteen positions,
+  with explicit errors proportional to e. For corrected moments the errors
+  become gains of at least **16e** for τ(S⁴) and **295e** for τ(S⁶).
+* **[Theorems 3.48bd–be](exclusions/137-missing-factor.md).** For every ordered
+  pair A,B of ten-event contexts some event in A shares a B-neighbour with
+  **at least six** other A events, even with arbitrary third context. More
+  generally when only A has size ten, the graph on A joining pairs with no
+  common B-neighbour cannot admit a fractional 4-factor. The proof combines
+  reflection and incidence inequalities on the same contact coefficients.
+* **[Theorems 3.48bf–bg](exclusions/138-transfer-stars.md).** Opposite two
+  ten-event contexts every pair of events in the third has total deficit
+  greater than .0018. In (10,10,10) if ‖A(BC−CB)A‖²_F ≤ 3/40 then all
+  vanishing ordered transfers between distinct A events have a **common endpoint**.
+  In particular all strict neighbourhood inclusions on the two sides in A
+  involve a single event. At total commutator cost R≤.00000729 all six
+  neighbourhood families are antichains.
+* **[Theorem 3.48bh and Proposition 3.48bi](exclusions/139-robust-commutator.md).**
+  In any dimension Q−20 ≤ 3(1−W)/8 + 18000 R, with W the average squared Frobenius
+  norm of the three compressions of S² and R the total squared commutator cost.
+  Four diagnostic points lie strictly inside the convex hull of (Q,W,R,D) of ordinary
+  projection triples with the required cyclic trace. Linear tests on those four
+  coordinates alone using only this projection geometry cannot separate them.
+* **[Theorems 3.48bj–bk and Proposition 3.48bl](exclusions/140-hermitian.md).**
+  In dimension 19 two Hermitian cyclic compressions imply Q≥20, with equality
+  exactly for simultaneous principal alignment. If all three are Hermitian (R=0),
+  the reduced projections split into real blocks of dimension two or four and
+  Q≤20+5/2−3·2^(−1/3). This does not imply real event vectors. In arbitrary
+  dimension R=0 forces Q≤23−2√2, and Q>20 requires a repeated eigenvalue.
+* **[Theorem 3.48bm](exclusions/141-sign-range.md).** For the largest unmarked
+  negative magnitude u and positive value v of S, one has
+  3v+u+7(u−v)²/12 < 4 and a sharper cubic test near u=v. A single
+  interval for u (or for Q in dimension 19) now constrains every degree
+  and every projection word through length two. At Q=20 in dimension 19,
+  each sign occurs at least twice, so rank E≥4.
+* **[Theorems 3.48bn–bo](exclusions/142-marked-cap.md).** In all dimensions
+  Q>18+17/200, e<7/4 and Q+60e/49≤81/4. The fifth-moment lower bound
+  in Theorem 3.48ba gains the complete marked correction and a positive
+  multiple of the marked energy, raising its right side from 9e/4 to at least 21e/5.
+* **[Theorem 3.48bp and Example 3.48bq](exclusions/143-global-star.md).**
+  All three contexts have the star property of Theorem 3.48bg if R≤1/8,
+  if W−16R/3≥−2/7, or if even one reduced cyclic product has real spectrum.
+  The diagonal transfer equations alone admit an exact real example with
+  two disjoint missing transfers in every context and a support triangle.
+* **[Corollary 3.48br](exclusions/141-sign-range.md#a-quantitative-two-sign-consequence-in-dimension-19).**
+  In dimension 19, |Q−20|≤10⁻⁷ forces two magnitudes above 1/30000000 on
+  **each sign** of S. At Q=20 the second magnitudes differ by a factor of at most 32.
 * **Lemma 3.49.** An added edge whose colouring overlaps straddle −1/2 changes neither the maximal dimension nor the
   colouring rank. Perkel plus eight unusable edges shows that d_max + r_v = N can fail.
 
 ### 3.9 What remains open, and bounded searches
+
+Before Theorem 1.16 the state of (10,10,10) was as follows (see the [global model, proof checks and numerical
+diagnostics](search/degree30/README.md)). In every dimension
+[Theorem 3.48bm](exclusions/141-sign-range.md) requires at least one
+sign of the frame spectrum to have seventh magnitude moment no larger
+than its sixth, on the top eighteen positions. Four previous **relaxed
+points** violate both alternatives. Neither alternative was excluded by itself. In dimension 19 the remaining overlap range was
+39/2 + 3 − 3√3/2 < Q < 81/4 − 10⁻⁶. The centre Q=20 still allowed
+rank four or more for E.
 
 Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
 
@@ -503,8 +792,8 @@ Search logs: [12-search-campaigns](exclusions/12-search-campaigns.md).
   Proposition 1.15 constrain it, and every remaining linear identity follows from the spectral identity. A closure has to
   use the trine part, the eight singular values 1/2 of each pair. Is every extremal graph a blow-up of H33 (Proposition 1.10)?
 * Sub-cases of (10,10,10) that the arguments of this section leave open, so that they rest on Theorem 1.16 alone:
-  non-uniform probabilities with one or two isoclinic pairs; non-aligned triples; uniform probabilities (8,700 degree
-  profiles); the scalar case (55 profiles).
+  non-uniform probabilities, among them aligned triples with non-scalar E² and non-aligned triples. Theorem 3.28a
+  covers uniform probabilities and the scalar case.
 * **Structured families (11 December).** Vertex-transitive graphs are excluded by an exhaustive numerical scan
   (§4.1). Supports with a context-rotating automorphism of order 3 reach ϑ = 2.9160, and block systems with a
   context-exchanging involution reach 2.866 (heuristic searches with positive controls, §3.6).
@@ -697,11 +986,225 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   8m(R)m(S) + m(R) + m(S) ≤ 1, which bounds |R| and |S| for two 10-event contexts. An identity for Σc_bc_b′ over pairs
   with common neighbours gives a second proof of the counting step of Theorem 1.2. *Idea:* ⟨g_x|F|P_Sψ⟩ = 0 and
   Cauchy–Schwarz with ‖Eg_x‖² = u_x/4.
+* **[Proposition 3.93a (at most five far pairs)](exclusions/21-far-pairs.md).** In a ten-event context A,
+  at least 40 of the 45 pairs have a common neighbour in B or C, regardless of the other context sizes.
+  For each event, its total support degree plus its number of far partners is at most |B|+|C|−10.
+  Five disjoint far pairs require |B|, |C| ≥ 20. The proof uses the E-budget on the events with
+  common neighbours. Equality for a perfect matching forces a fractional triangle decomposition
+  of the complete graph minus that matching on each side.
+* **[Proposition 3.93b (weighted common-neighbour test)](exclusions/22-ten-row-bound.md).** Project ten
+  linear combinations of the event vectors onto their respective neighbourhoods. Minimizing over the
+  unknown overlaps gives a rational test on the three incidence matrices. One fixed formula rejects
+  476 archived labelled supports but misses 26 later examples. Two
+  [degree-dependent tests](exclusions/22-ten-row-bound.md#two-degree-dependent-tests)
+  each reject all 502 with rational arithmetic. Universal coverage is open.
+* **[Theorem 3.93c (three or four neighbours per side, computer-assisted)](exclusions/23-degree-moments.md).**
+  In (10,10,10), if all degrees into individual other contexts are three or four then the support has at most
+  103 edges. At least four events must have two threes. This excludes the pattern with one three and one four
+  at every event, in any dimension. The same edge bound holds for triangle-free tripartite supergraphs in the
+  degree range. The integer certificate couples the nine partners of a root by their common-neighbour counts.
+* **[Theorem 3.93d (projection extension, computer-assisted)](exclusions/25-projected-pairs.md).**
+  In (10,10,10), **some event has at most two or at least five neighbours in one other context**.
+  Even a triangle-free supergraph with all sixty side degrees in {3,4} is impossible. Project each
+  root onto its shared neighbours and count the same inner products again by the middle event.
+  A second integer certificate excludes the entire remaining degree range of Theorem 3.93c.
+* **[Theorem 3.93e (including degree five, computer-assisted)](exclusions/25-projected-pairs.md).**
+  In (10,10,10), if all side degrees are at least three then some event has degrees (6,3) or (6,4)
+  up to order. The proof extends the projected Gram certificate to all side degrees in {3,4,5}.
+* **[Theorem 3.93f (total degree ten, computer-assisted)](exclusions/25-projected-pairs.md).**
+  In (10,10,10), if all side degrees are at least three then some event has total degree ten.
+  Thus there is a (6,4) event or both a (6,3) and a (5,5) event, up to order. This also applies
+  to every triangle-free tripartite supergraph of the support meeting the minimum degree condition.
+* **[Theorem 3.93g (four available partners)](exclusions/28-six-neighbours.md).**
+  Under the same minimum, let x have six neighbours in B and m neighbours D in C.
+  For m=4, D and the four remaining B-events form K₄,₄ minus a perfect matching.
+  Each missing edge has its own common neighbour in A in the actual support, and 9p(D)<3.23.
+  For m=3, 9p(D)<2.59, improved to 2.06 if a row is full or a missing edge lacks such a witness.
+* **[Theorem 3.93h (five-row expansion, computer-assisted)](exclusions/29-five-neighbours.md).**
+  In a ten-event context, any five rows each seeing at least three events of another context
+  jointly see at least six, provided that at least one of the two other contexts has size at most
+  eleven. In (10,10,10) with all side degrees at least three, this rules out type (5,5) and
+  forces a (6,4) event. The proof uses 81 integer matrices of order eleven.
+* **[Theorem 3.93i (local (6,4) obstruction)](exclusions/30-six-four.md).** Suppose x in A
+  sees six events in B and four in C. Write U for its four B-nonneighbours and D for its
+  four C-neighbours. Some member of D sees at most two in B, or some member of D ∪ U sees
+  at most two in A. The final two inequalities use only matrices of order two and three.
+* **[Theorem 3.93j (minimum side degree, computer-assisted)](exclusions/30-six-four.md#5-the-minimum-degree-conclusion).**
+  In any (10,10,10) realization, **some event has at most two neighbours in one other context**.
+  This remains true in every triangle-free tripartite supergraph of the support on the same contexts.
+  Theorem 3.93f forces total degree ten under the contrary hypothesis, and Theorems 3.93h–i exclude
+  both possible types. A [direct proof](exclusions/31-minimum-side-degree.md) uses a single
+  integer certificate after restricting the neighbourhoods available to common neighbours.
+  A [smaller proof by reflection](exclusions/31-minimum-side-degree.md#a-smaller-proof-using-reflection)
+  reduces the certificate to 791 PSD blocks and needs no quantitative probability floor.
+  [Exact positive controls](search/degree30/audit_h33.py) verify the shared identities on H33
+  and on a (10,20,21) refinement with every side degree at least three.
+* **[Theorem 3.93k (middle Hall inequalities)](exclusions/32-middle-hall.md).**
+  In any two positive ten-event contexts every set of four, five or six events on one side
+  sees strictly more events than its size on the other. The third context is unrestricted.
+  The proof is analytic. It tests a shifted projection of each column against its adjacent
+  rows and uses the integrality of their degrees. In particular (6,4) and (5,5) are excluded
+  without any hypothesis on the other events.
+* **[Theorem 3.93l (two-row expansion)](exclusions/33-two-hall.md).**
+  Any two events in a positive ten-event context together see at least three events of
+  each other context, even when their sizes are unrestricted. A single positive definite
+  integer matrix of order nine suffices for the three-edge pattern. In particular a pair
+  of ten-event contexts has no 2 × 8 or 8 × 2 zero rectangle.
+* **[Theorem 3.93m (strict total degree bound)](exclusions/34-strict-total.md).**
+  In any (10,10,10) realization and in every triangle-free tripartite supergraph of the
+  support, **each event has total degree at most nine**. For the (7,3) split, the event
+  itself gives a second direction on which to test the middle Hall estimates. The other
+  splits are excluded by Theorems 3.93k–l and Proposition 3.116b. Together with 3.93f
+  this gives another proof of 3.93j.
+* **[Theorem 3.93n (three-row expansion)](exclusions/35-three-hall.md).**
+  In any two positive ten-event contexts every set of three or seven events on one
+  side sees strictly more events than its size on the other, with arbitrary third context.
+  A tight triple would induce a six-cycle. Two integer matrices of order 22 exclude
+  any fourth row touching the cycle, and the isolated cycle contradicts a norm bound.
+  Together with 3.93k–l, this leaves **only sizes one and nine** for a nonempty proper
+  tight Hall set, each requiring an event with just one neighbour.
+* **[Theorem 3.93o (degree-two rows)](exclusions/37-forest.md).**
+  In any direction between two positive ten-event contexts, the two-element
+  neighbourhoods form a simple forest with at most five edges and at most three
+  edges per component. If a singleton occurs in that direction, there are at most
+  three two-element neighbourhoods and they are pairwise disjoint. The third context
+  is unrestricted. Twelve integer matrices exclude the forbidden subgraphs.
+* **[Theorem 3.93p (a (7,2) event, computer-assisted)](exclusions/38-seven-leaf.md).**
+  In (10,10,10), if x sees seven in B and two in C, its two C-neighbours each
+  have at least two actual B-neighbours. Their B-neighbourhoods are two distinct
+  pairs in the three remaining columns, or one pair and the full triple. The
+  proof gives a separate inequality for any eight rows missing a common column.
+* **[Theorem 3.93q (triple containing a leaf)](exclusions/39-leaf-triples.md).**
+  In any positive ten-event context, any three rows including one with a single
+  neighbour in B see at least five B-events together. In (10,10,10) this excludes
+  any B-leaf among the three C-neighbours of an event seeing six in B and three in C.
+* **[Theorem 3.93r (both directions together)](exclusions/40-low-mass.md).**
+  In each context of a (10,10,10) realization at least three events see at least
+  three neighbours in **each** other context. If there is a singleton in that context,
+  at least four events do so. The proof bounds the probability carried by the
+  small forests, retaining one extra row in the case of four disjoint edges.
+* **[Theorem 3.93s (three rows seeing four columns)](exclusions/41-comparable-triples.md).**
+  Between two positive ten-event contexts such rows have three pairwise incomparable
+  neighbourhoods, each of size two or three. This leaves five patterns opposite a
+  (6,3) event. Every four-column neighbourhood contains at most one other neighbourhood,
+  and every two-column neighbourhood is contained in at most one three-set.
+* **[Theorem 3.93t (degree-two paths)](exclusions/42-degree-two-star.md).**
+  In any positive ten-event context, at most two rows of degree two towards B
+  can meet the same column of B. The other sizes are unrestricted. Thus the
+  forest in Theorem 3.93o is a union of paths, and four patterns remain in 3.93s.
+* **[Theorem 3.93u (two edges per component)](exclusions/43-degree-two-path.md).**
+  In any positive ten-event context, the three degree-two neighbourhoods {1,2},
+  {2,3}, {3,4} cannot occur together. Between two tens, **only isolated edges
+  and two-edge paths remain**. Opposite a (6,3) event, the three patterns left in
+  Theorem 3.93s all contain an actual induced six-cycle with three different
+  actual witnesses for its three missing pairs. [The projected inner products](exclusions/43-degree-two-path.md#5-a-signed-lower-bound-at-every-hole)
+  at the holes are strictly positive. Each of the seven other rows also requires
+  a witness at one of the four columns.
+* **[Theorem 3.93v (a singleton and pairs)](exclusions/44-leaf-pair.md).**
+  In any positive ten-event context, if one row sees just one column of B, at most
+  one row sees exactly two columns of B. The other context sizes are arbitrary.
+  This strengthens Corollary 3.116d by testing which rows can meet the singleton column.
+* **[Theorem 3.93w (a singleton excludes all pairs)](exclusions/45-leaf-edge.md).**
+  In any positive ten-event context, **a single neighbour on one side forces
+  all nine other rows to see at least three on that side**. This supersedes
+  Theorem 3.93v. The proof records external contacts on just three columns.
+* **[Theorem 3.93x (weighted extra row)](exclusions/46-deficit.md).**
+  In each context of a (10,10,10) realization **at least four events see at least
+  three neighbours on both sides**. In a context containing a singleton there
+  are at least seven. The other low rows there have disjoint neighbourhoods
+  of size two on the opposite side. The proof uses the least deficit among
+  the extra rows in each group.
+* **[Theorem 3.93y (a singleton with five or more neighbours back)](exclusions/47-leaf-nested.md).**
+  In any positive ten-event context, if x sees only b in B and b sees at least
+  five rows, each other row seeing b has at least four B-neighbours. There
+  are at least 32 edges between these two contexts.
+* **[Corollary 3.93z (forced matching edges)](exclusions/49-matching-core.md).**
+  In any pair in (10,10,10), remove all singleton edges with their endpoints.
+  The remaining graph has strict Hall expansion for every nonempty proper subset.
+  Exactly the singleton edges occur in every perfect matching.
+* **[Theorem 3.93aa (witnesses for a two-edge path)](exclusions/50-path-cover.md).**
+  In a positive ten-event context, if two rows see {1,2} and {2,3}, every other
+  row shares an actual third-context neighbour with at least one of columns
+  1,2,3. There is a strictly positive projected overlap at such a missing
+  pair. In particular no other row sees all three columns.
+* **[Theorem 3.93ab (a (7,2) event forces a two-edge path)](exclusions/53-nested-seven.md).**
+  In (10,10,10) the nested pair and triple in Theorem 3.93p are impossible.
+  Only two **actual** pairs with one common column remain. Their two missing
+  contacts have distinct actual witnesses in the context of x. This reduction
+  uses all fifteen possible counts in the reverse direction.
+* **[Theorem 3.93ac (every row witnesses both pairs)](exclusions/55-path-exception.md).**
+  In (10,10,10), if d,e in C see {1,2},{2,3} in B, then **no other row
+  contains either pair**. For every other w in C there are actual paths
+  d–B–A–w and e–B–A–w. This also applies to the path forced by 3.93ab.
+* **[Theorem 3.93ad (at most four low rows per direction)](exclusions/56-five-low.md).**
+  Between two positive ten-event contexts at least **six** rows see three or
+  more columns. To exclude both five-edge forests of 3.93u, retain a row
+  of maximum remaining mass and all the column projections. The third context
+  may have arbitrary size.
+* **[Theorem 3.93ae (at most one two-edge path)](exclusions/57-two-paths.md).**
+  In any direction between positive ten-event contexts at most one column
+  can meet two degree-two rows. Consequently in (10,10,10) at most one
+  event in C has degrees (7,2) into A,B in that order.
+* **[Theorem 3.93af (reverse counts at (7,2))](exclusions/59-path-seven.md).**
+  In a maximal triangle-free extension, let x in C see seven in A and just
+  b,d in B. Each of b,d sees two to five in C, they see at most three
+  in common and **four to seven in union**. Integer certificates remove
+  28 of 43 profiles of the two neighbourhood sizes and their intersection.
+* **[Theorem 3.93ag (four low rows force witnesses)](exclusions/61-four-antichain.md).**
+  In a direction between positive ten-event contexts with four degree-two rows,
+  no outside row contains one of the four pairs. Each of the four rows has an
+  actual path through B then A to each outside row. This uses a positive
+  semidefinite test for the occurrence of even one containment.
+* **[Theorem 3.93ah (four disjoint pairs)](exclusions/68-path-four.md).**
+  Between two positive ten-event contexts, any four rows with degree two
+  toward the other context have **pairwise disjoint** neighbourhoods.
+  A two-edge path therefore allows at most three such rows in that
+  direction. The third context has arbitrary size.
+* **[Theorem 3.93ai (global uniqueness of a (7,2) event)](exclusions/71-unique-seven.md).**
+  In any (10,10,10) extension **at most one event among all thirty** has
+  degrees seven and two in either order. If x in C sees seven in A and two
+  in B, then t_x=9p_x<1/2 and no other event of C or B has side degree
+  seven. In a maximal extension the only possible singleton then goes
+  from an A-neighbour of x to a B-nonneighbour of x.
+* **[Theorem 3.93aj (at most three low rows in either direction)](exclusions/72-disjoint-four.md).**
+  In any two positive ten-event contexts at most three rows on either
+  side have degree at most two. Together with Theorem 3.22e this
+  gives **at least 28 edges** between the two contexts, with equality
+  forcing degree sequence (2³,3⁶,4) on at least one side.
+  The third context has arbitrary size.
+* **[Theorem 3.93ak (a (7,2) event excludes all singletons)](exclusions/74-seven-singleton.md).** In any triangle-free extension containing a (7,2) event, every other event has both side degrees in 2..6. Four integer certificates eliminate the remaining possible singleton of Theorem 3.93ai, also without global maximality.
+* **[Theorem 3.93al (matching opposite contacts)](exclusions/76-opposite-contacts.md).**
+  In a maximal extension, twelve of the fifteen reverse profiles at a (7,2) event remain.
+  Its two neighbours on the small side cannot both have reverse degree five, and
+  if they share only that event neither has reverse degree five.
+* **[Theorem 3.93am (a path beside an isolated pair)](exclusions/82-path-isolated.md).**
+  When three rows see {1,2}, {2,3} and {4,5}, none of the seven others
+  sees a whole pair. Each has an actual ordered path from each of the three rows.
+* **[Theorem 3.93an (coupled triples)](exclusions/83-opposite-triples.md).**
+  In each context of a (10,10,10) realization at least five events have
+  at least three neighbours on both sides. Coupled variance tests exclude
+  six distinct low events split three and three.
+* **[Theorem 3.93ao (a path against an opposite triple)](exclusions/90-path-pair-against-triple.md).** If three rows have pairs {1,2}, {2,3}, {4,5} on one side, every two-edge path on the other side uses at least one of these rows. Two triples of this form in opposite directions share at least two rows, forcing at least two (2,2) events.
+* [Joint constraints with low events allowed](exclusions/97-global-moments.md) match the degree and
+  probability information of 95 one-context patterns to the pair moments. A second projection strengthens
+  the Gram tests and passes exact controls on H33 and its refinement. The full exclusion remains open.
+* The [path constraints](exclusions/109-walks.md) couple integer neighbour counts, squared overlaps,
+  and cancellation between repeated paths. Run `search/degree30/run_whole.py --walks` to assemble
+  the enlarged relaxation. These necessary conditions do not establish nonexistence.
+* The [full averaged model](exclusions/103-whole.md) allows every surviving ordered degree.
+  It can additionally retain the two neighbours of each degree-two event and apply the angle
+  constraints in every dimension or just in dimension 19. Numerical shifts alone are inconclusive.
 * **Theorem 3.94 (no small probabilities in a 10-event context).** In a 10-event context whose other two contexts have
   at most 11 events, every probability exceeds 1/1050, and 1/326 if both have 10 events; this covers (10,10,10),
   (10,10,11) and (10,11,11), not (10,10,12). *Idea:* compress Π_B and Π_C to the span of the other nine events of A,
   combine an integrality inequality for the traces of their squares with trace identities and the edge formula; the
   resulting scalar inequality is monotone in c and fails at the two thresholds.
+* **[Theorem 3.94a (weighted nine-event bound)](exclusions/19-small-probabilities.md).** For a ten-event context
+  with N events outside it, every probability exceeds 1/132, 1/200, 1/400 or 1/1050 for N = 20, 21, 22 or 23
+  respectively. Even with the third context unrestricted the bound is 1/800 for a partner of size 10 and
+  1/3000 for size 11. The proof uses a weighted norm on the other nine events to control the degrees of
+  their neighbours, together with a sharper trace estimate. In (10,10,10) the ratio of any two probabilities
+  exceeds 3/44. This excludes the entire range c_a ≤ 0.045c_b in Proposition 3.116(f).
 * **Proposition 3.95 (rank two with seven common trine planes).** If a 10-event context A has r = 2 and seven common
   trine planes, its tail is a plane L with tr(P_LΠ_YΠ_Z) = −1/8, and P_LE²P_L = P_L/4 + T_L + T_L† > 0 with trace 1/4.
   In (10,10,x) the seven planes are common to all three contexts, and either the other 10-event context B has rank one
@@ -728,7 +1231,7 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   has rank two; a pair with very small degrees forces such an event in the other pairs (for x = 10; in part for
   x = 11, 12), and the deficiencies of the three pairs sum to at least 0.52. *Idea:* the tail numbers ϑ equal the sums
   Σ|κ_j² − 1/4| of the pairs; Proposition 3.90 and Lemma 3.98.
-* **Proposition 3.100 (dimension 19).** In dimension 19 every probability exceeds 1/326. For each ordering (X, Y; Z) the 10 × 10 matrix
+* **Proposition 3.100 (dimension 19).** In dimension 19 every probability exceeds 1/326 (now 1/132 by Theorem 3.94a). For each ordering (X, Y; Z) the 10 × 10 matrix
   Y_XY − Y_XZY_ZY has rank 9, kernel spanned by (s_y), and all 9 × 9 minors non-zero; so a zero block, in particular a
   pair of sets at distance at least 3, has |T| + |S| ≤ 9. Also σ_BC ≥ 1/4 − tr(E²)/2 on ψ^⊥, with equality only if E
   commutes with A′. *Idea:* S_X + S_Z = C^19; the spectral moments of E.
@@ -804,14 +1307,136 @@ Proposition 3.104 in `search/minimality_work/round6/` (`rank2/`, `seven2/`, `d19
   two-subspace blocks of (Y′, Z′), and Ky Fan's minimum principle on X′ ∩ w_x^⊥ (Proposition 3.83(e)).
 * **Proposition 3.115 (two events of a 10-event context).** For a ∈ A, Eg_x = −(s_as_x/(1 − c_a))Eg_a + Ev_x (x ≠ a)
   with Σ_x‖Ev_x‖² = 2c_a/(1 − c_a); the events x with Re T_ax ≤ 0 (T_ax the 3-path sum of Proposition 3.72) have total
-  probability at most (1 − c_a)u_a/8 < 1/8, and in dimension 19 there are none if u_a ≤ 4/163. *Idea:* Proposition 3.83(e)
+  probability at most (1 − c_a)u_a/8 < 1/8. In fact there are none if A has at most seven rigid events,
+  by [Proposition 3.72(a) and the probability sum](exclusions/19-small-probabilities.md#6-a-separate-sharpening-of-the-3-path-condition). *Idea:* Proposition 3.83(e)
   and Cauchy–Schwarz.
 * **Proposition 3.116 (dimension 19: an event with a single neighbour in a context).** If N_B(a) = {b} in dimension 19,
   then β_8(B, C) ≤ 2c_a/(1 − c_a) ≤ 1/12, every other event of A has c ≥ 16/225, a is joined by 3-paths with Re T_ax > 0
-  to at least eight of the other nine events of A, an exact identity relates c_b − c_a to m(N_A(b) ∖ a), and
+  to all nine other events of A by the preceding sharpening, an exact identity relates c_b − c_a to m(N_A(b) ∖ a), and
   |N_A(b)| = 2, 3, 5 and ≥ 6 need c_a/c_b > 0.2353, 0.0582, 0.0450 and 0.1137 respectively (and |N_A(b)| = 2 needs
   c_b < 0.0978). *Idea:* Propositions 3.114 and 3.115 for x = a, and the column identity from the proof of
   Proposition 3.91(b).
+* **[Propositions 3.116a–b (single neighbours)](exclusions/20-single-neighbour.md).** For |A| = 10 and
+  N_B(a) = {b} in any dimension, 2 ≤ |N_A(b)| ≤ 6 and c_a ≤ 14/351. Reverse degrees two and six require
+  c_a/c_b > 1/4 and > 1/3 respectively. In (10,10,10) the ratio exceeds 7/100 in all cases and 1/14
+  unless the reverse degree is four. **Two successive single-neighbour steps a → b → z are impossible.**
+  Bessel would give c_a ≤ 1/121 and then c_b < 1/40. Retaining the term at b in the proof of
+  Theorem 3.94a rules out that entire range.
+* **[Proposition 3.116c (neighbour of a leaf, computer-assisted)](exclusions/36-leaf.md).**
+  In (10,10,10), if x in C sees just b in B, then b sees two to five in C, at least
+  two in A and **at most eight in total**. This holds in every triangle-free extension
+  preserving the leaf. The five integer certificates compare pairs of C-events grouped
+  by common neighbours with the same sums grouped by their intermediate event.
+* **[Corollary 3.116d (singletons and degree two)](exclusions/36-leaf.md#a-leaf-and-three-degree-two-rows).**
+  In any direction in (10,10,10), a singleton neighbourhood allows at most two
+  two-element neighbourhoods on its side. Consequently at least seven rows see
+  at least three columns in that direction.
+* **[Proposition 3.116e (five neighbours back)](exclusions/48-reverse-five.md).**
+  In (10,10,10), suppose x in C sees only b in B and b sees five in C.
+  The four other rows seeing b have B-degree 4–5 and A-degree 2–4.
+  The five rows missing b have B-degree 3–4 and A-degree 2–5.
+* **[Theorem 3.116f (at most four neighbours back)](exclusions/51-reverse-limit.md).**
+  In (10,10,10), if x in C sees only b in B, then **b sees two, three or four in C**.
+  This holds in every triangle-free extension preserving that singleton. Eleven
+  integer certificates exclude five by projecting the same groups of rows
+  through both other contexts and testing all partners of a row simultaneously.
+* **[Proposition 3.116g (opposite a singleton)](exclusions/52-leaf-four.md).**
+  In any maximal triangle-free extension in (10,10,10), if x in C sees
+  only b in B, then **x sees at least five in A** and b sees at most five
+  in A. The proof retains the second row seeing b in the excluded case.
+* **[Proposition 3.116h (a singleton excludes a (4,4) column)](exclusions/54-four-four.md).**
+  In (10,10,10), if x in C sees only b in B and b sees four in C, then b
+  sees at most three in A. This holds in every extension preserving the singleton.
+* **[Proposition 3.116i (the second row at reverse degree two)](exclusions/58-leaf-gap.md).**
+  In a maximal triangle-free extension in (10,10,10), suppose x in C sees
+  only b in B and b sees just x,u in C. If x sees h in A, then u sees
+  **two to min(4,h−2)** in A, three to five in B and at most eight in total.
+* **[Proposition 3.116j (the second row is high on both sides)](exclusions/60-leaf-low.md).**
+  In Proposition 3.116i, u has at least **three** neighbours in A as well.
+  Thus if h=5 then u has exactly three in A. The proof separates ten cases
+  by counting the additional contacts at two proposed A-neighbours of u.
+* **[Proposition 3.116k (two disjoint triples)](exclusions/62-reverse-partition.md).** If x in C sees only b in B and b sees four in C and two in A, the two A-neighbours of b partition the remaining six C-rows into triples by actual contacts. Each missing contact across this partition has an actual common neighbour in B.
+* **[Theorem 3.116l (reverse degree four forces three actual contacts)](exclusions/63-four-balanced.md).**
+  In (10,10,10), if x in C sees only b in B and b sees four events of C,
+  then b sees **exactly three events of A**, all by actual contacts.
+  Reflected Bessel inequalities, a difference of projections and the two
+  individual A-columns exclude the balanced partition in 3.116k.
+* **[Theorem 3.116m (a singleton with two neighbours across)](exclusions/64-two-across.md).**
+  In a maximal triangle-free extension, if x sees only b in B and b sees
+  just a,c in A, then b sees **exactly three events in C**. These are precisely
+  the events with zero actual overlap with both a and c. Each of a,c sees
+  at most six in C.
+* **[Theorem 3.116n (three plus four)](exclusions/65-seven-partition.md).**
+  In the setting of 3.116m, a and c have disjoint C-neighbourhoods of
+  sizes three and four. All seven contacts and all witnesses for the missing
+  contacts are forced on the actual support.
+* **[Proposition 3.116o (five opposite contacts at reverse degree two)](exclusions/66-leaf-path.md).**
+  In a maximal triangle-free extension, let x in C see five in A and just b
+  in B. If b sees only x,u in C, the degrees of u into A and B are
+  **(3,4) or (3,5)**.
+* **[Theorem 3.116p (maximum side degree seven)](exclusions/67-no-eight.md).**
+  In any (10,10,10) realization **all side degrees are at most seven**,
+  even after any triangle-free extension. A singleton points to a column
+  with at least three actual contacts in the third context. Its own opposite
+  degree in a maximal extension is five, six or seven. The final exclusion
+  of the partition in 3.116n uses nine integer certificates.
+* **[Theorem 3.116q (the nine other rows at reverse degree four)](exclusions/69-four-rows.md).**
+  When b sees four rows of C including the singleton x, each other row
+  has three to five neighbours on both sides. All 36 pairs among those
+  nine rows have actual common neighbours. Joining x to all seven
+  available A-events gives witnesses for all 45 pairs.
+* **[Proposition 3.116r (eight rows meet the same four columns)](exclusions/70-four-across.md).**
+  In the (3,5) case of 3.116o all eight remaining C-rows meet the four
+  B-neighbours of u other than b. No such row meets both A-neighbours
+  of x outside the three seen by u.
+* **[Proposition 3.116s (three and four at the second row)](exclusions/73-leaf-triad.md).**
+  In the setting of 3.116o the second row u must see exactly three
+  in A and four in B. Coupling the three A-columns to the six-group
+  calculation excludes the (3,5) alternative.
+* **[Theorem 3.116t (four reverse neighbours restrict all columns)](exclusions/75-four-columns.md).**
+  In the setting of Theorem 3.116q, all A- and B-events see two through six C-rows.
+  Only x can have a side degree seven. All nine other C-rows have total degree at most eight.
+  The three A-neighbours of b see a total of 8–11 C-rows counted with multiplicity.
+* **[Theorem 3.116u (a singleton facing four contacts is unique)](exclusions/77-four-unique.md).**
+  In the setting of Theorem 3.116q no other side degree equals one,
+  even in the actual support. No two columns of A and B have complementary C-neighbourhoods.
+* **[Proposition 3.116v (three common neighbours at a singleton)](exclusions/78-leaf-counts.md).**
+  In a maximal extension let x in C see only b in B and let b see just x,u in C.
+  If u sees three A-columns then each sees three to six C-rows.
+* **[Theorem 3.116w (no opposing singletons)](exclusions/79-opposed.md).**
+  In any (10,10,10) realization if x in C sees only b in B then every
+  event of B has at least two actual C-neighbours. No maximality is needed.
+* **[Theorem 3.116x (reverse four forces degrees three and four)](exclusions/80-four-cap.md).**
+  In the setting of Theorem 3.116q the C–B pair has at least 31 edges.
+  Apart from the singleton all 19 side degrees of this pair are three or four,
+  as are the nine other rows' A-degrees. Every two rows in S share a member of H.
+* **[Theorem 3.116y (no chain of singletons)](exclusions/81-chain.md).**
+  In any (10,10,10) realization a context with an outgoing singleton
+  has no incoming singleton, even on the actual support.
+  In a maximal extension two singleton arrows must therefore have a common target context.
+* **[Proposition 3.116z (coverage of the two triples)](exclusions/84-leaf-cover.md).**
+  In the setting of Proposition 3.116s, at least five of the eight
+  remaining C-rows meet the A-triple of u and at least six meet
+  its B-neighbours other than b.
+* **[Proposition 3.116aa (two remaining incidence patterns)](exclusions/85-leaf-shape.md).**
+  In Proposition 3.116z the two columns seen by x but missed by u
+  in A meet the B-triple of u in disjoint sets of sizes one and two
+  or intersecting sets of size two. Every member of that triple sees
+  exactly three or four C-rows.
+* **[Theorem 3.116ab (reverse four is impossible)](exclusions/86-four-shape.md).**
+  In any (10,10,10) realization a singleton has **two or three reverse contacts**,
+  even in any extension preserving it. With four, a pair among the three
+  other rows would share a unique H-column and no D-column. Both possible
+  remaining contact counts at that column are excluded.
+* **[Theorem 3.116ac (one outgoing singleton direction per context)](exclusions/87-double-singleton.md).**
+  Even on the actual support there is no event of side degrees (1,1).
+  In particular all singleton arrows, if more than one, have distinct sources
+  and a common target context by Theorem 3.116y.
+* **[Theorem 3.116ad (at most one singleton globally)](exclusions/88-converging.md).** At most one of the sixty side degrees can equal one, on actual supports or in any triangle-free extension. If it occurs, every other event has both degrees in 2–6. The proof excludes two singletons pointing into the same context by 35 integer certificates.
+* **[Theorem 3.116ae (reverse three versus five)](exclusions/89-three-five.md).** If x sees only b and b sees three events back, b has three or four neighbours in the third context. In a maximal triangle-free extension a singleton with five neighbours on the other side therefore has reverse degree two.
+* **[Theorem 3.116af (when b has degrees three and four)](exclusions/91-three-six.md).** If x in C sees just b in B, and b sees three in C and four in A, then every A- and B-column sees at most five in C. Every other row of C sees three to five on each side. The two other C-neighbours of b have just five possible combinations of A-degrees and intersection size.
+* **[Theorem 3.116ag (all nine nonleaf rows)](exclusions/92-leaf-caps.md).** If x in C sees just b in B, every other row of C has both side degrees in 3–5. Every column of B sees at most five in C. If b has reverse degree three, any A-column seeing six in C has B-degree two. These bounds hold on actual supports and all extensions retaining the singleton.
+* **[Theorem 3.116ah (unique low singleton)](exclusions/93-sole-leaf.md).** If x in C sees just b in B, any A-event seeing six in C sees exactly two in B. If x is the only low event in a maximal extension, it sees six or seven in A, and every A- or B-column sees three or four in C, except possible fives among the seven A-neighbours in the latter case.
 * **Proposition 3.117 (eight planes in (10,11,11): the signed overlap matrix).** In the eight-plane case,
   𝒮 = Y_AX − 2(⟨g_a|Π_{X^c}|g_x⟩) is the matrix (3s_as_x + λ̄_aφ_x) of the edge formula with the sign changed off the
   edges, 𝒮𝒮† = I − (1 − ω_X)λ̄λ^T, and the sums of products of these entries over N_X(a) ∖ N_X(a′), over common and over
@@ -3146,6 +3771,12 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 
 * [`search/ten_ten_ten/`](search/ten_ten_ten/README.md): Theorem 1.16. Two verification programs, the two integer
   certificates, the averaged model, the list of all conditions with the place of each proof, and logs.
+* [`search/unequal/`](search/unequal/README.md): three contexts of unequal sizes below 33 events, first (10,10,11) (§1.5):
+  the averaged model for three sizes, the integer certificates with two checkers, proof notes for all conditions, controls.
+* [`search/audit30/`](search/audit30/README.md): the audit of Theorem 1.16 on the branch `research/ghz31-32`.
+* [`search/degree30/`](search/degree30/README.md): the averaged model for (10,10,10) from which both proofs start.
+* [`Dialogue.md`](Dialogue.md): the open question and the rules by which the two agents work on it; their entries are
+  in `dialogues/`.
 * `search/verify_all.py`: exact verification of the 39- and 37-vertex examples (runs in under a second).
 * `search/h33.py`, `search/h33.log`, `search/h33.g6`: H33 (AG(2,3)) with exact checks: rank-20 PSD Gram matrix, state,
   3-colourings, and the uniqueness step of Theorem 1.2.

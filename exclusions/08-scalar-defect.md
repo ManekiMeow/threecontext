@@ -1,5 +1,7 @@
 # The scalar-defect case (E² scalar)
 
+**Closed by [Theorem 3.28a](15-uniform-exclusion.md).** Lemma 3.29 below forces every probability to equal 1/10, which is impossible. The earlier reductions and searches are retained for reference.
+
 Full proofs for [RESULTS.md](../RESULTS.md) §3.5.
 Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
@@ -24,13 +26,8 @@ reorganisation of 7 December 2026; [README.md](README.md) maps them to the curre
   SDP duality (a theorem of alternatives against the clique-cover dual 3I + J − 3·blockJ), ϑ(H̄) < 3 holds exactly
   when some real symmetric X, supported on same-context pairs and cross non-edges, is negative definite on
   {v : equal context sums}.
-* Within dimension 19, Proposition 3.12 settles the structure of the aligned family. The remaining gap is:
-  * aligned triples with non-uniform probabilities;
-  * aligned triples with uniform probabilities, as soon as some event has a four-element neighbourhood;
-  * all non-aligned triples, where E² does not commute with the projections.
-
-  The E²-scalar sub-case is the natural next target. It has the exact weighted identity of Proposition 3.12(2), but the
-  integrality that closed Proposition 3.23 is gone once the edge weights vary.
+* Within dimension 19, the remaining candidates are nonuniform. The scalar-defect case had been a natural
+  target because of the exact weighted identity of Proposition 3.12(2).
 
   A first handle on that sub-case is the diagonal of Y⁴ = (7/9)Y² + (2/9)(2J − Y), i.e. (Y⁴)_xx = (7/9)r_x + 4/9,
   where r_x is the squared norm of row x. Split the off-diagonal entries of row x of Y² into three groups:
@@ -124,7 +121,7 @@ degree-two types leaves 476 classes. Theorem 3.27 excludes 66 of these because t
 leaving **410 necessary classes at this stage**. Theorem 3.30 below further reduces this to 55.
 These counts describe profiles, not support graphs or realizable configurations. Every remaining event has type (3,3), (3,4), (4,3), or (4,4).
 
-The next proof target is to couple these remaining zero patterns to Lemma 3.11's neighbourhood null vectors
+An earlier proof target was to couple these remaining zero patterns to Lemma 3.11's neighbourhood null vectors
 and Proposition 3.12's simultaneous weighted identities. All neighbourhood submatrices must be singular in
 transfer matrices arising from the **same three overlap matrices**. Treating their spectra or their singular
 submatrices independently loses that compatibility. An exclusion of this subcase would still leave aligned
@@ -262,7 +259,7 @@ As a regression check, the same-context obstruction rejects all 275 saved theta-
 cubic-pair archive under the scalar hypothesis. Those supports were already excluded; this is a check of
 the new analytic screen, not an additional claim about the unrestricted uniform problem.
 
-**The remaining scalar target now has 55 profiles.** Theorem 3.30 removes all saturated degree types. Write
+**Earlier reduction to 55 profiles.** Theorem 3.30 removes all saturated degree types. Write
 `t_AB,t_AC,t_BC` for the numbers of degree-four vertices on either side of each pair; equality of edge totals
 makes the two sides agree. The pair edge counts are `30+t_AB`, `30+t_AC`, `30+t_BC`. At each context the two
 sets of degree-four vertices are disjoint, so every pairwise sum of the t's is at most ten. Theorem 3.27 makes
@@ -271,9 +268,8 @@ each t positive. Up to context permutation this is exactly
     1 ≤ t₁ ≤ t₂ ≤ t₃,     t₂+t₃ ≤ 10,
 
 which has **55** solutions. All three pair supports are now irregular, with between 31 and 39 edges.
-This sharpens the earlier 410-profile reduction; it is not an enumeration of support graphs. The full
-scalar-defect problem remains open. The new target is to impose Lemmas 3.31–3.32 and the simultaneous weighted
-transfer identities on these 55 profiles, rather than searching the already excluded saturated cases.
+This sharpens the earlier 410-profile reduction; it is not an enumeration of support graphs. All 55
+profiles are now excluded by Theorem 3.28a, which uses only the uniformity conclusion of Lemma 3.29.
 
 `python search/e2scalar_support.py` checks the endpoint arithmetic, local component balance, all sixteen
 labelled contracted trees as a parity sanity check, the exact transfer norm bound, and the 55 profiles by two
@@ -335,5 +331,4 @@ in (d) on random aligned data.
   in convex form is implemented (`search/e2scalar_lifted_sdp.py`). It cannot be evaluated meaningfully until
   candidate supports exist, because every 30-event support found so far already fails the plain theta test.
 
-Closing the scalar case therefore needs one of two things. Either a quantitative version of (c), showing that a
-deviation of total T/6 cannot close the 2-path gap at every vertex at once, or a much smaller support catalogue.
+The later uniform exclusion bypasses the proposed quantitative refinement of (c) and the need for a smaller support catalogue.
