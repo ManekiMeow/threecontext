@@ -47,6 +47,16 @@ matrix tests are formed before averaging over the two tens.
   use only the nonnegative weight and the root's cap. They apply
   without requiring any fives.
 
+## Check of conditions at maximum degree six
+
+The [additional review](REVIEW_SIX.md) examines which hypotheses
+change from Theorem 1.19. It independently reconstructs the eleven
+local tests that become relevant and checks the list caps, screen
+and root weights. For both weights in this particular domain neither
+projection is available at any of the 19 root labels, so the tests
+use the five remaining marks. The review does not give a second
+implementation of every condition in the joint model.
+
 ## Reproduction
 
 The [control](control_six.py) reconstructs the domain from scratch.
