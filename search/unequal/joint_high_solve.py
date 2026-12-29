@@ -13,6 +13,15 @@ from joint_five_quick import quick_polish
 from joint_solve import solve, round_dual
 
 
+def finish(s, dual):
+    """Give the verification-only rows initial multiplier zero before fitting."""
+    size = len(s.pos)
+    if dual["yp"].shape != (size,):
+        raise ValueError("proposal does not match the base model")
+    joint_high.finish(s)
+    dual["yp"] = np.pad(dual["yp"], (0, len(s.pos) - size))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group(required=True)
@@ -38,7 +47,7 @@ def main():
         dual = solve(s, {}, eps=0, shift=True, threads=args.threads, seconds=args.sdp_seconds)
         with args.save.open("xb") as file:
             np.savez(file, **dual)
-    joint_high.finish(s)
+    finish(s, dual)
     quick_polish(s, dual, intervals=True)
     cert = round_dual(s, dual, 10**14, target=False)
     verify(s, cert)
