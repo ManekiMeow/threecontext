@@ -1,8 +1,6 @@
 # Plan after round 12
 
-**Outcome on 29 December 2026.** [Round 14](ROUND14.md) excludes $YZ$ even with just ordinary list variance added to the earlier joint model. [Round 13](ROUND13.md) had already excluded six other directional patterns. In the $[3,5]$ regime only $XYZ$ remains.
-
-**The next question is whether every maximal extension at $(10,10,11)$ must have a degree outside $[3,5]$.** This is case $(0,0)$ of the [nine-count split](joint_excess.py). Pause the other eight cases. Even excluding all nine would only force a degree one or two. The [checkpoint](CHECKPOINT31.md) records the current results. The bounds remain $31\le n_{\min}\le33$ and $d_{\min}=20$.
+**Outcome on 29 December 2026.** [Round 15](ROUND15.md) excludes $XYZ$ with no counts fixed. Together with [round 14](ROUND14.md) and [round 13](ROUND13.md), this proves that [every maximal extension at 31 events has a directed degree outside $[3,5]$](JOINT_FIVE.md#exclusion-of-degrees-three-through-five). This settles $(0,0)$ of the [nine-count split](joint_excess.py). The plan below records the original priorities. The other eight count pairs and the cases with degree one or two remain open. The bounds remain $31\le n_{\min}\le33$ and $d_{\min}=20$.
 
 ## What changes the priorities
 

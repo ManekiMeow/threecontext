@@ -1,5 +1,7 @@
 # Round 14 · 29 December 2026
 
+Update on 29 December. [Round 15](ROUND15.md) completed the proposed solve and excluded $XYZ$. The coverage below records round 14.
+
 This tests the [round 13 decision](ROUND13.md#decision) for
 $(10,10,11)$. The regime is a maximal triangle-free extension with all
 directed degrees between three and five. Both families left by round 13 have

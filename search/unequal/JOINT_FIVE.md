@@ -311,9 +311,9 @@ supplying $Z$. Count at least $5+10\cdot3=35$ from the eleven
 to one ten and at least $11\cdot3=33$ to the other. The edge count
 includes any allowed zero overlaps.
 
-Only $XYZ$ remains in this degree range, and its coincident-set
-subcase is already excluded. Extensions with a degree below three or
-above five are outside this conclusion.
+This leaves $XYZ$ in this degree range at this stage of the proof.
+The [last step](#exclusion-of-degrees-three-through-five) treats it
+without assuming anything about coincident sets in the tens.
 
 ## The ordinary variance test suffices for YZ
 
