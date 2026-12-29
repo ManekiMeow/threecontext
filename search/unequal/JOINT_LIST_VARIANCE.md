@@ -197,3 +197,6 @@ All 1,656 entries, counting both triangles, and all eight scalar forms
 agree. This audit covers the two variance families. The direct vector
 checks above test their interpretation on physical and formal examples.
 The rest of the model has its own [condition index](JOINT_INDEX.md).
+
+For the effect of leaving mixed class products free, see the
+[rank calculation and one-coordinate example](JOINT_LIST_COUPLING.md).

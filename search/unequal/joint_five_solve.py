@@ -55,6 +55,10 @@ def lean_proposal(args):
 
         joint_list_variance.split(t)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
+    if args.resolve:
+        for j, key in enumerate(t.blocks.origins):
+            if key[:2] == ("joint_quotient.py", "resolve"):
+                keep[j] = True
     if args.compact:
         extra = {
             "../degree30/twice.py",
@@ -102,6 +106,9 @@ def main():
     p.add_argument(
         "--save-only", action="store_true", help="write the numerical proposal and skip polishing"
     )
+    p.add_argument(
+        "--resolve", action="store_true", help="keep small mixed-product blocks when using --lean"
+    )
     p.add_argument("--diagonal", action="store_true", help="omit two-column cuts")
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--load", type=Path, help="Reuse a numerical proposal")
@@ -110,6 +117,8 @@ def main():
     args = p.parse_args()
     if args.save_only and (not args.save or args.out or args.load):
         p.error("--save-only requires --save and cannot be combined with --load or --out")
+    if args.resolve and not args.lean:
+        p.error("--resolve requires --lean")
     if args.compact and not args.lean:
         p.error("--compact requires --lean")
     s = joint_five.model(args.case, counts(args), args.edges, unit=False)
