@@ -1,6 +1,6 @@
 # A joint test allowing degree two in all six directions
 
-[Builder](joint_low.py) · [Checker](joint_six.py) · [Numerical proposals](joint_high_solve.py)
+[Builder](joint_low.py) · [Checks of the conditions](REVIEW_LOW.md) · [Checker](joint_six.py) · [Numerical proposals](joint_high_solve.py)
 
 Assume a positive $(10,10,11)$ realization over either field in any
 dimension and a maximal triangle-free extension whose directed degrees
