@@ -67,7 +67,7 @@ def lean_proposal(args):
     sizes = np.array([len(b) for b in t.blocks])
     take = np.repeat(keep, sizes * (sizes + 1) // 2)
     t.blocks = [b for b, k in zip(t.blocks, keep) if k]
-    dual = solve(t, {}, eps=0, shift=True, threads=args.threads)
+    dual = solve(t, {}, eps=0, shift=True, threads=args.threads, seconds=args.sdp_seconds)
     full = np.zeros(len(take))
     full[take] = dual["yb"]
     dual["yb"] = full
@@ -105,10 +105,17 @@ def main():
     p.add_argument("--quick", action="store_true", help="coordinate polish with a C++17 compiler")
     p.add_argument("--diagonal", action="store_true", help="omit two-column cuts")
     p.add_argument("--threads", type=int, default=1)
+    p.add_argument(
+        "--sdp-seconds", type=float, help="ask Clarabel to return the current proposal at its time limit"
+    )
     p.add_argument("--load", type=Path, help="Reuse a numerical proposal")
     p.add_argument("--save", type=Path, help="Save a numerical proposal before polishing")
     p.add_argument("--out", type=Path, help="Write an integer certificate after exact verification")
     args = p.parse_args()
+    if args.sdp_seconds is not None and (
+        args.load or not np.isfinite(args.sdp_seconds) or args.sdp_seconds <= 0
+    ):
+        p.error("--sdp-seconds requires a new solve and a finite positive limit")
     if args.save_only and (not args.save or args.out or args.load):
         p.error("--save-only requires --save and cannot be combined with --load or --out")
     if args.resolve and not args.lean:
@@ -124,7 +131,7 @@ def main():
     elif args.lean:
         dual = lean_proposal(args)
     else:
-        dual = solve(s, {}, eps=0, shift=True, threads=args.threads)
+        dual = solve(s, {}, eps=0, shift=True, threads=args.threads, seconds=args.sdp_seconds)
     if args.save:
         with args.save.open("xb") as f:
             np.savez(f, **dual)

@@ -289,3 +289,15 @@ the upper bound was $-2326510269577940890982688906471810609$
 in the checker's integer units. The published $Z$ certificate remains
 the reference. This test exercises the fitting algorithm on a known
 case and adds no assumptions or cases to the proof.
+
+## Keeping a time-limited iterate
+
+For a bounded run pass `--sdp-seconds N --save-only --save FILE.npz` to
+[joint_five_solve.py](joint_five_solve.py), together with the desired model
+and proposal flags. Clarabel can return a `MaxTime` iterate which is still
+useful for diagnostics. Keep the log for its status and residuals. Use
+`--load FILE.npz` with the **same model flags** to try a fit later.
+
+This limit covers the solver. Allow time for model assembly, the end of
+an iteration and writing the result. A separate fitting run or verification
+has its own cost. A time-limited point is a numerical proposal only.

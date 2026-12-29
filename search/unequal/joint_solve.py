@@ -47,7 +47,9 @@ def arrays(s):
     return E, P, G, sizes, diag, offsets
 
 
-def solve(s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100, *, shift=False):
+def solve(
+    s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100, *, shift=False, seconds=None
+):
     E, P, G, sizes, diag, offsets = arrays(s)
     n = len(s.ids)
     info("matrices", n, E.shape, P.shape, G.shape, max(sizes), E.nnz + P.nnz + G.nnz)
@@ -94,6 +96,10 @@ def solve(s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100, *, sh
     opts.iterative_refinement_max_iter = 25
     opts.tol_gap_abs = opts.tol_feas = 1e-10
     opts.max_iter = maxiter
+    if seconds is not None:
+        if not np.isfinite(seconds) or seconds <= 0:
+            raise ValueError("the SDP time limit must be finite and positive")
+        opts.time_limit = float(seconds)
     solver = cl.DefaultSolver(sparse.csc_matrix((len(c), len(c))), c, K, rhs, cones, opts)
     info("cost", solver.get_info().linsolver)
     res = solver.solve()
