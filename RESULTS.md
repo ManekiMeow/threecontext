@@ -204,6 +204,10 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   and Theorem 1.19 this leaves one to four events reaching six.
   [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
   These further arguments are separate from the check above.
+* **Single neighbours (computer-assisted).** Of the forty directed degrees starting in the two tens,
+  [at most one can be one](search/unequal/OUTGOING_LEAVES.md). Its unique neighbour sees
+  [at most four events in reverse](search/unequal/LEAF_WIDTH.md). This holds already on the
+  support of nonzero overlaps and in every triangle-free extension, without a minimum degree assumption.
 * **Open for (10,10,11).** A completion with a degree one or two, or one with every degree at least three and maximum six.
 
 ---

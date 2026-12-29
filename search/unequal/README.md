@@ -8,6 +8,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[At most one of the forty directed degrees starting in the two tens can be one](OUTGOING_LEAVES.md)** at 31 events. This applies to the actual support and to any triangle-free extension. Its target sees [at most four events in reverse](LEAF_WIDTH.md), whether that target lies in a ten or the eleven. This leaves degrees starting in the eleven unrestricted by this result.
+
 * **[Any nine events facing a ten leave probability greater than $3/100$](AUDIT_HIGH_FLOOR.md).** In particular every event of a ten facing another ten has probability greater than $3/100$. In an eleven facing a ten this bounds every pair sum. The [independent reconstruction](audit_high_floor.py) also checks the exceptional sign matrices used for the earlier probability floor.
 
 * **[At most one triple on four positions across two tens](UNIQUE_TRIPLE.md).** In either direction take three events, each with at least three neighbors in the opposite ten and with four neighbors in union. Across both directions together there is at most one such triple. Its mass is below $3/11$. The third context has arbitrary size. At 31 events with minimum degree three, this allows at most one event of the eleven reaching six in either direction.
