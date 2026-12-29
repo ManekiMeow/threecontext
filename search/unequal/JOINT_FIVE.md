@@ -313,6 +313,64 @@ Only $XYZ$ remains in this degree range, and its coincident-set
 subcase is already excluded. Extensions with a degree below three or
 above five are outside this conclusion.
 
+## The ordinary variance test suffices for YZ
+
+The [second YZ certificate](joint_five_YZ_variance.json.gz) gives the
+same exclusion without `--strata`. Of the new list tests it requires
+only the two ordinary six-column variance Grams and their scalar rows.
+It keeps the earlier incidence, path, frame and conditional conditions.
+No small mean, list frame or balance test enters either YZ proof.
+The simpler model has 60,795 nonnegative forms and 7,520 Gram blocks.
+
+```sh
+python3 -B -S joint_five_check.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --intervals --file joint_five_YZ_variance.json.gz
+python3 -B -S audit_five.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --compare --file joint_five_YZ_variance.json.gz
+```
+
+Again with $D=2^{50}$ the two arithmetic checks agree on every residual
+coefficient, every interval endpoint and the estimate
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_jx_j\right)
+&\le -709251119620980322354781006927021379420160\\
+&\quad+701548339366402089921250356418645769495778\\
+&=-7702780254578232433530650508375609924382<0 .
+\end{aligned}
+$$
+
+### How the reduction was found
+
+The [mixed-product ranks](JOINT_LIST_COUPLING.md) suggested looking
+at the dual entries pairing the two lists with degree classes. They
+were almost constant over classes for a given list and target. Let
+$M$ be the sum of variance multipliers at one root size, represented in
+the larger basis by summing the split transfers to recover the ordinary
+columns. Include the degree-dependent scalar multiplier as a rank-one
+matrix. Keep the ordinary scalar multiplier on its own row.
+
+Partition $M$ after the two lists. Write $B$ for the first two rows and
+$H$ for their leading two-by-two minor. The part $B^\top H^{-1}B$ is
+positive, and the remainder is positive with zero list rows by the Schur
+complement. Both numerical $H$ here were invertible. Project the first
+part onto the ordinary six columns, averaging the coefficients within
+each transfer target. The remaining matrix uses only the double
+transfers and degree-specific single transfers. At each root degree
+take its principal block on the two double transfers and the two
+applicable single transfers. These four columns already occur in the
+[exterior incidence Gram](JOINT_INCIDENCE.md#projected-incidence).
+Include the root size squared and exchange the target columns when the
+stored order is reversed.
+
+These operations only propose multipliers. The projection loses terms,
+and changes of basis may use equations. Fit equation multipliers by least
+squares, use the [coordinate fit](#faster-fitting-by-coordinate-updates)
+and round. The final replay builds the smaller model directly. It needs
+neither the numerical decomposition nor the larger certificate. This
+proves sufficiency for this case. It does not show that the split is
+redundant in general, or that ordinary variance is necessary.
+
 ## Faster fitting by coordinate updates
 
 The optional `--quick` flag in [the proposal script](joint_five_solve.py)

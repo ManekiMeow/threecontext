@@ -4,6 +4,14 @@
 
 The mathematical inputs are for a **positive** $(10,10,11)$ realization over the real or complex numbers in any dimension. Let $A,B$ be the tens and $C$ the eleven. Take a maximal triangle-free extension of the support between contexts. Its edges may have zero amplitude. A degree always refers to this extension and to a **single** target context. The eight earlier tests and the independent `34` test assume degrees $3,4$ in all six directions. The `X` test allows fives only out of the eleven and requires one to occur. The `Y` and `Z` tests require fives only from tens towards the eleven and only between the tens, respectively. The `XY` test requires fives in both directions involving the eleven and forbids them between the tens. The `XZ` test requires fives between tens and from the eleven and forbids them from a ten to the eleven. The `YZ55` test restricts the fives to double fives in the tens. The `XYZ55` test also requires at least one five in the eleven while retaining the same double-five condition on the tens. The [YZ test](JOINT_FIVE.md#a-five-must-also-start-in-the-eleven) requires both directions from the tens and forbids a five in the eleven, with no restriction to coincident sets. These tests alone cannot settle the 31-event question.
 
+The [second YZ proof](JOINT_FIVE.md#the-ordinary-variance-test-suffices-for-yz)
+uses a subset of the indexed YZ rows. For its own usage counts run
+
+```sh
+python3 -B -S index_joint.py --case YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --intervals --file joint_five_YZ_variance.json.gz
+```
+
 ## Replaying the index
 
 Run from this directory with Python 3.11 or later and assertions enabled. These commands need only the standard library and the repository.
