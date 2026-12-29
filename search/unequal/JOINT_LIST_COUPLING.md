@@ -133,3 +133,7 @@ checker, which already retains them in every model.
 the combinations directly used in the variance test. There is also a
 [14-column test](JOINT_LIST_BALANCE.md) independent of all mixed
 coordinates, and a [centered frame test](JOINT_LIST_FRAMES.md).
+
+For the stratified test together with the local mean Gram, one can
+[eliminate the mixed coordinates exactly at either root size](JOINT_LIST_PENCIL.md)
+using a single positive parameter.
