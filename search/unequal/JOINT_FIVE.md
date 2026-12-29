@@ -1,5 +1,7 @@
 # Which contexts can have degree five?
 
+**[Conclusion](#exclusion-of-degrees-three-through-five)** — Every maximal extension has a directed degree outside $[3,5]$. The intermediate restrictions below record the steps in the proof.
+
 See the [plan](PLAN31.md) and the [prior 3–4 result](JOINT_SHORT.md). Consider a maximal triangle-free extension at $(10,10,11)$ with all six directed degrees between three and five at every applicable vertex. Thus every event has two degrees in this range. Use [joint_five.py](joint_five.py). The case label lists **exactly** the families present. The label `34` means that no five occurs.
 
 * $X$ counts events in the eleven with a five towards at least one ten.
@@ -413,3 +415,81 @@ useful for diagnostics. Keep the log for its status and residuals. Use
 This limit covers the solver. Allow time for model assembly, the end of
 an iteration and writing the result. A separate fitting run or verification
 has its own cost. A time-limited point is a numerical proposal only.
+
+## Exclusion of degrees three through five
+
+**Theorem.** For a positive $(10,10,11)$ GHZ realization over either
+field in any dimension, **every** maximal triangle-free extension
+has an event with at most two or at least six neighbors in some
+one other context.
+
+Here the graph starts with the nonzero overlaps between contexts.
+One may add cross edges of zero overlap until every missing cross
+edge has a common neighbor. All degrees in the theorem refer to the
+resulting extension. The [pair domain](JOINT_INDEX.md#profile-coverage-before-the-first-row)
+uses the [30-event exclusion](../audit30/README.md) and the minimum
+context size ten to rule out mergers.
+
+**Proof.** Fix such an extension and assume every directed degree is in
+$[3,5]$. Record which of $X,Y,Z$ are positive. There are exactly eight
+possibilities for this subset, including the empty set. Their direct
+certificates are
+[34](joint_five_34.json.gz), [X](joint_five_X.json.gz),
+[Y](joint_five_Y.json.gz), [Z](joint_five_Z.json.gz),
+[XY](joint_five_XY.json.gz), [XZ](joint_five_XZ.json.gz),
+[YZ](joint_five_YZ.json.gz) and [XYZ](joint_five_XYZ.json.gz).
+The first seven were checked above. The two auxiliary tests with
+suffix `55` and the earlier chain for degrees three and four are
+unnecessary for this argument.
+
+For the last case keep all 2,420 ordered pair profiles and impose
+$X,Y,Z\ge 1$ with the [marked products](#products-before-averaging)
+and [weighted root tests](JOINT_FIVE_MARKS.md). Leave the counts and
+all edge totals free. A double five in a ten contributes to both $Y$
+and $Z$. The sets counted by $Y$ and $Z$ may overlap arbitrarily
+subject to the model. The only new list test relative to the
+[earlier XYZ proposal](ROUND14.md#next-decision) is
+[ordinary variance](JOINT_LIST_VARIANCE.md), with one six-column Gram
+and one squared norm per root size. Both matrices and both scalar rows
+have nonzero multipliers. There is no degree-resolved variance test.
+
+From this directory, run the following with assertions enabled.
+
+```sh
+python3 -B -S joint_five_check.py XYZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --intervals
+python3 -B -S audit_five.py XYZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --compare
+```
+
+The verification model has 50,410 coordinates including the constant,
+11,117 equations, 79,035 nonnegative forms and 9,731 Gram blocks.
+With $D=2^{50}$, [four outward interval sweeps](#optional-interval-arithmetic)
+and the integer factors give
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_j x_j\right)
+&\le -109975708147604215169373479740823830528\\
+&\quad+10788176303845626656174418681487966339\\
+&=-99187531843758588513199061059335864189<0 .
+\end{aligned}
+$$
+This contradicts nonnegativity in the final case. The separate
+[arithmetic replay](AUDIT_FIVE.md) agrees on every residual
+coefficient, every interval endpoint and the final bound. Both checks
+use the same model generator. See the [condition index](JOINT_INDEX.md)
+for the hypotheses and sources of the rows.
+
+**Corollary.** If the extension has minimum directed degree three or
+more, let $d(x)$ be the larger degree of event $x$. Then
+$$
+1\le\sum_x(d(x)-5)_+\le 4 .
+$$
+The lower bound follows from the theorem. The
+[upper bound](JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)
+also shows that only a ten pointing towards the eleven can reach seven
+and no event can exceed seven. For $e=\#\{x:d(x)\ge6\}$ and
+$f=\#\{x:d(x)\ge7\}$ this sum is $e+f$. Thus the theorem removes
+$(0,0)$ from the [nine-count split](CHECKPOINT31.md#original-nine-case-proposal).
+The other eight count pairs and the regime with a degree one or two
+remain open.
