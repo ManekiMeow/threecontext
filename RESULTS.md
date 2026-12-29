@@ -207,6 +207,10 @@ edges have overlap zero). Count the neighbours of every event in each of the two
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of
   the two remaining contexts. The proof uses 58 integer certificates of matrix order at most 43.
+  In a **maximal completion** at (10,10,11), even counting the two directions separately,
+  [at most five in each ten](search/unequal/FIVE_DIRECTIONS.md) and
+  [at most eleven in the eleven](search/unequal/ELEVEN_DIRECTIONS.md) can have degree
+  at most two. This gives at most 21 of the 62 directed degrees.
 * **Single neighbours (computer-assisted).** Of the forty directed degrees starting in the two tens,
   [at most one can be one](search/unequal/OUTGOING_LEAVES.md). Its unique neighbour sees
   [at most four events in reverse](search/unequal/LEAF_WIDTH.md). This holds already on the
