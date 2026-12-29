@@ -258,3 +258,34 @@ $$
 \end{aligned}
 $$
 The numerical proposal used `--lean` and the displayed verification flags, with shift about $0.003440$. The absolute bound ten alone fails on this file. Both tests of coincident sets allow every positive multiplicity. Neither uses the new list variance rows or fixes the contact totals.
+
+## Faster fitting by coordinate updates
+
+The optional `--quick` flag in [the proposal script](joint_five_solve.py)
+uses [a coordinate method](joint_five_quick.py) for the residual fit.
+It compiles [a small C++17 helper](joint_five_quick.cpp) in a temporary
+directory. The standard library integer checker is unchanged.
+
+Let $r$ be the residual after projecting the input multipliers onto the
+positive cones. Stack the available equations, nonnegative rows, Gram
+diagonals and squared norms of selected two-column combinations in $A$.
+The target for the multiplier changes $y$ is
+$$
+\min_y\ \max_{x\text{ in the interval box}} (r+A^\top y)^\top x .
+$$
+Equation multipliers are unrestricted. A scalar multiplier may decrease
+only down to zero. Corrections by new squared norms must be nonnegative.
+For the search, subtract a penalty
+$\sum_j (x_j-x_j^0)^2/(2h_j)$ on nonconstant coordinates. The maximizing
+point is obtained by clipping $x^0_j+h_j(r+A^\top y)_j$ to its interval,
+with $x_0=1$. The derivative for a multiplier is its row evaluated there.
+Increase the $h_j$ over several passes, keeping the best **unpenalized**
+box estimate. Only the integer reconstruction can establish an exclusion.
+
+As a control, reusing a numerical proposal for $Z$ alone with the
+[existing flags](#numerical-proposal-and-integer-check) and `--quick`
+gave a second successful rounding. After independent interval replay
+the upper bound was $-2326510269577940890982688906471810609$
+in the checker's integer units. The published $Z$ certificate remains
+the reference. This test exercises the fitting algorithm on a known
+case and adds no assumptions or cases to the proof.

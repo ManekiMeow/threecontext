@@ -109,6 +109,7 @@ def main():
     p.add_argument(
         "--resolve", action="store_true", help="keep small mixed-product blocks when using --lean"
     )
+    p.add_argument("--quick", action="store_true", help="coordinate polish with a C++17 compiler")
     p.add_argument("--diagonal", action="store_true", help="omit two-column cuts")
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--load", type=Path, help="Reuse a numerical proposal")
@@ -142,7 +143,12 @@ def main():
     if hasattr(s, "unit_cols"):
         del s.unit_cols
     arrange(dual, s, base, extra_start, args)
-    polish(s, dual, intervals=args.intervals, pairs=not args.diagonal)
+    if args.quick:
+        from joint_five_quick import quick_polish
+
+        quick_polish(s, dual, intervals=args.intervals, pairs=not args.diagonal)
+    else:
+        polish(s, dual, intervals=args.intervals, pairs=not args.diagonal)
     cert = round_dual(s, dual, 10**14, target=False)
     check(s, cert, args)
     if args.out:
