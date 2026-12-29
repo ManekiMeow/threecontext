@@ -1,8 +1,59 @@
 # Check of Theorem 1.19
 
-Theorem 1.19 of [`RESULTS.md`](../../RESULTS.md) concerns contexts of 10, 10 and 11 events. Its proof is in
+Theorem 1.19 of [`RESULTS.md`](../../RESULTS.md) concerns contexts of 10, 10 and 11 events: in every maximal triangle-free
+completion of a paradox, some event has at most two or at least six neighbours in one of the other contexts. The proof is in
 [`../unequal/JOINT_FIVE.md`](../unequal/JOINT_FIVE.md). This folder holds the check of that proof.
 
-* `arithmetic.py`: third check of the integer certificates, `python3 arithmetic.py CASE`; logs in `logs/`.
+**Result (29 December 2026): the theorem stands. No error and no gap was found.** The proof and the check are both the work of
+AI systems. No person has refereed them.
 
-CHECK IN PROGRESS.
+## What was checked
+
+* **Arithmetic.** Three programs confirm that every certificate gives a contradiction: the two programs in
+  [`../unequal/`](../unequal/README.md) (`joint_five_check.py`, `audit_five.py`) and [`arithmetic.py`](arithmetic.py) here.
+  The bounds of all variables follow from the conditions themselves.
+* **Conditions and constants.** Five readers derived every condition and every constant again, each with own proofs, programs
+  and certificates. Of 67 facts, 65 hold as used. The other two concern events with at most two neighbours or lists that
+  cannot occur here, so the theorem does not use them.
+* **The program that writes the conditions.** All 283 places in the code that produce a condition were compared with values
+  computed directly from the definitions, on graphs with fives in all three directions. The largest deviation is 6e-9.
+* **Attempts to refute.** A sixth reader attacked the facts with other methods, and tested the conditions on a new exact
+  example with contexts of 10, 12 and 14 events. Nothing contradicts a fact. This reader also proved eleven places in the
+  code that no other reader had covered.
+* **The two certificates for fives from the tens in both directions** (`joint_five_YZ.json.gz` and
+  `joint_five_YZ_variance.json.gz`). The first one needs two more conditions (`joint_list_variance.py`, lines 117 and 121).
+  They were checked last, after the sixth report was written: [`programs/variance/`](programs/variance/lines117_121.py).
+
+## Reports
+
+The readers' own texts; only file names were adapted.
+
+* [`expansion`](reports/expansion.md): which neighbour lists are possible, pairs of events with nearly equal lists.
+* [`tens`](reports/tens.md): the smallest probability of an event, and two contexts of ten events.
+* [`caps`](reports/caps.md): the largest probability of an event with given neighbour numbers.
+* [`spectral`](reports/spectral.md): bounds for the three projections.
+* [`rest`](reports/rest.md): the remaining conditions, the eight cases, and the comparison with direct values.
+* [`confirm`](reports/confirm.md): the sixth reader.
+
+## What a referee still has to check
+
+1. All three arithmetic programs read the conditions from the same generator (about twenty modules in `../unequal/`). There is
+   no second, independent generator.
+2. Twelve of the 2420 types of pairs occur in none of the test graphs
+   ([`missing_profiles.json`](programs/rows/missing_profiles.json)).
+3. Two computer enumerations were confirmed only by numerical tests of their conclusion: the exceptional pairs behind the
+   smallest probability, and the 2398 matrices for 48 edges between the tens.
+4. Some small exact certificates have no numerical cross-check, because no example satisfies their assumptions.
+5. The proof uses the exclusion of contexts (10,10,10) (Theorem 1.16), which is itself computer-assisted.
+
+The theorem does not exclude (10,10,11). Events with at most two or at least six neighbours remain.
+
+## Programs
+
+`python3 arithmetic.py CASE` checks one certificate, with CASE = 34, X, Y, Z, XY, XZ, YZ, YZv or XYZ. Logs are in `logs/`.
+
+[`programs/run_all.sh`](programs/run_all.sh) runs all proofs and comparisons of the readers, four at a time.
+[`programs/jobs.txt`](programs/jobs.txt) lists every command with its directory and its log. Needed: Python 3 with numpy, scipy,
+networkx and cvxpy, and a C++ compiler. The numerical attacks of the sixth reader are not in that list, because they depend on
+the time they are given; their logs are in `programs/confirm/logs/`. `programs/rows/` holds the comparison of the conditions with
+direct values, and its result line by line is [`table_full.txt`](programs/rows/table_full.txt).

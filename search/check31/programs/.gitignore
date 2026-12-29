@@ -1,0 +1,10 @@
+*.pkl
+tens/reg_enum
+tens/reg4_all.txt
+tens/t3_canon
+tens/t3_dfs
+tens/t3_dfs_in.txt
+tens/t3_reg_exact
+confirm/aut
+confirm/c_*.out
+__pycache__/

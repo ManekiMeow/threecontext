@@ -1,0 +1,1183 @@
+{
+"rows": {
+"../degree30/model.py:107 System.exchange E": [
+157,
+232
+],
+"../degree30/model.py:109 System.exchange E": [
+27,
+66
+],
+"../degree30/model.py:116 System.exchange E": [
+58,
+84
+],
+"../degree30/model.py:130 System.profile P": [
+746,
+939
+],
+"../degree30/model.py:159 System.profile E": [
+3561,
+3756
+],
+"../degree30/model.py:160 System.profile G": [
+939,
+939
+],
+"../degree30/model.py:191 System.match.<locals>.link E": [
+141,
+761
+],
+"../degree30/model.py:91 System.exchange P": [
+4,
+79
+],
+"../degree30/model.py:96 System.exchange P": [
+9,
+158
+],
+"../degree30/projections.py:104 Projected.identify E": [
+1829,
+2067
+],
+"../degree30/projections.py:112 Projected.pair_block P": [
+116,
+132
+],
+"../degree30/projections.py:171 Projected.grouped E": [
+23,
+182
+],
+"../degree30/projections.py:173 Projected.grouped E": [
+34,
+226
+],
+"../degree30/projections.py:188 Projected.sum_projections E": [
+48,
+56
+],
+"../degree30/projections.py:267 Projected.through_cell E": [
+557,
+640
+],
+"../degree30/projections.py:274 Projected.edge_energies G": [
+225,
+225
+],
+"../degree30/projections.py:275 Projected.edge_energies P": [
+168,
+225
+],
+"../degree30/twice.py:101 root G": [
+13,
+52
+],
+"../degree30/twice.py:99 root G": [
+3,
+26
+],
+"joint_angles.py:34 localize G": [
+1,
+1
+],
+"joint_angles.py:47 localize G": [
+26,
+26
+],
+"joint_angles.py:77 apply P": [
+0,
+4
+],
+"joint_capacity.py:84 block G": [
+6,
+6
+],
+"joint_cert.py:64 unit_rows P": [
+0,
+3880
+],
+"joint_corr_any.py:91 apply P": [
+2,
+18
+],
+"joint_counts.py:109 conditional P": [
+44,
+104
+],
+"joint_counts.py:111 conditional P": [
+12,
+34
+],
+"joint_counts.py:114 conditional P": [
+11,
+52
+],
+"joint_counts.py:117 conditional P": [
+9,
+56
+],
+"joint_counts.py:125 conditional P": [
+5,
+32
+],
+"joint_counts.py:127 conditional P": [
+9,
+36
+],
+"joint_counts.py:129 conditional P": [
+4,
+14
+],
+"joint_counts.py:144 conditional P": [
+0,
+9
+],
+"joint_counts.py:155 apply P": [
+0,
+1
+],
+"joint_counts.py:160 apply P": [
+0,
+1
+],
+"joint_counts.py:66 local P": [
+614,
+760
+],
+"joint_counts.py:68 local P": [
+313,
+328
+],
+"joint_counts.py:73 local P": [
+5,
+8
+],
+"joint_covariance.py:101 apply P": [
+2047,
+2208
+],
+"joint_covariance.py:45 rooted E": [
+14,
+40
+],
+"joint_covariance.py:71 rooted G": [
+40,
+40
+],
+"joint_covariance.py:85 apply P": [
+1525,
+1682
+],
+"joint_covariance.py:92 apply G": [
+822,
+822
+],
+"joint_covariance.py:95 apply P": [
+103,
+115
+],
+"joint_covariance.py:97 apply P": [
+15,
+27
+],
+"joint_defect_pair.py:34 apply P": [
+1558,
+1725
+],
+"joint_density.py:104 apply G": [
+14,
+14
+],
+"joint_density.py:117 apply P": [
+0,
+1
+],
+"joint_density.py:55 apply P": [
+373,
+450
+],
+"joint_density.py:60 apply P": [
+109,
+117
+],
+"joint_density.py:61 apply G": [
+117,
+117
+],
+"joint_density.py:80 apply P": [
+17,
+26
+],
+"joint_density.py:87 apply P": [
+13,
+28
+],
+"joint_density.py:88 apply G": [
+14,
+14
+],
+"joint_density.py:95 apply P": [
+22,
+40
+],
+"joint_density.py:96 apply G": [
+40,
+40
+],
+"joint_edge_totals.py:126 apply E": [
+134,
+200
+],
+"joint_five.py:131 presence P": [
+0,
+3
+],
+"joint_five.py:134 presence P": [
+68,
+138
+],
+"joint_five.py:138 presence P": [
+0,
+48
+],
+"joint_five.py:140 presence P": [
+0,
+3
+],
+"joint_five.py:181 localize P": [
+286,
+4532
+],
+"joint_five_marks.py:44 _positive G": [
+42,
+42
+],
+"joint_five_marks.py:45 _positive P": [
+70,
+84
+],
+"joint_five_marks.py:48 _positive P": [
+37,
+54
+],
+"joint_five_marks.py:55 _positive P": [
+118,
+168
+],
+"joint_five_marks.py:58 _positive P": [
+31,
+57
+],
+"joint_five_marks.py:62 _positive G": [
+37,
+37
+],
+"joint_five_marks.py:63 _positive P": [
+29,
+37
+],
+"joint_five_marks.py:72 _positive G": [
+42,
+42
+],
+"joint_five_marks.py:76 _positive P": [
+28,
+42
+],
+"joint_frame.py:12 apply P": [
+1,
+1
+],
+"joint_harmonic.py:121 apply G": [
+0,
+24
+],
+"joint_incidence.py:100 edges G": [
+117,
+117
+],
+"joint_incidence.py:101 edges P": [
+117,
+117
+],
+"joint_incidence.py:123 commutator E": [
+78,
+78
+],
+"joint_incidence.py:140 commutator G": [
+14,
+14
+],
+"joint_incidence.py:156 commutator E": [
+156,
+156
+],
+"joint_incidence.py:157 commutator G": [
+26,
+26
+],
+"joint_incidence.py:158 commutator P": [
+24,
+26
+],
+"joint_incidence.py:169 commutator G": [
+26,
+26
+],
+"joint_incidence.py:189 projected E": [
+26,
+26
+],
+"joint_incidence.py:219 projected G": [
+14,
+14
+],
+"joint_incidence.py:220 projected G": [
+14,
+14
+],
+"joint_incidence.py:221 projected G": [
+14,
+14
+],
+"joint_incidence.py:236 projected G": [
+26,
+26
+],
+"joint_incidence.py:242 projected G": [
+26,
+26
+],
+"joint_incidence.py:244 projected P": [
+11,
+26
+],
+"joint_incidence.py:260 projected G": [
+28,
+28
+],
+"joint_incidence.py:269 projected G": [
+28,
+28
+],
+"joint_incidence.py:272 projected G": [
+14,
+14
+],
+"joint_incidence.py:305 joins E": [
+6,
+6
+],
+"joint_incidence.py:331 joins E": [
+6,
+15
+],
+"joint_incidence.py:346 joins E": [
+2,
+4
+],
+"joint_incidence.py:348 joins G": [
+3,
+3
+],
+"joint_incidence.py:362 joins E": [
+2,
+14
+],
+"joint_incidence.py:384 apply E": [
+102,
+108
+],
+"joint_incidence.py:43 adjacent G": [
+14,
+14
+],
+"joint_incidence.py:53 adjacent P": [
+27,
+40
+],
+"joint_incidence.py:57 adjacent P": [
+21,
+26
+],
+"joint_incidence.py:59 adjacent P": [
+73,
+156
+],
+"joint_incidence.py:62 adjacent P": [
+32,
+54
+],
+"joint_limits.py:28 apply P": [
+1,
+4
+],
+"joint_limits.py:57 apply P": [
+155,
+168
+],
+"joint_limits.py:65 apply P": [
+4,
+9
+],
+"joint_list_variance.py:57 apply G": [
+2,
+2
+],
+"joint_list_variance.py:58 apply P": [
+2,
+2
+],
+"joint_middle.py:42 capacity P": [
+93,
+208
+],
+"joint_middle.py:43 capacity G": [
+52,
+52
+],
+"joint_middle.py:82 apply E": [
+173,
+182
+],
+"joint_neighbor_center.py:57 apply G": [
+2,
+2
+],
+"joint_neighbor_frame.py:145 weighted G": [
+3,
+3
+],
+"joint_neighbor_frame.py:203 apply G": [
+1,
+1
+],
+"joint_neighbor_frame.py:58 balance E": [
+71,
+78
+],
+"joint_neighbor_projection.py:154 apply G": [
+4,
+4
+],
+"joint_neighbor_root.py:122 rooted G": [
+0,
+2
+],
+"joint_neighbor_root.py:29 state_counts G": [
+0,
+1
+],
+"joint_neighbor_root.py:62 balance E": [
+52,
+52
+],
+"joint_neighbors.py:118 apply G": [
+0,
+1
+],
+"joint_neighbors.py:124 apply G": [
+0,
+2
+],
+"joint_neighbors.py:148 weighted P": [
+275,
+416
+],
+"joint_neighbors.py:152 weighted P": [
+24,
+43
+],
+"joint_neighbors.py:153 weighted G": [
+3,
+3
+],
+"joint_population.py:72 apply G": [
+1,
+1
+],
+"joint_population.py:74 apply G": [
+1,
+1
+],
+"joint_population.py:88 apply P": [
+7,
+215
+],
+"joint_quotient.py:102 resolve G": [
+8,
+26
+],
+"joint_quotient.py:174 complete G": [
+1,
+1
+],
+"joint_quotient.py:175 complete G": [
+1,
+1
+],
+"joint_quotient.py:91 resolve E": [
+27,
+104
+],
+"joint_rectangle_cov.py:113 _panel G": [
+2,
+2
+],
+"joint_rectangle_cov.py:130 _panel G": [
+6,
+6
+],
+"joint_rectangles.py:111 _panel G": [
+16,
+16
+],
+"joint_rectangles.py:158 _split P": [
+3339,
+3588
+],
+"joint_rectangles.py:164 _split E": [
+79,
+158
+],
+"joint_refine.py:68 apply G": [
+30,
+40
+],
+"joint_residual.py:141 order P": [
+5,
+12
+],
+"joint_residual.py:142 order P": [
+23,
+24
+],
+"joint_residual.py:146 order P": [
+23,
+24
+],
+"joint_residual.py:157 order G": [
+24,
+24
+],
+"joint_residual.py:163 order E": [
+5,
+6
+],
+"joint_scatter.py:199 assign E": [
+12,
+12
+],
+"joint_scatter.py:201 assign E": [
+6,
+6
+],
+"joint_scatter.py:204 assign E": [
+70,
+70
+],
+"joint_scatter.py:206 assign E": [
+40,
+48
+],
+"joint_scatter.py:208 assign E": [
+70,
+70
+],
+"joint_scatter.py:224 budgets P": [
+497,
+545
+],
+"joint_scatter.py:57 Cell.finish P": [
+1157,
+1173
+],
+"joint_scatter.py:60 Cell.finish P": [
+4652,
+4944
+],
+"joint_screen.py:167 apply P": [
+890,
+953
+],
+"joint_screen.py:179 apply P": [
+4255,
+4876
+],
+"joint_screen.py:181 apply P": [
+234,
+293
+],
+"joint_screen.py:186 apply P": [
+1886,
+2231
+],
+"joint_screen.py:200 apply P": [
+5775,
+7036
+],
+"joint_simplex.py:156 order G": [
+26,
+26
+],
+"joint_simplex.py:158 order G": [
+26,
+26
+],
+"joint_simplex.py:180 order G": [
+26,
+26
+],
+"joint_simplex.py:182 order G": [
+26,
+26
+],
+"joint_simplex.py:183 order E": [
+10,
+12
+],
+"joint_simplex.py:95 gather P": [
+223,
+294
+],
+"joint_simplex.py:96 gather E": [
+112,
+112
+],
+"joint_simplex_energy.py:120 extend G": [
+130,
+130
+],
+"joint_simplex_energy.py:138 projected P": [
+19,
+26
+],
+"joint_simplex_energy.py:163 projected G": [
+26,
+26
+],
+"joint_simplex_energy.py:189 global_bounds P": [
+6,
+18
+],
+"joint_simplex_energy.py:224 edge_covariance G": [
+26,
+26
+],
+"joint_simplex_energy.py:260 apply E": [
+6,
+6
+],
+"joint_simplex_energy.py:266 apply E": [
+3,
+3
+],
+"joint_simplex_energy.py:274 apply E": [
+1,
+1
+],
+"joint_simplex_two.py:101 apply E": [
+77,
+77
+],
+"joint_simplex_two.py:105 apply E": [
+39,
+39
+],
+"joint_simplex_two.py:113 apply E": [
+18,
+26
+],
+"joint_simplex_two.py:114 apply E": [
+26,
+26
+],
+"joint_simplex_two.py:62 lift G": [
+20,
+26
+],
+"joint_simplex_two.py:78 lift G": [
+11,
+26
+],
+"joint_simplex_two.py:98 apply E": [
+77,
+86
+],
+"joint_spectral.py:142 nonedge P": [
+2275,
+2466
+],
+"joint_spectral.py:150 nonedge P": [
+615,
+724
+],
+"joint_spectral.py:152 nonedge P": [
+211,
+257
+],
+"joint_spectral.py:156 nonedge G": [
+414,
+414
+],
+"joint_spectral.py:167 nonedge P": [
+403,
+408
+],
+"joint_spectral.py:168 nonedge G": [
+408,
+408
+],
+"joint_spectral.py:169 nonedge P": [
+718,
+801
+],
+"joint_spectral.py:177 nonedge G": [
+408,
+408
+],
+"joint_spectral.py:219 couple E": [
+212,
+212
+],
+"joint_spectral.py:220 couple E": [
+64,
+66
+],
+"joint_spectral.py:241 root_gram G": [
+14,
+14
+],
+"joint_spectral.py:242 root_gram P": [
+18,
+40
+],
+"joint_spectral.py:243 root_gram G": [
+14,
+14
+],
+"joint_spectral.py:252 root_gram G": [
+14,
+14
+],
+"joint_spectral.py:270 traces P": [
+0,
+1
+],
+"joint_spectral.py:271 traces E": [
+0,
+2
+],
+"joint_spectral.py:285 traces P": [
+1,
+1
+],
+"joint_spectral.py:316 pencil G": [
+26,
+26
+],
+"joint_spectral.py:319 pencil G": [
+26,
+26
+],
+"joint_spectral.py:321 pencil G": [
+52,
+52
+],
+"joint_spectral.py:362 partners G": [
+14,
+14
+],
+"joint_spectral.py:390 word_blocks G": [
+14,
+14
+],
+"joint_spectral.py:391 word_blocks G": [
+14,
+14
+],
+"joint_spectral.py:396 word_blocks G": [
+42,
+42
+],
+"joint_spectral.py:409 word_blocks P": [
+13,
+26
+],
+"joint_spectral.py:410 word_blocks P": [
+15,
+26
+],
+"joint_spectral.py:411 word_blocks P": [
+13,
+26
+],
+"joint_spectral.py:412 word_blocks E": [
+26,
+26
+],
+"joint_spectral.py:413 word_blocks G": [
+14,
+14
+],
+"joint_spectral.py:414 word_blocks E": [
+14,
+14
+],
+"joint_spectral.py:456 rootwords E": [
+47,
+53
+],
+"joint_spectral.py:484 charge_group G": [
+52,
+52
+],
+"joint_spectral.py:507 pair_charge G": [
+117,
+117
+],
+"joint_spectral.py:568 frame_cut P": [
+1,
+1
+],
+"joint_spectral.py:583 rank_cut P": [
+0,
+1
+],
+"joint_spectral.py:666 population_projections G": [
+2,
+2
+],
+"joint_spectral.py:668 population_projections G": [
+2,
+2
+],
+"joint_spectral.py:687 population_projections G": [
+2,
+2
+],
+"joint_spectral.py:689 population_projections G": [
+2,
+2
+],
+"joint_split.py:26 split E": [
+26,
+26
+],
+"joint_split.py:56 split G": [
+0,
+52
+],
+"joint_strength.py:17 floors P": [
+0,
+1
+],
+"joint_strength.py:24 floors P": [
+1002,
+1219
+],
+"joint_strength.py:28 floors P": [
+1012,
+1219
+],
+"joint_strength.py:29 floors P": [
+1074,
+1219
+],
+"joint_strength.py:31 floors P": [
+8,
+9
+],
+"joint_strength.py:34 floors P": [
+2406,
+2942
+],
+"joint_strength.py:39 floors P": [
+4,
+9
+],
+"joint_strength.py:58 projected G": [
+14,
+14
+],
+"joint_strength.py:67 projected E": [
+15,
+19
+],
+"joint_swapped.py:100 swap_rows P": [
+25,
+35
+],
+"joint_swapped.py:132 swap_twice G": [
+26,
+26
+],
+"joint_swapped.py:135 swap_twice E": [
+12,
+12
+],
+"joint_swapped.py:172 pathcov G": [
+117,
+117
+],
+"joint_swapped.py:174 pathcov P": [
+201,
+225
+],
+"joint_swapped.py:180 pathcov P": [
+35,
+52
+],
+"joint_swapped.py:206 pathcov G": [
+92,
+92
+],
+"joint_swapped.py:209 pathcov E": [
+6,
+6
+],
+"joint_swapped.py:259 wedge_edges G": [
+117,
+117
+],
+"joint_swapped.py:262 wedge_edges P": [
+285,
+351
+],
+"joint_swapped.py:264 wedge_edges E": [
+26,
+26
+],
+"joint_swapped.py:288 wedge_roots P": [
+186,
+276
+],
+"joint_swapped.py:290 wedge_roots E": [
+40,
+40
+],
+"joint_swapped.py:292 wedge_roots P": [
+46,
+78
+],
+"joint_swapped.py:297 wedge_roots P": [
+58,
+78
+],
+"joint_swapped.py:313 wedge_roots G": [
+14,
+14
+],
+"joint_swapped.py:358 wedge_endpoints P": [
+32,
+33
+],
+"joint_swapped.py:363 wedge_endpoints P": [
+16,
+24
+],
+"joint_swapped.py:83 swap_rows G": [
+491,
+491
+],
+"joint_swapped.py:90 swap_rows E": [
+42,
+42
+],
+"joint_swapped.py:96 swap_rows E": [
+0,
+6
+],
+"joint_swapped.py:98 swap_rows E": [
+0,
+2
+],
+"joint_swapped.py:99 swap_rows P": [
+32,
+35
+],
+"joint_tensor.py:159 apply G": [
+58,
+70
+],
+"joint_terminal.py:81 apply G": [
+2,
+2
+],
+"joint_terminal_projection.py:105 apply G": [
+0,
+2
+],
+"joint_triples.py:51 apply P": [
+6,
+8
+],
+"joint_triples_amplitude.py:69 apply G": [
+3,
+3
+],
+"joint_triples_cycles.py:31 apply P": [
+2,
+2
+],
+"joint_triples_outside.py:33 apply P": [
+3,
+4
+],
+"joint_triples_paths.py:110 apply G": [
+2,
+2
+],
+"joint_triples_private.py:89 apply G": [
+84,
+84
+],
+"joint_triples_private.py:90 apply P": [
+513,
+756
+],
+"joint_triples_stars.py:64 apply E": [
+234,
+234
+],
+"review_joint_defect.py:60 apply G": [
+52,
+52
+],
+"review_joint_defect.py:61 apply P": [
+26,
+52
+],
+"review_joint_frame.py:76 apply G": [
+52,
+52
+],
+"review_joint_total.py:53 apply G": [
+28,
+28
+],
+"tt_high_residual.py:145 matches E": [
+104,
+104
+],
+"tt_high_residual.py:147 matches E": [
+26,
+26
+],
+"tt_high_residual.py:154 matches E": [
+52,
+52
+],
+"tt_high_residual.py:163 matches E": [
+23,
+26
+],
+"tt_high_residual.py:166 matches E": [
+23,
+26
+],
+"tt_high_residual.py:169 matches E": [
+25,
+26
+],
+"tt_high_residual.py:178 matches E": [
+26,
+26
+],
+"tt_high_residual.py:182 matches E": [
+52,
+52
+],
+"tt_high_residual.py:184 matches E": [
+26,
+26
+],
+"tt_high_residual.py:195 apply G": [
+1725,
+1725
+],
+"tt_high_residual.py:197 apply G": [
+1725,
+1725
+],
+"unequal.py:106 View.star E": [
+51,
+52
+],
+"unequal.py:110 View.star E": [
+23,
+24
+],
+"unequal.py:115 View.star P": [
+3,
+28
+],
+"unequal.py:133 View.grouped G": [
+52,
+52
+],
+"unequal.py:28 Bank.mass P": [
+15738,
+18906
+],
+"unequal.py:82 View.limit P": [
+613,
+664
+],
+"unequal.py:90 View.limit P": [
+7,
+15
+],
+"unequal.py:97 View.star P": [
+6,
+14
+]
+},
+"cols": {
+"../degree30/model.py:126 System.profile V.r": 939,
+"../degree30/model.py:127 System.profile V.cell": 1878,
+"../degree30/model.py:128 System.profile V.x": 117,
+"../degree30/model.py:140 System.profile V.cell": 4563,
+"../degree30/model.py:144 System.profile V.cell": 5559,
+"../degree30/model.py:146 System.profile V.cell": 2235,
+"../degree30/projections.py:272 Projected.edge_energies V.energy": 225,
+"../degree30/projections.py:76 Projected.add_projections V.norm": 4497,
+"../degree30/projections.py:77 Projected.add_projections V.cross": 996,
+"../degree30/projections.py:85 Projected.add_projections V.entry": 2505,
+"../degree30/projections.py:92 Projected.add_projections V.entry": 801,
+"../degree30/twice.py:58 root.<locals>.aux V.twice": 208,
+"joint_covariance.py:26 moment V.pair_t2": 1500,
+"joint_density.py:19 square V.joint.square": 117,
+"joint_density.py:24 product V.joint.half_product": 117,
+"joint_density.py:30 second V.joint.half_second": 14,
+"joint_incidence.py:150 commutator V.inc_nonedge": 156,
+"joint_incidence.py:211 projected.<locals>.value V.inc_A": 420,
+"joint_incidence.py:94 edges.<locals>.value V.inc_edge": 1368,
+"joint_quotient.py:39 cross V.quotient": 268,
+"joint_rectangle_cov.py:33 _degree_gram V.rect_mix": 17,
+"joint_rectangle_cov.py:34 _degree_gram V.rect_mix": 9,
+"joint_rectangles.py:155 _split V.rect": 1794,
+"joint_residual.py:144 order V.residual": 24,
+"joint_scatter.py:54 Cell.finish V.scatter": 1173,
+"joint_scatter.py:59 Cell.finish V.scatter": 1648,
+"joint_simplex.py:122 order V.simplex": 644,
+"joint_simplex.py:92 gather V.simplex": 294,
+"joint_simplex_energy.py:137 projected V.simplex_energy": 52,
+"joint_simplex_energy.py:31 table.<locals>.mark V.simplex_energy": 306,
+"joint_spectral.py:100 root V.spectral.root": 384,
+"joint_spectral.py:126 word V.spectral.word": 524,
+"joint_spectral.py:68 pair V.spectral.pair": 3018,
+"joint_swapped.py:169 pathcov V.path_edge": 117,
+"joint_swapped.py:205 pathcov V.path_cov": 276,
+"joint_swapped.py:223 wedge V.wedge_same": 156,
+"joint_swapped.py:225 wedge V.wedge_cross": 120,
+"joint_swapped.py:246 wedge_edges V.wedge_fourth": 117,
+"joint_swapped.py:247 wedge_edges V.wedge_second": 117,
+"joint_swapped.py:256 wedge_edges V.wedge_second": 108,
+"joint_swapped.py:73 swap_rows V.swap": 460,
+"joint_swapped.py:74 swap_rows V.swap": 279,
+"joint_swapped.py:78 swap_rows V.swap": 257,
+"tt_high_residual.py:88 entry V.tt_rescale": 9680,
+"unequal.py:25 Bank.moment V.moment": 353
+}
+}

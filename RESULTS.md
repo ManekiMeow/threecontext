@@ -193,7 +193,10 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   all numbers were between 3 and 5, fives could occur in three directions: from the eleven to a ten, from a ten to the
   eleven, and between the tens. Each of the eight sets of directions is excluded by one integer certificate.
 * **Open for (10,10,11).** All completions in which one of the numbers is at most 2 or at least 6.
-* **Status.** CHECK IN PROGRESS.
+* **Status.** Checked, no error found ([`search/check31/`](search/check31/README.md)): three programs confirm every
+  certificate, and five readers proved every condition and constant again; a sixth tried to refute them. The proof and the
+  check are the work of AI systems; no person has refereed them. All three programs use the same generator of the
+  conditions, which was compared with values computed directly from the definitions.
 
 ---
 
@@ -3770,8 +3773,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
   certificates, the averaged model, the list of all conditions with the place of each proof, and logs.
 * [`search/unequal/`](search/unequal/README.md): three contexts of unequal sizes below 33 events, first (10,10,11) (§1.5):
   the averaged model for three sizes, the integer certificates with two checkers, proof notes for all conditions, controls.
-* [`search/check31/`](search/check31/README.md): the check of Theorem 1.19. A third arithmetic program, logs, and the
-  readers' reports on the conditions.
+* [`search/check31/`](search/check31/README.md): the check of Theorem 1.19. A third arithmetic program, logs, the
+  readers' reports on the conditions and constants, and their programs.
 * [`search/audit30/`](search/audit30/README.md): the audit of Theorem 1.16 on the branch `research/ghz31-32`.
 * [`search/degree30/`](search/degree30/README.md): the averaged model for (10,10,10) from which both proofs start.
 * [`Dialogue.md`](Dialogue.md): the open question and the rules by which the two agents work on it; their entries are
