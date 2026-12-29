@@ -208,6 +208,10 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   [at most one can be one](search/unequal/OUTGOING_LEAVES.md). Its unique neighbour sees
   [at most four events in reverse](search/unequal/LEAF_WIDTH.md). This holds already on the
   support of nonzero overlaps and in every triangle-free extension, without a minimum degree assumption.
+  By [an eight-row inequality](search/unequal/EIGHT_ROW_STRICT.md), at most two events of the eleven
+  can have a single neighbour in either direction combined. Thus at most **three events** can have
+  a single neighbour. In a ten containing such an event, [at most one other event](search/unequal/SEVEN_ROW_STRICT.md)
+  can have degree at most two in either direction.
 * **Open for (10,10,11).** A completion with a degree one or two, or one with every degree at least three and maximum six.
 
 ---

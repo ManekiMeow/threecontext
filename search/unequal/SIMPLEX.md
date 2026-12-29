@@ -18,6 +18,8 @@ or dimension.
   Thus in **any ten**, at most six events can be low towards either other
   context, combined, by the unit deficit budget and the singleton bound
   $p\le1/25$. A singleton leaves room for at most two other low events.
+  When a second ten is present the [seven-row inequality](SEVEN_ROW_STRICT.md)
+  reduces this to one.
 * If $k=3$, then
   $$
   38r+33q+\frac{128}{25}

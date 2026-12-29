@@ -8,7 +8,9 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
-* **[At most one of the forty directed degrees starting in the two tens can be one](OUTGOING_LEAVES.md)** at 31 events. This applies to the actual support and to any triangle-free extension. Its target sees [at most four events in reverse](LEAF_WIDTH.md), whether that target lies in a ten or the eleven. This leaves degrees starting in the eleven unrestricted by this result.
+* **[At most two events of an eleven facing a ten can have a single neighbor](EIGHT_ROW_STRICT.md)** in either direction combined, by a new probability inequality for any eight rows. In a ten facing a ten, [a singleton leaves at most one other low event](SEVEN_ROW_STRICT.md), counting degree one or two toward either side. Both proofs are analytic. Together with the next restriction this gives at most three distinct singleton events at 31.
+
+* **[At most one of the forty directed degrees starting in the two tens can be one](OUTGOING_LEAVES.md)** at 31 events. This applies to the actual support and to any triangle-free extension. Its target sees [at most four events in reverse](LEAF_WIDTH.md), whether that target lies in a ten or the eleven.
 
 * **[Any nine events facing a ten leave probability greater than $3/100$](AUDIT_HIGH_FLOOR.md).** In particular every event of a ten facing another ten has probability greater than $3/100$. In an eleven facing a ten this bounds every pair sum. The [independent reconstruction](audit_high_floor.py) also checks the exceptional sign matrices used for the earlier probability floor.
 
