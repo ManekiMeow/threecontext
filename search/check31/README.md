@@ -44,6 +44,10 @@ The readers' own texts. Only file names and one remark about a program were adap
    no second, independent generator.
 2. Twelve of the 2420 types of pairs occur in none of the test graphs
    ([`missing_profiles.json`](programs/rows/missing_profiles.json)).
+   **Follow-up on the research branch.** A [graph argument](../unequal/PROFILE_COVERAGE.md)
+   excludes all twelve. The [coverage check](../unequal/check_profile_coverage.py) confirms that every
+   other ordered profile occurs in the sample. This resolves point 2 at the level of graph profiles.
+   Point 1 remains open.
 3. Two computer enumerations were confirmed only by numerical tests of their conclusion: the exceptional pairs behind the
    smallest probability, and the 2398 matrices for 48 edges between the tens.
 4. Some small exact certificates have no numerical cross-check, because no example satisfies their assumptions.

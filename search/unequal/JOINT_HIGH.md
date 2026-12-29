@@ -95,6 +95,7 @@ Run these checks from this directory with the standard library and assertions en
 ```sh
 for upper in 4 5 6 7; do python3 -B -S check_high_profiles.py --upper "$upper"; done
 python3 -B -S control_high.py
+python3 -B -S audit_high_moments.py
 python3 -B -S joint_min_three.py
 python3 -B -S joint_high.py
 ```
@@ -103,6 +104,17 @@ The population control uses the eight individual count pairs in both
 orders of the tens, a mixture and two out-of-range controls. It tests
 the new row formulas on exact synthetic populations. It does not check
 how the underlying products are extracted from pairs.
+
+The separate [coefficient check](audit_high_moments.py) starts from
+the independently reconstructed profiles. It always places the class
+with the mass mark first, including across contexts in the reverse
+order from the population generator. It matches 76 root marginals and
+all 240 new rows on the 38 physical class labels. It shares the pair
+builder and uses its equations to justify identifications. It checks
+only this part of the full model.
+
+The [degree-seven proof](SEVEN_SHADOW.md) now excludes the four
+cases with $f>0$ independently. The larger domain remains valid.
 
 With the numerical dependencies installed, use fresh filenames.
 
