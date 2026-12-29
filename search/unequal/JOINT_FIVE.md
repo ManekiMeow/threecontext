@@ -187,7 +187,7 @@ For the analogous question about two distinct events **in the tens**, include th
 $$
 Y\ge 1,\qquad Z\ge 1 .
 $$
-The only directional cases left in this regime are $YZ$ and $XYZ$. The two required directions start in the tens. The statement does not specify which ten or assert that both tens contain a five.
+Up to this step the remaining cases are $YZ$ and $XYZ$. The [next exclusion](#a-five-must-also-start-in-the-eleven) leaves only $XYZ$. The two required directions start in the tens. The statement does not specify which ten or assert that both tens contain a five.
 
 **Proof.** [The first five certificates](#a-five-between-the-tens-and-another-direction-involving-the-eleven) yield $Z\ge1$ and $X+Y\ge1$. If $Y=0$ we are in case $XZ$. In this case [one integer file](joint_five_XZ.json.gz) excludes all positive counts $X,Z$, with no condition fixing either total or the number of contacts. Use the same field and probability hypotheses as above.
 
@@ -258,6 +258,60 @@ $$
 \end{aligned}
 $$
 The numerical proposal used `--lean` and the displayed verification flags, with shift about $0.003440$. The absolute bound ten alone fails on this file. Both tests of coincident sets allow every positive multiplicity. Neither uses the new list variance rows or fixes the contact totals.
+
+## A five must also start in the eleven
+
+**Proved by an integer certificate.** At $(10,10,11)$ in the $[3,5]$
+regime defined above, $X,Y,Z$ must **all** occur. In particular at
+least three distinct events attain five. This holds for positive real
+or complex realizations in any dimension.
+
+The earlier directional tests force $Y,Z>0$. If $X=0$, the case is
+exactly $YZ$. Take the 1,856 ordered profiles from the [independently
+checked catalogue](JOINT_INDEX.md). Keep all positive counts for
+$Y,Z$ and all contact totals. Apply the same [count products](#products-before-averaging)
+and [conditional tests](JOINT_FIVE_MARKS.md), now also imposing
+[variance over the roots and its degree split](JOINT_LIST_VARIANCE.md).
+The two tests come from squared norms and use the actual lists of the
+extension, even if some allowed overlaps vanish.
+
+The [YZ certificate](joint_five_YZ.json.gz) has 39,273 coordinates
+including the constant, 9,369 equations, 60,797 nonnegative forms and
+7,522 PSD blocks in its verification model. The weighted sum is
+nonnegative by the equations, nonnegative multipliers and integer Gram
+factors. With $D=2^{50}$, four rounds of outward interval bounds give
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_jx_j\right)
+&\le -708027949093065864406323213295580084174848\\
+&\quad+529646190837886313506032132613693919102552\\
+&=-178381758255179550900291080681886165072296<0 .
+\end{aligned}
+$$
+This excludes $YZ$. The two arithmetic implementations agreed on every
+residual coefficient and interval endpoint, with no forced zeros.
+They share a model generator. The independent [coefficient audit](JOINT_LIST_VARIANCE.md#coefficient-audit-of-the-two-open-directions)
+covers the two new variance families.
+
+```sh
+python3 -B -S joint_five_check.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --strata --intervals
+python3 -B -S audit_five.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --strata --compare
+```
+
+By [the distinct events result](#the-two-events-can-be-chosen-in-the-tens),
+two different events in the tens can supply $Y$ and $Z$, with at least
+one a single five. The required event in the eleven supplies a third
+and cannot have two fives. There are **at least 100 edges in the
+extension**. Count $5+9\cdot3=32$ between the tens from the side
+supplying $Z$. Count at least $5+10\cdot3=35$ from the eleven
+to one ten and at least $11\cdot3=33$ to the other. The edge count
+includes any allowed zero overlaps.
+
+Only $XYZ$ remains in this degree range, and its coincident-set
+subcase is already excluded. Extensions with a degree below three or
+above five are outside this conclusion.
 
 ## Faster fitting by coordinate updates
 
