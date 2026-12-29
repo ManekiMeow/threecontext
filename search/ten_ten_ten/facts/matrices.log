@@ -1,0 +1,6 @@
+two squares for the path statement: identity exact; bound 1228250/6911641 = 0.17770744 < 8/45 = 0.17777778
+path statement: <A,Gram>+<B,Gram> = 272*9 - 1530 (t_x+t_z) + 9228 [Px,Tz]
+   identity holds coefficient by coefficient (4 parameters); leading minors positive: [[272, 247, 51, 18], [433, 136, 408]]
+two events: <M,Gram> = 31 (135-120d-8u+32c)
+   identity holds coefficient by coefficient (7 parameters); leading minors positive: [[465, 1521021, 415350958, 13317849774, 48703981982, 231805836711, 706150766212, 997674676656, 1647406022208]]
+exit 0

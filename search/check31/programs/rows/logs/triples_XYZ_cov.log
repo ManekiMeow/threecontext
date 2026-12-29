@@ -1,0 +1,79 @@
+model 37288 3.4
+not assigned {('moment', ''): 352, ('path_cov', ''): 276, ('wedge_same', ''): 156, ('wedge_cross', ''): 120, ('residual', ''): 24}
+graph 0 profiles 976 zero names 22597 failed [] 4.3
+graph 1 profiles 936 zero names 23619 failed [] 2.7
+graph 2 profiles 868 zero names 24532 failed [] 2.6
+graph 3 profiles 931 zero names 23788 failed [] 2.7
+graph 4 profiles 920 zero names 23424 failed [] 2.7
+graph 5 profiles 928 zero names 23557 failed [] 2.7
+graph 6 profiles 770 zero names 26237 failed [] 2.7
+graph 7 profiles 900 zero names 24119 failed [] 2.9
+graph 8 profiles 800 zero names 25672 failed [] 2.7
+graph 9 profiles 889 zero names 24456 failed [] 2.8
+graph 10 profiles 778 zero names 25949 failed [] 2.6
+graph 11 profiles 722 zero names 27137 failed [] 2.4
+graph 12 profiles 875 zero names 24233 failed [] 2.7
+graph 13 profiles 866 zero names 24666 failed [] 2.7
+graph 14 profiles 714 zero names 27613 failed [] 2.5
+graph 15 profiles 864 zero names 24451 failed [] 2.7
+graph 16 profiles 787 zero names 26253 failed [] 2.7
+graph 17 profiles 885 zero names 24333 failed [] 2.7
+graph 18 profiles 844 zero names 25086 failed [] 2.6
+graph 19 profiles 899 zero names 24113 failed [] 4.2
+graph 20 profiles 846 zero names 24973 failed [] 4.0
+graph 21 profiles 891 zero names 24255 failed [] 4.2
+graph 22 profiles 868 zero names 24679 failed [] 4.3
+graph 23 profiles 781 zero names 26354 failed [] 4.0
+graph 24 profiles 861 zero names 24827 failed [] 4.5
+graph 25 profiles 842 zero names 25028 failed [] 4.0
+graph 26 profiles 781 zero names 26154 failed [] 4.1
+graph 27 profiles 777 zero names 26244 failed [] 4.0
+graph 28 profiles 758 zero names 26319 failed [] 2.7
+graph 29 profiles 766 zero names 26369 failed [] 3.6
+graph 30 profiles 790 zero names 25861 failed [] 4.3
+graph 31 profiles 773 zero names 26164 failed [] 4.1
+graph 32 profiles 793 zero names 25935 failed [] 2.6
+graph 33 profiles 886 zero names 24342 failed [] 2.8
+graph 34 profiles 863 zero names 24503 failed [] 2.6
+graph 35 profiles 755 zero names 26360 failed [] 2.6
+graph 36 profiles 776 zero names 26353 failed [] 2.6
+graph 37 profiles 764 zero names 26474 failed [] 4.7
+graph 38 profiles 707 zero names 27600 failed [] 4.0
+graph 39 profiles 811 zero names 25763 failed [] 4.0
+graph 40 profiles 855 zero names 24761 failed [] 5.4
+graph 41 profiles 847 zero names 25109 failed [] 4.3
+graph 42 profiles 863 zero names 24675 failed [] 4.3
+graph 43 profiles 918 zero names 23728 failed [] 4.6
+graph 44 profiles 916 zero names 24166 failed [] 4.5
+graph 45 profiles 790 zero names 26006 failed [] 3.9
+graph 46 profiles 857 zero names 24868 failed [] 5.3
+graph 47 profiles 784 zero names 25824 failed [] 4.2
+graph 48 profiles 886 zero names 24486 failed [] 4.7
+graph 49 profiles 802 zero names 25678 failed [] 5.0
+graph 50 profiles 799 zero names 25974 failed [] 4.2
+graph 51 profiles 714 zero names 27416 failed [] 4.5
+graph 52 profiles 761 zero names 26721 failed [] 4.6
+graph 53 profiles 757 zero names 26518 failed [] 4.4
+graph 54 profiles 696 zero names 27832 failed [] 2.7
+graph 55 profiles 849 zero names 25165 failed [] 2.9
+graph 56 profiles 743 zero names 27074 failed [] 2.6
+graph 57 profiles 756 zero names 26407 failed [] 2.9
+graph 58 profiles 781 zero names 26177 failed [] 2.7
+graph 59 profiles 663 zero names 28338 failed [] 3.4
+check_lists          comparisons      720 nonzero     717 largest 8.4e-14 failed 0
+check_cycles         comparisons      120 nonzero     119 largest 7.4e-13 failed 0
+check_stars          comparisons    28080 nonzero   19314 largest 1.1e-14 failed 0
+check_amplitude      comparisons    95340 nonzero   30563 largest 2.7e-13 failed 0
+check_paths          comparisons   121680 nonzero   92922 largest 3.5e-14 failed 0
+check_private        comparisons   453600 nonzero  223654 largest 4.0e-13 failed 0
+check_threshold      comparisons   317940 nonzero  123462 largest 2.1e-12 failed 0
+check_witness        comparisons   224640 nonzero  119520 largest 5.7e-13 failed 0
+check_packing        comparisons    15600 nonzero   13760 largest 1.1e-13 failed 0
+check_defect_pair    comparisons    29360 nonzero   29338 largest 3.4e-13 failed 0
+check_defect         comparisons    15600 nonzero   10730 largest 2.8e-12 failed 0
+check_frame          comparisons   224640 nonzero  154512 largest 1.2e-12 failed 0
+check_total          comparisons    74760 nonzero   51175 largest 2.1e-11 failed 0
+check_wedge          comparisons    79245 nonzero   79245 largest 7.9e-11 failed 0
+check_centered       comparisons  1105920 nonzero  243144 largest 1.9e-10 failed 0
+check_marks          comparisons    72352 nonzero   33282 largest 4.9e-10 failed 0
+check_contacts       comparisons    21600 nonzero   15184 largest 1.2e-14 failed 0

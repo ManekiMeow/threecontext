@@ -1,0 +1,7 @@
+nuX 0.020 nuOther 0.020 k2 0.078 (fr 0.08): min p1+p2 = 2.4277 GOOD p = [ 1.087   1.3407 12.6957]  its 5 cuts 11  worst now 3.0000 n=4 x=[-3.919 -0.424 -0.424  1.432] f=0.39 c=0.0882
+nuX 0.050 nuOther 0.050 k2 0.189 (fr 0.20): min p1+p2 = 3.1974 fail/unconverged p = [ 1.25    1.9474 14.    ]  its 3 cuts 9  worst now 1.9831 n=4 x=[-0.599 -0.599 -0.599  6.009] f=0.479 c=0.09215
+nuX 0.100 nuOther 0.100 k2 0.356 (fr 0.40): min p1+p2 = 3.6649 fail/unconverged p = [ 0.      3.6649 10.8691]  its 1 cuts 6  worst now -400.0000 n=5 x=[-1. -1. -1. -1. -1.] f=1.0 c=0.04494
+nuX 0.150 nuOther 0.150 k2 0.494 (fr 0.58): min p1+p2 = 3.0540 fail/unconverged p = [  2.5532   0.5007 -10.7548]  its 3 cuts 20  worst now -49.9427 n=4 x=[-0.363 -0.363 -0.363  0.803] f=8.273 c=0.00666
+nuX 0.200 nuOther 0.200 k2 0.600 (fr 0.75): min p1+p2 = 2.1154 GOOD p = [0.3697 1.7457 0.7341]  its 11 cuts 34  worst now 3.0000 n=4 x=[-1.515 -1.515 -1.515  1.131] f=0.303 c=0.09839
+nuX 0.020 nuOther 0.100 k2 0.359 (fr 0.37): min p1+p2 = 3.3981 fail/unconverged p = [ 0.76    2.6381 -0.0693]  its 3 cuts 11  worst now 0.0344 n=3 x=[0.095 0.095 0.647] f=0.173 c=0.07841
+nuX 0.050 nuOther 0.150 k2 0.505 (fr 0.53): min p1+p2 = 3.4012 fail/unconverged p = [   0.        3.4012 -200.    ]  its 0 cuts 2  worst now 0.8507 n=4 x=[-1.64  -0.82  -0.82   2.106] f=0.656 c=0.10152

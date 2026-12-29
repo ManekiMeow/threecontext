@@ -1,0 +1,3 @@
+leaf refused in addition ['coupled.py:apply:132', 'edge_commutator.py:build:140', 'edge_commutator.py:build:82', 'edge_commutator.py:build:85', 'rootwords.py:root:161'] : vanish 57918 (c+e)/|c| = 262487 NO CONCLUSION 136s
+leaf refused in addition ['coupled.py:apply:132', 'edge_commutator.py:build:140', 'edge_commutator.py:build:82', 'edge_commutator.py:build:85'] : vanish 57932 (c+e)/|c| = -0.702499 contradiction 109s
+noleaf refused in addition ['coupled.py:apply:132', 'edge_commutator.py:build:140', 'edge_commutator.py:build:82', 'edge_commutator.py:build:85', 'rootwords.py:root:161'] : vanish 100512 (c+e)/|c| = -0.235393 contradiction 64s

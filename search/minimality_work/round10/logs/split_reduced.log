@@ -1,0 +1,6 @@
+base: edges in [0,300] irregular at least 0 classes 441 shift 1.302e-09 AlmostSolved res 3e-10 2e-08 edges 97.936 irregular 8.641 246s
+flags: edges in [0,300] irregular at least 0 classes 441 shift 7.609e-09 AlmostSolved res 2e-09 1e-07 edges 98.017 irregular 8.247 245s
+full: edges in [0,300] irregular at least 0 classes 441 shift 2.178e-08 AlmostSolved res 5e-09 3e-07 edges 98.071 irregular 7.882 304s
+joint: edges in [0,300] irregular at least 0 classes 441 shift 1.958e-07 AlmostSolved res 2e-09 1e-07 edges 98.249 irregular 6.092 722s
+jflags: edges in [0,300] irregular at least 0 classes 441 shift 5.817e-07 AlmostSolved res 1e-08 7e-07 edges 97.770 irregular 5.516 684s
+jfull: edges in [0,300] irregular at least 0 classes 441 shift 8.643e-07 AlmostSolved res 1e-09 7e-08 edges 97.639 irregular 5.098 944s

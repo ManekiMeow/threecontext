@@ -1,0 +1,7 @@
+  closed (p,p) target 1.900: boxes 784 depth 11 worst 1.8998 max mu 79.8 0s
+  closed (p,m) target 1.900: boxes 95 depth 2 worst 1.8872 max mu 60.0 0s
+  closed (m,m) target 1.900: boxes 83 depth 4 worst 1.8953 max mu 60.0 0s
+  closed (p,r) target 1.900: boxes 13548 depth 15 worst 1.9000 max mu 106.1 0s
+  closed (m,r) target 1.900: boxes 1349 depth 7 worst 1.8994 max mu 187.7 0s
+  TIMEOUT r r target 1.9 open 154150 evaluated 2973224
+TAILSUM target 1.9 False

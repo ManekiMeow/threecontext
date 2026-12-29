@@ -1,0 +1,30 @@
+  6.3e-16  projections fix the state
+  8.9e-16  S1 Re tr abc = -1
+  0.0e+00  S1 tr F = 28
+  1.1e-13  S1 tr F s^2 = 4
+  1.4e-14  S1 Q = 6+2 sum tr ab
+  2.8e-14  S1 tr(s^2-9) = 4Q-248
+  1.2e-15  S4 T0 = S^2+9J
+  4.5e-13  S4 tr F T^2 = 31-243+16Q-16D-32C+80(2X5)
+  9.6e-14  S4 sum tr(XTXY) = Q-54+8(2X5)
+  1.7e-16  S2 2uEv = u(1+2c)v
+  3.6e-15  S2 d^2 = tr uv-4+4 tr ucvc
+  7.1e-15  S2 tr(1-F*F) = 1-d^2
+  1.1e-14  S2 11-Q/2 = d^2+|X(Pa-P)|^2
+  1.1e-14  S2 Q/2-9 = d^2+|C(Pa-P)|^2
+  1.2e-15  S2 <g,(1+2c)h> = sqrt p (1-3m)
+  3.3e-16  S2 |h0|^2 = m(1-m)
+  8.9e-16  S2 9m = deg-sum of deficits
+  2.4e-15  S2 sum |<g_j,g>-3 sqrt pp|^2 = q-6p+9pm
+  1.3e-15  S2 K_il = -3/4 sqrt pp+<Eg,Eg>
+  3.3e-15  S3 T y = s x, T* x = s y
+  2.0e-14  S3 |SA-Bb a*|^2 = 2-2s-4Re<Bb,CAa>
+  1.1e-14  S3 |S g|^2 = 1-9p
+  1.9e-15  S3 identity (2)
+  6.0e-15  S3 |2aBb_N-P_B g|^2 = Q+4(e-gamma)alpha
+  3.4e-15  S3 3 sqrt p v*b_N = (gamma-e)a-R*Bb_N
+  2.6e-15  S3 defect 1-6p-Q = |(1-P_N)Sg|^2+p(d-4+L)
+  3.1e-15  S3 (Aw)*(1-2C)B_j = 3 sqrt q
+  5.6e-17  S3 F_jl = -3 sqrt qq for disjoint lists
+  2.1e-15  S4 path matrices = 736(D+6h-45D^2/8)
+largest deviation 4.547473508864641e-13 identities 29

@@ -1,0 +1,1158 @@
+diff --git a/exclusions/13-pair-reduction.md b/exclusions/13-pair-reduction.md
+index a52c65a..72cc0cd 100644
+--- a/exclusions/13-pair-reduction.md
++++ b/exclusions/13-pair-reduction.md
+@@ -12,7 +12,10 @@ Proposition 3.92, Proposition 3.93, Theorem 3.94, Proposition 3.95, Proposition
+ Theorem 3.99, Proposition 3.100, Proposition 3.101, Proposition 3.102, Theorem 3.103, Proposition 3.104,
+ Proposition 3.105, Lemma 3.106, Lemma 3.107, Proposition 3.108, Proposition 3.109, Proposition 3.110, Lemma 3.111,
+ Proposition 3.112, Theorem 3.113, Proposition 3.114, Proposition 3.115, Proposition 3.116, Proposition 3.117,
+-Proposition 3.118, Proposition 3.119, Proposition 3.57, Conjecture 3.58, Proposition 3.72.
++Proposition 3.118, Proposition 3.119, Proposition 3.120, Proposition 3.121, Proposition 3.122, Lemma 3.123,
++Proposition 3.124, Lemma 3.125, Theorem 3.126, Proposition 3.127, Proposition 3.128, Proposition 3.129,
++Proposition 3.130, Proposition 3.131, Proposition 3.132, Proposition 3.133, Proposition 3.134, Proposition 3.135,
++Proposition 3.136, Theorem 3.137, Corollary 3.138, Proposition 3.57, Conjecture 3.58, Proposition 3.72.
+ 
+ **Computation files used:**
+ 
+@@ -72,6 +75,22 @@ Proposition 3.118, Proposition 3.119, Proposition 3.57, Conjecture 3.58, Proposi
+   `ref_str.py`, `ref_nt.py`, `ref_hunt_le.py`, `ref_hunt_tilt.py`), `verify-d19b/` (`ref_kf19.py`, `ref_deg1.py`,
+   `ref_nb.py`, `ref_alg.py`) and `verify-eight3/` (`ref_synth8.py`, `ref_genuine8.py`, `ref_ineq8.py`), each with its
+   `VERDICTS.md`
++* `search/minimality_work/round8/d19c/` (`check_unc.py`, `check_overlap.py`, `unc_hand.py`, `unc_analytic.py`,
++  `cert_unc.py` with `cert_unc.json`, `unc_count.py`, `sdp_unc.py`, `sdp_unc2.py`, `sdp_unc3.py`, `pm_check.py`, with
++  logs; Propositions 3.120–3.122, Corollary 3.138), `search/minimality_work/round8/r2gap/` (`check_rg.py`,
++  `check_top.py`, `opt_relax.py`, `opt_relax_bc.py`, `ref_bb_iv_copy.cpp` with logs `bb_*.log`, and logs `relax_*.log`,
++  `relaxbc_*.log`; Lemma 3.123, Propositions 3.124–3.126), `search/minimality_work/round8/r1seven/` (`check_deg4.py`,
++  `check_deg1.py`, `check_deg1_synth.py`, `check_dd.py`, `check_arow.py`, `bb_tail_r1.py`, `bb_tail_r1c.py`,
++  `bb_tail_sum10.py`, `tails_r1.py`, `tails_r1b.py`, `tails_pairs.py`; Propositions 3.127–3.131) and
++  `search/minimality_work/round8/h8close/` (`check_yz.py`, `check_colb.py`, `check_cs.py`, `check_x0col.py`,
++  `cert_p2.py`, `cert_p2b.py`, with logs; Propositions 3.132–3.136, Theorem 3.137)
++* the referee checks of these results: `search/minimality_work/round8/verify-d19c/` (`ref_id.py`, `ref_cert.py`,
++  `ref_consts.py`, `ref_unc.py`, `ref_pm.py`), `verify-r2gap/` (`ref_r2g.py`, `ref_omega.py`, `ref_r2g_diag.py`,
++  `ref_top.py`, `ref_rlz_rank.py`, `ref_hunt_bc.py`, `ref_dualhunt.py`, `ref_relax_bc_c.py`, and logs `v_*.log` of
++  `ref_bb_iv_v`, a compile of `round6/verify-rank2/ref_bb_iv.cpp`), `verify-r1seven/` (`ref_events.py`, `ref_alg.py`,
++  `ref_synth.py`, `ref_hunt.py`, `ref_bb.py`, `ref_num.py`, `ref_num2.py`, `ref_trine.py`) and `verify-h8close/`
++  (`ref_rlz.py`, `ref_colb.py`, `ref_theta_exact.py`, `ref_yz.py`, `ref_x0col.py`, `ref_cases.py`, `ref_p2.py`, and the
++  re-run logs `rerun_*.log`), each with its `VERDICTS.md`
+ 
+ Notation as in [01-basic-bounds](01-basic-bounds.md): events g_x, state ψ, probabilities c_x = |⟨ψ|g_x⟩|², rephased so
+ that s_x = ⟨g_x|ψ⟩ = √c_x; S_k = span of context k, Π_k its projector, P = ψψ†, F = Π_1 + Π_2 + Π_3,
+@@ -748,18 +767,36 @@ common trine planes and by σ_AY, and closes some of the pieces:
+   (Propositions 3.114–3.116);
+ * in the eight-plane case of (10,11,11): the signed overlap matrix of (A, X), antichain and degree constraints on the
+   A-neighbourhoods, ν_X < 0.995, and the invertibility of Y_YZ with a perfect matching of Y–Z edges with disjoint
+-  A-neighbourhoods (Propositions 3.117–3.119).
+-
+-As in Section 5 all events have positive probability. A is a context with 10 events unless said otherwise, Y and Z
+-are the other two, X′ = S_X ⊖ ψ (also its projector), W = ψ^⊥ and u_x = 1 − 9c_x = 4‖Eg_x‖² (Lemma 1.1). N_X(w),
+-f_X(w) and twins are as in Section 6, D_X is the graph of step 5 of Lemma 3.68 (a ~ a′ iff N_X(a) ∩ N_X(a′) = ∅), and
+-for a subset N of a context, m(N) = Σ_{x∈N} c_x. The proofs come from `search/minimality_work/round3/twoten/`,
+-`search/minimality_work/round4/rank1/`, `aligned/`, `dim19/`, `search/minimality_work/round5/seven/`,
+-`eightplanes/`, `aligned2/`, `search/minimality_work/round6/rank2/`, `seven2/`, `d19/`, `connect8/` and
+-`search/minimality_work/round7/seven3/`, `rank56/`, `d19b/`, `eight3/`. The referee reports are
+-`search/minimality_work/round4/verify-*/VERDICTS.md`, `search/minimality_work/round5/verify-*/VERDICTS.md`,
+-`search/minimality_work/round6/verify-*/VERDICTS.md` and `search/minimality_work/round7/verify-*/VERDICTS.md`, which also
+-list the corrections applied below.
++  A-neighbourhoods (Propositions 3.117–3.119);
++* general tools: an identity for ⟨g_x|Π_Y|g_x′⟩, by which two events of one context with u_x + u_x′ ≤ 9/200 have
++  common neighbours in both other contexts, a computer-assisted bound c_x + c_x′ < 0.2163 for two events without a
++  common Y-neighbour, the resulting covering of the pairs of A ∖ {a} when c_a ≤ 1/200 (at most five pairs uncovered in
++  each other context when c_a ≤ 7/900), and three matrix facts (Propositions 3.120–3.122, Lemma 3.123);
++* for r = 2 with five or six common trine planes: the tail seen from B and C, and, in (10,10,x) when every event has
++  at most three neighbours in each other context, the window 0.006656 < ε < 0.1479 for n_t = 6 and 0.00334 < ε <
++  0.1479 for n_t = 5 (Proposition 3.124, Lemma 3.125, Theorem 3.126, computer-assisted);
++* for r = 1: a budget for the defects of the events outside A, and a formula for ⟨g_a|(Π_Y + Π_Z)|g_a′⟩ (Proposition
++  3.127, Proposition 3.128(a)); with seven planes in (10,10,x): at least 37 pairs of A covered from B or C, the rows
++  of A by context, bounds on the tail numbers and their consequences, among them an event with at least four
++  neighbours in the other context in (B, C) and in (A, B) or (A, C), and the exact-trine case ν_BC = 1/4 (Propositions
++  3.128–3.131, in part computer-assisted);
++* in the eight-plane case of (10,11,11): φ_x ≠ 0, a bound for rows of degree two, a column bound, a calculus for the
++  pair (Y, Z), and two rigid events in A are impossible when ϖ_Y < 1/6 or ϖ_Z < 1/6, in particular when χ_Y < 1/3 or
++  χ_Z < 1/3 (Propositions 3.132–3.136, Theorem 3.137, computer-assisted through Proposition 3.136(c));
++* in dimension 19, an event a with N_B(a) = {b} and c_a ≤ 0.045c_b forces |N_A(b)| = 4 and an event of B ∖ {b} with at
++  least four A-neighbours (Corollary 3.138).
++
++As in Section 5 all events have positive probability. A is a context with 10 events unless said otherwise, Y and Z are
++the other two, X′ = S_X ⊖ ψ (also its projector), W = ψ^⊥ and u_x = 1 − 9c_x = 4‖Eg_x‖² (Lemma 1.1). N_X(w), f_X(w)
++and twins are as in Section 6, D_X is the graph of step 5 of Lemma 3.68 (a ~ a′ iff N_X(a) ∩ N_X(a′) = ∅), and for a
++subset N of a context, m(N) = Σ_{x∈N} c_x. The proofs come from `search/minimality_work/round3/twoten/`,
++`search/minimality_work/round4/rank1/`, `aligned/`, `dim19/`, `search/minimality_work/round5/seven/`, `eightplanes/`,
++`aligned2/`, `search/minimality_work/round6/rank2/`, `seven2/`, `d19/`, `connect8/`,
++`search/minimality_work/round7/seven3/`, `rank56/`, `d19b/`, `eight3/` and `search/minimality_work/round8/d19c/`,
++`r2gap/`, `r1seven/`, `h8close/`. The referee reports are `search/minimality_work/round4/verify-*/VERDICTS.md`,
++`search/minimality_work/round5/verify-*/VERDICTS.md`, `search/minimality_work/round6/verify-*/VERDICTS.md`,
++`search/minimality_work/round7/verify-*/VERDICTS.md` and `search/minimality_work/round8/verify-*/VERDICTS.md`, which
++also list the corrections applied below.
+ 
+ **Lemma 3.73 (sectors and the block form of Lemma 1.1).** Let X ≠ Y be contexts of any sizes, Z the third, and
+ Q_Y^X = S_Y ∩ S_X^⊥ the Y-sector of the pair (X, Y).
+@@ -3241,35 +3278,1043 @@ frozen, a Levenberg–Marquardt refinement does not go below 2.58·10⁻³, stil
+ best residuals are between 1.5·10⁻⁴ and 9.9·10⁻⁴, smallest at χ = 0 and as ν → 1 (`resid_map.py`, log
+ `resid_map.log`). The referee reproduced these numbers (re-running two of the seven points of the last scan).
+ 
++The remaining statements of this section come from the round-8 folders `search/minimality_work/round8/d19c/`,
++`r2gap/`, `r1seven/` and `h8close/`, with the referee reports `search/minimality_work/round8/verify-*/VERDICTS.md`.
++The next four are general tools, valid in every realization and in every dimension. For contexts X ≠ Y, a pair of
++events of X is **Y-uncovered** if the two events have no common Y-neighbour, i.e. if it is an edge of D_Y.
++
++**Proposition 3.120 (pairs of events of one context: an overlap identity, and nearly rigid pairs are covered).** In
++any realization, in any dimension, let x ≠ x′ be events of a context X, Y and Z the other two contexts, 𝒯 = Π_Y + Π_Z
++− 1, 𝒟 = Π_Y − Π_Z (the D of Proposition 3.92(a)) and w_x = g_x − s_xψ, and for 0 ≤ u < 1 let
++  𝒜(u)² = (32 − 5u)/36 + √(u(8 + u))/6 + √u·√((4 − u)/6 + √(u(8 + u))/6).
++(a) 2⟨g_x|Π_Y|g_x′⟩ − (3/2)s_xs_x′ = ⟨Eg_x|(1/2 + 𝒟)w_x′⟩ + ⟨(1/2 + 𝒟)w_x|Eg_x′⟩; equivalently ⟨g_x|Π_Y|g_x′⟩ =
++    (3/4)s_xs_x′ + ⟨w_x|E|w_x′⟩/2 + (⟨Eg_x|𝒟w_x′⟩ + ⟨𝒟w_x|Eg_x′⟩)/2.
++(b) ‖𝒟w_x‖² = (3/4)‖w_x‖² − ‖Eg_x‖² + ⟨w_x|E|w_x⟩ and ⟨w_x|𝒟|w_x⟩ = 2Re⟨Eg_x|𝒟w_x⟩. Moreover ‖(1/2 + 𝒟)w_x‖ ≤ 𝒜(u_x),
++    and 𝒜 is increasing on [0, 1).
++(c) Re⟨g_x|Π_Y|g_x′⟩ ≥ (3/4)s_xs_x′ − (√u_x𝒜(u_x′) + √u_x′𝒜(u_x))/4, with equality if u_x = u_x′ = 0.
++(d) If u_x + u_x′ ≤ 9/200, then Re⟨g_x|Π_Y|g_x′⟩ > 0. In particular x and x′ have a common neighbour in Y, and
++    likewise in Z.
++
++*Proof.* As in the proof of Proposition 3.92(a), 𝒯² + 𝒟² = 1, 𝒯𝒟 + 𝒟𝒯 = 0, 𝒯ψ = ψ, 𝒟ψ = 0, Eψ = 0 and 𝒯w = Ew − w/2
++for w ∈ S_X with w ⊥ ψ; also Ew_x = Eg_x.
++(a) Write Π_Y = (1 + 𝒯 + 𝒟)/2 and use ⟨g_x|g_x′⟩ = 0. As ⟨w_x|w_x′⟩ = −s_xs_x′, ⟨g_x|𝒯|g_x′⟩ = ⟨w_x|𝒯|w_x′⟩ +
++s_xs_x′ = ⟨w_x|E|w_x′⟩ + (3/2)s_xs_x′, and ⟨g_x|𝒟|g_x′⟩ = ⟨w_x|𝒟|w_x′⟩ = ⟨Eg_x|𝒟w_x′⟩ + ⟨𝒟w_x|Eg_x′⟩ by the second
++formula of Proposition 3.92(a). This gives the second form; the first follows with ⟨w_x|E|w_x′⟩ = ⟨Eg_x|w_x′⟩ =
++⟨w_x|Eg_x′⟩.
++(b) In this proof write w = w_x, ω = ‖w‖ and η = ‖Eg_x‖. ‖𝒟w‖² = ⟨w|(1 − 𝒯²)|w⟩ = ω² − ‖Eg_x − w/2‖², which is the
++first identity, as ⟨Eg_x|w⟩ = ⟨w|E|w⟩ is real. From w = 2Eg_x − 2𝒯w, ⟨w|𝒟|w⟩ = 2⟨Eg_x|𝒟w⟩ − 2⟨w|𝒯𝒟|w⟩; as 𝒯𝒟 is
++anti-Hermitian the last term is imaginary, while ⟨w|𝒟|w⟩ is real, which gives the second identity and |⟨w|𝒟|w⟩| ≤
++2η‖𝒟w‖. As |⟨w|E|w⟩| ≤ ωη, ‖𝒟w‖² ≤ M² := (3/4)ω² + ωη − η², so ‖(1/2 + 𝒟)w‖² = ω²/4 + ⟨w|𝒟|w⟩ + ‖𝒟w‖² ≤ ω²/4 + 2ηM +
++M² = ω² + ωη − η² + 2ηM. By Lemma 1.1, η² = u_x/4 and ω² = 1 − c_x = (8 + u_x)/9, and the right side becomes 𝒜(u_x)².
++Both ω and η increase with u, and ω² + ωη − η² and M² increase in ω and, as long as η < ω/2, i.e. u < 1, in η; so 𝒜 is
++increasing.
++(c) Take real parts in the first form of (a), and apply Cauchy–Schwarz to both terms with ‖Eg_x‖ = √u_x/2 and (b).
++(d) Let T = 9/200 and suppose Re⟨g_x|Π_Y|g_x′⟩ ≤ 0. By (c), as 𝒜 is increasing and u_x, u_x′ ≤ T, (3/2)s_xs_x′ ≤
++(√u_x𝒜(u_x′) + √u_x′𝒜(u_x))/2 ≤ (√u_x + √u_x′)𝒜(T)/2 ≤ √(2T)𝒜(T)/2. On the other hand (3/2)s_xs_x′ = √((1 − u_x)(1 −
++u_x′))/6 ≥ √(1 − T)/6. But √(2T)𝒜(T)/2 = 0.1620961… < 0.1628735… = √(1 − T)/6; in squares, (√(2T)𝒜(T)/2)² ≤ 0.0262752
++< 0.0265278 = (1 − T)/36. A Y-uncovered pair has ⟨g_x|Π_Y|g_x′⟩ = Σ_{y∈Y}⟨g_x|g_y⟩⟨g_y|g_x′⟩ = 0. Exchange Y and Z. ∎
++
++(a) is the Π_Y-analogue of the first formula of Proposition 3.92(a), which concerns Π_YΠ_Z. The bound of (b) is
++attained only at u_x = 0, and the largest T for which the argument of (d) works is 0.04842 (numerical;
++`unc_analytic.py`). In the test realizations the smallest value of u_x + u_x′ over the 3165 Y-uncovered pairs is
++0.123. Checks: `search/minimality_work/round8/d19c/check_unc.py` ((a) on 10296 (pair, Y) cases of the 21 realizations
++of `round3/verify-d20/rlz.py`, to 1.3·10⁻¹⁵), `check_overlap.py` (the identities of (b) to 3.9·10⁻¹⁵, ‖(1/2 + 𝒟)w_x‖ −
++𝒜(u_x) at most 2.2·10⁻¹⁶, (c) violated by at most 5.1·10⁻¹⁶ in 20592 ordered cases) and `unc_hand.py` (the comparison
++in (d) in mpmath interval arithmetic with 40 digits, margin 7.8·10⁻⁴); the referee's
++`search/minimality_work/round8/verify-d19c/ref_id.py` (own code, 20736 ordered cases including complex, split and
++degenerate realizations: (a) in both forms to 1.3·10⁻¹⁵, (b) to 4.5·10⁻¹⁵, (c) violated by at most 5.1·10⁻¹⁶; 40
++synthetic subspace models of dimension 19 and 20), `ref_consts.py` (the comparison in (d) in exact rational
++arithmetic, with square roots enclosed by integer square roots; margin 2.5·10⁻⁴ in the squares) and `ref_unc.py` (the
++806 cases with u_x + u_x′ ≤ 9/200 in the realizations, all of them pairs of rigid events, have Re⟨g_x|Π_Y|g_x′⟩ =
++1/12 = (3/4)s_xs_x′, the equality case of (c)).
++
++**Proposition 3.121 (uncovered pairs; computer-assisted).** In any realization, in any dimension and with any context
++sizes, let x ≠ x′ be events of a context X and Y another context. Then
++  c_x + c_x′ < 2163/10000 + (12967/10000)s_xs_x′ Re⟨g_x|Π_Y|g_x′⟩.
++So if Re⟨g_x|Π_Y|g_x′⟩ ≤ 0, for example if the pair is Y-uncovered, then c_x + c_x′ < 0.2163, i.e. u_x + u_x′ >
++533/10000.
++
++*Proof.* Let x̂ = s_xg_x, x̂′ = s_x′g_x′ and let G be the real part of the Gram matrix of ψ, x̂, x̂′, Π_Yx̂, Π_Zx̂,
++Π_Yx̂′, Π_Zx̂′ (indices 0, …, 6), as in the proof of Proposition 3.92(b): G ≥ 0, G_00 = 1, and G satisfies the 17
++linear relations listed there. The file `search/minimality_work/round8/d19c/cert_unc.json` gives rational multipliers
++λ_1, …, λ_17 for these relations and λ_18 = −12967/10000 for the entry G_35 = ⟨Π_Yx̂|Π_Yx̂′⟩ such that Q =
++(2163/10000)E_00 − E_11 − E_22 − Σ_kλ_kA_k is positive definite (exact rational LDL^T, seven positive pivots, the
++smallest 3.1·10⁻⁴; A_k the matrix of the k-th relation or entry). As Q > 0 and G ≥ 0, G ≠ 0: 0 < tr(QG) = 2163/10000 −
++c_x − c_x′ + (12967/10000)G_35, and G_35 = Re⟨x̂|Π_Y|x̂′⟩ = s_xs_x′Re⟨g_x|Π_Y|g_x′⟩. A Y-uncovered pair has
++⟨g_x|Π_Y|g_x′⟩ = 0, and u = 1 − 9c. ∎
++
++Proposition 3.92(b) is the analogous bound for 3-paths, and Proposition 3.93(a) gives c_x + c_x′ ≤ 1/5 for pairs that
++are uncovered in both other contexts. Numerically, the optimum of the semidefinite program behind the proof, for a
++Y-uncovered pair, is c_x + c_x′ = 0.216 = 27/125, attained at c_x = c_x′ = 0.108 (so u_x + u_x′ ≥ 0.056;
++`sdp_unc.py`); the certificate is nearly sharp for these vectors. Checks:
++`search/minimality_work/round8/d19c/cert_unc.py` (exact verification of the certificate) and `check_unc.py` (the 17
++relations on the Gram matrices of the test realizations to 7·10⁻¹⁶; the inequality in all 10296 cases, the left side
++minus the right side at most −6.1·10⁻³, the tightest cases being rigid pairs); the referee's
++`search/minimality_work/round8/verify-d19c/ref_cert.py` (the relations re-encoded from their meaning; Q in exact
++rationals: all seven leading principal minors positive, exact Cholesky, smallest eigenvalue 1.5·10⁻⁴; on 10368 (pair,
++Y) cases of the realizations, 378 of them complex, relation residuals at most 7.1·10⁻¹⁶ and tr(QG) at least 6.1·10⁻³)
++and `ref_unc.py` (the optimum 0.216 again, with the solvers CLARABEL and SCS).
++
++**Proposition 3.122 (a 10-event context with a small probability: covering; the extension in (a) computer-assisted).**
++Let A be a 10-event context of any realization, a ∈ A, U = 9c_a, Y another context, n_y = |N_A(y) ∖ {a}| for y ∈ Y, e
++the number of Y-uncovered pairs of A ∖ {a}, and 𝒜 as in Proposition 3.120.
++(a) If c_a ≤ 1/200, then e = 0: every pair of A ∖ {a} has a common neighbour in Y. Hence Σ_{y∈Y}C(n_y, 2) ≥ 36, and if
++    n_y ≤ 3 for every y, then |Y| ≥ 12; so in (10,10,10), (10,10,11) and for the 10-event context of (10,11,11) some y
++    ∈ Y has n_y ≥ 4. By Proposition 3.121 the same holds for c_a ≤ 533/90000 = 0.00592.
++(b) If e ≥ 1, then U ≥ ℛ_e(U) := (e/(e + 1))(1 − U)/(9𝒜(U)²). Consequently e = 0 if U ≤ 0.045, e ≤ 1 if U ≤ 0.057, e ≤
++    2 if U ≤ 0.063, e ≤ 3 if U ≤ 0.067, e ≤ 4 if U ≤ 0.069, and e ≤ 5 if U ≤ 0.070, i.e. if c_a ≤ 7/900.
++(c) If c_a ≤ 7/900, then Σ_{y∈Y}C(n_y, 2) ≥ 31, so some y ∈ Y has n_y ≥ 4 if |Y| ≤ 10. If moreover |Y| = 10, N_Y(a) =
++    {b} and |N_A(b)| ≤ 4, then some y ∈ Y ∖ {b} has |N_A(y)| ≥ 4.
++
++*Proof.* By Lemma 1.1, Σ_{x∈A}u_x = 10 − 9 = 1, so Σ_{x∈A∖a}u_x = 1 − u_a = U, and u_x + u_x′ ≤ U for every pair of A
++∖ {a}, as u ≥ 0.
++(a) U ≤ 9/200, so Proposition 3.120(d) applies to every pair. Each of the C(9, 2) = 36 pairs lies in some N_A(y) ∖
++{a}, and an event with n_y ≤ 3 covers at most 3 pairs. A Y-uncovered pair has u_x + u_x′ > 533/10000 by Proposition
++3.121, which is impossible if U ≤ 533/10000, i.e. c_a ≤ 533/90000.
++(b) For a Y-uncovered pair x, x′, ⟨g_x|Π_Y|g_x′⟩ = 0, and Proposition 3.120(c) with 𝒜 increasing gives (3/4)s_xs_x′ ≤
++𝒜(U)(√u_x + √u_x′)/4; with 3s_xs_x′ = √((1 − u_x)(1 − u_x′))/3 ≥ √(1 − U)/3 this gives √u_x + √u_x′ ≥ k := √(1 −
++U)/(3𝒜(U)). Let d_x be the number of Y-uncovered pairs of A ∖ {a} that contain x. Summing over the e uncovered pairs
++and using Cauchy–Schwarz, ek ≤ Σ_xd_x√u_x ≤ (Σ_xd_x²)^{1/2}U^{1/2}. Moreover Σ_xd_x² = Σ_{xx′ uncovered}(d_x + d_x′) ≤
++e(e + 1), because the uncovered pairs meeting {x, x′} number d_x + d_x′ − 1 ≤ e. Hence ek² ≤ (e + 1)U, i.e. U ≥
++ℛ_e(U). As ℛ_e decreases in U and increases in e, U_0 < ℛ_e(U_0) excludes every e′ ≥ e for all U ≤ U_0; and U_0 <
++ℛ_e(U_0) holds for (e, U_0) = (1, 0.045), (2, 0.057), (3, 0.063), (4, 0.067), (5, 0.069) and (6, 0.070), with margins
++between 4.0·10⁻⁴ and 1.5·10⁻³.
++(c) By (b), at least 36 − 5 = 31 pairs of A ∖ {a} have a common Y-neighbour, while ten events with n_y ≤ 3 cover at
++most 30. If N_Y(a) = {b}, then a ∈ N_A(b), n_y = |N_A(y)| for y ≠ b, and b covers only the C(|N_A(b)| − 1, 2) ≤ 3
++pairs inside N_A(b) ∖ {a}; so the nine events of Y ∖ {b} cover at least 28 > 27 pairs. ∎
++
++The exact thresholds of (b), the roots of U = ℛ_e(U), are 0.04537, 0.05787, 0.06384, 0.06733, 0.06963 and 0.07126 for
++e = 1, …, 6, and they tend to 0.08077 (numerical). Checks: `search/minimality_work/round8/d19c/unc_count.py` (log
++`unc_count.log`; the roots by bisection, and the six comparisons of (b) in mpmath interval arithmetic, margins at
++least 4.0·10⁻⁴; the value 47/1000 that its docstring gives for e = 1 is not certified and not used); the referee's
++`search/minimality_work/round8/verify-d19c/ref_consts.py` (the six comparisons in exact rational arithmetic, margins
++4.3·10⁻⁴, 1.0·10⁻³, 1.0·10⁻³, 4.0·10⁻⁴, 7.7·10⁻⁴ and 1.5·10⁻³) and `ref_unc.py` (180 (A, a, Y) cases of the
++realizations, where U is large, without violation; Σ_xd_x² ≤ e(e + 1) on 20000 random graphs, with equality for stars
++and triangles). The counting steps are elementary.
++
++**Lemma 3.123 (three matrix facts).**
++(a) For a complex matrix X with singular values σ_i, the Hermitian matrix [[0, X], [X†, 4X†X]] has trace norm
++    2Σ_iσ_i√(1 + 4σ_i²).
++(b) If f is convex on [−1, 1] and c ≥ 0, then f(w) + c√(1 − w²) ≤ (f(1) + f(−1))/2 + √(((f(1) − f(−1))/2)² + c²) for
++    every w ∈ [−1, 1].
++(c) The compression of a Hermitian unitary 3 × 3 matrix to a two-dimensional subspace has an eigenvalue 1 or −1.
++
++*Proof.* (a) Write X = Σ_iσ_ie_if_i† (singular value decomposition). The matrix maps e_i ⊕ 0 to σ_i(0 ⊕ f_i) and 0 ⊕
++f_i to σ_ie_i ⊕ 4σ_i²f_i; so on the mutually orthogonal planes span(e_i ⊕ 0, 0 ⊕ f_i) it acts as [[0, σ_i], [σ_i,
++4σ_i²]], and it vanishes on (ran X)^⊥ ⊕ ker X. Each block has determinant −σ_i² < 0 and trace 4σ_i², so its
++eigenvalues 2σ_i² ± σ_i√(1 + 4σ_i²) have opposite signs, and its trace norm is their difference.
++(b) By convexity f(w) ≤ α + βw with α = (f(1) + f(−1))/2 and β = (f(1) − f(−1))/2, and βw + c√(1 − w²) ≤ √(β² + c²) by
++Cauchy–Schwarz.
++(c) Let λ_1 ≥ λ_2 ≥ λ_3 be the eigenvalues, all in {1, −1}, and μ_1 ≥ μ_2 those of the compression. Two of the λ_j
++coincide; by Cauchy interlacing λ_1 ≥ μ_1 ≥ λ_2 ≥ μ_2 ≥ λ_3, λ_1 = λ_2 gives μ_1 = λ_1 and λ_2 = λ_3 gives μ_2 = λ_3.
++∎
++
++(a) is used in Proposition 3.124(d). (b) and (c) remove the free eigenvalue of W_LL from the bound of Proposition
++3.112(h) when m = 1: then W_C is a Hermitian unitary on the three-dimensional space U_1 ⊕ L (with sign(0) = 1), so by
++(c) W_LL = sρρ† + ω′ρ′ρ′† with orthonormal ρ, ρ′ ∈ L, s = ±1 and −1 ≤ ω′ ≤ 1; the coupling term of (h) is
++(√3/2)‖Γρ′‖√(1 − ω′²), and the other terms are convex in ω′ (the positive part of an affine function of ω′, plus
++affine terms), so (b) bounds the maximum over ω′. Checks: `search/minimality_work/round8/r2gap/check_rg.py` ((a) on 36
++complex synthetic models, to 1.1·10⁻¹⁶; (b) on 20000 random instances with f(w) = tr(M_0 + wM_1)_+ + aw, smallest
++slack 7.6·10⁻⁹); the referee's `search/minimality_work/round8/verify-r2gap/ref_r2g.py` ((a) on 24 independently
++rotated models, to 2.2·10⁻¹⁶) and `ref_omega.py` ((b) for 6000 random convex functions of three families, smallest
++slack 2.1·10⁻¹²; (c) on 20000 random compressions, an eigenvalue ±1 to 1.8·10⁻¹⁵).
++
++The next three statements continue the case r = 2 with five or six common trine planes, in the notation of Proposition
++3.112 (U_1, L, Γ, J, ε, p̂_k, b_k, c_k, R_1, B_1, C_1, H_{B_1}, H_C), with ϑ(V, Q) as before Lemma 3.111.
++
++**Proposition 3.124 (rank two with five or six common trine planes: the tail seen from B and C).** In the setting of
++Proposition 3.112 let |B| = 10, put B_R = span(b_k : k > n_t) ⊕ B_1, C_R = span(c_k : k > n_t) ⊕ C_1 and N′ =
++span(p̂_k : k > n_t), and let κ_8, κ_9 be the principal cosines of (B_1, C_1).
++(a) Θ_BA = Π_BΠ_AΠ_B − Π_B/4 − (3/4)P vanishes on the orthogonal complement of B_R and equals P_{B_R}P_LP_{B_R} −
++    P_{B_1}/4 on B_R. In the decomposition of B_R into span(b_k : k > n_t) ≅ C^m (basis b_k ↦ e_k) and B_1,
++      Θ_BA = [[(3/4)ΓΓ†, (√3/2)ΓJ†P_{B_1}], [(√3/2)P_{B_1}JΓ†, P_{B_1}JJ†P_{B_1} − P_{B_1}/4]],
++    the off-diagonal block has squared Hilbert–Schmidt norm (3/4)tr(P_{B_1}(JJ† − (JJ†)²)), and tr|Θ_BA| = tr|Θ_AB|.
++(b) Likewise Θ_CA vanishes on the orthogonal complement of C_R and equals P_{C_R}P_LP_{C_R} − P_{C_1}/4 on C_R, and
++    tr|Θ_CA| = tr|Θ_AC| + (|C| − 10)/4. Both Θ_BA and Θ_CA are affine functions of P_L.
++(c) For z ∈ C^m, β ∈ B_1 and γ ∈ C_1 put F_B(z, β) = (√3/2)Σ_{k>n_t}z_kp̂_k + β and F_C(z, γ) =
++    −(√3/2)Σ_{k>n_t}z_kp̂_k + γ. Then
++      tr|Θ_AB| = tr|F_B†P_LF_B − (1/4)(0 ⊕ 1_{B_1})|,   tr|Θ_AC| = tr|F_C†P_LF_C − (1/4)(0 ⊕ 1_{C_1})| − (|C| − 10)/4,
++    tr|Θ_BC| = tr|P_{B_1}P_{C_1}P_{B_1} − P_{B_1}/4| = Σ_{j=8,9}|κ_j² − 1/4|, ε = tr(P_LP_{N′}) and Re
++    tr(P_LP_{B_1}P_{C_1}) + (3/8)tr(P_LP_{N′}) = −1/8.
++(d) Let σ_1, …, σ_m be the singular values of (√3/4)Γ. Then
++      tr|Θ_AB| ≤ tr|H_{B_1}| + 2Σ_iσ_i√(1 + 4σ_i²) ≤ tr|H_{B_1}| + √((3/4)ε(m + 3ε/4)),
++    with equality in the second inequality if m = 1. This sharpens the bound tr|H_{B_1}| + (√3/2)√(mε) + (3/4)ε of
++    Proposition 3.112(g).
++(e) Let q² = (κ_8 − 1/2)² + (κ_9 − 1/2)² and q_+ = max(|κ_8 − 1/2|, |κ_9 − 1/2|). Then ε(1 − q_+²) ≤ 1/4 − q². As 1 −
++    q_+² ≥ 3/4, this sharpens Proposition 3.96(f), which gives ε ≤ (4/3)(1/4 − q²).
++
++*Proof.* Recall from Proposition 3.112(a) that S_A ∩ R = U_1 ⊕ L =: A_R, that Π_A = P_{A_R} and Π_B = P_{B_R} on R,
++that S_B ∩ R^⊥ is spanned by ψ and the B-lines of the common trine planes N_k (k ≤ n_t), and that ⟨b_j|u_k⟩ = δ_jk/2,
++B_1 ⊥ U_1 and ⟨b_k|l⟩ = (√3/2)⟨p̂_k|l⟩ = (√3/2)(Γl)_k for l ∈ L (proof of Proposition 3.112(c)); the same holds for C
++with c_k, C_1 and −√3/2.
++(a) Θ_BA vanishes on S_B^⊥ (Π_Bv = 0 and Pv = 0 there), on ψ (Π_Xψ = ψ), and on the B-line b of a common trine plane,
++where Π_A acts as the projector onto the A-line a and Π_BΠ_AΠ_Bb = |⟨a|b⟩|²b = b/4. So it vanishes on the orthogonal
++complement of B_R, and on B_R it equals P_{B_R}Π_AP_{B_R} − P_{B_R}/4 = P_{B_R}P_LP_{B_R} + P_{B_R}P_{U_1}P_{B_R} −
++P_{B_R}/4. As P_{B_R}u_k = b_k/2 for k > n_t, P_{B_R}P_{U_1}P_{B_R} = (1/4)Σ_{k>n_t}b_kb_k†, which cancels against
++−P_{B_R}/4 except on B_1. The blocks: ⟨b_j|P_L|b_k⟩ = (3/4)(ΓΓ†)_jk; for β ∈ B_1 ⊆ R_1 and l ∈ L, ⟨β|l⟩ = ⟨β|Jl⟩, so
++⟨β|P_L|b_k⟩ = (√3/2)⟨β|JΓ†e_k⟩ and ⟨β|P_L|β′⟩ = ⟨β|JJ†|β′⟩. By Proposition 3.112(b), Γ†Γ = 1 − J†J, so the squared
++Hilbert–Schmidt norm of (√3/2)P_{B_1}JΓ† is (3/4)tr(P_{B_1}J(1 − J†J)J†P_{B_1}) = (3/4)tr(P_{B_1}(JJ† − (JJ†)²)).
++Finally put K = P_{A_R}P_{B_R}. Θ_AB vanishes on Cψ ⊕ U_0 and on S_A^⊥ (Proposition 3.112(d)), and on A_R it is
++P_{A_R}Π_BP_{A_R} − P_{A_R}/4 = KK† − P_{A_R}/4, while Θ_BA = K†K − P_{B_R}/4 on B_R. Both A_R and B_R have dimension
++m + 2 (dim B_1 = |B| − 8 = 2), so KK† and K†K have the same spectrum, and the trace norms agree.
++(b) The same argument with c_k, C_1 and C_R, of dimension m + |C| − 8: K_C = P_{A_R}P_{C_R} gives Θ_AC = K_CK_C† −
++P_{A_R}/4 on A_R and Θ_CA = K_C†K_C − P_{C_R}/4 on C_R; the spectrum of K_C†K_C is that of K_CK_C† together with |C| −
++10 more zeros, which add |C| − 10 eigenvalues −1/4.
++(c) V_B(z, β) = Σ_{k>n_t}z_kb_k + β is an isometry of C^m ⊕ B_1 onto B_R, and P_Lb_k = (√3/2)P_Lp̂_k because P_Lu_k =
++0; so P_LV_B = P_LF_B, and by (a) V_B†Θ_BAV_B = F_B†P_LF_B − (1/4)(0 ⊕ 1_{B_1}). Its trace norm is tr|Θ_BA| =
++tr|Θ_AB|. The same with V_C(z, γ) = Σz_kc_k + γ, P_Lc_k = −(√3/2)P_Lp̂_k and (b) gives the formula for tr|Θ_AC|. The
++formula for tr|Θ_BC| is Proposition 3.112(e), as the eigenvalues of P_{B_1}P_{C_1}P_{B_1} on B_1 are κ_8² and κ_9².
++The p̂_k are orthonormal, so ε = tr Γ†Γ = Σ_{k>n_t}‖P_Lp̂_k‖² = tr(P_LP_{N′}), and the constraint is Proposition
++3.112(c).
++(d) By Proposition 3.112(d), Θ_AB = (0 ⊕ H_{B_1}) + [[0, X], [X†, 4X†X]] with X = (√3/4)Γ, as (3/4)Γ†Γ = 4X†X. Lemma
++3.123(a) gives the trace norm 2Σ_iσ_i√(1 + 4σ_i²) of the second summand, and the triangle inequality gives the first
++inequality. As Σ_iσ_i² = ‖X‖_HS² = (3/16)ε and rank X = m (Proposition 3.112(b)), Cauchy–Schwarz gives Σ_iσ_i√(1 +
++4σ_i²) ≤ (3ε/16)^{1/2}(m + 3ε/4)^{1/2}, with equality if m = 1; this is the second inequality. The comparison is √(a +
++b) ≤ √a + √b with a = (3/4)mε and b = (9/16)ε².
++(e) Let Λ′ = (P_{B_1}P_{C_1} + P_{C_1}P_{B_1})/2, an operator on R_1. Take principal vectors β_8, β_9 ∈ B_1 and γ_8,
++γ_9 ∈ C_1 with ⟨β_i|γ_j⟩ = δ_ijκ_j, the rest of C_1 being orthogonal to B_1. Then P_{B_1}P_{C_1} = Σ_jκ_jβ_jγ_j†, so
++Λ′ = (1/2)Σ_jκ_j(β_jγ_j† + γ_jβ_j†) acts on the mutually orthogonal spaces span(β_j, γ_j), with the eigenvalues
++κ_j(1 + κ_j)/2 ≥ 0 and −a_j/2, a_j = κ_j(1 − κ_j) = 1/4 − (κ_j − 1/2)², and vanishes elsewhere. So its two smallest
++eigenvalues are −a_max/2 ≤ −a_min/2, where a_max = 1/4 − q_−², a_min = 1/4 − q_+² and q_− = min_j|κ_j − 1/2|. On R_1,
++P_{R_1}P_LP_{R_1} = JJ†, whose non-zero spectrum is that of J†J = 1 − Γ†Γ, i.e. 1 − ε_1 ≥ 1 − ε_2 ≥ 0 with ε_1 ≤ ε_2
++the eigenvalues of Γ†Γ, ε_1 + ε_2 = ε. By cyclicity and Proposition 3.112(c), tr(JJ†Λ′) = tr(P_LΛ′) = Re
++tr(P_LP_{B_1}P_{C_1}) = −1/8 − (3/8)ε. Von Neumann's trace inequality (the decreasing eigenvalues of JJ† against the
++increasing ones of Λ′) gives tr(JJ†Λ′) ≥ −(1/2)((1 − ε_1)a_max + (1 − ε_2)a_min), so 1/4 + (3/4)ε ≤ (2 − ε)/4 − (1 −
++ε_1)q_−² − (1 − ε_2)q_+², i.e. (1 − ε_1)q_−² + (1 − ε_2)q_+² ≤ 1/4 − ε. The left side is at least q² − (ε_1 +
++ε_2)q_+² = q² − εq_+², which gives the claim. Since q_+ ≤ 1/2, 1 − q_+² ≥ 3/4. ∎
++
++In the proof of Proposition 3.112(d), P_LΠ_BP_L − P_L/4 = (3/4)Γ†Γ + H_{B_1}, the analogue of the formula for H_C
++there; so B and C enter the L-blocks of Θ_AB and Θ_AC symmetrically (the round-8 identity RG-SYM), and they differ
++only in the coupling blocks ±(√3/4)Γ and in dim C_1. The formulas of (c) are exact; treating L, B_1, C_1 and N′ as
++free subspaces (dim L = dim B_1 = 2, dim N′ = m) subject to the constraint of (c) gives one optimisation problem for
++all ε ≥ 0, which for ε = 0 is the seven-plane tail problem of Lemma 3.98. (d) and (e) improve the two ends of the
++window of Theorem 3.113 (Theorem 3.126 below). Checks: `search/minimality_work/round8/r2gap/check_rg.py` (log
++`check_rg.log`; 36 complex synthetic models with m = 1, 2, dim C_1 = 2, 3, 4 and ε ∈ [0, 0.2494]: the formula of (a)
++to 2.2·10⁻¹⁶, its block form to 1.9·10⁻¹⁶, the Hilbert–Schmidt norm to 1.2·10⁻¹⁶, tr|Θ_BA| = tr|Θ_AB| to 4.4·10⁻¹⁶,
++(b) to 8.9·10⁻¹⁶, (c) to 3.3·10⁻¹⁶ with the constraint to 1.0·10⁻¹⁴, Lemma 3.123(a) to 1.1·10⁻¹⁶, the inequalities of
++(d) never violated) and `check_top.py` (log `check_top.log`; 48 synthetic models, m = 1, 2, dim C_1 = 2, 3, 4, ε ∈ [0,
++0.25): the trace identity of the proof of (e) to 5.8·10⁻¹⁵, the spectrum of JJ† to 8.9·10⁻¹⁶, the negative eigenvalues
++of Λ′ to 2.4·10⁻¹⁶, (e) never violated (smallest slack 8.3·10⁻⁶) and never weaker than Proposition 3.96(f)); the
++referee's `search/minimality_work/round8/verify-r2gap/ref_r2g.py` (24 models of the independent builder
++`round7/verify-rank56/ref_str.py`, every subspace recomputed from the projectors: the identities of (a)–(c) to
++1.1·10⁻¹⁵ intrinsically, with one ill-conditioned model (m = 2, ε = 1.5·10⁻⁶) at 1.4·10⁻¹¹ in the full-matrix
++comparison, traced by `ref_r2g_diag.py`; the first bound of (d) with slack at least 5.3·10⁻⁴, the second with equality
++for m = 1) and `ref_top.py` (the von Neumann step on 20000 random configurations, largest left side minus right side
++−0.075; a constrained search for violations of (e) with 30 starts finds at best 8·10⁻¹², i.e. (e) is tight, at q_− =
++q_+ and ε = 0.23, and never violated). No test realization has a 10-event context with r = 2 (`ref_rlz_rank.py`), so
++only synthetic models test these identities.
++
++**Lemma 3.125 (three tails with two thresholds; computer-assisted).** Let A_R and B_R be two-dimensional subspaces of
++a Hilbert space and Q an operator with 0 ≤ Q ≤ 1 and Re tr(P_{A_R}P_{B_R}Q) ≤ −1/8, and let τ = 41/80. Then the three
++inequalities ϑ(A_R, B_R) ≥ τ, ϑ(A_R, Q) ≥ τ and ϑ(B_R, Q) ≥ 7/12 do not all hold. The same holds for τ ∈ {103/200,
++13/25, 21/40, 53/100}.
++
++*Proof.* Suppose that all three hold. Let W_A and W_B be the sign operators of P_{A_R}QP_{A_R} − P_{A_R}/4 on A_R and
++of P_{B_R}QP_{B_R} − P_{B_R}/4 on B_R, with sign(0) = 1. If W_A = −1, then ϑ(A_R, Q) = 1/2 − tr(P_{A_R}Q) ≤ 1/2 < τ;
++if W_B = −1, then ϑ(B_R, Q) ≤ 1/2 < 7/12. So each of W_A, W_B is the identity or a reflection. As in the proof of
++Lemma 3.111, for every μ ≥ 0
++  ϑ(A_R, Q) + ϑ(B_R, Q) ≤ tr(W_A + W_B − μΛ)_+ − μ/4 − (tr W_A + tr W_B)/4,   Λ = P_{A_R}P_{B_R} + P_{B_R}P_{A_R},
++with the same parameter domain (the two tail cosines of (A_R, B_R) and the reflection angles of W_A and W_B) and the
++same boxes left out as there. The interval-arithmetic program `ref_bb_iv.cpp` of Lemmas 3.98 and 3.111 takes the
++threshold θ of its drop rule (a box is left out when interval arithmetic proves ϑ(A_R, B_R) < θ on it) and the target
++of its acceptance test (the bound above is at most the target on the box, with the error of the variation of W_A, W_B
++included) as two separate arguments, and nothing else depends on them; every multiplier μ it uses is positive (proof
++of Lemma 3.111). Run with θ = τ = 41/80 and the target 10957/10000, it certifies every box of the four sign types (+1,
+++1), (reflection, +1), (+1, reflection) and (reflection, reflection). So ϑ(A_R, Q) + ϑ(B_R, Q) ≤ 1.0957 < τ + 7/12 =
++1.09583…, a contradiction. The statement is monotone in τ (a larger τ shrinks the set of configurations), so the other
++four values follow; they were also certified directly, with the targets 10982/10000, 11032/10000, 11082/10000 and
++11132/10000, each below τ + 7/12. ∎
++
++Lemma 3.111 uses one threshold for all three numbers; separating them is what Proposition 3.90(a) allows, as it gives
++tr|Θ_BC| > 7/12 exactly, while only the AB and AC numbers lose when the tilt is removed. Checks:
++`search/minimality_work/round8/r2gap/ref_bb_iv_copy.cpp` (byte-identical to `round6/verify-rank2/ref_bb_iv.cpp`,
++compiled with g++ -O2 -ffp-contract=off) with the logs `bb_05125_rr.log` (type (reflection, reflection) at τ = 41/80:
++74931328 boxes, of which 36126844 certified and 1342020 left out, no failed interval check, 1336 s), `bb_0515_rr.log`
++(103/200: 30670308 boxes), `bb_052_rr.log` (13/25: 12851006), `bb_0525_rr.log` (21/40: 7302430), `bb_053_rr.log`
++(53/100: 4835390) and `bb_other.log`, `bb_0515_other.log`, `bb_05125_other.log` (the other three types, 132 to 1240
++boxes each); runs at τ = 0.51 and 0.505 did not finish in time, and nothing is claimed for them. The referee re-read
++the program (θ occurs only in the drop rule, the target only in the acceptance test and in a search heuristic),
++re-derived the dual bound and the error bound for the variation of W_A and W_B, and re-ran all five runs of type
++(reflection, reflection) and the other types with an own compile of the round-6 source
++(`search/minimality_work/round8/verify-r2gap/ref_bb_iv_v`; logs `v_05125_rr.log`, `v_0515_rr.log`, `v_052_rr.log`,
++`v_0525_rr.log`, `v_053_rr.log`, `v_other.log`, `v_other2.log`), with identical box counts (1224.6 s at τ = 41/80). In
++floating point, the largest min(ϑ(A_R, B_R), ϑ(A_R, Q)) under ϑ(B_R, Q) ≥ 7/12 found by the referee is 0.50188
++(`ref_hunt_bc.py`), so the margin in τ is about 0.01; the largest dual value over all reflections is 1.0744 < 1.0957
++at θ = 0.5125, and at θ = 0.50 the statement for the type (reflection, reflection) is false (dual value 1.0926 >
++1.0832, `ref_dualhunt.py`). The assumptions are those of Lemma 3.98: glibc's cos, sin and sqrt err by less than
++4·10⁻¹⁶, the intervals are widened outward after every operation, and there is no FMA contraction.
++
++**Theorem 3.126 (rank two with five or six common trine planes: the window; computer-assisted).** Let A be a 10-event
++context with r = 2 and n_t = 7 − m ∈ {5, 6}, and ε its tilt (Proposition 3.112(b)).
++(a) In the setting of Proposition 3.112 with |B| = 10, for any partition: if tr|Θ_BC| > 7/12, then ε < 0.1479.
++(b) Let the realization be of (10,10,x), x ∈ {10, 11, 12}, with all probabilities positive. If (3/4)ε(m + 3ε/4) ≤
++    (17/240)², which holds for ε ≤ 104/15625 = 0.006656 when n_t = 6 and for ε ≤ 167/50000 = 0.00334 when n_t = 5,
++    then some event has at least four neighbours in another context. If all B–C degrees are at most 3 in both
++    directions, then ε < 0.1479.
++(c) Hence, in a realization as in (b) in which every event has at most three neighbours in each other context,
++    0.006656 < ε < 0.1479 when n_t = 6 and 0.00334 < ε < 0.1479 when n_t = 5. This sharpens Theorem 3.113 (0.0028457 <
++    ε < 0.18484 and 0.0014863 < ε < 0.18484).
++
++*Proof.* (a) Write q_− ≤ q_+ for the numbers |κ_8 − 1/2| and |κ_9 − 1/2| of Proposition 3.124(e). By Proposition
++3.124(c), tr|Θ_BC| = Σ_j|κ_j² − 1/4|, and |κ_j² − 1/4| = |κ_j − 1/2|(κ_j + 1/2) ≤ |κ_j − 1/2|(1 + |κ_j − 1/2|) as 0 ≤
++κ_j ≤ 1; so q_− + q_−² + q_+ + q_+² > 7/12. By Proposition 3.124(e),
++  ε ≤ f(q_−, q_+) := (1 − 4q_−² − 4q_+²)/(4 − 4q_+²) = 1 − (3 + 4q_−²)/(4 − 4q_+²),
++which decreases in q_− and in q_+ on [0, 1/2]². As q_− ≤ q_+, 2(q_+ + q_+²) > 7/12, i.e. q_+ > y_0 = (√(13/6) − 1)/2 =
++0.23598…. For q_+ in an interval [y_1, y_2], q_− + q_−² > 7/12 − y_2 − y_2², so q_− > t(7/12 − y_2 − y_2²), where
++t(c) = (√(1 + 4c) − 1)/2 is the positive root of t + t² = c for c > 0 and t(c) = 0 for c ≤ 0; hence ε ≤ f(t(7/12 − y_2
++− y_2²), y_1) there. A bisection of [y_0 − 10⁻¹², 1/2] into 357 intervals, in interval arithmetic, gives an upper
++bound below 0.1479 on each of them; the largest is 0.1478986955.
++(b) Suppose that every event has at most three neighbours in each other context. Proposition 3.90(a), applied to (A,
++B) and (A, C) with A as the 10-event context and to (B, C) with B (here B is the other 10-event context, so |B| = 10),
++gives tr|Θ_AB|, tr|Θ_AC|, tr|Θ_BC| > 7/12. Let τ = 41/80, so that 7/12 − τ = 17/240. By Proposition 3.124(d),
++tr|H_{B_1}| > 7/12 − √((3/4)ε(m + 3ε/4)) ≥ τ; by Proposition 3.112(g), tr|H_C| > 7/12 − (√3/2)√(mε) ≥ τ, since (3/4)mε
++≤ (3/4)ε(m + 3ε/4) ≤ (17/240)². By Proposition 3.112(f), (L, B_1, Π_C) satisfies the hypotheses of Lemma 3.125, and
++its three numbers are tr|H_{B_1}|, tr|H_C| and tr|Θ_BC|; this contradicts Lemma 3.125. The hypothesis is monotone in
++ε, and in exact rational arithmetic it holds at ε = 104/15625 for m = 1 and at ε = 167/50000 for m = 2 (the left sides
++are 0.0050169… and 0.0050163… against (17/240)² = 0.0050174…). For the last claim, Proposition 3.90(a) for (B, C) with
++B as the 10-event context gives tr|Θ_BC| > 7/12; apply (a).
++(c) Combine (b) with its first claim for the lower end and its last claim for the upper end. ∎
++
++The exact roots of the hypothesis of (b) are ε = 0.0066566 (m = 1) and 0.0033407 (m = 2); the certified values τ =
++103/200 and 13/25 of Lemma 3.125 give 0.006197, 0.003109 and 0.005326, 0.002671 instead. The numerical maximum of the
++bound in (a) on the curve q_− + q_−² + q_+ + q_+² = 7/12 is 0.147821, at q_+ = 0.26299, q_− = 0.20794, so the
++certified 0.1479 is essentially that of the inequality of Proposition 3.124(e), which is tight. In (a) the partition
++is arbitrary; the degree hypothesis of (b) enters only through Proposition 3.90(a), which needs a positive realization
++of an open partition. For n_t = 6 with ranks (r_A, r_B) = (3, 2), apply the theorem with the rank-two context as A.
++Checks: `search/minimality_work/round8/r2gap/check_top.py` (log `check_top.log`; the bisection of (a) in mpmath
++interval arithmetic with 80-bit precision and outward rounding, 357 intervals, largest bound 0.14789870, 6.6 s; the
++numerical maximum on the curve) and the exact rational checks of the thresholds of (b) in `NOTES.md` (entries 7 and
++9); the referee's `search/minimality_work/round8/verify-r2gap/ref_top.py` (the bisection of (a) again in exact
++rational arithmetic, with rational bounds for the square roots from integer square roots and a rational lower bound
++for y_0: 357 intervals, largest bound 0.1478986955, so no library assumption is needed for (a); exact checks of the
++ten thresholds for the five values of τ, with the roots 0.00665658 and 0.00334072), and the chain of (b) re-derived
++step by step, including the hypotheses of Proposition 3.90(a). The computer-assisted step of (b) is Lemma 3.125.
++
++Numerically the window of Theorem 3.126 is empty with a margin of about 0.05, but this is not proved. Local
++maximisation over the exact formulas of Proposition 3.124(c) with free tilt
++(`search/minimality_work/round8/r2gap/opt_relax.py`, `opt_relax_bc.py`, real; logs `relax_*.log`, `relaxbc_*.log`)
++gives max min(tr|Θ_AB|, tr|Θ_AC|, tr|Θ_BC|) = 0.5236 (m = 1, 2, dim C_1 = 2) and 0.5269 (m = 1, dim C_1 = 3) at ε = 0,
++the seven-plane values; under ε ≥ 0.003, ε ≥ 0.03 and ε ≥ 0.1 it gives 0.5228, 0.5158 (m = 1) or 0.5166 (m = 2), and
++0.5043 (m = 1). With tr|Θ_BC| ≥ 7/12 imposed, the largest min(tr|Θ_AB|, tr|Θ_AC|) found is 0.4920 (ε = 0), 0.4908 (ε ≥
++0.003), 0.4880 (ε ≥ 0.05) and 0.4918 (m = 2), all below 7/12 − 0.09. The referee reproduced 0.5236, 0.5166 (attained
++at ε = 0.1438, for m = 2), 0.4918 and 0.4920, the last also with a complex version
++(`search/minimality_work/round8/verify-r2gap/ref_relax_bc_c.py`). These are local maxima, i.e. lower bounds for the
++true maxima. For n_t = 5 the largest value under ε ≥ ε_0 does not decrease between ε_0 = 0.03 and 0.1438, so the
++monotonicity in ε conjectured in round 7 (Open questions) is not supported there; the conjecture that matters is that
++the window of Theorem 3.126(c) is empty (Open questions).
++
++The next five statements concern a 10-event context A with r = 1, from Proposition 3.128(b) on with seven common trine
++planes in (10,10,x) (round-8 folder `search/minimality_work/round8/r1seven/`, referee report
++`search/minimality_work/round8/verify-r1seven/VERDICTS.md`). Proposition 3.127 holds for any number of planes. There
++l, h = El, λ_x = ⟨l|g_x⟩ and φ_x = 2⟨h|g_x⟩ are as in Proposition 3.75, y_a = (3s_a, λ_a) ∈ C² for a ∈ A, Λ_N =
++Σ_{a∈N}y_ay_a† for N ⊆ A, and x̃_x = (s_x, φ_x) ∈ C² for an event x outside A, as before Proposition 3.117.
++
++**Proposition 3.127 (rank one: the defects of the events outside A).** Let A be a 10-event context with r = 1 of a
++realization with all probabilities positive, Y another context and Z the third. For w ∈ Y put ε_w = λ_w − φ_w, n_w =
++|N_A(w)|, U_w = Σ_{a∈N_A(w)}u_a and σ_w = Σ_{a∈N_A(w)}s_aλ_a.
++(a) The y_a are unit vectors with Σ_{a∈A}y_ay_a† = diag(9, 1), ⟨g_a|g_w⟩ = y_a†x̃_w for every edge a ~ w, and
++    Λ_{N_A(w)}x̃_w = (3s_w, λ_w).
++(b) ε_w = −2⟨Π_Zl|g_w⟩, Σ_{w∈Y}s_wε_w = 0 and Σ_{w∈Y}|ε_w|² = ‖2Π_YΠ_Zl‖² = ‖w_Y‖², with w_Y as in Proposition 3.75.
++    In the seven-plane case of Proposition 3.97, ‖w_B‖² = Δ_AB = (3/4)a + 4τ² and ‖w_C‖² = Δ_AC = (3/4)a + 4β²ν_BC.
++(c) Let n_w ≥ 4 and U_w < 1, and put 𝒦_w = (n_w − 3 − U_w)(1 − U_w) > 0 and t_w = Σ_{a∈N_A(w)}√(u_a(1 − u_a)). Then
++    0 < 3|σ_w| ≤ t_w and
++    |ε_w| = s_w(3|σ_w| + 𝒦_w/(3|σ_w|)).
++    Hence |ε_w|² ≥ 4c_w𝒦_w, and |ε_w|² ≥ c_w(t_w + 𝒦_w/t_w)² if t_w² ≤ 𝒦_w.
++(d) If N_A(w) = {a}, then λ_a ≠ 0 and ε_w = −6s_as_w/λ̄_a, so |ε_w|² = 36c_wc_a/u_a ≥ 36c_wc_a.
++(e) (Budget.) Let F_w = c_w(t_w + 𝒦_w/t_w)² if t_w² ≤ 𝒦_w and F_w = 4c_w𝒦_w otherwise, and let a(w) be the A-neighbour
++    of w if n_w = 1. Then
++    Σ_{w∈Y, n_w=1}36c_wc_{a(w)}/u_{a(w)} + Σ_{w∈Y, n_w≥4, U_w<1}F_w ≤ ‖w_Y‖².
++
++*Proof.* (a) By Lemma 1.1 and Proposition 3.75, ‖y_a‖² = 9c_a + |λ_a|² = 9c_a + u_a = 1, and Σ_ay_ay_a† = diag(9, 1)
++because Σ_as_aλ_a = ⟨l|ψ⟩ = 0 and Σ_a|λ_a|² = ‖l‖² = 1. The edge formula is Proposition 3.75(b). Expanding Π_Ag_w =
++Σ_{a∈N_A(w)}⟨g_a|g_w⟩g_a and taking inner products with ψ and with l gives s_w = Σ_{a∈N_A(w)}s_a⟨g_a|g_w⟩ and λ_w =
++Σ_{a∈N_A(w)}λ_a⟨g_a|g_w⟩, which is the last identity. (This is Lemma 3.59 in the coordinates given by the unit vector
++2h, as 2Eg_a = λ_a·2h.)
++(b) With E = Π_A + Π_Y + Π_Z − 3/2 − (3/2)P, Π_Al = l and Pl = 0, (1 − 2E)l = 2l − 2Π_Yl − 2Π_Zl, and ε_w = ⟨(1 −
++2E)l|g_w⟩. As ⟨l|g_w⟩ = ⟨Π_Yl|g_w⟩, ε_w = −2⟨Π_Zl|g_w⟩. Summing over the orthonormal basis (g_w) of S_Y gives
++Σ_w|ε_w|² = 4‖Π_YΠ_Zl‖² and Σ_ws_wε_w = −2⟨Π_Zl|ψ⟩ = −2⟨l|ψ⟩ = 0. The seven-plane values are Proposition 3.97(c).
++(c) By (a), M = Λ_{N_A(w)} − diag(3, 1) satisfies Mx̃_w = (0, ε_w), with M_11 = 9f_A(w) − 3 = n_w − U_w − 3 ≥ 1 −
++U_w > 0 (as 9c_a = 1 − u_a), M_22 = U_w − 1 < 0 and M_12 = 3σ̄_w. The first row, M_11s_w + M_12φ_w = 0 with s_w > 0,
++forces σ_w ≠ 0 and φ_w = −M_11s_w/M_12. The second row gives ε_w = M̄_12s_w + M_22φ_w = (s_w/M_12)(|M_12|² +
++M_11|M_22|), and M_11|M_22| = 𝒦_w. Next 3|σ_w| ≤ Σ_{a∈N_A(w)}3s_a|λ_a| = Σ_{a∈N_A(w)}√((1 − u_a)u_a) = t_w. AM–GM
++gives the first bound, and x ↦ x + 𝒦_w/x is decreasing on (0, √𝒦_w], which gives the second.
++(d) Here M = y_ay_a† − diag(3, 1) has M_11 = 9c_a − 3 = −2 − u_a ≠ 0, M_22 = u_a − 1 and M_12 = 3s_aλ̄_a. The first
++row forces M_12 ≠ 0, so λ_a ≠ 0, and φ_w = (2 + u_a)s_w/(3s_aλ̄_a). The second row gives ε_w = 3s_aλ_as_w + (u_a −
++1)φ_w; multiplied by 3s_aλ̄_a/s_w, with 9c_a = 1 − u_a and |λ_a|² = u_a, its right side becomes (1 − u_a)u_a − (1 −
++u_a)(2 + u_a) = −2(1 − u_a) = −18c_a. So ε_w = −6s_as_w/λ̄_a.
++(e) Add the bounds of (c) and (d) over the events concerned and use (b). ∎
++
++(a) and the matrix of (c) are those of the proof of Proposition 3.86(e), where A has eight planes; there ε_y = −χb_y
++by Proposition 3.86(a), so ‖w_Y‖² = χ². Events with two or three A-neighbours do not enter (e). Checks:
++`search/minimality_work/round8/r1seven/check_deg4.py` ((a) and (b) on the seven rank-one 10-event contexts of the test
++realizations, with 175 outside events, to 4.4·10⁻¹⁵ and 1.3·10⁻¹⁵), `check_deg1.py` (the formula for |ε_w| in (c) on
++the 61 of these events with n_w ≥ 4, to 2.0·10⁻¹⁵, and 3|σ_w| ≤ t_w) and `check_deg1_synth.py` ((d) on 10⁴ random
++instances, relative error 1.3·10⁻¹²); the referee's `search/minimality_work/round8/verify-r1seven/ref_events.py` (all
++22 test realizations: (a) to 4.4·10⁻¹⁵, the formula for ε_w to 1.1·10⁻¹⁵, Σ_w|ε_w|² = ‖2Π_YΠ_Zl‖² to 1.3·10⁻³⁰ and
++Σ_ws_wε_w = 0 to 8.5·10⁻¹⁷) and `ref_alg.py` (the 2 × 2 algebra of (c) on 13259 random instances, to 5.8·10⁻¹⁵
++relative, and of (d) on 2175 instances, to 8.4·10⁻¹⁶). All 61 events with n_w ≥ 4 of the test realizations have U_w =
++1, so on events (c) is tested only at its trivial boundary, and no event of degree one occurs there; the test
++realizations have eight planes, and the seven-plane values in (b) were checked on synthetic models (`ref_synth.py`,
++see Proposition 3.128).
++
++**Proposition 3.128 (rank one: pairs of A covered from B or C, and the rows of A by context).**
++(a) Let A be a 10-event context with r = 1 of a realization, Y and Z the other two contexts, and l, h and λ_a as in
++    Proposition 3.75. Then Π_Ah = ν_0l with ν_0 = ⟨l|El⟩ = ⟨l|h⟩ real and |ν_0| ≤ 1/2, and for a ≠ a′ in A
++    ⟨g_a|(Π_Y + Π_Z)|g_a′⟩ = (3/2)s_as_a′ + ν_0λ̄_aλ_a′.
++In (b)–(e) the setting is that of Proposition 3.97, so that ν_0 = ν_B + ν_C − 1/2 ∈ (−1/2, 1/2]. Call a pair of events
++of A doubly uncovered if it has neither a common B-neighbour nor a common C-neighbour.
++(b) If a doubly uncovered pair exists, then ν_0 ≠ 0, and every doubly uncovered pair a, a′ has r̄_ar_a′ = −K′, where
++    r_a = λ_a/s_a and K′ = 3/(2ν_0); here |K′| ≥ 3, and |K′| > 3 if K′ < 0.
++(c) Let ν_0 ≠ 0, and let 𝒵_A be the graph on A in which a ~ a′ iff r̄_ar_a′ = −K′. Then 𝒵_A is disconnected, its
++    components with at least two vertices have the two shapes of Proposition 3.97(e) (with K′ for K), and it has at
++    most 8 edges.
++(d) At least 37 of the 45 pairs of A have a common neighbour in B or in C. So Σ_{b∈B}C(|N_A(b)|, 2) +
++    Σ_{c∈C}C(|N_A(c)|, 2) ≥ 37.
++(e) (Rows by context.) For a ∈ A let μ_a = ⟨m|g_a⟩, so that λ_aμ̄_a is real, Σ_aλ_aμ̄_a = 0 and Σ_a|μ_a|² = 1
++    (Proposition 3.78(e)). Then
++    3c_a(1 − 3f_B(a)) = (√3/2)αλ_aμ̄_a − Δ_ABu_a + u_aΣ_{b∈B∖N_B(a)}|φ_b|²,
++    3c_a(1 − 3f_C(a)) = −(√3/2)αλ_aμ̄_a − Δ_ACu_a + u_aΣ_{c∈C∖N_C(a)}|φ_c|²,
++    and 9m_AB = 3 − ν_B + Σ_{a~b}u_a|φ_b|², the sum over the A–B edges. The sum of the two rows is 3c_a(2 − 3f_B(a) −
++    3f_C(a)) = u_a(ν_B + ν_C − Σ_{y∈N_B(a)∪N_C(a)}|φ_y|²).
++
++*Proof.* (a) As Π_Y + Π_Z = E + 3/2 + (3/2)P − Π_A, Π_A(Π_Y + Π_Z)Π_A = Π_AEΠ_A + Π_A/2 + (3/2)P. Since Eg = ⟨l|g⟩h
++for g ∈ S_A, Π_AEΠ_A = (Π_Ah)l†; this operator is Hermitian, so Π_Ah = ν_0l with ν_0 = ⟨l|h⟩ real, and |ν_0| ≤ ‖h‖ =
++1/2 (Proposition 3.75). Take the entry at (a, a′), with ⟨g_a|g_a′⟩ = 0 and ⟨g_a|P|g_a′⟩ = s_as_a′. With seven planes,
++ν_0 = ν_B + ν_C − 1/2 by Lemma 3.74(d), ν_B + ν_C ≤ 1, and ν_B ≥ (3/4)a > 0 (Proposition 3.78(c)).
++(b) For a doubly uncovered pair the left side of the identity in (a) is Σ_{y∈B∪C}⟨g_a|g_y⟩⟨g_y|g_a′⟩ = 0, while
++s_as_a′ > 0. So ν_0 ≠ 0, λ_a, λ_a′ ≠ 0 and r̄_ar_a′ = −3/(2ν_0). |K′| = 3/(2|ν_0|) ≥ 3, and K′ < 0 means −1/2 < ν_0 <
++0, so |K′| > 3.
++(c) The proofs of Proposition 3.97(e) and (f) apply with (B, b′, K) replaced by (A, l, K′). They use only Σ_ac_ar_a =
++⟨l|ψ⟩ = 0 and Σ_ac_a|r_a|² = ‖l‖² = 1 (l is a unit vector of S_A orthogonal to ψ), |K′| ≥ 3 with |K′| > 3 if K′ < 0,
++Σ_{a∈A}u_a = 1 and positivity. On a component, r takes only the values ρ and −K′/ρ̄; a connected 𝒵_A would have every
++r_a ≠ 0 and one class, impossible by the first sum, or two classes, which give K′ = 1. The cost analysis (i)–(v) in
++the proof of Proposition 3.97(f) then leaves at most 8 edges.
++(d) By (b) and (c) at most 8 pairs are doubly uncovered (none if ν_0 = 0), and each of the other pairs is counted at
++least once on the left.
++(e) (RI) of Proposition 3.91(a) for x = a ∈ A and Y = B reads 3c_a(1 − 3f_B(a)) = Δ_B(g_a) +
++4Σ_{b∈B∖N_B(a)}|⟨g_b|Eg_a⟩|², and Eg_a = λ_ah gives 4|⟨g_b|Eg_a⟩|² = u_a|φ_b|² and Δ_B(g_a) = λ_a·conj(2⟨Π_Bh|g_a⟩) −
++4u_a‖Π_Bh‖². By the proof of Proposition 3.97(c), Π_Bh = (√3/2)αy_N + (β/2 − τ)b′ and Π_Ch = −(√3/2)αz_N + βw +
++P_{C_1}l_⊥/2. The R-component of g_a is λ_al + μ_am, so ⟨y_N|g_a⟩ = μ_a/2 + (√3/2)αλ_a, ⟨z_N|g_a⟩ = μ_a/2 −
++(√3/2)αλ_a, ⟨b′|g_a⟩ = βλ_a, ⟨w|g_a⟩ = −τλ_a (Proposition 3.78(f)) and ⟨P_{C_1}l_⊥|g_a⟩ = (ν_C − (3/4)a)λ_a. With
++2βτ = (3/4)a this gives 2⟨Π_Bh|g_a⟩ = (√3/2)αμ_a + ν_Bλ_a and 2⟨Π_Ch|g_a⟩ = −(√3/2)αμ_a + ν_Cλ_a, while 4‖Π_Bh‖² =
++(3/2)a + β² + 4τ² = ν_B + Δ_AB and 4‖Π_Ch‖² = ν_C + (3/4)a + 4β²ν_BC = ν_C + Δ_AC (Proposition 3.97(c)). Inserting
++these gives the two rows. Summing the B-row over a, with Σ_a3c_a(1 − 3f_B(a)) = 3 − 9m_AB, Σ_au_a = 1, Σ_aλ_aμ̄_a = 0
++and Σ_b|φ_b|² = 4‖Π_Bh‖², gives the formula for m_AB; adding the two rows gives the last identity. ∎
++
++(d) is the analogue for A of Proposition 3.97(f), which concerns the pairs of B and needs ν_BC ≤ 1/2; here no
++condition is needed. The bound |ν_0| ≤ 1/2 uses ‖h‖ = 1/2, i.e. |A| = 10. Checks:
++`search/minimality_work/round8/r1seven/check_dd.py` ((a) on the seven rank-one 10-event contexts of the test
++realizations: the identity to 1.4·10⁻¹⁵, Π_Ah = ν_0l and ‖h‖ = 1/2 to 7.2·10⁻¹⁶; ν_0 = 1/2 in six of them and −1/2 in
++one) and `check_arow.py` ((e) and the inputs of its proof on 48 synthetic seven-plane models of
++`search/minimality_work/round5/seven/synth_bc.py` with x = 10, 11, 12, to 1.2·10⁻¹⁴); the referee's
++`search/minimality_work/round8/verify-r1seven/ref_events.py` ((a) to 1.2·10⁻¹⁵, Π_Ah = ν_0l to 1.7·10⁻¹⁶, Im ν_0 below
++2.8·10⁻¹⁷) and `ref_synth.py` ((e) on 60 own synthetic models, to 2.0·10⁻¹⁵, and Δ_AB = ‖2Π_BΠ_Cl‖², Δ_AC =
++‖2Π_CΠ_Bl‖² to 6.8·10⁻¹⁵). K′ ranges over K′ ≥ 3 or K′ < −3, the range of K in Proposition 3.97(f) under ν_BC ≤ 1/2,
++so the referee's enumeration of component types (`search/minimality_work/round6/verify-seven2/ref_zcomb.py`, at most 8
++edges) covers (c). No realization with seven planes is known, so (b)–(e) have no event-level test.
++
++**Proposition 3.129 (rank one with seven planes: the tail numbers; (d)–(f) computer-assisted).** In the setting of
++Proposition 3.97 let ϑ_AB, ϑ_AC and ϑ_BC be the tail numbers defined before Lemma 3.98.
++(a) ϑ_AX² = (ν_X − 1/4)² + (3/4)a for X ∈ {B, C}, and ϑ_BC = |ν_BC − 1/4|. Moreover ϑ_AB < 3/4 and ϑ_AC < 3/4.
++(b) min(ϑ_AB, ϑ_AC) ≤ √5/4 = 0.5590.
++(c) min(ϑ_AB, ϑ_BC) < 2/5, and if x = 10, also min(ϑ_AC, ϑ_BC) < 2/5.
++(d) min(ϑ_AB, ϑ_BC) < 0.37099, and if x = 10, also min(ϑ_AC, ϑ_BC) < 0.37099.
++(e) If ν_BC ≥ 0.777, then ϑ_AB < 1/3, and if x = 10, also ϑ_AC < 1/3.
++(f) If x = 10, then ϑ_AB + ϑ_AC + ϑ_BC < 1.26.
++Parts (d)–(f) are computer-assisted, in exact rational arithmetic.
++
++*Proof.* We use ν_B + ν_C ≤ 1 (Lemma 3.74(d)), ν_X ≥ (3/4)a (Proposition 3.78(c)), 0 < a ≤ 1/3 (Proposition 3.78(a),
++(f)) and 0 < ν_BC < 1 (Proposition 3.84(b)).
++(a) By the proof of Proposition 3.78(d), in the orthonormal basis (l, m) of A_R the compression of Π_X − 1/4 is the
++matrix H_X of Proposition 3.78(e), with trace ν_X − 1/4 and determinant −(3/16)a < 0. Its eigenvalues have opposite
++signs, so ϑ_AX = tr|H_X| = √((ν_X − 1/4)² + (3/4)a). In B_R = span(y_N, b′), Π_C maps y_N to −z_N/2 and b′ to w ∈ C_1,
++so the compression of Π_C is diag(1/4, ν_BC) and ϑ_BC = |ν_BC − 1/4| (Proposition 3.84(b)). Next ν_B ≤ 1 − ν_C ≤ 1 −
++(3/4)a. If ν_B ≥ 1/4, then ϑ_AB² ≤ (9/16)(1 − a)² + (3/4)a = 9/16 − (3/8)a + (9/16)a² ≤ 9/16 − (3/16)a < 9/16, using a
++≤ 1/3; if ν_B < 1/4, then ϑ_AB² < 1/16 + 1/4. The same holds for C.
++(b) If both numbers exceeded √5/4, then (ν_X − 1/4)² > 5/16 − (3/4)a ≥ 1/16 for X = B and X = C, so ν_B > 1/2 and
++ν_C > 1/2, against ν_B + ν_C ≤ 1.
++(c) Write b′ = w + w′ and l_⊥ = q + q′ with w = P_{C_1}b′ and q = P_{C_1}l_⊥. By Proposition 3.78(f), ⟨w|q⟩ =
++⟨b′|P_{C_1}l_⊥⟩ = −τ, so ⟨w′|q′⟩ = β + τ; and ‖w‖² = ν_BC, ‖w′‖² = 1 − ν_BC, ‖q‖² = ν_C − (3/4)a, ‖q′‖² = 1 − a −
++‖q‖² = 1 − ν_C − a/4. Cauchy–Schwarz in C_1 and in its orthogonal complement gives
++  (i) τ² ≤ ν_BC(ν_C − (3/4)a),   (ii) (β + τ)² ≤ (1 − ν_BC)(1 − ν_C − a/4),
++and (i) is an equality if x = 10 (then dim C_1 = 1). As 2βτ = (3/4)a, (β + τ)² = ν_B + τ² ≥ 4βτ = (3/2)a. Suppose ϑ_AB
++≥ 2/5 and ϑ_BC ≥ 2/5. Then ν_BC ≥ 13/20, and (ii) with ν_C ≥ (3/4)a gives (3/2)a ≤ (7/20)(1 − a), so a ≤ 7/37 and e =
++(3/4)a ≤ 21/148 < 4/25; also ν_B ≤ (β + τ)² ≤ 7/20. From ϑ_AB² ≥ 4/25, |ν_B − 1/4| ≥ √(4/25 − e) ≥ √(67/3700) >
++0.1345, and as ν_B ≤ 7/20 < 1/4 + 0.1345 this means e ≤ ν_B ≤ 1/4 − √(4/25 − e). But G(e) = e + √(4/25 − e) is
++decreasing on [0, 4/25) (G′(e) ≤ 1 − 5/4), and G(21/148) = 0.14189 + 0.13456 > 1/4, a contradiction. If x = 10, then
++C_1 = Cc′, and with β_C as in Proposition 3.97(d), τ_C = 3a/(8β_C) = β√ν_BC and ⟨c′|b′⟩⟨b′|l_⊥⟩ = −τ_C, everything
++above holds with B and C exchanged; (ii) for either order is the Gram condition of Proposition 3.97(d).
++(d)–(f) A number ν_C with (i) and (ii) exists iff
++  (iv) a + τ²/ν_BC + (β + τ)²/(1 − ν_BC) ≤ 1,
++and if x = 10, then ν_C = (3/4)a + τ²/ν_BC. As ν_B = (3/4)a + β² and τ = 3a/(8β), ϑ_AB depends on (a, β) and ϑ_BC on
++ν_BC, so (d) and (e) are statements on the set D of the (a, β, ν_BC) with 0 < a ≤ 1/3, 0 < β ≤ 1 (β ≤ ‖l_⊥‖) and 0 <
++ν_BC < 1 that satisfy (iv); for (f) add ν_C = (3/4)a + τ²/ν_BC and ν_B + ν_C ≤ 1. The programs `bb_tail_r1.py`,
++`bb_tail_r1c.py` and `bb_tail_sum10.py` in `search/minimality_work/round8/r1seven/` cover [0, 1/3] × [0, 1] × [0, 1]
++by a branch and bound in exact rational arithmetic (Python fractions). A box [a_0, a_1] × [β_0, β_1] × [ν_0, ν_1] is
++discarded if it misses D, i.e. a_0 + τ_0²/ν_1 + (β_0 + τ_0)²/(1 − ν_0) > 1 with τ_0 = 3a_0/(8β_1) (for (f) also if the
++lower bounds of ν_B and ν_C sum to more than 1), or if an upper bound for the target is below the threshold. The
++bounds are: ϑ_AB² is at most (3/4)a_1 plus the larger value of (ν_B − 1/4)² at the two ends of the interval
++[(3/4)a_0 + β_0², (3/4)a_1 + β_1²] of ν_B; ϑ_BC² ≤ max((ν_0 − 1/4)², (ν_1 − 1/4)²); for (f), ν_C lies between
++(3/4)a_0 + τ_0²/ν_1 and the smallest of (3/4)a_1 + τ_1²/ν_0 with τ_1 = 3a_1/(8β_0), 1 minus the lower bound of ν_B,
++and (3/4)a_1 + (1 − ν_0)/ν_0, the last because τ² ≤ (β + τ)² ≤ 1 − ν_BC by (ii), and square roots are bounded above by
++rationals r whose squares are checked exactly to be at least the argument. Otherwise the box is halved along its
++widest side (the a-side counted three times). Every box was discarded: (d) by `bb_tail_r1.py 37099 100000` (8703
++boxes; the threshold 0.371 needs 8379), (e) by `bb_tail_r1c.py 1 3 777 1000` (227 boxes) and (f) by `bb_tail_sum10.py
++63 50` (3775 boxes). The second halves of (d) and (e) follow by the symmetry used in (c). ∎
++
++Lemma 3.98(a) bounds the smallest of the three numbers by 0.54; (c) and (d) bound the smaller of ϑ_AB and ϑ_BC alone.
++Checks: the referee recomputed every step and number of (a)–(c), including the x = 10 symmetry;
++`search/minimality_work/round8/verify-r1seven/ref_synth.py` compares the formulas of (a) with the principal cosines of
++60 synthetic seven-plane models (to 4.2·10⁻¹⁵ and 3.8·10⁻¹⁵), where (i), (ii), ν_B + ν_C ≤ 1, a ≤ 1/3 and ν_B ≤ β
++always hold and (i) is an equality for x = 10, and `ref_hunt.py` finds no violation of (i), (ii) or of the bounds
++(a)–(f) on 59786 random real tail geometries with x = 10, 11, 12 (largest values: ϑ_AB 0.7495, ϑ_AC 0.7485, min(ϑ_AB,
++ϑ_AC) 0.4529, min(ϑ_AB, ϑ_BC) 0.3680, for x = 10 min(ϑ_AC, ϑ_BC) 0.3677 and the sum 1.2495, and ϑ_AB under ν_BC ≥
++0.777 0.3178). For (d)–(f) the referee checked the box bounds by hand and re-ran the three programs (with the
++threshold 0.371 in (d)), with the same numbers of boxes; the negative controls (d) with 0.37 and (e) with 3/10 fail,
++the first at the feasible point (a, β, ν_BC) = (0.18229, 0.30452, 0.62). The referee's independent program `ref_bb.py`
++(own interval bounds, ν_C confined by (i), (ii) and ν_B + ν_C ≤ 1, eightfold splits, integer square roots) proves (d)
++with 0.371 (9649 boxes) and with 0.37099 (10009 boxes), (e) (889 boxes, also for ν_BC ≥ 0.7769) and (f) (2865 boxes,
++also with 1.251: 6337 boxes); `bb_tail_r1.py 37099 100000` is the referee's run, and it was run again when this was
++written up (round 9), with the same result and 8703 boxes.
++
++Numerically (`tails_r1.py`, `tails_r1b.py`, `tails_pairs.py` and the referee's `ref_num.py`, `ref_num2.py`), the
++supremum of min(ϑ_AB, ϑ_BC) lies in (0.37090, 0.37099): it is approached near (a, β, ν_BC) = (0.182, 0.280, 0.621),
++where ϑ_AC = 0.370, `bb_tail_r1.py 3709 10000` fails there, and the exact point a = 568/3125, β = 1399/5000, ν_BC =
++6209/10000 satisfies (iv) strictly and has min(ϑ_AB, ϑ_BC) = 0.37090. The sets of (a, β, ν_BC) allowed for x = 10 and
++for x ∈ {11, 12} coincide, so this value does not depend on x. The supremum of the smallest of the three numbers is
++0.37067 (all three equal, ν_B = ν_C = 0.223), and that of min(ϑ_AB, ϑ_AC) is about 0.455. For x = 10 the supremum of
++the sum is 5/4, approached at the degenerate corners (a, ν_BC → 0, β → 1) and (a, β → 0, ν_BC → 1). For x ∈ {11, 12}
++it is 7/4, approached as a, β → 0 and ν_BC, ν_C → 1 (explicit tails with x = 11 reach 1.7475), so (f) has no analogue
++there; and under ν_BC ≥ 7/12 or ν_BC ≥ 0.658, ϑ_AB still reaches 0.3815 or 0.3602, so (e) has none either. The referee
++corrected two descriptions in the round-8 notes: the optimum of min(ϑ_AB, ϑ_BC) is not the point where all three
++numbers equal 0.3707, and the value 1.484 given there for the sum with x ∈ {11, 12} is only a lower bound.
++
++**Proposition 3.130 (rank one with seven planes: consequences for the supports; in part computer-assisted).** In the
++setting of Proposition 3.97, with def(X, Y) as in Proposition 3.89(b) and Cov_Y(a), γ_Y(X) as in Propositions 3.105
++and 3.108:
++(a) No pair of contexts is sparse in the sense of Theorem 3.99(b): for every pair (X, Y) with |X| = 10 some x ∈ X has
++    Σ_{y∈N_Y(x)}(|N_X(y)| − 1) ≥ 5.
++(b) The pair (B, C) and at least one of the pairs (A, B), (A, C) contain an event with at least four neighbours in the
++    other context of the pair.
++(c) Either def(A, B) > 0.5053 and def(B, A) > 0.5053, or def(B, C) > 0.5053 (and then also def(C, B) > 0.5053 if x =
++    10). For such a pair (X, Y), X contains a D_Y-independent set I with |I| ≥ |N_D(I)| + 4, |N_D(I)| ≤ 3 and |I| ≥ 5;
++    every event of I shares Y-neighbours with at least six other events of X; if |I| = |N_D(I)| + 4, then
++    Σ_{b∈N_D(I)}(1/9 − c_b) > 0.0609; and γ_Y(X) > 0.5579.
++(d) If x ∈ {10, 11} and ϑ_AB ≥ 0.37099, then some C-event has at least four B-neighbours, and if x = 10, also some
++    B-event has at least four C-neighbours.
++(e) Let x = 10. If every C-event has at most three B-neighbours, or every B-event has at most three C-neighbours, then
++    def(X, Y) > 5/9 for (X, Y) = (A, B), (B, A), (A, C) and (C, A), and for each of these pairs a maximising
++    D_Y-independent set I has |I| ≥ |N_D(I)| + 5 and |N_D(I)| ≤ 2.
++(f) If x = 10, then def(A, B) + def(A, C) + def(B, C) > 1.32, with either order in each pair.
++(g) For every pair (X, Y) with |X| = 10, some event of X shares Y-neighbours with at least four other events of X.
++Parts (c)–(f) rest on Proposition 3.129(d)–(f).
++
++*Proof.* By the proof of Theorem 3.99, tr|Θ_AB| = tr|Θ_BA| = ϑ_AB, tr|Θ_AC| = ϑ_AC and tr|Θ_BC| = ϑ_BC; if x = 10,
++also tr|Θ_CA| = ϑ_AC and tr|Θ_CB| = ϑ_BC (the nine principal cosines are the same for both orders).
++(a) By Proposition 3.129(a), ϑ_AB, ϑ_AC < 3/4, and ϑ_BC = |ν_BC − 1/4| < 3/4. Proposition 3.90(b), which needs only
++|X| = 10, would give tr|Θ_XY| ≥ 3/4.
++(b) Corollary 3.85 gives the event for (B, C). If all degrees in (A, B) and in (A, C) were at most 3, Proposition
++3.90(a) would give ϑ_AB, ϑ_AC > 7/12 > √5/4, against Proposition 3.129(b).
++(c) By Proposition 3.129(d), ϑ_AB or ϑ_BC is below 0.37099, and Proposition 3.89(b), (3/4)(1 − def(X, Y)) ≤ tr|Θ_XY|,
++gives def(X, Y) > 1 − (4/3)(0.37099) > 0.505346 for the pairs listed. Let I be maximising and N = N_D(I). As in the
++proof of Theorem 3.99(c), 0.5053 < m(I) − m(N) ≤ (|I| − |N|)/9 + δ(N) ≤ (|I| − |N| + 1)/9 with δ(N) = Σ_{b∈N}(1/9 −
++c_b) ≤ 1/9, so |I| ≥ |N| + 4, and |I| + |N| ≤ 10 gives |N| ≤ 3. If N = ∅, then m(I) < |I|/9 gives |I| ≥ 5. An event of
++I is D-adjacent only to events of N, so it shares Y-neighbours with the at least 10 − 1 − 3 = 6 other events outside
++N. If |I| = |N| + 4, then δ(N) > 0.505346 − 4/9 > 0.0609. Finally, if γ = γ_Y(X) < 8/9, Proposition 3.108(a) and
++ϑ_XY < 0.37099 give (3/4)(8/9 − γ) < 0.37099(1/9 + γ), i.e. γ > 0.55794.
++(d) If ϑ_AB ≥ 0.37099, then ϑ_BC < 0.37099 by Proposition 3.129(d), so ν_BC < 0.621. If every C-event had at most
++three B-neighbours, Proposition 3.97(g) would give ν_BC > ν_*(x) ≥ ν_*(11) = 0.6582. For x = 10, Proposition 3.97(g)
++also holds with B and C exchanged.
++(e) By Proposition 3.97(g), which for x = 10 also holds with B and C exchanged, either hypothesis gives ν_BC >
++ν_*(10) = 0.77704 > 0.777. So ϑ_AB < 1/3 and ϑ_AC < 1/3 by both halves of Proposition 3.129(e), and Proposition
++3.89(b) gives def > 1 − 4/9 = 5/9 for the four pairs. For a maximising I, 5/9 < (|I| − |N_D(I)| + 1)/9 gives |I| ≥
++|N_D(I)| + 5, and |I| + |N_D(I)| ≤ 10 gives |N_D(I)| ≤ 2.
++(f) Add (3/4)(1 − def(X, Y)) ≤ tr|Θ_XY| over the three pairs and use Proposition 3.129(f): the sum of the deficiencies
++exceeds 3 − (4/3)(1.26) = 1.32.
++(g) By (a), ϑ_XY < 3/4. If γ = γ_Y(X) < 8/9, Proposition 3.108(a) gives 3/4 > (3/4)(8/9 − γ)/(1/9 + γ), i.e. γ > 7/18.
++Every event has c < 1/9 (Corollary 3.2 of [03](03-dimension-19.md)), so a maximising a has |Cov_Y(a)| > 9·(7/18), i.e.
++|Cov_Y(a)| ≥ 4. ∎
++
++In the round-8 notes each hypothesis of (e) is stated with two of the four pairs; both halves of Proposition 3.129(e)
++give all four. These sharpen Theorem 3.99(b), (c) (where the numbers are 0.28, 0.0577 and 0.52) and Proposition
++3.108(b), (e) (|Cov_Y(a)| ≥ 3 and γ_Y(X) > 0.4702) in the rank-one case. With the threshold 0.371 of the round-8
++notes, (c) gives only Σ_{b∈N_D(I)}(1/9 − c_b) > 0.0608; the value 0.0609 uses the referee's sharper certificate in
++Proposition 3.129(d). Checks: the referee re-derived (a)–(g) from the cited statements
++(`search/minimality_work/round8/verify-r1seven/VERDICTS.md`); the numbers 0.505347, 0.060902, 0.557940 and ν_*(10) =
++0.777046 were recomputed in exact arithmetic when this was written up (round 9). No realization with seven planes is
++known, so these statements have no event-level test.
++
++**Proposition 3.131 (rank one with seven planes: the exact-trine case ν_BC = 1/4).** In the setting of Proposition
++3.97 let x = 10 and ν_BC = 1/4, and let β_C be as in Proposition 3.97(d). Then all nine principal cosines of (B′, C′)
++equal 1/2, so (B, C) is an exact-trine pair (Proposition 3.110), ϑ_BC = 0, and every two events of B have a common
++C-neighbour and every two events of C have a common B-neighbour (Proposition 3.110(b)). Moreover:
++(a) ββ_C = (3/4)a, β² + β_C² ≤ 3/4 − (3/2)a with equality iff d = 19, a ≤ 1/4, and Δ_BC = (9/2)a² + 3a(β² + β_C²) −
++    (3/2)a lies in [9a² − (3/2)a, (3/4)a], with the upper end iff d = 19. So Δ_BC ≤ 3/16.
++(b) Σ_{c∈C}C(|N_B(c)|, 2) ≥ 45 and Σ_{b∈B}C(|N_C(b)|, 2) ≥ 45. So at least one C-event has at least four B-neighbours,
++    each such event c has Δ_B(g_c) ≤ 0 (Proposition 3.97(h)), and at least one B-event has at least four C-neighbours.
++    Also Σ_{c∈C}c_c·6ξ_c/(6 − ξ_c) ≤ (3/4)a, with ξ_c = |N_B(c)| − 3 − U_c and U_c = Σ_{b∈N_B(c)}u_b.
++(c) If |N_B(c)| ∈ {3, 4} for every c ∈ C and |N_C(b)| ≤ 4 for every b ∈ B, then exactly six C-events have four
++    B-neighbours, and a > 4/27. The same holds with B and C exchanged.
++
++*Proof.* By Proposition 3.84(b) the principal cosines of (B′, C′) are √ν_BC = 1/2 and eight times 1/2; ϑ_BC = 0 by
++Proposition 3.129(a).
++(a) Proposition 3.97(d) with √ν_BC = 1/2 gives ββ_C = (3/4)a and the Gram condition (3/4)(1 − a) − β² − β_C² − (3/4)a
++≥ 0, with equality iff d = 19. As β² + β_C² ≥ 2ββ_C = (3/2)a, a ≤ 1/4. By Proposition 3.97(c), Δ_BC = 4ν_Bν_C − (3/2)a
++with ν_B = (3/4)a + β² and ν_C = (3/4)a + β_C², and 4ν_Bν_C = (9/4)a² + 3a(β² + β_C²) + 4β²β_C² = (9/2)a² + 3a(β² +
++β_C²). Insert (3/2)a ≤ β² + β_C² ≤ 3/4 − (3/2)a.
++(b) Each of the 45 pairs of B is covered by a common C-neighbour, and likewise for C. If every C-event had at most
++three B-neighbours, the left side would be at most 10·3 = 30 < 45. The budget is Proposition 3.91(f) for (X, Y) = (C,
++B), with Δ_CB = Δ_BC ≤ (3/4)a (Proposition 3.91(c)).
++(c) No pair of B lacks a common C-neighbour, so Proposition 3.91(g) for (X, Y) = (B, C) applies with e = 0: k ≥ 6 and
++9Δ_BC > k − 5. As Δ_BC ≤ (3/4)a ≤ 3/16, k − 5 < 27/16, so k = 6, and (27/4)a ≥ 9Δ_BC > 1 gives a > 4/27. For the
++exchanged statement use (X, Y) = (C, B) and Δ_CB = Δ_BC. ∎
++
++The round-8 notes claimed in (b) that at least three C-events have at least four B-neighbours; the referee showed that
++the covering count gives only one (a set of nine events together with five triples through the tenth event covers all
++45 pairs), and the claim is not used. Checks: in the round-8 notes, 86625 random points (a, β) of the Gram-feasible
++set satisfy the bounds of (a); the referee's `search/minimality_work/round8/verify-r1seven/ref_trine.py` builds 1956
++explicit models with ν_BC = 1/4 (ψ, seven trine planes, N and the remaining tail with ββ_C = (3/4)a) and finds Δ_BC
++computed from the projectors equal to 4ν_Bν_C − (3/2)a (to 4.3·10⁻¹⁵) and always in [9a² − (3/2)a, (3/4)a], a ≤ 0.2479
++and ϑ_BC = 0 (to 3.3·10⁻¹⁵), and checks the covering example above. No realization with seven planes is known, so (b)
++and (c) have no event-level test.
++
++The next six statements return to eight common trine planes in (10,11,11), in the setting before Proposition 3.101 and
++with the notation before Proposition 3.117 (round-8 folder `search/minimality_work/round8/h8close/`, referee report
++`search/minimality_work/round8/verify-h8close/VERDICTS.md`). Put ρ(u) = 9u/(1 − u), so that |r_a|² = ρ(u_a) for a ∈ A
++and |f_x|² ≤ ρ(u_x) for x ∈ Y ∪ Z (Proposition 3.101(a)), and for X ∈ {Y, Z} put
++  ϖ_X = χ_X(√ν_X/2 + χ_X)/(1 + 2√ν_Xχ_X) if χ_X ≤ 1/2,   ϖ_X = 1/4 + (χ_X² − 1/4)/(1 − 2√ν_Xχ_X) if χ_X > 1/2,
++with ϖ_X = ∞ if χ_X > 1/2 and 2√ν_Xχ_X = 1 (always 2√ν_Xχ_X ≤ ν_X + χ_X² = ω_X ≤ 1). By Theorem 3.1 of
++[01](01-basic-bounds.md), A has at most two rigid events (as |Y| = 11); Propositions 3.134–3.136 and Theorem 3.137
++treat the case of exactly two.
++
++**Proposition 3.132 (eight planes in (10,11,11): φ_x ≠ 0, rows of degree two, and a column bound).** In this setting
++let X ∈ {Y, Z}.
++(a) φ_x ≠ 0 for every x ∈ Y ∪ Z.
++(b) For a ∈ A and N = N_X(a) put κ_a = (ν_X − Q_N)|r_a|², with Q_N as in Proposition 3.118(c) (so m(N) = (3 − κ_a)/9
++    there). Then 3Q_N ≥ ν_Xκ_a. If |N_X(a)| = 2, then ν_X(2 − ν_X)|r_a|² ≥ 3, i.e. u_a ≥ 1/(1 + 3ν_X(2 − ν_X)) > 1/4;
++    this sharpens c_a ≤ 1/12 in Proposition 3.118(c)(ii).
++(c) For x ∈ X, χ_Xφ_xb̄_x = u_x/4 − |a_x|²/4 − (1/4 − χ_X²)|b_x|² ≤ ϖ_Xu_x. Hence
++  n_x ≤ 3 + U_x + ϖ_Xu_x/c_x − (1 − U_x)|φ_x|²/c_x ≤ 3 + U_x + 9ϖ_Xu_x/(1 − u_x).
++    For χ_X ≤ 1/2 and fixed ν_X, ϖ_X increases with χ_X; moreover ϖ_X ≤ χ_X/2 ≤ 1/4, with ϖ_X = 1/4 at χ_X = 1/2. In
++    particular χ_X < 1/3 implies ϖ_X < 1/6, and χ_X ≤ 0.29 implies ϖ_X ≤ 0.145.
++
++*Proof.* (a) Let x ∈ X. The column identity of Proposition 3.86(d) reads c_x(n_x − 3 − U_x) + (1 − U_x)|φ_x|² =
++χ_Xφ_xb̄_x (as in the proof of Proposition 3.118(d)). If φ_x = 0, then n_x = 3 + U_x with 0 ≤ U_x ≤ Σ_au_a = 1, so
++(n_x, U_x) = (3, 0) or (4, 1). In the first case the three events of N_A(x) are rigid, in the second the six events of
++A ∖ N_A(x); both contradict Theorem 3.1 of [01](01-basic-bounds.md).
++(b) Let F = Σ_{x∈N}s_xφ̄_x. The two components of (R) in Proposition 3.117(c), divided by s_a, read 3m(N) + r_aF = 1
++and 3F̄ + r_aQ_N = ν_Xr_a. So F = (ν_X − Q_N)r̄_a/3, m(N) = (3 − κ_a)/9 and 9|F|² = (ν_X − Q_N)κ_a. By Cauchy–Schwarz
++|F|² ≤ m(N)Q_N, i.e. (ν_X − Q_N)κ_a ≤ (3 − κ_a)Q_N, which is 3Q_N ≥ ν_Xκ_a. Now let |N| = 2. Then a is not rigid
++(Proposition 3.102(e)), so |r_a| > 0, and Σ_{x∈N}u_x = 2 − 9m(N) = κ_a − 1. As |φ_x|² ≤ u_x (Proposition 3.101(a)),
++Q_N ≤ κ_a − 1, so ν_Xκ_a ≤ 3(κ_a − 1), i.e. κ_a ≥ 3/(3 − ν_X). On the other hand, inserting Q_N = ν_X − κ_a/|r_a|² in
++3Q_N ≥ ν_Xκ_a gives κ_a ≤ 3ν_X|r_a|²/(ν_X|r_a|² + 3). Together, ν_X|r_a|² + 3 ≤ (3 − ν_X)ν_X|r_a|², i.e. ν_X(2 −
++ν_X)|r_a|² ≥ 3. As 0 < ν_X < 1 (Theorem 3.76(b)(1) and Proposition 3.118(e)), ν_X(2 − ν_X) < 1, and u_a = |r_a|²/(9 +
++|r_a|²) ≥ 3/(9ν_X(2 − ν_X) + 3).
++(c) By Proposition 3.86(a), φ_x = √ν_X a_x + χ_Xb_x and u_x = |a_x|² + |b_x|² + 4√ν_Xχ_X Re(ā_xb_x). As χ_Xφ_xb̄_x is
++real (Proposition 3.86(d)), it equals √ν_Xχ_X Re(ā_xb_x) + χ_X²|b_x|², which gives the identity. Put T = |a_x|² +
++|b_x|²; u_x is the value at (a_x, b_x) of the form G = [[1, 2√ν_Xχ_X], [2√ν_Xχ_X, 1]], whose eigenvalues are 1 ±
++2√ν_Xχ_X. If χ_X ≤ 1/2, the identity gives χ_Xφ_xb̄_x ≤ u_x/4 − (1/4 − χ_X²)T and T ≥ u_x/(1 + 2√ν_Xχ_X), so
++χ_Xφ_xb̄_x ≤ u_x(1/4 − (1/4 − χ_X²)/(1 + 2√ν_Xχ_X)) = ϖ_Xu_x. If χ_X > 1/2 and 2√ν_Xχ_X < 1, it gives χ_Xφ_xb̄_x ≤
++u_x/4 + (χ_X² − 1/4)T ≤ u_x/4 + (χ_X² − 1/4)u_x/(1 − 2√ν_Xχ_X). The degree bounds follow from the column identity, U_x
++≤ 1 and c_x = (1 − u_x)/9. For χ_X ≤ 1/2, ϖ_X = 1/4 − (1/4 − χ_X²)/(1 + 2√ν_Xχ_X) increases with χ_X and equals 1/4 at
++χ_X = 1/2; with t = √ν_X ∈ (0, 1], the derivative of χ_X(t/2 + χ_X)/(1 + 2tχ_X) in t is χ_X(1/2 − 2χ_X²)/(1 + 2tχ_X)²
++≥ 0, so ϖ_X is at most its value χ_X/2 at t = 1. Finally 0.29·0.79/1.58 = 0.145. ∎
++
++(c) bounds the right side of the column identity linearly in u_x; Proposition 3.101(e) bounds the same quantity by
++χ_X²B_x²/(4(1 − U_x)), and Proposition 3.118(d) uses its sign. The constant ϖ_X is not sharp: the referee computed the
++best constant, the top generalized eigenvalue of [[0, √ν_Xχ_X/2], [√ν_Xχ_X/2, χ_X²]] against G (e.g. 0.1071 instead of
++ϖ_X = 0.1269 at √ν_X = 0.5, χ_X = 0.3). The round-8 notes also state, with σ_x = Σ_{a∈N_A(x)}s_aλ_a, the identity
++σ_xf̄_x = (3 − n_x + U_x)/3 and the bound (3 − n_x + U_x)² ≤ ρ(u_x)(n_x − U_x)U_x, which for n_x = 3 gives U_x ≤
++27u_x/(1 + 8u_x); the referee observed that these are the first formula of Proposition 3.86(e) and its bound |σ_x|² ≤
++(n_x − U_x)U_x/9 combined with Proposition 3.101(a), so they are not new. Checks:
++`search/minimality_work/round8/h8close/check_yz.py` (rank-one eight-plane pairs (A, X) of genuine twisted splits of
++H33, |X| ≥ 12, seeds 3 and 11 in `check_yz.log`: m(N) = (3 − κ_a)/9 to 1.2·10⁻¹⁴ and ν_Xκ_a − 3Q_N ≤ 5.9·10⁻¹⁴ on 800
++instances, none with |N_X(a)| = 2), `check_colb.py` (400 synthetic eight-plane tail geometries with dim R = 3, 4, 5,
++real and complex: G = 4(⟨Ex̂_i|Ex̂_j⟩) to 2.1·10⁻¹⁴, 2Π_XΠ_{X^c}l = χ_Xx̂_2 to 2.3·10⁻¹⁶, and the form χ_X Re(φ̄b) −
++ϖ_X(a, b)†G(a, b) negative semidefinite in all 441 cases with χ_X ≤ 1/2, top eigenvalue at most −4.7·10⁻⁶; log
++`check_colb.log`) and `check_cs.py` (the identity of the remark on 604 events, to 5.0·10⁻¹⁵); the referee's
++`search/minimality_work/round8/verify-h8close/ref_rlz.py` (30 rank-one eight-plane cases (A, X) of
++`search/minimality_work/round3/verify-d20/rlz.py`, including split and degenerate realizations: (R), m(N) = (3 −
++κ_a)/9 to 9.9·10⁻¹⁵, ν_Xκ_a ≤ 3Q_N to 10⁻¹³, and the identity of the remark to 1.7·10⁻¹⁵), `ref_colb.py` (the identity
++of (c) to 2.8·10⁻¹⁴ and the inequality, never violated, on 2·10⁵ random (ν, χ, a, b) in both regimes; the best
++constant and `ref_theta_exact.py`) and re-runs of `check_colb.py`, `check_cs.py 5 20` and `check_yz.py` with the new
++seed 17 (logs `rerun_check_colb.log`, `rerun_check_cs_s5.log`, `rerun_check_yz_s17.log`). The formula for u_x needs
++|X| = 11, so (c) cannot be tested on genuine realizations, and (a) does not apply to them (they have eight rigid
++events in A, and φ_x = 0 occurs).
++
++**Proposition 3.133 (eight planes: the (Y, Z) calculus and robust covering).** In this setting let t_x = (a_x, b_x) ∈
++C² for x ∈ Y ∪ Z (so |t_x| = ‖P_Rg_x‖), C = (⟨ŷ_i|ẑ_k⟩)_{i,k=1,2} = [[0, τ_Z], [τ_Y, ⟨ŷ_2|ẑ_2⟩]], e_1 = (1, 0)^T and
++Γ_± = C ± 2√(ν_Yν_Z)e_1e_1^T. For y ∈ Y and z ∈ Z put M_yz = 3s_ys_z + t_y†Γ_+t_z; as Γ_+ is the matrix of 1 + 2ll†
++from Z_R to Y_R, Proposition 3.119(d) says that ⟨g_y|g_z⟩ = M_yz if y ~ z (an edge has no common A-neighbour), and
++2⟨g_y|Π_A|g_z⟩ = M_yz otherwise. Let y ≠ y′ be events of Y.
++(a) Σ_{z∈N_Z(y)}⟨g_y|g_z⟩(s_z, t_z†) = (s_y, t_y†C), and m(N_Z(y)) = 1/3 − t_y†Γ_+(C − Γ_+P_y)†t_y/(9c_y) with P_y =
++    Σ_{z∈N_Z(y)}t_zt_z†.
++(b) Over the common Z-neighbours z of y and y′, Σ⟨g_y|g_z⟩⟨g_z|g_y′⟩ = (3/4)s_ys_y′ + t_y†(CC† − I/4)t_y′. Over z ∈
++    N_Z(y) ∖ N_Z(y′), ΣM_yzM̄_y′z = (9/4)s_ys_y′ + (1/4)t_y†t_y′ + √ν_Yχ_Y b̄_ya_y′. Over a ∈ N_A(y) ∖ N_A(y′),
++    Σ⟨g_y|g_a⟩·2⟨g_a|Π_Z|g_y′⟩ = (9/4)s_ys_y′ + (1/4)t_y†t_y′ + √ν_Yχ_Y ā_yb_y′. Over the symmetric difference of
++    N_Z(y) and N_Z(y′), ΣM_yzM̄_y′z = (9s_ys_y′ + t_y†Gt_y′)/2 with G = [[1, 2√ν_Yχ_Y], [2√ν_Yχ_Y, 1]] as in
++    Proposition 3.86(a). Moreover the matrix 𝒩 = (⟨g_y|(1 − 2Π_A)|g_z⟩)_{y∈Y, z∈Z} satisfies 𝒩𝒩† = I − (t_y†(I −
++    Γ_−Γ_−†)t_y′)_{y,y′∈Y}.
++(c) (i) If y and y′ have no common Z-neighbour, then |t_y||t_y′| ≥ s_ys_y′. (ii) If N_Z(y) ⊆ N_Z(y′) or N_A(y) ⊆
++    N_A(y′), then |t_y||t_y′| ≥ 3s_ys_y′. (iii) If y ∈ Y and z ∈ Z are not adjacent and have no common A-neighbour,
++    then |t_y||t_z| ≥ s_ys_z.
++    All of this holds likewise with Y and Z exchanged (C and Γ_± are then replaced by their adjoints).
++
++*Proof.* Decompose along Cψ, the trine planes T_1, …, T_8 and R as in the proof of Proposition 3.119. On T_j fix unit
++vectors e_A, e_Y, e_Z of the A-, Y- and Z-lines with pairwise overlaps −1/2, so e_A + e_Y + e_Z = 0, and let β_y ∈ C⁸
++collect the coefficients of g_y along the e_Y; then ⟨g_y|g_y′⟩ = s_ys_y′ + β_y†β_y′ + t_y†t_y′ = 0, and P_Rg_y =
++a_yŷ_1 + b_yŷ_2. Recall Π_Yl = √ν_Y ŷ_1, Π_Zl = √ν_Z ẑ_1 and Ce_1 = τ_Ye_2 (Theorem 3.76(b)(3)).
++(a) Expand ψ = Σ_zs_zg_z and ẑ_k = Σ_z⟨g_z|ẑ_k⟩g_z in S_Z; as ⟨g_y|ẑ_k⟩ = (t_y†C)_k and ⟨g_y|g_z⟩ = 0 unless y ~ z,
++this is the first identity. Insert ⟨g_y|g_z⟩ = M_yz and put p = Σ_{z∈N_Z(y)}s_zt_z: the two components read
++3s_ym(N_Z(y)) + t_y†Γ_+p = s_y and 3s_yp† + t_y†Γ_+P_y = t_y†C. Eliminating p = (C − Γ_+P_y)†t_y/(3s_y) gives the
++formula for m(N_Z(y)).
++(b) As in Proposition 3.86(b), Π_YΠ_ZΠ_Y = P + (1/4)(Π_Y − P − P_{Y_R}) + P_{Y_R}P_{Z_R}P_{Y_R}, and the last term has
++the matrix CC† in the basis ŷ_1, ŷ_2; only common Z-neighbours contribute to ⟨g_y|Π_Z|g_y′⟩. Next,
++Σ_{z∈Z}⟨g_y|g_z⟩·2⟨g_z|Π_A|g_y′⟩ = 2⟨g_y|Π_ZΠ_A|g_y′⟩, and the term of z vanishes unless z ∈ N_Z(y) ∖ N_Z(y′) (if z ~
++y′, then z and y′ have no common A-neighbour, so ⟨g_z|Π_A|g_y′⟩ = 0); there it is M_yzM̄_y′z. Now ψ contributes
++2s_ys_y′; on T_j, ⟨e_Y|Π_ZΠ_A|e_Y⟩ = −1/8, so the trine part is −β_y†β_y′/4 = (s_ys_y′ + t_y†t_y′)/4; and on R,
++Π_ZΠ_A = P_{Z_R}ll†, with ⟨ŷ_i|P_{Z_R}l⟩⟨l|ŷ_j⟩ = √(ν_Yν_Z)(Ce_1)_iδ_j1 = √(ν_Yν_Z)τ_Yδ_i2δ_j1, which contributes
++2√(ν_Yν_Z)τ_Y b̄_ya_y′ = √ν_Yχ_Y b̄_ya_y′. The third formula is the same computation for
++Σ_{a∈A}⟨g_y|g_a⟩·2⟨g_a|Π_Z|g_y′⟩ = 2⟨g_y|Π_AΠ_Z|g_y′⟩ (if a ~ y′, then ⟨g_a|Π_Z|g_y′⟩ = 0), whose R-part is the
++adjoint pattern √(ν_Yν_Z)τ_Yδ_i1δ_j2. For the last two claims put 𝒩_yz = ⟨g_y|g_z⟩ − 2⟨g_y|Π_A|g_z⟩, so 𝒩_yz = M_yz if
++y ~ z and 𝒩_yz = −M_yz otherwise. For z adjacent to both or to neither of y, y′ the products M_yzM̄_y′z and 𝒩_yz𝒩̄_y′z
++agree, and on the symmetric difference they are opposite; so the sum over the symmetric difference is ((MM†)_yy′ −
++(𝒩𝒩†)_yy′)/2. Since ψ, ẑ_1, ẑ_2 are orthonormal in S_Z, Σ_zs_z² = 1, Σ_zs_zt_z = 0 and Σ_zt_zt_z† = I, so (MM†)_yy′ =
++9s_ys_y′ + t_y†Γ_+Γ_+†t_y′. The operator 1 − 2Π_A is unitary, maps ψ to −ψ and e_Z to e_Z + e_A = −e_Y on each T_j,
++and acts on R as 1 − 2ll†, whose matrix from Z_R to Y_R is Γ_−. So 𝒩𝒩† is the matrix of Π_Y(1 − 2Π_A)Π_Z(1 − 2Π_A)Π_Y
++on S_Y, which is the identity on ψ and on the Y-lines and has the matrix Γ_−Γ_−† on Y_R; this is the stated formula.
++Finally Γ_+Γ_+† − Γ_−Γ_−† = 4√(ν_Yν_Z)(Ce_1e_1^T + e_1e_1^TC†) = 2√ν_Yχ_Y(e_1e_2^T + e_2e_1^T), so I + Γ_+Γ_+† −
++Γ_−Γ_−† = G.
++(c) (i) The first formula of (b) has an empty left side, and 0 ≤ CC† ≤ I gives ‖CC† − I/4‖ ≤ 3/4. (ii) The second or
++the third formula has an empty left side, so (9/4)s_ys_y′ ≤ ‖I/4 + √ν_Yχ_Y e_2e_1^T‖|t_y||t_y′| (the matrix and its
++transpose have the same norm). This norm is (√ν_Yχ_Y + (ν_Yχ_Y² + 1/4)^{1/2})/2 ≤ 1/4 + √ν_Yχ_Y ≤ 3/4, as 2√ν_Yχ_Y ≤
++ω_Y ≤ 1. (iii) By Proposition 3.86(f), ⟨g_y|E|g_z⟩ = −(3/2)s_ys_z; only P_Rg_y and P_Rg_z contribute, and E = ll† +
++P_{Y_R} + P_{Z_R} − 3/2 on R has norm at most 3/2. ∎
++
++By (a), a Y-event with t_y = 0 would have m(N_Z(y)) = 1/3, as a rigid event of A has m(N_X(a)) = 1/3 (Proposition
++3.102(e)), and the correction is quadratic in t_y; by (c), events with small tails behave like rigid events in every
++covering relation (compare Proposition 3.101(f)). The round-8 attempt to exclude two rigid events in A by a
++perturbation of Theorem 3.1 of [01](01-basic-bounds.md) failed: the half and pair masses used there hold for such
++events only up to errors linear in the tails, against a slack of 1/18, and the four events of X_0 in Proposition 3.134
++have u-sum exactly 1/4. Checks: `search/minimality_work/round8/h8close/check_yz.py` (rank-one eight-plane realizations
++obtained as twisted splits of H33, |Y|, |Z| ≥ 12, with the identities in the general form with C and Γ_±; seeds 3 and
++11 in `check_yz.log`: all identities of (a) and (b) to 6.5·10⁻¹⁵, the inequalities (c)(i) and (ii) with margins at
++least 0.167 and 0.47, and the identity behind (iii) to 1.3·10⁻¹⁵ with ‖EP_R‖ < 3/2); the referee's independent
++`search/minimality_work/round8/verify-h8close/ref_yz.py` (the 15 rank-one eight-plane cases of
++`search/minimality_work/round3/verify-d20/rlz.py`, including split and degenerate realizations: all identities to
++2.7·10⁻¹⁵, margins 0.167 and 0.488; log `ref_yz.log`) and a re-run of `check_yz.py` with the new seed 17 (identities
++to 4.4·10⁻¹⁵, the same margins; `rerun_check_yz_s17.log`).
++
++For the rest of this group, A has exactly two rigid events a_1 and a_2, and A_0 = A ∖ {a_1, a_2}; so Σ_{a∈A_0}u_a = 1
++and Σ_{a∈A_0}(1 − u_a) = 7. For a ∈ A_0, [a ~ x] is 1 if a ~ x and 0 otherwise.
++
++**Proposition 3.134 (eight planes with two rigid events: the classes of X).** In this setting let A have exactly two
++rigid events a_1, a_2, and let X ∈ {Y, Z}.
++(a) N_X(a_1) ∩ N_X(a_2) = {x_0} with c_{x_0} = 1/12 and u_{x_0} = 1/4. The sets X_i = N_X(a_i) ∖ {x_0} (i = 1, 2) have
++    three events each, m(X_i) = 1/4 and Σ_{x∈X_i}u_x = 3/4. The set X_0 = X ∖ (N_X(a_1) ∪ N_X(a_2)) has four events,
++    m(X_0) = 5/12 and Σ_{x∈X_0}u_x = 1/4, and 1/12 < c_x < 1/9, i.e. 0 < u_x < 1/4, for x ∈ X_0.
++(b) For a ∈ A_0 and i = 1, 2, Σ_{x∈N_X(a)∩N_X(a_i)}c_x(3 + r_af̄_x) = 1/4 and Σ_{x∈N_X(a)∩X_0}c_x(3 + r_af̄_x) = 1/2 +
++    [a ~ x_0](3 + r_af̄_{x_0})/12.
++(c) Every a ∈ A_0 has neighbours in X_1 and in X_2. If a ∈ A_0 has no neighbour in X_0, then a ~ x_0, r_af̄_{x_0} = −9
++    and u_a ≥ 3/4; so at most one event of A_0 has no neighbour in X_0. Every x ∈ X_0 has n_x ≥ 3 and N_A(x) ⊆ A_0.
++(d) Let a ∈ A_0 and d_a = |N_X(a) ∩ X_0|. If a is not adjacent to x_0, then 1 ≤ d_a ≤ 4, and u_a > 1/4 if d_a = 1, u_a
++    ≥ 1/64 if d_a = 2, u_a > 25/124 if d_a = 3, u_a ≥ 3/8 if d_a = 4. If a ~ x_0 and d_a = 1, then u_a > 25/133.
++(e) Let N_0 = N_A(x_0) ∩ A_0 and ξ_a = Re(r_af̄_{x_0}) for a ∈ N_0. Then Σ_{a∈N_0}c_a(3 + ξ_a) = 1/3, and every a ∈
++    N_0 with d_a = 1 has c_a(3 + ξ_a) < 1/6; more precisely, ξ_a > −2 implies |r_a|² > (6 + ξ_a)²/3. Hence N_0 ≠ ∅,
++    and N_0 contains an event with d_a ≥ 2 or has at least three events.
++(f) If a ∈ A_0 ∖ N_0 has d_a = 1, with X_0-neighbour x, then r_af̄_x = k(u_x) with k(u) = 3(1 + 2u)/(2(1 − u)) > 0. So
++    f_x ≠ 0, r_a = k(u_x)f_x/|f_x|², and |r_a|² ≥ q(u_x) with q(u) = k(u)²/ρ(u) = (1 + 2u)²/(4u(1 − u)). Two such
++    events with the same X_0-neighbour have the same r, hence the same u, c and y_a.
++
++*Proof.* A rigid event a has λ_a = 0 and s_a = 1/3, so ⟨g_a|g_x⟩ = s_x on its edges.
++(a) By Proposition 3.102(e), |N_X(a_i)| = 4, m(N_X(a_i)) = 1/3 and Σ_{x∈N_X(a_i)}u_x = 1, and (T2) for a_1, a_2 reads
++m(N_X(a_1) ∩ N_X(a_2)) = (3/4)s_{a_1}s_{a_2} = 1/12. X has no rigid event (Corollary 3.2 of [03](03-dimension-19.md)),
++so c_x < 1/9 on X. Hence the common part, of mass 1/12, has at least one event, and the rest of N_X(a_i), of mass
++1/4 > 2/9, has at least three; as |N_X(a_i)| = 4, the common part is a single event x_0 with c_{x_0} = 1/12, and
++|X_i| = 3. The other masses and u-sums follow from c_x = (1 − u_x)/9, Σ_{x∈X}c_x = 1 and Σ_{x∈X}u_x = 2; and every x ∈
++X_0 has c_x > 5/12 − 3/9 = 1/12.
++(b) (T2) for a and a_i reads Σ_{x∈N_X(a)∩N_X(a_i)}s_a(3s_x + r̄_aφ_x)s_x = (3/4)s_as_{a_i}, i.e. Σc_x(3 + r̄_af_x) =
++1/4; the sum is real, so the same holds with r_af̄_x. The first component of (R) in Proposition 3.117(c), divided by
++s_a, reads Σ_{x∈N_X(a)}c_x(3 + r_af̄_x) = 1. Split N_X(a) into its parts in N_X(a_1), in N_X(a_2) and in X_0; the
++first two overlap exactly in x_0 if a ~ x_0, and c_{x_0} = 1/12.
++(c) By Proposition 3.102(a), a_i is isolated in D_X, so a and a_i have a common X-neighbour. If it were x_0 alone, (b)
++would give (3 + r̄_af_{x_0})/12 = 1/4, i.e. r̄_af_{x_0} = 0; but r_a ≠ 0 as a is not rigid, and f_{x_0} ≠ 0 by
++Proposition 3.132(a). If N_X(a) ∩ X_0 = ∅, the second identity of (b) forces a ~ x_0 and r_af̄_{x_0} = −9, and
++|f_{x_0}|² ≤ 1/c_{x_0} − 9 = 3 (Proposition 3.101(a)) gives |r_a|² ≥ 27, i.e. u_a ≥ 3/4; two such events would have
++u-sum above 1. For x ∈ X_0, c_x > 1/12 gives n_x ≥ 3 by Proposition 3.101(a), and x is adjacent to neither a_1 nor
++a_2.
++(d) Let a be not adjacent to x_0; then d = d_a ≥ 1 by (c). Let v be the sum of the u_x over the d events x ∈ N_X(a) ∩
++X_0; then v < 1/4 if d ≤ 3 (all u_x > 0 on X_0) and v = 1/4 if d = 4. By (b) these events have Σc_x(3 + r_af̄_x) =
++1/2, with 3Σc_x = (d − v)/3, so the real part gives |r_a|Σc_x|f_x| ≥ |d − v − 3/2|/3. Here c_x|f_x| = s_x|φ_x| ≤
++√(u_x(1 − u_x))/3 (Proposition 3.101(a)) and, by Cauchy–Schwarz and Σu_x² ≥ v²/d, Σ√(u_x(1 − u_x)) ≤ √(dv − v²). So
++|r_a| ≥ |d − v − 3/2|/√(dv − v²). For d = 1 this reads |r_a|² ≥ q(v); q decreases on (0, 1/4], since q′/q = 4/(1 + 2v)
++− (1 − 2v)/(v(1 − v)) ≤ 0 iff 4v(1 − v) ≤ 1 − 4v² iff v ≤ 1/4, and q(1/4) = 3, so |r_a|² > 3. For d = 2 and d = 3 the
++bounds (1/2 − v)/√(2v − v²) and (3/2 − v)/√(3v − v²) decrease in v, so |r_a|² > 1/7 and |r_a|² > 25/11; for d = 4,
++|r_a|² ≥ (9/4)²/(15/16) = 27/5. Now use u_a = |r_a|²/(9 + |r_a|²). If a ~ x_0 and d_a = 1, with X_0-neighbour x, the
++real part of the second identity of (b) gives |r_a|(c_x|f_x| + |f_{x_0}|/12) ≥ 3/4 − 3c_x > 5/12, where c_x|f_x| ≤
++√(u_x(1 − u_x))/3 < √3/12 and |f_{x_0}| ≤ √3; so |r_a|² > 25/12 and u_a > 25/133.
++(e) Proposition 3.101(a) at x_0 reads Σ_{a∈N_A(x_0)}c_a(3 + r_af̄_{x_0}) = 1, and a_1, a_2 contribute 1/3 each; take
++real parts. Let a ∈ N_0 have d_a = 1, with X_0-neighbour x, and put u = u_x ∈ (0, 1/4). The real part of the second
++identity of (b) is c_x Re(r_af̄_x) = (5 + ξ_a + 4u)/12, and |c_xr_af̄_x| = |r_a|s_x|φ_x| ≤ |r_a|√(u(1 − u))/3. If ξ_a
++≤ −2, then c_a(3 + ξ_a) ≤ c_a < 1/6. If ξ_a > −2, then |r_a|² ≥ j(u) := (5 + ξ_a + 4u)²/(16u(1 − u)), and (log j)′ =
++8/(5 + ξ_a + 4u) − (1 − 2u)/(u(1 − u)) < 8/3 − 8/3 = 0 on (0, 1/4), since (1 − 2u)/(u(1 − u)) decreases to 8/3 at u =
++1/4; so |r_a|² > j(1/4) = (6 + ξ_a)²/3. With V = 6 + ξ_a > 4 and c_a = 1/(9 + |r_a|²), c_a(3 + ξ_a) < 3(V − 3)/(27 +
++V²) ≤ 1/6, the maximum being at V = 9. Finally, if N_0 had at most two events, all with d_a ≤ 1, the sum would be less
++than 1/3: an event with d_a = 0 contributes −6c_a < 0 by (c), and one with d_a = 1 less than 1/6.
++(f) By (b), c_x(3 + r_af̄_x) = 1/2, so r_af̄_x = 1/(2c_x) − 3 = k(u_x). Hence f_x ≠ 0, r_a = k(u_x)f_x/|f_x|² depends
++only on x, and |r_a|² = k(u_x)²/|f_x|² ≥ k(u_x)²/ρ(u_x). Equal r give equal u = |r|²/(9 + |r|²), c = 1/(9 + |r|²) and
++y_a = s_a(3, r_a). ∎
++
++(e) is sharp: the referee's adversarial search, which does not use the derived inequality, approaches c_a(3 + ξ_a) =
++1/6 from below as u_x → 1/4, |r_a|² → 27, |f_{x_0}|² → 1/3 and ξ_a → 3. On X_0, 3c_x lies between 1/4 and 1/3, so the
++second identity of (b), with right side 1/2 for a not adjacent to x_0, sits between one and two X_0-neighbours;
++accordingly, by (d), such an event with d_a ≠ 2 has u_a > 1/5. Checks:
++`search/minimality_work/round8/h8close/check_x0col.py` (the scalar steps of (e) on 2·10⁵ samples: largest c_a(3 +
++ξ_a) = 0.16650, maximum 1/6 of 3(V − 3)/(27 + V²) at V = 9, no violation of the monotonicity of j) and `check_yz.py`
++(on the genuine realizations, which have eight rigid events in A: the first identity of (b), Σc_x(3 + r̄_af_x) = 1/4,
++to 2.0·10⁻¹⁵ on 2880 instances and the common mass 1/12 of two rigid events to 3.3·10⁻¹⁶ on 2240 pairs); the referee's
++`search/minimality_work/round8/verify-h8close/ref_rlz.py` (the same two identities on `round3/verify-d20/rlz.py`, to
++1.3·10⁻¹⁵ and 4·10⁻¹⁶), `ref_x0col.py` (3·10⁵ random feasible points, largest value 0.1605, then the Nelder–Mead limit
++above) and the re-run `rerun_check_x0col.log`. The referee recomputed the constants 1/64, 25/124, 3/8 and 25/133
++exactly; they were recomputed in python when this was written up. No realization of (10,11,11) with two rigid events
++is known, so (a)–(f) rest on the proofs.
++
++**Proposition 3.135 (eight planes with two rigid events: a weighted edge count).** In the setting of Proposition 3.134
++let p_1 be the number of a ∈ A_0 with d_a = 1, H_1 = Σ_{a∈A_0, d_a=1}u_a, and m_4 the number of x ∈ X_0 with n_x = 4.
++(a) If ϖ_X < 158/399, then 𝒟 = Σ_{a∈A_0, d_a≤1}(2 − d_a)(1 − u_a) ≥ 2 − 3ϖ_X. Hence at least two events of A_0 have
++    d_a ≤ 1, each with u_a > 25/133; in particular A_0 has at least two events with u_a > 25/133.
++(b) If ϖ_X < 1/3, then d_a ≥ 1 for every a ∈ A_0; p_1 ≥ 2, and p_1 ≥ 3 if ϖ_X ≤ 50/399; every x ∈ X_0 has n_x ∈ {3,
++    4}, and n_x = 4 only if U_x ≥ 1 − 9ϖ_Xu_x/(1 − u_x); and n_{x_0} ≤ 4, so 1 ≤ |N_0| ≤ 2 (with Proposition
++    3.134(e)).
++(c) If ϖ_X ≤ 1/4, then H_1(m_4 − 1) ≤ 3ϖ_X, m_4 = Σ_{a∈A_0}d_a − 12 ≥ 4 − p_1, m_4 ≤ 2, H_1 ≤ p_1 − 2 + 3ϖ_X and p_1
++    ≤ 4. If moreover p_1 = 2, then m_4 = 2 and the six other events of A_0 have d_a = 2.
++
++*Proof.* (a) By Proposition 3.134(c), N_A(x) ⊆ A_0 for x ∈ X_0, so S = Σ_{a∈A_0}d_a(1 − u_a) = Σ_{x∈X_0}(n_x − U_x).
++By Proposition 3.132(c), n_x − U_x ≤ 3 + 9ϖ_Xu_x/(1 − u_x), and on [0, 1/4] the convex function u/(1 − u) is at most
++4u/3, so Σ_{x∈X_0}u_x/(1 − u_x) ≤ 1/3 and S ≤ 12 + 3ϖ_X. On the other hand d_a(1 − u_a) = 2(1 − u_a) − (2 − d_a)(1 −
++u_a), where the last term is at most 0 if d_a ≥ 2, and Σ_{a∈A_0}(1 − u_a) = 7; so S ≥ 14 − 𝒟. Hence 𝒟 ≥ 2 − 3ϖ_X >
++108/133, as ϖ_X < 158/399. An event with d_a = 0 contributes 2(1 − u_a) ≤ 1/2 (u_a ≥ 3/4 by Proposition 3.134(c)), and
++an event with d_a = 1 contributes 1 − u_a < 108/133 (u_a > 25/133 by Proposition 3.134(d)); so no single event
++supplies 𝒟.
++(b) For x ∈ X_0, u_x < 1/4 and Proposition 3.132(c) give n_x − U_x < 3 + 3ϖ_X < 4, so n_x < 4 + U_x ≤ 5; n_x ≥ 3 by
++Proposition 3.134(c); and n_x = 4 gives the bound on U_x. At x_0, where c_{x_0} = 1/12 and u_{x_0} = 1/4, n_{x_0} − 3
++− U_{x_0} ≤ 3ϖ_X < 1, so n_{x_0} ≤ 4 and |N_0| = n_{x_0} − 2 ≤ 2; N_0 ≠ ∅ by Proposition 3.134(e). Suppose d_{a*} = 0
++for some a* ∈ A_0. Then a* ∈ N_0, ξ_{a*} = −9 and u_{a*} ≥ 3/4 (Proposition 3.134(c)). By (a) (ϖ_X < 1/3 < 158/399)
++there is a** ≠ a* with d_{a**} ≤ 1, so d_{a**} = 1 (Proposition 3.134(c)), and u_{a**} ≤ 1 − u_{a*} ≤ 1/4, so a** ~
++x_0 by Proposition 3.134(d). Then N_0 = {a*, a**}, and Proposition 3.134(e) gives c_{a**}(3 + ξ_{a**}) = 1/3 +
++6c_{a*} > 1/6, against the same proposition. So d_a ≥ 1 on A_0, 𝒟 = p_1 − H_1, and by (a), 2 − 3ϖ_X ≤ p_1 − H_1 <
++108p_1/133. This gives p_1 ≥ 2 (as 2 − 3ϖ_X > 1), and p_1 = 2 only if 3ϖ_X > 2 − 216/133 = 50/133.
++(c) By (b), the sum of U_x over the x ∈ X_0 with n_x = 4 is at least m_4 − 9ϖ_XΣ_{x∈X_0}u_x/(1 − u_x) ≥ m_4 − 3ϖ_X. An
++event with d_a = 1 lies in N_A(x) for at most one x ∈ X_0, and any other event of A_0 for at most m_4 of these x, so
++the same sum is at most H_1 + m_4(1 − H_1); this gives H_1(m_4 − 1) ≤ 3ϖ_X. Next, Σ_{a∈A_0}d_a = Σ_{x∈X_0}n_x = 12 +
++m_4 by (b), and Σ_{a∈A_0}d_a ≥ p_1 + 2(8 − p_1), so m_4 ≥ 4 − p_1. If m_4 ≥ 3, then H_1 ≤ 3ϖ_X/2 ≤ 3/8 < 50/133 < H_1,
++since p_1 ≥ 2 and u_a > 25/133 when d_a = 1. The bound H_1 ≤ p_1 − 2 + 3ϖ_X is (a) with 𝒟 = p_1 − H_1. At most two
++events with d_a = 1 lie in N_0, and the others have u_a > 1/4 (Proposition 3.134(d)); so p_1 ≥ 5 would give H_1 >
++3/4 + 50/133 > 1. If p_1 = 2, then m_4 = 2 and Σ_{a∈A_0}d_a = 14, so the six events with d_a ≥ 2 have d_a = 2. ∎
++
++If every event of A_0 had d_a ≥ 2, the count in (a) would read 14 ≤ S ≤ 12 + 3ϖ_X. Checks: these are hand proofs from
++Propositions 3.101, 3.132 and 3.134, re-derived by the referee; the constants 158/399, 50/399, 50/133 and 108/133 were
++recomputed in python when this was written up. The referee's brute force over degree patterns
++(`search/minimality_work/round8/verify-h8close/ref_cases.py`, described after Theorem 3.137) uses the inequalities of
++(a)–(c) as constraints.
++
++**Proposition 3.136 (eight planes with two rigid events: three configurations; (c) computer-assisted).** In the
++setting of Propositions 3.134 and 3.135 let ϖ_X < 1/6, and call a ∈ A_0 ∖ N_0 with d_a = 1 heavy (then u_a > 1/4 by
++Proposition 3.134(d)). Configuration 𝒞_3 is: N_0 = {a_0}, three heavy events, d_a = 2 for the five other events of A_0
++(a_0 among them), and exactly one x* ∈ X_0 with n_{x*} = 4. Configuration 𝒞_2 is: p_1 = 2, N_0 = {a′, a_0} with
++d_{a′} = 1 and d_{a_0} = 2, one heavy event e, and u_{a′} + u_e ≤ 3ϖ_X.
++(a) In 𝒞_3, x* has at least two heavy neighbours.
++(b) 𝒞_3 with three heavy neighbours of x* is impossible.
++(c) 𝒞_3 with exactly two heavy neighbours of x* is impossible.
++(d) 𝒞_2 is impossible.
++
++*Proof.* In 𝒞_3 the three heavy events are the events with d_a = 1, so H_1 > 3/4, and the five other events of A_0
++have u-sum 1 − H_1 < 1/4. Put u* = u_{x*} < 1/4; N_A(x*) ⊆ A_0 and n_{x*} = 4.
++(a) By Proposition 3.132(c) at x*, U_{x*} ≥ 1 − 9ϖ_Xu*/(1 − u*) > 1 − 3ϖ_X > 1/2. If x* had at most one heavy
++neighbour e, then U_{x*} ≤ u_e + 1 − H_1 < 1/2, as the two other heavy events carry more than 1/2.
++(b) By Proposition 3.134(f) the three heavy events have a common value u_a = v, with 3v = H_1 < 1, and each has
++c_a(3 + r_af̄_{x*}) = c_a(3 + k(u*)) = (1 − v)/(2(1 − u*)). Let b be the fourth neighbour of x*; it is not heavy, so
++u_b ≤ 1 − H_1 < 1/4. The real part of Proposition 3.101(a) at x* reads 3(1 − v)/(2(1 − u*)) + c_b(3 +
++Re(r_bf̄_{x*})) = 1, and 3(1 − v)/(2(1 − u*)) > 1/(1 − u*) > 1 as v < 1/3. So Re(r_bf̄_{x*}) < −3 and |r_b|² >
++9/|f_{x*}|² ≥ 9/ρ(u*) > 3, i.e. u_b > 1/4, a contradiction.
++(c) Let e, e′ be the two heavy neighbours of x* (with u_e = u_{e′} by Proposition 3.134(f)) and e″ the third heavy
++event, with X_0-neighbour x″ ≠ x*; put U′ = u_{e″}. As u_e + u_{e′} > 1/2, 1/4 < U′ < 1/2. First, e″ is not adjacent
++to x*, so U_{x*} ≤ 1 − U′, and Proposition 3.132(c) at x* gives U′ ≤ 1 − U_{x*} ≤ ϖ_Xρ(u*). Second, by Proposition
++3.134(f), ρ(U′) = |r_{e″}|² ≥ q(u_{x″}); as q decreases on (0, 1/4] (proof of Proposition 3.134(d)), u_{x″} ≥
++u_−(ρ(U′)), where for ρ ≥ 3, u_−(ρ) = ((ρ − 1) − √(ρ² − 3ρ))/(2(1 + ρ)) is the root of q(u) = ρ, i.e. of 4(1 + ρ)u² −
++4(ρ − 1)u + 1 = 0, in (0, 1/4]. Third, u* + u_{x″} < 1/4 by Proposition 3.134(a). Hence
++  U′ < 𝒫(U′) := ϖ_Xρ(1/4 − u_−(ρ(U′))),
++and 𝒫 increases with U′ and with ϖ_X. So U′ cannot lie in a subinterval [U_k, U_{k+1}] of [1/4, 1/2] with 𝒫(U_{k+1}) ≤
++U_k. For ϖ_X = 1/6 the program `search/minimality_work/round8/h8close/cert_p2b.py` verifies 𝒫(U_{k+1}) ≤ U_k in exact
++rational arithmetic on 256 equal subintervals of [1/4, 1/2], using rigorous lower bounds for u_− obtained by bisection
++on the decreasing function q (smallest gap U_k − 𝒫(U_{k+1}) = 0.0265); as 𝒫 increases with ϖ_X, this covers every ϖ_X
++≤ 1/6. The same contradiction follows from six evaluations of 𝒫 at ϖ_X = 1/6: U′ < 𝒫(1/2) < 0.41675, then U′ <
++𝒫(0.41675) < 0.37661, and likewise U′ < 0.34769, < 0.32001, < 0.28485 and < 0.21666 < 1/4.
++(d) In 𝒞_2, u_{a′} < 1/4, since u_{a′} + u_e ≤ 3ϖ_X < 1/2 and u_e > 1/4; so |r_{a′}|² < 3 < 16/3, and Proposition
++3.134(e) gives ξ_{a′} ≤ −2. Hence |r_{a′}||f_{x_0}| ≥ 2 and |f_{x_0}|² ≥ 4/|r_{a′}|² > 4/3. Here n_{x_0} = 4,
++c_{x_0} = 1/12, u_{x_0} = 1/4 and |φ_{x_0}|² = |f_{x_0}|²/12, so the column identity and the first inequality of
++Proposition 3.132(c) give (1 − U_{x_0})(1 + |f_{x_0}|²)/12 ≤ ϖ_X/4, i.e. (1 − U_{x_0})(1 + |f_{x_0}|²) ≤ 3ϖ_X < 1/2.
++So 1 − U_{x_0} < 3/14, and U_{x_0} = u_{a′} + u_{a_0} > 11/14. With u_e > 1/4 (e ∉ N_0), Σ_{a∈A_0}u_a > 1, a
++contradiction. ∎
++
++Part (c) is computer-assisted: the certificate is an exact rational computation, and the chain of six evaluations is a
++floating-point check of the same inequality. At ϖ_X = 0.1459 three evaluations suffice (U′ < 0.36482, < 0.29516, <
++0.21208 < 1/4), and `cert_p2.py` gives the corresponding exact certificate on 64 subintervals (smallest gap 0.0637).
++The method fails at ϖ_X = 3/16; the referee places its limit near ϖ_X = 0.18038. Checks:
++`search/minimality_work/round8/h8close/cert_p2.py` and `cert_p2b.py`, re-run by the referee (0.1459 with 64
++subintervals: OK, gap 0.0637; 1/6 with 256: OK, gap 0.0265; 0.17: OK; 3/16: fails) and again when this was written up
++(round 9: `cert_p2b.py 1/6 256` prints OK with smallest gap 0.026475 and 𝒫(1/2) ≤ 0.416745); the referee's own exact
++implementation `search/minimality_work/round8/verify-h8close/ref_p2.py`, without bisection (𝒫(U_{k+1}) ≤ U_k is
++equivalent to q(1/4 − w/(1 + w)) ≥ ρ(U_{k+1}) with w = U_k/(9ϖ_X)), finds no failing subinterval for ϖ_X = 1/6 with
++64, 256 and 1024 subintervals, nor for 0.1459 with 64. The referee confirmed that the six values are upper bounds (for
++instance 𝒫(0.41675) = 0.37648 and 𝒫(0.28485) = 0.21627), and they were recomputed in floating point when this was
++written up. (a), (b) and (d) are hand proofs.
++
++**Theorem 3.137 (eight planes with two rigid events need ϖ_Y, ϖ_Z ≥ 1/6; computer-assisted through Proposition
++3.136(c)).** Let A be the 10-event context of a realization of (10,11,11) with all probabilities positive and eight
++common trine planes, and let Y, Z be its 11-event contexts. If A has exactly two rigid events, then ϖ_X ≥ 1/6, and
++hence χ_X ≥ 1/3, for X = Y and for X = Z. That is, two rigid events in A are impossible when ϖ_Y < 1/6 or ϖ_Z < 1/6,
++in particular when χ_Y < 1/3 or χ_Z < 1/3.
++
++*Proof.* Suppose A has exactly two rigid events and ϖ_X < 1/6 for X = Y or X = Z; fix this X and use the notation of
++Propositions 3.134–3.136. As ϖ_X < 1/4, Proposition 3.135(b) and (c) give d_a ≥ 1 on A_0, 2 ≤ p_1 ≤ 4, n_x ∈ {3, 4} on
++X_0, 1 ≤ |N_0| ≤ 2, m_4 ≥ 4 − p_1 and H_1(m_4 − 1) ≤ 3ϖ_X. By Proposition 3.134(e), N_0 contains an event with d_a ≥
++2, so at most one event with d_a = 1 lies in N_0; the others are heavy. If |N_0| = 2, then n_{x_0} = 4 and Proposition
++3.132(c) at x_0 gives Σ_{a∈N_0}u_a = U_{x_0} ≥ 1 − 3ϖ_X > 1/2.
++p_1 = 4: at least three heavy events, carrying more than 3/4. If |N_0| = 2, add U_{x_0} > 1/2 (N_0 contains no heavy
++event); if |N_0| = 1, the fourth event with d_a = 1 is also heavy. Either way Σ_{a∈A_0}u_a > 1.
++p_1 = 3: if |N_0| = 2, at least two heavy events carry more than 1/2, and U_{x_0} > 1/2, so Σ_{a∈A_0}u_a > 1. If
++|N_0| = 1, then N_0 = {a_0} with d_{a_0} ≥ 2, the three events with d_a = 1 are heavy, and H_1 > 3/4 > 3ϖ_X; so m_4 ≤
++1, hence m_4 = 1, Σ_{a∈A_0}d_a = 13 (Proposition 3.135(c)), and the five other events have d_a = 2. This is 𝒞_3, which
++is impossible by Proposition 3.136(a)–(c).
++p_1 = 2: by Proposition 3.135(c), m_4 = 2, the six other events have d_a = 2, and H_1 ≤ 3ϖ_X < 1/2. Two heavy events
++would give H_1 > 1/2, and two events with d_a = 1 in N_0 are excluded above. So one event a′ with d_{a′} = 1 lies in
++N_0, the other one, e, is heavy, and N_0 = {a′, a_0} with d_{a_0} = 2. This is 𝒞_2, which is impossible by Proposition
++3.136(d).
++The last claim follows from Proposition 3.132(c): χ_X < 1/3 gives ϖ_X ≤ χ_X/2 < 1/6. ∎
++
++Checks: the referee re-derived the case analysis step by step and checked it by brute force
++(`search/minimality_work/round8/verify-h8close/ref_cases.py`): over all type patterns of the eight events of A_0 (d_a
++∈ {1, …, 4} and adjacency to x_0) subject to the linear constraints of Propositions 3.134 and 3.135 (the bounds on
++u_a, 1 ≤ |N_0| ≤ 2 with an event of degree at least 2 in N_0, Proposition 3.132(c) at x_0, 𝒟 ≥ 2 − 3ϖ_X, m_4 = Σd_a −
++12 ∈ [0, 4] and H_1(m_4 − 1) ≤ 3ϖ_X), solved as linear programs with strict inequalities imposed with margin 10⁻⁶,
++exactly the patterns 𝒞_3 and 𝒞_2 survive at ϖ_X = 1/6 − 10⁻⁶, and only 𝒞_3 at ϖ_X = 0.1459. Every step uses
++Proposition 3.132(c) only through χ_Xφ_xb̄_x ≤ ϖ_Xu_x, so the theorem also holds with the best constant of the remark
++after Proposition 3.132; the referee found numerically that this constant stays below 1/6 for all ν_X ≤ 1 − χ_X² as
++long as χ_X ≤ 0.37 (`ref_theta_exact.py`), which would extend the last claim to χ_X ≤ 0.37; this is not part of the
++theorem. The cases left open for eight planes in (10,11,11) are: two rigid events in A with ϖ_Y, ϖ_Z ≥ 1/6
++(Proposition 3.134 applies for every χ_X, and Proposition 3.135 under its hypotheses on ϖ_X), and one or no rigid
++event in A (Propositions 3.132 and 3.133 apply). No step depends on the dimension d ∈ {20, 21, 22}. A reformulation of
++the case of two rigid events (round-8 notes, re-derived by the referee) has not been used: in each T_j fix unit
++vectors e_A, e_Y, e_Z of the three lines with pairwise overlaps −1/2, and let α_x ∈ C⁸ be the trine components of g_x
++(x ∈ A ∪ Y ∪ Z) in these coordinates. Then Σα_xα_x† = I_8 over each of the three contexts, |α_a|² = 8c_a for a ∈ A and
++⟨α_{a_1}|α_{a_2}⟩ = −1/9, and after projecting out the span of α_{a_1} and α_{a_2}, the trine components of the events
++of A_0, Y and Z form three Parseval frames of C⁶ (with 8, 11 and 11 vectors); for a ∈ A_0 and x ∈ X the overlap of the
++projected components is that of the unprojected ones shifted by −k s_as_x, with k = 8/7 if x = x_0, 2/7 on X_1 ∪ X_2
++and −4/7 on X_0.
++
++The last statement of this section returns to dimension 19, in the setting of Proposition 3.116 (round-8 folder
++`search/minimality_work/round8/d19c/`, referee report `search/minimality_work/round8/verify-d19c/VERDICTS.md`).
++
++**Corollary 3.138 (dimension 19: a small event with a single neighbour).** Let the events of a realization with all
++probabilities positive span C^19, let a ∈ A and b ∈ B with N_B(a) = {b}, and put n_b = |N_A(b)|.
++(a) If c_a ≤ 1/200, then Σ_{y∈B∖{b}}C(|N_A(y)|, 2) ≥ 36 − C(n_b − 1, 2).
++(b) If c_a ≤ 0.045c_b, then 1/326 < c_a ≤ 1/200, c_b > 0.068 and n_b = 4. Hence every pair of A ∖ {a} has a common
++    neighbour in B and one in C, Σ_{y∈B∖{b}}C(|N_A(y)|, 2) ≥ 33, some y ∈ B ∖ {b} has |N_A(y)| ≥ 4, and some z ∈ C has
++    |N_A(z) ∖ {a}| ≥ 4.
++
++*Proof.* The partition is (10,10,10) (Proposition 3.100). (a) By Proposition 3.122(a) with Y = B, each of the 36 pairs
++of A ∖ {a} has a common neighbour in B. By Proposition 3.116(e), a ∈ N_A(b), and a ∉ N_A(y) for y ∈ B ∖ {b}, as
++N_B(a) = {b}. So b is a common neighbour of exactly the C(n_b − 1, 2) pairs inside N_A(b) ∖ {a}, and each of the other
++pairs lies in N_A(y) for some y ∈ B ∖ {b}.
++(b) By Lemma 1.1, c_b ≤ 1/9, so c_a ≤ 0.045/9 = 1/200; c_a > 1/326 by Proposition 3.100(a), so c_b ≥ c_a/0.045 >
++1/(326·0.045) > 0.068; and n_b = 4 by the last sentence of Proposition 3.116(f). The covering in B and in C and the
++last conclusion are Proposition 3.122(a) with Y = B and Y = C (|C| = 10). By (a) the sum is at least 36 − 3 = 33,
++while nine events with at most three A-neighbours each would give at most 27. ∎
++
++Only the bound 33 and the conclusion on B ∖ {b} use n_b = 4; the conclusion on B ∖ {b} also follows from Proposition
++3.122(c), as c_a ≤ 1/200 < 7/900 and n_b ≤ 4. Locally, an event y as in (b) is not excluded: the column identity s_y(1
++− 3f_A(y)) = 2Σ_{x∈N_A(y)}s_x⟨g_x|Eg_y⟩ (proof of Proposition 3.91(b); see the proof of Proposition 3.116(e)) and
++Cauchy–Schwarz with ‖Eg_x‖² = u_x/4 give only c_y(3f_A(y) − 1)² ≤ f_A(y)U_y, where U_y = Σ_{x∈N_A(y)}u_x ≤ 9c_a ≤
++9/200 and, for |N_A(y)| = 4, f_A(y) = (4 − U_y)/9; this is c_y ≤ (4 − U_y)U_y/(1 − U_y)² ≤ 0.1952, weaker than c_y ≤
++1/9. Checks: no computation beyond the cited statements; the referee checked that Propositions 3.100(a) and 3.116(f)
++say what is used and that the bound 33 needs n_b = 4, and re-derived the value 0.195 of the remark; 1/(326·0.045) =
++0.06817 and (4 − U)U/(1 − U)² = 0.19514 at U = 9/200 were recomputed in python when this was written up.
++
++Two further round-8 observations in dimension 19 are negative or numerical. First, the rank r_X of E on S_X cannot be
++bounded with the trace identities and inequalities alone (the model below was re-derived by the referee). Let W =
++⊕_{j=1}^9 R²; in each plane take the unit vectors β = (1, 0), γ with ⟨β|γ⟩ = 1/3 and α parallel to β − γ; let A′, B′,
++C′ be the spans of the nine α, β and γ, put C^19 = Cψ ⊕ W and S_X = Cψ ⊕ X′, and choose in each S_X a generic
++orthonormal basis with |⟨ψ|g_x⟩|² = 1/10. In each plane p_α + p_β + p_γ − 3/2 is traceless with eigenvalues ±1/6, so
++E² = (1 − P)/36, tr E = tr E³ = 0 and (3/2)tr E² + tr E³ = 3/4; tr(A′B′C′) = 9⟨α|β⟩⟨β|γ⟩⟨γ|α⟩ = 9(1/√3)(1/3)(−1/√3) =
++−1; ‖Eg_x‖² = (9/10)/36 = u_x/4 with u_x = 1/10, as in Lemma 1.1, and Σ_{x∈X}u_x = 1; Lemma 3.73(d), Proposition
++3.100(d) (with σ_BC = 0 and σ_AB = σ_AC = 0.196), and the Ky Fan bound of Proposition 3.114(a) for every T (with
++equality for T ⊆ A) hold. Yet E is invertible on W, so r_X = 9 for every context, and the principal cosines are 1/3
++for (B′, C′) and 1/√3 for (A′, B′) and (A′, C′), never 1/2. In generic bases all overlaps between events of different
++contexts are non-zero, so the model violates triangle-freeness and is not a realization: a bound on r_X in dimension
++19 has to use the zero pattern. Second, the semidefinite program behind Proposition 3.121 is saturated: enlarged by
++the vectors Π_ZΠ_Yx̂, Π_YΠ_Zx̂, Π_ZΠ_Yx̂′ and Π_YΠ_Zx̂′ (eleven vectors, with all idempotence, Hermiticity,
++ψ-invariance and triangle-free relations), or by the vectors P_{N_Y(x)}ψ and P_{N_Y(x′)}ψ, P_{N_Y(x)} the projection
++onto the span of the g_y with y ∈ N_Y(x) (nine vectors; the two neighbourhoods are disjoint), its optimum for a
++Y-uncovered pair stays c_x + c_x′ = 0.216, at c_x = c_x′ = 0.108 (with f_Y(x) = f_Y(x′) = 0.3 in the second model). So
++better thresholds for uncovered pairs need non-local input. Checks: `search/minimality_work/round8/d19c/pm_check.py`
++(log `pm_check.log`: E² − (1 − P)/36 to 3.5·10⁻¹⁷, rank 9 of E on each context with smallest non-zero singular value
++1/6, tr(A′B′C′) = −1, Lemma 1.1 to 1.2·10⁻¹⁶, Lemma 3.73(d) to 5.0·10⁻¹⁶, Proposition 3.100(d) to 1.3·10⁻¹⁵, the Ky
++Fan bound for |T| ≤ 2) and `sdp_unc2.py`, `sdp_unc3.py` (CLARABEL; logs `sdp_unc2.log`, `sdp_unc3.log`; as a test,
++`sdp_unc.py` gives 0.17766 for the program behind Proposition 3.92(b), below its certified bound 8/45 = 0.17778); the
++referee's `search/minimality_work/round8/verify-d19c/ref_pm.py` (own construction: the Ky Fan bound for every T, |T| =
++0, …, 9, in all six orderings of the contexts, 24552 cases, smallest slack −2.5·10⁻¹⁶; the values of σ; rank 9 on each
++context), the re-runs of `pm_check.py`, `sdp_unc.py`, `sdp_unc2.py` and `sdp_unc3.py`, whose outputs match the logs, a
++check one by one that the added relations hold in every realization, and `ref_unc.py` (the basic program again with
++CLARABEL and SCS, 0.2160000 at c = c′ = 0.108).
++
+ **Open questions.** Rank one on a 10-event context of an open partition is not excluded, and the conjecture that it
+ never occurs is open. What remains is seven planes in all four partitions (smallest instance: dimension 19), where
+-(10,10,x) needs an event with at least four neighbours in another context (Corollary 3.85 for r = 1 and, with
+-computer assistance, Theorem 3.99 for r = 2), and the eight-plane case of (10,11,11) (Theorem 3.76(b),
+-Propositions 3.86, 3.101–3.104 and 3.117–3.119), which is excluded as soon as D_Y or D_Z is shown to be connected; by
+-Proposition 3.102(b) this can work only for a context X with ν_X > 1/2, and Theorem 3.103 gives ω_Y, ω_Z > 1/50 (so
+-ν_Y, ν_Z < 0.995 by Proposition 3.118(e)). It is conjectured that (10,10,x) has no seven common trine planes at all. A
+-counterexample has a pair (X, Y) with |X| = 10, ϑ_XY < 0.54 and γ_Y(X) > 0.4702 (Lemma 3.98(a), Proposition 3.108(e));
+-by the numerical remark after Proposition 3.110, bounds from D-edges and tail numbers alone cannot exclude it, as the
+-tails allow ϑ_XY = 0 with empty D-graphs, so event-level identities such as Propositions 3.109 and 3.110 are needed,
+-starting with an exact-trine pair. A numerical search (`search/minimality_work/round6/connect8/pair_probe.py`,
+-`pair_probe_cx.py`: 1475 real and 518 complex random starts) found no pair (A, X) with |A| = 10, |X| = 11 and positive
+-probabilities that carries the pair data of Proposition 3.101 (edge formula, (T2), orthonormal bases), while such pairs
+-with |X| = 12 are found; that no such pair exists is conjectured, and would exclude eight planes. The best point of
+-that search lies at ν = 1 and violates Proposition 3.118(c)(ii) (numerical remark after Proposition 3.119); for the
+-pair (Y, Z) only Proposition 3.119 is known. Rank two with n_t ∈ {5, 6} (Propositions 3.96(d)–(g) and 3.112) needs an
+-event with at least four neighbours in another context when the tilt is small (Theorem 3.113); it is conjectured that
+-it always does. The open window is 0.0028457 < ε < 0.18484 for n_t = 6 and 0.0014863 < ε < 0.18484 for n_t = 5, and
+-it is conjectured that the largest value of min(tr|Θ_AB|, tr|Θ_AC|, tr|Θ_BC|) over tails with the structure of
+-Proposition 3.112 does not increase with the tilt (numerically it is 0.5236 or 0.5269 at ε = 0 and decreases, e.g. to
+-0.5224 at ε = 0.01), which would close the window; a branch-and-bound on the bound of Proposition 3.112(h) is the
+-natural next step. For r ≥ 3 the tail numbers can all exceed 7/12 (numerically 0.6607), so the method needs
+-Proposition 3.90(a) with a constant above 0.661. The aligned case is open outside the boxes of
++(10,10,x) needs an event with at least four neighbours in another context (Corollary 3.85 for r = 1 and, with computer
++assistance, Theorem 3.99 for r = 2), and the eight-plane case of (10,11,11) (Theorem 3.76(b), Propositions 3.86,
++3.101–3.104, 3.117–3.119 and 3.132–3.136, Theorem 3.137), which is excluded as soon as D_Y or D_Z is shown to be
++connected; by Proposition 3.102(b) this can work only for a context X with ν_X > 1/2, and Theorem 3.103 gives ω_Y,
++ω_Z > 1/50 (so ν_Y, ν_Z < 0.995 by Proposition 3.118(e)). In the eight-plane case A has at most two rigid events
++(before Proposition 3.132), and exactly two are impossible when ϖ_Y < 1/6 or ϖ_Z < 1/6, in particular when χ_Y < 1/3
++or χ_Z < 1/3 (Theorem 3.137, computer-assisted through Proposition 3.136(c)). Open are two rigid events with ϖ_Y, ϖ_Z
++≥ 1/6, one rigid event and none; the iteration behind Proposition 3.136(c) stops near ϖ_X = 0.18 (its certificate
++fails at 3/16), and for larger ϖ_X the round-8 notes suggest replacing the column bound of Proposition 3.132(c), which
++uses χ_X, by the bound (3 − n_x + U_x)² ≤ ρ(u_x)(n_x − U_x)U_x of the remark after Proposition 3.132, which does not.
++For r = 1 with seven planes in (10,10,x), Propositions 3.127–3.131 add a defect budget for the events outside A,
++bounds on the tail numbers and the consequences of Proposition 3.130; by the round-8 notes, what escapes these budgets
++are configurations in which the u-mass of a context sits on few events or the high degrees sit on events of small
++probability, and the exact-trine case ν_BC = 1/4 (Proposition 3.131) is open as well. It is conjectured that (10,10,x)
++has no seven common trine planes at all. A counterexample has a pair (X, Y) with |X| = 10, ϑ_XY < 0.54 and γ_Y(X) >
++0.4702 (Lemma 3.98(a), Proposition 3.108(e)); by the numerical remark after Proposition 3.110, bounds from D-edges and
++tail numbers alone cannot exclude it, as the tails allow ϑ_XY = 0 with empty D-graphs, so event-level identities such
++as Propositions 3.109 and 3.110 are needed, starting with an exact-trine pair. A numerical search
++(`search/minimality_work/round6/connect8/pair_probe.py`, `pair_probe_cx.py`: 1475 real and 518 complex random starts)
++found no pair (A, X) with |A| = 10, |X| = 11 and positive probabilities that carries the pair data of Proposition
++3.101 (edge formula, (T2), orthonormal bases), while such pairs with |X| = 12 are found; that no such pair exists is
++conjectured, and would exclude eight planes. The best point of that search lies at ν = 1 and violates Proposition
++3.118(c)(ii) (numerical remark after Proposition 3.119); for the pair (Y, Z) only Propositions 3.119 and 3.133 are
++known. Rank two with n_t ∈ {5, 6} (Propositions 3.96(d)–(g), 3.112 and 3.124) needs an event with at least four
++neighbours in another context unless the tilt lies in a window (Theorems 3.113 and 3.126); it is conjectured that it
++always does. The open window is 0.006656 < ε < 0.1479 for n_t = 6 and 0.00334 < ε < 0.1479 for n_t = 5 (Theorem
++3.126(c)); numerically it is empty with a margin of about 0.05 (remark after Theorem 3.126). The round-7 conjecture
++that the largest value of min(tr|Θ_AB|, tr|Θ_AC|, tr|Θ_BC|) over tails with the structure of Proposition 3.112 does
++not increase with the tilt (numerically 0.5236 or 0.5269 at ε = 0; the maxima under ε ≥ 0.003, 0.03 and 0.1 decrease
++for n_t = 6) is not supported for n_t = 5 by the round-8 numerics. The certificate of Lemma 3.125 cannot be pushed
++much further (by the round-8 notes τ = 0.51 and 0.505 did not finish in 900 s, and even τ = 0.50 would give only ε ≤
++0.0092 for n_t = 6); the round-8 notes suggest an interval branch-and-bound on the dual bound of Proposition 3.112(h)
++with Q = P_{C_1} dualized (about eight parameters) for the middle of the window, and a stability version of the von
++Neumann step in Proposition 3.124(e) for its top. For r ≥ 3 the tail numbers can all exceed 7/12 (numerically 0.6607),
++so the method needs Proposition 3.90(a) with a constant above 0.661. The aligned case is open outside the boxes of
+ Theorem 3.81, except for the mixed profiles excluded in Theorem 3.88; mixed profiles are open in the case (11, 11) for
+-m = 3, …, 6 and in the case (10, 12) for m = 1, …, 6. The sector case q_A ∥ q_B of Theorem 3.77 contains every split of a
+-dimension-19 realization. It is also open whether every cross degree is at least 2 in dimension 19; Propositions 3.83,
+-3.92, 3.93, 3.100 and 3.114–3.116 give quantitative constraints, and an event a with N_B(a) = {b} remains possible only
+-with 1/326 < c_a ≤ 1/25 and either |N_A(b)| = 4 or c_a > 0.045c_b (Proposition 3.116(f)). Theorem 3.94 gives no bound in
+-the 10-event contexts of (10,10,12).
++m = 3, …, 6 and in the case (10, 12) for m = 1, …, 6. The sector case q_A ∥ q_B of Theorem 3.77 contains every split
++of a dimension-19 realization. It is also open whether every cross degree is at least 2 in dimension 19; Propositions
++3.83, 3.92, 3.93, 3.100 and 3.114–3.116 give quantitative constraints, and an event a with N_B(a) = {b} remains
++possible only with 1/326 < c_a ≤ 1/25 and either c_a > 0.045c_b, or c_a ≤ 1/200, |N_A(b)| = 4, a common B-neighbour
++and a common C-neighbour for every pair of A ∖ {a}, and an event of B ∖ {b} with at least four A-neighbours
++(Proposition 3.116(f), Corollary 3.138). The round-8 notes suggest redoing the count of Theorem 3.94 to second order
++with these inputs; if this succeeds, it closes the regime c_a ≤ 0.045c_b. Bounds on the ranks r_X in dimension 19 have
++to use the zero pattern, and better thresholds for uncovered pairs need non-local input (remark after Corollary
++3.138). Theorem 3.94 gives no bound in the 10-event contexts of (10,10,12).
+ 
+ ## 8. Which pairs extend
+ 

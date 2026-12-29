@@ -1,0 +1,26 @@
+ok   (a) |K|_F <= (1+2 sqrt t) sqrt t < .066 0.06587
+ok   (b) two columns with >=4 of the nine: phi((4-eps)/9)/9 > t 0.00390877 0.00347222
+ok   (c) lambda(4) <= 16/5, lambda(9) <= 11/2 3.19697 5.41667
+ok   (d) sqrt(1-s) >= 1-5s/8 up to s=16/25 >= 11/20
+ok   (e) four missing pairs, eps=9/20: (4/3-8eps/5)/sqrt32 > |K| 0.108423
+ok   (e) four missing pairs, eps=11/20: (4/3-8eps/5)/sqrt32 > |K| 0.0801388
+ok   (f) one column with >=5: (3-11eps/4)/sqrt72 > |K|+q_b 0.207713 0.0915955
+ok   (g) degree <=2 or >=5 impossible: 9/20 > 81t
+ok   (h) k<=5: (k-4)^2 > 81t(k+20/9) for k=6..10
+ok   (i) at most two mismatched columns: 2(9/20)^2 > 81t
+ok   (j) k=5, S<=11/20: (2-11/20)^2 > 81t(5+20/9)
+ok   (k) vertex value 1.30
+ok   (l) k=0: lower bound of L > 180|K|^2 4.76981 0.780994
+ok   (l) k=1: lower bound of L > 180|K|^2 3.71942 0.780994
+ok   (l) k=2: lower bound of L > 180|K|^2 2.72745 0.780994
+ok   (l) k=3: lower bound of L > 180|K|^2 1.77181 0.780994
+ok   (l) k=4: lower bound of L > 180|K|^2 0.841591 0.780994
+ok   (m) k=5 1.09132 0.780994
+-- rows
+ok   d0 = .117 < 1/sqrt72 0.117851
+ok   joint_strength 36Q-649>=0 is Q>=18+2/72
+ok   joint_angles 1649-75Q>=0 from Q<=22-2d
+ok   row 1117(22-Q)-2000d^2-234 = 2000[(1+d0)(11-Q/2)-d^2-d0]
+ok   row 500(22-Q)-117 = 500[(22-Q)-2 d0]
+ok   row 29(22-Q)-24d^2 follows: 58d >= 24d^2 for 0<=d<=1
+ALL True 24

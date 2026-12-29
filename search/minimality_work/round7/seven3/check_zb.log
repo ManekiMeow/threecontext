@@ -1,0 +1,11 @@
+checked (W, X, z) triples: 1592
+max |O s_X - s_W|, |O^* s_W - s_X| = 1.7e-15;  max |V^*V - (I - s s^T + 4Y)| = 4.3e-15
+max |O[N_W(z), N_X(z)]| = 4.1e-15  (triangle-freeness)
+max |ZB slack - |(Vy)_{W-P}|^2| = 6.9e-15;  min ZB slack = 0.1006 (>= 0)
+tightest (slack, 4c(P)c(Q), c(Q), 4y*Yy, realization):
+   (np.float64(0.1006), np.float64(0.2496), np.float64(0.2696), np.float64(-0.3802), 'blow certified 11_11_16 on ctx')
+   (np.float64(0.1006), np.float64(0.2496), np.float64(0.2696), np.float64(-0.3802), 'blow certified 11_11_16 on ctx')
+   (np.float64(0.1006), np.float64(0.2496), np.float64(0.2696), np.float64(-0.3802), 'blow certified 11_11_16 on ctx')
+   (np.float64(0.1006), np.float64(0.2496), np.float64(0.2696), np.float64(-0.3802), 'certified (11,11,16)')
+   (np.float64(0.1009), np.float64(0.2493), np.float64(0.2697), np.float64(-0.3802), 'blow certified 11_11_16 on ctx')
+   (np.float64(0.1009), np.float64(0.2493), np.float64(0.2697), np.float64(-0.3802), 'blow certified 11_11_16 on ctx')

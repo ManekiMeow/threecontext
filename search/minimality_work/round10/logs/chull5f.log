@@ -1,0 +1,7 @@
+graphs 3446 classes 2041 variables 66151 eq 12633 pos 64620 blocks 8708 statistics 42 independent 35 dropped ["('edge',)", "('n', 1)", "('n', 2)", "('s', 0, 1)", "('s', 1, 1)", "('t', 3, 3)", "('t', 3, 4)"] 67s
+round 0 graphs 3446 shift 6.385e-07 AlmostSolved res 1e-09 2e-07 it 81 4247s weights [(0.772, 96), (0.055, 99), (0.063, 98), (0.09, 104)] edges 97.13 bound 1.4085e-05 pool max 1.4085e-05
+   inequality x1e6: {'(n, 3)': -2.22, '(n, 4)': -5.45, '(s, 0, 0)': 1.08, '(s, 0, 2)': -2.76, '(s, 1, 2)': -0.56, '(s, 1, 3)': -0.44, '(s, 2, 2)': 0.54, '(s, 2, 3)': 2.22, '(s, 3, 3)': 5.07, '(t, 2, 3)': 0.91, '(t, 2, 4)': 1.64, '(t, 2, 5)': 6.28, '(t, 2, 6)': 12.83, '(t, 3, 5)': 2.59, '(t, 4, 4)': -1.08} <= 14.08
+   search steps 25462528 allowed 9790143 best 0.000153170611 b | best above bound 139.086e-6, margin 3.192e-6, above 60000, degree vectors 500, added 500
+round 1 graphs 2000 shift 6.346e-07 AlmostSolved res 7e-10 1e-07 it 80 4659s weights [(0.773, 96), (0.063, 98), (0.054, 99), (0.091, 104)] edges 97.13 bound 1.4017e-05 pool max 1.4017e-05
+   inequality x1e6: {'(n, 3)': -2.22, '(n, 4)': -5.46, '(s, 0, 0)': 1.07, '(s, 0, 2)': -2.76, '(s, 1, 2)': -0.56, '(s, 1, 3)': -0.45, '(s, 2, 2)': 0.54, '(s, 2, 3)': 2.22, '(s, 3, 3)': 5.05, '(t, 2, 3)': 0.9, '(t, 2, 4)': 1.63, '(t, 2, 5)': 6.26, '(t, 2, 6)': 12.79, '(t, 3, 5)': 2.58, '(t, 4, 4)': -1.07} <= 14.02
+   search steps 32610720 allowed 12662160 best 6.26934065e-05  | best above bound 54.046e-6, margin 3.173e-6, above 60000, degree vectors 500, added 500

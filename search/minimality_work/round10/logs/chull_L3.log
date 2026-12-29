@@ -1,0 +1,4 @@
+graphs 2756 allowed and distinct 444 classes kept 509 setup 11s
+variables 27983 eq 5176 pos 30402 blocks 6566 categories 16 15s
+level 3 statistics 188 round 0 graphs 444 shift 3.112e-06 AlmostSolved res 3e-08 1e-06 it 54 361s weights [(0.035, 10, 100), (0.137, 10, 96), (0.295, 6, 98), (0.414, 8, 95), (0.062, 8, 95)] edges 96.4 irregular 14.3 (1,1) 71.7 bound z0 5.084e-02 max on pool 5.084e-02
+   search best 1.026e-01 against pool 5.084e-02, added 12

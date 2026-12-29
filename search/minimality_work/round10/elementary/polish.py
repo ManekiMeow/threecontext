@@ -1,0 +1,15 @@
+"""Bound the leftover of the multipliers by linear programming over the rows, the diagonals and the intervals of ub.py; adds the multipliers found.
+usage: polish.py MODEL IN.npz OUT.npz THREADS KEEP.txt     IN: ye,yp,yb (original rows)"""
+from red import *; from zeros import allowed,clip,vanish; from ub import interval
+if __name__=='__main__':
+    t=time.time(); name,inp,out,thr,keep=sys.argv[1:6]; m=load(name); K={int(x) for x in open(keep).read().split()}; zero,_=vanish(m,K); lo,hi=interval(m,zero); alive=~zero; okE,okP,okB=allowed(m); assert np.isfinite(lo).all() and np.isfinite(hi).all(); print('alive',int(alive.sum()),'%.0fs'%(time.time()-t),flush=True)
+    d=np.load(inp); yb,low=clip(m,d['yb']); yp=np.maximum(0,d['yp']); assert not d['ye'][~okE].any() and not yp[~okP].any() and not yb[~okB].any(); r=leftover(m,d['ye'],yp,yb); r[zero]=0; c=abs(r[0]); ye=d['ye']/c; yp=yp/c; yb=yb/c; r=r/c
+    price=lambda r:np.maximum(r[1:]*lo[1:],r[1:]*hi[1:]).sum(); print('constant %.4f price %.4f'%(r[0],price(r)),'lowest eigenvalue %.1e'%low,flush=True)
+    mx=lambda X:np.maximum(1,abs(X).max(axis=1).toarray().ravel()); V=np.flatnonzero(alive); sub=lambda X:X[:,V].tocsr(); E,P,B=sub(m.E),sub(m.P),sub(m.B); [X.eliminate_zeros() for X in (E,P,B)]; dg=np.flatnonzero(m.diag&okB); D=B[dg].tocsr(); nz=np.flatnonzero(np.diff(D.indptr)>0); D=D[nz]; g=dg[nz]
+    from generate_projections import select_equations
+    ke=np.flatnonzero(okE&(np.diff(E.indptr)>0)); s=select_equations([dict(zip(E.indices[a:b].tolist(),E.data[a:b].tolist())) for a,b in zip(E.indptr[ke],E.indptr[ke+1])]); ke=ke[np.array(sorted(s))]; ip=np.flatnonzero(okP&(np.diff(P.indptr)>0)); se,sp,sd=mx(E)[ke],mx(P)[ip],mx(D); n=len(V); assert V[0]==0
+    h=np.maximum(hi[V],1e-6); w=h; W=sparse.diags(w)   # scaled variables x = w y
+    mats=[sparse.csr_matrix(([1.],([0],[0])),shape=(1,n)),sparse.diags(1/se)@E[ke]@W,-sparse.diags(1/sp)@P[ip]@W,-sparse.diags(1/sd)@D@W,sparse.identity(n,format='csr')[1:],-sparse.identity(n,format='csr')[1:]]
+    A=sparse.vstack(mats).tocsc(); b=np.concatenate([[1.],np.zeros(len(ke)+len(ip)+len(g)),(hi[V]/w)[1:],(-lo[V]/w)[1:]]); q=-(r[V]*w); q[0]=0; st=clarabel.DefaultSettings(); st.verbose=False; st.max_threads=int(thr); st.direct_solve_method='faer'; st.max_iter=200; st.tol_gap_abs=1e-6; st.tol_gap_rel=1e-6; st.tol_feas=1e-8; st.time_limit=3000.
+    print('LP',A.shape,A.nnz,'%.0fs'%(time.time()-t),flush=True); a=clarabel.DefaultSolver(sparse.csc_matrix((n,n)),q,A,b,[clarabel.ZeroConeT(1+len(ke)),clarabel.NonnegativeConeT(len(b)-1-len(ke))],st).solve(); z=np.array(a.z); print(a.status,'max leftover %.6f'%(-a.obj_val),a.iterations,'%.0fs'%(time.time()-t),flush=True)
+    o=1; ze=z[o:o+len(ke)]; o+=len(ke); zp=np.maximum(0,z[o:o+len(ip)]); o+=len(ip); zd=np.maximum(0,z[o:o+len(g)]); ye[ke]-=ze/se; yp[ip]+=zp/sp; yb[g]+=zd/sd; r=leftover(m,ye,yp,yb); r[zero]=0; print('new constant %.6f price %.6f sum %.6f'%(r[0],price(r),r[0]+price(r)),'%.0fs'%(time.time()-t)); np.savez(out,ye=ye,yp=yp,yb=yb,act=d['act'])

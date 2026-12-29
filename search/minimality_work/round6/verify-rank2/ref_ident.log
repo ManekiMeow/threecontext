@@ -1,0 +1,5 @@
+(A) realizations: errors {'half_planes': '3.4e-15', 'edge': '3.4e-15', 'row': '2.8e-15', 'col': '1.6e-15', 'Dedge': '6.8e-16', 'dualV': '0.0e+00', 'LPdef': '2.9e-15'} 
+    RK2-HALF: min(mult - dim K) = 0 over all contexts; 42 contexts with K != 0, dims [0, 8] 
+    DUAL: 112 ordered pairs, 78 with D-edges; min(tr|Y| - bound) = 5.33e-15; tightest [(np.float64(0.0), 12, 9), (np.float64(0.0), 12, 9), (np.float64(0.0), 12, 9)]
+(B) 45 synthetic complex models (n_t = 7, 6, 5): errors {'triple': '7.8e-15', 'YB+YC': '6.9e-16', 'PU YB PU': '1.9e-16', 'kapC': '3.3e-16', '16/3': '1.8e-16', '4|kap|^2': '2.2e-16', 'R reduces': '4.7e-16', 'L in R': '6.0e-16', 'Gram': '3.1e-16', 'trT': '3.9e-15', 'G': '1.9e-16', 'no T3 (min norm)': '0.0e+00', 'JY': '2.3e-16', 'JZ': '4.0e-16', 'colreal': '1.1e-15', 'frame': '5.8e-16', 'Gram ev': '5.6e-16', 'rB<=2': '0.0e+00', 'rC<=x-8': '0.0e+00', 'tr|Y| = tail number': '4.0e-15'}
+    eig(T+T*) in [-0.2418, -0.0082]; min multiplicity of 1/2 in (B',C') = 7; min sigma_BC - (3/4) sum |Pi_A phat_u|^2 = 0.0163

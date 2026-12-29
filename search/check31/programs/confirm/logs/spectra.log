@@ -1,0 +1,4 @@
+4Q (claim <= 88) largest found 88.0000003 from 309 converged starts; u [ 3. -0. -0. -0.] v [ 1.  1. -0. -0.] e 0.0
+tr F P(S) (claim <= 164) largest found 164.000072 from 103 converged starts; u [3. 0. 0. 0.] v [1.0001 0.9999 0.     0.    ] e -0.0
+tr F R(S) (claim <= 148) largest found 148.0000592 from 136 converged starts; u [3. 0. 0. 0.] v [1.0001 0.9999 0.     0.    ] e -0.0
+top value s1 (claim < 1.1) largest found 1.0980762 from 361 converged starts; u [1.    0.366 0.366 0.366] v [1.0981 0.     0.     0.    ] e -0.0

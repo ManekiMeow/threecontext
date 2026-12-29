@@ -1,0 +1,7 @@
+k=3 t=0.25: best min(theta_AC, theta_BC) = 0.7500  (theta_AB, theta_AC, theta_BC, residual) = (0.2500, 0.7500, 0.7500, 9.1e-10)
+k=2 t=0.10: best min(theta_AC, theta_BC) = -1.0000  (theta_AB, theta_AC, theta_BC, residual) = (0.2500, 0.7500, 0.7500, 9.1e-10)
+
+real	0m43.443s
+user	0m43.256s
+sys	0m0.100s
+# referee note: the k=2 t=0.10 line above found no run under the 1e-8 feasibility cut (value -1); the tuple printed is stale from the k=3 run. See ref_mt2.log (warm starts, 1e-6 cut): 0.6161.

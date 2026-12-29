@@ -1,0 +1,4 @@
+sign types {'mm': 931, 'pp': 1057, 'rr': 1603, 'rm': 85, 'rp': 119, 'pr': 123, 'mr': 81, 'mp': 1}
+boxes containing an exact tail, target = true value - 1e-7: certified 0, not certified 12000, dropped as infeasible 0 (certified and dropped must be 0)
+tiny boxes (width 1e-5), target = pointwise dual value + 2e-3; (optimal multiplier, 1 = certified / 0 = not / 2 = dropped): {('mu* < 100', '1'): 994, ('mu* >= 100 (box error mu*|dLam| > 2e-3)', '0'): 6}
+not certified with mu* < 100: 0 []

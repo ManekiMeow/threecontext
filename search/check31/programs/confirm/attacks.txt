@@ -1,0 +1,30 @@
+Numerical attacks of the sixth reader: log file | command. The second number is the time budget in seconds, so a new run can differ slightly.
+Data made by the first group is stored here (lib_1.json, lib_2.json, big_1.json, case.json); running it again overwrites these files.
+
+- | python3 makelib.py 1 85
+- | python3 makelib.py 2 85
+- | python3 bigreal.py 1 80
+- | python3 exactcase.py 1000000
+
+an48.log | python3 anneal2.py 11 64 3 5 45 50
+an48b.log | python3 anneal2.py 12 50 3 5 48 50
+T1_a.log | python3 annealT1.py 1 88 3 5
+T1_b.log | python3 annealT1.py 7 82 2 7
+forb_a.log | python3 forb.py 1 88
+forb_b.log | python3 forb.py 5 50 rect
+fw_a.log | python3 fw.py 1 85
+fw_b.log | python3 fwlib.py 82 1
+s1_a.log | python3 s1att.py 1 88
+s1_b.log | python3 s1aug.py 5 64
+full_a.log | python3 fullatt.py 1 85 T
+full_s.log | python3 fullatt.py 2 85 S 0,10,22
+mark_a.log | python3 marked.py 1 88 "x in C, degrees (3,5);x in C, degrees (4,5)"
+mark_b.log | python3 marked.py 2 88 "x in C, degrees (3,3);x in C, degrees (3,4);x in C, degrees (5,5);inclusion 3 in 4, |B|=10;exchange of one, lists of 3, |B|=10"
+caps_a.log | python3 stage2.py caps 80 3
+caps_b.log | python3 capslib.py 82 1
+r35_a.log | python3 rect35.py 1 82 3
+r35_c.log | python3 rect35.py 8 82 3
+r45_a.log | python3 rect35.py 21 82 4
+any.log | python3 anysize.py
+c5_1.log | python3 c5att.py 1 78
+c5_2.log | python3 c5att.py 2 78

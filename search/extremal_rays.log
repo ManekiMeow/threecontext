@@ -1,0 +1,141 @@
+# python3 search/extremal_rays.py 0 0 3 30 7      (calibration: the H33 shape)
+sector dimensions (0, 0, 3): contexts (9, 12, 12), 33 events, d = 20
+  start 0: f = 1.1e-22, orth 6e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 3e-22   <== realization
+  start 1: f = 4.0e-23, orth 3e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 7e-23   <== realization
+  start 2: f = 1.3e-22, orth 6e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 2e-22   <== realization
+  start 3: f = 2.9e-23, orth 3e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 1e-23   <== realization
+  start 4: f = 6.7e-23, orth 2e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 1e-22   <== realization
+  start 5: f = 7.5e-02, orth 8e-05, edges 332, triangles 980, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 6: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 7: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 8: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 9: f = 3.5e-23, orth 3e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 8e-23   <== realization
+  start 10: f = 8.7e-23, orth 5e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 1e-22   <== realization
+  start 11: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 12: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 13: f = 9.7e-23, orth 4e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 2e-22   <== realization
+  start 14: f = 1.9e-23, orth 2e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 3e-23   <== realization
+  start 15: f = 7.1e-02, orth 8e-05, edges 323, triangles 1089, c in [0.0000, 0.1111], distinct rays 31, max overlap on an edge 1e+00
+  start 16: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 17: f = 4.1e-23, orth 2e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 4e-23   <== realization
+  start 18: f = 1.1e-22, orth 5e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 2e-22   <== realization
+  start 19: f = 4.6e-02, orth 8e-05, edges 350, triangles 1177, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 20: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 21: f = 9.3e-23, orth 2e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 2e-22   <== realization
+  start 22: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 23: f = 3.8e-23, orth 4e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 6e-23   <== realization
+  start 24: f = 3.2e-23, orth 4e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 6e-23   <== realization
+  start 25: f = 2.0e-23, orth 3e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 3e-23   <== realization
+  start 26: f = 8.0e-23, orth 3e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 2e-22   <== realization
+  start 27: f = 3.4e-23, orth 2e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 6e-23   <== realization
+  start 28: f = 4.6e-02, orth 8e-05, edges 351, triangles 1188, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 29: f = 3.3e-23, orth 3e-14, edges 96, triangles 0, c in [0.0833, 0.1111], distinct rays 21, max overlap on an edge 5e-23   <== realization
+sector dimensions (0, 0, 3): 18 realizations with all probabilities positive in 30 starts
+
+# python3 search/extremal_rays.py 0 1 3 30 7      (shape of the first blow-up; stopped after 7 starts)
+sector dimensions (0, 1, 3): contexts (10, 12, 13), 35 events, d = 21
+  start 0: f = 5.9e-02, orth 7e-04, edges 406, triangles 1560, c in [0.0011, 0.1110], distinct rays 35, max overlap on an edge 8e-01
+  start 1: f = 3.7e-13, orth 9e-10, edges 121, triangles 18, c in [0.0000, 0.1111], distinct rays 23, max overlap on an edge 9e-01
+  start 2: f = 7.7e-14, orth 2e-09, edges 118, triangles 13, c in [0.0000, 0.1111], distinct rays 23, max overlap on an edge 5e-01
+  start 3: f = 4.9e-14, orth 9e-11, edges 115, triangles 0, c in [0.0000, 0.1111], distinct rays 23, max overlap on an edge 7e-01
+  start 4: f = 6.2e-23, orth 3e-14, edges 103, triangles 0, c in [0.0000, 0.1111], distinct rays 22, max overlap on an edge 4e-02
+  start 5: f = 4.2e-15, orth 1e-11, edges 121, triangles 0, c in [0.0000, 0.1111], distinct rays 23, max overlap on an edge 1e+00
+  start 6: f = 1.3e-02, orth 2e-03, edges 406, triangles 1560, c in [0.0002, 0.1111], distinct rays 35, max overlap on an edge 1e+00
+
+# python3 search/extremal_rays.py 1 1 1 200 11      (the open case; stopped after 25 minutes)
+sector dimensions (1, 1, 1): contexts (11, 11, 11), 33 events, d = 20
+  start 0: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0448, 0.1101], distinct rays 33, max overlap on an edge 1e+00
+  start 1: f = 6.6e-02, orth 8e-04, edges 356, triangles 1255, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 2: f = 6.9e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 3: f = 6.6e-02, orth 8e-04, edges 343, triangles 1210, c in [0.0000, 0.1110], distinct rays 32, max overlap on an edge 1e+00
+  start 4: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 5: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 6: f = 6.8e-02, orth 8e-04, edges 342, triangles 1199, c in [0.0000, 0.1111], distinct rays 32, max overlap on an edge 1e+00
+  start 7: f = 8.0e-02, orth 9e-04, edges 362, triangles 1320, c in [0.0000, 0.1094], distinct rays 33, max overlap on an edge 9e-01
+  start 8: f = 5.0e-02, orth 6e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 9: f = 7.2e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 10: f = 5.0e-02, orth 6e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 11: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 12: f = 6.6e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1109], distinct rays 33, max overlap on an edge 1e+00
+  start 13: f = 6.5e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 14: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 15: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 16: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 17: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 18: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 19: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 20: f = 6.3e-02, orth 8e-04, edges 362, triangles 1320, c in [0.0209, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 21: f = 6.4e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 22: f = 5.0e-02, orth 6e-04, edges 359, triangles 1288, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 23: f = 6.4e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0025, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 24: f = 6.4e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 25: f = 7.5e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0010, 0.1109], distinct rays 33, max overlap on an edge 9e-01
+  start 26: f = 6.4e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 27: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 28: f = 7.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 29: f = 6.5e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1097], distinct rays 33, max overlap on an edge 1e+00
+  start 30: f = 6.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0250, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+
+# python3 search/extremal_rays.py 1 1 1 200 12      (the open case; stopped after 25 minutes)
+sector dimensions (1, 1, 1): contexts (11, 11, 11), 33 events, d = 20
+  start 0: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 1: f = 6.6e-02, orth 7e-04, edges 362, triangles 1320, c in [0.0159, 0.1109], distinct rays 33, max overlap on an edge 1e+00
+  start 2: f = 6.5e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0000, 0.1100], distinct rays 33, max overlap on an edge 1e+00
+  start 3: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0427, 0.1103], distinct rays 33, max overlap on an edge 1e+00
+  start 4: f = 7.0e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 5: f = 6.2e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0259, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 6: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 7: f = 6.4e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 8: f = 7.0e-02, orth 8e-04, edges 362, triangles 1320, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 9: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 10: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 11: f = 6.4e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0075, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 12: f = 5.0e-02, orth 6e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 13: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 14: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 15: f = 7.1e-02, orth 1e-03, edges 363, triangles 1331, c in [0.0026, 0.1109], distinct rays 33, max overlap on an edge 1e+00
+  start 16: f = 6.6e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 17: f = 6.4e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0173, 0.1109], distinct rays 33, max overlap on an edge 1e+00
+  start 18: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0418, 0.1109], distinct rays 33, max overlap on an edge 1e+00
+  start 19: f = 8.8e-02, orth 1e-03, edges 363, triangles 1331, c in [0.0000, 0.1111], distinct rays 33, max overlap on an edge 1e+00
+  start 20: f = 5.0e-02, orth 6e-04, edges 361, triangles 1309, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 21: f = 6.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0250, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 22: f = 6.2e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0259, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 23: f = 6.3e-02, orth 8e-04, edges 362, triangles 1320, c in [0.0209, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 24: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 25: f = 6.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0250, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 26: f = 6.5e-02, orth 7e-04, edges 362, triangles 1320, c in [0.0000, 0.1099], distinct rays 33, max overlap on an edge 1e+00
+  start 27: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+
+# python3 search/extremal_rays.py 1 1 1 200 13      (the open case; stopped after 25 minutes)
+sector dimensions (1, 1, 1): contexts (11, 11, 11), 33 events, d = 20
+  start 0: f = 6.3e-02, orth 8e-04, edges 362, triangles 1320, c in [0.0209, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 1: f = 7.1e-02, orth 8e-04, edges 331, triangles 1105, c in [0.0000, 0.1111], distinct rays 31, max overlap on an edge 1e+00
+  start 2: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 3: f = 6.6e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 4: f = 6.6e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0303, 0.1109], distinct rays 33, max overlap on an edge 1e+00
+  start 5: f = 8.5e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1107], distinct rays 33, max overlap on an edge 9e-01
+  start 6: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 7: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 8: f = 6.8e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 9: f = 7.0e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 10: f = 5.0e-02, orth 6e-04, edges 360, triangles 1298, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 11: f = 7.6e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1107], distinct rays 33, max overlap on an edge 9e-01
+  start 12: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 13: f = 6.5e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1096], distinct rays 33, max overlap on an edge 1e+00
+  start 14: f = 5.0e-02, orth 6e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 15: f = 6.9e-02, orth 9e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 16: f = 5.0e-02, orth 6e-04, edges 363, triangles 1331, c in [0.0000, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 17: f = 6.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0250, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 18: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 19: f = 5.9e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0449, 0.1098], distinct rays 33, max overlap on an edge 1e+00
+  start 20: f = 6.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0250, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 21: f = 7.4e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0000, 0.1108], distinct rays 33, max overlap on an edge 9e-01
+  start 22: f = 6.1e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0250, 0.1110], distinct rays 33, max overlap on an edge 1e+00
+  start 23: f = 5.9e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0350, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 24: f = 6.6e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0000, 0.1103], distinct rays 33, max overlap on an edge 1e+00
+  start 25: f = 6.3e-02, orth 8e-04, edges 363, triangles 1331, c in [0.0337, 0.1108], distinct rays 33, max overlap on an edge 1e+00
+  start 26: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 27: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 28: f = 6.3e-02, orth 8e-04, edges 361, triangles 1309, c in [0.0141, 0.1107], distinct rays 33, max overlap on an edge 1e+00
+  start 29: f = 6.5e-02, orth 7e-04, edges 363, triangles 1331, c in [0.0000, 0.1100], distinct rays 33, max overlap on an edge 1e+00

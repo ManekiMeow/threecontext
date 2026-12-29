@@ -1,0 +1,64 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+H33 (9,12,12)                                    |X|=9 bad 0 min u-sum - cover 0
+blow-up point-C (10, 12, 13)                     |X|=10 bad 1 min u-sum 1.000 cover 1
+blow-up point-B (10, 13, 12)                     |X|=10 bad 1 min u-sum 1.000 cover 1
+blow-up B-C (9, 13, 13)                          |X|=9 bad 0 min u-sum - cover 0
+certified (10,11,29)                             |X|=10 bad 0 min u-sum - cover 0; |X|=11 bad 0 min u-sum - cover 0
+certified (11,11,16)                             |X|=11 bad 0 min u-sum - cover 0; |X|=11 bad 0 min u-sum - cover 0
+certified (11,11,14)                             |X|=11 bad 0 min u-sum - cover 0; |X|=11 bad 0 min u-sum - cover 0
+double point-C (11,12,14)                        |X|=11 bad 2 min u-sum 1.000 cover 2
+point-C+point-B (11,13,13)                       |X|=11 bad 2 min u-sum 1.000 cover 2
+complex point-C (10,12,13)                       |X|=10 bad 1 min u-sum 1.000 cover 1
+degen split B-line, e in C (9,13,13)             |X|=9 bad 0 min u-sum - cover 0
+degen split point, e in C (10,12,13)             |X|=10 bad 1 min u-sum 1.000 cover 1
+degen split point, e in B (10,13,12)             |X|=10 bad 1 min u-sum 1.000 cover 1
+blow certified 10_11_29 on ctx1-ctx2             |X|=10 bad 0 min u-sum - cover 0
+blow certified 10_11_29 on ctx0-ctx1             |X|=11 bad 1 min u-sum 1.135 cover 1
+blow certified 11_11_16 on ctx1-ctx2             |X|=11 bad 0 min u-sum - cover 0
+blow certified 11_11_16 on ctx0-ctx1             
+point split (10,12,12)                           |X|=10 bad 1 min u-sum 1.000 cover 1
+line split (9,13,12)                             |X|=9 bad 0 min u-sum - cover 0
+double point split (11,12,12)                    |X|=11 bad 2 min u-sum 1.000 cover 2
+point-C + B-line split (10,13,13)                |X|=10 bad 1 min u-sum 1.000 cover 1
+(1) orientations with S_X+S_W=S_Y+S_W=C^d: 68, rank failures 0, zero/edge pattern err 1.3e-15
+(2) certificate identity on 12600 samples: err 2.4e-15, <S,G> > 0 always
+(4) sigma identity err 6.0e-15, min(sigma - 1/4 + trE^2/2) = 4.7116 >= 0
+
+real	0m1.506s
+user	0m1.447s
+sys	0m0.020s
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+nine rigid events, other context 12 events: 1/12 - sum c^2 = 1.80e-16
+nine rigid events, other context 12 events: 1/12 - sum c^2 = 1.67e-16
+nine rigid events, other context 13 events: 1/12 - sum c^2 = 3.20e-03
+nine rigid events, other context 13 events: 1/12 - sum c^2 = 3.20e-03
+nine rigid events, other context 13 events: 1/12 - sum c^2 = 3.20e-03
+nine rigid events, other context 13 events: 1/12 - sum c^2 = 1.67e-16
+nine rigid events, other context 13 events: 1/12 - sum c^2 = 3.47e-03
+nine rigid events, other context 12 events: 1/12 - sum c^2 = 2.91e-16
+(1) 3150 pairs of sets: formula err 5.0e-16, max(||E w||^2 - m(1-m)/4) = 4.4e-16
+(2) 1069 set pairs without ordered path: min slack -0.0000
+(4) dominated ordered pairs 184, with a path 0
+
+real	0m3.583s
+user	0m3.543s
+sys	0m0.020s
+(1) synthetic d = 19 models (no GHZ structure)
+  worst over 12 models x 6 orientations: {'err_def': 3.33e-16, 'sv9': 0.00126, 'sv10': 4.38e-16, 'Zs': 3.75e-16, 'Zts': 3.47e-16, 'minmin': 6.68e-09, 'err_adj': 9.44e-14, 'err_gid': 8.48e-13}
+  (expect err_def, sv10, Zs, Zts, err_adj, err_gid ~ 1e-14; sv9 > 0; minmin > 0)
+(1b) control: d = 20 synthetic (three 10-dim subspaces in C^20): rank Z generically 9 but GLOBAL-ID fails
+   {'err_def': 1.95e-16, 'sv9': 0.0149, 'sv10': 1.63e-16, 'Zs': 1.38e-16, 'Zts': 1.32e-16, 'minmin': 7.79e-07, 'err_adj': 3.08e-15, 'err_gid': 0.125}
+
+real	0m0.252s
+user	0m0.245s
+sys	0m0.008s
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+Z = Y on edges 1.3e-15; Z = -Y_XW Y_WY on non-edges 4.1e-15; Z = 0 on 106 far pairs 5.9e-16
+maximal s for r = 1..9: {1: 9, 2: 5, 3: 3, 4: 2, 5: 2, 6: 1, 7: 1, 8: 1, 9: 1}
+
+real	0m0.147s
+user	0m0.125s
+sys	0m0.016s

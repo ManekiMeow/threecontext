@@ -1,0 +1,25 @@
+ok   -3 graphs with <=3 edges: 9 classes, none a square
+ok   single +5 is a square
+ok   second moment values [Fraction(21, 4), Fraction(67, 12), Fraction(219, 40)]
+ok   nuclear norm, large singular value
+ok   nuclear norm, quadratic bound
+ok   floor 2413/120000 > 1/50
+ok   t > 2 sqrt e0
+ok   |F| bound
+ok   five missed events
+ok   degree >=6
+ok   upper .03
+ok   degree five
+ok   high row K=1 margin 1.58e-04
+ok   high row K=2 margin 1.04e-04
+ok   high row K=4 margin 1.80e-04
+ok   k<=4
+ok   deg 1,2 impossible
+ok   missed events meet
+ok   one of two high rows, margin 3.94e-04
+ok   triples n=5 margin 0.0164
+ok   triples n=5 margin 0.0023
+ok   triples n=4 margin 0.0075
+ok   triples n=3 margin 0.0075
+ok   (4999/5000)^2 < 9997/10000
+all True 24

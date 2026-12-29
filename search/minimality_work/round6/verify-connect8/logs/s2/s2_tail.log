@@ -1,0 +1,20 @@
+exact: rank of Gram(l,y1,y2,z1) at tauY^2=(1-nY-nZ)/(1-nY): 3 (3 = z1 in span(l,Y_R))
+exact: full tail Gram matrix rank: 4 -> dim R = 4, d = 21; characteristic polynomial coefficients [1, -5, 103/12, -23/4, 9/8, 0]
+   eigenvalues (numeric): [0.       0.326477 1.117122 1.5      2.056401]
+   kappa_Y^2 = 1/2  bound_Y = 1/2  equality: True  | kappa_Z^2 = 1/6  bound_Z = 2/3  equality: False
+explicit tail: dim R = 4
+   explicit d=21 model: residuals {'orthonormal bases': '1.3e-15', 'tr(ABC) (triangle-free trace, must be 0)': '4.9e-16', 'rank E on S_A = 1': '0.0e+00', '|El|=1/2': '4.4e-16', 'omega = nu + kappa^2': '2.9e-15', '(T2) operator': '2.2e-16', 'C8-TS operator Pi_X Pi_A Pi_X': '1.1e-16', '(F) |phi|^2-u_x for arbitrary unit g in S_X: 2|<l|Eg>| <= 2|Eg|': '-2.5e-02', 'sum|phi|^2=omega': '2.2e-16'}
+random tails: {20: 60, 21: 60, 22: 60}
+  orthonormal bases                                              max 1.02e-13 (543)
+  tr(ABC) (triangle-free trace, must be 0)                       max 7.22e-16 (181)
+  rank E on S_A = 1                                              max 0.00e+00 (181)
+  |El|=1/2                                                       max 3.11e-15 (181)
+  omega = nu + kappa^2                                           max 1.08e-14 (362)
+  (T2) operator                                                  max 1.55e-15 (362)
+  kappa^2 - bound (<=0)                                          max 1.36e-14 (362)
+  bound - (1-nu) (<=0)                                           max 0.00e+00 (362)
+  C8-TS operator Pi_X Pi_A Pi_X                                  max 3.33e-16 (362)
+  TS entry bound (<=0)                                           max -5.31e-05 (19910)
+  (F) |phi|^2-u_x for arbitrary unit g in S_X: 2|<l|Eg>| <= 2|Eg| max -1.68e-03 (362)
+  sum|phi|^2=omega                                               max 2.22e-15 (362)
+  d=20: |kappa^2-bound|                                          max 1.40e-14 (120)

@@ -1,0 +1,11 @@
+UNC-A: (sqrt(2T)/2 A(T))^2 <= 0.026275161028 < 0.026527777778 = (1-T)/36 : True ; margin in squares 2.526e-04
+UNC-COUNT e >= 1 excluded for U <= 9/200: R_e(U0) >= 0.04543264 > U0 : True (margin 4.326e-04)
+UNC-COUNT e >= 2 excluded for U <= 57/1000: R_e(U0) >= 0.05804380 > U0 : True (margin 1.044e-03)
+UNC-COUNT e >= 3 excluded for U <= 63/1000: R_e(U0) >= 0.06400889 > U0 : True (margin 1.009e-03)
+UNC-COUNT e >= 4 excluded for U <= 67/1000: R_e(U0) >= 0.06740197 > U0 : True (margin 4.020e-04)
+UNC-COUNT e >= 5 excluded for U <= 69/1000: R_e(U0) >= 0.06976739 > U0 : True (margin 7.674e-04)
+UNC-COUNT e >= 6 excluded for U <= 7/100: R_e(U0) >= 0.07153591 > U0 : True (margin 1.536e-03)
+thresholds U*_e: ['0.04537', '0.05787', '0.06384', '0.06733', '0.06963', '0.07126', '0.07247']  limit: 0.08077
+A(0)^2 = 8/9 exactly: True
+UNC-A remark: diagonal threshold u + u' = 0.04842
+UNC-A remark: min over rays of the C-S threshold = 0.04842

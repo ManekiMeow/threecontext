@@ -1,0 +1,19 @@
+2 old: {'qmin': np.float64(0.25071), 'qmax': np.float64(0.98584), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.09632), 'npts': 6113685}
+2 new: {'qmin': np.float64(0.25071), 'qmax': np.float64(0.98344), 'camin': np.float64(0.00307), 'camax': np.float64(0.03915), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.07756), 'npts': 5383537}
+3 old: {'qmin': np.float64(0.06117), 'qmax': np.float64(0.98584), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10786), 'npts': 14582843}
+3 new: {'qmin': np.float64(0.06117), 'qmax': np.float64(0.98162), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10245), 'npts': 14273843}
+4 old: {'qmin': np.float64(0.02797), 'qmax': np.float64(0.98584), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10967), 'npts': 17096700}
+4 new: {'qmin': np.float64(0.02797), 'qmax': np.float64(0.97907), 'camin': np.float64(0.00307), 'camax': np.float64(0.03703), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10967), 'npts': 16543931}
+5 old: {'qmin': np.float64(0.05255), 'qmax': np.float64(0.98584), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10841), 'npts': 14671501}
+5 new: {'qmin': np.float64(0.07175), 'qmax': np.float64(0.97488), 'camin': np.float64(0.00307), 'camax': np.float64(0.03214), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10101), 'npts': 11931415}
+6 old: {'qmin': np.float64(0.15693), 'qmax': np.float64(0.98584), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.10245), 'npts': 6079582}
+6 new: {'qmin': np.float64(0.33637), 'qmax': np.float64(0.96907), 'camin': np.float64(0.00307), 'camax': np.float64(0.02639), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.06746), 'npts': 2633160}
+7 old: {'qmin': np.float64(0.27408), 'qmax': np.float64(0.98584), 'camin': np.float64(0.00307), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.00325), 'cbmax': np.float64(0.09506), 'npts': 1266354}
+7 new: None
+8 old: {'qmin': np.float64(0.40009), 'qmax': np.float64(0.89725), 'camin': np.float64(0.02023), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.02255), 'cbmax': np.float64(0.08568), 'npts': 128516}
+8 new: None
+9 old: {'qmin': np.float64(0.57353), 'qmax': np.float64(0.74855), 'camin': np.float64(0.03578), 'camax': np.float64(0.03983), 'cbmin': np.float64(0.0478), 'cbmax': np.float64(0.06944), 'npts': 844}
+9 new: None
+10 old: None
+10 new: None
+exit 0

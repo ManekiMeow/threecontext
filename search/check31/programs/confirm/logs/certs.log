@@ -1,0 +1,8 @@
+A degree {4} L>=0 True edges True closed independent sets 109 True largest bracket -0.1312 True
+B degree {4} L>=0 True edges True closed independent sets 115 True largest bracket -0.1326 True
+cubic 1 degree {3} L>=0 True edges True closed independent sets 187 True largest bracket -0.0888 True
+cubic 2 degree {3} L>=0 True edges True closed independent sets 187 True largest bracket -0.0975 True
+quartic 1 degree {4} L>=0 True edges True closed independent sets 106 True largest bracket -0.1622 True
+quartic 2 degree {4} L>=0 True edges True closed independent sets 112 True largest bracket -0.1516 True
+quartic 3 degree {4} L>=0 True edges True closed independent sets 106 True largest bracket -0.152 True
+quartic 4 degree {4} L>=0 True edges True closed independent sets 108 True largest bracket -0.1673 True

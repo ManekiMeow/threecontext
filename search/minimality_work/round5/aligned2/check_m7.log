@@ -1,0 +1,3 @@
+k=0: rank P1 = 7, off-diagonal values of P1: [-1/2, -1/4, 0]; pairs with (P1)_ab = -1/2: [(8, 9)]
+k=1: rank P1 = 7, off-diagonal values of P1: [-5/18, -1/6, -1/18, 1/18, 1/6]; pairs with (P1)_ab = -1/2: []
+k=2: rank P1 = 7, off-diagonal values of P1: [-5/14, -3/14, -1/7, -1/14, 1/14, 1/7]; pairs with (P1)_ab = -1/2: []

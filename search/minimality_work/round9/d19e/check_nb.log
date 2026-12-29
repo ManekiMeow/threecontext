@@ -1,0 +1,5 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+5566 directed edges, 21 realizations
+(i) identity max err 2.96e-15; (ii) max err 2.08e-16; (iv) max err 1.72e-15
+(iii) min slack -5.382e-16 (cases with slack < 1e-9: 586)

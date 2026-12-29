@@ -1,0 +1,16 @@
+sources 283 without comparison 0
+compared only with value zero: 0
+largest deviations:
+   joint_screen.py:179 apply P 31072 5.6e-09
+   joint_strength.py:29 floors P 7768 1.4e-09
+   joint_five_marks.py:44 _positive G 52760 6.5e-10
+   joint_five_marks.py:45 _positive P 52760 6.5e-10
+   joint_five_marks.py:48 _positive P 52760 6.5e-10
+   joint_five_marks.py:55 _positive P 52760 6.5e-10
+   joint_five_marks.py:58 _positive P 52760 6.5e-10
+   joint_five_marks.py:62 _positive G 52760 6.5e-10
+   joint_five_marks.py:63 _positive P 52760 6.5e-10
+   joint_five_marks.py:72 _positive G 52760 6.5e-10
+   joint_five_marks.py:76 _positive P 52760 6.5e-10
+   joint_residual.py:141 order P 1767 6.4e-10
+groups 74

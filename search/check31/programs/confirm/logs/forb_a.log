@@ -1,0 +1,8 @@
+3x3 block, degrees 3..4 evaluations 106 largest margin (np.float64(-0.003367), [4, 4, 4, 3, 3, 4, 3, 4, 3, 3], [4, 4, 4, 4, 3, 4, 3, 3, 3, 3])
+3x4 block, degrees 3..5 evaluations 149 largest margin (np.float64(-0.003632), [5, 5, 5, 4, 4, 4, 3, 4, 4, 5], [5, 5, 5, 5, 3, 4, 4, 4, 3, 5])
+zero 5x5 rectangle (E1), 3..5 evaluations 118 largest margin (np.float64(-0.00477), [3, 3, 3, 3, 4, 4, 4, 4, 3, 4], [3, 3, 3, 3, 3, 4, 4, 4, 3, 5])
+zero 6x4 rectangle (E1), 3..5 evaluations 111 largest margin (np.float64(-0.004141), [3, 3, 3, 3, 3, 3, 5, 5, 4, 4], [3, 3, 3, 3, 4, 5, 4, 3, 4, 4])
+zero 7x3 rectangle (E1), 3..5 evaluations 120 largest margin (np.float64(-0.006253), [3, 3, 4, 3, 4, 3, 3, 5, 5, 4], [3, 3, 3, 4, 5, 3, 4, 4, 4, 4])
+zero 7x3 rectangle (E1), 2..7 evaluations 161 largest margin (np.float64(-0.003384), [4, 4, 3, 4, 4, 3, 2, 3, 3, 3], [2, 2, 2, 4, 3, 5, 4, 4, 4, 3])
+equal lists of size 3 evaluations 180 largest margin (np.float64(-0.002166), [3, 3, 3, 5, 3, 4, 4, 3, 4, 4], [4, 5, 5, 3, 3, 3, 3, 3, 4, 3])
+equal lists of size 4 evaluations 176 largest margin (np.float64(-0.00291), [4, 4, 5, 4, 4, 3, 4, 4, 3, 4], [4, 5, 5, 4, 4, 3, 3, 4, 3, 4])

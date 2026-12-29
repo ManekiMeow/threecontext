@@ -1,0 +1,37 @@
+edge_commutator.py:build:107               {'in the list': 1, 'met': 23}
+edge_commutator.py:build:120               {'in the list': 2, 'met': 42}
+edge_commutator.py:build:134               {'in the list': 2, 'met': 42}
+edge_commutator.py:build:68                {'only types outside the list': 112, 'met': 492, 'in the list': 32}
+elem.py:build:93                           {'in the list': 2, 'met': 42}
+elem.py:counts:103                         {'in the list': 12, 'met': 156, 'only types outside the list': 8}
+incidence.py:apply:58                      {'in the list': 2, 'met': 42}
+incidence_projection.py:build_degree:102   {'in the list': 1, 'met': 23}
+incidence_projection.py:build_degree:103   {'in the list': 1, 'met': 23}
+incidence_projection.py:build_degree:104   {'in the list': 1, 'met': 23}
+incidence_projection.py:build_degree:124   {'only types outside the list': 1, 'in the list': 1, 'met': 42}
+incidence_projection.py:build_degree:130   {'in the list': 2, 'met': 42}
+incidence_projection.py:build_degree:131   {'in the list': 3, 'met': 41}
+incidence_projection.py:build_degree:145   {'in the list': 2, 'met': 46}
+marginals.py:capacity:82                   {'in the list': 124, 'met': 1900, 'only types outside the list': 56}
+marginals.py:capacity:83                   {'in the list': 31, 'met': 475, 'only types outside the list': 14}
+pathcov.py:apply:28                        {'only types outside the list': 220, 'met': 960, 'in the list': 62}
+pathcov.py:apply:30                        {'only types outside the list': 112, 'met': 492, 'in the list': 32}
+pathcov.py:apply:35                        {'only types outside the list': 1, 'in the list': 17, 'met': 70}
+pathcov.py:apply:63                        {'in the list': 43, 'met': 223, 'only types outside the list': 8}
+rootwords.py:matrix:136                    {'in the list': 6, 'met': 138}
+rootwords.py:pairs:219                     {'in the list': 1, 'met': 23}
+rootwords.py:root:163                      {'in the list': 1, 'met': 39}
+rootwords.py:root:164                      {'only sums over classes': 3, 'met': 45}
+rootwords.py:root:167                      {'in the list': 9, 'met': 39}
+swapped.py:apply:77                        {'met': 724, 'in the list': 8, 'only types outside the list': 128}
+swapped.py:apply:90                        {'met': 43, 'only types outside the list': 1, 'in the list': 9}
+swapped.py:apply:91                        {'met': 43, 'in the list': 10}
+swapped_twice.py:apply:42                  {'in the list': 2, 'met': 42}
+wedges.py:apply:101                        {'in the list': 1, 'met': 23}
+wedges.py:apply:57                         {'only types outside the list': 112, 'met': 492, 'in the list': 32}
+wedges.py:apply:60                         {'only types outside the list': 224, 'met': 984, 'in the list': 64}
+wedges.py:apply:63                         {'only types outside the list': 112, 'met': 492, 'in the list': 32}
+wedges.py:apply:80                         {'only sums over classes': 130, 'met': 892}
+wedges.py:apply:85                         {'only types outside the list': 7, 'met': 181, 'in the list': 6}
+wedges.py:apply:90                         {'only types outside the list': 17, 'in the list': 43, 'met': 134}
+sum {'in the list': 598, 'met': 9624, 'only types outside the list': 1133, 'only sums over classes': 133}

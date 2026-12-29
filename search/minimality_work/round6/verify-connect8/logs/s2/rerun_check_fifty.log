@@ -1,0 +1,12 @@
+== (1) constants
+ n>=4: (9/11)a/(p+a)-3/4-(9sqrt2/4)(1/50-p) > 0 on [0,1/50]: True  min >= 0.00212
+ n=3: m(p)-D(p) R*(p) > 0: True  min >= 0.00271 ; R_i+R_j <= 42.404 F^2
+ d/F >= 1.01010101010101  |chi| at Re v<=0 >= 0.4391 F^2 > 1/4: True  disc half-angle sin <= 0.5976 < 1/sqrt2: True
+== (2) V <= 9 sqrt2 = 12.7279
+ max V found 12.6324 over 120000 configurations; violation: False
+ max of the bound v(mu*) (units of 9): 1.414213 <= sqrt2 = 1.414214
+== (3) n = 3 lemma, random search
+ pairwise obtuse triples: 158169 ; max of sum chi / F^2 among them -0.8398 (must be < 0)
+== (4) C8-UNC, C8-NEG on test cases
+ C8-UNC: max |3 s_a s_x + conj(lam_a) phi_x| = 0.00e+00 over 0 uncovered pairs; C8-NEG: min u_a+u_x over 8 negative edges = 0.8800 (>= 1/2); C8-F excess 0.0e+00
+exit 0 04:34:01

@@ -1,0 +1,36 @@
+coefficients exact: {75: 244, (81, 2): 367, (81, 1): 202, (81, 3): 243, 84: 72, 87: 8625}
+G edge_commutator 107            nonzero (row,class)   19  largest      8.55  relative deviation 6.7e-16
+G edge_commutator 120            nonzero (row,class)   35  largest         3  relative deviation 4.1e-16
+G edge_commutator 134            nonzero (row,class)   35  largest       7.1  relative deviation 4.7e-16
+G incidence 64                   nonzero (row,class)    1  largest      15.6  relative deviation 1.1e-15
+G incidence 72                   nonzero (row,class)    2  largest      17.1  relative deviation 4.5e-15
+G incidence 79                   nonzero (row,class)    1  largest      55.6  relative deviation 5.1e-15
+G incidence_projection 102       nonzero (row,class)   19  largest      1.24  relative deviation 1.7e-16
+G incidence_projection 103       nonzero (row,class)   19  largest      4.31  relative deviation 3.2e-15
+G incidence_projection 104       nonzero (row,class)   19  largest     0.502  relative deviation 3.4e-16
+G incidence_projection 124       nonzero (row,class)   35  largest      12.1  relative deviation 1.8e-14
+G pathcov 30                     nonzero (row,class)  335  largest    0.0267  relative deviation 1.7e-18
+G rootwords 136 (1)              nonzero (row,class)   19  largest      9.29  relative deviation 7.4e-15
+G rootwords 136 (2)              nonzero (row,class)   19  largest      5.28  relative deviation 3.9e-15
+G rootwords 136 (3)              nonzero (row,class)   19  largest      4.04  relative deviation 2.7e-15
+G rootwords 136 (F)              nonzero (row,class)   19  largest       183  relative deviation 2.5e-15
+G rootwords 136 (N)              nonzero (row,class)   19  largest      1.72  relative deviation 3.9e-16
+G rootwords 136 (P)              nonzero (row,class)   19  largest        11  relative deviation 9.8e-16
+G swapped 77                     nonzero (row,class)  575  largest    0.0534  relative deviation 2.0e-17
+G wedges 101                     nonzero (row,class)   19  largest     0.168  relative deviation 7.3e-17
+G wedges 57                      nonzero (row,class)  335  largest    0.0267  relative deviation 1.4e-17
+I elem 102                       nonzero (row,class)   40  largest     0.134  relative deviation 1.1e-16
+I elem 103                       nonzero (row,class)  120  largest       0.1  relative deviation 7.6e-17
+I elem 110                       nonzero (row,class)    1  largest         2  relative deviation 3.0e-16
+I elem 93                        nonzero (row,class)   35  largest     0.211  relative deviation 8.2e-16
+I incidence 58                   nonzero (row,class)   35  largest      46.2  relative deviation 1.3e-14
+I pathcov 28                     nonzero (row,class)  653  largest      0.39  relative deviation 1.6e-16
+I pathcov 35                     nonzero (row,class)   56  largest      56.5  relative deviation 2.4e-14
+I rootwords 163                  nonzero (row,class)   31  largest      1.34  relative deviation 4.5e-16
+I rootwords 164                  nonzero (row,class)   37  largest      1.41  relative deviation 6.0e-16
+I wedges 60                      nonzero (row,class)  670  largest    0.0276  relative deviation 7.8e-17
+I wedges 63                      nonzero (row,class)  335  largest   0.00291  relative deviation 9.8e-19
+I wedges 80                      nonzero (row,class)  684  largest    0.0691  relative deviation 3.9e-17
+I wedges 85                      nonzero (row,class)  150  largest    0.0909  relative deviation 4.7e-17
+I wedges 90                      nonzero (row,class)   87  largest    0.0394  relative deviation 1.5e-17
+configurations 30 last chosen 59 ordered degree classes 35 62s

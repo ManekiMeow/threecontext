@@ -1,0 +1,139 @@
+=== sdp_multi.py
+one bad pair                           optimal  min total u = 0.4011   u's [0.201 0.201]
+two disjoint, same order type          optimal  min total u = 0.8021   u's [0.201 0.201 0.201 0.201]
+two disjoint, opposite type            optimal  min total u = 0.8021   u's [0.201 0.201 0.201 0.201]
+path 0-1-2 : Y,Y chain (0->1,1->2)     optimal  min total u = 0.6165   u's [0.062 0.493 0.062]
+star out: 0->1, 0->2 (Y)               optimal  min total u = 0.6473   u's [0.472 0.088 0.088]
+star in: 1->0, 2->0 (Y)                optimal  min total u = 0.6473   u's [0.472 0.088 0.088]
+star mixed: 0->1 Y, 0->2 Z             optimal  min total u = 0.6165   u's [0.493 0.062 0.062]
+triangle cyc Y                         optimal  min total u = 0.7948   u's [0.265 0.265 0.265]
+triangle trans Y                       optimal  min total u = 0.9698   u's [0.366 0.239 0.366]
+star out 3 leaves                      optimal  min total u = 0.7870   u's [0.682 0.035 0.035 0.035]
+three disjoint                         optimal  min total u = 1.2032   u's [0.201 0.201 0.201 0.201 0.201 0.201]
+=== sdp_two.py
+pair        optimal min total u 0.0560 [0.028 0.028]
+2-star      optimal min total u 0.1103 [0.056 0.027 0.027]
+3-star      optimal min total u 0.1640 [0.084 0.027 0.027 0.027]
+triangle    optimal min total u 0.1955 [0.065 0.065 0.065]
+2 disjoint  optimal min total u 0.1120 [0.028 0.028 0.028 0.028]
+4 disjoint  optimal min total u 0.2240 [0.028 0.028 0.028 0.028 0.028 0.028 0.028 0.028]
+C4          optimal min total u 0.2103 [0.053 0.053 0.053 0.053]
+K4          optimal min total u 0.4444 [0.111 0.111 0.111 0.111]
+K5          optimal min total u 0.8123 [0.162 0.162 0.162 0.162 0.162]
+P4          optimal min total u 0.1639 [0.027 0.055 0.055 0.027]
+C5          optimal min total u 0.2694 [0.054 0.054 0.054 0.054 0.054]
+pair without common neighbour in Y and Z: 0.2000
+=== sdp_cross.py
+non-adjacent missing path xYZy
+  dir  5  c_x 0.11111 c_y 0.00000  sum 0.11111  u_x 0.0000 u_y 1.0000 sum u 1.0000
+  dir 20  c_x 0.09888 c_y 0.10938  sum 0.20826  u_x 0.1100 u_y 0.0156 sum u 0.1256
+  dir 35  c_x 0.09862 c_y 0.10989  sum 0.20851  u_x 0.1124 u_y 0.0110 sum u 0.1234
+  dir 45  c_x 0.09838 c_y 0.11018  sum 0.20856  u_x 0.1146 u_y 0.0084 sum u 0.1230
+  dir 55  c_x 0.09806 c_y 0.11044  sum 0.20851  u_x 0.1174 u_y 0.0060 sum u 0.1235
+  dir 70  c_x 0.09736 c_y 0.11080  sum 0.20816  u_x 0.1238 u_y 0.0028 sum u 0.1266
+  dir 85  c_x 0.09601 c_y 0.11108  sum 0.20709  u_x 0.1359 u_y 0.0003 sum u 0.1362
+non-adjacent missing path xZXy
+  dir  5  c_x 0.11108 c_y 0.09601  sum 0.20709  u_x 0.0003 u_y 0.1359 sum u 0.1362
+  dir 20  c_x 0.11080 c_y 0.09736  sum 0.20816  u_x 0.0028 u_y 0.1238 sum u 0.1266
+  dir 35  c_x 0.11044 c_y 0.09806  sum 0.20851  u_x 0.0060 u_y 0.1174 sum u 0.1235
+  dir 45  c_x 0.11018 c_y 0.09838  sum 0.20856  u_x 0.0084 u_y 0.1146 sum u 0.1230
+  dir 55  c_x 0.10989 c_y 0.09862  sum 0.20851  u_x 0.0110 u_y 0.1124 sum u 0.1234
+  dir 70  c_x 0.10938 c_y 0.09888  sum 0.20826  u_x 0.0156 u_y 0.1100 sum u 0.1256
+  dir 85  c_x 0.00000 c_y 0.11111  sum 0.11111  u_x 1.0000 u_y 0.0000 sum u 1.0000
+non-adjacent missing path xZy
+  dir  5  c_x 0.11111 c_y 0.00000  sum 0.11111  u_x 0.0000 u_y 1.0000 sum u 1.0000
+  dir 20  c_x 0.10000 c_y 0.10000  sum 0.20000  u_x 0.1000 u_y 0.1000 sum u 0.2000
+  dir 35  c_x 0.10000 c_y 0.10000  sum 0.20000  u_x 0.1000 u_y 0.1000 sum u 0.2000
+  dir 45  c_x 0.10000 c_y 0.10000  sum 0.20000  u_x 0.1000 u_y 0.1000 sum u 0.2000
+  dir 55  c_x 0.10000 c_y 0.10000  sum 0.20000  u_x 0.1000 u_y 0.1000 sum u 0.2000
+  dir 70  c_x 0.10000 c_y 0.10000  sum 0.20000  u_x 0.1000 u_y 0.1000 sum u 0.2000
+  dir 85  c_x 0.00000 c_y 0.11111  sum 0.11111  u_x 1.0000 u_y 0.0000 sum u 1.0000
+adjacent missing path xYZy
+  dir  5  c_x 0.11111 c_y 0.00000  sum 0.11111  u_x -0.0000 u_y 1.0000 sum u 1.0000
+  dir 20  c_x 0.09555 c_y 0.08131  sum 0.17686  u_x 0.1400 u_y 0.2683 sum u 0.4083
+  dir 35  c_x 0.08693 c_y 0.09874  sum 0.18568  u_x 0.2176 u_y 0.1113 sum u 0.3289
+  dir 45  c_x 0.08262 c_y 0.10394  sum 0.18656  u_x 0.2564 u_y 0.0646 sum u 0.3210
+  dir 55  c_x 0.07883 c_y 0.10714  sum 0.18597  u_x 0.2906 u_y 0.0357 sum u 0.3263
+  dir 70  c_x 0.07361 c_y 0.10989  sum 0.18350  u_x 0.3375 u_y 0.0110 sum u 0.3485
+  dir 85  c_x 0.06845 c_y 0.11103  sum 0.17949  u_x 0.3839 u_y 0.0007 sum u 0.3846
+adjacent missing path xZXy
+  dir  5  c_x 0.11103 c_y 0.06845  sum 0.17949  u_x 0.0007 u_y 0.3839 sum u 0.3846
+  dir 20  c_x 0.10989 c_y 0.07361  sum 0.18350  u_x 0.0110 u_y 0.3375 sum u 0.3485
+  dir 35  c_x 0.10714 c_y 0.07883  sum 0.18597  u_x 0.0357 u_y 0.2906 sum u 0.3263
+  dir 45  c_x 0.10394 c_y 0.08262  sum 0.18656  u_x 0.0646 u_y 0.2564 sum u 0.3210
+  dir 55  c_x 0.09874 c_y 0.08693  sum 0.18568  u_x 0.1113 u_y 0.2176 sum u 0.3289
+  dir 70  c_x 0.08131 c_y 0.09555  sum 0.17686  u_x 0.2683 u_y 0.1400 sum u 0.4083
+  dir 85  c_x 0.00000 c_y 0.11111  sum 0.11111  u_x 1.0000 u_y -0.0000 sum u 1.0000
+=== sdp_deg1.py
+lam 0.020  max(cx+cx') = 0.113313 (1/9 = 0.111111)  cx 0.0022 cy 0.1101 cx' 0.1111  t 0.0367
+lam 0.060  max(cx+cx') = 0.117594 (1/9 = 0.111111)  cx 0.0065 cy 0.1080 cx' 0.1111  t 0.0360
+lam 0.100  max(cx+cx') = 0.121699 (1/9 = 0.111111)  cx 0.0106 cy 0.1059 cx' 0.1111  t 0.0352
+lam 0.140  max(cx+cx') = 0.125615 (1/9 = 0.111111)  cx 0.0145 cy 0.1036 cx' 0.1111  t 0.0344
+lam 0.180  max(cx+cx') = 0.129330 (1/9 = 0.111111)  cx 0.0182 cy 0.1012 cx' 0.1111  t 0.0335
+lam 0.220  max(cx+cx') = 0.132826 (1/9 = 0.111111)  cx 0.0217 cy 0.0987 cx' 0.1111  t 0.0326
+lam 0.260  max(cx+cx') = 0.136087 (1/9 = 0.111111)  cx 0.0250 cy 0.0961 cx' 0.1111  t 0.0315
+lam 0.300  max(cx+cx') = 0.139095 (1/9 = 0.111111)  cx 0.0280 cy 0.0933 cx' 0.1111  t 0.0305
+lam 0.340  max(cx+cx') = 0.141827 (1/9 = 0.111111)  cx 0.0307 cy 0.0904 cx' 0.1111  t 0.0294
+lam 0.380  max(cx+cx') = 0.144262 (1/9 = 0.111111)  cx 0.0332 cy 0.0873 cx' 0.1111  t 0.0282
+lam 0.420  max(cx+cx') = 0.146373 (1/9 = 0.111111)  cx 0.0353 cy 0.0840 cx' 0.1111  t 0.0269
+lam 0.460  max(cx+cx') = 0.148132 (1/9 = 0.111111)  cx 0.0370 cy 0.0805 cx' 0.1111  t 0.0256
+lam 0.500  max(cx+cx') = 0.149505 (1/9 = 0.111111)  cx 0.0384 cy 0.0768 cx' 0.1111  t 0.0242
+lam 0.540  max(cx+cx') = 0.150415 (1/9 = 0.111111)  cx 0.0394 cy 0.0730 cx' 0.1110  t 0.0218
+lam 0.580  max(cx+cx') = 0.150647 (1/9 = 0.111111)  cx 0.0399 cy 0.0688 cx' 0.1107  t 0.0187
+lam 0.620  max(cx+cx') = 0.150156 (1/9 = 0.111111)  cx 0.0398 cy 0.0642 cx' 0.1103  t 0.0156
+lam 0.660  max(cx+cx') = 0.148924 (1/9 = 0.111111)  cx 0.0391 cy 0.0592 cx' 0.1098  t 0.0127
+lam 0.700  max(cx+cx') = 0.146939 (1/9 = 0.111111)  cx 0.0377 cy 0.0538 cx' 0.1093  t 0.0098
+lam 0.740  max(cx+cx') = 0.144197 (1/9 = 0.111111)  cx 0.0354 cy 0.0479 cx' 0.1088  t 0.0072
+lam 0.780  max(cx+cx') = 0.140708 (1/9 = 0.111111)  cx 0.0324 cy 0.0415 cx' 0.1083  t 0.0048
+lam 0.820  max(cx+cx') = 0.136503 (1/9 = 0.111111)  cx 0.0284 cy 0.0346 cx' 0.1081  t 0.0028
+lam 0.860  max(cx+cx') = 0.131638 (1/9 = 0.111111)  cx 0.0235 cy 0.0273 cx' 0.1081  t 0.0011
+lam 0.900  max(cx+cx') = 0.126207 (1/9 = 0.111111)  cx 0.0177 cy 0.0197 cx' 0.1085  t 0.0000
+lam 0.940  max(cx+cx') = 0.120343 (1/9 = 0.111111)  cx 0.0111 cy 0.0118 cx' 0.1093  t -0.0005
+lam 0.980  max(cx+cx') = 0.114215 (1/9 = 0.111111)  cx 0.0038 cy 0.0039 cx' 0.1104  t -0.0003
+=== star.py
+star out, 1 leaves: optimal min total u = 0.4011  center u 0.201 leaf u 0.2005
+star out, 2 leaves: optimal min total u = 0.6473  center u 0.472 leaf u 0.0875
+star out, 3 leaves: optimal min total u = 0.7870  center u 0.682 leaf u 0.0350
+star out, 4 leaves: optimal min total u = 0.8671  center u 0.810 leaf u 0.0143
+star out, 5 leaves: optimal min total u = 0.9161  center u 0.886 leaf u 0.0061
+star out, 6 leaves: optimal min total u = 0.9484  center u 0.932 leaf u 0.0027
+star out, 7 leaves: optimal min total u = 0.9709  center u 0.963 leaf u 0.0011
+star out, 8 leaves: optimal min total u = 0.9874  center u 0.984 leaf u 0.0004
+star in, 1 leaves: optimal min total u = 0.4011  center u 0.201 leaf u 0.2005
+star in, 2 leaves: optimal min total u = 0.6473  center u 0.472 leaf u 0.0875
+star in, 3 leaves: optimal min total u = 0.7870  center u 0.682 leaf u 0.0350
+star in, 4 leaves: optimal min total u = 0.8671  center u 0.810 leaf u 0.0143
+star in, 5 leaves: optimal min total u = 0.9161  center u 0.886 leaf u 0.0061
+star in, 6 leaves: optimal min total u = 0.9484  center u 0.932 leaf u 0.0027
+star in, 7 leaves: optimal min total u = 0.9709  center u 0.963 leaf u 0.0011
+star in, 8 leaves: optimal min total u = 0.9874  center u 0.984 leaf u 0.0004
+K4 (cyclic triangle -> sink) 1.4777
+K4 (strong) 1.4550
+=== p4.py
+2-stars centre 1 (edges 0-1,1-2) all orientations
+(0, 0) 0.6165 [0.062 0.493 0.062]
+(0, 1) 0.6473 [0.088 0.472 0.088]
+(1, 0) 0.6473 [0.088 0.472 0.088]
+(1, 1) 0.6165 [0.062 0.493 0.062]
+P4 0-1-2-3 all orientations
+(0, 0, 0) 0.9515 [0.109 0.367 0.367 0.109]
+(0, 0, 1) 0.9344 [0.099 0.385 0.313 0.138]
+(0, 1, 0) 0.9669 [0.132 0.351 0.351 0.132]
+(0, 1, 1) 0.9344 [0.138 0.313 0.385 0.099]
+(1, 0, 0) 0.9344 [0.138 0.313 0.385 0.099]
+(1, 0, 1) 0.9669 [0.132 0.351 0.351 0.132]
+(1, 1, 0) 0.9344 [0.099 0.385 0.313 0.138]
+(1, 1, 1) 0.9515 [0.109 0.367 0.367 0.109]
+=== sdp_class.py
+one order missing          dir 45  c 0.08883 c' 0.08883  sum 0.177661  u 0.2005 u' 0.2005  u+u' 0.4011  (optimal)
+one order missing          dir 20  c 0.10819 c' 0.05974  sum 0.167933  u 0.0263 u' 0.4623  u+u' 0.4886  (optimal)
+one order missing          dir 70  c 0.05974 c' 0.10819  sum 0.167933  u 0.4623 u' 0.0263  u+u' 0.4886  (optimal)
+both orders missing        dir 45  c 0.05556 c' 0.05556  sum 0.111111  u 0.5000 u' 0.5000  u+u' 1.0000  (optimal)
+both orders missing        dir 20  c 0.11111 c' 0.00000  sum 0.111111  u -0.0000 u' 1.0000  u+u' 1.0000  (optimal)
+both orders missing        dir 70  c 0.00000 c' 0.11111  sum 0.111111  u 1.0000 u' -0.0000  u+u' 1.0000  (optimal)
+N_Y(x) in N_Y(x')          dir 45  c 0.08882 c' 0.08884  sum 0.177661  u 0.2006 u' 0.2005  u+u' 0.4011  (optimal)
+N_Y(x) in N_Y(x')          dir 20  c 0.10819 c' 0.05974  sum 0.167933  u 0.0263 u' 0.4623  u+u' 0.4886  (optimal)
+N_Y(x) in N_Y(x')          dir 70  c 0.05975 c' 0.10819  sum 0.167936  u 0.4623 u' 0.0263  u+u' 0.4886  (optimal)
+no hypothesis (control)    dir 45  c 0.11111 c' 0.11111  sum 0.222222  u -0.0000 u' -0.0000  u+u' -0.0000  (optimal)
+no hypothesis (control)    dir 20  c 0.11111 c' 0.11111  sum 0.222222  u -0.0000 u' 0.0000  u+u' -0.0000  (optimal)
+no hypothesis (control)    dir 70  c 0.11111 c' 0.11111  sum 0.222222  u 0.0000 u' -0.0000  u+u' -0.0000  (optimal)

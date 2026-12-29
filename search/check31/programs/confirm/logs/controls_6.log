@@ -1,0 +1,10 @@
+instance 23 s, variables 6591 digits of the unit 586
+control_list_frames: PASS 19s low 0.0e+00 | (10, 10, 11) 200 entries 0 PSD checks / (10, 12, 14) 300 entries 3 PSD checks
+control_list_variance: PASS 16s low 0.0e+00 | (10, 10, 11) 72 entries 0 PSD checks / (10, 12, 14) 108 entries 3 PSD checks
+review_joint_wedge_control: PASS 7s low 0.0e+00 | (10, 10, 11) 896 matrix entries 65 scalar tests / (10, 12, 14) 632 matrix entries 46 scalar tests
+control_simplex: PASS 5s low -1.1e-15 | (10, 12, 14) 88 simplex family matrices 7414 entries / (10, 12, 14) variables 7138 eq 4890 pos 7887 PSD 1582
+control_rectangles: PASS 3s low -1.9e-16 | (10, 12, 14) deficit PSDs 30 / (10, 12, 14) both False extra vars 306 eq 489 pos 612 / (10, 12, 14) both True extra vars 993 eq 915 pos 1554
+control_swapped: PASS 2s low -1.1e-15 | (10, 12, 14) new eq 130 pos 457 PSD 251
+control_marked_population: finished 1s low -9.3e-16 | 2556 exact marked population Grams
+control_rectangle_cov: PASS 0s low -1.5e-16 | (10, 12, 14) mass extra vars 0 PSD 15 / (10, 12, 14) overlap extra vars 0 PSD 15 / (10, 12, 14) joint extra vars 22 PSD 15
+control_inventory_cov: finished 0s low -1.5e-15 | 2556 exact population Grams

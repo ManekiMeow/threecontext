@@ -1,0 +1,5 @@
+x in C, degrees (3,3): p_x | claim < 0.110937 | evaluations 73 feasible 0 | largest none feasible, best margin -0.00293
+x in C, degrees (3,4): p_x | claim < 0.110937 | evaluations 68 feasible 0 | largest none feasible, best margin -0.00201
+x in C, degrees (5,5): margin (claim: none) | claim < 0 | evaluations 61 feasible 0 | largest none feasible, best margin -0.00451
+inclusion 3 in 4, |B|=10: p_x+p_y | claim < 0.16 | evaluations 15 feasible 0 | largest none feasible, best margin -0.00345
+exchange of one, lists of 3, |B|=10: p_x+p_y | claim < 0.185 | evaluations 7 feasible 0 | largest none feasible, best margin -0.00294

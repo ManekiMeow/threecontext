@@ -1,0 +1,40 @@
+34     four conditions   611  joint_five.records   611  equal True
+X      four conditions   979  joint_five.records   979  equal True
+Y      four conditions  1073  joint_five.records  1073  equal True
+Z      four conditions  1034  joint_five.records  1034  equal True
+XY     four conditions  1511  joint_five.records  1511  equal True
+XZ     four conditions  1486  joint_five.records  1486  equal True
+YZ     four conditions  1856  joint_five.records  1856  equal True
+XYZ    four conditions  2420  joint_five.records  2420  equal True
+YZ55   four conditions   761  joint_five.records   761  equal True
+XYZ55  four conditions  1171  joint_five.records  1171  equal True
+degrees 3 4 four 611 catalog 611 keep 611 prune 611 direct 611 valid 611 prune 611 | catalog==four True  final==four True
+   catalogue without maximality: 1031
+degrees 3 5 four 2420 catalog 2420 keep 2420 prune 2420 direct 2420 valid 2420 prune 2420 | catalog==four True  final==four True
+   catalogue without maximality: 4507
+   upper ((10, 10, 11), (3, 3)) 71/64 1.109375
+   upper ((10, 10, 11), (3, 4)) 71/64 1.109375
+   upper ((10, 10, 11), (3, 5)) 71/64 1.109375
+   upper ((10, 10, 11), (4, 3)) 71/64 1.109375
+   upper ((10, 10, 11), (4, 4)) 10/9 1.1111111111111112
+   upper ((10, 10, 11), (4, 5)) 10/9 1.1111111111111112
+   upper ((10, 10, 11), (5, 3)) 200/189 1.0582010582010581
+   upper ((10, 10, 11), (5, 4)) 200/189 1.0582010582010581
+   upper ((10, 10, 11), (5, 5)) 40/39 1.0256410256410255
+   upper ((10, 11, 10), (3, 3)) 71/64 1.109375
+   upper ((10, 11, 10), (3, 4)) 71/64 1.109375
+   upper ((10, 11, 10), (3, 5)) 200/189 1.0582010582010581
+   upper ((10, 11, 10), (4, 3)) 71/64 1.109375
+   upper ((10, 11, 10), (4, 4)) 10/9 1.1111111111111112
+   upper ((10, 11, 10), (4, 5)) 200/189 1.0582010582010581
+   upper ((10, 11, 10), (5, 3)) 71/64 1.109375
+   upper ((10, 11, 10), (5, 4)) 10/9 1.1111111111111112
+   upper ((10, 11, 10), (5, 5)) 40/39 1.0256410256410255
+   upper ((11, 10, 10), (3, 3)) 71/64 1.109375
+   upper ((11, 10, 10), (3, 4)) 71/64 1.109375
+   upper ((11, 10, 10), (3, 5)) 132/125 1.056
+   upper ((11, 10, 10), (4, 3)) 71/64 1.109375
+   upper ((11, 10, 10), (4, 4)) 10/9 1.1111111111111112
+   upper ((11, 10, 10), (4, 5)) 1013/1000 1.013
+   upper ((11, 10, 10), (5, 3)) 132/125 1.056
+   upper ((11, 10, 10), (5, 4)) 1013/1000 1.013

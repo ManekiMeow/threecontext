@@ -1,0 +1,10 @@
+== H33 (9,12,12) -> blow-up of ctx1-ctx2 edge: blow(H33 (9,12,12); 11-22) (9, 13, 13) check err 1.9e-15 tri 0, min c 1.354e-02
+   ||Pi_B e - e|| = 1.9e-16, ||Pi_C e - e|| = 3.1e-16, ||Pi_A e|| = 0.0e+00
+   pair (0,1): blocks 8 -> 8 (same kappas: True), cap dim 0 -> 0 (|P_cap e| = 0.000), sectors (0,3) -> (0,4)
+   pair (0,2): blocks 8 -> 8 (same kappas: True), cap dim 0 -> 0 (|P_cap e| = 0.000), sectors (0,3) -> (0,4)
+   pair (1,2): blocks 8 -> 8 (same kappas: True), cap dim 3 -> 4 (|P_cap e| = 1.000), sectors (0,0) -> (0,0)
+== blow-up point-C (10, 12, 13) -> blow-up of ctx1-ctx2 edge: blow(blow-up point-C (10, 12, 13); 11-21) (10, 13, 14) check err 1.8e-15 tri 0, min c 1.354e-02
+   ||Pi_B e - e|| = 1.3e-16, ||Pi_C e - e|| = 2.3e-16, ||Pi_A e|| = 0.0e+00
+   pair (0,1): blocks 8 -> 8 (same kappas: True), cap dim 0 -> 0 (|P_cap e| = 0.000), sectors (1,3) -> (1,4)
+   pair (0,2): blocks 8 -> 8 (same kappas: True), cap dim 1 -> 1 (|P_cap e| = 0.000), sectors (0,3) -> (0,4)
+   pair (1,2): blocks 8 -> 8 (same kappas: True), cap dim 3 -> 4 (|P_cap e| = 1.000), sectors (0,1) -> (0,1)

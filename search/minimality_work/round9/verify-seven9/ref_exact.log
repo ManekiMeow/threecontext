@@ -1,0 +1,24 @@
+n from row identity: (U*u - U - 9*eps + 21*u/4 - 3)/(u - 1)
+gamma(n,u) = -(4*n*u - 4*n - 21*u + 12)/(4*(8*u + 1))  check vs claim: 0
+  n = 5 : gamma = 1 at u = [4/31]  claimed 4/31
+  n = 6 : gamma = 1 at u = [8/35]  claimed 8/35
+  n = 9 : gamma = 1 at u = [20/47]  claimed 20/47
+  n = 10 : gamma = 1 at u = [8/17]  claimed 8/17
+  n = 2 : u >= [4/13]  claimed 4/13
+  n = 1 : u >= [8/17]  claimed 8/17
+gamma(4,u) - g(u) = 0 ; gamma(3,u) = 9*u/(4*(8*u + 1))
+g - (5/32 + 27/(8(4+32u))) = 0
+g'' = 108/(8*u + 1)**3  (positive for u > -1/8) ; g' = -27/(4*(8*u + 1)**2)
+TYPES last: [4*u_y/(4*u_y + 9)]
+DEG3 phi(u) = -(160*u**2 + 115*u - 32)/(16*(5*u + 1))
+  phi(1/5) = 13/160  (claimed 13/160)
+  roots of numerator: [0.214341298030, -0.933091298030]
+  phi' numerator: -5*(160*u**2 + 64*u + 55)  denominator: 16*(5*u + 1)**2
+LIGHT: eta(16/295) = 4/31 ; g(4/31) = 4/7 ; 4/31 > 16/295: True ; 4/13 > 16/295: True
+B4: 16/5 < 53/16: True ; 5 - 27/16 = 53/16
+SCORE(b): 29/2 - 18*(1/4) = 10 ; 10 - 18*3/16 = 53/8
+HUB: kappa(1/64) = 3/32  < 1/10: True
+HUB: (36/11)/64 = 9/176  < 16/295: True ; g(9/176) = 749/992 > 1/64
+HUB: 5 - 9/4 = 11/4 ; 9/(11/4) = 36/11
+HUB: rhs - lhs = -9*dB**2/2 + 12*dB*dC - 2*dB - 9*dC**2/2 - 2*dC   = -(2(dB+dC) - 12 dB dC + 9/2 (dB^2+dC^2))
+       and 12dBdC - 9/2(dB^2+dC^2) <= 3dBdC: 9*(dB - dC)**2/2

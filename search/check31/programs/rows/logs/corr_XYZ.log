@@ -1,0 +1,2 @@
+XYZ degree caps {(10, 10, 11): (5, 5, 5), (10, 11, 10): (5, 5, 5), (11, 10, 10): (5, 5, 5)}
+XYZ graphs 158 left out because of a forbidden block 0 rows compared 2844 largest difference 0 least slack per order {(1, 2): 56, (1, 4): 74, (1, 5): 82, (2, -4): 48, (2, -2): 68, (2, 0): 88} {'tight': 0, 'pairs': 11220, 'marks': 65148, 'triples': 12} 31.2

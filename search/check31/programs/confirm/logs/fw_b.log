@@ -1,0 +1,6 @@
+objectives 160 graphs 32
+d2 claim < -0.013889 largest found, edges (-0.40062, 36)
+cos claim < 0.9998 largest found, edges (0.864248, 35)
+Qup claim <= 0 largest found, edges (-0.011188, 35)
+Qlow claim <= 0 largest found, edges (-0.016827, 35)
+seven claim <= 7 largest found, edges (6.488691, 35)

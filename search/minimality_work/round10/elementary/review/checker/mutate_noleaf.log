@@ -1,0 +1,49 @@
+noleaf unchanged: c -162254655482837965253304441681205136457728 e 124061011079339081178469248639314402308544 ratio -0.2353932113062772 5s
+1   inequality with the largest weight: negative multiplier                        refused        AssertionError
+2   another inequality: multiplier -1                                              refused        AssertionError
+3   multiplier of an inequality as float                                           refused        AssertionError
+4   multiplier of an equation as float                                             refused        AssertionError
+5   multiplier True                                                                refused        AssertionError
+6   multiplier as string                                                           refused        AssertionError
+7   refused inequality coupled.py:D:159, row 135515, multiplier 1 (1 rows)         refused        AssertionError
+8      the same row addressed by a negative index                                  refused        AssertionError
+9   refused inequality coupled.py:apply:158, row 135514, multiplier 1 (1 rows)     refused        AssertionError
+10     the same row addressed by a negative index                                  refused        AssertionError
+11  refused inequality coupled.py:apply:163, row 135517, multiplier 1 (1 rows)     refused        AssertionError
+12     the same row addressed by a negative index                                  refused        AssertionError
+13  refused inequality fastcancel.py:apply:58, row 140303, multiplier 1 (42 rows)  refused        AssertionError
+14     the same row addressed by a negative index                                  refused        AssertionError
+15  refused block pencil.py:pencil:19, number 11758, unit matrix of size 3         refused        AssertionError
+16  refused block pencil.py:pencil:21, number 11759, unit matrix of size 2         refused        AssertionError
+17  row number = number of inequalities                                            refused        IndexError: list index out of range
+18  row number = number of equations                                               refused        IndexError: list index out of range
+19  row number "1.5"                                                               refused        ValueError: invalid literal for int() with base 10: '1.5'
+20  the inequality "some event is a leaf" (row 147774) in the case without leaves  refused        IndexError: list index out of range
+21  factor (size 304) without its last row                                         refused        AssertionError
+22  factor with an additional row                                                  refused        AssertionError
+23  factor as full square matrix                                                   refused        AssertionError
+24  factor with a float entry                                                      refused        AssertionError
+25  factor moved to a block of another size                                        refused        AssertionError
+26  equation 5724 (rank 0 by weight): changed sign                                 no conclusion  (c+e)/|c0| = 6189
+27  equation 15777 (rank 10 by weight): changed sign                               no conclusion  (c+e)/|c0| = 4514
+28  equation 20264 (rank 100 by weight): changed sign                              no conclusion  (c+e)/|c0| = 6713
+29  equation 19523 (rank 1000 by weight): changed sign                             no conclusion  (c+e)/|c0| = 651.5
+30  equation 19803 (rank 4839 by weight): changed sign                             no conclusion  (c+e)/|c0| = 592.5
+31  inequality 140288 (rank 0 by weight): weight doubled                           no conclusion  (c+e)/|c0| = 4163
+32  inequality 134881 (rank 10 by weight): weight doubled                          no conclusion  (c+e)/|c0| = 162.3
+33  inequality 32212 (rank 100 by weight): weight doubled                          no conclusion  (c+e)/|c0| = 330.3
+34  inequality 132643 (rank 1000 by weight): weight doubled                        no conclusion  (c+e)/|c0| = 45.92
+35  heaviest inequality 140288 moved to the row 140371                             no conclusion  (c+e)/|c0| = 1.146e+04
+36  all inequalities removed                                                       no conclusion  (c+e)/|c0| = 8.18e+05
+37  all equations removed                                                          no conclusion  (c+e)/|c0| = 7.396e+06
+38  all factors removed                                                            no conclusion  (c+e)/|c0| = 6.752e+06
+39  empty certificate                                                              no conclusion  (c+e)/|c0| = 0
+40  factors of the blocks 9295 (coupled.py:apply:108) and 11635 (coupled.py:apply:145), both of size 3, exchanged no conclusion  (c+e)/|c0| = 5803
+41  one factor with all signs changed (same matrix L L^T)                          accepted       (c+e)/|c0| = -0.2354
+42  every entry of every factor changed by +-1                                     accepted       (c+e)/|c0| = -0.2354
+43  largest live entry [0][0] of a factor (block 18329) doubled                    no conclusion  (c+e)/|c0| = 9.061e+04
+44  sign of the entry [1][0] of the same factor changed                            no conclusion  (c+e)/|c0| = 2.124e+04
+45  everything multiplied by 3 (rows by 9)                                         accepted       (c+e)/|c0| = -2.119
+46  row number with a leading zero (the same row)                                  accepted       (c+e)/|c0| = -0.2354
+47  unknown additional section                                                     accepted       (c+e)/|c0| = -0.2354
+tests 47 unexpected [] 34s 1259 MB

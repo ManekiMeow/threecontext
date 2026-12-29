@@ -1,0 +1,93 @@
+export const meta = {
+  name: 'h33-minimality-round6',
+  description: 'Round 6: write the verified round-5 results into the repo; attack the seven-plane case, rank two, connectivity for eight planes, and dimension 19; verify each attack',
+  phases: [
+    { title: 'Attack', detail: 'seven2, rank2, connect8, d19 (70 minutes each)' },
+    { title: 'Verify', detail: 'referee each attack' },
+    { title: 'Write', detail: 'proofread section 7; round-5 verified results as 3.84+' },
+  ],
+}
+
+const CLAIMS = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    claims: { type: 'array', items: { type: 'object', properties: {
+      id: { type: 'string' }, statement: { type: 'string' },
+      status: { type: 'string', enum: ['proved', 'computer-assisted', 'numerical', 'conjecture', 'refuted', 'dead-end'] },
+      proof: { type: 'string' }, checks: { type: 'string' }, files: { type: 'array', items: { type: 'string' } } },
+      required: ['id', 'statement', 'status', 'proof'] } },
+    dead_ends: { type: 'array', items: { type: 'string' } },
+    next_ideas: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['summary', 'claims'],
+}
+const VERDICTS = {
+  type: 'object',
+  properties: { verdicts: { type: 'array', items: { type: 'object', properties: {
+    id: { type: 'string' }, verdict: { type: 'string', enum: ['correct', 'fixable-gap', 'wrong', 'unverifiable'] },
+    explanation: { type: 'string' }, corrected_statement: { type: 'string' } },
+    required: ['id', 'verdict', 'explanation'] } } },
+  required: ['verdicts'],
+}
+const WRITER = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    statements: { type: 'array', items: { type: 'object', properties: {
+      number: { type: 'string' }, title: { type: 'string' }, source: { type: 'string' } }, required: ['number', 'title', 'source'] } },
+    files_changed: { type: 'array', items: { type: 'string' } },
+    issues: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['summary', 'statements', 'files_changed'],
+}
+
+const W = '/home/user/threecontext/search/minimality_work'
+const PRE = (key, deadline) => `You are a research mathematician working on the minimality of the H33 three-context GHZ set. Repository: /home/user/threecontext. Read, in this order: ${W}/CONTEXT2.md, ${W}/CONTEXT3.md, ${W}/CONTEXT4.md, ${W}/CONTEXT5.md, ${W}/CONTEXT6.md (setup, notation, verified results, open cases, dead ends, caching and time rules), then /home/user/threecontext/exclusions/13-pair-reduction.md (statements 3.52-3.83; Sections 6 and 7 are the most recent) and the files named below.
+The user asked for clever exclusions: conceptual proofs, or short computer-assisted proofs with exact certificates. Never enumerate graphs, supports or neighbourhood patterns by brute force; numerics only as checks of identities on the test realizations or synthetic subspace models, or as guidance. Status tags: PROVED / COMPUTER-ASSISTED / NUMERICAL / CONJECTURE / REFUTED / DEAD END. Never run git.
+Working folder: ${W}/round6/${key}/ (create it); running log NOTES.md there: append after every significant step, at least every 15-20 minutes of work (a usage limit can stop you without warning). If NOTES.md already exists when you start, read it and continue from it. DEADLINE: ${deadline} minutes of working time after you start (run \`date -u\` at the start, write the start time and the deadline at the top of NOTES.md, and check \`date -u\` now and then; if the session was paused externally, count only working time): at the deadline stop exploring, write the final report into NOTES.md and return it.
+Every proof must be complete and checkable: exact hypotheses, every step. Test every identity numerically (test realizations from ${W}/round3/verify-d20/rlz.py, including split and degenerate ones; synthetic subspace models where no realization exists, e.g. ${W}/round4/rank1/synth7.py, ${W}/round5/seven/synth_bc.py, ${W}/round5/eightplanes/check_tail.py) and say how. Cite statements of exclusions/13 by number and verified round-5 results by their ids (CONTEXT6.md); re-derive anything unverified you build on and include it in your claims with id prefixed R5-.
+Return the CLAIMS structure: summary (what is proved, what is open), claims (id, exact statement, status, full proof, checks, files), dead_ends, next_ideas.
+`
+
+const DIRECTIONS = [
+  { key: 'seven2', text: `DIRECTION seven2: CLOSE RANK ONE IN (10,10,x). Verified: a rank-one 10-event context A of (10,10,x), x in {10,11,12}, has exactly seven common trine planes (Theorem 3.76) with the normal form of Proposition 3.78; the other 10-event context B then has rank two with the same seven planes (3.78(f)). Round 5 (verified; ${W}/round5/seven/NOTES.md, ${W}/round5/verify-seven/VERDICTS.md, round5_results.json "attack:seven"): SEV-BC1 ((B,C) satisfies (T2) of Lemma 3.68 with the line b'), SEV-HALF8, SEV-BC3 (D_C^B disconnected, and D_B^C when |C| = 10; D_C^B inside the union of complete bipartite graphs / cliques conj(r_b) r_b'' = -K), SEV-DEG (some B-C degree is >= 4), SEV-EDGE, SEV-ROW (the (B,C) row term is indefinite), SEV-GD, SEV-R19 (d = 19: real).
+TARGET: exclude the seven-plane case in (10,10,10), (10,10,11), (10,10,12) unconditionally, i.e. remove the degree condition of SEV-DEG, so that no 10-event context of (10,10,x) has rank one; or the sharpest partial result, stating exactly what remains.
+Ideas: (1) a B-event b with |N_C(b)| >= 4 satisfies at once the C-frame relation Lambda_{N_C(b)}(3s_b, y_b, 2lam_b) = (s_b, nu_BC y_b, lam_b/2 - (beta/2 + tau)y_b) (C-frame v_c = (s_c, <b'|g_c>, <l|g_c>) with sum v v^* = [[1,0,0],[0,nu_BC,-tau],[0,-tau,nu_C]], tau = 3alpha^2/(8beta)) and the A-frame relation Lambda_{N_A(b)}(s_b, 2lam_b - gamma y_b) = (3s_b, lam_b): look for a positivity contradiction; (2) the Gram identity <g_b|Pi_C|g_b''> = (3/4)s_b s_b'' + (nu_BC - 1/4)conj(y_b)y_b'' on covered pairs with one common neighbour (a product of two edge formulas, SEV-EDGE) restricts the components of D_C^B; (3) in (10,10,10) use that D_C^B and D_B^C are both disconnected, the SVD form G_BC = s_B s_C^T + kappa y gamma^* + W/2 (W a rank-8 partial isometry) with its zero pattern, and reality in d = 19; (4) the u-identity 1 - 9c_b = |phi_b|^2 + (1 - gamma^2)|<b'|g_b>|^2 for every b in B and the A-side row formulas with kappa_Y = (sqrt3/2) alpha m (Proposition 3.75, 3.78(e)).` },
+  { key: 'rank2', text: `DIRECTION rank2: RANK TWO ON A 10-EVENT CONTEXT. For a 10-event context A let r be the rank of Omega = 4 E Pi_A E (tr Omega = 1; Lemma 3.59, Lemma 3.74). Rank one is analysed in 3.75-3.78. For r = 2, Lemma 3.74 gives 5 <= n_t <= 7, E = 0 on the n_t common trine planes, U = ker E cap A' has dimension 7, and the non-trivial geometry lives in the tail R = (C psi + T_1 + ... + T_{n_t})^perp. In the seven-plane case of (10,10,x) the other 10-event context B has r = 2 and n_t = 7 (Proposition 3.78(f), with E y_N = (sqrt3/2) alpha l and E b' = beta l + (P_{C_1} - 1/2) b'): so excluding r = 2 with n_t = 7 in (10,10,x) also excludes rank one there.
+TARGET: develop the rank-two calculus (the analogue of Proposition 3.75: Pi_A Pi_X Pi_A on S_A with its defect terms, the triple identity tr(P_L Pi_Y Pi_Z) = (1 - r)/8 = -1/8, the edge, row, column, Gram and reality identities) and use it to exclude r = 2 with n_t = 7 in (10,10,x), x in {10,11,12}; then treat n_t in {5, 6}; or give the sharpest partial result, stating exactly what remains.
+Material: ${W}/round4/rank1/NOTES.md (the rank-one calculus and how Lemma 3.74 and the trine criterion were proved), round4/round4_results.json ("attack:rank1"), ${W}/round5/seven/NOTES.md (the pair (B,C) of the seven-plane case is a concrete r = 2, n_t = 7 model: synth_bc.py), Lemma 3.68 and Theorem 3.76 with proofs.
+Ideas: with n_t = 7, U is spanned by the seven trine A-lines and R cap S_A = L = A' minus U is two-dimensional; the 2x2 matrix Omega on L (trace 1, rank 2) and the frame of the L-coordinates of the ten A-events (Parseval with the psi-column) give a two-dimensional analogue of the rank-one identity |lam_a|^2 = 1 - 9c_a; the triple identity makes Pi_Y L and Pi_Z L almost orthogonal; for the partner pair use whether 1/2 is a principal cosine of high multiplicity (SEV-HALF8) and Lemma 3.68's steps (T1)-(T3), column sign and D_X connectivity, keeping the defect terms.` },
+  { key: 'connect8', text: `DIRECTION connect8: EIGHT PLANES IN (10,11,11): CONNECTIVITY. Verified: eight common trine planes are impossible in (10,10,x) (Theorem 3.76(a)); in (10,11,11) (A the 10-event context, Y, Z the 11-event contexts) they force the generic tail, d in {20, 21, 22} (3.76(b)), and Lemma 3.68's argument closes the case as soon as D_Y or D_Z is CONNECTED (GP8, Theorem 3.76(c); D_X is the graph on A joining a, a' with disjoint X-neighbourhoods). Every proper component of D_Y (and of D_Z) must be excluded; isolated vertices are one case only. Round 5 (verified; ${W}/round5/eightplanes/NOTES.md, ${W}/round5/verify-eightplanes/VERDICTS.md, round5_results.json "attack:eightplanes"): EP-TAIL, EP-YGRAM, EP-KER, EP-COLROW (as corrected: B_y Phi_y <= 0 implies n_y <= 3; n_y >= 4 implies kappa B_y Phi_y > 0; sum B_y Phi_y = kappa > 0; whether the column sign f_A(y) <= 1/3 fails for some y is NOT decided), EP-PHASE, EP-DEGPHI, EP-LOC.
+TARGET: prove that D_Y or D_Z is connected (or reach a contradiction otherwise), so that eight common trine planes are excluded in (10,11,11) in d = 20, 21, 22 (this closes the sub-case (i-gen) of Theorem 3.70); or the sharpest partial result.
+Ideas (from round 5's next_ideas): the robust version of the counting in Lemma 3.54 for a rigid a (c(C_aa') = 1/12 - conj(r_a') T_C/3), with EP-YGRAM for Y-pairs inside N_Y(a) and EP-KER for N_Y(a); Y-side GP8 (on components of D^A_Y the Y-tails are real, EP-PHASE(b)); quantitative degree control (a degree-4 Y-event needs kappa |B_y| >= 2(1 - U_y) sqrt(c_y)), and an upper bound on kappa^2 = 4 nu_Z tau_Y^2 from the (Y, Z) pair or the Z-side analogue; the d = 20 basis property (any 20 of the 21 vectors of A u Y form a basis); Y-Z uncovered pairs (EP-PHASE(c)) with Hall bounds; the column-sign route Phi_y D_y >= 0 (not refuted).` },
+  { key: 'd19', text: `DIRECTION d19: DIMENSION 19. A d = 19 realization has contexts (10,10,10) (Theorem 1.6) and may be assumed to have all probabilities positive. For every pair (X, Y): S_X cap S_Y = C psi and S_X + S_Y = C^19, the nine blocks of (X', Y') fill W = psi^perp, there are no sectors or caps, and the third context's Z' is a 9-dimensional subspace complementary to both X' and Y' (W = X' (+) Y' as a direct sum, Z' the graph of an invertible map X' -> Y'); any 19 of the 20 vectors of two contexts form a basis (Section 9, single-event bound); Lemma 3.73(d) holds with equality for every event; Lemma 1.4 has slack exactly 1 (for each pair it is equivalent to sigma_XY >= 0, so it adds nothing by itself); tr E = 0 on W. Tools in the repository: exclusions/03-dimension-19.md (generic projection shape, not all pairs isoclinic), 05, 06, 08, 09 (uniform probabilities, near rigidity, scalar defect, symmetry), Theorem 3.53, Corollary 3.62, 3.73(d), 3.82, 3.83 (at most one cross-degree-one event per context, and its dimension-19 form), GLOBAL-ID (Section 9), SEV-R19; logs ${W}/round2/d19/, ${W}/round3/dim19/, ${W}/round4/dim19/ (NOTES.md; read the dead ends there and in CONTEXT2-6: the trace route, spectral moments, per-event slack identities, the K-form, perturbation in sigma all fail to count).
+TARGET: exclude dimension 19 (so d_min = 20), or prove a strong structural partial result that the earlier rounds did not have (e.g. exclude r >= 2 for some context, or force a symmetry or a degree profile that is then excluded).
+Ideas: (1) everything is determined by the pair (A, B) and the coordinates of the C-events: in d = 19, g_c is fixed by its overlaps x = (<g_a|g_c>, <g_b|g_c>) supported on N(c) = N_A(c) u N_B(c), with the one relation sum_a s_a x_a = sum_b s_b x_b = s_c, and <v|v'> = x^* G^+ x' with G the Gram matrix of A u B; orthonormality of C becomes X_C^* G^+ X_C = I with prescribed column supports, plus the zero conditions G_AB = 0 on N_A(c) x N_B(c); look for an exact obstruction in this finite-dimensional formulation (a rank, positivity or integrality argument, not an enumeration); (2) use the three pairs together: for each pair, Z' is within misfit 4 sigma_XY of the m-space M_XY of (X', Y') (sum_j [lambda_+ pi_j + |lambda_-| (1 - mu_j)] = 4 sigma_XY), and the three m-spaces, the three p-spaces and E are tied together; (3) the frame picture: the ten vectors w_x = g_x - s_x psi of a context form a Parseval frame of the 9-dimensional X' with the single relation sum s_x w_x = 0, and x orthogonal to y iff <w_x|w_y> = -s_x s_y.` },
+]
+
+const attack = (d) => agent(PRE(d.key, '70') + '\n' + d.text, { label: `attack:${d.key}`, phase: 'Attack', schema: CLAIMS })
+
+const verify = (r, d) => agent(`You are an adversarial referee for direction ${d.key} of the H33 minimality attack. Repository /home/user/threecontext. Read ${W}/CONTEXT2.md, ${W}/CONTEXT3.md, ${W}/CONTEXT4.md, ${W}/CONTEXT5.md, ${W}/CONTEXT6.md, exclusions/13-pair-reduction.md, and ${W}/round6/${d.key}/NOTES.md (the attack agent's running log). The attack agent's structured result is below (null if it was cut off: then take the claims marked PROVED or COMPUTER-ASSISTED from NOTES.md, including its final report if present).
+Verify every claim with status proved or computer-assisted, and every claim with id prefixed R5-: re-derive every step independently; check that every cited result exists and says what is used; test identities numerically on the test realizations (including the split and degenerate ones built by ${W}/round3/verify-d20/rlz.py) or on synthetic subspace models, and hunt for counterexamples; for computer-assisted claims rerun the scripts and check that the certificate is exact. Verdicts: correct / fixable-gap (give the fix and the corrected statement) / wrong (counterexample or failing step) / unverifiable.
+Working folder ${W}/round6/verify-${d.key}/ (create it), running file VERDICTS.md: append each verdict as soon as it is reached (a usage limit can stop you without warning); if it already exists when you start, read it and continue. Deadline: 50 minutes of working time after you start (run \`date -u\` at the start and note the deadline in VERDICTS.md): at the deadline write the summary table into VERDICTS.md and return. Never run git. Return the VERDICTS structure.
+ATTACK RESULT (JSON):
+${JSON.stringify(r)}`, { label: `verify:${d.key}`, phase: 'Verify', schema: VERDICTS })
+  .then(v => ({ direction: d.key, attack: r, verdicts: v }))
+
+const writer = () => agent(`You are the writer for the repository's results documents. Repository /home/user/threecontext. Do NOT run git (not even read-only commands): the main session reviews and commits your edits. Read ${W}/CONTEXT2.md to ${W}/CONTEXT6.md, then exclusions/13-pair-reduction.md in full (house style: numbered statements with complete proofs, plain-text mathematics exactly as in that file; Sections 6 and 7 are the most recent examples), exclusions/README.md, and RESULTS.md (summary table rows (2) and (4), section 3.10, Files section).
+TASK 0 (proofreading): Section 7 (statements 3.73-3.83) was written in round 5 from verified sources (${W}/round4/round4_results.json, ${W}/round4/verify-*/VERDICTS.md, ${W}/round4/verify-twoten/claims.json, ${W}/round3/twoten/NOTES.md; the round-5 writer's log is ${W}/round5/write/NOTES.md). Read it against the sources and fix transcription errors only (wrong signs, constants, indices, hypotheses, cross-references); no new mathematics. Record every change in your log.
+TASK 1: write the results verified in round 5 into exclusions/13-pair-reduction.md at the end of Section 7 (before Section 8 "Which pairs extend"), numbered from 3.84 on, in reading order, each with a complete proof:
+ (1) Proposition (seven common trine planes: the pair (B, C)): SEV-BC1 (scope x in {10, 11, 12}, as the referee required), SEV-HALF8 (general lemma), SEV-BC3 with its refinement, SEV-EDGE, SEV-ROW, SEV-R19; followed by a Corollary (SEV-DEG: in the seven-plane case of (10,10,x) some B-C degree is at least 4; so the case is excluded when every B-C degree is at most 3).
+ (2) SEV-GD (the general identity Pi_X(Pi_Z E + E Pi_Z)Pi_X = ...) as a bullet in Section 9 (smaller facts), with the general row identity it gives.
+ (3) Proposition (eight common trine planes in (10,11,11): the tail): EP-TAIL, EP-YGRAM, EP-KER, EP-COLROW as corrected by the referee, EP-PHASE, EP-DEGPHI, EP-LOC; then one sentence: by Theorem 3.76(c) the case is excluded as soon as D_Y or D_Z is connected.
+ (4) The aligned mixed profile: Proposition (AL2-DICH, AL2-ZB, AL2-LOWRANK, AL2-DIMV) and Theorem (mixed profile: AL2-MIX, AL2-MIX-Z10, AL2-MIX-Y, AL2-MIX-F4, AL2-MASS-F4, AL2-1111-CLASS; the computer-assisted exclusions AL2-1111-MIX ((11,11), m = 1, 2, 7, 8) and AL2-1012-MIX ((10,12), m = 7, 8), and the (12,10) exclusion for every m), marked computer-assisted where it is, with the exact certificates' scripts named.
+Sources with full proofs: ${W}/round5/round5_results.json (keys "attack:seven", "attack:eightplanes", "attack:aligned2", and "verify:<key>" with verdicts and fixes), ${W}/round5/<key>/NOTES.md and ${W}/round5/verify-<key>/VERDICTS.md. Apply every fix; every statement must match its verified version; leave out anything with verdict wrong or unverifiable and every conjecture (EP-8 may be mentioned as an open question only). No new mathematics beyond the sources. Name the check scripts in place (search/minimality_work/round5/<key>/...). If you find a real gap, leave the statement out and record it in the issues field and in your log.
+Also update: the introduction list of Section 7 and its closing 'Open questions' paragraph; the header 'Statements' line and the computation-file list of exclusions/13; exclusions/README.md row 13; RESULTS.md (rows (2) and (4) of the summary table: one sentence each at most; section 3.10 bullets for 3.84 onward in the existing style; the 'Open' bullet; Files section).
+Working folder ${W}/round6/write/ (create it), log NOTES.md (append as you go; if it exists when you start, read it and continue). Deadline: 90 minutes of working time after you start (run \`date -u\` at the start and note the deadline in your log). Return the WRITER structure: summary, statements (number, title, source claim), files_changed, issues.`, { label: 'write:r5', phase: 'Write', schema: WRITER })
+
+const [attacks, written] = await parallel([
+  () => pipeline(DIRECTIONS, attack, verify),
+  writer,
+])
+return { attacks, written }

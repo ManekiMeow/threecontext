@@ -1,0 +1,6 @@
+mean N0=0 none {(3, 3): 12, (3, 4): 12, (2, 5): 4, (2, 4): 1, (4, 4): 1} classes 296 vars 22925 eq 3959 pos 25639 blocks 5958 setup 2s
+    mean N0=0 shift 6.586e-09 AlmostSolved res 1e-09 2e-07 it 49 165s
+   mean N0=0: shift 6.586e-09, irregular pairs 8.9, one on each side 88.9
+mean N0=20 none {(3, 3): 12, (3, 4): 12, (2, 5): 4, (2, 4): 1, (4, 4): 1} classes 296 vars 22925 eq 3959 pos 25640 blocks 5958 setup 2s
+    mean N0=20 shift 6.649e-07 AlmostSolved res 8e-10 1e-07 it 57 185s
+   mean N0=20: shift 6.649e-07, irregular pairs 20.0, one on each side 80.1

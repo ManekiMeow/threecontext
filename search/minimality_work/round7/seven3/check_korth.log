@@ -1,0 +1,3 @@
+ordered context pairs: 126
+max |edge formula - <g_a|g_x>| over all edges = 3.9e-15
+max |sum over common neighbours of edge-formula products - <g_a|Pi_X|g_b>| = 6.1e-15

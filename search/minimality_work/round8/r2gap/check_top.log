@@ -1,0 +1,16 @@
+48 synthetic models, eps in [0, 0.25):
+  max |tr(P_L P_B1 P_C1) - tr(N Lam)| = 5.83e-15
+  max |spec N - (1 - spec G)| = 8.88e-16
+  max |neg eig Lam - (kappa^2-kappa)/2| = 2.36e-16
+  max eps - R2G-TOP bound (must be <= 0) = -8.33e-06
+  max R2G-TOP bound - old bound (must be <= 0) = -1.57e-02
+  max |D_BC - sum|kappa^2-1/4|| = 3.33e-16
+  min slack of R2G-TOP = 8.33e-06
+R2G-TOP interval bisection on y in [y0-1e-12, 1/2]: 357 intervals, all with upper bound < 0.1479 (max certified bound [0.1478986954776102769475000772, 0.1478986954776102769475000772])
+  numerical max of the bound on the curve: 0.147821 at y = 0.26299, x = 0.20794
+  R2G-SMALL' m=1 eps=31/10000: (3m/4)eps(1+3eps/4) = 0.0023304056 <= (29/600)^2 = 0.0023361111 : True
+  R2G-SMALL' m=2 eps=31/20000: (3m/4)eps(1+3eps/4) = 0.0023277028 <= (29/600)^2 = 0.0023361111 : True
+
+real	0m6.603s
+user	0m6.427s
+sys	0m0.056s

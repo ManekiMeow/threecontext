@@ -1,0 +1,20 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+blow-up point-C (10, 12, 13)               A=0 Y=1 Z=2 |X-(P-Q)|=1.0e-10 |Q_aa-c_a|=1.0e-10 min Re X_ab=1.20e-17 #zero pairs=1 POS-id err=1.7e-11
+blow-up point-C (10, 12, 13)               A=0 Y=2 Z=1 |X-(P-Q)|=1.1e-15 |Q_aa-c_a|=1.3e-15 min Re X_ab=2.01e-17 #zero pairs=1 POS-id err=1.0e-16
+blow-up point-B (10, 13, 12)               A=0 Y=1 Z=2 |X-(P-Q)|=8.6e-10 |Q_aa-c_a|=8.6e-10 min Re X_ab=-4.10e-17 #zero pairs=1 POS-id err=8.7e-17
+blow-up point-B (10, 13, 12)               A=0 Y=2 Z=1 |X-(P-Q)|=7.5e-10 |Q_aa-c_a|=7.5e-10 min Re X_ab=-3.44e-17 #zero pairs=1 POS-id err=1.3e-10
+certified (10,11,29)                       A=0 Y=1 Z=2 |X-(P-Q)|=1.0e-02 |Q_aa-c_a|=7.8e-03 min Re X_ab=1.01e-01 #zero pairs=0 POS-id err=3.3e-03
+certified (10,11,29)                       A=0 Y=2 Z=1 |X-(P-Q)|=1.3e-02 |Q_aa-c_a|=1.3e-02 min Re X_ab=1.01e-01 #zero pairs=0 POS-id err=4.0e-03
+complex point-C (10,12,13)                 A=0 Y=1 Z=2 |X-(P-Q)|=1.8e-09 |Q_aa-c_a|=1.8e-09 min Re X_ab=3.20e-17 #zero pairs=1 POS-id err=2.1e-10
+complex point-C (10,12,13)                 A=0 Y=2 Z=1 |X-(P-Q)|=1.1e-15 |Q_aa-c_a|=1.4e-15 min Re X_ab=3.04e-17 #zero pairs=1 POS-id err=9.7e-17
+degen split point, e in C (10,12,13)       A=0 Y=1 Z=2 |X-(P-Q)|=2.7e-09 |Q_aa-c_a|=2.7e-09 min Re X_ab=3.42e-18 #zero pairs=1 POS-id err=4.7e-10
+degen split point, e in C (10,12,13)       A=0 Y=2 Z=1 |X-(P-Q)|=9.5e-16 |Q_aa-c_a|=1.2e-15 min Re X_ab=7.12e-18 #zero pairs=1 POS-id err=1.1e-16
+degen split point, e in B (10,13,12)       A=0 Y=1 Z=2 |X-(P-Q)|=9.1e-16 |Q_aa-c_a|=1.3e-15 min Re X_ab=1.04e-17 #zero pairs=1 POS-id err=1.1e-16
+degen split point, e in B (10,13,12)       A=0 Y=2 Z=1 |X-(P-Q)|=8.9e-16 |Q_aa-c_a|=1.2e-15 min Re X_ab=7.12e-18 #zero pairs=1 POS-id err=1.1e-16
+blow certified 10_11_29 on ctx1-ctx2       A=0 Y=1 Z=2 |X-(P-Q)|=1.0e-02 |Q_aa-c_a|=7.8e-03 min Re X_ab=1.01e-01 #zero pairs=0 POS-id err=3.3e-03
+blow certified 10_11_29 on ctx1-ctx2       A=0 Y=2 Z=1 |X-(P-Q)|=1.3e-02 |Q_aa-c_a|=1.3e-02 min Re X_ab=1.01e-01 #zero pairs=0 POS-id err=4.0e-03
+point split (10,12,12)                     A=0 Y=1 Z=2 |X-(P-Q)|=9.6e-16 |Q_aa-c_a|=1.3e-15 min Re X_ab=-3.05e-18 #zero pairs=1 POS-id err=1.1e-16
+point split (10,12,12)                     A=0 Y=2 Z=1 |X-(P-Q)|=1.2e-09 |Q_aa-c_a|=1.2e-09 min Re X_ab=-2.59e-18 #zero pairs=1 POS-id err=2.1e-10
+point-C + B-line split (10,13,13)          A=0 Y=1 Z=2 |X-(P-Q)|=4.3e-11 |Q_aa-c_a|=4.3e-11 min Re X_ab=3.42e-17 #zero pairs=1 POS-id err=7.4e-12
+point-C + B-line split (10,13,13)          A=0 Y=2 Z=1 |X-(P-Q)|=1.0e-15 |Q_aa-c_a|=1.2e-15 min Re X_ab=3.44e-17 #zero pairs=1 POS-id err=1.1e-16

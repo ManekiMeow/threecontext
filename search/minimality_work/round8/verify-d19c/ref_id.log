@@ -1,0 +1,6 @@
+(a) realizations: 20736 ordered (pair, Y) cases in 21 realizations
+    identity (i), both forms: max err 1.28e-15
+    |Dw|^2 = (3/4)om^2 - eta^2 + e: 4.52e-15 ; <w|D|w> = 2Re<h|Dw>: 1.80e-15 ; Lemma 1.1 |Eg|^2 = u/4: 4.97e-15
+    |(1/2+D)w| - A(u): max 2.220e-16 (<= 0) ; (iii) violation: max 5.135e-16 (<= 0)
+(b) 40 synthetic subspace models (d = 19/20, real/complex): 23200 ordered cases
+    identity (i): 6.52e-16 ; (ii) identities: 1.89e-15, 1.69e-15 ; generic bound |(1/2+D)w| - A(om, eta): max -2.494e-01

@@ -1,0 +1,12 @@
+realizations: 21
+P1 ordered pairs 120 (with D-edges 86); max|Ys| 1.3e-15; max D-edge err 1.6e-15
+P1 CD min slack (40 V per pair, signed real and complex Hermitian) 6.55e-15;  CD-RATIO min slack 9.33e-15
+P1 general COV chain tr|Y| - (3/4)(1-cmax-kappa)/(cmax+kappa), min 3.732e-15
+P1 equality cases of CD (V = ss^T o A_D): 26 [('H33 (9,12,12)', 12, 9, np.float64(0.75)), ('H33 (9,12,12)', 12, 12, np.float64(2.25)), ('H33 (9,12,12)', 12, 9, np.float64(0.75)), ('H33 (9,12,12)', 12, 12, np.float64(2.25))]
+P1 ZB: triples 1523, V*V err 4.3e-15, identity err 6.9e-15, min slack 0.1006
+P1 DD: ordered pairs 644, err 1.9e-15
+P2 seven-plane models: [R reduces E] 0.0e+00  [E on psi+planes] 2.2e-16  [E g_a = E zeta_a] 2.9e-16
+P2 3s_a s_x + 2<Eg_a|g_x> = s_a rho_a^* phi_x : 1.0e-15 ;  Gram form: 7.8e-16 ;  tr|Y^W_X| = theta(W_R,X_R): 1.9e-15
+P3 exact-trine pair models: OO* = I/4 + (3/4)ss^T, O*O likewise, O s_X = s_W, U = 2O - s_W s_X^T unitary: 1.8e-15
+P3 PRIV(iv) formula err 5.6e-16
+P3 PRIV(ii): max over s in [0,1/3] of (sqrt3/2)s - 1/4 - (3/4)s^2 = -4.466e-02 at s = 0.3333 (zero only at 1/sqrt3 = 0.5774)

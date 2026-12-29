@@ -1,0 +1,349 @@
+{
+  "summary": "Round 2: stability counting, dimension 19, and d = 20 rigidity for the open partitions, each verified adversarially, with progress cached in NOTES.md",
+  "agentCount": 5,
+  "logs": [
+    "[verify:stability] failed: You've hit your 5-hour limit · resets 11:50pm (UTC)",
+    "[verify:d20] failed: You've hit your 5-hour limit · resets 11:50pm (UTC)",
+    "[attack:dim19] failed: You've hit your 5-hour limit · resets 11:50pm (UTC)"
+  ],
+  "result": [
+    {
+      "direction": "stability",
+      "attack": {
+        "summary": "I proved that the \"8 blocks + A-sector\" sub-case (S18) cannot occur in any open partition. Together with a short observation on k = 2, this gives the following. In every realization, with all events of positive probability, of (10,10,10), (10,10,11), (10,10,12) or (10,11,11), every pair (A, Y) with a 10-event context A satisfies S_A ∩ S_Y = Cψ and has exactly nine principal-angle blocks and no sector on A's side. So only the nine-block regime remains open.\n\nThe main theorem (THM-S18): if a 10-event context A and a context Y have S_A ∩ S_Y = Cψ and eight blocks plus an A-sector Cq, the third context Z has at least 12 events, and at least 13 whenever A has at least 5 non-rigid events. In every open partition A has at most 2 rigid events and every third context has at most 12 events, so S18 is excluded.\n\nProof route:\n- σ = 0 forces a block-diagonal normal form. Each event of A gives a unit vector y_a = (3s_a, ⟨q|g_a⟩) in C², and every neighbourhood N satisfies an exact 2×2 equation of the form Λ_N = D − (rank one).\n- Through Bloch \"deficiency vectors\" d_a, which lie on the sphere of radius 1 centred at ẑ, this gives exact per-Z-event identities: the pair sum is 0 on a three-event neighbourhood, and d_a·d_b = 2 − 2(u_a + u_b) on a two-event one.\n- Uncovered pairs (no common Z-neighbour) are the G_t-orthogonal pairs, G_t = diag(1/3, 4t − 1), t = ‖Π_Z q‖².\n- For t ≤ 1/2 a budget argument gives at most 8 uncovered pairs, hence |Z| ≥ 13.\n- For t ∈ [1/2, 1], comparing the uncovered pairs against the global identity Σd = 2ẑ, with the over-coverage counted, gives Σ_{U_Z}(1 − 2w_P) ≥ 45 − 3|Z|. An analytic bound of this sum, plus a finite enumeration of bipartite patterns, finishes the proof.\n\nOne computer step is used: the enumeration of complete-bipartite patterns on at most 10 vertices (enum_phi.py, exact fractions). I report it as \"proved\" because it is a tiny exact finite check. An independent interval branch-and-bound (bnb2.py) confirms both thresholds.\n\nA by-product (K2): k = 2 for a 10-event context forces at least 8 rigid events in it and at least 12 events in both other contexts. Hence in (10,10,12) the two 10-event contexts also meet only in Cψ; the repository's Corollary 3.56 had left k = 2 possible there.\n\nEvery identity was tested on the S18 pairs of the blow-ups, which are the only S18 instances (errors ≤ 4e-14). The general frame identities were tested on all three examples that have a 10-event context (errors ≤ 1e-12). The consistency check on all 7 examples found no failure. The final report is also in NOTES.md.",
+        "claims": [
+          {
+            "id": "THM-S18",
+            "statement": "Setting: a three-context GHZ realization in which every event has positive probability. Let A be a context with |A| = 10, and Y another context with S_A ∩ S_Y = Cψ such that A' = S_A ⊖ ψ has a one-dimensional sector Cq ⊥ S_Y, i.e. eight principal-angle blocks plus an A-sector (case S18). Let Z be the third context. Then (a) |Z| ≥ 12; (b) if A has at least 5 non-rigid events, then |Z| ≥ 13.",
+            "status": "proved",
+            "proof": "Notation: s_x = ⟨g_x|ψ⟩ > 0, c_x = s_x², u_x = 1 − 9c_x = 4‖Eg_x‖² (Lemma 1.1). Σ_{a∈A} u_a = 1. Edges are the non-orthogonal pairs.\n\nL1 (normal form). By Thm 3.53(a), eight blocks with Σκ(1 − κ) ≥ 2 force κ_j = 1/2, σ_AY = 0, Π_Z m_j = m_j and Π_Z p_j = 0. Then Cψ, T = span(p_j, m_j) and R = (Cψ ⊕ T)^⊥ reduce Π_A, Π_Y and Π_Z. On R: Π_A = qq†, Π_Y = P_Q (Q the Y-sector), Π_Z = P_{Z''}, q ⊥ Q; and F = 3/2 on T, so E = 0 on Cψ ⊕ T. Lemma 1.1 in each context gives ‖P_R g_x‖² = u_x for every event. Put α_a = ⟨q|g_a⟩: then |α_a|² = u_a and Σ s_aα_a = ⟨q|ψ⟩ = 0. Put r = Π_Z q and t = ‖r‖² = ⟨q|r⟩; then Eg_a = α_a(r − q/2). The edge formula ⟨a|w⟩ = 3s_as_w + 2⟨Eg_a|g_w⟩ (triangle-freeness) gives ⟨a|y⟩ = 3s_as_y + 2ᾱ_aθ_y with θ_y = ⟨r|g_y⟩, and ⟨a|z⟩ = 3s_as_z + ᾱ_aβ_z with β_z = ⟨q|g_z⟩. Also Σ_y|θ_y|² = ‖P_Q r‖² ≤ t(1 − t).\n\nL2 (neighbourhoods). y_a := (3s_a, α_a) are unit vectors with Σ_A y_ay_a† = diag(9,1); put Λ_N = Σ_{a∈N} y_ay_a†. Expanding ψ and q in S_A gives Λ_{N(z)}(s_z, β_z) = (3s_z, β_z) and Λ_{N(y)}(s_y, 2θ_y) = (3s_y, 0). A 2×2 Hermitian matrix with a kernel vector w is (trace)·kk† with k ⊥ w, so Λ_{N(z)} = diag(3,1) − (4 − |N|)kk† and Λ_{N(y)} = diag(3,0) + (|N| − 3)kk†. Positivity of Λ_N and of Λ_{A∖N}, with s > 0, gives: |N_A(z)| ∈ {2, 3}, or 4 only if N_A(z) contains every non-rigid event; and |N_A(y)| ≥ 3, with equality only if N_A(y) consists of three rigid events.\n\nL3 (deficiency vectors). Let n_a be the Bloch vector of y_a and d_a = ẑ − n_a. Then |d_a − ẑ| = 1, |d_a|² = 2d_{a,z} = 4u_a and Σ_A d_a = 2ẑ, hence Σ_{a<b} d_a·d_b = 0. Two points of the sphere of radius 1 centred at ẑ have x·y = 2√P(√P − 1) ≥ −1/2, so d_a·d_b ≥ −1/2 always. Translating L2: if |N(z)| = 3 then D_N = ẑ + κ with |κ| = 1, so the pair sum over N(z) is 0. If N(z) = {a, b} then D_N = 2κ, so d_a·d_b = 2 − 2(u_a + u_b), and d_a·d_b ≤ 4√(u_au_b) gives u_a + u_b ≥ 1/2.\n\nL4 (uncovered pairs). Π_AΠ_ZΠ_A = P + P_U/4 + t qq† gives ⟨a|Π_Z|b⟩ = (1/4) y_a†G_t y_b with G_t = diag(1/3, 4t − 1). So a pair with no common Z-neighbour is G_t-orthogonal. Write y = (cos θ, e^{iφ} sin θ). For t > 1/4 such a pair has opposite phases and tan θ_a tan θ_b = T = 1/(3(4t − 1)), so d_a·d_b = −w_ab with w_ab = 4T(1 − T)(1 − u_a)(1 − u_b) ≤ 4T(1 − T)/(1 + T)² ≤ 1/2. The set U* of G_t-orthogonal pairs is a disjoint union of complete bipartite graphs between classes of equal y_a. A rigid event (y = e_1) is in no such pair.\n\nL5 (t = 1). If t = 1 then θ_y = 0, so m_A(y) = 1/3, |N(y)| = 3 + λ_y with λ_y ∈ {0, 1}, and Σ_y c_yλ_y = Σ_a u_a m_Y(a) = 1/3. Hence some N_A(y) consists of three rigid events. (General identity: Σ_y c_y(|N_A(y)| − 4) = 4Σ_a tan²θ_a Σ_{y~a}|θ_y|² − 2/3.)\n\nL6 (t ≤ 1/2, at least 5 non-rigid events). Put T' = 1/(3|1 − 4t|) ≥ 1/3. An uncovered pair has tan θ_a tan θ_b = T', so u_a + u_b ≥ 2T'/(1 + T') ≥ 1/2. If T' ≥ 1 then u_a + u_b ≥ 1, impossible; at t = 1/4 no pair is uncovered. Two disjoint uncovered pairs would use the whole budget Σu = 1 (leaving 4 non-rigid events). K_{1,9} contradicts Σ s_aα_a = 0. So |U_Z| ≤ 8, and since |N(z)| ≤ 3, 3|Z| ≥ 37, i.e. |Z| ≥ 13.\n\nL7 (Δ*, at least 5 non-rigid events, t > 1/3). Let c(P) be the number of z covering the pair P, X = Σ_{covered}(c(P) − 1) and E = #{z : |N(z)| = 2}. Slot count: X + 2E = 3|Z| − 45 + |U_Z|. Summing the identities of L3 over Z and subtracting Σ_{all pairs} d·d = 0 gives Σ_{U_Z} w_P = −Σ_{covered}(c(P) − 1) d·d + Σ_{2-neighbourhoods}(2 − 2u_a − 2u_b) ≤ X/2 + E. Hence Σ_{P∈U_Z}(1 − 2w_P) ≥ 45 − 3|Z|.\n\nL8 (t ∈ [1/2, 1], T ∈ [1/9, 1/3]). Define Φ = Σ_{P∈U*}(1 − 2w_P). Since each term is ≥ 0, Φ ≥ Σ_{U_Z}(1 − 2w_P). Using 8T(1 − T) ≥ 64/81, (1 − u_a)(1 − u_b) ≥ 1 − u_a − u_b and Σ_a deg(a)u_a ≤ Δ(U*), we get Φ ≤ (17|U*| + 64Δ(U*))/81. Exact enumeration of all disjoint unions of complete bipartite graphs on at most 10 vertices gives a maximum of 805/81 < 10. Values ≥ 9 with |U*| ≥ 10 occur only for spanning K(p, 10 − p), p = 2..5. (If |U*| ≤ 9 then Φ < 9 because each w > 0.) A spanning single block forces t = 1: p ff† + (10 − p)f'f'† = diag(9,1) makes √p D^{−1/2}f and √(10 − p) D^{−1/2}f' orthonormal, so tan θ tan θ' = 1/9 = T. It also needs 0 rigid events, and then L5 excludes t = 1.\n\nConclusion. With at least 5 non-rigid events: t ≤ 1/2 gives |Z| ≥ 13 by L6; t ≥ 1/2 gives 45 − 3|Z| ≤ Φ < 9, so |Z| ≥ 13. This proves (b). With at least 6 rigid events, Theorem 3.1 gives |Z| ≥ 12. This proves (a).",
+            "checks": "- s18check.py, s18check2.py, s18check3.py on both blow-ups, the only S18 instances (t = 1, 8 rigid events): normal form, edge formulas, Parseval frame, neighbourhood equations, rank-one form of Λ_N − D, Thales sphere, Σd = 2ẑ, pair sums on three- and four-event neighbourhoods, Σ_pairs d·d = 0, min d·d ≥ −1/2, Y- and Z-mass identities. All errors ≤ 4e-14.\n- final_check.py on all 7 examples: S18 occurs only in the blow-ups, with |Z| = 13 (consistent). In H33 and the certified examples the hypothesis fails.\n- enum_phi.py (exact fractions) for L8.\n- bnb2.py: independent interval branch-and-bound over T ∈ [1/9, 1/3] and all patterns, using only budget, balance and the Y-inequality. It resolves Φ < 12 without the Y-inequality and Φ < 9 with it.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/NOTES.md",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/s18check.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/s18check2.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/s18check3.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/enum_phi.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/bnb2.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/final_check.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/lib.py"
+            ]
+          },
+          {
+            "id": "K2",
+            "statement": "If a context A has 10 events and dim(S_A ∩ S_Y) = 2 for some other context Y, then A has at least 8 rigid events and both other contexts have at least 12 events. In particular, in (10,10,12) the two 10-event contexts also satisfy S_A ∩ S_B = Cψ, so in all four open partitions every pairwise intersection involving a 10-event context is Cψ.",
+            "status": "proved",
+            "proof": "Theorem 3.53(b) gives |Y| ≥ 10 = |A|, and k = 2 = |A| − 8. So Theorem 3.55(a) applies, and its proof verifies hypothesis (H) of Lemma 3.54 for (A, W = third context). Step 4 of the proof of Lemma 3.54 uses only (H). It shows that the positive events of A form nine classes of mass 1/9: rigid singletons and at most one twin pair (or nine rigid events and one event of probability 0). So A has at least 8 rigid events. Theorem 3.1 (three rigid events) then gives at least 12 events in each other context. In (10,10,12) the other 10-event context has fewer than 12 events. The intersections with the 12-event context are Cψ by Corollary 3.56.",
+            "checks": "final_check.py: in both blow-ups the (10,13) pair has k = 2, A has exactly 8 rigid events, and the other contexts have 13 and 12 events. In 10_11_29 both pairs of A have k = 1. Consistent with Corollary 3.2 (no rigid events in (10,10,x)).",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/final_check.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/NOTES.md"
+            ]
+          },
+          {
+            "id": "COR-OPEN",
+            "statement": "Take any realization, with all events of positive probability, of (10,10,10), (10,10,11), (10,10,12) or (10,11,11), any 10-event context A and any other context Y. Then S_A ∩ S_Y = Cψ, and the two-subspace decomposition of (A', Y') has exactly nine blocks and no sector on A's side, i.e. A' = span(u_1, …, u_9). Equivalently: the sub-case 'σ_AY = 0 with an A-sector' of Corollary 3.56's regime never occurs; only the nine-block regime with Σ_j(κ_j − 1/2)² = 1/4 − σ_AY, σ_AY ∈ [0, 1/4], remains.",
+            "status": "proved",
+            "proof": "k ≤ 2 by Theorem 3.53(b). k = 2 is impossible by K2: in every open partition one of the other contexts of A has at most 11 events, or in (10,10,12) the other 10-event context has 10. If k = 1, A' (dimension 9) is the A-sector plus one vector per block, and there are at least 8 blocks, so the only alternative to nine blocks is S18. In every open partition A has at most 2 rigid events: Corollary 3.2 gives none in (10,10,x), and in (10,11,11) Theorem 3.1 rules out 3. So A has at least 8 non-rigid events, and THM-S18(b) would need at least 13 events in the third context. But every context of an open partition has at most 12 events. Positivity of all events is no loss for the minimality question: deleting probability-0 events gives a realization with componentwise smaller contexts, again an open partition by Theorem 1.2.",
+            "checks": "No realization of an open partition is known, so there is no direct test. The non-open example 10_11_29 is consistent: its 10-event context has 0 rigid events, and both of its pairs have k = 1, nine blocks and no A-sector (final_check.py).",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/NOTES.md",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/final_check.py"
+            ]
+          },
+          {
+            "id": "DELTA-STAR",
+            "statement": "In S18 (as in THM-S18), assume all events are positive, A has at least 5 non-rigid events and t = ‖Π_Z q‖² > 1/3. Let U_Z be the set of pairs of A with no common Z-neighbour and w_P = 4T(1 − T)(1 − u_a)(1 − u_b) with T = 1/(3(4t − 1)). Then 0 < w_P ≤ 1/2 and Σ_{P∈U_Z}(1 − 2w_P) ≥ 45 − 3|Z|. In particular |Z| ≥ 15 when no pair is uncovered, and an exact cover (|Z| = 11, |U_Z| = 12) is impossible.",
+            "status": "proved",
+            "proof": "This is L7 of THM-S18, built on L2–L4. Each Z-event with three A-neighbours has pair sum Σ d·d = 0, and each with two has d_a·d_b = 2 − 2(u_a + u_b) ≤ 1, using u_a + u_b ≥ 1/2. Every pair has −d_a·d_b ≤ 1/2. Every uncovered pair has d_a·d_b = −w_P. The pair sum over all 45 pairs is 0. With the slot count X + 2E = 3|Z| − 45 + |U_Z|, this gives Σ_{U_Z} w_P ≤ X/2 + E ≤ (3|Z| − 45 + |U_Z|)/2. Finally w_P ≤ 4T(1 − T)/(1 + T)² ≤ 1/2 because (3T − 1)² ≥ 0.",
+            "checks": "The component identities were checked on the blow-ups. The hypothesis of at least 5 non-rigid events fails there (8 rigid), so the inequality itself has no test case. It does exclude the counterexample point to the relaxed approach in REF-RELAX (there Φ = 4.04 < 9).",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/s18check3.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/deltaq3.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/NOTES.md"
+            ]
+          },
+          {
+            "id": "GF",
+            "statement": "General frame for a 10-event context A (no structural hypothesis). The vectors y_a = (3s_a, 2Eg_a) ∈ C ⊕ C^d are unit vectors with Σ_A y_ay_a† = 9 ⊕ Ω, where Ω = 4EΠ_AE has trace 1. For every event w outside A, Λ_{N_A(w)}(s_w, g_w) = (3s_w, 2EΠ_Ag_w). Moreover Σ_{a<b} 2(|y_a†y_b|² − 9c_a − 9c_b + 1) = tr Ω² − 1 ≤ 0, with equality iff Ω has rank one (as in S18).",
+            "status": "proved",
+            "proof": "‖y_a‖² = 9c_a + 4‖Eg_a‖² = 1 by Lemma 1.1. Σ_a s_a Eg_a = EΠ_Aψ = Eψ = 0, and tr Ω = Σ_a u_a = 1. For a ~ w the edge formula gives y_a†(s_w, g_w) = 3s_as_w + 2⟨Eg_a|g_w⟩ = ⟨a|w⟩, and non-adjacent pairs are orthogonal. Hence Σ_{a∈N(w)} y_a⟨a|w⟩ = (3⟨ψ|Π_A|g_w⟩, 2EΠ_Ag_w). Finally, tr Λ_A² = 81 + tr Ω² gives Σ_{pairs}|y_a†y_b|² = (71 + tr Ω²)/2, while Σ_pairs(9c_a + 9c_b) = 81 and there are 45 pairs.",
+            "checks": "general_frame.py on point-C, point-B and 10_11_29 (all examples with a 10-event context): errors ≤ 1e-12. In 10_11_29, tr Ω² − 1 = −0.827, i.e. Ω is far from rank one.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/general_frame.py"
+            ]
+          },
+          {
+            "id": "T1-RIGID",
+            "statement": "In S18, t = 1 (equivalently dim(S_A ∩ S_Z) = 2) forces at least 3 rigid events in A. So in S18 with at most 2 rigid events, t < 1.",
+            "status": "proved",
+            "proof": "Σ_y|θ_y|² ≤ t(1 − t) = 0, so θ_y = 0. Then the expansion of g_a in S_Y gives m_Y(a) = 1/3 for every a. L2 gives Λ_{N(y)} = diag(3, |N(y)| − 3), so λ_y = |N(y)| − 3 ∈ {0, 1}. Then Σ_y c_yλ_y = Σ_a u_a m_Y(a) = 1/3 < 1, so Y-events of total mass 2/3 have λ_y = 0, i.e. N(y) consists of three rigid events.",
+            "checks": "Blow-ups: t = 1 with 8 rigid events. Σ_y c_y(|N(y)| − 4) = −2/3 exactly (s18check2.py).",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/s18check2.py"
+            ]
+          },
+          {
+            "id": "REF-RELAX",
+            "statement": "Claim tested and found false: in S18 with t ∈ (1/2, 1), the budget Σu = 1, the balance Σ sin2θ e^{iφ} = 0 and the Y-inequality τ·t(1 − t) ≥ 1/6 (τ = Σ tan²θ_a) alone already rule out 13 or more uncovered Z-pairs.",
+            "status": "refuted",
+            "proof": "Counterexample to the relaxed system: a K(3,5) block with u = 0.204 (three events), u' = 0.0762 (five events), plus two free events with u = 0.0035 each, at T = 0.1454 (t = 0.823). The budget is 1. The balance holds: block imbalance 0.2354 ≤ free capacity 0.2362. τ = 1.188 > 1/(6t(1 − t)) = 1.145. This gives 15 uncovered pairs. DELTA-STAR is what excludes it: Φ = 15(1 − 2·0.3655) = 4.04 < 9.",
+            "checks": "bnb.py (interval branch-and-bound on the relaxed system) leaves unresolved boxes around T ≈ 0.1454 for K(3,5) and T ≈ 0.1343 for K(2,7). The point was recomputed by hand.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/bnb.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/taumax.py"
+            ]
+          },
+          {
+            "id": "BNB-XCHECK",
+            "statement": "Cross-check of L8: for every pattern of G_t-orthogonal classes and every t ∈ [1/2, 1] satisfying the budget and balance constraints, Φ = Σ_{U*}(1 − 2w_P) < 12; and Φ < 9 when the Y-inequality τ·t(1 − t) ≥ 1/6 is added.",
+            "status": "computer-assisted",
+            "proof": "Interval branch-and-bound over T ∈ [1/9, 1/3] and the class deficits u ∈ [0, 1], using monotone interval enclosures of the budget, the block balance magnitudes (with the free-event capacity n_F·2√(x(1 − x))), Φ and τ, with a 1e-9 margin. All 15 patterns (target 12) and all 31 patterns (target 9) are fully resolved. This is redundant with the analytic L8, which needs neither balance nor the Y-inequality away from spanning blocks.",
+            "checks": "bnb2.py output: 'ALL RESOLVED' for '12 N' and for '9 Y'. deltaq3.py (local optimisation) agrees, with minimum slack ≥ 1.5 for |Z| = 11 and ≥ 0.64 for |Z| = 12 except the spanning blocks at t = 1.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/bnb2.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/deltaq3.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/stability/dq12.out"
+            ]
+          }
+        ],
+        "dead_ends": "- **Perturbation in σ alone.** The nine-block σ = 0 sub-case is already a 9-parameter family (aligned triples with Π_Z = |m_j⟩⟨m_j|, any κ_j with Σ(κ_j − 1/2)² = 1/4), far from the trine normal form. The edge-formula error budget (Σ_a 4‖Eg_a‖² = 1) is as large as the main terms. So σ small does not give Lemma 3.54's normal form, and no stability version of Lemma 3.54 in σ exists.\n- **S18 is not a perturbative centre.** The certified (10,11,29) is far from S18: Ω = 4EΠ_AE has spectrum (0.24, 0.23, 0.19, 0.09, …), not rank one. S18 had to be excluded as an exact sub-case.\n- **Slack identities inside S18.** The (A,Z) ninth block and the (Y,Z) blocks give identities that hold automatically, so they carry no information.\n- **Plain covering count.** |Z| ≥ (45 − |U_Z|)/3, even with budget, balance and the Y-inequality, does not close t ∈ (1/2, 1) (see REF-RELAX). The essential extra ingredient is the exact per-event pair-sum identity with over-coverage counted (DELTA-STAR).\n- **Global sums.** Σ c·|N| and similar sums only reproduce known identities.",
+        "next_ideas": "1. **Attack the nine-block regime with the GF frame.** Every 10-event context A gives unit vectors y_a = (3s_a, 2Eg_a) with frame 9 ⊕ Ω (tr Ω = 1), the exact neighbourhood equation Λ_{N(w)}(s_w, g_w) = (3s_w, 2EΠ_Ag_w), and the global identity Σ_pairs Dl = tr Ω² − 1 ≤ 0. The missing piece is a per-neighbourhood pair-sum identity or inequality with controlled slack. In S18 it is exact because Λ_N − D has rank one in C². A version with an error of order (1 − tr Ω²) would give a genuine stability theorem around S18.\n2. **The aligned nine-block σ = 0 family.** Its data are explicit (derived, not yet checked, since no example exists): frame diag(9, (2κ_j − 1)²), Z-equation Λ_N w = diag(3, 1 − 2κ_j) w, Y-equation Λ_N w = diag(3, κ_j(2κ_j − 1)) w. S18 is its boundary κ_9 → 0. Generalising the Bloch argument to these 10-dimensional diagonal D's is the natural next sub-case. It would also bear on dimension 19 for (10,10,10), where |C| = 10 forces S_C = ψ ⊕ span(m_j).\n3. **The 11-event side in (10,11,11).** B' = span(v_j) ⊕ C q_B now has a one-dimensional sector relative to A, with σ_AB ∈ [0, 1/4] free. Combine the per-event identity Theorem 3.53(d) for C with the A-side frame, and use the symmetric pair (A,C).\n4. **Dimension arguments.** In (10,10,x), S_A + S_B is a 19-dimensional sum of nine blocks with no sectors. In (10,11,11), A' is spanned by block vectors for both pairs. Feed this into the d = 19/20 analysis.\n5. **Is S18 ⟹ |Z| ≥ 13 true unconditionally?** With at least 6 rigid events only |Z| ≥ 12 is proved, but the blow-ups attain 13."
+      },
+      "verdicts": null
+    },
+    null,
+    {
+      "direction": "d20",
+      "attack": {
+        "summary": "Direction: dimension 20, partitions (10,11,11), (11,11,11), (10,10,11). The headline target (exclude (10,11,11) in d = 20) turns out to be at least as hard as the main open problem. Blowing up any B–C edge (Proposition 1.10) of a hypothetical (10,10,10) realization in d = 19 gives a positive (10,11,11) realization in d = 20 (D20-1). So a proof of the target would also prove d_min = 20, and no counting argument specific to d = 20 can close it alone.\n\nProved results:\n* **Lemma T (D20-3), a one-line-tail lemma.** If a 10-event context A has a one-dimensional E-image (E g = <l|g>h on S_A), Pi_A Pi_X Pi_A = P + (Pi_A - P - ll*)/4 + nu ll*, and Pi_X(2h - l) = 0, with |X| <= 11, then l lies in S_X. Proof: exact row and column sign formulas give neighbourhood masses <= 1/3; Theorem 3.1 bounds the degrees; the graph of disjoint neighbourhoods is connected; a phase and normalisation argument forces nu = 1. Lemma T also gives a new proof of Theorem 3.7, endpoints included.\n* **Theorems A' and B' (D20-4, D20-5).**\n  * In a positive (10,11,11) realization in d = 20, every pair of contexts has exactly nine principal-angle blocks. Eight common trine planes can survive only in the sub-case <q|l> != 0, called (i-gen), which stays open.\n  * A positive (10,10,11) realization in d = 20 has no eight common trine planes, and every pair has nine blocks. The same holds for (10,10,10) in d = 20.\n* **Lemma P (D20-6), exact pairs.** If Pi_Z E Pi_X = 0, then:\n  * the edge formula is exact, and every neighbourhood mass is 1/3 in both directions;\n  * the c-weighted average X-degree of the Z-events is |X|/3;\n  * so if X has at most 11 events, X contains three rigid events, and by Theorem 3.1 both other contexts have at least 12.\n* **Corollary P2 (D20-7).** In the equality case k = |X| - 8 of Theorem 3.53, (X, Z) is such an exact pair. Hence:\n  * |X| <= 11 forces |Y|, |Z| >= 12, and |Z| <= 11 forces |X| >= 12;\n  * any two contexts with at most 11 events meet in dimension at most min - 9;\n  * every pair of an (11,11,11) realization meets in dimension at most 2, in every dimension (step (a) of the brief, now for all d), and the same holds for any two 11-event contexts.\n\n  Lemma P covers the inequality parts of Theorem 1.8, Lemma 3.54 and Theorem 3.55 with a three-line double count (plus Theorem 3.1), but it does not recover their AG(2,3) description of the equality case.\n* **(i-gen) facts (D20-8).** Partial identities for the remaining sub-case; they do not close it.\n* **Erratum (D20-9).** The spectral-moment example in section 6 of exclusions/13 is wrong; the conclusion of that remark is unaffected.\n\nAll formulas were checked numerically on H33, the three blow-ups and the three certified examples (errors <= 6e-15), with no counterexample. The running log and final report are in /tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md, entries 0–10.\n\nStill open: (10,11,11) in d = 20, sub-case (i-gen) and shape (ii) (shape (ii) contains every blow-up of d = 19); (10,10,11) shape (ii); (11,11,11) in d = 20.",
+        "claims": [
+          {
+            "id": "D20-1",
+            "statement": "Blow-up reduction. If a (10,10,10) realization exists in dimension 19, then a positive (10,11,11) realization exists in dimension 20. It is obtained by blowing up any B–C edge (Proposition 1.10); the new direction e satisfies e in S_B cap S_C and e perp S_A. Hence 'no positive (10,11,11) realization in d = 20' implies 'no (10,10,10) realization in d = 19', i.e. d_min = 20. The case q perp S_A of shape (ii) (q = l_B = l_C) contains all these blow-ups.",
+            "status": "proved",
+            "proof": "By Corollary 1.3, a 30-event realization has all c_x > 0. Every event has a neighbour in each other context, since sum_y s_y <g_x|g_y> = s_x != 0, so there is an edge u ~ v with u in B and v in C. Take a unit e orthogonal to C^19. Replace g_u by a g_u + b e and -conj(b) g_u + conj(a) e, and g_v by c g_v + d e and -conj(d) g_v + conj(c) e, with generic nonzero coefficients (Proposition 1.10).\n- The new B and C are orthonormal bases of S_B + Ce and S_C + Ce, both containing psi. A is unchanged.\n- The sizes are (10,11,11) and the span is C^20.\n- The twins keep the old neighbourhoods and the four new vectors form a K_{2,2}, so the graph stays triangle-free.\n- theta = 3, since F = F_old + 2ee* on the span and the new eigenvalue on e is 2 < 3.\n- Probabilities are |a|^2 c_u etc., all positive.\n- e lies in S_B cap S_C and is orthogonal to S_A.\nIf the original realization has shape (ii) (Theorem 3.7 excludes shape (i)), then the blow-up has: (A,B') = 9 blocks + B-sector e; (A,C') = 9 blocks + C-sector e; (B',C') = 9 blocks + cap e. Hence q = l_B = l_C = e is orthogonal to S_A.",
+            "checks": "The construction is the one in search/pair_intersection.py blowup(). The three H33 blow-ups pass all identities there. They have the predicted pair structure: (10,13) k = 2, (12,13) k = 4. This is consistent with D20-4: blow-ups of d = 19 realizations land in the all-9-blocks case.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          },
+          {
+            "id": "D20-2",
+            "statement": "Shape lemma for (10,11,11) in d = 20. Setup: a positive realization, A the 10-event context, W = psi^perp, X' = Pi_X - P. Then:\n- A' (+) B' = A' (+) C' = W (direct sums); B' cap C' = Cq for a unit q; B' + C' = W.\n- Every pair of contexts has 8 or 9 blocks.\n- If some pair has 8 blocks, the three projections have 8 common trine planes. Then W = trines (+) T with dim T = 3, A_T = Cl, B_T and C_T are planes with B_T cap C_T = Cq, and tr(A_T B_T C_T) = tr(A_T C_T B_T) = 0.\n- Coordinates: q = e1, B_T = span(e1,e2), C_T = span(e1,c) with c = g e2 + h e3 (g >= 0, h > 0), l = x1 e1 + x2 e2 + x3 e3. The constraint is |x1|^2 + g conj(x2) z = 0, where z = <c|l>.",
+            "status": "proved",
+            "proof": "Intersections and sums: Corollary 3.56(4) gives S_A cap S_B = S_A cap S_C = C psi, S_A + S_B = S_A + S_C = C^20 and dim(S_B cap S_C) = 2.\n- Hence A' cap B' = 0 and dim A' + dim B' = 9 + 10 = 19 = dim W, so A' (+) B' = W. The same holds for C.\n- B' cap C' is one-dimensional and dim(B' + C') = 10 + 10 - 1 = 19.\nBlock counts: Theorem 3.53(a) gives at least 8 blocks. The number of blocks is at most dim A' = 9 for pairs with A, and at most dim B' - dim(cap) = 9 for (B,C).\nEight blocks: then sum_j kappa_j(1 - kappa_j) >= 2 with 8 terms each <= 1/4. This forces kappa_j = 1/2 and sigma = 0, so every nonnegative term of Theorem 3.53(a) vanishes: Pi_Z m_j = m_j and Pi_Z p_j = 0. So every block plane is invariant under all three projections, which act there as three real lines at 60 degrees (trines).\nThe tail: T = W minus the trines is invariant. The ranks are 9 - 8 = 1 for A and 10 - 8 = 2 for B and C, and B_T cap C_T = B' cap C'.\nTrace condition: triangle-freeness gives tr(Pi_A Pi_B Pi_C) = 0 in both cyclic orders. Since (Pi_A - P)(Pi_B - P)(Pi_C - P) = Pi_A Pi_B Pi_C - P, we get tr(A'B'C') = -1. Each trine contributes <u|v><v|m><m|u> = (1/2)(-1/2)(1/2) = -1/8, so the eight trines give -1 and the tail trace is 0. In coordinates, <l|B_T C_T|l> = |x1|^2 + g conj(x2) z.",
+            "checks": "Dimension counts match the d = 21 blow-ups after adding one dimension. A generic tail was sampled with igen_tail.py (718 admissible parameter points); tr(A_T B_T C_T) = 0 holds to 1e-16 there.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/igen_tail.py"
+            ]
+          },
+          {
+            "id": "D20-3",
+            "statement": "Lemma T (one-line tail). Setup: a positive realization, a context A with |A| = 10, another context X with |X| <= 11; the third context Y is arbitrary. Assume:\n- (T1) there are a unit l in S_A minus psi and a vector h with E g = <l|g> h for every g in S_A;\n- (T2) Pi_A Pi_X Pi_A = P + (1/4)(Pi_A - P - ll*) + nu ll* for some real nu;\n- (T3) Pi_X (2h - l) = 0.\nThen nu = 1, i.e. l lies in S_A cap S_X. In particular (T1)–(T3) cannot hold when S_A cap S_X = C psi; by Corollary 3.56 this is the case in every partition with at most 32 events.",
+            "status": "proved",
+            "proof": "Phases: s_x = <psi|g_x> > 0. Put lambda_a = <l|g_a>, v = 2 Pi_X h = Pi_X l (by T3), phi_x = <v|g_x>.\n(1) Normalisation. sum_a |lambda_a|^2 = 1 and sum_a s_a lambda_a = <l|psi> = 0. Lemma 1.1 gives |lambda_a|^2 ||h||^2 = (1 - 9c_a)/4; summing over A gives ||h||^2 = 1/4. Hence |lambda_a|^2 = 1 - 9c_a, and a is rigid iff lambda_a = 0.\n(2) Edge formula. If a ~ x, no y in Y is adjacent to both, so <a|Pi_Y|x> = 0. Then 2G_ax = <a|F|x> = (3/2)G_ax + (3/2)s_a s_x + <a|E|x>, so G_ax = 3 s_a s_x + conj(lambda_a) phi_x. Also sum_x |phi_x|^2 = <l|Pi_X|l> = nu and <g_a|v> = <g_a|Pi_A Pi_X Pi_A|l> = nu conj(lambda_a).\n(3) Row and column signs.\n- Expanding psi and v in the basis of X: s_a = sum over N_X(a) of G_ax s_x, and nu conj(lambda_a) = sum over N_X(a) of G_ax conj(phi_x). Eliminating gives 3c_a(1 - 3f_X(a)) = |lambda_a|^2 · (sum over x outside N_X(a) of |phi_x|^2) >= 0.\n- Expanding psi and l in the basis of A: 3c_x(1 - 3f_A(x)) = |phi_x|^2 (1 - sum over N_A(x) of |lambda_a|^2) >= 0.\n- So f_X(a) <= 1/3 and f_A(x) <= 1/3.\n(4) Degree bounds. By Theorem 3.1, A has at most 2 rigid events (three would force >= 12 events in X), and X has at most 1 (two would force >= 11 in A).\n- (H1) |N_A(x)| <= 3: four A-events of mass <= 1/3 would carry deficit >= 1/9, the whole A-deficit, leaving 6 rigid events.\n- (H2) If |X| = 11: |N_X(a)| <= 4, and |N_X(a)| = 4 forces deficit >= 1/9 on N_X(a). If |X| = 10: |N_X(a)| <= 3.\n(5) Connectivity. Let D_X be the graph on A with a ~ a' iff N_X(a) and N_X(a') are disjoint. Take a component S with s = |S| <= 5.\n- All s(10 - s) cross pairs share an X-neighbour, and each x covers at most 2 cross pairs. So s(10 - s) <= 2|X|.\n- |X| = 11: s <= 3. Each a in S meets at least 7 others, at most 2|N_X(a)| of them, so |N_X(a)| = 4. s = 1 is impossible (8 < 9). For s >= 2, S contains a D_X-edge whose two disjoint 4-sets carry deficit 1/9 each, leaving 3 rigid X-events: contradiction.\n- |X| = 10: s <= 2, and 2·3 < 8: contradiction.\n- So D_X is connected.\n(6) Phase and normalisation. On a D_X-edge, <a|Pi_X|a'> = 0, so by (T2) (3/4) s_a s_a' + (nu - 1/4) conj(lambda_a) lambda_a' = 0.\n- nu = 1/4 is impossible, since D_X has edges.\n- Put r = lambda/s and K = 3/(4 nu - 1). Then conj(r_a) r_a' = -K on edges, and every r_a != 0.\n- If K < 0, the phase of r is constant along edges, so sum_a c_a r_a != 0, contradicting (1).\n- If K > 0, phases alternate. So D_X is bipartite, and r = R eta on one side (mass P) and -S eta on the other (mass Q), with RS = K. Then sum c r = 0 gives PR = QS, and sum c |r|^2 = 1 gives PR^2 + QS^2 = RS(P + Q) = RS = 1. So K = 1, nu = 1 and l lies in S_X.\nSpecial cases:\n(a) Theorem 3.7 (d = 19 shape (i)), endpoints included: if l_B is orthogonal to l_C, then E = l_A l_A* - 1/2 on the tail, h = l_A/2, and (T1)–(T3) hold for X = B with nu = |<l_A|l_B>|^2 < 1.\n(b) nu = 0 is hypothesis (H) of Lemma 3.54.",
+            "checks": "check_shape_i.py checks the edge, row, column and Gram formulas on the blow-ups (10,12,13) and (10,13,12); all errors <= 2.4e-15.\ncheck_lemmaT.py searches all seven test realizations for 10-event contexts with a rank-1 E-image:\n- They occur only in the two point blow-ups.\n- There (T1)–(T3) hold to 5e-15 with X = 12-context (nu = 0, but |X| = 12 > 11, so the lemma does not apply) and with X = 13-context (nu = 1, conclusion holds).\n- In the certified (10,11,29) example, E has rank 9 on S_A.\nNo counterexample.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/check_shape_i.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/check_lemmaT.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          },
+          {
+            "id": "D20-4",
+            "statement": "Theorem A'. In a positive (10,11,11) realization in dimension 20, every pair of contexts has exactly nine blocks: (A,B) has 9 blocks + a B-sector, (A,C) has 9 blocks + a C-sector, (B,C) has 9 blocks + the cap q. If the three projections have eight common trine planes at all, then in the coordinates of D20-2 x1 = <q|l> != 0, and g, x2 and z are all nonzero. After rephasing, all tail coordinates are real, with x1, x2 > 0 and z < 0. This remaining sub-case (i-gen) is open.",
+            "status": "proved",
+            "proof": "Which pairs can have 8 blocks: by D20-2, a pair with 8 blocks gives common trines. In shape (i) a pair has 8 blocks plus however many blocks it has inside T.\n- (A,B) has 8 blocks iff l is orthogonal to B_T, i.e. x1 = x2 = 0 (l in B_T is excluded since A' cap B' = 0).\n- (A,C) has 8 blocks iff l is orthogonal to C_T, i.e. x1 = z = 0.\n- (B,C) has 8 blocks iff e2 is orthogonal to c, i.e. g = 0.\n- Since |x1|^2 = -g conj(x2) z, x1 = 0 iff g x2 z = 0 iff some pair has 8 blocks.\nExcluding x1 = 0 with Lemma T (D20-3), applied to A and X in {B, C}:\n- (T1): E = 0 on psi and on the trines (F = 3/2 there) and T is invariant, so E g = <l|g> E_T l on S_A; take h = E_T l.\n- (T2): Pi_A Pi_X Pi_A is P on psi, 1/4 on A's trine lines, and nu_X ll* on T.\n- (T3): 2 X_T E_T l = X_T l + 2 X_T Y_T l, because E_T = ll* + B_T + C_T - 3/2. So (T3) holds iff X_T Y_T l = 0.\n- B_T C_T l = x1 e1 + g z e2 and C_T B_T l = x1 e1 + g x2 c. When x1 = 0: if g = 0 both vanish; if z = 0 take X = B; if x2 = 0 take X = C.\n- Since |X| = 11, Lemma T gives l in S_X, contradicting S_A cap S_X = C psi (Corollary 3.56(4)).\nRealness in (i-gen): multiply e2, c and e3 by a common phase to make x2 > 0. Then z = -x1^2/(g x2) < 0, and h x3 = z - g x2 is real.",
+            "checks": "Follows from D20-3 and the block bookkeeping. igen_tail.py confirms numerically that (i-gen) tails exist (2-parameter family) and have no pair with 8 blocks. The blow-ups of d = 19 realizations would land in the all-9-blocks case with q = l_B = l_C orthogonal to S_A, consistent with the theorem. No test realization has partition (10,11,11) in d = 20, so the statement is vacuously consistent with them.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/igen_tail.py"
+            ]
+          },
+          {
+            "id": "D20-5",
+            "statement": "Theorem B'. A positive (10,10,11) realization in dimension 20 (contexts A1, A2 with 10 events, C with 11) has no eight common trine planes. Every pair has exactly nine blocks: (A1,A2) has 9 blocks + a one-dimensional joint complement J; (Ai,C) has 9 blocks + a one-dimensional C-sector. The same conclusion (no common trines, every pair 9 blocks) holds for (10,10,10) in dimension 20.",
+            "status": "proved",
+            "proof": "Setup: Corollary 3.56(3) gives that all intersections equal C psi.\n- Pair (A1,A2): 2b + 2(9 - b) + dim J = 19, so dim J = 1.\n- Pair (Ai,C): b + s_A = 9, b + s_C = 10 and 2b + s_A + s_C = 19, so there is no joint complement.\n- Theorem 3.53(a) gives b >= 8, and b <= 9. If b = 8, then sigma = 0 and the blocks are common trines (as in D20-2).\nCommon trines are impossible. Suppose eight common trines exist, whatever the block counts. Then T has dimension 3, A1_T = C l1, A2_T = C l2, C_T is a plane, and tr(A1_T A2_T C_T) = <l1|l2><l2|C_T l1> = 0.\n- If l1 is orthogonal to l2: apply Lemma T with A = A1, X = C. Then 2 C_T E_T l1 = C_T l1 + 2<l2|l1> C_T l2 = C_T l1, which is (T3).\n- If <l2|C_T l1> = 0: apply Lemma T with A = A1, X = A2 (|X| = 10). Then 2 P_{l2} E_T l1 = (<l2|l1> + 2<l2|C_T l1>) l2 = P_{l2} l1, which is (T3).\n- (T1) and (T2) hold as in D20-4. Lemma T gives l1 in S_X, contradicting Corollary 3.56(3).\n- So there are no common trines, no pair has 8 blocks, and every pair has 9.\n(10,10,10) in d = 20: the tail consists of three lines with zero triple product, so some l_i is orthogonal to l_j. With A = A_i and X = A_k (k the third index), 2 P_{lk} E_T l_i = P_{lk} l_i, and the same argument applies.",
+            "checks": "Follows from D20-3. Its hypotheses for |X| = 10 (degree bound 3, s(10 - s) <= 20) were re-derived. No test realization has these partitions in d = 20, so the statement is vacuously consistent with them.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          },
+          {
+            "id": "D20-6",
+            "statement": "Lemma P (exact pairs). In any realization, let X and Z be two contexts with Pi_Z E Pi_X = 0, equivalently E S_X orthogonal to S_Z (the condition is symmetric). Let X+ and Z+ be the events of positive probability. Then:\n(1) <g_x|g_z> = 3 s_x s_z on every X–Z edge;\n(2) f_Z(x) = 1/3 for x in X+, and f_X(z) = 1/3 for z in Z+;\n(3) sum over z in Z of c_z |N_{X+}(z)| = |X+|/3, while |N_{X+}(z)| >= 3 for z in Z+, with equality iff those three neighbours are rigid;\n(4) so if |X+| <= 11, some z in Z+ has exactly three X-neighbours, all rigid; X contains >= 3 rigid events, and by Theorem 3.1 both other contexts have >= 12 events of positive probability. The same holds with X and Z exchanged.\nOne-sided version: (3)–(4) only need f_Z <= 1/3 on X+ and f_X >= 1/3 on Z+. Consequence: in every realization with at most 32 positive events, Pi_Z E Pi_X != 0 for every pair of contexts.",
+            "status": "proved",
+            "proof": "(1) Triangle-freeness gives G_xz = 3 s_x s_z + 2<g_x|E|g_z> on edges, and <g_x|E|g_z> = <g_x|Pi_X E Pi_Z|g_z> = 0.\n(2) Expand psi in Z: s_x = sum_z G_xz s_z = 3 s_x · (sum over N_Z(x) of c_z). Expand psi in X for z in the same way.\n(3) Double counting: sum_z c_z |N_{X+}(z)| = sum over x in X+ of sum over N_Z(x) of c_z = sum over x in X+ of f_Z(x) = |X+|/3. For z in Z+, 1/3 = f_X(z) <= |N_{X+}(z)|/9, since c <= 1/9.\n(4) If every z in Z+ had >= 4 positive X-neighbours, the weighted average would be >= 4 > |X+|/3. Theorem 3.1 says three rigid events force at least 12 events in each other context.\nInstances:\n- the equality case of Theorem 3.53;\n- Lemma 3.54: only (H)(ii) is needed for |W| >= 12;\n- Theorem 1.8: E S_C = Q_AC/2 is orthogonal to S_B, so |B| >= 12.",
+            "checks": "check_exactpairs.py, on all 7 test realizations:\n- The pairs with ||Pi_Z E Pi_X|| < 1e-9 are exactly: (9,12) of H33 (both), (10,12) of both point blow-ups, (9,13) of the B-C blow-up (both).\n- In these, |f - 1/3| <= 1.8e-15 and identity (3) holds to 6e-15.\n- The smaller side has 8 or 9 rigid events, and the other contexts have >= 12.\n- All other pairs have norm 0.15–0.5, including every pair of the certified (10,11,29), (11,11,16), (11,11,14).\nNo counterexample.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/check_exactpairs.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          },
+          {
+            "id": "D20-7",
+            "statement": "Corollary P2 (Theorem 3.55 extended to 11-event contexts). In a positive realization, let |X| <= |Y| with dim(S_X cap S_Y) = |X| - 8 (equality in Theorem 3.53(b)), and let Z be the third context. Then (X, Z) is an exact pair, so:\n(a) |X| <= 11 implies |Y| >= 12 and |Z| >= 12, and X has >= 3 rigid events;\n(b) |Z| <= 11 implies |X| >= 12 and |Y| >= 12.\nConsequently:\n(c) any two contexts with at most 11 events each satisfy dim(S_X cap S_Y) <= min(|X|,|Y|) - 9;\n(d) in an (11,11,11) realization, in every dimension, all three pairwise intersections have dimension <= 2. More generally, any two 11-event contexts meet in dimension <= 2, whatever the third context.",
+            "status": "proved",
+            "proof": "By Theorem 3.53(c), S_X = C psi (+) cap (+) span(u_1..u_8) (X has no sector). F = 3/2 on the trine planes and F = 2 on the cap (Pi_X = Pi_Y = 1 there, and Pi_Z is orthogonal to the cap). So E g_x = (1/2) P_cap g_x, which lies in the cap and is orthogonal to S_Z. Hence Pi_Z E Pi_X = 0, and D20-6 gives (a) and (b).\n(c) If |X| <= |Y| <= 11 and k = |X| - 8, then (a) gives |Y| >= 12, a contradiction. Together with k <= |X| - 8 from Theorem 3.53(b), this leaves k <= |X| - 9.\n(d) is (c) with |X| = 11.\nThis contains the inequality parts of Theorem 3.55(a) (|X| = 10 gives |Z| >= 12) and 3.55(b) (|Z| = 10 gives |X| >= 12), and it reproves Corollary 3.56(1),(3),(4). It does not recover the AG(2,3) description of the equality case.",
+            "checks": "check_onethird.py: every equality pair of H33 and of the three blow-ups is a 1/3-pair to 2e-15.\n- The identity sum_z c_z |N_X(z)| = |X|/3 holds, with values 3, 4, 10/3, 13/3 as predicted.\n- Whenever |X| or |Z| <= 11, the predicted rigid events and the degree-3 event exist. Example: the (10,13) blow-up pair has X with 8 rigid events, min degree 3, |Y| = 13, |Z| = 12.\n- In the certified examples every (11,11) and (10,11) pair has k = 1 <= min - 9.\nNo counterexample.",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/check_onethird.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          },
+          {
+            "id": "D20-8",
+            "statement": "Partial structure of the open case (i-gen): (10,11,11), d = 20, eight common trine planes, x1 = <q|l> != 0. Here v1 = B_T l, v2 = 2 B_T E_T l, nu_B = ||v1||^2, and w-hat is the B-sector direction of (A,B).\n- x1^2 <= 1/8, and all tail data can be taken real.\n- Each B-tail is real up to one phase per event: Im(conj(<e1|g_b>) <e2|g_b>) = 0.\n- v2 = sqrt(nu_B) v1-hat + (2 x1 sqrt(nu_B)/x2) w-hat, so Delta_B := ||v2||^2 - nu_B = 4x1^2 + 4g^2 z^2, Delta_C = 4x1^2 + 4g^2 x2^2, and ||v2||^2 <= 1.\n- For a B-tail with coordinates (u, w) along (v1-hat, w-hat): 1 - 9c_b = u^2 + w^2 + 2 eps u w, with eps = 4 x1 nu_B / x2 <= 1.\n- For every a in A and X in {B, C}: f_X(a) <= (2c_a + Delta_X (1 - 9c_a)) / (6c_a + Delta_X (1 - 9c_a)).\n- 3c_a(2 - 3(f_B(a) + f_C(a))) = |lambda_a|^2 (nu_B + nu_C - 4||Q_a h||^2), where Q_a projects onto span N_B(a) (+) span N_C(a). Hence f_B(a) + f_C(a) <= 2/3 whenever nu_B + nu_C >= 1.",
+            "status": "proved",
+            "proof": "- x1^2 <= 1/8: Theorem 3.53(a) for (B,C), whose only non-trine block is (e2, c) with kappa = g, gives 2x1^2 = g(1-g)|<m|l>|^2 - g(1+g)|<p|l>|^2 <= g(1-g) <= 1/4.\n- Realness of B-tails: B-row identity w.r.t. C: M(N)W_b = (sqrt3 s_b, Gamma beta_b) with W_b = (sqrt3 s_b, K* beta_b) and K = Gamma + 2 p r^T. The left side is Hermitian, so beta* K Gamma beta is real, i.e. Im(<t_b|l><C_T l|t_b>) = x1(g z - x2) Im(conj(beta1) beta2) = 0, and g z - x2 = -(x1^2 + x2^2)/x2 != 0.\n- v2 and Delta: direct computation from B_T C_T l = x1 e1 + g z e2 and g z = -x1^2/x2. ||v2|| <= 1 is Lemma 3.3 summed over A.\n- The quadratic form is 4||E_T t||^2 = ||t||^2 + 8 Re(<t|l><l|C_T t>), written in the rotated basis.\n- The f_X(a) bound: M(X) = diag(3, nu + Delta) and M(N_a) w_a = diag(1, nu) w_a give M(N_a^c) w_a = diag(2, Delta) w_a. Cauchy–Schwarz for the PSD matrix M(N_a^c) with e1 gives 12c_a <= 3(1 - f)(6c_a + Delta |lambda_a|^2).\n- The last identity: from the reflection form, R_a g_a = 3 s_a psi + 2 lambda_a h and Q_a R_a = Q_a, so 3 s_a Q_a psi + 2 lambda_a Q_a h = (g_a + 3 s_a psi + 2 lambda_a h)/2. Take inner products with psi and h, eliminate <psi|Q_a h>, and use <l|E|l> = nu_B + nu_C - 1/2 and ||h|| = 1/2.",
+            "checks": "igen_tail.py samples 718 admissible tails and finds: |tr(A_T B_T C_T)| < 1e-16, eps <= 0.9998, ||v2_B||^2 and ||v2_C||^2 <= 1, and F_T eigenvalues in [1, 1.333], [1.432, 1.992], [2.008, 2.235]. The general row/column/Gram formulas are checked on the blow-ups (check_shape_i.py).",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/igen_tail.py",
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          },
+          {
+            "id": "D20-9",
+            "statement": "Erratum to exclusions/13, section 6, 'Spectral moments'. The example spectrum {2, (3/2)^18} for n = 32, d = 20 violates the stated moment sum f(f - 3/2)^2 = (n - 27)/4 = 5/4 (it gives 1/2). It also gives sum f(f-1)(f-2) = -6.75 instead of 6 Re tr(A'B'C') = -6. A correct example satisfying all three moments (sum f = 29, 5/4, -6) is {1, 2, 2, (3/2)^16}. The remark's conclusion ('the moments alone exclude nothing') is unaffected.",
+            "status": "proved",
+            "proof": "Arithmetic.\n- {2, (3/2)^18}: sum f = 29; sum f(f - 3/2)^2 = 2 · 1/4 = 1/2; sum f(f-1)(f-2) = 18 · (3/2)(1/2)(-1/2) = -27/4.\n- {1, 2, 2, (3/2)^16}: sum f = 1 + 4 + 24 = 29; sum f(f - 3/2)^2 = 1/4 + 2 · 2 · 1/4 = 5/4; sum f(f-1)(f-2) = 16 · (-3/8) = -6.\nThe second spectrum is the F-spectrum of a shape-(i) tail with nu_B + nu_C + g^2 = 1 (cubic (f-1)(f-2)^2).",
+            "checks": "Checked with numpy (one-line script, output recorded in NOTES.md entry 8).",
+            "files": [
+              "/tmp/claude-0/s/787916103361/scratchpad/min30/round2/d20/NOTES.md"
+            ]
+          }
+        ],
+        "dead_ends": "- **Linear trace identities.** Lemma 1.4's slack, Theorem 3.53(a) for the three pairs, and ranks: in (10,11,11) with d = 20 every such identity reduces to Theorem 3.53(a) plus rank counts. They carry no information beyond the projection level, so a proof must use the orthogonality pattern pointwise.\n- **Per-event identities in shape (i).** Theorem 3.53(d) and Lemma 1.1 for every event follow automatically from the tail geometry: both sides depend only on T and on |lambda_a|^2 = 1 - 9c_a.\n- **Case (i-gen).** The sign arguments of Lemma T fail because ||v2||^2 > nu. The best bounds obtained are:\n  - f_X(a) <= 1/3 + O(Delta (1 - 9c_a)/c_a);\n  - f_B(a) + f_C(a) <= 2/3 when nu_B + nu_C >= 1.\n\n  Neither yields the degree bounds needed for connectivity without an explicit near-rigid version of Theorem 3.1.\n  - The combined D-graph D_B ∪ D_C carries two different constants K_B != K_C, so the RS = 1 normalisation does not close.\n  - The B–C row identity only gives that the tails are real.\n- **(11,11,11) in d = 20.** All neighbourhood masses are <= 1/3 (Proposition 1.15), so the one-sided Lemma P only gives a weighted average degree below 4 per pair. That is no contradiction.\n- **\"Un-blowing\" when q ⊥ S_A.** This was meant to show that every (10,11,11) realization in d = 20 with q ⊥ S_A is a blow-up of a d = 19 realization. It cannot be proved this way: the projections onto q^⊥ satisfy the trace condition but do not provide orthonormal bases, and q's B-coordinates need not concentrate on a twin pair.\n- **Spanning-pair statement.** The claim \"|X| = 10, S_X ∩ S_Y = C psi and S_X + S_Y = everything force |Z| >= 12\" would also exclude d = 19, so it is as hard as the main problem.\n- **Stability of Lemma P.** The bound |f - 1/3| <= (2/3)||Pi_Z E Pi_X|| sqrt(f/c_x) needs an explicit near-rigid Theorem 3.1. The repository's epsilon is non-explicit, so no quantitative version follows.\n- **Overall.** By D20-1, nothing specific to d = 20 can exclude the (10,11,11) shape-(ii) subcase q = l_B = l_C ⊥ S_A without also settling d = 19.",
+        "next_ideas": "1. **Case (i-gen)** is the only common-trine configuration left in (10,11,11) with d = 20. It is an explicit normal form: 8 trines plus a real 3-dimensional tail with two parameters (g, x1, x2 with one constraint). A cheap targeted numerical feasibility test in this normal form, using the binary edge condition as in search/extremal_binary.py, would either give strong evidence against it or produce a 32-event GHZ graph. Analytically, try a Lemma-T variant for the pair (B,C): the cap q plays the role of a pair sector there, the B- and C-tails are real, and v2 - v1 lies along the B-sector w-hat. Then try a combined D-graph on A with edges of D_B ∪ D_C and constants K_B, K_C.\n2. **Explicit near-rigid Theorem 3.1** (three events with c > (1 - eps)/9 force >= 12 in the other contexts, with an explicit eps). Lemma P then becomes a stability theorem: a small ||Pi_Z E Pi_X|| with a side of <= 11 events is impossible. This is the \"stability version of Lemma 3.54\" asked for in exclusions/13, in a much simpler form.\n3. **(10,10,11) in d = 20, shape (ii).** This is the only one of the three d = 20 targets that is not a blow-up of anything. Study the one-dimensional joint complement j of (A1,A2): E j = Pi_C j - (3/2) j, and C^20 = S_A1 + S_A2 (+) C j. The subcase j ∈ S_C (the analogue of q ⊥ S_A) looks closest to an exact pair. Theorem B' already removes every trine configuration.\n4. **Apply Lemma P and Corollary P2 to the other partitions.** Use them for (11,11,11), (11,11,12), etc. in d >= 21, and in the pair-reduction SDP (Proposition 3.52): an extendable (11,11) pair must have k <= 2, and an extendable (10, any) pair with a third context of <= 11 events must have k = 1.\n5. **Use D20-1 in reverse.** A d = 19 argument automatically gives the q ⊥ S_A part of (10,11,11) in d = 20. Conversely, effort on (10,11,11) in d = 20 should target the configurations that are not blow-ups: q not orthogonal to S_A, and case (i-gen).\n6. **Repository cleanups for the orchestrator.** Theorem 3.55 and the inequality parts of Lemma 3.54 and Theorem 1.8 can all be replaced by Lemma P plus Theorem 3.1. Theorem 3.7 has the shorter proof via Lemma T (endpoints included, so Proposition 3.6(3) is no longer needed for it). Correct the spectral-moment example in section 6 of exclusions/13 (D20-9)."
+      },
+      "verdicts": null
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Attack"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "attack:stability",
+      "phaseIndex": 1,
+      "phaseTitle": "Attack",
+      "agentId": "ab62b4f2d46092d31",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1798052953606,
+      "queuedAt": 1798052953598,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I proved that the \"8 blocks + A-sector\" sub-case (S18) cann…",
+      "promptPreview": "You are a research mathematician working on an open problem. First read the briefing /tmp/claude-0/s/787916103361/scratchpad/min30/CONTEXT2.md completely (the ROUND 2 UPDATE and the CACHING RULE at its end are binding), then /home/user/threecontext/exclusions/13-pair-reduction.md completely, then the other repository files that matter for your direction (exclusions/01-basic-bounds.md, 02-projectio…",
+      "promptFramed": true,
+      "lastProgressAt": 1798057417726,
+      "tokens": 356228,
+      "toolCalls": 55,
+      "durationMs": 4464118,
+      "resultPreview": "{\"summary\":\"I proved that the \\\"8 blocks + A-sector\\\" sub-case (S18) cannot occur in any open partition. Together with a short observation on k = 2, this gives the following. In every realization, with all events of positive probability, of (10,10,10), (10,10,11), (10,10,12) or (10,11,11), every pair (A, Y) with a 10-event context A satisfies S_A ∩ S_Y = Cψ and has exactly nine principal-angle blo…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "attack:dim19",
+      "phaseIndex": 1,
+      "phaseTitle": "Attack",
+      "agentId": "aaf65144d5acfa84e",
+      "model": "claude-opus-5-5",
+      "state": "error",
+      "startedAt": 1798052953607,
+      "queuedAt": 1798052953599,
+      "attempt": 1,
+      "lastToolName": "Bash",
+      "lastToolSummary": "grep -rn -i \"strongly connected\\|strong connect\\|closed set…",
+      "promptPreview": "You are a research mathematician working on an open problem. First read the briefing /tmp/claude-0/s/787916103361/scratchpad/min30/CONTEXT2.md completely (the ROUND 2 UPDATE and the CACHING RULE at its end are binding), then /home/user/threecontext/exclusions/13-pair-reduction.md completely, then the other repository files that matter for your direction (exclusions/01-basic-bounds.md, 02-projectio…",
+      "promptFramed": true,
+      "lastProgressAt": 1798058422467,
+      "error": "You've hit your 5-hour limit · resets 11:50pm (UTC)",
+      "tokens": 169893,
+      "toolCalls": 60,
+      "durationMs": 5468249
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "attack:d20",
+      "phaseIndex": 1,
+      "phaseTitle": "Attack",
+      "agentId": "a18a920af76043449",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1798052953607,
+      "queuedAt": 1798052953599,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Direction: dimension 20, partitions (10,11,11), (11,11,11),…",
+      "promptPreview": "You are a research mathematician working on an open problem. First read the briefing /tmp/claude-0/s/787916103361/scratchpad/min30/CONTEXT2.md completely (the ROUND 2 UPDATE and the CACHING RULE at its end are binding), then /home/user/threecontext/exclusions/13-pair-reduction.md completely, then the other repository files that matter for your direction (exclusions/01-basic-bounds.md, 02-projectio…",
+      "promptFramed": true,
+      "lastProgressAt": 1798057843318,
+      "tokens": 334295,
+      "toolCalls": 48,
+      "durationMs": 4889099,
+      "resultPreview": "{\"summary\":\"Direction: dimension 20, partitions (10,11,11), (11,11,11), (10,10,11). The headline target (exclude (10,11,11) in d = 20) turns out to be at least as hard as the main open problem. Blowing up any B–C edge (Proposition 1.10) of a hypothetical (10,10,10) realization in d = 19 gives a positive (10,11,11) realization in d = 20 (D20-1). So a proof of the target would also prove d_min = 20,…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verify:stability",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a4b62cfe1d8650982",
+      "model": "claude-opus-5-5",
+      "state": "error",
+      "startedAt": 1798057417764,
+      "queuedAt": 1798057417761,
+      "attempt": 1,
+      "lastToolName": "Bash",
+      "lastToolSummary": "cd /tmp/claude-0/s/787916103361/scratchpad/min30/round2/ver…",
+      "promptPreview": "You are an adversarial referee for an open problem in quantum contextuality / graph theory. Read the briefing /tmp/claude-0/s/787916103361/scratchpad/min30/CONTEXT2.md and /home/user/threecontext/exclusions/13-pair-reduction.md (small computations only, files only under /tmp/claude-0/s/787916103361/scratchpad/min30/round2/verify-stability/, no repository edits, no git). Keep a running file /tmp/cl…",
+      "promptFramed": true,
+      "lastProgressAt": 1798058225368,
+      "error": "You've hit your 5-hour limit · resets 11:50pm (UTC)",
+      "tokens": 240384,
+      "toolCalls": 29,
+      "durationMs": 807604
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:d20",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a078a2380b6b4623b",
+      "model": "claude-opus-5-5",
+      "state": "error",
+      "startedAt": 1798057843326,
+      "queuedAt": 1798057843323,
+      "attempt": 1,
+      "lastToolName": "Bash",
+      "lastToolSummary": "cd /tmp/claude-0/s/787916103361/scratchpad/min30/round2/ver…",
+      "promptPreview": "You are an adversarial referee for an open problem in quantum contextuality / graph theory. Read the briefing /tmp/claude-0/s/787916103361/scratchpad/min30/CONTEXT2.md and /home/user/threecontext/exclusions/13-pair-reduction.md (small computations only, files only under /tmp/claude-0/s/787916103361/scratchpad/min30/round2/verify-d20/, no repository edits, no git). Keep a running file /tmp/claude-0…",
+      "promptFramed": true,
+      "lastProgressAt": 1798058419057,
+      "error": "You've hit your 5-hour limit · resets 11:50pm (UTC)",
+      "tokens": 153372,
+      "toolCalls": 14,
+      "durationMs": 575731
+    }
+  ],
+  "totalTokens": 1254172,
+  "totalToolCalls": 206
+}

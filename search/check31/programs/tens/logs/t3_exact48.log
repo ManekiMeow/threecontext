@@ -1,0 +1,5 @@
+49: 4|4 patterns 2 | A) largest -0.1512413237577465 | B) matrices 0 semidefinite 0 nodes 0 largest sum of nine r_i <= None
+48: 44|44 patterns 20 | A) largest -0.07161976636663618 | B) matrices 2398 semidefinite 2386 nodes 403374 largest sum of nine r_i <= -0.08865164
+48: 44|3 patterns 3 | A) largest -0.1422402170967136 | B) matrices 0 semidefinite 0 nodes 0 largest sum of nine r_i <= None
+48: 3|44 patterns 11 | A) largest -0.1368892804206573 | B) matrices 0 semidefinite 0 nodes 0 largest sum of nine r_i <= None
+48: 3|3 patterns 2 | A) largest -0.20789405944907338 | B) matrices 0 semidefinite 0 nodes 0 largest sum of nine r_i <= None

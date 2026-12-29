@@ -1,0 +1,25 @@
+graphs 419 {'drop leaf': 410, 'drop no leaf': 9} 700s
+E swapped.py:apply:83        rows   185  met with nonzero value   183  largest relative deviation 1.5e-14  lowest relative value/eigenvalue 0.0e+00  deviating 0
+E swapped.py:apply:89        rows     3  met with nonzero value     3  largest relative deviation 8.7e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+E swapped_twice.py:apply:43  rows     1  met with nonzero value     1  largest relative deviation 7.0e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+E wedges.py:apply:130        rows     1  met with nonzero value     1  largest relative deviation 2.3e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+E wedges.py:apply:70         rows    44  met with nonzero value    42  largest relative deviation 3.1e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+E wedges.py:apply:82         rows    68  met with nonzero value    65  largest relative deviation 3.9e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+G pathcov.py:apply:30        rows   636  met with nonzero value   588  largest relative deviation 9.4e-16  lowest relative value/eigenvalue -3.8e-16  deviating 0
+G pathcov.py:apply:63        rows   274  met with nonzero value   219  largest relative deviation 2.3e-15  lowest relative value/eigenvalue -9.9e-16  deviating 0
+G pathcov.py:apply:71        rows     1  met with nonzero value     1  largest relative deviation 5.5e-15  lowest relative value/eigenvalue 0.0e+00  deviating 0
+G swapped.py:apply:77        rows   860  met with nonzero value   850  largest relative deviation 8.2e-16  lowest relative value/eigenvalue -1.2e-15  deviating 0
+G swapped_twice.py:apply:42  rows    44  met with nonzero value    42  largest relative deviation 6.3e-16  lowest relative value/eigenvalue -7.2e-16  deviating 0
+G wedges.py:apply:101        rows    24  met with nonzero value    23  largest relative deviation 8.3e-16  lowest relative value/eigenvalue -1.8e-15  deviating 0
+G wedges.py:apply:57         rows   636  met with nonzero value   588  largest relative deviation 8.6e-16  lowest relative value/eigenvalue -1.6e-15  deviating 0
+I pathcov.py:apply:28        rows  1242  met with nonzero value  1138  largest relative deviation 4.8e-16  lowest relative value/eigenvalue -5.9e-01  deviating 0
+I pathcov.py:apply:35        rows    88  met with nonzero value    84  largest relative deviation 7.8e-15  lowest relative value/eigenvalue -5.5e-01  deviating 0
+I swapped.py:apply:90        rows    53  met with nonzero value    51  largest relative deviation 7.7e-16  lowest relative value/eigenvalue -4.5e-16  deviating 0
+I swapped.py:apply:91        rows    53  met with nonzero value    51  largest relative deviation 7.9e-15  lowest relative value/eigenvalue -7.9e-15  deviating 0
+I wedges.py:apply:132        rows    29  met with nonzero value    29  largest relative deviation 1.1e-15  lowest relative value/eigenvalue -6.0e-16  deviating 0
+I wedges.py:apply:60         rows  1272  met with nonzero value  1176  largest relative deviation 3.1e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+I wedges.py:apply:63         rows   636  met with nonzero value   581  largest relative deviation 4.5e-16  lowest relative value/eigenvalue -6.0e-01  deviating 0
+I wedges.py:apply:80         rows  1022  met with nonzero value   938  largest relative deviation 4.5e-16  lowest relative value/eigenvalue 0.0e+00  deviating 0
+I wedges.py:apply:85         rows   194  met with nonzero value   187  largest relative deviation 3.2e-16  lowest relative value/eigenvalue -7.3e-01  deviating 0
+I wedges.py:apply:90         rows   194  met with nonzero value   187  largest relative deviation 4.5e-16  lowest relative value/eigenvalue -2.1e-16  deviating 0
+117 MB

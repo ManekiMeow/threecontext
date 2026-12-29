@@ -1,0 +1,4 @@
+x in C, degrees (3,5): p_x | claim < 0.1056 | evaluations 87 feasible 0 | largest none feasible, best margin -0.00188
+x in C, degrees (4,5): p_x | claim < 0.1013 | evaluations 80 feasible 0 | largest none feasible, best margin -0.00338
+x in C, degrees (3,5): 18p_x+6p(N_A(x)) | claim < 4.0 | evaluations 81 feasible 0 | largest none feasible, best margin -0.00239
+x in C, degrees (4,5): 18p_x+6p(N_A(x)) | claim < 4.0 | evaluations 72 feasible 0 | largest none feasible, best margin -0.00422

@@ -1,0 +1,6 @@
+SLSQP best min(theta_AC, theta_BC) = 0.572822
+after Newton polish: |tr(PA PB PC) + 1/8| = 5.7e-17
+squared cosines (A,B): [0.25 0.25]  theta_AB = 0.0e+00
+squared cosines (A,C): [0.598911 0.026089]  theta = 0.572822
+squared cosines (B,C): [0.598911 0.026089]  theta = 0.572822
+theta sum = 1.1456 (<= 1.86), min of three = 0.0000 (< 0.54)

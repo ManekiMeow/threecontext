@@ -1,0 +1,12 @@
+cases 15
+  YZM                                max 1.69e-15 (15)
+  G o K                              max 2.19e-16 (15)
+  YZSIGN                             max 2.71e-15 (15)
+  YZR first                          max 7.22e-16 (193)
+  YZR tail                           max 7.22e-16 (193)
+  YZDEG                              max 1.42e-15 (188)
+  YZT2                               max 6.94e-16 (2298)
+  YZSA                               max 1.17e-15 (2298)
+  YZ3P                               max 1.19e-15 (2298)
+  TC-i: ss' - |t||t'| (<=0)          max -1.67e-01 (1880)
+  TC-ii: 3ss' - |t||t'| (<=0)        max -4.88e-01 (57)

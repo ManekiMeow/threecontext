@@ -1,0 +1,157 @@
+1|tens|logs/reg_enum.log|g++ -O3 -march=native -o reg_enum reg_enum.cpp && TWINS=1 ./reg_enum 4 1000 reg4_all.txt
+1|rest|logs/build_XYZ.log|python3 build_model.py XYZ joint_five_XYZ.json.gz XYZ --localize --cycles --triples --paths --frames --conditional --variance && python3 plain.py XYZ
+1|rest|logs/build_YZv.log|python3 build_model.py YZ joint_five_YZ_variance.json.gz YZv --localize --cycles --triples --paths --frames --conditional --variance
+1|rows/spectral|../logs/formal_1.log|python3 formal.py 1
+1|rows/spectral|../logs/formal_2.log|python3 formal.py 2
+1|rows/spectral|../logs/formal_3.log|python3 formal.py 3
+1|rows/neighbors|../logs/nb_build_XYZ.log|python3 build_case.py XYZ
+1|rows/neighbors|../logs/yz_nb_build.log|python3 build_case.py YZ
+1|rows/neighbors|../logs/nb_eq_build.log|python3 build_eq.py XYZ
+2|expansion|logs/hall_check.log|python3 hall_check.py
+2|expansion|logs/hall_second.log|python3 hall_second.py
+2|expansion|logs/pair_check.log|python3 pair_check.py
+2|expansion|logs/no_filter.log|python3 no_filter.py
+2|expansion|logs/small_certs.log|python3 small_certs.py
+2|expansion|logs/one_step_logic.log|python3 one_step_logic.py
+2|expansion|logs/far_exact.log|python3 far_exact.py
+2|expansion|logs/counts_rows.log|python3 counts_rows.py
+2|expansion|logs/h33_test.log|python3 h33_test.py
+2|tens|logs/t1_exact.log|python3 t1_exact.py
+2|tens|logs/t1_open.log|python3 t1_open.py
+2|tens|logs/t3_cert_check.log|python3 t3_cert_check.py
+2|tens|logs/t3_count.log|python3 t3_count.py
+2|tens|logs/t3_exact48.log|python3 t3_exact48.py
+2|tens|logs/realization_test.log|python3 realization_test.py
+2|tens|logs/t3_edges.log|python3 t3_edges.py
+2|tens|logs/t2_cert.log|python3 t2_cert.py check
+2|tens|logs/t3_canon.log|g++ -O2 -o t3_canon t3_canon.cpp && ./t3_canon reg4_all.txt 4 && ./t3_canon ../rows/floors/reg3_twins.txt 3
+2|tens|logs/t3_reg_exact.log|g++ -O2 -o t3_reg_exact t3_reg_exact.cpp && ./t3_reg_exact ../rows/floors/reg3_twins.txt && ./t3_reg_exact reg4_all.txt
+2|tens|logs/t3_dfs.log|g++ -O3 -march=native -o t3_dfs t3_dfs.cpp && python3 t3_dfs_input.py && ./t3_dfs
+2|caps|logs/c1_caps.log|python3 c1_caps.py
+2|caps|logs/c2_cubic.log|python3 c2_cubic.py
+2|caps|logs/c34_two_step.log|python3 c34_two_step.py
+2|caps|logs/c34_real.log|python3 c34_real.py
+2|caps|logs/c5_simplex.log|python3 c5_simplex.py
+2|caps|logs/c6_supply.log|python3 c6_supply.py
+2|caps|logs/c6_screen.log|python3 c6_screen.py
+2|caps|logs/c7_rows.log|python3 c7_rows.py
+2|caps|logs/c9_triples.log|python3 c9_triples.py
+2|caps|logs/c123_table.log|python3 c123_table.py
+2|caps|logs/c8_names_34.log|python3 c8_names.py 34
+2|caps|logs/c8_names_X.log|python3 c8_names.py X
+2|caps|logs/c8_names_XYZ55.log|python3 c8_names.py XYZ55
+2|caps|logs/c8_names_XYZ.log|python3 c8_names.py XYZ
+2|spectral|logs/s1_exact.log|python3 s1_exact.py
+2|spectral|logs/s1_num.log|python3 s1_num.py
+2|spectral|logs/s2_exact.log|python3 s2_exact.py
+2|spectral|logs/s4_exact.log|python3 s4_exact.py
+2|spectral|logs/s5_args.log|python3 s5_args.py
+2|spectral|logs/s5_formal.log|python3 s5_formal.py
+2|spectral|logs/identities.log|python3 identities.py
+2|spectral|logs/residual_ident.log|python3 residual_ident.py
+2|spectral|logs/s3_exact.log|python3 s3_exact.py ../rows/floors/reg3.txt
+2|rest|logs/r1_own.log|python3 r1_own.py
+2|rest|logs/r1_test.log|python3 r1_test.py
+2|rest|logs/r2_block34.log|python3 r2_block34.py
+2|rest|logs/r2_domains.log|python3 r2_domains.py
+2|confirm|logs/certs.log|python3 certs.py
+2|confirm|logs/massf.log|gcc -O2 -o aut aut.c && python3 massf.py
+2|confirm|logs/reg_float.log|python3 reg_float.py
+2|confirm|logs/spectra.log|python3 spectra.py
+2|confirm|logs/b_yzv.log|python3 -B -S b_yzv.py
+2|confirm|logs/controls_1.log|python3 runctl2.py 900 300 control_neighbor_projection control_simplex_energy control_simplex_two control_list_means control_defect_pair control_terminal control_tensor review_joint_localize control_triples
+2|confirm|logs/controls_2.log|python3 runctl2.py 900 300 control_incidence review_joint_frame_control review_joint_defect_control control_residual control_triples_stars control_triples_missed control_triples_amplitude control_capacity control_edge_totals control_terminal_projection
+2|confirm|logs/controls_3.log|python3 runctl2.py 900 300 control_full review_joint_bessel_control control_list_balance control_triples_private control_triples_threshold control_neighbors control_neighbor_frame control_five_marks control_triples_outside
+2|confirm|logs/controls_4.log|python3 runctl2.py 900 300 control_quotient review_joint_contact_control control_triples_packing control_spectral control_triples_witness control_neighbor_root control_harmonic control_neighbor_center control_intervals
+2|confirm|logs/controls_5.log|python3 runctl2.py 900 300 review_joint_centered_control review_joint_total_control control_path_energy control_triples_paths control_scatter control_triples_anchor control_triples_cycles control_split control_inventory
+2|confirm|logs/controls_6.log|python3 runctl2.py 900 300 control_list_frames control_list_variance review_joint_wedge_control control_simplex control_rectangles control_swapped control_marked_population control_rectangle_cov control_inventory_cov
+2|variance|logs/lines57_58.log|python3 lines57_58.py
+2|variance|logs/lines117_121_real.log|python3 lines117_121.py real
+2|variance|logs/lines117_121_YZ.log|python3 lines117_121.py YZ 3
+2|variance|logs/lines117_121_XYZ.log|python3 lines117_121.py XYZ 3
+2|rows/spectral|../logs/poly_exact.log|python3 poly_exact.py
+2|rows/spectral|../logs/q_scalars.log|python3 q_scalars.py
+2|rows/spectral|../logs/cos_scalars.log|python3 cos_scalars.py
+2|rows/spectral|../logs/cap3_sdp.log|python3 cap3_sdp.py
+2|rows/swapped|../logs/cap3.log|python3 cap3.py
+2|rows/types|../logs/types_bounds.log|python3 test_bounds.py
+2|rows/types|../logs/check_hall.log|python3 check_hall.py
+2|rows/types|../logs/squares_certificates.log|python3 squares_certificates.py
+3|rows/base|../logs/base_eq_XYZ.log|python3 t_eq.py XYZ cov.json 0 164
+3|rows/base|../logs/base_pos_XYZ.log|python3 t_pos.py XYZ cov.json 0 40
+3|rows/base|../logs/base_pos_XYZ2.log|python3 t_pos.py XYZ cov.json 40 164
+3|rows/base|../logs/base_gram_XYZ.log|python3 t_gram.py XYZ cov.json 0 40
+3|rows/base|../logs/base_gram_XYZ2.log|python3 t_gram.py XYZ cov.json 40 164
+3|rows/spectral|../logs/spectral_XYZ_cov.log|python3 xyz_area.py XYZ 0 40 ../simplex/cov.txt
+3|rows/swapped|../logs/swapped_XYZ_cov.log|python3 xyz_swapped.py XYZ 1500 0 60
+3|rows/triples|../logs/triples_XYZ_cov.log|python3 xyz_feed.py XYZ ../simplex/cov.txt 0 60
+3|rows/spectral|../logs/spectral_smoke.log|python3 xyz_area.py XYZ 0 1
+3|rows/spectral|../logs/spectral_XYZ.log|python3 xyz_area.py XYZ 0 8
+3|rows/swapped|../logs/swapped_XYZ.log|python3 xyz_swapped.py XYZ 1500
+3|rows/triples|../logs/triples_XYZ.log|python3 xyz_feed.py XYZ ../simplex/g_7.txt 0 40
+3|rows/triples|../logs/variance_XYZ.log|python3 xyz_variance.py ../simplex/g_7.txt 0 8
+3|rows/simplex|../logs/simplex_XYZ.log|python3 run_case.py XYZ g_7.txt 0 40 7
+3|rows/simplex|../logs/simplex_XYZ_cov.log|python3 run_case.py XYZ cov.txt 0 118 11
+3|rows/simplex|../logs/whole_XYZ.log|python3 whole.py XYZ g_7.txt 6
+3|rows/simplex|../logs/corr_XYZ.log|python3 corr.py XYZ g_7.txt cov.txt
+3|rows/types|../logs/types_XYZ.log|python3 test_rows.py XYZ 6
+3|rows/types|../logs/types_XYZ_more.log|python3 test_rows.py XYZ 40
+3|rows/types|../logs/types_XYZ_double.log|python3 test_rows.py XYZ 30 graphs_double.txt
+3|rows/neighbors|../logs/nb_eq_XYZ-0.log|python3 t_eq.py XYZ XYZ 0 7
+3|rows/neighbors|../logs/nb_eq_XYZ-1.log|python3 t_eq.py XYZ XYZ 1 7
+3|rows/neighbors|../logs/nb_eq_XYZ-2.log|python3 t_eq.py XYZ XYZ 2 7
+3|rows/neighbors|../logs/nb_eq_XYZ-3.log|python3 t_eq.py XYZ XYZ 3 7
+3|rows/neighbors|../logs/nb_rows_XYZ-00.log|python3 compare.py XYZ XYZ 0 3
+3|rows/neighbors|../logs/nb_rows_XYZ-01.log|python3 compare.py XYZ XYZ 1 4
+3|rows/neighbors|../logs/nb_rows_XYZ-02.log|python3 compare.py XYZ XYZ 2 5
+3|rows/neighbors|../logs/nb_rows_XYZ-03.log|python3 compare.py XYZ XYZ 3 6
+3|rows/neighbors|../logs/nb_rows_XYZ-04.log|python3 compare.py XYZ XYZ 4 7
+3|rows/neighbors|../logs/nb_rows_XYZ-05.log|python3 compare.py XYZ XYZ 5 8
+3|rows/neighbors|../logs/nb_rows_XYZ-06.log|python3 compare.py XYZ XYZ 1000 20
+3|rows/neighbors|../logs/nb_rows_XYZ-07.log|python3 compare.py XYZ XYZ 1001 21
+3|rows/neighbors|../logs/nb_rows_XYZ-08.log|python3 compare.py XYZ XYZ 1002 22
+3|rows/neighbors|../logs/nb_rows_XYZ-09.log|python3 compare.py XYZ XYZ 1003 23
+3|rows/neighbors|../logs/nb_rows_XYZ-10.log|python3 compare.py XYZ XYZ 1004 24
+3|rows/neighbors|../logs/nb_rows_XYZ-11.log|python3 compare.py XYZ XYZ 1005 25
+3|rows/neighbors|../logs/nb_rows_XYZ-12.log|python3 compare.py XYZ XYZ 1006 26
+3|rows/neighbors|../logs/nb_rows_XYZ-13.log|python3 compare.py XYZ XYZ 1007 27
+3|rows/neighbors|../logs/nb_rows_XYZ-14.log|python3 compare.py XYZ XYZ 1008 28
+3|rows/neighbors|../logs/nb_rows_XYZ-15.log|python3 compare.py XYZ XYZ 1009 29
+3|rows/floors|../logs/floors_all.log|python3 ev_all.py
+3|rows/floors|../logs/floors_rows_XYZ-00.log|python3 ev_claims.py xyz.txt 0 5
+3|rows/floors|../logs/floors_rows_XYZ-01.log|python3 ev_claims.py xyz.txt 1 6
+3|rows/floors|../logs/floors_rows_XYZ-02.log|python3 ev_claims.py xyz.txt 2 7
+3|rows/floors|../logs/floors_rows_XYZ-03.log|python3 ev_claims.py xyz.txt 3 8
+3|rows/floors|../logs/floors_rows_XYZ-04.log|python3 ev_claims.py xyz.txt 4 9
+3|rows/floors|../logs/floors_rows_XYZ-05.log|python3 ev_claims.py xyz.txt 5 10
+3|rows/floors|../logs/floors_rows_XYZ-06.log|python3 ev_claims.py xyz.txt 6 11
+3|rows/floors|../logs/floors_rows_XYZ-07.log|python3 ev_claims.py xyz.txt 7 12
+3|rows/floors|../logs/floors_rows_XYZ-08.log|python3 ev_claims.py xyz.txt 8 13
+3|rows/floors|../logs/floors_rows_XYZ-09.log|python3 ev_claims.py xyz.txt 9 14
+3|rows/floors|../logs/floors_rows_XYZ-10.log|python3 ev_claims.py xyz.txt 10 15
+3|rows/floors|../logs/floors_rows_XYZ-11.log|python3 ev_claims.py xyz.txt 11 16
+3|rows/floors|../logs/floors_rows_XYZ-12.log|python3 ev_claims.py xyz.txt 12 17
+3|rows/floors|../logs/floors_rows_XYZ-13.log|python3 ev_claims.py xyz.txt 13 18
+3|rows/floors|../logs/floors_rows_XYZ-14.log|python3 ev_claims.py xyz.txt 14 19
+3|rows/floors|../logs/floors_rows_XYZ-15.log|python3 ev_claims.py xyz.txt 15 20
+3|rows/base|../logs/yz_base_eq.log|python3 t_eq.py YZ yz.json 0 30
+3|rows/base|../logs/yz_base_pos.log|python3 t_pos.py YZ yz.json 0 12
+3|rows/base|../logs/yz_base_gram.log|python3 t_gram.py YZ yz.json 0 12
+3|rows/simplex|../logs/yz_simplex.log|python3 run_case.py YZ yz.txt 0 30 7
+3|rows/spectral|../logs/yz_spectral.log|python3 xyz_area.py YZ 0 6 ../simplex/yz.txt
+3|rows/triples|../logs/yz_triples.log|python3 xyz_feed.py YZ ../simplex/yz.txt 0 12
+3|rows/types|../logs/yz_types.log|python3 test_rows.py YZ 12 graphs_yz2.txt
+3|rows/swapped|../logs/yz_swapped.log|python3 xyz_swapped.py YZ 1500 0 12 ../simplex/yz.txt
+3|rows/neighbors|../logs/yz_nb_rows-0.log|python3 compare.py YZ YZ 2000 3
+3|rows/neighbors|../logs/yz_nb_rows-1.log|python3 compare.py YZ YZ 2001 4
+3|rows/neighbors|../logs/yz_nb_rows-2.log|python3 compare.py YZ YZ 2002 5
+3|rows/neighbors|../logs/yz_nb_rows-3.log|python3 compare.py YZ YZ 2003 6
+3|rows/floors|../logs/yz_floors_rows-0.log|python3 ev_claims.py yz.txt 0 5
+3|rows/floors|../logs/yz_floors_rows-1.log|python3 ev_claims.py yz.txt 1 6
+3|rows/floors|../logs/yz_floors_rows-2.log|python3 ev_claims.py yz.txt 2 7
+3|rows/floors|../logs/yz_floors_rows-3.log|python3 ev_claims.py yz.txt 3 8
+3|rows|logs/samerows_triples.log|python3 samerows_all.py triples
+3|rows|logs/samerows_spectral.log|python3 samerows_all.py spectral
+3|rows|logs/samerows_swapped.log|python3 samerows_all.py swapped
+3|rows|logs/samerows_floors.log|python3 samerows_all.py floors
+4|rows|logs/table.log|python3 table.py

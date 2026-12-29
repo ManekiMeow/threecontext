@@ -1,0 +1,7 @@
+PART 1 (40 synthetic d=19 models, 20 real / 20 complex):
+  min [tr(P_U' E^2) - sum of 8 smallest (k_j-1/2)^2] = 3.800e+00  (Ky Fan, must be >= 0)
+  block identity tr(P_U'E^2) = sum (1/2+k)^2 pi' + (1/2-k)^2 nu' : max err 7.11e-13
+  E g_x decomposition: max err 3.66e-15;  sum |E v_x|^2 = tr(P_U'E^2): 2.66e-15
+  T_ax = <Eg_a|Eg_x> + 9/4 s_a s_x: 1.05e-15;  Prop 3.83(e) general form: 2.66e-15
+  E psi_M decomposition and |P_U' psi_M|^2 = m - m^2/(1-c_a): 4.16e-16
+PART 2: column identity s_y(1-3f_X(y)) = 2<E psi_N|g_y> on 1598 (event, context) pairs of 21 test realizations: max err 3.34e-15

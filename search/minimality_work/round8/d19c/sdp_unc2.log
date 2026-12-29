@@ -1,0 +1,4 @@
+7 vectors, no hypothesis: 0.222222 (2/9)
+11 vectors, no hypothesis: 0.222222
+7 vectors, Y-uncovered: 0.216000
+11 vectors, Y-uncovered: 0.216000 -> u + u' > 0.05600

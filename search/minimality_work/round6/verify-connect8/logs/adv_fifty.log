@@ -1,0 +1,16 @@
+C8-FIFTY: largest c_x compatible with the pair inequalities (1/11 = 0.090909, 1/12 = 0.083333)
+  omega=0.0200 n=2: max c = 0.006566  (97 feasible optima)  < 1/11
+  omega=0.0200 n=3: max c = 0.083333  (102 feasible optima)  < 1/11
+  omega=0.0200 n=4: max c = 0.090580  (91 feasible optima)  < 1/11
+  omega=0.0200 n=5: max c = 0.066612  (84 feasible optima)  < 1/11
+  omega=0.0200 n=6: max c = 0.025000  (75 feasible optima)  < 1/11
+  omega=0.0205 n=2: max c = 0.006725  (98 feasible optima)  < 1/11
+  omega=0.0205 n=3: max c = 0.083333  (101 feasible optima)  < 1/11
+  omega=0.0205 n=4: max c = 0.090777  (95 feasible optima)  < 1/11
+  omega=0.0205 n=5: max c = 0.067666  (70 feasible optima)  < 1/11
+  omega=0.0205 n=6: max c = 0.025625  (87 feasible optima)  < 1/11
+  omega=0.0300 n=2: max c = 0.009659  (97 feasible optima)  < 1/11
+  omega=0.0300 n=3: max c = 0.083333  (102 feasible optima)  < 1/11
+  omega=0.0300 n=4: max c = 0.094697  (93 feasible optima)  >= 1/11
+  omega=0.0300 n=5: max c = 0.084273  (88 feasible optima)  < 1/11
+  omega=0.0300 n=6: max c = 0.037500  (75 feasible optima)  < 1/11

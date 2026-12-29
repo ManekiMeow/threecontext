@@ -1,0 +1,10 @@
+screened(3,5) 2420
+34   own filter   611 records   611 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen - end classes with (5,5) in the eleven: 0
+X    own filter   979 records   979 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen X end classes with (5,5) in the eleven: 0
+Y    own filter  1073 records  1073 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen Y end classes with (5,5) in the eleven: 0
+Z    own filter  1034 records  1034 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen Z end classes with (5,5) in the eleven: 0
+XY   own filter  1511 records  1511 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen XY end classes with (5,5) in the eleven: 0
+XZ   own filter  1486 records  1486 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen XZ end classes with (5,5) in the eleven: 0
+YZ   own filter  1856 records  1856 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen YZ end classes with (5,5) in the eleven: 0
+XYZ  own filter  2420 records  2420 removed 0 extra 0; own pruning gives the same set: True; rounds 1 families seen XYZ end classes with (5,5) in the eleven: 0
+graphs by exact class {'34': 41, 'X': 40, 'YZ': 72, 'XYZ': 140, 'Y': 49, 'XY': 53, 'Z': 43, 'XZ': 40} with a double five in a ten 117 outside own domain 0 unexpected membership {}

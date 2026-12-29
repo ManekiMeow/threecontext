@@ -1,0 +1,31 @@
+model 29030 4.3
+not assigned {('moment', ''): 352, ('path_cov', ''): 264, ('wedge_same', ''): 132, ('wedge_cross', ''): 102, ('residual', ''): 24}
+graph 0 profiles 698 zero names 18731 failed [] 2.4
+graph 1 profiles 716 zero names 18333 failed [] 2.3
+graph 2 profiles 728 zero names 18288 failed [] 2.4
+graph 3 profiles 746 zero names 17798 failed [] 3.1
+graph 4 profiles 629 zero names 20014 failed [] 3.4
+graph 5 profiles 758 zero names 18016 failed [] 3.6
+graph 6 profiles 701 zero names 18848 failed [] 3.4
+graph 7 profiles 652 zero names 19261 failed [] 3.5
+graph 8 profiles 630 zero names 19951 failed [] 3.3
+graph 9 profiles 679 zero names 19033 failed [] 3.7
+graph 10 profiles 626 zero names 20254 failed [] 3.3
+graph 11 profiles 709 zero names 18350 failed [] 3.5
+check_lists          comparisons      144 nonzero     141 largest 7.0e-15 failed 0
+check_cycles         comparisons       24 nonzero      23 largest 1.2e-13 failed 0
+check_stars          comparisons     4752 nonzero    3276 largest 2.5e-15 failed 0
+check_amplitude      comparisons    14064 nonzero    4815 largest 6.6e-14 failed 0
+check_paths          comparisons    24336 nonzero   17318 largest 1.0e-14 failed 0
+check_private        comparisons    77760 nonzero   36840 largest 9.3e-14 failed 0
+check_threshold      comparisons    53016 nonzero   20136 largest 5.4e-13 failed 0
+check_witness        comparisons    38016 nonzero   20369 largest 1.7e-13 failed 0
+check_packing        comparisons     2640 nonzero    2210 largest 4.0e-14 failed 0
+check_defect_pair    comparisons     4971 nonzero    4969 largest 1.4e-13 failed 0
+check_defect         comparisons     2640 nonzero    1820 largest 8.7e-13 failed 0
+check_frame          comparisons    38016 nonzero   26208 largest 3.4e-12 failed 0
+check_total          comparisons    12816 nonzero    8722 largest 2.8e-12 failed 0
+check_wedge          comparisons    13800 nonzero   13800 largest 8.1e-13 failed 0
+check_centered       comparisons   179280 nonzero   41820 largest 3.6e-11 failed 0
+check_marks          comparisons     9792 nonzero    4308 largest 2.9e-10 failed 0
+check_contacts       comparisons     4320 nonzero    2881 largest 4.8e-15 failed 0

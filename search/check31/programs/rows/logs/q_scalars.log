@@ -1,0 +1,23 @@
+ok   two columns meeting four of nine
+ok   |K| < .066
+ok   180|K|^2 < .79
+ok   four missing pairs eps=9/20
+ok   four missing pairs eps=11/20
+ok   nine missing pairs
+ok   column term
+ok   degree weights l=4 211/66
+ok   degree weights l=9 65/12
+ok   no degree <=2 or >=5
+ok   k<=5
+ok   three mismatched columns
+ok   k=5 with low x
+ok   k=0
+ok   k=1
+ok   k=2
+ok   k=3
+ok   k=4
+ok   k=5
+ok   vertex sum 1.30
+ok   d0=117/1000 below 1/sqrt72
+ok   1/75 below 2/sqrt72
+all True 22

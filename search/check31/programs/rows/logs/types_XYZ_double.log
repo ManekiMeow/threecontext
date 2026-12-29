@@ -1,0 +1,19 @@
+XYZ built in 14.2 s
+  population eq 0 pos 410 blocks [47, 23]
+  presence eq 0 pos 288 blocks []
+  edges eq 289 pos 0 blocks []
+  rows of population absent from the model: [0, 0]
+  rows of edges absent from the model: [0, 0]
+XYZ graphs 19
+   population first 1976 largest deviation 3.0e-16
+   population second 51376 largest deviation 5.2e-15
+   population centre 12844 largest deviation 1.2e-14
+   population block 41971 largest deviation 5.2e-15
+   centre block 10051 largest deviation 1.2e-14
+   population cuts 7790 largest deviation 2.0e-14
+   presence 5472 largest deviation 5.7e-14
+   edge total rows 5491 largest deviation 1.2e-13
+   edge totals direct 6783 largest deviation 5.3e-15
+   all assigned model equations 164293 largest deviation 1.7e-15
+   population block eigenvalue >= -1e-9 19
+seconds 28.1

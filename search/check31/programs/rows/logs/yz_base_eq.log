@@ -1,0 +1,49 @@
+built 33.0 39273
+equations 7257 coordinates in them 20861
+0 coordinates 0.3
+1 coordinates 0.4
+2 coordinates 0.3
+3 coordinates 0.3
+4 coordinates 0.3
+5 coordinates 0.3
+6 coordinates 0.3
+7 coordinates 0.3
+8 coordinates 0.3
+9 coordinates 0.3
+10 coordinates 0.3
+11 coordinates 0.3
+12 coordinates 0.3
+13 coordinates 0.3
+14 coordinates 0.3
+15 coordinates 0.3
+16 coordinates 0.3
+17 coordinates 0.3
+18 coordinates 0.3
+19 coordinates 0.3
+20 coordinates 0.3
+21 coordinates 0.3
+22 coordinates 0.3
+23 coordinates 0.3
+24 coordinates 0.3
+25 coordinates 0.3
+26 coordinates 0.3
+27 coordinates 0.4
+28 coordinates 0.3
+29 coordinates 0.3
+('joint_covariance.py', 45) rows 1020 nonzero 735 max rel 2.6e-16
+('joint_middle.py', 82) rows 4620 nonzero 3332 max rel 2.8e-15
+('joint_quotient.py', 91) rows 2640 nonzero 1904 max rel 4.6e-15
+('joint_refine.py', 83) rows 2580 nonzero 1862 max rel 1.3e-14
+('joint_split.py', 26) rows 2640 nonzero 1904 max rel 2.5e-16
+('model.py', 107) rows 6960 nonzero 6960 max rel 3.1e-16
+('model.py', 109) rows 1980 nonzero 1980 max rel 3.6e-16
+('model.py', 116) rows 2520 nonzero 2520 max rel 1.4e-15
+('model.py', 159) rows 84630 nonzero 20408 max rel 6.4e-15
+('model.py', 191) rows 22830 nonzero 22830 max rel 6.2e-16
+('projections.py', 104) rows 45660 nonzero 10233 max rel 1.8e-14
+('projections.py', 171) rows 4620 nonzero 3332 max rel 3.9e-16
+('projections.py', 173) rows 5760 nonzero 4151 max rel 4.6e-15
+('projections.py', 188) rows 1440 nonzero 1036 max rel 4.0e-15
+('projections.py', 265) rows 10170 nonzero 2002 max rel 6.6e-15
+('projections.py', 267) rows 16320 nonzero 11760 max rel 3.2e-15
+('unequal.py', 106) rows 1320 nonzero 952 max rel 2.9e-16

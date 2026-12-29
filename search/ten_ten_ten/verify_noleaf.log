@@ -1,0 +1,5 @@
+noleaf 1646 pair types, 152959 variables, 27630 equations, 147774 inequalities, 20188 Gram blocks 51s
+used: 9678 equations, 48859 inequalities, 7307 Gram blocks; 100512 variables vanish 118s
+0 <= weighted sum <= -162254655482837965253304441681205136457728 + 124061011079339081178469248639314402308544 = -0.235393 of its constant
+no solution      (118s, 1561 MB)
+exit 0

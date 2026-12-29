@@ -1,0 +1,5 @@
+YZ fixed counts {} fixed contacts None
+39273 variables, 7520 PSD blocks, 0 zeros
+D = 1125899906842624, D times weighted sum <= -709251119620980322354781006927021379420160 + 701548339366402089921250356418645769495778 = -7702780254578232433530650508375609924382 < 0
+All residual coefficients, interval endpoints and the final bound agree.
+files redirected: ['../../../unequal/joint_five_YZ_variance.json.gz']

@@ -1,0 +1,188 @@
+Tests of the averaged model search/degree30 of branch research/ghz-pair-reflection (commit 7f81bfb), sizes (10,10,10), dimension 19.
+Numerical guidance only, except the integer certificate of item 2. "shift" is the common relaxation of all inequalities. Compare five times
+the shift with the dual residual of the solver: a ratio well above 4 points to infeasibility, a ratio below 1 means no information. "margin" is the optimal value of the dual problem (5 times the shift when no slack is paid): an inequality that every graph
+satisfies up to less than the margin excludes the model. Both are comparable only within the same type of run.
+"Reduced model" means only the 441 pair types with visible weight in the two relaxed points of item 1. It is a restriction, so
+infeasibility there does not carry over to the full model with 2041 pair types, while feasibility does.
+All statements about graphs are "found by search". The searches are not exhaustive; the annealer without symmetry does not even find H33
+at sizes (9,12,12).
+
+A pair of events of one context is called regular if the two events have at most one common neighbour in each other context and at least
+one in total; otherwise irregular. There are 135 such pairs. A graph is perfectly regular if all of them are regular.
+
+1. Full model with the two proposed windows for the largest negative eigenvalue
+   window [0,1]:    shift 4.5e-8, no strict separation in integers
+   window [1,3/2]:  shift 3.0e-8, no strict separation in integers
+   Both relaxed points have about 98.7 edges, 5.6 low events and 9 irregular pairs; 86 pairs have exactly one common neighbour on each side.
+2. Full model with at least 30 irregular pairs (irrfull.py): shift 1.06e-6. The integer check of that branch (verify.py) charges every leftover
+   coefficient as if its variable could be 10 and fails by a factor of about 300. Its own sharper bound error_cost in verify_rank_two.py (notes
+   118 and 127) is enough. With the same stored multipliers replay.py gives, in exact integers divided by 1e28,
+     at least 41 irregular pairs: constant -3.331, leftover at most 0.995, sum -2.337 < 0;
+     at least 30 irregular pairs: constant -1.0277, leftover at most 0.9947, sum -0.0330 < 0.
+   So a (10,10,10) paradox in dimension 19 has at most 29 irregular pairs, relative to the model of that branch and to the bounds on its
+   variables in notes 118 and 127, which I read but did not prove again. Certificate: irregular.json.gz (the same for both thresholds),
+   checked by verify_irregular.py, which needs only the integers in it.
+3. Reduced model with the number of edges in a window, no information from graphs (window.py)
+   [90,95]: 1.2e-7   [90,96.5]: 1.1e-8   [102,125]: 9.4e-7   [104,125]: 1.03e-5
+   So the reduced model leaves about 95 to 101 edges. With all pair types: [103,125]: 1.68e-6 (residuals 9e-10 and 1e-7, one hour), so more
+   than 102 edges look impossible there too. No multipliers were stored, hence no certificate, and the range should end at 135, the largest
+   possible number. The run for [90,94] with all pair types was lost (out of memory).
+4. Genuine triangle-free graphs, edges: fewest irregular pairs found (price5.cpp; replaces the larger numbers of the first version)
+   92: 2   93: 2   95: 8   96: 7   97: 13   98: 17   99: 18   101: 27   102: 29
+   The reduced model with exactly this number of edges and at least this many irregular pairs is feasible:
+   96/7: 1.9e-8   97/13: 1.7e-8   98/17: 9.9e-9   99/18: 8.2e-9
+   So the edges and the number of irregular pairs alone exclude nothing.
+   If only stored graphs count that satisfy the conditions of the model on events with at most two neighbours on a side (note 97), the fewest
+   irregular pairs become 95: 12   96: 11   97: 15   98: 19; the other values stay. These four combinations were not run.
+5. Perfectly regular graphs (symsearch.cpp, only graphs with a symmetry of prime order; sizes 6..12, 6..15, 6..15)
+   found for (7,7,8) with 55 edges, (8,8,8) with 64, (8,9,9) with 73 and (9,12,12) with 96 edges (H33, also h33reg.py).
+   None found for 30, 31 or 32 events; the fewest irregular pairs found for (10,10,10) are 2.
+6. Mixtures of genuine graphs in place of the free statistics
+   a) common-neighbour counts only: shift 1.5e-8 in the reduced model, so these counts cannot exclude dimension 19.
+   b) common-neighbour counts and number of events per degree type (hull2.py, hull3.py)
+      The first two fitted inequalities are both false:
+      - the first one (chull2.py) was violated by graphs of a faster search;
+      - the second one, fitted with all 2041 pair types to 2,000 graphs (margin 3.17e-6), is violated by graphs with a symmetry
+        (up to 12.3e-6) and by the best known thirty-event graph search/best30_support.json (7.9e-6).
+      Refit in the reduced model with these graphs included, edges restricted to 90-102, weights capped at 6e-5: over six rounds the margin
+      falls as better graphs are found, 6.4, 5.1, 5.0, 3.4, 2.07, 2.06 (times 1e-6). After the last round the largest violation found is
+      1.6e-6, below the margin, and none of 474 further stored graphs in this range violates the inequality at all. So an inequality of this
+      type is not refuted in the reduced model, but the margin is thin. In units of 1e-6, with nXY events of type (X,Y), Sbc pairs with b and c
+      common neighbours, Nm cross non-edges with m common neighbours, no weight on the redundant statistics of item 10, rare types left out:
+        1.77 n23 + 4.80 n24 + 13.0 n25 + 4.72 n35 + 1.96 S00 + 1.58 S22 + 5.26 S23 <= 44.77 + 0.86 S12 + 4.56 N3 + 11.84 N4,
+      while the reduced model needs at least 46.83. For a perfectly regular graph with types (3,3), (3,4), (2,4) it says
+      E <= 93.65 + 0.90 N3 + 1.93 N4 for the number E of edges.
+      The same with all 2041 pair types: margin 1.13e-6 (shift 2.3e-7, dual residual 5e-7) with 3,189 graphs. Further graphs can only lower it.
+      99 % of the weight sits on five genuine graphs (edges/irregular pairs: 97/21 0.44, 96/7 0.37, 96/19 0.09, 100/23 0.08, 98/21 0.02).
+      The margin is a dual value, about ten times the numerical error, and the pool of graphs is incomplete: later graphs exceed the fitted
+      bound by up to 2.16e-6, more than the margin. On the other side, the graph 96/7 violates a proved condition (all ten events of one
+      context have a side with two neighbours), so a fit restricted to admissible graphs was not done. Such an inequality is therefore neither
+      excluded nor supported; with this margin it is not a good target.
+   c) all pair statistics (fine.py), graphs with at most 40 irregular pairs (item 2 excludes the others numerically)
+      margin 20.9, 20.6, 19.0, 18.7 (times 1e-6) over four rounds with 593 to 2,993 graphs; graphs up to 48.8e-6 above the bound are still
+      found. Undecided. (logs/fine_b_r3.log)
+   d) as b), but with the number of edges fixed (a graph has one number of edges, a mixture need not); at most 40 irregular pairs
+      reduced model, margins over six rounds (times 1e-6):  96 edges 4.41 to 4.04   97 edges 9.37 to 4.74
+      all pair types:                                       96 edges 2.02, 1.95, 1.93   97 edges 2.32 (one round)
+      All these fitted inequalities are false. A stronger search (hb.cpp: one event is taken out and gets a random one of all its maximal
+      neighbourhoods) finds maximal triangle-free graphs with allowed pair types above the bound by 9.16e-6 (96 edges, 35 irregular pairs)
+      and 44.5e-6 (97 edges, 38 irregular pairs) for the reduced fits, and by 6.99e-6 and 21.2e-6 for the fits with all pair types. The
+      search used in the fits (price6.cpp) had missed them. All of them use rare statistics such as events of type (2,2), (3,6), (4,5);
+      without these the largest excess found is 0.72e-6 and 1.09e-6. A refit with these graphs (counter_96.txt, counter_97.txt, the latter also with
+      statistics that the reduced model lacks) is open.
+7. Which information about graphs is missing in the relaxed points A and B of item 1
+   - second moments of the numbers of neighbours per degree type (second.py): satisfied, also in integer form;
+   - three-event counts, a pair and the type of a common neighbour (triple.py): satisfied;
+   - statistics of a single pair of contexts (bip.cpp, biphull.py): point A differs from mixtures of 10 x 10 bipartite graphs by 1-2 %
+     per count. So the contradiction needs all three contexts.
+8. Lovasz number of the complement (3 = paradox) for 4,730 graphs collected in these tests (theta_pool.py): largest 2.9375, the graph of
+   best30_support.json, then 2.9336 (93 edges, 5 irregular pairs) and 2.9309 (93 edges, 6). Medians: 2.91 for 92-98 edges, 2.83 for 99-102,
+   2.79 for 103-110, 2.73 above. A local search from the most regular graphs (theta_climb.py, about 43,000 graphs scored) returns to 2.93747.
+   The five conditions in elig.h (matchings, connected pairs, three-step paths, at most 13 orthogonal events, no six events with disjoint
+   neighbourhoods) remove only 12 of the 4,729 graphs of the first pool. The conditions of the model on events with at most two neighbours on a
+   side remove 2,877, all conditions on single graphs together 3,184, among them best30_support.json.
+9. Fixed numbers of events per degree type (counts.py, irr.py)
+   12 (3,3), 12 (3,4), 4 (2,5), 1 (2,4), 1 (4,4):  shift 6.6e-9; with at least 30 irregular pairs 1.0e-5
+   10 (3,3), 11 (3,4), 3 (2,5), 6 (2,4):           shift 9.6e-7; with at least 15, 22, 30 irregular pairs 2.3e-6, 6.1e-6, 2.0e-5
+10. Identity for every triangle-free graph on 10+10+10 events with E edges (identity.py; follows by double counting)
+   sum over events (d1-d2)^2 = 4E - 330 + sum over cross non-edges (m-1)(m-2) - 2 sum over same-context pairs (b-1)(c-1),
+   with d1, d2 the degrees into the other contexts, m the common neighbours in the third context, b, c those on the two sides.
+   For contexts of any sizes 330 becomes 2(T-P), with T cross pairs and P same-context pairs. Seven such identities hold in the model as well,
+   so E, N1, N2, S01, S11, (3,3) and (3,4) are redundant statistics.
+
+11. Finer model: partners split by degree, and the variant --joint of that branch
+   The Gram blocks of one event (whole.py, Whole.grouped, and twice.py) merge all partners with equal common-neighbour counts and forget their
+   degrees. Partners of one event lie in one context and are orthogonal, so every finer partition is valid too. Reduced model, no window
+   (refine.py builds the model, window.py solves it):
+     merged as in the branch                shift 1.3e-9      split by the full degree                      2.2e-8
+     --joint                                shift 2.0e-7      --joint, split by "at most two on a side"     5.8e-7
+     --joint, split by the full degree      shift 8.6e-7 with residuals 1e-9 and 7e-8
+   So the split alone excludes nothing (feasibility carries over to all pair types), while --joint looks infeasible, most clearly with the
+   finest split. Infeasibility of the reduced model does not carry over, so the finest variant was solved with all 2,041 pair types
+   (full.py, 70,130 variables, 9,672 Gram blocks, about 6 GB, 40 to 70 minutes):
+     dimension 19                           shift 4.8e-7, residuals 1e-9 and 4e-7
+     every dimension                        shift 4.75e-7, residuals 7e-10 and 3.4e-7
+   A linear program over the rows, the diagonal Gram entries and the bounds of the model (lp_arrays.py, lp_polish.py) absorbs the leftovers of
+   the multipliers. Rounded to integers (lp_exact.py) and checked without floating point (verify_joint.py):
+     dimension 19 (joint19.json.gz)         0 <= weighted sum <= -0.896 + 0.071 < 0
+     every dimension (joint_all.json.gz)    0 <= weighted sum <= -0.987 + 0.015 < 0
+   So the averaged model has no solution. IF every condition of that model holds for genuine realizations, there is no (10,10,10) paradox in
+   any dimension, that is n_min >= 31 and d_min = 20. This is not claimed as a theorem yet, and RESULTS.md is unchanged:
+   - Read line by line, no error found: the model and projection identities, d19, variance19, coupled, twice, marginals, wedges, pathcov, swapped,
+     swapped_twice, fastcancel (given the lower bound on p), curvature, adjacent_mass, rootwords, edge_commutator, incidence,
+     incidence_projection, pair_charge, signed_paths, the rows of whole.py, the spectral bounds of notes 94, 100 and 101.
+   - Not checked here: the local graph theorems of notes 14 to 93 behind the list of allowed pair types and the caps on p, and the modules that
+     carry little weight in the certificate (angle_measures, countmat, pencil, budget, neighbour_sums, extremes, walks, four_values,
+     fifth_pair, joint_fourth, signed_angles, angle_line, slope_cuts, marked_cap, sign_kernel).
+12. The inequality of note 22 with one fixed rule for all graphs (no dimension, no quantum variables)
+   For real 10 x 10 matrices M_X, one per context, and numbers k(v,i) = -k(i,v) on the edges, a paradox with weights p satisfies
+     sum_i p_i |column i of M_X(i)|^2 >= sum_X sum_{v not in X} p_v min { |M_X[S,S] r|^2 + sum_i k(v,i) r_i : sum_i r_i = 1 },
+   where S is the set of neighbours of v in X. (For the true r_vi = <v|i><i|psi>/<v|psi>, p_v r_vi and p_i r_iv have the same real part, so the
+   k-terms cancel.) With the known upper bounds of p_i (cap in d19.py) a negative maximum of left minus right over p excludes the graph. The bounds
+   and the list of allowed pair types are the same with and without the conditions for dimension 19.
+   Rule (rule3.cpp, rulepy.py, 125 numbers in rule.txt): M_X[j,i] = sum over common neighbours v of Y(v,j) Q(v,i), plus a diagonal term from the
+   side degrees of i, plus a term from the numbers of common neighbours of i and j; k(v,i) = P(v,i) - P(i,v). Y, Q, P are cubic polynomials
+   in the side degrees of the two events.
+   - With this one rule the value is negative for all 17,040 distinct stored graphs with allowed pair types and 1 to 7 neighbours on each side
+     (rule_graphs.txt.gz). The squares of all entries of M are scaled to sum to 30. The largest value in the fit is -0.069.
+   - The previous version of the rule had one exception, +0.031, found among graphs with a symmetry (exchange of two contexts, 109 edges). After
+     the refit with this graph, 183 runs among symmetric graphs (3.2 million steps) and 344 runs from stored graphs (2.5 million steps) reach at
+     most -0.0285 and -0.0238.
+   - Controls: H33 with its true weights gives +0.016 and its 51-event refinement +0.88; both must be nonnegative.
+   Nothing is proved. A proof for all graphs would exclude (10,10,10) in every dimension, that is n_min >= 31 and d_min = 20. The value is a sum of
+   terms that each depend on one event with its neighbours in one context, or on one pair of a context with its common neighbours. So a bound for
+   all graphs is a finite linear program over such local pieces that agree on common edges and pairs. First values for simpler rules, with a
+   heuristic search for the worst piece, hence not yet upper bounds: -0.008 for 96 to 102 edges, about 0 to +0.006 for all numbers from 84.
+
+13. The same averaged model with elementary graph facts only (directory elementary/): no solution, in any dimension
+   Item 11 rests on about sixty local graph theorems of the branch. This version replaces them by facts with short proofs: no two events with the
+   same neighbours, perfect matchings, three-paths, leaves (at most one per context, p <= 1/25), maximality of the completed graph, the sector
+   bound 1/p >= 1/x + 1/y + 1/z, and strict expansion (every s events of a context have more than s neighbours in any other context,
+   2 <= s <= 8; notes 32, 33 and 35 of the branch, re-derived line by line, integer matrices re-verified). They leave 3,234 pair types (elem.py,
+   filt.py), of which counting leaves 3,031 (supp.py, exact: countcert.py); all 2,041 types of the branch are among them. graphtest.py: random graphs that satisfy
+   the premises have no other type.
+   Only modules read line by line without finding an error are used. Spectral bounds used: Q <= 81/4 (Corollary 3.48h of the branch) and
+   F <= 41/20 off the state (its note 106); not used: D <= 11/8 and p >= 1/132. elementary/conditions.txt lists all facts and conditions with
+   the places of their proofs, for a second reader.
+   The exact checker (checkE.py) needs no definitions of variables: zeros and bounds of all variables follow from the rows of the model
+   (vanish, interval), then an integer combination of the rows is compared with zero.
+   Test of the method: no solution on 916 of the types (integer certificate, -0.986 + 0.078 < 0).
+   Full list at once: the solver stalls close to zero without a certificate (shift 1.7e-7). Its nearly feasible point has leaves, events with
+   exactly one neighbour in another context, with a total frequency of about 0.6 %, although a single leaf is already 1/30 of the events.
+   So the model is solved in two cases:
+   (a) No leaf: 1,646 pair types. NO SOLUTION in any dimension, exact integer certificate cert_noleaf.json.gz
+       (verify.py noleaf: -0.922311 + 0.705205 < 0; 9,678 equations, 48,859 inequalities, 7,307 Gram blocks; about two minutes).
+   (b) At least one leaf: 3,234 pair types and the condition P(a random event is a leaf) >= 1/30. NO SOLUTION in any dimension, exact integer
+       certificate cert_leaf.json.gz (verify.py leaf: -0.858822 + 0.255501 < 0; 16,630 equations, 91,571 inequalities, 13,068 Gram blocks;
+       about three minutes). Zeros and a counting argument with six rows first exclude 203 of the types; the 22 types that need the counting
+       would force two leaves in one context. On the edge from a leaf x to its single neighbour y the model has two tangents of
+       c_x <= c_y (1 - 9 c_y)/(1 - 5 c_y) (Proposition 3.83b).
+   verify.py derives the lists of pair types from the facts, builds the model and checks the certificate with integers only.
+   Together: there is no paradox with three contexts of ten events, in any dimension, real or complex, PROVIDED that every fact and condition in
+   elementary/conditions.txt is valid. It would follow that a three-context paradox needs at least 31 events and that its smallest dimension
+   is 20 (30 events and dimension 19 both force ten events per context). Update 28 December 2026: the review is finished, this is now
+   Theorem 1.16 (exclusions/14-ten-ten-ten.md). verify.py, checkE.py, elem.py, filt.py and the certificates are now in search/ten_ten_ten/.
+   The conditions were read line by line once, and there is a numerical control of the whole model (directory elementary/control):
+   evalmodel.py computes every averaged variable from its definition for given vectors, without using the code of the model. Then
+   - formal.py: on formal (10,10,10) configurations (genuine graphs, random Hermitian Gram matrices with the right zeros and row sums, not
+     positive) all 27,630 equations hold; the trace row 10 N - 3 Y of curvature.py and the row for Q agree with their definitions to ten
+     digits; the rows that count events hold.
+   - realtest.py: the context size n is made a parameter; n = 10 gives back the model row by row, except for the degree caps. On
+     eleven true paradoxes with contexts of at most n = 12, 13, 14, 16, 30 events (H33, six blow-ups of it, blow-ups of the certified
+     (10,11,29) and (11,11,16) paradoxes) every inequality and every Gram block holds: 48 and 42 code lines, about 50,000 nonzero rows.
+   - spectral.py: maximization of Q and of the largest eigenvalue of F off psi over three 9-dimensional subspaces with tr PQR = -1, real and
+     complex, dimensions 19 to 28: 20.250000 and 2.049038, so no violation of Q <= 81/4 and F <= 41/20.
+   Not covered by this control: the graph facts used as input, that is the degree caps, the leaf bound and its tangents, the path facts and
+   strict expansion. They rest on written proofs. No test paradox has a leaf, so the inequalities for leaves are only
+   covered by the hand derivation, which was repeated in the review.
+   The exact controls of the branch for these modules (audit_*.py: H33, a refinement of it, and a formal Hermitian (10,10,10) configuration on
+   which all identities must hold) were rerun and pass.
+
+Scripts: set DEGREE30 to the directory search/degree30 of that branch and H33_WORK to a work directory with subdirectories single and runs;
+build.py none writes the model file. graphs.txt and graphs2.txt list genuine graphs (three bit masks per event), graphs2.txt the ones that
+determine the last fit, the most regular ones and those with the largest Lovasz number; regular.txt lists the perfectly regular graphs.
+Compile price4.cpp, price5.cpp, price6.cpp, symsearch.cpp, hb.cpp and rule3.cpp with g++ -O3 -march=native -std=c++17 into the working
+directory. mksym.py rule3.cpp sym3.cpp writes the search among symmetric graphs; both programs read codes.txt, the allowed pair types.
+rulecheck.py is a second evaluation of the rule with the controls. full.py TAG THREADS full full full 1 [all=1] runs the finest --joint model with all
+pair types (about 7 GB) in dimension 19 or in every dimension, lp_arrays.py, lp_polish.py and lp_exact.py turn its multipliers into an integer
+certificate, verify_joint.py [all|19] checks the stored certificates. The logs of the solver runs are in logs/.

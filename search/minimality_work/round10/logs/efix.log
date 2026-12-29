@@ -1,0 +1,4 @@
+edges 97 irregular at least 13 classes 441 shift 1.708e-08 AlmostSolved res 4e-09 2e-07 it 49 edges 97.000 irregular 13.001 413s
+edges 99 irregular at least 18 classes 441 shift 8.220e-09 AlmostSolved res 2e-09 1e-07 it 50 edges 99.000 irregular 18.000 418s
+edges 98 irregular at least 17 classes 441 shift 9.926e-09 AlmostSolved res 2e-09 1e-07 it 50 edges 98.000 irregular 17.000 418s
+edges 96 irregular at least 7 classes 441 shift 1.890e-08 AlmostSolved res 4e-09 3e-07 it 50 edges 96.000 irregular 7.425 427s

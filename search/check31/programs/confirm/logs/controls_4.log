@@ -1,0 +1,10 @@
+instance 25 s, variables 6591 digits of the unit 586
+control_quotient: PASS 28s low -4.9e-16 | (10, 12, 14) full quotient entries 2251 / (10, 12, 14) side quotient entries 1657 / (10, 12, 14) variables 6018 eq 5282 pos 5103 PSD 979
+review_joint_contact_control: PASS 15s low 0.0e+00 | (10, 10, 11) 1200 matrix entries / (10, 12, 14) 1296 matrix entries
+control_triples_packing: finished 4s low 0.0e+00 | (10, 12, 14) 540 packing entries checked, 250 nonzero / (10, 10, 11) 405 packing entries checked, 325 nonzero
+control_spectral: PASS 3s low -3.2e-16 | (10, 12, 14) variables 5035 eq 4136 pos 4725 PSD 731
+control_triples_witness: PASS 2s low -3.1e-21 | (10, 12, 14) 2816 witness entries checked
+control_neighbor_root: PASS 1s low -1.3e-15 | (10, 12, 14) full None 3447 entries / (10, 12, 14) side None 2740 entries / (10, 12, 14) full 4 1530 entries / (10, 12, 14) variables 6591 eq 4824 pos 6437 PSD 1462
+control_harmonic: PASS 1s low -2.9e-16 | (10, 12, 14) 60 matching matrices 26448 entries
+control_neighbor_center: PASS 1s low -1.1e-15 | (10, 12, 14) full 1452 centered entries / (10, 12, 14) side 1200 centered entries / (10, 12, 14) variables 6591 eq 4692 pos 6437 PSD 1456
+control_intervals: finished 0s low 0.0e+00 | Both rational boundary points retained and zero diagonal propagated

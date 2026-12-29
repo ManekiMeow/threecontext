@@ -1,0 +1,19 @@
+window 96 96 graphs 167 classes 441 equations 4841 inequalities 28863 blocks 6463 18s
+round 0 graphs 167 shift 8.756e-07 margin 4.405e-6 AlmostSolved res 8e-10 5e-08 it 62 320s weights [(0.289, 96), (0.088, 96), (0.603, 96)] edges 96.00 slack {}
+   inequality x1e6: {'(n, 3)': -2.2, '(s, 0, 0)': -0.74, '(s, 1, 2)': -1.04, '(s, 2, 2)': -0.17, '(t, 2, 3)': -1.02, '(t, 2, 5)': 4.25} <= -7.0
+   search steps 11224576 allowed 2712392 best 0.00020832164 bo | best above bound 215.326e-6, best symmetric 150.975e-6, margin 4.405e-6, above 39970, added 500
+round 1 graphs 667 shift 8.454e-07 margin 4.263e-6 AlmostSolved res 5e-10 3e-08 it 68 386s weights [(0.291, 96), (0.084, 96), (0.602, 96)] edges 96.00 slack {'(t, 1, 7)': -0.0006}
+   inequality x1e6: {'(n, 3)': -2.13, '(s, 0, 0)': -0.72, '(s, 1, 2)': -1.01, '(s, 2, 2)': -0.17, '(t, 2, 3)': -1.01, '(t, 2, 5)': 4.12} <= -6.8
+   search steps 10639872 allowed 3333799 best 1.22621878e-05 b | best above bound 21.396e-6, best symmetric 0.000e-6, margin 4.263e-6, above 956, added 500
+round 2 graphs 1167 shift 8.416e-07 margin 4.208e-6 AlmostSolved res 7e-10 5e-08 it 69 452s weights [(0.287, 96), (0.08, 96), (0.601, 96)] edges 96.00 slack {}
+   inequality x1e6: {'(n, 3)': -2.11, '(s, 0, 0)': -0.71, '(s, 1, 2)': -1.0, '(s, 2, 2)': -0.16, '(t, 2, 3)': -0.99, '(t, 2, 5)': 4.06} <= -6.68
+   search steps 8047648 allowed 2827603 best 2.04635127e-06 bo | best above bound 8.724e-6, best symmetric 0.426e-6, margin 4.208e-6, above 32, added 31
+round 3 graphs 1198 shift 8.070e-07 margin 4.035e-6 AlmostSolved res 8e-10 5e-08 it 72 505s weights [(0.262, 96), (0.067, 96), (0.607, 96), (0.037, 96)] edges 96.00 slack {}
+   inequality x1e6: {'(n, 3)': -2.17, '(n, 4)': -4.51, '(s, 0, 0)': -0.71, '(s, 1, 2)': -0.92, '(s, 2, 2)': -0.13, '(s, 2, 3)': 2.35, '(t, 2, 3)': -0.91, '(t, 2, 5)': 3.95, '(t, 2, 6)': 9.42, '(t, 3, 5)': 3.59, '(t, 4, 4)': 0.14} <= -6.23
+   search steps 9858848 allowed 3335496 best 6.18972003e-06 bo | best above bound 12.417e-6, best symmetric 0.573e-6, margin 4.035e-6, above 191, added 189
+round 4 graphs 1387 shift 8.039e-07 margin 4.020e-6 AlmostSolved res 8e-10 5e-08 it 68 439s weights [(0.261, 96), (0.068, 96), (0.607, 96), (0.035, 96)] edges 96.00 slack {}
+   inequality x1e6: {'(n, 3)': -2.15, '(n, 4)': -4.47, '(s, 0, 0)': -0.71, '(s, 1, 2)': -0.91, '(s, 2, 2)': -0.13, '(s, 2, 3)': 2.35, '(t, 2, 3)': -0.91, '(t, 2, 5)': 3.93, '(t, 2, 6)': 9.36, '(t, 3, 5)': 3.57, '(t, 4, 4)': 0.12} <= -6.19
+   search steps 10865120 allowed 3801016 best -1.14399667e-06  | best above bound 10.553e-6, best symmetric -0.000e-6, margin 4.020e-6, above 14, added 13
+round 5 graphs 1400 shift 8.076e-07 margin 4.038e-6 AlmostSolved res 2e-09 2e-07 it 64 404s weights [(0.262, 96), (0.068, 96), (0.607, 96), (0.035, 96)] edges 96.00 slack {}
+   inequality x1e6: {'(n, 3)': -2.14, '(n, 4)': -4.47, '(s, 0, 0)': -0.7, '(s, 1, 2)': -0.91, '(s, 2, 2)': -0.13, '(s, 2, 3)': 2.33, '(t, 2, 3)': -0.89, '(t, 2, 5)': 3.9, '(t, 2, 6)': 9.31, '(t, 3, 5)': 3.55, '(t, 4, 4)': 0.14} <= -6.14
+   search steps 9829216 allowed 3528799 best -6.136254e-06 bou | best above bound 0.000e-6, best symmetric -0.000e-6, margin 4.038e-6, above 2, added 0

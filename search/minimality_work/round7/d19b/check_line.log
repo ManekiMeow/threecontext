@@ -1,0 +1,2 @@
+T_ax = 2 s_a s_x/(1-c_a) + <Eg_a|Ev_x>: 10332 ordered pairs, max err 2.53e-15
+m(Z_a) - bound: max 6.908e-16 (must be <= 0); pairs with Re T <= 0: 104; events in 10-event contexts: 90

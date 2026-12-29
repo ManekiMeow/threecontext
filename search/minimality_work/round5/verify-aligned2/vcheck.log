@@ -1,0 +1,22 @@
+(1) AL2-DICH + frames + R_Z on 40 synthetic aligned models: worst error 1.47e-15
+(2a) closed forms / inverses / LOWRANK operator identities, 30 mixed models: worst 1.24e-14
+     min phi_C over 4-sets - 1 = 1.337e-07 (>= 0), max phi_C' over 2-sets - 1 = -1.336e-06 (<= 0), min phi_C' over 5-sets - 1 = 3.169e-07 (>= 0)
+(2b) forced 4-set models: phi=1, C_N^-1 s_N = 5/2 s_N, K eta = 0 on N, zeta-Gram (5/8)ss'(6k-8), P1 eta = 0: worst 2.22e-15
+     size2+size5 compatibility <(I-P)1_N5|1_N2> = -1.0 (the two cannot coexist)
+(2c) Y-side forced models (size 2 and 5): phi'=1, C'_N^-1 s_N = 5 s_N / 2 s_N, omega-Gram formulas: worst 1.33e-15
+(3a) U(m) = [1, 3, 4, 4, 5, 4, 4, 2]
+(3b) m=7, k=0: rank V=3, offdiag P1 values ['-1/2', '-1/4', '0'], (P1)=-1/2 pairs [(8, 9)], pairs needing size-3 cover 32 (> 30?)
+(3b) m=7, k=1: rank V=3, offdiag P1 values ['-5/18', '-1/6', '-1/18', '1/18', '1/6'], (P1)=-1/2 pairs [], pairs needing size-3 cover 33 (> 30?)
+(3b) m=7, k=2: rank V=3, offdiag P1 values ['-5/14', '-3/14', '-1/7', '-1/14', '1/14', '1/7'], (P1)=-1/2 pairs [], pairs needing size-3 cover 34 (> 30?)
+(3c) (11,11) m=1 survivors (n+>=n-): NONE
+(3c) (11,11) m=2 survivors (n+>=n-): NONE
+(3c) (11,11) m=3 survivors (n+>=n-): [(3, 2), (3, 3), (4, 1), (4, 2), (4, 3), (4, 4), (5, 0)]
+(3c) (11,11) m=4 survivors (n+>=n-): [(2, 2), (3, 0), (3, 1), (3, 2), (3, 3), (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (5, 0)]
+(3c) (11,11) m=5 survivors (n+>=n-): [(2, 1), (2, 2), (3, 0), (3, 1), (3, 2), (3, 3), (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (5, 0)]
+(3c) (11,11) m=6 survivors (n+>=n-): [(2, 2), (3, 0), (3, 1), (3, 2), (3, 3), (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (5, 0)]
+(3c) (11,11) m=7 survivors (n+>=n-): [(2, 2), (3, 0), (3, 1), (3, 2), (3, 3), (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (5, 0)]
+(3c) (11,11) m=8 survivors (n+>=n-): [(4, 0), (4, 1), (4, 2), (5, 0)]
+(3d) (10,12) Y-side max = (Fraction(153, 20), (0, 0, 9, 1))
+(3e) packing: max family containing {0,1,2,3} = 5; #5-families = 720; all r_p = 2: True; some 4-set meets all five in >=2: False
+(3f) MASS pair inequality: max over grid of sup_t g - 16/(8+|W|) = 2.220e-16 (<= 0)
+(3g) (5,0), m=3: c_z(F4) = 4/45, X3 = 5/9 (<= m/5 = 3/5), LHS = 20/81, RHS = X3(n3-10X3) = 20/81

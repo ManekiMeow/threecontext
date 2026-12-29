@@ -1,0 +1,6 @@
+62461 found need 0 maximal 0 degree0 0 sum>10 1239 11 0 pairs 163 connected 0
+90902 - need 0 maximal 0 degree0 0 sum>10 40000 11 0 pairs 0 connected 0
+91101 - need 0 maximal 0 degree0 0 sum>10 40000 11 0 pairs 0 connected 0
+99324 - need 0 maximal 0 degree0 0 sum>10 40000 11 0 pairs 0 connected 0
+110120 found need 0 maximal 0 degree0 0 sum>10 1440 11 0 pairs 404 connected 0
+112856 - need 0 maximal 0 degree0 0 sum>10 33013 11 0 pairs 6987 connected 0

@@ -1,6 +1,6 @@
 # H33: quantum realizations
 
-H33 is the 33-vertex three-context GHZ graph built from the affine plane AG(2,3) (RESULTS.md §1.7). It has no
+H33 is the 33-vertex three-context GHZ graph built from the affine plane AG(2,3) (RESULTS.md §1.1). It has no
 standard name: it is not Perkel or any other named graph, so this folder uses the repository's own name.
 
 * **A**: the 9 points of AG(2,3) = Z3², labelled `A:xy`.
@@ -8,7 +8,7 @@ standard name: it is not Perkel or any other named graph, so this folder uses th
 * Edges (non-orthogonal pairs): a point and a line are adjacent if the point lies on the line; a B-line and a
   C-line are adjacent if they are distinct and parallel.
 
-The realization is unique up to unitaries (RESULTS.md Theorem 5) and lives in R^20.
+The realization is unique up to unitaries (RESULTS.md Theorem 1.2) and lives in R^20.
 
 ## Convention (as in `Perkel/`)
 
@@ -119,3 +119,7 @@ completion rows are almost equally tight.
 
 Compared with the Cholesky realization in `H33.npz` (L∞ = √3/2 ≈ 0.866), the coefficients of U_B and U_C use
 about 2.5 times more of a fixed-point range.
+
+[One-way communication and shared randomness](communication.md) gives the exact message costs for
+the 33 ray preparations and three basis queries, together with a linear witness and a reproducible
+21-message classical protocol.

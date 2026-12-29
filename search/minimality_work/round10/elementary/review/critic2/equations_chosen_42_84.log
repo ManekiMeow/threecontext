@@ -1,0 +1,26 @@
+edge_commutator.py:build:139               rows   3  with nonzero terms   2  |value|/size of terms <= 2e-16
+edge_commutator.py:build:140               rows   1  with nonzero terms   1  |value|/size of terms <= 1e-16
+edge_commutator.py:build:82                rows  44  with nonzero terms  35  |value|/size of terms <= 4e-15
+edge_commutator.py:build:83                rows 132  with nonzero terms 105  |value|/size of terms <= 5e-16
+edge_commutator.py:build:84                rows   1  with nonzero terms   1  |value|/size of terms <= 2e-16
+edge_commutator.py:build:85                rows   1  with nonzero terms   1  |value|/size of terms <= 2e-16
+elem.py:counts:100                         rows  40  with nonzero terms  32  |value|/size of terms <= 4e-16
+elem.py:counts:99                          rows  88  with nonzero terms  70  |value|/size of terms <= 4e-16
+fan.py:apply:127                           rows 308  with nonzero terms 245  |value|/size of terms <= 3e-15
+incidence.py:apply:55                      rows  44  with nonzero terms  35  |value|/size of terms <= 3e-16
+incidence_projection.py:apply:48           rows   2  with nonzero terms   2  |value|/size of terms <= 1e-16
+incidence_projection.py:apply:49           rows   4  with nonzero terms   4  |value|/size of terms <= 7e-16
+rootwords.py:build:195                     rows  29  with nonzero terms  29  |value|/size of terms <= 3e-16
+rootwords.py:link:224                      rows  44  with nonzero terms  28  |value|/size of terms <= 1e-14
+rootwords.py:link:225                      rows  44  with nonzero terms  35  |value|/size of terms <= 6e-14
+rootwords.py:link:238                      rows 264  with nonzero terms 210  |value|/size of terms <= 4e-16
+rootwords.py:root:161                      rows   8  with nonzero terms   0  |value|/size of terms <= 0e+00
+rootwords.py:root:169                      rows  48  with nonzero terms  38  |value|/size of terms <= 4e-15
+rootwords.py:root:176                      rows  24  with nonzero terms  19  |value|/size of terms <= 2e-15
+swapped.py:apply:83                        rows 185  with nonzero terms 127  |value|/size of terms <= 1e-14
+swapped.py:apply:89                        rows   3  with nonzero terms   3  |value|/size of terms <= 6e-16
+swapped_twice.py:apply:43                  rows   1  with nonzero terms   1  |value|/size of terms <= 7e-16
+wedges.py:apply:130                        rows   1  with nonzero terms   1  |value|/size of terms <= 1e-16
+wedges.py:apply:70                         rows  44  with nonzero terms  35  |value|/size of terms <= 2e-16
+wedges.py:apply:82                         rows  68  with nonzero terms  54  |value|/size of terms <= 4e-16
+configurations 42 13s

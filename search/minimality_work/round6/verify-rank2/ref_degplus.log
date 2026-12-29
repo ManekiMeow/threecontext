@@ -1,0 +1,5 @@
+(1) (j,i): (#labelled block systems, some block meets S and T, some event of T has a free slot): {(2, 5): (0, False, False), (3, 5): (30, False, False), (3, 6): (30, False, False), (3, 7): (30, False, False)}
+(2) minimal covering block systems (labelled): {(4, 3, (3, 3, 3, 3, 3, 3)): (30, '2-blocks disjoint: True'), (6, 0, (3, 3, 3, 3, 3, 3)): (30, '2-blocks disjoint: True')}
+(3) alpha: 1 - K K^T >= 0: True bound = 2 * x, squared = 3/8 > (7/12)^2 = 49/144: True
+    beta: 1 - K K^T >= 0: True bound 89/150 > 7/12 True
+(4) 1678 random (support, c): min (3/4) max sum w = 0.6667 (7/12 = 0.5833); 120 with load <= 4: min 0.7500 (claimed 3/4)

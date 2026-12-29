@@ -1,0 +1,15 @@
+h<=5 since k/3>1 needs k>=4
+m<=7: [(1, 5), (2, 5), (3, 6), (4, 6), (5, 7)]
+m=7: 14 = 9+h only for h=5, 14 mod 5 = 4
+m=6,h=3: 3R/2 = 1 and d=0, but (3) needs > 1
+m=6,h=4: 5c = 25/72  disjoint needs >= 67/180  path needs >= 335/948 True True
+   path weights: 1 1 right side 30/79 = 30/79
+m=6,h=5,j=2: d/c <= 3/5 True
+       j=1: c>=2/41, c/R >= 9/82  f(.81) = 1539/14161 True  d/c <= 22/9  2-D <= 2/3+sqrt(22/9)/3 < 1.19: True
+       j=0: R <= 19/45  c <= 19/360  c/R >= 9/76 > f(4/5) = 1/9  d-t <= 1/90  2-D < 6/5: True
+h 1 violation: neighbour mass >= 7/9 > bound 77/100 True
+h 2 violation: neighbour mass >= 2/3 > bound 31/50 True
+h 3 violation: neighbour mass >= 5/9 > bound 47/100 True
+h 4 violation: neighbour mass >= 4/9 > bound 7/20 True
+h 5 violation: neighbour mass >= 1/3 > bound 23/100 True
+two disjoint one-step pairs: 28/25 > 1;  double one-step + chain: 543/500 > 1

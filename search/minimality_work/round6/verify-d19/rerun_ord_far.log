@@ -1,0 +1,38 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+H33 (9,12,12)                                      min slack 0.03889  ordered pairs without path   0  min u+u' there -
+blow-up point-C (10, 12, 13)                       min slack 0.03889  ordered pairs without path   8  min u+u' there 1.0000
+blow-up point-B (10, 13, 12)                       min slack 0.03889  ordered pairs without path   8  min u+u' there 1.0000
+blow-up B-C (9, 13, 13)                            min slack 0.03889  ordered pairs without path   8  min u+u' there 1.2500
+certified (10,11,29)                               min slack 0.03783  ordered pairs without path   0  min u+u' there -
+certified (11,11,16)                               min slack 0.04062  ordered pairs without path   0  min u+u' there -
+certified (11,11,14)                               min slack 0.04096  ordered pairs without path   2  min u+u' there 0.9350
+double point-C (11,12,14)                          min slack 0.03889  ordered pairs without path  16  min u+u' there 1.0000
+point-C+point-B (11,13,13)                         min slack 0.03889  ordered pairs without path  16  min u+u' there 1.0000
+complex point-C (10,12,13)                         min slack 0.03889  ordered pairs without path   8  min u+u' there 1.0000
+degen split B-line, e in C (9,13,13)               min slack 0.03889  ordered pairs without path   4  min u+u' there 1.2500
+degen split point, e in C (10,12,13)               min slack 0.03889  ordered pairs without path   4  min u+u' there 1.0000
+degen split point, e in B (10,13,12)               min slack 0.03889  ordered pairs without path   4  min u+u' there 1.0000
+blow certified 10_11_29 on ctx1-ctx2               min slack 0.03783  ordered pairs without path   8  min u+u' there 1.1477
+blow certified 10_11_29 on ctx0-ctx1               min slack 0.03783  ordered pairs without path   8  min u+u' there 1.1351
+blow certified 11_11_16 on ctx1-ctx2               min slack 0.04062  ordered pairs without path   8  min u+u' there 1.2553
+blow certified 11_11_16 on ctx0-ctx1               min slack 0.04062  ordered pairs without path   8  min u+u' there 1.1465
+point split (10,12,12)                             min slack 0.03889  ordered pairs without path   4  min u+u' there 1.0000
+line split (9,13,12)                               min slack 0.03889  ordered pairs without path   4  min u+u' there 1.2500
+double point split (11,12,12)                      min slack 0.03889  ordered pairs without path   8  min u+u' there 1.0000
+point-C + B-line split (10,13,13)                  min slack 0.03889  ordered pairs without path  12  min u+u' there 1.0000
+pairs tested 20592  identity err 2.4e-15  closed-formula err 1.1e-15  min slack 0.03783  missing 138  violations 0
+
+real	0m1.915s
+user	0m1.833s
+sys	0m0.008s
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+FAR : 2397 (event, context) pairs, 255 with a non-empty far set, min slack -4.88e-15
+FAR2: min slack 8.33e-02
+COV : min slack 8.02e-31
+PINT: min slack -3.44e-15; slack = sum over intersecting pairs c c'(|x-1|^2 + n - 1) to 7.7e-15
+
+real	0m0.781s
+user	0m0.719s
+sys	0m0.016s

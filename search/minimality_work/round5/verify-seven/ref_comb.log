@@ -1,0 +1,7 @@
+random graphs, degrees <= 3: tested 9985, D disconnected in 0
+s = 1: max covered pairs across S found 6 of 9 needed
+s = 2: max covered pairs across S found 11 of 16 needed
+s = 3: max covered pairs across S found 15 of 21 needed
+s = 4: max covered pairs across S found 15 of 24 needed
+s = 5: max covered pairs across S found 17 of 25 needed
+degree-4 example: max deg B 3, max deg C 4, all deg >= 1: True, D connected: False

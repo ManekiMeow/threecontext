@@ -1,0 +1,1 @@
+configurations of three events with at least two one-step pairs: 1836  not covered by a test: 0  covered by: {'two supersets': 648, 'two subsets': 594, 'without singleton 1': 108, 'chain': 432, 'reversed chain': 54}

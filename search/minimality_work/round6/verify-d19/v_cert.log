@@ -1,0 +1,7 @@
+ORD: all leading minors > 0 (integers): True size 7  multiplier of <Yx|Zx'>: -6
+pair              mu = 8/45  total u > 2/5   leading minors > 0: True (size 7)
+2-star chain      mu = 4/15  total u > 3/5   leading minors > 0: True (size 10)
+2-star out        mu = 4/15  total u > 3/5   leading minors > 0: True (size 10)
+triangle cyclic   mu = 1/4   total u > 3/4   leading minors > 0: True (size 10)
+triangle transit  mu = 1/4   total u > 3/4   leading minors > 0: True (size 10)
+samples 21600 {'linear relations': '7.2e-16', '<S,G> identity': '2.6e-15', 'arc zero when no path': '1.1e-17'}  min <S,G>: {'ORD': '0.0378', 'pair': '0.0376', '2-star chain': '0.0470', '2-star out': '0.0473', 'triangle cyclic': '0.0811', 'triangle transit': '0.1022'}

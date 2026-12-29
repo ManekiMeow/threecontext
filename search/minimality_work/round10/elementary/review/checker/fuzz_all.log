@@ -1,0 +1,14 @@
+ORIGINAL           errors none {'models': 1000, 'impossible': 208, 'no bound': 168, 'checked': 2624, 'zeros': 4736, 'intervals': 6776, 'excluded': 59, 'tight': 1733}
+factor2            errors {'final sum below the true value': 448} 
+sign               errors {'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 272, 'exclude': 2} 
+inward             errors {'interval': 993, 'final sum below the true value': 119, 'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 25} 
+inward2            errors {'interval': 995, 'final sum below the true value': 186, 'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 31} 
+two unbounded      errors {'interval': 311, 'final sum below the true value': 5, 'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 2} 
+gram bound         errors {'interval': 760, 'final sum below the true value': 138, 'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 19} 
+vanish ineq        errors {'vanish: feasible model declared impossible': 993, 'vanish': 2} 
+vanish nonneg      errors {'vanish: feasible model declared impossible': 851, 'vanish': 6} 
+diagonal           errors {'vanish: feasible model declared impossible': 590, 'vanish': 3} 
+inequality single  errors {'vanish: feasible model declared impossible': 997, 'vanish': 1} 
+max->min           errors {'final sum below the true value': 2505, 'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 408} 
+exclude            errors {'exclude': 378} 
+refused            errors {'interval': 552, 'vanish: feasible model declared impossible': 447, 'final sum below the true value': 33, 'CERTIFICATE ACCEPTED FOR A FEASIBLE MODEL': 6, 'vanish': 1} 

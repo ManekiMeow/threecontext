@@ -1,0 +1,6 @@
+identity diff = 3 f^3 G(s=a/f): True
+m(b1) formula: True
+chi in X: True
+random scan n=3, nu<=5/12: max allowed c = 0.083332484  (1/12 = 0.083333333)
+rlz rank-one cases: events 149  C8-F excess 0.0e+00, C1 err 4.9e-15, (PM) excess 3.6e-01, max(c-1/12) for n<=3 2.2e-16, negative overlaps 8
+exit 0 04:34:15

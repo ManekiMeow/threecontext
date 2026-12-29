@@ -1,0 +1,7 @@
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+pairs checked: 10296 (in 21 realizations)
+(1) identity for <g_x|Pi_Y|g_x'>: max err 1.28e-15
+    local-model relations on actual Gram matrices: max |residual| 7.08e-16
+(2) c + c' - MU - LAM s s' Re<g_x|Pi_Y|g_x'> : max -6.0843e-03 (must be < 0); MU = 0.2163, LAM = 1.2967
+(3) Y-uncovered pairs: 3165, min u + u' = 0.1230 (must be > 0.0533)

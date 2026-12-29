@@ -1,0 +1,26 @@
+  weighted count blocks: min eig ratio -3.1156284164893653e-17 min scalar -3.637978807091713e-12
+  split pieces: min -6.245004513516506e-17 max 0.2429455157922135 nonzero 389
+  base pair tables                             448142 entries  max rel. deviation 5.6e-17  abs 5.6e-17  smallest nonzero |entry| 2.1e-06
+  base frequencies                               2420 entries  max rel. deviation 0.0e+00  abs 0.0e+00  smallest nonzero |entry| 4.5e-03
+  joint_neighbors.py:118                         4900 entries  max rel. deviation 2.5e-16  abs 7.1e-15  smallest nonzero |entry| 1.9e-02
+  joint_neighbors.py:124                         5000 entries  max rel. deviation 2.1e-16  abs 7.1e-15  smallest nonzero |entry| 2.7e-01
+  joint_neighbors.py:153                         1728 entries  max rel. deviation 6.3e-16  abs 2.9e-11  smallest nonzero |entry| 1.6e-01
+  joint_neighbors.py:148/152                     1105 entries  max rel. deviation 6.3e-16  abs 5.8e-11  smallest nonzero |entry| 1.6e-01
+  joint_neighbor_projection.py:154              19610 entries  max rel. deviation 4.1e-16  abs 1.1e-13  smallest nonzero |entry| 9.3e-03
+  joint_neighbor_center.py:57                    4802 entries  max rel. deviation 6.7e-16  abs 5.7e-14  smallest nonzero |entry| 1.5e-02
+  joint_neighbor_frame.py:58 (E)                   78 entries  max rel. deviation 5.3e-14  abs 5.3e-14  smallest nonzero |entry| 1.0e+09
+  joint_neighbor_frame.py:145                    6627 entries  max rel. deviation 6.7e-16  abs 2.3e-10  smallest nonzero |entry| 1.6e-01
+  joint_neighbor_frame.py:203                   13689 entries  max rel. deviation 5.2e-16  abs 1.0e-10  smallest nonzero |entry| 3.1e+00
+  joint_neighbor_root.py:62 (E)                    70 entries  max rel. deviation 6.2e-15  abs 6.2e-15  smallest nonzero |entry| 1.0e+09
+  joint_neighbor_root.py:122                    10517 entries  max rel. deviation 7.6e-17  abs 1.4e-14  smallest nonzero |entry| 2.7e-01
+  joint_neighbor_root.py:29                      8649 entries  max rel. deviation 6.7e-17  abs 1.1e-13  smallest nonzero |entry| 1.9e-01
+  joint_rectangles.py:111                        2877 entries  max rel. deviation 1.4e-15  abs 1.4e-12  smallest nonzero |entry| 1.0e+00
+  joint_rectangles.py:164 (E)                     158 entries  max rel. deviation 4.9e-13  abs 4.9e-13  smallest nonzero |entry| 1.0e+09
+  joint_rectangles.py:158 (P sign)               3588 entries  max rel. deviation 6.2e-17  abs 6.2e-17  smallest nonzero |entry| 0.0e+00
+  joint_rectangle_cov.py:130                     5620 entries  max rel. deviation 5.8e-16  abs 2.0e-13  smallest nonzero |entry| 1.3e-02
+  joint_rectangle_cov.py:113                     5850 entries  max rel. deviation 7.0e-17  abs 2.8e-14  smallest nonzero |entry| 2.7e-01
+  joint_terminal.py:81                           3785 entries  max rel. deviation 1.6e-15  abs 9.1e-13  smallest nonzero |entry| 1.6e-01
+  joint_terminal_projection.py:105               1800 entries  max rel. deviation 8.1e-16  abs 9.1e-13  smallest nonzero |entry| 6.8e-02
+  joint_harmonic.py:121                          9396 entries  max rel. deviation 4.7e-16  abs 7.3e-12  smallest nonzero |entry| 4.5e-03
+  joint_tensor.py:159                            3904 entries  max rel. deviation 2.3e-14  abs 8.7e-11  smallest nonzero |entry| 6.7e-03
+XYZ XYZ 5 8 done 7.3 s

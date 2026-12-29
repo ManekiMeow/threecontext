@@ -1,0 +1,59 @@
+3.84 (b)-(f): 42 synthetic seven-plane configurations
+   (b) range of nu_BC violated                                    0.00e+00
+   (b) Pi_B Pi_C Pi_B                                             4.72e-16
+   (b) Pi_C Pi_B Pi_C                                             5.28e-16
+   (b) principal cosines                                          7.77e-16
+   (c) <g_b|Pi_C|g_b2>                                            3.98e-16
+   (d) Eg on S_B                                                  1.07e-15
+   (d) <e_C|g> on S_C                                             3.35e-16
+   (d) edge form                                                  1.36e-15
+   (e) Delta(g)                                                   1.07e-15
+   (e) <g_c|Eg_b>                                                 6.80e-16
+   (e) row form with delta (conj(omega) lambda real)              1.24e-15
+   (f) d = 19: Im Gram(l, m, y_N, z_N, b1, c1)                    4.36e-16
+   (f) sign <c1|l_perp> < 0 violated                              0.00e+00
+3.86 (a)-(d), (f): 24 synthetic eight-plane tails
+   (a) h                                                          7.68e-16
+   (a) 2 Pi_Y h                                                   1.89e-15
+   (a) nu_Y + chi^2 <= 1 violated                                 0.00e+00
+   (a) G >= 0 violated                                            0.00e+00
+   (a) <l|g_y>, phi_y                                             1.98e-15
+   (a) sum |phi_y|^2                                              4.00e-15
+   (a) trine part                                                 1.55e-15
+   (a) frame: sum = diag(9, G)                                    1.42e-14
+   (a) frame: norm = 9c + u                                       2.00e-15
+   (b) operator                                                   4.44e-16
+   (b) entries                                                    3.95e-16
+   (c) kernel                                                     5.71e-16
+   (c) O conj(a) = sqrt(nu_Y) conj(lam)                           5.00e-16
+   (c) eigenvalues 1, 1/4 (8), nu_Y                               2.00e-15
+   (f) <g_y|E|g_z>                                                8.61e-16
+   (a) u_y, first form                                            1.78e-15
+   (a) u_y, second form                                           1.33e-15
+   (d) sum B_y Phi_y = chi                                        1.50e-15
+3.86 (e): rho_4..rho_9 by a grid: 0.000000 1.000000 3.266667 8.333333 24.000000 120.000000 | stated 0, 1, 49/15 = 3.266667, 25/3 = 8.333333, 24, 120
+          exact values at the stated U: n=5,6,7: [Fraction(1, 1), Fraction(49, 15), Fraction(25, 3)]  n=8, U=1/5: 24  n=9, U=6/11: 120
+3.87 (a), (c), 3.88 (a): 24 synthetic aligned configurations and 24 mixed operator models
+   3.87(a) line 1                                                 1.27e-16
+   3.87(a) line 1, second                                         3.90e-16
+   3.87(a) line 2                                                 1.95e-16
+   3.87(a) line 2, second                                         3.89e-16
+   3.87(a) line 3                                                 2.03e-16
+   3.87(a) line 3, second                                         3.33e-16
+   3.87(a) <eta_y|K^-1|eta_z>                                     7.81e-16
+   3.87(c) I + 4 Kt, 2 I + 3 K, (5P - 3P1) K                      1.11e-15
+   3.88(a) M_Z, M_Y                                               2.29e-16
+   3.88 M_Z^-1 = P + 3P1 + 6P2, K^-2 = P + 9P1 + (9/4)P2          8.69e-15
+3.88: U(1..8) = [1, 3, 4, 4, 5, 4, 4, 2]
+      zeta Gram / (s s2), k = 0..4 : [True, True, True, True, True]
+      omega Gram / (s s2): 2-2, 5-5: [True, True, True] [True, True, True, True, True, True]
+3.88(e): max of 1/(1+T) + 1/(1+T2) minus the bound, k = 0..4: -6.0e-07 -5.0e-07 -8.3e-09 -2.2e-07 2.2e-16
+3.88(i): k = 0, off-diagonal entries of P_1: ['-1/2', '-1/4', '0']
+3.88(i): k = 1, off-diagonal entries of P_1: ['-1/18', '-1/6', '-5/18', '1/18', '1/6']
+3.88(i): k = 2, off-diagonal entries of P_1: ['-1/14', '-1/7', '-3/14', '-5/14', '1/14', '1/7']
+(RI) and Section 9: 21 realizations, 1592 event-context pairs
+   Section 9: operator identity                                   3.58e-14
+   (RI)                                                           2.70e-15
+   Section 9: Delta, first form                                   1.54e-15
+   Section 9: Delta, second form                                  5.11e-15
+3.84(a): ordered pairs with the hypothesis (|X|, |Y|, maximum degree, pairs without a common neighbour): [(10, 12, 4, 0), (10, 12, 4, 0), (10, 12, 4, 0), (10, 12, 4, 0), (10, 12, 4, 0), (10, 12, 4, 0), (10, 12, 4, 0), (10, 13, 5, 0)]

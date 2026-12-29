@@ -1,0 +1,3 @@
+part 0/2 (1 initial boxes of 6400, order forward, from 5470, to 5472): m=1 s=-1 WB=r: PROVED (interval arithmetic) boxes 337353, certified 168677, dropped eps-infeasible 0, symmetry 0, D_AB<=7/12 0, interval check failed+split 0, max mu 5.80, 27.4s
+  lambda histogram: 0:0 0.25:27939 0.5:72759 0.75:47773 1:14426 1.25:4098 1.5:1429 2:253 3:0 5:0
+  soundness sampler: 4044 samples (4 random points x 3 w per sampled certified box), violations 0, max F0(point)-Fbar = -3.654e-02

@@ -1,0 +1,7 @@
+/home/user/threecontext/search/minimality_work/round9/verify-h8k/../h8k/theta_region.py:23: RuntimeWarning: invalid value encountered in sqrt
+  tY = theta_ex(nY, np.sqrt(cY2)); tZ = theta_ex(nZ, np.sqrt(cZ2))
+/home/user/threecontext/search/minimality_work/round9/verify-h8k/../h8k/theta_region.py:26: RuntimeWarning: invalid value encountered in sqrt
+  sY = theta_star(nY, np.sqrt(cY2)); sZ = theta_star(nZ, np.sqrt(cZ2))
+max min theta_ex: (np.float64(2.2999678820729765), (0.345, 0.345, 0.6531297709923664, 0.6531297709923664, np.float64(2.2999678820729765), np.float64(2.2999678820729765)))
+max min theta_star: (np.float64(8.377844176548262), (0.3525, 0.3525, 0.6423938223938224, 0.6423938223938224, np.float64(8.377844176548262), np.float64(8.377844176548262)))
+monotonicity violations in chi: 0

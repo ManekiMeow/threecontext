@@ -1,0 +1,13 @@
+partition [6, 1, 1, 1] sum of caps 0.2361 infeasible
+partition [5, 2, 1, 1] sum of caps 0.2778 infeasible
+partition [4, 3, 1, 1] sum of caps 0.3056 infeasible
+partition [4, 2, 2, 1] sum of caps 0.3194 infeasible
+partition [3, 3, 2, 1] sum of caps 0.3472 feasible
+partition [3, 2, 2, 2] sum of caps 0.3611 feasible
+  (C) first component - 3 s_x                                              max 2.23e-16 (2000)
+  (C) second component - (2/3) s_x r_x                                     max 1.99e-15 (2000)
+  g twins of mass 1/(9+rho') total 8c/3                                    max 5.55e-17 (1697)
+  sum_{X_1} c_x rho'_x - 3/8 (sum g = 9, sum c = 1/3)                      max 9.99e-16 (1000)
+  K1-EXT: cross_x - (2/3)(1 - g + 12c)                                     max 5.55e-16 (12000)
+  K1-EXT: r conj... check conj(r) f = kappa                                max 2.66e-15 (12000)
+  K1-EXT: sum_{X_1} cross + 2/3                                            max 1.22e-15 (3000)

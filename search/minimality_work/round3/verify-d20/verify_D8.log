@@ -1,0 +1,7 @@
+blow-up point-C (10, 12, 13)                  ctx0: nu_B + nu_C = 1.0000, max identity error 1.5e-15
+blow-up point-B (10, 13, 12)                  ctx0: nu_B + nu_C = 1.0000, max identity error 1.7e-15
+complex point-C (10,12,13)                    ctx0: nu_B + nu_C = 1.0000, max identity error 1.9e-15
+degen split point, e in C (10,12,13)          ctx0: nu_B + nu_C = 1.0000, max identity error 1.5e-15
+degen split point, e in B (10,13,12)          ctx0: nu_B + nu_C = 1.0000, max identity error 1.5e-15
+point split (10,12,12)                        ctx0: nu_B + nu_C = 0.0000, max identity error 1.0e-15
+point-C + B-line split (10,13,13)             ctx0: nu_B + nu_C = 1.0000, max identity error 1.3e-15

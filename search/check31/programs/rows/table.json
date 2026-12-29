@@ -1,0 +1,4524 @@
+[
+[
+"base",
+"model.py:107 System.exchange E",
+[
+157,
+232
+],
+[
+157,
+232
+],
+"base/t_eq.py",
+"164 covering graphs",
+38048,
+3.2e-16
+],
+[
+"base",
+"model.py:109 System.exchange E",
+[
+27,
+66
+],
+[
+27,
+66
+],
+"base/t_eq.py",
+"164 covering graphs",
+10824,
+3.6e-16
+],
+[
+"base",
+"model.py:116 System.exchange E",
+[
+58,
+84
+],
+[
+58,
+84
+],
+"base/t_eq.py",
+"164 covering graphs",
+13776,
+1.2e-15
+],
+[
+"base",
+"model.py:130 System.profile P",
+[
+746,
+939
+],
+[
+536,
+706
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+30173,
+0.0
+],
+[
+"base",
+"model.py:159 System.profile E",
+[
+3561,
+3756
+],
+[
+2648,
+2824
+],
+"base/t_eq.py",
+"164 covering graphs",
+120662,
+8.7e-15
+],
+[
+"base",
+"model.py:160 System.profile G",
+[
+939,
+939
+],
+[
+706,
+706
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+30173,
+2.3e-16
+],
+[
+"base",
+"model.py:191 System.match.<locals>.link E",
+[
+141,
+761
+],
+[
+158,
+761
+],
+"base/t_eq.py",
+"164 covering graphs",
+124804,
+6.2e-16
+],
+[
+"base",
+"model.py:91 System.exchange P",
+[
+4,
+79
+],
+[
+3,
+79
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+22468,
+0.0
+],
+[
+"base",
+"model.py:96 System.exchange P",
+[
+9,
+158
+],
+[
+14,
+158
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+68880,
+5.8e-16
+],
+[
+"base",
+"projections.py:104 Projected.identify E",
+[
+1829,
+2067
+],
+[
+1636,
+1861
+],
+"base/t_eq.py",
+"164 covering graphs",
+55460,
+3.7e-14
+],
+[
+"base",
+"projections.py:112 Projected.pair_block P",
+[
+116,
+132
+],
+[
+86,
+104
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+4294,
+3.1e-16
+],
+[
+"base",
+"projections.py:171 Projected.grouped E",
+[
+23,
+182
+],
+[
+20,
+154
+],
+"base/t_eq.py",
+"164 covering graphs",
+19453,
+4.6e-16
+],
+[
+"base",
+"projections.py:173 Projected.grouped E",
+[
+34,
+226
+],
+[
+34,
+192
+],
+"base/t_eq.py",
+"164 covering graphs",
+24144,
+8.1e-15
+],
+[
+"base",
+"projections.py:188 Projected.sum_projections E",
+[
+48,
+56
+],
+[
+40,
+48
+],
+"base/t_eq.py",
+"164 covering graphs",
+5976,
+5.4e-15
+],
+[
+"base",
+"projections.py:267 Projected.through_cell E",
+[
+557,
+640
+],
+[
+461,
+544
+],
+"base/t_eq.py",
+"164 covering graphs",
+68368,
+6.4e-15
+],
+[
+"base",
+"projections.py:274 Projected.edge_energies G",
+[
+225,
+225
+],
+[
+153,
+153
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+10897,
+5.9e-16
+],
+[
+"base",
+"projections.py:275 Projected.edge_energies P",
+[
+168,
+225
+],
+[
+105,
+153
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+10897,
+3.7e-16
+],
+[
+"base",
+"twice.py:101 root G",
+[
+13,
+52
+],
+[
+10,
+44
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+5558,
+5.4e-16
+],
+[
+"base",
+"twice.py:99 root G",
+[
+3,
+26
+],
+[
+4,
+22
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+2779,
+5.2e-16
+],
+[
+"base",
+"joint_capacity.py:84 block G",
+[
+6,
+6
+],
+[
+5,
+5
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+984,
+1.9e-15
+],
+[
+"base",
+"joint_covariance.py:101 apply P",
+[
+2047,
+2208
+],
+[
+1585,
+1716
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+107127,
+7.6e-16
+],
+[
+"base",
+"joint_covariance.py:45 rooted E",
+[
+14,
+40
+],
+[
+12,
+34
+],
+"base/t_eq.py",
+"164 covering graphs",
+4273,
+3.9e-16
+],
+[
+"base",
+"joint_covariance.py:71 rooted G",
+[
+40,
+40
+],
+[
+34,
+34
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+4273,
+9.3e-16
+],
+[
+"base",
+"joint_covariance.py:85 apply P",
+[
+1525,
+1682
+],
+[
+1116,
+1240
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+76369,
+5.3e-16
+],
+[
+"base",
+"joint_covariance.py:92 apply G",
+[
+822,
+822
+],
+[
+625,
+625
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+24524,
+6.9e-16
+],
+[
+"base",
+"joint_covariance.py:95 apply P",
+[
+103,
+115
+],
+[
+79,
+91
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+7241,
+3.6e-16
+],
+[
+"base",
+"joint_covariance.py:97 apply P",
+[
+15,
+27
+],
+[
+10,
+19
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+818,
+1.6e-16
+],
+[
+"base",
+"joint_density.py:104 apply G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+1494,
+4.8e-16
+],
+[
+"base",
+"joint_density.py:117 apply P",
+[
+0,
+1
+],
+[
+1,
+1
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+164,
+4.4e-17
+],
+[
+"base",
+"joint_density.py:55 apply P",
+[
+373,
+450
+],
+[
+240,
+306
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+21794,
+3e-16
+],
+[
+"base",
+"joint_density.py:60 apply P",
+[
+109,
+117
+],
+[
+79,
+81
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+5649,
+2.3e-16
+],
+[
+"base",
+"joint_density.py:61 apply G",
+[
+117,
+117
+],
+[
+81,
+81
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+5649,
+7.9e-16
+],
+[
+"base",
+"joint_density.py:80 apply P",
+[
+17,
+26
+],
+[
+13,
+22
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+2779,
+1.7e-16
+],
+[
+"base",
+"joint_density.py:87 apply P",
+[
+13,
+28
+],
+[
+11,
+24
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+2988,
+5.4e-16
+],
+[
+"base",
+"joint_density.py:88 apply G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+1494,
+9.6e-16
+],
+[
+"base",
+"joint_density.py:95 apply P",
+[
+22,
+40
+],
+[
+19,
+34
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+4273,
+5.7e-16
+],
+[
+"base",
+"joint_density.py:96 apply G",
+[
+40,
+40
+],
+[
+34,
+34
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+4273,
+8e-16
+],
+[
+"base",
+"joint_middle.py:42 capacity P",
+[
+93,
+208
+],
+[
+58,
+140
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+22172,
+5.9e-16
+],
+[
+"base",
+"joint_middle.py:43 capacity G",
+[
+52,
+52
+],
+[
+35,
+35
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+5543,
+1.1e-15
+],
+[
+"base",
+"joint_middle.py:82 apply E",
+[
+173,
+182
+],
+[
+144,
+154
+],
+"base/t_eq.py",
+"164 covering graphs",
+19453,
+4.9e-15
+],
+[
+"base",
+"joint_quotient.py:102 resolve G",
+[
+8,
+26
+],
+[
+8,
+22
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+3142,
+1.8e-15
+],
+[
+"base",
+"joint_quotient.py:174 complete G",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+164,
+2.6e-15
+],
+[
+"base",
+"joint_quotient.py:175 complete G",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+164,
+2.4e-15
+],
+[
+"base",
+"joint_quotient.py:91 resolve E",
+[
+27,
+104
+],
+[
+30,
+88
+],
+"base/t_eq.py",
+"164 covering graphs",
+11116,
+8.1e-15
+],
+[
+"base",
+"joint_refine.py:68 apply G",
+[
+30,
+40
+],
+[
+23,
+34
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+4273,
+5.2e-16
+],
+[
+"base",
+"joint_split.py:26 split E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"base/t_eq.py",
+"164 covering graphs",
+11116,
+3.1e-16
+],
+[
+"base",
+"joint_split.py:56 split G",
+[
+0,
+52
+],
+[
+0,
+44
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+5558,
+8e-16
+],
+[
+"base",
+"unequal.py:106 View.star E",
+[
+51,
+52
+],
+[
+44,
+44
+],
+"base/t_eq.py",
+"164 covering graphs",
+5558,
+3.2e-16
+],
+[
+"base",
+"unequal.py:110 View.star E",
+[
+23,
+24
+],
+[
+19,
+20
+],
+"base/t_eq.py",
+"164 covering graphs",
+5558,
+3.2e-16
+],
+[
+"base",
+"unequal.py:115 View.star P",
+[
+3,
+28
+],
+[
+0,
+24
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+11116,
+6.2e-16
+],
+[
+"base",
+"unequal.py:133 View.grouped G",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"base/t_gram.py",
+"covering graphs 0-39; covering graphs 40-163",
+5558,
+6.1e-16
+],
+[
+"base",
+"unequal.py:28 Bank.mass P",
+[
+15738,
+18906
+],
+[
+11696,
+14386
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+756246,
+2.4e-15
+],
+[
+"base",
+"unequal.py:82 View.limit P",
+[
+613,
+664
+],
+[
+323,
+345
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+60346,
+3.4e-16
+],
+[
+"base",
+"unequal.py:90 View.limit P",
+[
+7,
+15
+],
+[
+3,
+10
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+229,
+1.8e-16
+],
+[
+"base",
+"unequal.py:97 View.star P",
+[
+6,
+14
+],
+[
+5,
+12
+],
+"base/t_pos.py",
+"covering graphs 0-39; covering graphs 40-163",
+2779,
+1.4e-16
+],
+[
+"spectral",
+"joint_angles.py:34 localize G",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+196,
+2.3e-15
+],
+[
+"spectral",
+"joint_angles.py:47 localize G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+7301,
+1.3e-14
+],
+[
+"spectral",
+"joint_angles.py:77 apply P",
+[
+0,
+4
+],
+[
+1,
+4
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+196,
+2e-15
+],
+[
+"spectral",
+"joint_frame.py:12 apply P",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+49,
+7e-15
+],
+[
+"spectral",
+"joint_limits.py:28 apply P",
+[
+1,
+4
+],
+[
+0,
+4
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+196,
+3.1e-14
+],
+[
+"spectral",
+"joint_limits.py:57 apply P",
+[
+155,
+168
+],
+null,
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+85505,
+1.9e-11
+],
+[
+"spectral",
+"joint_limits.py:65 apply P",
+[
+4,
+9
+],
+[
+5,
+9
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+882,
+1.4e-13
+],
+[
+"spectral",
+"joint_spectral.py:142 nonedge P",
+[
+2275,
+2466
+],
+[
+1730,
+1875
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+120834,
+1.3e-12
+],
+[
+"spectral",
+"joint_spectral.py:150 nonedge P",
+[
+615,
+724
+],
+[
+453,
+547
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+35476,
+5.6e-17
+],
+[
+"spectral",
+"joint_spectral.py:152 nonedge P",
+[
+211,
+257
+],
+[
+183,
+218
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+13328,
+5.6e-17
+],
+[
+"spectral",
+"joint_spectral.py:156 nonedge G",
+[
+414,
+414
+],
+[
+282,
+282
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+81144,
+2.8e-17
+],
+[
+"spectral",
+"joint_spectral.py:167 nonedge P",
+[
+403,
+408
+],
+[
+340,
+343
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+19992,
+2e-14
+],
+[
+"spectral",
+"joint_spectral.py:168 nonedge G",
+[
+408,
+408
+],
+[
+343,
+343
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+79968,
+5.9e-15
+],
+[
+"spectral",
+"joint_spectral.py:169 nonedge P",
+[
+718,
+801
+],
+[
+602,
+676
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+39984,
+4e-15
+],
+[
+"spectral",
+"joint_spectral.py:177 nonedge G",
+[
+408,
+408
+],
+[
+343,
+343
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+246078,
+2.3e-15
+],
+[
+"spectral",
+"joint_spectral.py:219 couple E",
+[
+212,
+212
+],
+[
+179,
+180
+],
+"spectral/t_area.py (equations)",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+12740,
+1.3e-15
+],
+[
+"spectral",
+"joint_spectral.py:220 couple E",
+[
+64,
+66
+],
+[
+54,
+56
+],
+"spectral/t_area.py (equations)",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+3822,
+5.5e-16
+],
+[
+"spectral",
+"joint_spectral.py:241 root_gram G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+10976,
+1.7e-16
+],
+[
+"spectral",
+"joint_spectral.py:242 root_gram P",
+[
+18,
+40
+],
+[
+13,
+34
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+2058,
+2.2e-16
+],
+[
+"spectral",
+"joint_spectral.py:243 root_gram G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+2744,
+2.6e-16
+],
+[
+"spectral",
+"joint_spectral.py:252 root_gram G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+6174,
+5.3e-15
+],
+[
+"spectral",
+"joint_spectral.py:270 traces P",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+49,
+5.6e-16
+],
+[
+"spectral",
+"joint_spectral.py:271 traces E",
+[
+0,
+2
+],
+[
+0,
+2
+],
+"spectral/t_area.py (equations)",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+98,
+6.9e-15
+],
+[
+"spectral",
+"joint_spectral.py:285 traces P",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+49,
+1.9e-15
+],
+[
+"spectral",
+"joint_spectral.py:316 pencil G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+45864,
+3.5e-14
+],
+[
+"spectral",
+"joint_spectral.py:319 pencil G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+45864,
+5.2e-16
+],
+[
+"spectral",
+"joint_spectral.py:321 pencil G",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+22932,
+1.2e-15
+],
+[
+"spectral",
+"joint_spectral.py:362 partners G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+102606,
+5.1e-16
+],
+[
+"spectral",
+"joint_spectral.py:390 word_blocks G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+154350,
+1.8e-15
+],
+[
+"spectral",
+"joint_spectral.py:391 word_blocks G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+33614,
+4.8e-15
+],
+[
+"spectral",
+"joint_spectral.py:396 word_blocks G",
+[
+42,
+42
+],
+[
+36,
+36
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+11662,
+1.2e-14
+],
+[
+"spectral",
+"joint_spectral.py:409 word_blocks P",
+[
+13,
+26
+],
+[
+9,
+22
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+1372,
+1.7e-15
+],
+[
+"spectral",
+"joint_spectral.py:410 word_blocks P",
+[
+15,
+26
+],
+[
+11,
+22
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+1372,
+1.9e-15
+],
+[
+"spectral",
+"joint_spectral.py:411 word_blocks P",
+[
+13,
+26
+],
+[
+10,
+22
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+1372,
+2.5e-14
+],
+[
+"spectral",
+"joint_spectral.py:412 word_blocks E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"spectral/t_area.py (equations)",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+1372,
+9.5e-15
+],
+[
+"spectral",
+"joint_spectral.py:413 word_blocks G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+2744,
+1.4e-15
+],
+[
+"spectral",
+"joint_spectral.py:414 word_blocks E",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"spectral/t_area.py (equations)",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+686,
+1e-14
+],
+[
+"spectral",
+"joint_spectral.py:456 rootwords E",
+[
+47,
+53
+],
+[
+47,
+53
+],
+"spectral/t_area.py (equations)",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+4900,
+1.1e-15
+],
+[
+"spectral",
+"joint_spectral.py:484 charge_group G",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+22932,
+1.4e-14
+],
+[
+"spectral",
+"joint_spectral.py:507 pair_charge G",
+[
+117,
+117
+],
+[
+81,
+81
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+22932,
+4.6e-15
+],
+[
+"spectral",
+"joint_spectral.py:568 frame_cut P",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+49,
+5.5e-15
+],
+[
+"spectral",
+"joint_spectral.py:583 rank_cut P",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+49,
+4.9e-16
+],
+[
+"spectral",
+"joint_spectral.py:666 population_projections G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+51842,
+5e-15
+],
+[
+"spectral",
+"joint_spectral.py:668 population_projections G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+23569,
+1.3e-14
+],
+[
+"spectral",
+"joint_spectral.py:687 population_projections G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+141610,
+5.3e-15
+],
+[
+"spectral",
+"joint_spectral.py:689 population_projections G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"spectral/t_area.py",
+"1 graph; 40 covering graphs; 8 graphs g_7",
+141610,
+5.1e-15
+],
+[
+"swapped",
+"joint_incidence.py:100 edges G",
+[
+117,
+117
+],
+[
+81,
+81
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2947,
+4.2e-16
+],
+[
+"swapped",
+"joint_incidence.py:101 edges P",
+[
+117,
+117
+],
+[
+81,
+81
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2947,
+2.4e-15
+],
+[
+"swapped",
+"joint_incidence.py:123 commutator E",
+[
+78,
+78
+],
+[
+66,
+66
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+5692,
+8.1e-15
+],
+[
+"swapped",
+"joint_incidence.py:140 commutator G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+8.3e-16
+],
+[
+"swapped",
+"joint_incidence.py:156 commutator E",
+[
+156,
+156
+],
+[
+132,
+132
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+8538,
+6.4e-16
+],
+[
+"swapped",
+"joint_incidence.py:157 commutator G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1e-15
+],
+[
+"swapped",
+"joint_incidence.py:158 commutator P",
+[
+24,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.1e-15
+],
+[
+"swapped",
+"joint_incidence.py:169 commutator G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+6e-16
+],
+[
+"swapped",
+"joint_incidence.py:189 projected E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+2.9e-16
+],
+[
+"swapped",
+"joint_incidence.py:219 projected G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+1.6e-15
+],
+[
+"swapped",
+"joint_incidence.py:220 projected G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+3.7e-15
+],
+[
+"swapped",
+"joint_incidence.py:221 projected G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+1.2e-15
+],
+[
+"swapped",
+"joint_incidence.py:236 projected G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+6.6e-15
+],
+[
+"swapped",
+"joint_incidence.py:242 projected G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+7.4e-15
+],
+[
+"swapped",
+"joint_incidence.py:244 projected P",
+[
+11,
+26
+],
+[
+10,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+4.3e-15
+],
+[
+"swapped",
+"joint_incidence.py:260 projected G",
+[
+28,
+28
+],
+[
+24,
+24
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1524,
+1.4e-15
+],
+[
+"swapped",
+"joint_incidence.py:269 projected G",
+[
+28,
+28
+],
+[
+24,
+24
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1524,
+5e-16
+],
+[
+"swapped",
+"joint_incidence.py:272 projected G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+1.6e-15
+],
+[
+"swapped",
+"joint_incidence.py:305 joins E",
+[
+6,
+6
+],
+[
+6,
+6
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+480,
+2.8e-16
+],
+[
+"swapped",
+"joint_incidence.py:331 joins E",
+[
+6,
+15
+],
+[
+6,
+15
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1200,
+1.3e-15
+],
+[
+"swapped",
+"joint_incidence.py:346 joins E",
+[
+2,
+4
+],
+[
+2,
+4
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+720,
+3.3e-16
+],
+[
+"swapped",
+"joint_incidence.py:348 joins G",
+[
+3,
+3
+],
+[
+3,
+3
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+240,
+1.3e-15
+],
+[
+"swapped",
+"joint_incidence.py:362 joins E",
+[
+2,
+14
+],
+[
+2,
+14
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1600,
+3.6e-16
+],
+[
+"swapped",
+"joint_incidence.py:384 apply E",
+[
+102,
+108
+],
+[
+86,
+92
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+11456,
+2.5e-16
+],
+[
+"swapped",
+"joint_incidence.py:43 adjacent G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+2.3e-16
+],
+[
+"swapped",
+"joint_incidence.py:53 adjacent P",
+[
+27,
+40
+],
+[
+23,
+34
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+4269,
+1.8e-16
+],
+[
+"swapped",
+"joint_incidence.py:57 adjacent P",
+[
+21,
+26
+],
+[
+17,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.9e-16
+],
+[
+"swapped",
+"joint_incidence.py:59 adjacent P",
+[
+73,
+156
+],
+[
+58,
+132
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+8538,
+2.1e-16
+],
+[
+"swapped",
+"joint_incidence.py:62 adjacent P",
+[
+32,
+54
+],
+[
+28,
+46
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+5692,
+1.9e-16
+],
+[
+"swapped",
+"joint_swapped.py:100 swap_rows P",
+[
+25,
+35
+],
+[
+24,
+30
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2115,
+3.1e-15
+],
+[
+"swapped",
+"joint_swapped.py:132 swap_twice G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+9.4e-16
+],
+[
+"swapped",
+"joint_swapped.py:135 swap_twice E",
+[
+12,
+12
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+899,
+2.2e-16
+],
+[
+"swapped",
+"joint_swapped.py:172 pathcov G",
+[
+117,
+117
+],
+[
+81,
+81
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2947,
+1.3e-17
+],
+[
+"swapped",
+"joint_swapped.py:174 pathcov P",
+[
+201,
+225
+],
+[
+133,
+153
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+5697,
+2.5e-16
+],
+[
+"swapped",
+"joint_swapped.py:180 pathcov P",
+[
+35,
+52
+],
+[
+31,
+44
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2846,
+7.6e-16
+],
+[
+"swapped",
+"joint_swapped.py:206 pathcov G",
+[
+92,
+92
+],
+[
+88,
+88
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+4194,
+4.8e-16
+],
+[
+"swapped",
+"joint_swapped.py:209 pathcov E",
+[
+6,
+6
+],
+[
+6,
+6
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+480,
+7.4e-16
+],
+[
+"swapped",
+"joint_swapped.py:259 wedge_edges G",
+[
+117,
+117
+],
+[
+81,
+81
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2947,
+1.3e-16
+],
+[
+"swapped",
+"joint_swapped.py:262 wedge_edges P",
+[
+285,
+351
+],
+[
+185,
+243
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+8841,
+9.2e-16
+],
+[
+"swapped",
+"joint_swapped.py:264 wedge_edges E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.6e-16
+],
+[
+"swapped",
+"joint_swapped.py:288 wedge_roots P",
+[
+186,
+276
+],
+[
+155,
+234
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+11499,
+2.6e-17
+],
+[
+"swapped",
+"joint_swapped.py:290 wedge_roots E",
+[
+40,
+40
+],
+[
+34,
+34
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2185,
+3.2e-16
+],
+[
+"swapped",
+"joint_swapped.py:292 wedge_roots P",
+[
+46,
+78
+],
+[
+39,
+66
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+3656,
+1.5e-16
+],
+[
+"swapped",
+"joint_swapped.py:297 wedge_roots P",
+[
+58,
+78
+],
+[
+50,
+66
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2446,
+1.5e-16
+],
+[
+"swapped",
+"joint_swapped.py:313 wedge_roots G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+762,
+6.8e-16
+],
+[
+"swapped",
+"joint_swapped.py:358 wedge_endpoints P",
+[
+32,
+33
+],
+[
+33,
+33
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2245,
+5e-16
+],
+[
+"swapped",
+"joint_swapped.py:363 wedge_endpoints P",
+[
+16,
+24
+],
+[
+20,
+24
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1502,
+4.6e-16
+],
+[
+"swapped",
+"joint_swapped.py:83 swap_rows G",
+[
+491,
+491
+],
+[
+431,
+431
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+14207,
+2.2e-16
+],
+[
+"swapped",
+"joint_swapped.py:90 swap_rows E",
+[
+42,
+42
+],
+[
+33,
+33
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1084,
+1.3e-16
+],
+[
+"swapped",
+"joint_swapped.py:96 swap_rows E",
+[
+0,
+6
+],
+[
+0,
+6
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+480,
+6.6e-16
+],
+[
+"swapped",
+"joint_swapped.py:98 swap_rows E",
+[
+0,
+2
+],
+[
+0,
+2
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+240,
+7.2e-16
+],
+[
+"swapped",
+"joint_swapped.py:99 swap_rows P",
+[
+32,
+35
+],
+[
+30,
+30
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2113,
+6.4e-16
+],
+[
+"swapped",
+"tt_high_residual.py:145 matches E",
+[
+104,
+104
+],
+[
+88,
+88
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+5692,
+3.7e-16
+],
+[
+"swapped",
+"tt_high_residual.py:147 matches E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.6e-16
+],
+[
+"swapped",
+"tt_high_residual.py:154 matches E",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2846,
+3.1e-16
+],
+[
+"swapped",
+"tt_high_residual.py:163 matches E",
+[
+23,
+26
+],
+[
+19,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.3e-15
+],
+[
+"swapped",
+"tt_high_residual.py:166 matches E",
+[
+23,
+26
+],
+[
+19,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.3e-15
+],
+[
+"swapped",
+"tt_high_residual.py:169 matches E",
+[
+25,
+26
+],
+[
+21,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1.6e-15
+],
+[
+"swapped",
+"tt_high_residual.py:178 matches E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+1e-15
+],
+[
+"swapped",
+"tt_high_residual.py:182 matches E",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+2846,
+1.1e-15
+],
+[
+"swapped",
+"tt_high_residual.py:184 matches E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+1423,
+2.6e-16
+],
+[
+"swapped",
+"tt_high_residual.py:195 apply G",
+[
+1725,
+1725
+],
+[
+1275,
+1275
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+29089,
+8.6e-15
+],
+[
+"swapped",
+"tt_high_residual.py:197 apply G",
+[
+1725,
+1725
+],
+[
+1275,
+1275
+],
+"swapped/compare.py",
+"20 graphs g_7; 60 covering graphs",
+29089,
+6.5e-15
+],
+[
+"neighbors",
+"joint_harmonic.py:121 apply G",
+[
+0,
+24
+],
+[
+0,
+24
+],
+"neighbors/compare.py",
+"16 graphs",
+150336,
+1.4e-15
+],
+[
+"neighbors",
+"joint_neighbor_center.py:57 apply G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"neighbors/compare.py",
+"16 graphs",
+76832,
+9.8e-16
+],
+[
+"neighbors",
+"joint_neighbor_frame.py:145 weighted G",
+[
+3,
+3
+],
+[
+3,
+3
+],
+"neighbors/compare.py",
+"16 graphs",
+106032,
+1.6e-15
+],
+[
+"neighbors",
+"joint_neighbor_frame.py:203 apply G",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"neighbors/compare.py",
+"16 graphs",
+219024,
+1.5e-15
+],
+[
+"neighbors",
+"joint_neighbor_frame.py:58 balance E",
+[
+71,
+78
+],
+[
+57,
+66
+],
+"neighbors/compare.py",
+"16 graphs",
+1248,
+1.2e-13
+],
+[
+"neighbors",
+"joint_neighbor_projection.py:154 apply G",
+[
+4,
+4
+],
+[
+3,
+4
+],
+"neighbors/compare.py",
+"16 graphs",
+313760,
+4.1e-16
+],
+[
+"neighbors",
+"joint_neighbor_root.py:122 rooted G",
+[
+0,
+2
+],
+[
+0,
+2
+],
+"neighbors/compare.py",
+"16 graphs",
+168272,
+2.3e-16
+],
+[
+"neighbors",
+"joint_neighbor_root.py:29 state_counts G",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"neighbors/compare.py",
+"16 graphs",
+138384,
+1.4e-16
+],
+[
+"neighbors",
+"joint_neighbor_root.py:62 balance E",
+[
+52,
+52
+],
+[
+41,
+44
+],
+"neighbors/compare.py",
+"16 graphs",
+1120,
+2.6e-14
+],
+[
+"neighbors",
+"joint_neighbors.py:118 apply G",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"neighbors/compare.py",
+"16 graphs",
+78400,
+4.9e-16
+],
+[
+"neighbors",
+"joint_neighbors.py:124 apply G",
+[
+0,
+2
+],
+[
+0,
+2
+],
+"neighbors/compare.py",
+"16 graphs",
+80000,
+3.2e-16
+],
+[
+"neighbors",
+"joint_neighbors.py:148 weighted P",
+[
+275,
+416
+],
+[
+187,
+290
+],
+"neighbors/compare.py",
+"16 graphs",
+17680,
+3.6e-15
+],
+[
+"neighbors",
+"joint_neighbors.py:152 weighted P",
+[
+24,
+43
+],
+[
+16,
+35
+],
+"neighbors/compare.py",
+"16 graphs",
+17680,
+3.6e-15
+],
+[
+"neighbors",
+"joint_neighbors.py:153 weighted G",
+[
+3,
+3
+],
+[
+3,
+3
+],
+"neighbors/compare.py",
+"16 graphs",
+27648,
+3.5e-15
+],
+[
+"neighbors",
+"joint_rectangle_cov.py:113 _panel G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"neighbors/compare.py",
+"16 graphs",
+93600,
+2.9e-16
+],
+[
+"neighbors",
+"joint_rectangle_cov.py:130 _panel G",
+[
+6,
+6
+],
+[
+6,
+6
+],
+"neighbors/compare.py",
+"16 graphs",
+89920,
+2.1e-15
+],
+[
+"neighbors",
+"joint_rectangles.py:111 _panel G",
+[
+16,
+16
+],
+[
+16,
+16
+],
+"neighbors/compare.py",
+"16 graphs",
+46032,
+2.1e-15
+],
+[
+"neighbors",
+"joint_rectangles.py:158 _split P",
+[
+3339,
+3588
+],
+[
+2552,
+2746
+],
+"neighbors/compare.py",
+"16 graphs",
+57408,
+1.9e-16
+],
+[
+"neighbors",
+"joint_rectangles.py:164 _split E",
+[
+79,
+158
+],
+[
+71,
+142
+],
+"neighbors/compare.py",
+"16 graphs",
+2528,
+7e-13
+],
+[
+"neighbors",
+"joint_tensor.py:159 apply G",
+[
+58,
+70
+],
+[
+57,
+70
+],
+"neighbors/compare.py",
+"16 graphs",
+62464,
+1e-13
+],
+[
+"neighbors",
+"joint_terminal.py:81 apply G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"neighbors/compare.py",
+"16 graphs",
+60560,
+1.8e-15
+],
+[
+"neighbors",
+"joint_terminal_projection.py:105 apply G",
+[
+0,
+2
+],
+[
+0,
+2
+],
+"neighbors/compare.py",
+"16 graphs",
+28800,
+1.8e-15
+],
+[
+"simplex",
+"joint_corr_any.py:91 apply P",
+[
+2,
+18
+],
+[
+7,
+18
+],
+"simplex/corr.py",
+"158 graphs (g_7, covering)",
+2844,
+0.0
+],
+[
+"simplex",
+"joint_residual.py:141 order P",
+[
+5,
+12
+],
+[
+4,
+12
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+1767,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_residual.py:142 order P",
+[
+23,
+24
+],
+[
+23,
+24
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+3534,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_residual.py:146 order P",
+[
+23,
+24
+],
+[
+24,
+24
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+3534,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_residual.py:157 order G",
+[
+24,
+24
+],
+[
+24,
+24
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+72447,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_residual.py:163 order E",
+[
+5,
+6
+],
+[
+5,
+6
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+948,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:199 assign E",
+[
+12,
+12
+],
+[
+12,
+12
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+1896,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:201 assign E",
+[
+6,
+6
+],
+[
+6,
+6
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+948,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:204 assign E",
+[
+70,
+70
+],
+[
+58,
+60
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+8132,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:206 assign E",
+[
+40,
+48
+],
+[
+42,
+48
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+7068,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:208 assign E",
+[
+70,
+70
+],
+[
+60,
+60
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+8132,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:224 budgets P",
+[
+497,
+545
+],
+[
+435,
+477
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+30436,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:57 Cell.finish P",
+[
+1157,
+1173
+],
+[
+1002,
+1018
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+56872,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_scatter.py:60 Cell.finish P",
+[
+4652,
+4944
+],
+[
+4110,
+4338
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+248825,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex.py:156 order G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+235454,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex.py:158 order G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+102403,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex.py:180 order G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+291917,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex.py:182 order G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+213048,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex.py:183 order E",
+[
+10,
+12
+],
+[
+10,
+12
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+1896,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex.py:95 gather P",
+[
+223,
+294
+],
+[
+163,
+204
+],
+"form is one coordinate (norm or energy) with coefficient 1, asserted in simplex/run_case.py",
+"structure",
+294,
+0.0
+],
+[
+"simplex",
+"joint_simplex.py:96 gather E",
+[
+112,
+112
+],
+[
+74,
+74
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+13436,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:120 extend G",
+[
+130,
+130
+],
+[
+110,
+110
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+1047651,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:138 projected P",
+[
+19,
+26
+],
+[
+16,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+2716,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:163 projected G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+146652,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:189 global_bounds P",
+[
+6,
+18
+],
+[
+4,
+18
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+2844,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:224 edge_covariance G",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+24444,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:260 apply E",
+[
+6,
+6
+],
+[
+6,
+6
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+948,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:266 apply E",
+[
+3,
+3
+],
+[
+3,
+3
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+474,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_energy.py:274 apply E",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+158,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:101 apply E",
+[
+77,
+77
+],
+[
+64,
+64
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+6541,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:105 apply E",
+[
+39,
+39
+],
+[
+37,
+37
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+4679,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:113 apply E",
+[
+18,
+26
+],
+[
+13,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+2716,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:114 apply E",
+[
+26,
+26
+],
+[
+22,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+2716,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:62 lift G",
+[
+20,
+26
+],
+[
+15,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+333417,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:78 lift G",
+[
+11,
+26
+],
+[
+9,
+22
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+134578,
+6.402842700481415e-10
+],
+[
+"simplex",
+"joint_simplex_two.py:98 apply E",
+[
+77,
+86
+],
+[
+64,
+70
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+7008,
+6.402842700481415e-10
+],
+[
+"floors",
+"joint_counts.py:109 conditional P",
+[
+44,
+104
+],
+[
+37,
+88
+],
+"floors/ev_claims.py",
+"16 graphs",
+1216,
+1.3322676295501878e-14
+],
+[
+"floors",
+"joint_counts.py:111 conditional P",
+[
+12,
+34
+],
+[
+11,
+26
+],
+"floors/ev_claims.py",
+"16 graphs",
+394,
+2.220446049250313e-14
+],
+[
+"floors",
+"joint_counts.py:114 conditional P",
+[
+11,
+52
+],
+[
+8,
+44
+],
+"floors/ev_claims.py",
+"16 graphs",
+788,
+7.993605777301127e-15
+],
+[
+"floors",
+"joint_counts.py:117 conditional P",
+[
+9,
+56
+],
+[
+8,
+48
+],
+"floors/ev_claims.py",
+"16 graphs",
+788,
+1.2434497875801753e-14
+],
+[
+"floors",
+"joint_counts.py:125 conditional P",
+[
+5,
+32
+],
+[
+4,
+32
+],
+"floors/ev_claims.py",
+"16 graphs",
+428,
+2.220446049250313e-15
+],
+[
+"floors",
+"joint_counts.py:127 conditional P",
+[
+9,
+36
+],
+[
+13,
+36
+],
+"floors/ev_claims.py",
+"16 graphs",
+428,
+1.4432899320127035e-15
+],
+[
+"floors",
+"joint_counts.py:129 conditional P",
+[
+4,
+14
+],
+[
+4,
+14
+],
+"floors/ev_claims.py",
+"16 graphs",
+428,
+3.885780586188048e-16
+],
+[
+"floors",
+"joint_counts.py:144 conditional P",
+[
+0,
+9
+],
+[
+0,
+8
+],
+"floors/ev_claims.py",
+"16 graphs",
+138,
+1.8189894035458565e-12
+],
+[
+"floors",
+"joint_counts.py:155 apply P",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"floors/ev_claims.py",
+"16 graphs",
+32,
+3.552713678800501e-15
+],
+[
+"floors",
+"joint_counts.py:160 apply P",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"floors/ev_claims.py",
+"16 graphs",
+32,
+0.0
+],
+[
+"floors",
+"joint_counts.py:66 local P",
+[
+614,
+760
+],
+[
+525,
+660
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+11101,
+1.4210854715202004e-14
+],
+[
+"floors",
+"joint_counts.py:68 local P",
+[
+313,
+328
+],
+[
+237,
+251
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+2838,
+2.842170943040401e-14
+],
+[
+"floors",
+"joint_counts.py:73 local P",
+[
+5,
+8
+],
+[
+5,
+8
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+144,
+7.105427357601002e-15
+],
+[
+"floors",
+"joint_screen.py:167 apply P",
+[
+890,
+953
+],
+null,
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+44404,
+4.656612873077393e-10
+],
+[
+"floors",
+"joint_screen.py:179 apply P",
+[
+4255,
+4876
+],
+[
+3727,
+4204
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+31072,
+5.587935447692871e-09
+],
+[
+"floors",
+"joint_screen.py:181 apply P",
+[
+234,
+293
+],
+[
+82,
+114
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+3396,
+7.275957614183426e-12
+],
+[
+"floors",
+"joint_screen.py:186 apply P",
+[
+1886,
+2231
+],
+[
+1230,
+1499
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+14434,
+7.105427357601002e-15
+],
+[
+"floors",
+"joint_screen.py:200 apply P",
+[
+5775,
+7036
+],
+[
+4308,
+5251
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+84325,
+5.820766091346741e-11
+],
+[
+"floors",
+"joint_strength.py:17 floors P",
+[
+0,
+1
+],
+[
+0,
+1
+],
+"floors/ev_claims.py",
+"16 graphs",
+16,
+1.8189894035458565e-12
+],
+[
+"floors",
+"joint_strength.py:24 floors P",
+[
+1002,
+1219
+],
+[
+883,
+1051
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+7768,
+9.094947017729282e-13
+],
+[
+"floors",
+"joint_strength.py:28 floors P",
+[
+1012,
+1219
+],
+[
+883,
+1051
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+7768,
+3.410605131648481e-13
+],
+[
+"floors",
+"joint_strength.py:29 floors P",
+[
+1074,
+1219
+],
+[
+943,
+1051
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+7768,
+1.3969838619232178e-09
+],
+[
+"floors",
+"joint_strength.py:31 floors P",
+[
+8,
+9
+],
+[
+9,
+9
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"15 graphs; all 2420 types, random values",
+70,
+3.552713678800501e-15
+],
+[
+"floors",
+"joint_strength.py:34 floors P",
+[
+2406,
+2942
+],
+[
+1608,
+2015
+],
+"floors/ev_all.py; floors/ev_claims.py",
+"16 graphs; all 2420 types, random values",
+35716,
+2.7284841053187847e-12
+],
+[
+"floors",
+"joint_strength.py:39 floors P",
+[
+4,
+9
+],
+[
+4,
+9
+],
+"floors/ev_claims.py",
+"16 graphs",
+214,
+7.639755494892597e-11
+],
+[
+"floors",
+"joint_strength.py:58 projected G",
+[
+14,
+14
+],
+[
+12,
+12
+],
+"floors/ev_claims.py",
+"16 graphs",
+106373,
+2.1316282072803006e-14
+],
+[
+"floors",
+"joint_strength.py:67 projected E",
+[
+15,
+19
+],
+[
+16,
+19
+],
+"floors/ev_claims.py",
+"16 graphs",
+368,
+1.7763568394002505e-14
+],
+[
+"types",
+"joint_cert.py:64 unit_rows P",
+[
+0,
+3880
+],
+[
+0,
+3150
+],
+"form 1 +- x, structure only; |x| <= 1 in types/test_bounds.py and in the text",
+"structure",
+3880,
+0.0
+],
+[
+"types",
+"joint_edge_totals.py:126 apply E",
+[
+134,
+200
+],
+[
+113,
+170
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+18785,
+1.4e-13
+],
+[
+"types",
+"joint_five.py:131 presence P",
+[
+0,
+3
+],
+[
+0,
+2
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+18720,
+6.4e-14
+],
+[
+"types",
+"joint_five.py:134 presence P",
+[
+68,
+138
+],
+[
+36,
+84
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+18720,
+6.4e-14
+],
+[
+"types",
+"joint_five.py:138 presence P",
+[
+0,
+48
+],
+[
+0,
+38
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+18720,
+6.4e-14
+],
+[
+"types",
+"joint_five.py:140 presence P",
+[
+0,
+3
+],
+[
+0,
+1
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+18720,
+6.4e-14
+],
+[
+"types",
+"joint_five.py:181 localize P",
+[
+286,
+4532
+],
+[
+231,
+3688
+],
+"simplex/run_case.py",
+"118 covering graphs; 40 graphs g_7",
+443204,
+6.402842700481415e-10
+],
+[
+"types",
+"joint_population.py:72 apply G",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+143585,
+6.1e-15
+],
+[
+"types",
+"joint_population.py:74 apply G",
+[
+1,
+1
+],
+[
+1,
+1
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+34385,
+1.2e-14
+],
+[
+"types",
+"joint_population.py:88 apply P",
+[
+7,
+215
+],
+[
+12,
+185
+],
+"types/test_rows.py",
+"19 graphs with a double five; 40 graphs; 6 graphs",
+26650,
+2.4e-14
+],
+[
+"triples",
+"joint_defect_pair.py:34 apply P",
+[
+1558,
+1725
+],
+[
+1148,
+1275
+],
+"triples/check_defect_pair",
+"40 graphs g_7; 60 covering graphs",
+49143,
+5.6e-13
+],
+[
+"triples",
+"joint_five_marks.py:44 _positive G",
+[
+42,
+42
+],
+[
+24,
+24
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:45 _positive P",
+[
+70,
+84
+],
+[
+40,
+48
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:48 _positive P",
+[
+37,
+54
+],
+[
+26,
+36
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:55 _positive P",
+[
+118,
+168
+],
+[
+63,
+96
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:58 _positive P",
+[
+31,
+57
+],
+[
+14,
+30
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:62 _positive G",
+[
+37,
+37
+],
+[
+18,
+18
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:63 _positive P",
+[
+29,
+37
+],
+[
+15,
+18
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:72 _positive G",
+[
+42,
+42
+],
+[
+24,
+24
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_five_marks.py:76 _positive P",
+[
+28,
+42
+],
+[
+15,
+24
+],
+"triples/check_marks",
+"40 graphs g_7; 60 covering graphs",
+52760,
+6.5e-10
+],
+[
+"triples",
+"joint_triples.py:51 apply P",
+[
+6,
+8
+],
+[
+6,
+8
+],
+"triples/check_lists",
+"40 graphs g_7; 60 covering graphs",
+1197,
+1.5e-13
+],
+[
+"triples",
+"joint_triples_amplitude.py:69 apply G",
+[
+3,
+3
+],
+[
+3,
+3
+],
+"triples/check_amplitude",
+"40 graphs g_7; 60 covering graphs",
+49589,
+2.9e-13
+],
+[
+"triples",
+"joint_triples_cycles.py:31 apply P",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"triples/check_cycles",
+"40 graphs g_7; 60 covering graphs",
+199,
+7.4e-13
+],
+[
+"triples",
+"joint_triples_outside.py:33 apply P",
+[
+3,
+4
+],
+[
+3,
+4
+],
+"triples/check_lists",
+"40 graphs g_7; 60 covering graphs",
+1197,
+1.5e-13
+],
+[
+"triples",
+"joint_triples_paths.py:110 apply G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"triples/check_paths",
+"40 graphs g_7; 60 covering graphs",
+150596,
+3.9e-14
+],
+[
+"triples",
+"joint_triples_private.py:89 apply G",
+[
+84,
+84
+],
+[
+72,
+72
+],
+"triples/check_private",
+"40 graphs g_7; 60 covering graphs",
+364399,
+4e-13
+],
+[
+"triples",
+"joint_triples_private.py:90 apply P",
+[
+513,
+756
+],
+[
+453,
+648
+],
+"triples/check_private",
+"40 graphs g_7; 60 covering graphs",
+364399,
+4e-13
+],
+[
+"triples",
+"joint_triples_stars.py:64 apply E",
+[
+234,
+234
+],
+[
+198,
+198
+],
+"triples/check_stars",
+"40 graphs g_7; 60 covering graphs",
+31626,
+1.1e-14
+],
+[
+"triples",
+"review_joint_defect.py:60 apply G",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"triples/check_defect",
+"40 graphs g_7; 60 covering graphs",
+17570,
+7.6e-12
+],
+[
+"triples",
+"review_joint_defect.py:61 apply P",
+[
+26,
+52
+],
+[
+22,
+44
+],
+"triples/check_defect",
+"40 graphs g_7; 60 covering graphs",
+17570,
+7.6e-12
+],
+[
+"triples",
+"review_joint_frame.py:76 apply G",
+[
+52,
+52
+],
+[
+44,
+44
+],
+"triples/check_frame",
+"40 graphs g_7; 60 covering graphs",
+253008,
+1.5e-12
+],
+[
+"triples",
+"review_joint_total.py:53 apply G",
+[
+28,
+28
+],
+[
+24,
+24
+],
+"triples/check_total",
+"40 graphs g_7; 60 covering graphs",
+83749,
+2.1e-11
+],
+[
+"?",
+"joint_list_variance.py:57 apply G",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"rest: xyz_variance.py",
+"8 graphs g_7",
+592,
+1.4873936355571317e-15
+],
+[
+"?",
+"joint_list_variance.py:58 apply P",
+[
+2,
+2
+],
+[
+2,
+2
+],
+"rest: xyz_variance.py",
+"8 graphs g_7",
+16,
+5.848448358112563e-14
+]
+]

@@ -1,0 +1,5 @@
+frequency variables of the model 4924
+leaf without the rules R1-R4 and (6): names 8657 types up to symmetry 3234 possible types without a variable 0 ; list of the authors 3234, equal True
+leaf with the rules R1-R4 and (6): names 8175 types up to symmetry 3031 possible types without a variable 0 
+noleaf without the rules R1-R4 and (6): names 4515 types up to symmetry 1646 possible types without a variable 0 ; list of the authors 1646, equal True
+noleaf with the rules R1-R4 and (6): names 4263 types up to symmetry 1580 possible types without a variable 0 

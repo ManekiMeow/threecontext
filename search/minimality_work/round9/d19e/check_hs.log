@@ -1,0 +1,3 @@
+1592 (A,a,Y) cases, 19784 (y) identities, 21 realizations
+(i) identity max err 1.57e-15 ; ||P_U'psi_M||^2 formula err 1.69e-15 ; tau formula err 6.83e-15
+(ii) min slack in the two inequalities -5.551e-16 ; max ratio (budget used) 0.6007

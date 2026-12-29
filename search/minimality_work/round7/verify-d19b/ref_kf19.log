@@ -1,0 +1,13 @@
+(A) synthetic d=19 models (60; real/complex; generic, k=1 block, k=0 block):
+    spectrum of N on W = {1/2 +- k_j}: max err 2.22e-15
+    tr(P_U E^2) = tr(P_U N^2) for U in X': max err 1.15e-14
+    Ky Fan tr(P_U N^2) - Lambda_r >= 0 (random U in X', r = 1..9): min 4.503e-01
+    block identity (iii): max err 9.77e-15
+    U'_T trace formula (pure algebra, |T| = 0..9): max err 2.15e-10;  rhs - Lambda_{9-t} min -1.793e-13
+(B) projection model: |E^2 - 1/36 on W| 3.5e-17; Lemma 1.1 err 1.4e-16; (ii) tr = 2c/(1-c) err 4.4e-16;
+    (i) all sizes |T| = 0..9 (sampled): min [RHS - Lambda_{9-t}] = -7.633e-17 ; Lambda_8 gaps per context: [(0, np.float64(0.0)), (1, np.float64(0.174358)), (2, np.float64(0.174358))]
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+(C) 21 rlz realizations: Lemma 1.1 err 5.0e-15; identity tr(P_{U'_T}E^2) = RHS on 8486 (context, T) cases: max err 2.19e-14
+    general Ky Fan form: min [RHS - sum of r smallest eig of N^2 on W] = -3.268e-15 (>= 0); min |gap| = 5.57e-29
+    10-event contexts, T = {x}: tr(P_U'E^2) = 2c/(1-c): 90 events, max err 2.66e-15

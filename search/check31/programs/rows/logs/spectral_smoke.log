@@ -1,0 +1,100 @@
+==== graph 0 state defect (np.float64(4.859207869415293e-16), np.int64(0))
+time 3.7s base 224109 0
+equations: source, rows, largest relative residual
+   joint_spectral.py:219 260 1.1e-15
+   joint_spectral.py:220 78 4.8e-16
+   joint_spectral.py:271 2 8.6e-16
+   joint_spectral.py:412 28 2.6e-15
+   joint_spectral.py:414 14 1.8e-15
+   joint_spectral.py:456 100 6.2e-16
+inequalities/matrices: source, rows, entries, largest relative difference
+   joint_angles.py:34 1 4 7.3e-16 
+   joint_angles.py:47 26 149 2.5e-15 
+   joint_angles.py:77 4 4 4.3e-16 
+   joint_frame.py:12 1 1 1.9e-16 
+   joint_limits.py:28 4 4 8.9e-16 
+   joint_limits.py:46 351 351 2.8e-15 
+   joint_limits.py:52 1745 1745 5.1e-15 
+   joint_limits.py:56 1745 1745 2.0e-15 
+   joint_limits.py:57 1745 1745 1.4e-12 
+   joint_limits.py:61 4742 4742 5.1e-15 
+   joint_limits.py:65 18 18 6.1e-15 
+   joint_spectral.py:142 2466 2466 4.2e-13 
+   joint_spectral.py:150 724 724 6.9e-18 
+   joint_spectral.py:152 272 272 3.5e-18 
+   joint_spectral.py:156 414 1656 5.2e-18 
+   joint_spectral.py:167 408 408 4.7e-15 
+   joint_spectral.py:168 408 1632 5.9e-16 
+   joint_spectral.py:169 816 816 8.3e-16 
+   joint_spectral.py:177 408 5022 4.4e-16 
+   joint_spectral.py:241 14 224 5.6e-17 
+   joint_spectral.py:242 42 42 4.2e-17 
+   joint_spectral.py:243 14 56 3.5e-17 
+   joint_spectral.py:252 14 126 1.3e-15 
+   joint_spectral.py:270 1 1 2.1e-16 
+   joint_spectral.py:285 1 1 3.5e-16 
+   joint_spectral.py:316 26 936 6.6e-15 
+   joint_spectral.py:319 26 936 2.2e-16 
+   joint_spectral.py:321 52 468 4.0e-16 
+   joint_spectral.py:362 14 2094 2.2e-16 
+   joint_spectral.py:390 14 3150 8.2e-16 
+   joint_spectral.py:391 14 686 1.1e-15 
+   joint_spectral.py:396 42 238 7.0e-15 
+   joint_spectral.py:409 28 28 8.9e-16 
+   joint_spectral.py:410 28 28 6.7e-16 
+   joint_spectral.py:411 28 28 5.6e-15 
+   joint_spectral.py:413 14 56 6.7e-16 
+   joint_spectral.py:484 52 468 3.1e-15 
+   joint_spectral.py:507 117 468 1.1e-15 
+   joint_spectral.py:568 1 1 4.8e-16 
+   joint_spectral.py:583 1 1 4.4e-16 
+   joint_spectral.py:666 2 1058 1.1e-15 
+   joint_spectral.py:668 2 481 6.0e-15 
+   joint_spectral.py:687 2 2890 1.8e-15 
+   joint_spectral.py:689 2 2890 1.9e-15 
+missing {}
+TOTAL XYZ bad {}
+joint_angles.py:34 1 4 7.3e-16
+joint_angles.py:47 26 149 2.5e-15
+joint_angles.py:77 4 4 4.3e-16
+joint_frame.py:12 1 1 1.9e-16
+joint_limits.py:28 4 4 8.9e-16
+joint_limits.py:46 351 351 2.8e-15
+joint_limits.py:52 1745 1745 5.1e-15
+joint_limits.py:56 1745 1745 2.0e-15
+joint_limits.py:57 1745 1745 1.4e-12
+joint_limits.py:61 4742 4742 5.1e-15
+joint_limits.py:65 18 18 6.1e-15
+joint_spectral.py:142 2466 2466 4.2e-13
+joint_spectral.py:150 724 724 6.9e-18
+joint_spectral.py:152 272 272 3.5e-18
+joint_spectral.py:156 414 1656 5.2e-18
+joint_spectral.py:167 408 408 4.7e-15
+joint_spectral.py:168 408 1632 5.9e-16
+joint_spectral.py:169 816 816 8.3e-16
+joint_spectral.py:177 408 5022 4.4e-16
+joint_spectral.py:241 14 224 5.6e-17
+joint_spectral.py:242 42 42 4.2e-17
+joint_spectral.py:243 14 56 3.5e-17
+joint_spectral.py:252 14 126 1.3e-15
+joint_spectral.py:270 1 1 2.1e-16
+joint_spectral.py:285 1 1 3.5e-16
+joint_spectral.py:316 26 936 6.6e-15
+joint_spectral.py:319 26 936 2.2e-16
+joint_spectral.py:321 52 468 4.0e-16
+joint_spectral.py:362 14 2094 2.2e-16
+joint_spectral.py:390 14 3150 8.2e-16
+joint_spectral.py:391 14 686 1.1e-15
+joint_spectral.py:396 42 238 7.0e-15
+joint_spectral.py:409 28 28 8.9e-16
+joint_spectral.py:410 28 28 6.7e-16
+joint_spectral.py:411 28 28 5.6e-15
+joint_spectral.py:413 14 56 6.7e-16
+joint_spectral.py:484 52 468 3.1e-15
+joint_spectral.py:507 117 468 1.1e-15
+joint_spectral.py:568 1 1 4.8e-16
+joint_spectral.py:583 1 1 4.4e-16
+joint_spectral.py:666 2 1058 1.1e-15
+joint_spectral.py:668 2 481 6.0e-15
+joint_spectral.py:687 2 2890 1.8e-15
+joint_spectral.py:689 2 2890 1.9e-15

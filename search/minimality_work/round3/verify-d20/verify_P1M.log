@@ -1,0 +1,41 @@
+P1 and M identity
+  H33 (9,12,12)                                    |Im s| 0e+00  M-identity err 1.5e-15, diag err 4.2e-15, T=(Y^3) err 3.1e-15, min eig M -1.6e-16 | P1: max(lhs-rhs) = 1.2e-15 over 168 pairs, 60 with equality | cross pairs w/o 3-walk: 0, violations 0
+  blow-up point-C (10, 12, 13)                     |Im s| 0e+00  M-identity err 1.6e-15, diag err 4.2e-15, T=(Y^3) err 3.2e-15, min eig M -1.5e-16 | P1: max(lhs-rhs) = 1.2e-15 over 189 pairs, 55 with equality | cross pairs w/o 3-walk: 0, violations 0
+  blow-up point-B (10, 13, 12)                     |Im s| 0e+00  M-identity err 1.6e-15, diag err 4.2e-15, T=(Y^3) err 3.2e-15, min eig M -1.3e-16 | P1: max(lhs-rhs) = 1.2e-15 over 189 pairs, 55 with equality | cross pairs w/o 3-walk: 0, violations 0
+  blow-up B-C (9, 13, 13)                          |Im s| 0e+00  M-identity err 1.3e-15, diag err 4.2e-15, T=(Y^3) err 3.1e-15, min eig M -1.8e-16 | P1: max(lhs-rhs) = 8.3e-16 over 192 pairs, 56 with equality | cross pairs w/o 3-walk: 0, violations 0
+  certified (10,11,29)                             |Im s| 0e+00  M-identity err 1.8e-15, diag err 2.9e-15, T=(Y^3) err 2.3e-15, min eig M -1.2e-16 | P1: max(lhs-rhs) = -9.0e-03 over 506 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  certified (11,11,16)                             |Im s| 0e+00  M-identity err 1.5e-15, diag err 3.2e-15, T=(Y^3) err 2.1e-15, min eig M -5.1e-17 | P1: max(lhs-rhs) = -2.1e-02 over 230 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  certified (11,11,14)                             |Im s| 0e+00  M-identity err 1.4e-15, diag err 5.0e-15, T=(Y^3) err 3.4e-15, min eig M 7.8e-18 | P1: max(lhs-rhs) = -1.5e-02 over 201 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  double point-C (11,12,14)                        |Im s| 0e+00  M-identity err 1.8e-15, diag err 4.2e-15, T=(Y^3) err 3.1e-15, min eig M -1.7e-16 | P1: max(lhs-rhs) = 1.2e-15 over 212 pairs, 56 with equality | cross pairs w/o 3-walk: 0, violations 0
+  point-C+point-B (11,13,13)                       |Im s| 0e+00  M-identity err 1.5e-15, diag err 3.2e-15, T=(Y^3) err 2.4e-15, min eig M -2.2e-16 | P1: max(lhs-rhs) = 1.1e-15 over 211 pairs, 51 with equality | cross pairs w/o 3-walk: 0, violations 0
+  complex point-C (10,12,13)                       |Im s| 2e-17  M-identity err 1.7e-15, diag err 3.7e-15, T=(Y^3) err 2.7e-15, min eig M -1.8e-16 | P1: max(lhs-rhs) = 1.3e-15 over 189 pairs, 55 with equality | cross pairs w/o 3-walk: 0, violations 0
+  degen split B-line, e in C (9,13,13)             |Im s| 0e+00  M-identity err 1.6e-15, diag err 4.2e-15, T=(Y^3) err 3.2e-15, min eig M -2.3e-16 | P1: max(lhs-rhs) = 1.1e-15 over 192 pairs, 58 with equality | cross pairs w/o 3-walk: 20, violations 0
+  degen split point, e in C (10,12,13)             |Im s| 0e+00  M-identity err 2.0e-15, diag err 4.7e-15, T=(Y^3) err 3.6e-15, min eig M -2.1e-16 | P1: max(lhs-rhs) = 1.5e-15 over 189 pairs, 59 with equality | cross pairs w/o 3-walk: 20, violations 0
+  degen split point, e in B (10,13,12)             |Im s| 0e+00  M-identity err 2.0e-15, diag err 4.7e-15, T=(Y^3) err 3.6e-15, min eig M -2.1e-16 | P1: max(lhs-rhs) = 1.5e-15 over 189 pairs, 59 with equality | cross pairs w/o 3-walk: 20, violations 0
+  blow certified 10_11_29 on ctx1-ctx2             |Im s| 0e+00  M-identity err 1.5e-15, diag err 2.9e-15, T=(Y^3) err 2.3e-15, min eig M -1.9e-16 | P1: max(lhs-rhs) = -9.0e-03 over 546 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  blow certified 10_11_29 on ctx0-ctx1             |Im s| 0e+00  M-identity err 1.5e-15, diag err 3.1e-15, T=(Y^3) err 2.2e-15, min eig M -1.0e-16 | P1: max(lhs-rhs) = -9.0e-03 over 527 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  blow certified 11_11_16 on ctx1-ctx2             |Im s| 0e+00  M-identity err 1.7e-15, diag err 3.2e-15, T=(Y^3) err 2.1e-15, min eig M -4.5e-17 | P1: max(lhs-rhs) = -2.1e-02 over 257 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  blow certified 11_11_16 on ctx0-ctx1             |Im s| 0e+00  M-identity err 1.6e-15, diag err 3.2e-15, T=(Y^3) err 1.9e-15, min eig M -3.8e-17 | P1: max(lhs-rhs) = -2.1e-02 over 252 pairs, 0 with equality | cross pairs w/o 3-walk: 0, violations 0
+  point split (10,12,12)                           |Im s| 0e+00  M-identity err 2.0e-15, diag err 4.2e-15, T=(Y^3) err 3.1e-15, min eig M -1.5e-16 | P1: max(lhs-rhs) = 1.5e-15 over 177 pairs, 59 with equality | cross pairs w/o 3-walk: 0, violations 0
+  line split (9,13,12)                             |Im s| 0e+00  M-identity err 1.4e-15, diag err 4.2e-15, T=(Y^3) err 3.1e-15, min eig M -1.9e-16 | P1: max(lhs-rhs) = 1.0e-15 over 180 pairs, 58 with equality | cross pairs w/o 3-walk: 0, violations 0
+  double point split (11,12,12)                    |Im s| 0e+00  M-identity err 1.6e-15, diag err 4.2e-15, T=(Y^3) err 3.1e-15, min eig M -1.8e-16 | P1: max(lhs-rhs) = 1.2e-15 over 187 pairs, 55 with equality | cross pairs w/o 3-walk: 0, violations 0
+  point-C + B-line split (10,13,13)                |Im s| 0e+00  M-identity err 1.7e-15, diag err 4.7e-15, T=(Y^3) err 3.7e-15, min eig M -1.6e-16 | P1: max(lhs-rhs) = 1.4e-15 over 201 pairs, 53 with equality | cross pairs w/o 3-walk: 0, violations 0
+Cubic cone check (dim19 entry 3(a) side remark)
+  r = 0.50: coefficients (c0,c1,c2,c3) = [ 0.25 -0.75  0.    1.  ], min on [-1,2] = 0.00e+00
+  r = 0.75: coefficients (c0,c1,c2,c3) = [ 0.84375 -1.6875   0.       1.     ], min on [-1,2] = 0.00e+00
+  r = 1.00: coefficients (c0,c1,c2,c3) = [ 2. -3.  0.  1.], min on [-1,2] = 0.00e+00
+  r = 1.50: coefficients (c0,c1,c2,c3) = [ 6.75 -6.75  0.    1.  ], min on [-1,2] = 0.00e+00
+  r = 2.00: coefficients (c0,c1,c2,c3) = [ 16. -12.   0.   1.], min on [-1,2] = 0.00e+00
+  f_1 = y^3 - 3y + 2 = (y-1)^2 (y+2): combination of p1, p2, 1+y, 2-y, 1 requires 19/4 + (27/4)beta + 3gam + eps = 2: infeasible for beta, gam, eps >= 0, so f_1 is NOT in the cone generated by p1, p2 and the linear/constant ones.
+  H33 (9,12,12): r = 0.50, min eig of f_r(Y) - (f_r(2)/3) s s^T = -3.45e-14, diagonal range [-0.0000, 0.0625]
+  H33 (9,12,12): r = 0.60, min eig of f_r(Y) - (f_r(2)/3) s s^T = -3.30e-14, diagonal range [0.1997, 0.2578]
+  H33 (9,12,12): r = 1.00, min eig of f_r(Y) - (f_r(2)/3) s s^T = -2.75e-14, diagonal range [1.8519, 1.8889]
+  certified (10,11,29): r = 0.50, min eig of f_r(Y) - (f_r(2)/3) s s^T = -3.92e-14, diagonal range [0.0158, 0.2110]
+  certified (10,11,29): r = 0.60, min eig of f_r(Y) - (f_r(2)/3) s s^T = -3.75e-14, diagonal range [0.2144, 0.3957]
+  certified (10,11,29): r = 1.00, min eig of f_r(Y) - (f_r(2)/3) s s^T = -3.36e-14, diagonal range [1.8612, 1.9769]
+D20-8 tail formulas on random real (i-gen) tails
+  20000 tails; worst: tail trace 1.1e-16, Delta_B 2.0e-15, Delta_C 2.5e-15, v2 decomposition 1.1e-15, quadratic form 2.1e-15, x1^2 - 1/8 excess 0.0e+00, eps - 1 excess 0.0e+00, ||v2||^2 - 1 excess 0.0e+00
+D20-9 arithmetic (exact)
+  {2,(3/2)^18}       count 19, sum f = 29, sum f(f-3/2)^2 = 1/2, sum f(f-1)(f-2) = -27/4   (needed for n=32,d=20: 19, 29, 5/4, -6)
+  {1,2,2,(3/2)^16}   count 19, sum f = 29, sum f(f-3/2)^2 = 5/4, sum f(f-1)(f-2) = -6   (needed for n=32,d=20: 19, 29, 5/4, -6)
+  g = 0 tail F_T spectrum: [1. 2. 2.]

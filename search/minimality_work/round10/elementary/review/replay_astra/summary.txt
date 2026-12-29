@@ -1,0 +1,7 @@
+operators exit 0 0 s
+sectors exit 0 0 s
+inputs exit 0 0 s
+identities exit 0 0 s
+rebuild exit 0 109 s
+compare exit 0 1 s
+done

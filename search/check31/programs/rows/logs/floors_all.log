@@ -1,0 +1,23 @@
+types 2420 0.4
+base built 3.4 ids 24668
+('joint_counts.py', 66) 2420 max dev 0.0
+('joint_counts.py', 68) 1020 max dev 0.0
+('joint_counts.py', 73) 32 max dev 7.105427357601002e-15
+('joint_screen.py', 167) 9680 max dev 4.656612873077393e-10
+('joint_screen.py', 179) 6980 max dev 5.587935447692871e-09
+('joint_screen.py', 181) 702 max dev 7.275957614183426e-12
+('joint_screen.py', 186) 3095 max dev 7.105427357601002e-15
+('joint_screen.py', 200) 18378 max dev 5.820766091346741e-11
+('joint_screen.py', 203) rows 1020 claims 0
+('joint_strength.py', 17) rows 1 claims 0
+('joint_strength.py', 24) 1745 max dev 0.0
+('joint_strength.py', 28) 1745 max dev 0.0
+('joint_strength.py', 29) 1745 max dev 1.3969838619232178e-09
+('joint_strength.py', 31) 18 max dev 3.552713678800501e-15
+('joint_strength.py', 34) 7732 max dev 0.0
+('joint_strength.py', 39) rows 18 claims 0
+('mixed_high_budget.py', 252) rows 2 claims 0
+('mixed_high_pair.py', 113) rows 1 claims 0
+('mixed_high_tens.py', 64) rows 1 claims 0
+203 rows 1020 68 rows 1020
+time 7.6

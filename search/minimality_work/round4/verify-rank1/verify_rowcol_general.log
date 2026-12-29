@@ -1,0 +1,22 @@
+H33 (9,12,12)                                 row 2.1e-15 col 2.1e-15
+blow-up point-C (10, 12, 13)                  row 2.1e-15 col 2.1e-15
+blow-up point-B (10, 13, 12)                  row 2.1e-15 col 2.1e-15
+blow-up B-C (9, 13, 13)                       row 2.3e-15 col 2.3e-15
+certified (10,11,29)                          row 2.7e-15 col 2.7e-15
+certified (11,11,16)                          row 1.7e-15 col 1.7e-15
+certified (11,11,14)                          row 1.8e-15 col 1.8e-15
+double point-C (11,12,14)                     row 2.2e-15 col 2.2e-15
+point-C+point-B (11,13,13)                    row 2.2e-15 col 2.2e-15
+complex point-C (10,12,13)                    row 2.2e-15 col 2.2e-15
+degen split B-line, e in C (9,13,13)          row 2.2e-15 col 2.2e-15
+degen split point, e in C (10,12,13)          row 2.1e-15 col 2.1e-15
+degen split point, e in B (10,13,12)          row 2.1e-15 col 2.1e-15
+blow certified 10_11_29 on ctx1-ctx2          row 2.7e-15 col 2.7e-15
+blow certified 10_11_29 on ctx0-ctx1          row 2.6e-15 col 2.6e-15
+blow certified 11_11_16 on ctx1-ctx2          row 1.8e-15 col 1.8e-15
+blow certified 11_11_16 on ctx0-ctx1          row 2.0e-15 col 2.0e-15
+point split (10,12,12)                        row 2.3e-15 col 2.3e-15
+line split (9,13,12)                          row 2.2e-15 col 2.2e-15
+double point split (11,12,12)                 row 2.2e-15 col 2.2e-15
+point-C + B-line split (10,13,13)             row 2.2e-15 col 2.2e-15
+worst row 2.7e-15 col 2.7e-15, max |Im 2<g|Pi E|g>| 4.9e-17, max |2<g_a|Pi_X E g_a>| 1.000

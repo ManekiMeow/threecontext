@@ -1,0 +1,71 @@
+base|E model.py:exchange:107|valid|A further event y of the context meets the marked events in exactly one edge-free subset, so the sum over the patterns returns the moment with the same mark. My own four-event moments satisfy all 83 rows (deviation below 2e-15).
+base|E model.py:exchange:109|valid|10 = sum of 10 p_y over the context: the h marked events of that context plus (10-h) times the average over the others. Own moments confirm the factor 10-h in all 25 rows.
+base|E model.py:exchange:116|valid|10 p_k = sum of 10 Re<f_k|f_y> over the neighbours y of k in the context, marked neighbours separately, the others with the factor 10-h; confirmed with own moments (28 rows).
+base|E model.py:link:191|valid|Both sides average |T_1|..|T_k| q over all ordered pairs of the kind; members of the same cell that coincide are counted by `seen`, further events carry 10-h. It needs the complete type list (Lemma 2 of the report, correct); own four-event moments: 356 rows vanish to 2e-15.
+base|E model.py:profile:159|valid|10 p_i = sum of the products of f_i with the cells adjacent to i (and with f_j if j is an adjacent root), because i is orthogonal to every omitted event. Value 0 on 20 graphs, mutation noticed.
+base|G model.py:profile:160|valid|Average, with the indicator of the type, of the real Gram matrix of psi, f_i, f_j, f_T, P_T f_i, P_T f_j; the zeros follow from non-adjacency and triangle freeness. Compared entry by entry with my own vectors on 20 graphs (2,617 of the types).
+base|I model.py:exchange:91|valid|Frequency of a pattern of at most four events.
+base|I model.py:exchange:93|valid|Averages of 10 p_k and of 10(1-9p_k); the lower bound is 0 (Elem.mass replaces the 1/132 of model.py). All 232 rows equal my direct averages.
+base|I model.py:exchange:96|valid|Averages of 10|f_k-f_l|^2 and 10|f_k+f_l|^2 for an edge of the pattern; all 96 rows equal my direct averages.
+base|I model.py:profile:130|valid|Frequency of a pair type.
+base|I model.py:profile:131|valid|Averages of 10 p_i and 10(1-9p_i) with the indicator of the type.
+base|I model.py:profile:132|valid|The same for the second root j.
+base|I model.py:profile:141|valid|Averages of 10 p(T) and of 10 times the sum of 1-9p_y over a cell T; the factor |T| is the size of the cell.
+base|I model.py:profile:156|valid|The omitted events of a context have the mass 10 - (listed), between 0 and 10/9 times their number 10 - (roots there) - (cells there); also right when none is left (0 <= 0).
+base|E projections.py:grouped:171|valid|The Gram matrix of psi, f_i, S_B, S_C, P_C f_i does not depend on whether the partner runs over A or B; index 4 (P_B f_i) is left out for partners in B.
+base|E projections.py:grouped:173|valid|psi is the sum of the f_j of a context; for j in A the term j=i is added separately (factor 9), for j in B the factor is 10 and <P_B f_i|f_j>=<f_i|f_j>.
+base|E projections.py:identify:104|valid|Exchange of i,j and/or of B,C permutes the triples of a type that it fixes, so the averaged entries agree. For cross pairs the sentence in the report names the wrong map (it is T_A^2<->T_B^1, T_C^1<->T_C^2); its proof and the code are right.
+base|E projections.py:sum_projections:188|valid|The sum of P_Y f_j over j in A, j != i, is psi - P_Y f_i, and S_X, P_X f_i are orthogonal to P_Y f_i; factor 9 correct.
+base|E projections.py:through_cell:265|valid|Exchange of i and j maps the nine sums over a common cell into each other with the permutation of the code; rows remain only for types with a symmetry.
+base|E projections.py:through_cell:267|valid|Two counts of (i,j,z): 9 or 10 times the pair side equals 10 times the edge side with the multiplicities k-1, k or 10-k and the term j=i removed. My two direct counts agree (336 cases) and both sides are found separately in the rows, also for a z with a single back neighbour.
+base|G projections.py:edge_energies:274|valid|Average of the Gram matrix of f_j and P_j f_i for an edge.
+base|G projections.py:grouped:177|valid|Average of the Gram matrix of f_i, S_B, S_C, P_B f_i, P_C f_i and the sums of f_j over the partners grouped by adjacency, common neighbours and degrees; different groups lie in one context and are orthogonal. All columns matched with my own list.
+base|I projections.py:edge_energies:275|valid|Average of 10|f_i - P_j f_i|^2.
+base|I projections.py:pair_block:112|valid|Average of 10(1-9p_i-p_j) for two events of a context without a common neighbour; the direct proof in the report (Cauchy-Schwarz for E g_i, E=F-3/2-(3/2)|psi><psi|) is complete, so fact 3 is not even needed.
+base|G twice_split:arrow:29|valid|Average of the Gram matrix of nine vectors of the root and the sums of f_j over a partition of the partners (A: min(2,common) twice and degrees of j; B, C: adjacency and common neighbours). My own vector lists reproduce leading part and all columns, also for d=(k,k) where one variable serves both contexts.
+angles|E coupled.py:apply:115|valid|t_i times (10 - t_i) and t_i times (10 - m) as sums over the other events of A (factor 9) and over the non-neighbours in B (factor 10); i=j and the edges are split off correctly.
+angles|E coupled.py:apply:117|valid|Q, D, C are the traces sum tr P_XP_Y, sum tr(P_XP_Y)^2 - Q/2 + 3/8 and sum tr P_XP_YP_XP_Z; I compared the three variables with traces of 30x30 matrices, i=j enters through q^2 and qq'.
+angles|E coupled.py:apply:133|valid||P_C P_B g_i|^2 expanded in the basis C is the sum of |<g_j|P_B|g_i>|^2 over non-neighbours j in C; the class is read in the reversed order as it must be.
+angles|E coupled.py:apply:135|valid|The same identity for the reversed class (d > d'), 20 rows.
+angles|G coupled.py:apply:57|valid|Average of x x^T for x=(1,t,q,q'); the copy of the diagonal term is taken before the off-diagonal terms are added.
+angles|G coupled.py:apply:108|valid|Average of the real Gram matrix of sqrt(t_i t_j), <g_j|P_B|g_i>, <g_j|P_C|g_i>; a column is omitted only if the type has no common neighbour there and then it is zero. Tested for every type that can occur, including self-dual ones.
+angles|G coupled.py:apply:143|valid|Average of the real Gram matrix of (1-P_A)u and (1-P_A)v; off-diagonal -U because u and v are orthogonal.
+angles|G coupled.py:apply:145|valid|The block is 200 times the average of <x_a|2.1(1-J)+3J-F|x_b> for x=(g,u,v), which I evaluated directly as an operator. Positive because F<41/20 on the complement of psi (incidence, section 5, re-derived).
+angles|I coupled.py:apply:65|valid|Averages of qq', q(1-q-q'), q'(1-q-q'), with 1-q-q'=|g-u-v|^2.
+angles|I coupled.py:apply:96|valid|Averages of (c-t_i)(c'-t_j), (c-t_i)t_j, (c'-t_j)t_i on a non-adjacent pair type, with the caps of facts section 6; all types that can occur compared.
+angles|I coupled.py:apply:110|valid|Average of t_i t_j for a type without common neighbours.
+angles|I coupled.py:apply:112|valid|1-4|<g_j|P|g_i>|^2 >= 0 because g_i and g_j are orthogonal and 2P-1 is unitary; needs only non-adjacency.
+angles|I coupled.py:apply:114|valid|The same for the second context; it is left out only for self-dual types where it repeats line 112.
+angles|I coupled.py:Q:159|valid|Exactly Q <= 81/4 for the sum over ordered pairs of different contexts; row equals 81 minus 4 times my trace. The bound is proved in incidence section 5, checked step by step.
+angles|E pencil.py:apply:102|valid|C = 60 sum_d E_d|z|^2 and X5 = 30 sum_d E_d Re<z|w>; the factor for d=(k,k) is halved correctly. Compared with traces.
+angles|G pencil.py:apply:90|valid|Average of (a - b t) times the real Gram matrix of u, v, g-u-v, z, w, sqrt(10t) psi; computed directly from vectors.
+angles|G pencil.py:apply:91|valid|The same Gram matrix with the weight t.
+angles|G pencil.py:apply:94|valid|b times the averaged Gram matrix of z, t z, sqrt(10t)(psi - sum of f_y over N_C) plus t(a-bt)|z|^2 on the middle place; z is orthogonal to N_C. The mass of the correct (reversed) class is used.
+angles|I fastcancel.py:apply:55|valid|90 times the average of 9|P_T(f_i +- f_j)|^2 - 2(Z-Y) over ordered pairs i != j; own double loop agrees for a<b and a=b in both signs. The inequality needs only p_i+p_j>=1/9 and 0<=P_T<=1; determinant identity checked exactly for complex numbers, a direct search for a violation ends at 0.
+angles|E adjacent_mass.py:apply:38|valid|Squares and mixed products of neighbour sums, expanded over ordered pairs with n common neighbours; i=j gives |N| t^2. Own count over the graph agrees with both sides.
+angles|G adjacent_mass.py:apply:61|valid|Average of x x^T for x=(1,t,m,m',q,q'); the names of the four mixed entries mq, m'q, mq', m'q' are right.
+angles|I adjacent_mass.py:apply:62|valid|Averages of mq-t, m'q'-t, (1-q-q')(10-m-m')-t, three Cauchy-Schwarz inequalities.
+angles|I adjacent_mass.py:apply:72|valid|Average of (10k-9m)(9m-10(k-1)); both factors are nonnegative by p<=1/9 and row sum 1.
+angles|I adjacent_mass.py:apply:76|valid|Averages of q, q', 1-q-q' times 10k-9m and 9m-10(k-1).
+angles|I adjacent_mass.py:apply:78|valid|Averages of (10h-9m)(10l-9m') and (9m-10(h-1))(10l-9m').
+energies|G d19.py:apply:52|valid|Average of the real Gram matrix of the two complex numbers G_ji and sqrt(t_i t_j).
+energies|G d19.py:apply:71|valid|Average of the Gram matrix of g-u-v and -sqrt(10t)(psi-s-s'); for d=(k,k) twice the first sum is right.
+energies|I d19.py:apply:43|valid|Averages of (a-bt_i)|G_ij|^2 and (a-bt_i)t_j; the edge energy uses the first root as weight.
+energies|I d19.py:apply:48|valid|Tangent plane of the concave bound 1/(1/x+1/y+1/z) at (2/9,y0) with x <= p_j+1/9. Values, slopes 7/48, 27/169, 11/75, 20/169 and the sign of the y-derivative recomputed with fractions; j must be one of the two neighbours in the context with two, which is what the code takes.
+energies|I d19.py:apply:51|valid|Average of (a-bt_i)(c-ft_j) on an edge type.
+energies|I d19.py:apply:63|valid|100 E_d[delta_i sum of delta_j over the non-neighbours in Y], since the ten delta_j sum to 1.
+energies|I d19.py:apply:70|valid|Average of (a-bt)(1-q-q').
+energies|I d19.py:apply:73|valid|10(2-e) with e the sum of delta_i delta_j over all edges; e<=2 because three events, one per context, span at most two edges. My direct sum over the edges gives the row.
+energies|G variance19.py:apply:49|valid|For each sector 9 times [(L-m) Gram + square of (0,m,t,1) + t(mq-t) on the first place]; compared entry by entry for all three sectors, third sector with K=11-k-l.
+energies|G variance19.py:apply:57|valid|Average of the Gram matrix of t g, u, v, g-u-v.
+energies|I variance19.py:apply:32|valid|Average of t(a-bt).
+energies|I variance19.py:apply:48|valid|9 E_d[(a-bt)(Lq-t)] with Lq>=mq>=t.
+energies|E curvature.py:apply:69|valid|Sum of Re tr P_XP_YP_XH = Q+16 X5-54 minus the diagonal part; Q, X5 compared with matrix traces and the row vanishes.
+energies|G curvature.py:apply:47|valid|Average of the Gram matrix of sqrt(10t_i) S g_j and sqrt(10t_j) S g_i; the off-diagonal entry is the full S^2 element computed with S as operator.
+energies|G curvature.py:apply:62|valid|Ten times the averaged real Gram matrix of sqrt(t_it_j), <g_j|P_Y|g_i>, <g_j|P_Z|g_i>, <g_j|S^2|g_i>; columns without common neighbour vanish. Every type that can occur compared.
+energies|I curvature.py:apply:46|valid|100(delta_i delta_j - |<S g_j|S g_i>|^2), Cauchy-Schwarz with |S g_i|^2=1-9p_i.
+energies|I curvature.py:apply:49|valid|16-90(p_i+p_j)+540 Re<P_Yf_i|P_Zf_j> > 0: the sum of squares of the report is an identity (200 exact random points), its constant is 15.98949<16; the audit has a different proof of the same constant.
+energies|I curvature.py:apply:71|valid|Equals 10[tr F H^2 - sum_X tr(P_XH)^2] = 10 sum_X |(1-P_X)HP_X|^2; evaluated directly with 30x30 matrices.
+energies|G pair_charge.py:add:18|valid|Same Gram matrix as curvature:47 for an edge, with the coefficients (1,-9,-4,-4,4); tested for all edge types incl. d=h.
+energies|G pair_charge.py:grouped:50|valid|100 E_d of the sum over j in N of delta_j <x|1-J|y> - Re conj<Sg_j|x><Sg_j|y> for x,y in g-u-v,u,v and N = neighbours or non-neighbours; computed with S=2F-3-3J as operator. Positive as Sg_j is orthogonal to psi and |Sg_j|^2=delta_j.
+energies|I pair_charge.py:profile:26|valid|100(delta_i delta_j - |<g_j|S^2|g_i>|^2) on an edge type.

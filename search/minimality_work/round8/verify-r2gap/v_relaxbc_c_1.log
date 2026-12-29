@@ -1,0 +1,1 @@
+COMPLEX RELAX-BC m=1 n1=6 k=2 eps>=0.000 seed 7 reps 10: max-min=(np.float64(0.4920178828822851), array([0.492 , 0.492 , 0.5833]), np.float64(0.0))

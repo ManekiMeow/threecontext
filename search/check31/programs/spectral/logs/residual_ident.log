@@ -1,0 +1,9 @@
+ 5.2e-32  last column zero for Z=N_B(x)
+ 1.2e-15  column y=x
+ 1.9e-15  u_y
+ 1.1e-15  columns y in A
+ 1.8e-15  h=0 gives u=0 and no term
+ 1.1e-15  columns y in N_C(x)
+ 1.1e-15  columns y in C, not N_C(x)
+ 3.1e-15  R_Z(x) expansion
+ 1.8e-15  double count of E_A

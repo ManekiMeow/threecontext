@@ -1,0 +1,4 @@
+evaluations 29
+(3, 3, 'p_x') claim 0.1109375 largest found (0.10778, 35)
+(3, 4, 'p_x') claim 0.1109375 largest found (0.10297, 37)
+(4, 3, 'p_x') claim None largest found (0.1066, 36)

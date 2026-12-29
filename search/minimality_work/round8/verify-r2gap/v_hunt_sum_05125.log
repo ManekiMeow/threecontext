@@ -1,0 +1,1 @@
+hunt (seed 2, 10 starts): max D_AC + D_BC with D_AB >= TAU, both compressions not negative definite = (np.float64(1.0582205424929747), array([ 0.5125 ,  0.52911,  0.52911, -0.25   ]))

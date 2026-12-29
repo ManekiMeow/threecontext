@@ -1,0 +1,4 @@
+open fraction of the (nuY, nuZ) triangle: 0.7470
+min nu_Y on open region 0.04225 (bound (1-sqrt(6/7))/2 = 0.03709)
+max nuY + nuZ on open region 0.95800 (bound 27/28 = 0.96429)
+min max-chi^2 bound: min over open region of 4 nu'(1-nuY-nuZ)/(1-nu) for Y: 0.14594 (>= 1/7 = 0.14286)

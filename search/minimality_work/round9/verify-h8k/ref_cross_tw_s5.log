@@ -1,0 +1,8 @@
+seed 5 realizations 29 rank-one eight-plane (A,X) pairs 58
+info: {'max |cross|': np.float64(0.0), 'max chi^2': np.float64(0.6043), 'twin singles': 3246, 'rigid a1 pairs': 4176}
+  (C2) <l|g_x> - (3 s_x R_x + U_x phi_x)             max 4.00e-15 (875)
+  (CS) |s R conj(phi) + c delta/3|                   max 3.48e-16 (875)
+  (CR) cross formula residual                        max 1.13e-14 (875)
+  (SPL) X_1 part - 1/4                               max 2.09e-15 (4176)
+  (SPL) X_0 part - 3/4                               max 3.55e-15 (4176)
+  (TW) conj(r_a) f_x - (1/(4c_x) - 3)                max 1.32e-13 (3246)

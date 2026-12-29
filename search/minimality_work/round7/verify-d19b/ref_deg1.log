@@ -1,0 +1,6 @@
+COLID: 1598 (event, context) pairs, max err 3.33e-15
+LINE(a): decomposition max err 2.87e-14; sum |E v_x|^2 = tau_a max err 7.11e-15
+LINE(b): 10332 ordered pairs, max err 2.53e-15
+LINE(c): max [m(Z_a) - (1-c_a)^2 u_a tau_a/(16 c_a)] = 6.91e-16 ; 10-event contexts: max [m(Z_a) - (1-c_a)u_a/8] = 5.43e-16 ; 104 pairs with Re T <= 0
+COL general identity: 5566 directed edges, max err 2.95e-15; |P_U'psi_M|^2 formula err 1.72e-15
+COL bounds: max [|<g_b|E P_U'psi_M>| - sqrt(1-c_b) sqrt(tau_a)|P_U'psi_M|] = -4.16e-17 ; max [... - sqrt(u_b)/2 |P_U'psi_M|] = 5.38e-16 ; max ratio 1.000

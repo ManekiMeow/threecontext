@@ -1,0 +1,29 @@
+listed 13406 seen 12634 seen but not listed 0 to plant 772
+configurations 535 {'planted type': 126, 'planted wedge': 409} not made {'type not usable': 24, 'wedge impossible': 32, 'wedge not usable': 11} 301s
+E swapped.py:apply:83         compared with nonzero value   184, of these new  118, still open    1, largest relative deviation 1.7e-14, deviating 0
+E swapped.py:apply:89         compared with nonzero value     0, of these new    0, still open    0, largest relative deviation 0.0e+00, deviating 0
+E swapped_twice.py:apply:43   compared with nonzero value     0, of these new    0, still open    0, largest relative deviation 0.0e+00, deviating 0
+E wedges.py:apply:130         compared with nonzero value     1, of these new    0, still open    0, largest relative deviation 1.3e-16, deviating 0
+E wedges.py:apply:70          compared with nonzero value    44, of these new   18, still open    0, largest relative deviation 3.2e-16, deviating 0
+E wedges.py:apply:82          compared with nonzero value    68, of these new   27, still open    0, largest relative deviation 4.1e-16, deviating 0
+G pathcov.py:apply:30         compared with nonzero value   631, of these new  455, still open    5, largest relative deviation 8.9e-16, deviating 0
+G pathcov.py:apply:63         compared with nonzero value   265, of these new  151, still open    8, largest relative deviation 1.8e-15, deviating 0
+G pathcov.py:apply:71         compared with nonzero value     1, of these new    0, still open    0, largest relative deviation 2.7e-15, deviating 0
+G swapped.py:apply:77         compared with nonzero value   849, of these new  465, still open   11, largest relative deviation 9.5e-16, deviating 0
+G swapped_twice.py:apply:42   compared with nonzero value    40, of these new   14, still open    4, largest relative deviation 5.9e-16, deviating 0
+G wedges.py:apply:101         compared with nonzero value    22, of these new    7, still open    2, largest relative deviation 6.7e-16, deviating 0
+G wedges.py:apply:57          compared with nonzero value   631, of these new  455, still open    5, largest relative deviation 5.9e-16, deviating 0
+I pathcov.py:apply:28         compared with nonzero value  1233, of these new  894, still open    9, largest relative deviation 4.9e-16, deviating 0
+I pathcov.py:apply:35         compared with nonzero value    80, of these new   28, still open    8, largest relative deviation 5.3e-15, deviating 0
+I swapped.py:apply:90         compared with nonzero value    49, of these new   15, still open    4, largest relative deviation 7.9e-16, deviating 0
+I swapped.py:apply:91         compared with nonzero value    49, of these new   15, still open    4, largest relative deviation 5.3e-15, deviating 0
+I wedges.py:apply:132         compared with nonzero value    29, of these new    0, still open    0, largest relative deviation 7.1e-16, deviating 0
+I wedges.py:apply:60          compared with nonzero value  1262, of these new  910, still open   10, largest relative deviation 2.5e-16, deviating 0
+I wedges.py:apply:63          compared with nonzero value   631, of these new  455, still open    5, largest relative deviation 4.4e-16, deviating 0
+I wedges.py:apply:80          compared with nonzero value  1006, of these new  437, still open   15, largest relative deviation 4.4e-16, deviating 0
+I wedges.py:apply:85          compared with nonzero value   192, of these new   81, still open    2, largest relative deviation 3.0e-16, deviating 0
+I wedges.py:apply:90          compared with nonzero value   192, of these new   81, still open    2, largest relative deviation 5.0e-16, deviating 0
+
+real	5m0.952s
+user	4m58.756s
+sys	0m0.407s

@@ -1,0 +1,12 @@
+E^2 - W/36: 3.452727986573014e-17  tr E: 1.9984014443252818e-15  moment (3/2)trE^2 + trE^3 - 3/4: 3.3306690738754696e-16
+context 0: rank(E on X') = 9 (smallest nonzero sv 0.1667)
+context 1: rank(E on X') = 9 (smallest nonzero sv 0.1667)
+context 2: rank(E on X') = 9 (smallest nonzero sv 0.1667)
+tr(A'B'C') = -1.0000000000000002  tr(A'C'B') = -1.0000000000000002
+pair BC: cosines [0.333333 0.333333 0.333333 0.333333 0.333333 0.333333 0.333333 0.333333
+ 0.333333] ; min |k - 1/2| = 0.1667 ; sigma = 0.0000
+pair AB: cosines [0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735] ; min |k - 1/2| = 0.0774 ; sigma = 0.1962
+pair AC: cosines [0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735 0.57735] ; min |k - 1/2| = 0.0774 ; sigma = 0.1962
+Lemma 1.1 per event: max err 1.2e-16 ; Lemma 3.73(d) block identity: max err 5.0e-16
+KF19 identity tr(P_U'_T E^2) = RHS for |T| <= 2: max err 8.0e-16 ; KF19 slack min over |T| <= 2: 3.886e-16 (>= 0)
+Prop 3.100(d) identity: max err 1.3e-15 ; sigma >= 0 for all pairs: True

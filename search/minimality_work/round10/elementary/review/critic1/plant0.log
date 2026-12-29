@@ -1,0 +1,14 @@
+planted 158 of 167 no graph for 9 [((0, 0), (), ((0, 0, 0), (2, 8, 0), (8, 2, 0))), ((0, 0), (), ((0, 0, 0), (3, 7, 0), (7, 3, 0))), ((0, 0), (), ((0, 0, 0), (4, 6, 0), (6, 4, 0))), ((0, 1), (), ((0, 9, 0), (2, 0, 0), (0, 0, 1))), ((0, 1), (), ((0, 9, 0), (3, 0, 0), (0, 0, 1))), ((0, 1), (), ((0, 9, 0), (6, 0, 0), (0, 0, 1)))] 38s
+coupled:96                         comparisons    411 nonzero    411 largest relative deviation 3.6e-15 deviating 0
+coupled:108                        comparisons    123 nonzero    123 largest relative deviation 3.5e-18 deviating 0
+coupled:112                        comparisons    102 nonzero    102 largest relative deviation 1.4e-17 deviating 0
+coupled:114                        comparisons     22 nonzero     22 largest relative deviation 8.7e-19 deviating 0
+curvature:46                       comparisons     38 nonzero     38 largest relative deviation 5.7e-15 deviating 0
+curvature:47                       comparisons     38 nonzero     38 largest relative deviation 2.4e-16 deviating 0
+curvature:49                       comparisons     76 nonzero     76 largest relative deviation 2.8e-17 deviating 0
+curvature:62                       comparisons     38 nonzero     38 largest relative deviation 5.7e-16 deviating 0
+coupled:110                        comparisons     14 nonzero     14 largest relative deviation 2.2e-19 deviating 0
+d19:43                             comparisons     80 nonzero     80 largest relative deviation 5.6e-17 deviating 0
+d19:51                             comparisons     21 nonzero     21 largest relative deviation 4.4e-16 deviating 0
+d19:52                             comparisons     21 nonzero     21 largest relative deviation 4.3e-19 deviating 0
+d19:48                             comparisons      2 nonzero      2 largest relative deviation 4.4e-16 deviating 0

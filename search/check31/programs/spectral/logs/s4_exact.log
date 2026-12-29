@@ -1,0 +1,16 @@
+ok   P positive definite, minors [728, 199, 44]
+ok   Q0 positive definite, minors [8, 271, 116]
+ok   P.G((I-J)X+)+Q0.G(X-) = 736(D+6h-45D^2/8) on random data
+ok   8/45-2D+45D^2/8 = 45/8 (D-8/45)^2
+ok   row 16f-9(l+j)+54 path = 90(8/45-p_i-p_j+6h) with t=10p, path=10h
+ok   rank cut at (11;10,10): 10/9
+ok   corner (0,0): slack >= 0 on a grid, min 0
+ok   corner (0,1): slack >= 0 on a grid, min 0
+ok   corner (1,0): slack >= 0 on a grid, min 0.5
+ok   corner (1,1): slack >= 0 on a grid, min 0; equals s^2(11/2-s^2)
+ok   ABA-A/4+AE^2A = AEBA+ABEA
+ok   2AEB = A(I+2C)B
+ok   BT0A = -3BA+4B(AB+AC+CB)A
+ok   AT0A = A+4A(BC+CB)A
+ok   tr F(2F-3)^4 = N+16Q-16D*-32C*+80(2X5)-48 tr(ABC), exactly
+ALL True 15

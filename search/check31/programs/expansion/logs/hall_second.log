@@ -1,0 +1,32 @@
+roots: complements (v,m) excluded by strictness: {(5, 5): 1}
+pairs: complements (v,m) excluded by strictness: {(4, 6): 24} ordered types: 24
+    sizes (10, 10, 11) degrees (5, 3) (5, 4) common (4, 0)
+    sizes (10, 10, 11) degrees (5, 3) (5, 5) common (4, 1)
+    sizes (10, 10, 11) degrees (5, 4) (5, 3) common (4, 0)
+    sizes (10, 10, 11) degrees (5, 4) (5, 4) common (4, 1)
+    sizes (10, 10, 11) degrees (5, 4) (5, 5) common (4, 2)
+    sizes (10, 10, 11) degrees (5, 5) (5, 3) common (4, 1)
+    sizes (10, 10, 11) degrees (5, 5) (5, 4) common (4, 2)
+    sizes (10, 10, 11) degrees (5, 5) (5, 5) common (4, 3)
+    sizes (10, 11, 10) degrees (3, 5) (4, 5) common (0, 4)
+    sizes (10, 11, 10) degrees (3, 5) (5, 5) common (1, 4)
+    sizes (10, 11, 10) degrees (4, 5) (3, 5) common (0, 4)
+    sizes (10, 11, 10) degrees (4, 5) (4, 5) common (1, 4)
+    sizes (10, 11, 10) degrees (4, 5) (5, 5) common (2, 4)
+    sizes (10, 11, 10) degrees (5, 5) (3, 5) common (1, 4)
+    sizes (10, 11, 10) degrees (5, 5) (4, 5) common (2, 4)
+    sizes (10, 11, 10) degrees (5, 5) (5, 5) common (3, 4)
+    sizes (11, 10, 10) degrees (3, 5) (3, 5) common (0, 4)
+    sizes (11, 10, 10) degrees (3, 5) (4, 5) common (1, 4)
+    sizes (11, 10, 10) degrees (4, 5) (3, 5) common (1, 4)
+    sizes (11, 10, 10) degrees (4, 5) (4, 5) common (2, 4)
+    sizes (11, 10, 10) degrees (5, 3) (5, 3) common (4, 0)
+    sizes (11, 10, 10) degrees (5, 3) (5, 4) common (4, 1)
+    sizes (11, 10, 10) degrees (5, 4) (5, 3) common (4, 1)
+    sizes (11, 10, 10) degrees (5, 4) (5, 4) common (4, 2)
+kappa(7,5/3) = 1/21
+(10.4)  0 <= {'one': '-122/7', 'u': '12/7', 'd': '7', 'c': '-4'}
+K 1 sum of four nonnegative terms = {'one': '-9/961', 'u': '-65/2604', 'd': '67/3255', 't': '-17153/3781008'}  negative since d<=u: True
+K 2 sum of four nonnegative terms = {'one': '-9/961', 'u': '-65/2604', 'd': '67/3255', 't': '-1643393/3781008'}  negative since d<=u: True
+K 3 sum of four nonnegative terms = {'one': '-9/961', 'u': '-65/2604', 'd': '67/3255', 't': '-3269633/3781008'}  negative since d<=u: True
+case 2 at d=9/4: -1/14  derivative there: 47/7 > 0

@@ -1,0 +1,13 @@
+(1) quadratic: A>0 True, discriminant -6.608e-03 <0: True, exact minimum/(p+a) >0, value at vertex p=0.01285: 0.00214
+    cubic: Bernstein coefficients on [0,1/50]: [0.016363636363636365, 0.0074042836363636365, 0.002021507575757576, 0.0006818181818181819]  all > 0: True
+    2k^2 = 42.4044 <= 42.41: True ; 3/11/(27/100) = 100/99
+    sqrt(8/5)+1/8 < sqrt2: True
+(2) omega=0.0200 (1/48=0.02083): event with c=1/11, n=4: smallest violation found 3.4e-03 -> none found
+(2) omega=0.0207 (1/48=0.02083): event with c=1/11, n=4: smallest violation found 4.5e-04 -> none found
+(2) omega=0.0209 (1/48=0.02083): event with c=1/11, n=4: smallest violation found 1.0e-11 -> ADMISSIBLE, r=[ 0.03 -3.249j  1.233+0.571j -0.522-0.j    -0.953+1.323j] F=0.4781 nu/om=1.000
+(2) omega=0.0212 (1/48=0.02083): event with c=1/11, n=4: smallest violation found 3.7e-11 -> ADMISSIBLE, r=[ 0.663-1.644j  0.578+0.794j -1.506+1.349j -1.228-0.51j ] F=0.4801 nu/om=1.000
+(3) nu=0.4167: max c over equal triples = 0.08333333 (1/12=0.08333333) at r=0.001
+(3) nu=0.4207: max c over equal triples = 0.08337913 (1/12=0.08333333) at r=0.459
+(3) nu=0.4500: max c over equal triples = 0.08571429 (1/12=0.08333333) at r=1.225
+(3) nu=0.5000: max c over equal triples = 0.09375000 (1/12=0.08333333) at r=1.732
+(4) exact star scan over nu = k/400 < 1/2 (and 1/2 below): violations 0 ; nu=1/2: K=3, q*12+8(q-1)t'<=72 -> q<=5

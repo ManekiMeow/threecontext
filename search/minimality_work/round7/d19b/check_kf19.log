@@ -1,0 +1,6 @@
+E^2 = 1/36 on W: 3.469446951953614e-17
+KF19 |T|=1 in the projection model: max |tr(P_U'E^2) - 2c/(1-c)| = 4.44e-16
+   X = 0: tr(P_U'E^2) - Lambda_8(YZ) in [8.327e-17, 1.388e-15]  (>= 0; = 0 for X = 0, whose partner pair has all cosines 1/3)
+   X = 1: tr(P_U'E^2) - Lambda_8(YZ) in [1.744e-01, 1.744e-01]  (>= 0; = 0 for X = 0, whose partner pair has all cosines 1/3)
+   X = 2: tr(P_U'E^2) - Lambda_8(YZ) in [1.744e-01, 1.744e-01]  (>= 0; = 0 for X = 0, whose partner pair has all cosines 1/3)
+KF19 |T|=3: min [(1/4)sum_{not T} u - |E psi_T|^2/(1-m(T)) - Lambda_6] = 3.331e-16 (must be >= 0)

@@ -1,0 +1,75 @@
+SUPERSEDED (28 December 2026) by exclusions/14-ten-ten-ten.md, sections 3 and 4, and its appendices, which contain all proofs. The programs named here (verify.py, elem.py, filt.py, checkE.py,
+the certificates) are now in search/ten_ten_ten/. This list was the input of the review. Corrections found by it, none of which changes a condition of the model:
+A: only "no realization has fewer than 30 events" is proved and used, not that 30 is attained. B.5: the caps need both bounds (a-1)/9 <= x <= a/9; Proposition 3.17 alone gives less. B.2 and B.6 hold for
+contexts of ten events. B.8: ordered pairs of events from different contexts. C, adjacent_mass.py: 9 times the mass of a neighbourhood N lies between |N| - 1 and |N|; the deficit lies between 0 and 1.
+C, last item: coupled.py 159 makes two rows, the one for Q is used, the one for D is refused. D describes earlier controls.
+
+What the certificates in this directory assume, with the place of each proof. For a second reader.
+
+Claim to be checked. There is no realization with three contexts of ten events, in any dimension, real or complex.
+Case (a), verify.py noleaf: no event has exactly one neighbour in another context. Case (b), verify.py leaf: at least one event has.
+Numbers 3.x are statements of exclusions/13-pair-reduction.md on this branch and of RESULTS.md; "note n" is exclusions/n-*.md on the branch
+research/ghz-pair-reflection (commit 7f81bfb), where the modules live in search/degree30.
+
+A. Setting
+   Thirty unit vectors g_i in three orthonormal sets A, B, C whose spans contain psi, p_i = |<g_i|psi>|^2 > 0 (30 is the smallest possible
+   number of events, so none is superfluous). Non-orthogonal pairs of different contexts form a triangle-free graph; complete it to a
+   maximal triangle-free graph. "Neighbour" always refers to the completed graph. f_i = sqrt(p_i) g_i, t_i = 10 p_i, F = P_A + P_B + P_C.
+   All variables are averages over the six orders of the contexts, the ten events i of the first one and the partners j.
+
+B. Facts used as input (only no. 8 has a numerical control)
+   1. p_i <= 1/9 (Lemma 1.1).
+   2. No two events of a context have the same neighbours; any two of them are joined by a path through the two other contexts (3.14).
+   3. Without such a path in one of the two orders p_i + p_j < 8/45 (3.92b); at distance three or more 9 p_i + p_j <= 1 (3.93a, also for sets).
+   4. An event x with a single neighbour y in some context: p_x <= p_y (1 - 9 p_y)/(1 - 5 p_y) <= 1/25, and at most one such event per
+      context (3.83b, d). The right-hand side is concave; the model has its tangents at p_y = 1/9 and 4/45: 4 p_x + 9 p_y <= 1 and
+      625 p_x + 495 p_y <= 64.
+   5. Degree caps (function cap in elem.py): 1/p_i >= 1/x + 1/y + 1/(1-x-y) with x, y the total probabilities of the neighbours of i in the two
+      other contexts, (a-1)/9 <= x <= a/9 for a neighbours. It is Bessel's inequality for the orthogonal vectors P_N psi, P_N' psi and
+      psi - P_N psi - P_N' psi (3.17). elem.py caps recomputes the numbers.
+   6. Strict expansion: every s events of a context have more than s neighbours in any other context, 2 <= s <= 8 (notes 32: s = 4, 5, 6;
+      33: s = 2 and 8; 35: s = 3 and 7), and at least s for s = 1, 9 (3.82b). All three notes are needed for the list below: 4,924 types without
+      them; 3,637, 3,934 and 4,417 types if only s = 3, 7 or s = 4, 5, 6 or s = 3, ..., 7 is left out.
+   7. Maximality: events of different contexts are adjacent or have a common neighbour in the third context. So the neighbours of an event in
+      one context determine those in the other, and a leaf x with neighbour y has degree 10 - d(y) in the third context.
+   8. Spectrum in every dimension: sum over all ordered pairs of |<g_i|g_j>|^2 is Q <= 81/4 (note 101, Corollary 3.48h), and F <= 41/20 off psi
+      (note 106). control/spectral.py: numerical maxima 81/4 and 2.04904 over three 9-dimensional subspaces with tr PQR = -1.
+   Facts 2, 4, 6, 7 give the list of pair types (Elem.possible in elem.py and ok in filt.py): 3,234, and 1,646 without leaves. graphtest.py finds no
+   other type on random graphs with these properties.
+
+C. Conditions of the model. Each is a linear identity, a sum of nonnegative terms, or an averaged Gram matrix.
+   model.py          moments of up to four events; Gram matrix of psi, f_i, f_j and the sums over the four classes of other events   note 97, 25
+   projections.py    the same with P_X f_i, P_X f_j; sums over partners; passing to the pair (i, k) through a middle event          note 25, 1-3
+   twice.py          second projections P_X P_Y f_i, grouped over the partners                                                       note 97
+   refine.py         the neighbours in twice.py split by their degrees (one level up)                                               this directory
+   marginals.py      partners j that share a neighbour with i, counted at the neighbour (capacity)                                   note 103
+   elem.py           degree counts, caps, facts 3, 4 and 7 for single pairs                                                          B
+   d19.py            sum of |<g_i|g_j>|^2, p_i p_j, and deficits (1 - 9 p_i)(1 - 9 p_j) over edges                                   note 98, 1-4, 6
+   variance19.py     second moment of p_i in the three groups N_X(i), N_Y(i) and the rest                                            note 98, 4
+   coupled.py        <g_i|P_X|g_j> for pairs with common neighbours; traces D, C, Q                                                  note 102
+   swapped.py, swapped_twice.py    exchange of the marked partner and the common neighbour                                          note 109
+   pathcov.py        covariance over paths of length two                                                                             note 109
+   wedges.py         fourth moments split by the degree class of the middle event                                                    note 109
+   fastcancel.py     four-cycles, line 55 only                                                                                       note 109
+   curvature.py      entries of 4E^2 = 4F^2 - 12F + 9 - 9 psi psi*; line 71 is 16 tr F E^4 >= sum_X |P_X 4E^2 P_X|^2                 note 111, 102
+   adjacent_mass.py  total deficit of a neighbourhood, between |N| - 1 and |N|                                                       note 112
+   edge_commutator.py    P_B P_C f_i - P_C P_B f_i on neighbours and non-neighbours                                                  note 112
+   rootwords.py      moments of f_i under all products of three projections, with F <= 41/20 and trace 1 of 4E^2 per context         note 112
+   incidence.py, incidence_projection.py    sums over neighbours as vectors, with their projections                                 note 122-incidence
+   pair_charge.py    |<g_i|4E^2|g_j>|^2 <= (1 - 9 p_i)(1 - 9 p_j) and its Gram form                                                  note 122-signed
+   fan.py            equations only: double counting of N_B(j) over j in N_A(i)                                                      note 103
+   pencil.py         lines 90, 91, 94, 102 only: local Gram matrices of P_B f_i, P_C f_i, P_B P_C f_i, P_C P_B f_i                   note 102
+   Never used, refused by the checker (UNCHECKED in checkE.py): coupled.py 158-163 including D <= 11/8, fastcancel.py 58 (needs p >= 1/132), and the
+   global moment matrices of pencil.py.
+
+D. What was checked
+   - Every module was read line by line against a derivation by hand; no error found (one reader).
+   - control/formal.py and control/realtest.py: numerical control of all equations, inequalities and Gram blocks (../results.txt, item 13).
+   - control/spectral.py: attempt to violate the two spectral bounds, about 1,600 runs, real and complex, dimensions 19 to 28; none does.
+   - The exact controls audit_*.py of the branch for these modules pass.
+   - verify.py uses integers only. Its bounds of the variables follow from the rows of the model and 0 <= frequency <= 1.
+
+E. Where an error would hurt most
+   The certificates have large leftovers (they are far from tight), so rounding is not the issue. The critical points are the facts in B, the
+   counts of events in C (10, 9, 10 - d) and the scalings between the global rows. An independent implementation of the model on a few hundred
+   pair types, compared row space against row space, would be the best further test.

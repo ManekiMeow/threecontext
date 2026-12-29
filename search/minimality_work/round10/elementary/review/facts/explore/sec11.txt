@@ -1,0 +1,91 @@
+
+## 11. Entry (l): maximality of the completed graph
+
+**Statement.** Let G be a maximal triangle-free graph as in section 4, all contexts of ten events, d_Y(x) = |N_Y(x)|.
+(l1) Two events of different contexts are adjacent or have a common neighbour in the third context, and never both.
+(l2) For x in X: N_Z(x) = {z in Z : N_Y(z) and N_Y(x) are disjoint}. So N_Y(x) determines N_Z(x) and conversely, and N_Y(i) is contained in N_Y(j) if and only if N_Z(j) is contained in N_Z(i).
+(l3) If y is the single neighbour of x in Y, then N_Z(x) = Z minus N_Z(y), so d_Z(x) + d_Z(y) = 10.
+(l4) For the degrees a = d_Y(x), b = d_Z(x): a, b >= 1, a+b <= 10 and (a,b) is not (1,1). This leaves 44 ordered classes. If x is the single neighbour of y in X, then y is not the single neighbour of x in Y.
+(l5) If x and y are adjacent, N_Z(x) and N_Z(y) are disjoint, so d_Z(x) + d_Z(y) <= 10.
+
+*Proof.* (l1) If x and y are not adjacent and have no common neighbour, the edge xy can be added without a triangle, contrary to the maximality. Adjacent events with a common neighbour form a triangle.
+(l2) By (l1) for the pair x, z: z is adjacent to x if and only if x and z have no common neighbour in Y. The complement of N_Z(x) is the union of the N_Z(y), y in N_Y(x); it grows with N_Y(x). This gives one direction of the last claim, and exchanging Y and Z gives the other one.
+(l3) is (l2) for N_Y(x) = {y}. (l5) is (l1).
+(l4) a, b >= 1: section 0. a+b <= 10: section 6. If x and y are the single neighbours of each other, (h1) gives p_x < p_y and p_y < p_x (a single neighbour in G is the single neighbour in S, section 4). If (a,b) = (1,1), with neighbours y in Y and z in Z, then d_Z(y) = 10-1 = 9 by (l3),
+hence d_X(y) <= 1 by the bound for y, so x and y are the single neighbours of each other. QED
+
+## 12. How facts 1 to 7 enter the model
+
+**The list of pair types** (Elem.possible in elem.py, ok in filt.py). "Strict" means: the inequality m <= u for m events with all their neighbours among u events is sharpened to m <= u-1 for 2 <= m <= 8 (section 10); for m = 1, 9 it is section 7. Every condition of the code is one of the following.
+
+| pair | condition | proof |
+|---|---|---|
+| any event of class (a,b) | a <= 10-b and b <= 10-a, strict | the a neighbours in Y have all their Z-neighbours outside N_Z(x), and conversely |
+| i, j in one context X | not both have a single neighbour somewhere | (h4) |
+| " | N_Y(i) minus N_Y(j) is empty if and only if N_Z(j) minus N_Z(i) is empty; the same with i, j exchanged | (l2) |
+| " | the union of N_Y(i) and N_Y(j) has b >= 3 events; the same in Z | strict, two events |
+| " | for the number z of common neighbours in Z: z <= 10-b and b <= 10-z, strict; the same with Y, Z exchanged | no edge between the union in Y and the common neighbours in Z (triangle) |
+| x in X, y in Y adjacent | not each other's single neighbour | (l4) |
+| " | if y is the single neighbour of x in Y: d_Z(y) = 10 - d_Z(x) | (l3) |
+| " | d_Z(x) + d_Z(y) <= 10 | (l5) |
+| x in X, y in Y not adjacent | the number m of common neighbours in Z is >= 1; m <= 10-d_Y(x), d_Y(x) <= 10-m, m <= 10-d_X(y), d_X(y) <= 10-m, strict | (l1); no edge between N_Y(x) and the common neighbours |
+
+After the strict form only the degree classes with a+b <= 9 and (1,9), (9,1) remain. An enumeration written from this table only (typelist.py, by my predecessor in this part) gives the same list as the stored model: 3,234 types, 1,646 without events with a single neighbour.
+Leaving out sizes (typecount.py) gives 4,924 (no strictness), 3,637 (without 3, 7), 3,934 (without 4, 5, 6), 4,417 (without 3 to 7), 3,619 (without 2, 8); the numbers of conditions.txt B.6 are right. Graphs with the assumed properties (graphs.py, 408 graphs) show no type outside the list.
+
+**Rows** (r = frequency of the pair type, t = 10 p summed over the type; line numbers of elem.py unless another file is named).
+
+| line | row | fact | pairs or classes with a non-zero test value (usage.py) |
+|---|---|---|---|
+| 47 mass | 0 <= t <= (10/9) r | (a) | all |
+| 75 | 16 r - 9 t_i - 9 t_j >= 0 if one of the two pairs of neighbourhoods is nested | (i): 10*8/45 = 16/9 | 108 of 244 |
+| 81 | 15 D - 10 need r >= 0, for u = 1: 25 D - 160 r >= 0, D = sum of 10-9t over the common neighbours | section 6, last paragraph: 2/3 each, 32/5 for u = 1 | 179 of 812 |
+| 84 | 10 r - 4 t_x - 9 t_y >= 0 and 128 r - 125 t_x - 99 t_y >= 0, y the single neighbour of x | (h3) | 40 of 72 |
+| 87 | caps | (f), table | 2799 of 8625 |
+| 93 | 10 - 9 t_i - (sum of t_j over all far j of the context) >= 0, summed over the nine partners | (j) for sets | 30 of 44 |
+| projections.py 112 | 10 r - 9 t_i - t_j >= 0 for far pairs of a context | (j) for pairs | 186 of 576 |
+| 99, 100 | sum over X of d_Y = sum over Y of d_X; symmetric roles of the two orders | counting of edges | equations |
+| 102, 103 | at most one event with a single neighbour per context | (h4) | 40 of 56, 116 of 176 |
+| 110 (case b) | 30 * frequency of events with a single neighbour >= 1 | definition of case (b) | 1 of 1 |
+| d19.py 48 | refined caps for degrees (2,b), b <= 5 | (f), refined caps | capuse.py |
+
+Rows with value 0 in the last column belong to types that do not occur in the 408 test realizations; for them only the proof counts. The caps also occur as multipliers in rows of other files; capuse.py compared the numbers in about 49,600 such rows with the table of section 6 and found no other number.
+All rows are used in the non-strict form, which is weaker than what is proved.
+
+## 13. Comparison
+
+**With the authors' notes** (exclusions/01, 02, 04, 13 and notes 32, 33, 35). No error that affects a row was found. Differences:
+
+1. conditions.txt A calls 30 "the smallest possible number of events". Only "no realization has fewer than 30 events" is proved, and only this is used (section 5).
+2. Statement 3.17 is quoted for the caps, but its function uses only the lower bounds of the masses and gives weaker numbers (for example 10 p <= 10/9 for the degrees (2,2)). The caps need the two-sided bounds (a-1)/9 <= x <= a/9 of section 6. The numbers in the code are right; only the reference is incomplete.
+3. The function check_caps in elem.py (usage "elem.py caps") evaluates a grid and does not test classes with a single neighbour. It is no proof; section 6 and captable.py are.
+4. 3.82(b) in the notes excludes |N(M)| = |M|-1 by the statement that no event of a (10,10,10) realization has p = 1/9. For what the model uses (one and nine events) the absence of twins is enough (section 7).
+5. 3.83(b) is written there as p_x/(1-p_x) <= p_y(1-9p_y)/(1-3p_y)^2. This is equivalent to p_x <= phi(p_y).
+6. 3.92(b): the notes use 17 rational multipliers. Section 9 has two shorter proofs. The bound is strict; the model uses the non-strict form.
+7. Theorem 1.6 (31 events in dimension 19): my proof merges the events with p < 1/9 instead of the last two steps of the notes.
+8. Notes 32 and 33: same inequalities and the same 9x9 matrix. Note 35: replaced by the proof by two squares in 10.4 (no subcases, no 22x22 matrices).
+
+**With the independent proofs in inputs.md** (another author). Statement by statement:
+
+| fact | hypotheses | constants and strictness |
+|---|---|---|
+| p <= 1/9, sizes 9 and 12, at least 30 events | the same | the same |
+| dimension (entry c), H33 of rank 20 | not treated there, except that H33 has rank 20 | - |
+| paths, twins | there: three contexts of ten. Here also for one pair |X| = 10, |Y| <= 11 and any third context | the same |
+| caps | the same: ten events in the opposite context | the 25 values agree, also 80/297 for (1,9) and 2/5. There by enumeration of faces, here by explicit weights. The refined caps (d19.py 48) and the counting consequence (line 81) are proved only here |
+| 3.92(b) | the same | there p_i+p_j <= 1228250/6911641 = 0.177707 (sharper than 8/45), and p_i+p_j - 6 Re<P_Y f_i|P_Z f_j> < 8/45 for all pairs. The second form is not used by the model. I took over the proof for the first form (section 9) after checking it |
+| 3.93(a) | the same (sets, also before completion) | the same |
+| single neighbour | the same | the same bound phi, 1/25 and the two tangents; p_x < p_y strict in both |
+| expansion, 4 to 6 events | there three contexts of ten; here only B and C of ten events | same inequality (their (1) is my (10.1)/(10.3)), same a, b, same penalties 1/15, 1/32, 1/18, same final -5/24 |
+| expansion, 2 and 8 | the same difference | same matrix and minors |
+| expansion, 3 and 7 | the same difference | there note 35 with the two 22x22 matrices (determinants agree with note35.py), and the result for two events is used. Here 10.4 |
+| maximality | the same | the same; a+b <= 10 is derived there from the expansion for any size, here from the masses |
+
+There is no difference in a hypothesis, a constant or a strict sign that would change a row of the model. Both texts warn that contraction and expansion fail for larger contexts: H33 with one point split has sizes (10,12,12) and twins in the context of ten. This is consistent with the condition |Y| <= 11 of section 5.
+
+## 14. Scripts
+
+Exact, needed for the proofs: matrices.py (two squares and matrices of section 9, matrix of 10.5), three.py (10.4), captable.py (section 6), hall_mid.py (numbers of 10.3), dim.py (section 3: lemma, H33).
+Exact, further control: caps.py, path_cert.py, path_check.py, hall2.py, hall3.py, note35.py, basic.py, typelist.py, typecount.py, capuse.py, struct_rows.py.
+Numerical control on genuine realizations (H33, refinements, solutions of semidefinite problems with other context sizes): real.py, graphs.py, usage.py (log: usage.log), formal_test.py; exact optima of local problems (numerical): leaf_sdp.py, local_sdp.py. The directory explore holds searches only; nothing in this report rests on it.
+Not rerun by me, results taken from the log of my predecessor in this part: usage.py, graphs.py, typelist.py, typecount.py, formal_test.py, path_check.py, leaf_sdp.py, local_sdp.py.

@@ -1,0 +1,1 @@
+5-param cert m=1 W_A=r: adversarial max over 8 starts = 0.0357 (WB r, x=[1.2617 0.9191 2.0707 3.1416 2.0707], lam,mu=(np.float64(0.75), np.float64(3.61521313522475)))

@@ -1,0 +1,10 @@
+assertions before 6 after 0
+graphs ['noleaf', 'noleaf', 'leaf', 'leaf'] random graphs tried 65500 15s
+noleaf sums of the frequencies (value, bound) [(1.0, 1.0), (1.0, 1.0)]
+   tests 97 value <= bound always; largest value/bound 0.683 four:fifth 41s
+noleaf sums of the frequencies (value, bound) [(1.0, 1.0), (1.0, 1.0)]
+   tests 97 value <= bound always; largest value/bound 0.566 four:fifth 67s
+leaf sums of the frequencies (value, bound) [(1.0, 1.0), (1.0, 1.0)]
+   tests 97 value <= bound always; largest value/bound 0.499 four:fifth 97s
+leaf sums of the frequencies (value, bound) [(1.0, 1.0), (1.0, 1.0)]
+   tests 97 value <= bound always; largest value/bound 0.515 d19:half_second 127s

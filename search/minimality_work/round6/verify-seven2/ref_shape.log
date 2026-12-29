@@ -1,0 +1,2 @@
+180 models; errors: {'Epsi': 1.2e-15, 'trABC': 2.9e-15, 'orth': 1.2e-15, 'nuB': 4.4e-16, 'nuC': 8.9e-16, 'S2': 2.9e-14, 'Em': 1.2e-15, 'El': 6.8e-16, 'E on A': 1.2e-15, 'E on C': 1e-15, 'col defect': 1.7e-15, 'sym': 1e-15, 'PAB': 5.6e-14, 'PAC': 7.9e-15, 'PBC': 7.3e-15, 'w': 7.9e-15, 'T2 entries': 8e-16, 'frame': 8.9e-16, 'gram1': 1.5e-16, 'gram2': 1.5e-15, 'd=17+r': 0.0}
+x=10: det range -7.78e-16..5.82e-01, det=0 <=> rank 19 in 60/60 models; violations of nuB+nuC+nu <= 1-a/4+a nu: 0; max of min(nuB,nuC,nu) 0.2672 (bound 11/32 = 0.34375)

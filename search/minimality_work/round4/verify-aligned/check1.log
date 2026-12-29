@@ -1,0 +1,28 @@
+/home/user/threecontext/search/minimality_work/round4/aligned/check1.py:3: SyntaxWarning: invalid escape sequence '\ '
+  X_ab = sum_{z in N_Z(b) \ N_Z(a)} <a|Pi_Y|z><z|b>; X_aa = 0; X_ab = 0 if N_Z(b) subset N_Z(a).
+/home/user/threecontext/search/pair_intersection.py:52: RuntimeWarning: invalid value encountered in divide
+  ov = self.V.conj().T @ psi; self.V = self.V * np.where(np.abs(ov) > 1e-14, ov / np.abs(ov), 1)[None, :]
+H33 (9,12,12)                                    3-path identity err 4.4e-16 ; dominated ordered pairs    0, max |X_ab| there 0.0e+00
+blow-up point-C (10, 12, 13)                     3-path identity err 4.0e-16 ; dominated ordered pairs    8, max |X_ab| there 6.9e-17
+blow-up point-B (10, 13, 12)                     3-path identity err 4.3e-16 ; dominated ordered pairs    8, max |X_ab| there 4.7e-17
+blow-up B-C (9, 13, 13)                          3-path identity err 4.2e-16 ; dominated ordered pairs    8, max |X_ab| there 6.2e-17
+certified (10,11,29)                             3-path identity err 6.1e-16 ; dominated ordered pairs    0, max |X_ab| there 0.0e+00
+certified (11,11,16)                             3-path identity err 5.0e-16 ; dominated ordered pairs    0, max |X_ab| there 0.0e+00
+certified (11,11,14)                             3-path identity err 7.0e-16 ; dominated ordered pairs    2, max |X_ab| there 5.9e-17
+double point-C (11,12,14)                        3-path identity err 4.3e-16 ; dominated ordered pairs   16, max |X_ab| there 8.0e-17
+point-C+point-B (11,13,13)                       3-path identity err 3.9e-16 ; dominated ordered pairs   16, max |X_ab| there 1.6e-16
+complex point-C (10,12,13)                       3-path identity err 4.7e-16 ; dominated ordered pairs    8, max |X_ab| there 3.9e-17
+degen split B-line, e in C (9,13,13)             3-path identity err 4.4e-16 ; dominated ordered pairs   18, max |X_ab| there 2.6e-17
+degen split point, e in C (10,12,13)             3-path identity err 4.4e-16 ; dominated ordered pairs   20, max |X_ab| there 7.0e-17
+degen split point, e in B (10,13,12)             3-path identity err 4.4e-16 ; dominated ordered pairs   20, max |X_ab| there 7.0e-17
+blow certified 10_11_29 on ctx1-ctx2             3-path identity err 6.2e-16 ; dominated ordered pairs    8, max |X_ab| there 1.6e-16
+blow certified 10_11_29 on ctx0-ctx1             3-path identity err 6.3e-16 ; dominated ordered pairs    8, max |X_ab| there 9.0e-17
+blow certified 11_11_16 on ctx1-ctx2             3-path identity err 4.8e-16 ; dominated ordered pairs    8, max |X_ab| there 1.2e-16
+blow certified 11_11_16 on ctx0-ctx1             3-path identity err 4.6e-16 ; dominated ordered pairs    8, max |X_ab| there 6.7e-17
+point split (10,12,12)                           3-path identity err 4.4e-16 ; dominated ordered pairs    4, max |X_ab| there 6.9e-17
+line split (9,13,12)                             3-path identity err 3.8e-16 ; dominated ordered pairs    4, max |X_ab| there 3.2e-17
+double point split (11,12,12)                    3-path identity err 4.4e-16 ; dominated ordered pairs    8, max |X_ab| there 1.0e-16
+point-C + B-line split (10,13,13)                3-path identity err 4.6e-16 ; dominated ordered pairs   12, max |X_ab| there 6.1e-17
+synthetic aligned seed 1 {'MZ': '2.2e-16', 'MY': '2.8e-16', 'X': '2.2e-16', 'Xherm': '2.8e-17', 'Xlin': '1.9e-16', 'XYZ': '2.2e-16', 'sigma': '0.0e+00'}
+synthetic aligned seed 2 {'MZ': '1.7e-16', 'MY': '2.2e-16', 'X': '1.1e-16', 'Xherm': '1.1e-16', 'Xlin': '2.3e-16', 'XYZ': '1.1e-16', 'sigma': '0.0e+00'}
+synthetic aligned seed 3 {'MZ': '2.2e-16', 'MY': '1.7e-16', 'X': '1.1e-16', 'Xherm': '2.8e-17', 'Xlin': '2.2e-16', 'XYZ': '1.1e-16', 'sigma': '0.0e+00'}

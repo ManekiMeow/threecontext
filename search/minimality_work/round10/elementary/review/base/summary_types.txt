@@ -1,0 +1,20 @@
+synthetic graphs 422 named types covered 4924 of 4924 not covered 0 []
+E model.py:link:191                  pairs (row, type) with a nonzero value  570211 of  570668   comparisons    595200   largest deviation 4.4e-16   failures 0
+E model.py:profile:159               rows              with a nonzero value   19696 of   19696   comparisons     19696   largest deviation 5.9e-17   failures 0
+E projections.py:grouped:171         pairs (row, type) with a nonzero value   90447 of   90447   comparisons     90447   largest deviation 1.8e-14   failures 0
+E projections.py:grouped:173         pairs (row, type) with a nonzero value   81474 of   81474   comparisons     97056   largest deviation 1.2e-14   failures 0
+E projections.py:identify:104        rows              with a nonzero value    3328 of    3350   comparisons      3350   largest deviation 1.1e-16   failures 0
+E projections.py:sum_projections:188 pairs (row, type) with a nonzero value   15624 of   15624   comparisons     15624   largest deviation 1.8e-13   failures 0
+E projections.py:through_cell:265    rows              with a nonzero value     624 of     624   comparisons       624   largest deviation 6.9e-18   failures 0
+E projections.py:through_cell:267    pairs (row, type) with a nonzero value  153492 of  153578   comparisons    153609   largest deviation 1.0e-13   failures 0
+G model.py:profile:160               rows              with a nonzero value    4924 of    4924   comparisons      4924   largest deviation 2.9e-14   failures 0
+G projections.py:edge_energies:274   rows              with a nonzero value    1242 of    1242   comparisons      1242   largest deviation 1.7e-17   failures 0
+G projections.py:grouped:177         pairs (row, type) with a nonzero value   20234 of   20234   comparisons    299826   largest deviation 1.6e-14   failures 0
+G twice_split:arrow:29               pairs (row, type) with a nonzero value   19134 of   19134   comparisons    293631   largest deviation 1.8e-13   failures 0
+I model.py:profile:130               rows              with a nonzero value    4924 of    4924   comparisons      4924   largest deviation 0.0e+00   failures 0
+I model.py:profile:131               rows              with a nonzero value    9848 of    9848   comparisons      9848   largest deviation 8.0e-17   failures 0
+I model.py:profile:132               rows              with a nonzero value    9848 of    9848   comparisons      9848   largest deviation 5.6e-17   failures 0
+I model.py:profile:141               rows              with a nonzero value   45664 of   45664   comparisons     45664   largest deviation 2.2e-16   failures 0
+I model.py:profile:156               rows              with a nonzero value   28502 of   29544   comparisons     29544   largest deviation 4.3e-16   failures 0
+I projections.py:edge_energies:275   rows              with a nonzero value    1242 of    1242   comparisons      1242   largest deviation 3.6e-17   failures 0
+I projections.py:pair_block:112      rows              with a nonzero value     576 of     576   comparisons       576   largest deviation 1.1e-17   failures 0

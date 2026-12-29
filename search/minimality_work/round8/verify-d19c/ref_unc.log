@@ -1,0 +1,5 @@
+UNC-A: 806 (pair, Y) cases with u + u' <= 9/200, min Re<g|Pi_Y|g'> = 0.0833 (> 0 required)
+UNC-COUNT: 180 (A, a, Y) cases; violations of U >= R_e(U): 0 ; min U - R_e(U) = 0.8614 ; max Sum d^2 - e(e+1) = 0
+random graphs: Sum d^2 > e(e+1) in 0 of 20000
+CLARABEL: max c + c' = 0.2160001 ; primal min eig -6.62e-09 ; max relation residual 7.7e-15 ; c, c' = 0.108000, 0.108000
+SCS: max c + c' = 0.2160000 ; primal min eig -4.29e-11 ; max relation residual 6.8e-13 ; c, c' = 0.108000, 0.108000

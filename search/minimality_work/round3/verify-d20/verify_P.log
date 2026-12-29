@@ -1,0 +1,315 @@
+== H33 (9,12,12)  d=20  (realization check err 1.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(9,+9) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=3.62e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.6e-15, min_{Z+} |N_X+| = 3, #deg3 = 12 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(9,+9) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=3.63e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.6e-15, min_{Z+} |N_X+| = 3, #deg3 = 12 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=3.62e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.2e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,9
+  X=ctx1(12,+12) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(12,+12) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=3.63e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.2e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,9
+  X=ctx2(12,+12) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  EQUALITY pair (|X|,|Y|)=(9,12), k=1, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.7e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 1.6e-15
+  EQUALITY pair (|X|,|Y|)=(9,12), k=1, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.7e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 1.5e-15
+  EQUALITY pair (|X|,|Y|)=(12,12), k=4, third |Z|=9: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 1.3e-15
+== blow-up point-C (10, 12, 13)  d=21  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(10,+10) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=4.29e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -2.7e-15, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 13,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=4.29e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -4.9e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,10
+  X=ctx1(12,+12) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+13) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx2(13,+13) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(10,13), k=2, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 4.3e-15, ||Pi_Z P_cap|| = 7.6e-16
+  EQUALITY pair (|X|,|Y|)=(12,13), k=4, third |Z|=10: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 4.3e-15, ||Pi_Z P_cap|| = 1.3e-15
+== blow-up point-B (10, 13, 12)  d=21  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.7e-15
+  X=ctx0(10,+10) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.5e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.1e-15, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=3.65e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.5e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.1e-15, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 13,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+13) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.5e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.2e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx1(13,+13) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=3.65e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.5e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.7e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,10
+  X=ctx2(12,+12) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  EQUALITY pair (|X|,|Y|)=(10,13), k=2, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 1.1e-15
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(12,13), k=4, third |Z|=10: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 1.7e-15
+== blow-up B-C (9, 13, 13)  d=21  (realization check err 1.8e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(9,+9) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=2.37e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.5e-15, |f-1/3| max 1.8e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.8e-15, min_{Z+} |N_X+| = 3, #deg3 = 13 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 13,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(9,+9) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=2.36e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.5e-15, |f-1/3| max 1.8e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.2e-15, min_{Z+} |N_X+| = 3, #deg3 = 13 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 13,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+13) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=2.37e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.5e-15, |f-1/3| max 1.8e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.1e-14, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,9
+  X=ctx1(13,+13) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+13) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=2.36e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.6e-15, |f-1/3| max 1.8e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -9.8e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,9
+  X=ctx2(13,+13) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  EQUALITY pair (|X|,|Y|)=(9,13), k=1, third |Z|=13: max||E g_x - P_cap g_x/2|| = 2.5e-15, ||Pi_Z E Pi_X|| = 2.4e-15, ||Pi_Z P_cap|| = 1.5e-15
+  EQUALITY pair (|X|,|Y|)=(9,13), k=1, third |Z|=13: max||E g_x - P_cap g_x/2|| = 2.5e-15, ||Pi_Z E Pi_X|| = 2.4e-15, ||Pi_Z P_cap|| = 1.2e-15
+  EQUALITY pair (|X|,|Y|)=(13,13), k=5, third |Z|=9: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 2.4e-15, ||Pi_Z P_cap|| = 1.7e-15
+== certified (10,11,29)  d=48  (realization check err 2.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 3.7e-15
+  X=ctx0(10,+10) Z=ctx1(11,+11): ||Pi_Z E Pi_X||=1.55e-01, f_Z on X+ in [0.2660,0.3689], f_X on Z+ in [0.2971,0.4031]
+  X=ctx0(10,+10) Z=ctx2(29,+29): ||Pi_Z E Pi_X||=2.20e-01, f_Z on X+ in [0.2574,0.3718], f_X on Z+ in [0.2018,0.3076]
+  X=ctx1(11,+11) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=1.55e-01, f_Z on X+ in [0.2971,0.4031], f_X on Z+ in [0.2660,0.3689]
+  X=ctx1(11,+11) Z=ctx2(29,+29): ||Pi_Z E Pi_X||=2.63e-01, f_Z on X+ in [0.2583,0.3398], f_X on Z+ in [0.2552,0.3731]
+  X=ctx2(29,+29) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=2.20e-01, f_Z on X+ in [0.2018,0.3076], f_X on Z+ in [0.2574,0.3718]
+  X=ctx2(29,+29) Z=ctx1(11,+11): ||Pi_Z E Pi_X||=2.63e-01, f_Z on X+ in [0.2552,0.3731], f_X on Z+ in [0.2583,0.3398]
+  pair (|X|,|Y|)=(10,11): k=1 < |X|-8=2 (min-9 = 1)
+  pair (|X|,|Y|)=(10,29): k=1 < |X|-8=2 (min-9 = 1)
+  pair (|X|,|Y|)=(11,29): k=1 < |X|-8=3 (min-9 = 2)
+== certified (11,11,16)  d=36  (realization check err 1.3e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.5e-15
+  X=ctx0(11,+11) Z=ctx1(11,+11): ||Pi_Z E Pi_X||=2.09e-01, f_Z on X+ in [0.2673,0.3715], f_X on Z+ in [0.2673,0.3713]
+  X=ctx0(11,+11) Z=ctx2(16,+16): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2235,0.3474], f_X on Z+ in [0.2665,0.3675]
+  X=ctx1(11,+11) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=2.09e-01, f_Z on X+ in [0.2673,0.3713], f_X on Z+ in [0.2673,0.3715]
+  X=ctx1(11,+11) Z=ctx2(16,+16): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2233,0.3478], f_X on Z+ in [0.2662,0.3674]
+  X=ctx2(16,+16) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2665,0.3675], f_X on Z+ in [0.2235,0.3474]
+  X=ctx2(16,+16) Z=ctx1(11,+11): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2662,0.3674], f_X on Z+ in [0.2233,0.3478]
+  pair (|X|,|Y|)=(11,11): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,16): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,16): k=1 < |X|-8=3 (min-9 = 2)
+== certified (11,11,14)  d=34  (realization check err 1.8e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.9e-15
+  X=ctx0(11,+11) Z=ctx1(11,+11): ||Pi_Z E Pi_X||=2.32e-01, f_Z on X+ in [0.2582,0.3684], f_X on Z+ in [0.2611,0.3722]
+  X=ctx0(11,+11) Z=ctx2(14,+14): ||Pi_Z E Pi_X||=3.22e-01, f_Z on X+ in [0.1428,0.3459], f_X on Z+ in [0.2049,0.3640]
+  X=ctx1(11,+11) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=2.32e-01, f_Z on X+ in [0.2611,0.3722], f_X on Z+ in [0.2582,0.3684]
+  X=ctx1(11,+11) Z=ctx2(14,+14): ||Pi_Z E Pi_X||=3.04e-01, f_Z on X+ in [0.2039,0.3317], f_X on Z+ in [0.2636,0.4430]
+  X=ctx2(14,+14) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=3.22e-01, f_Z on X+ in [0.2049,0.3640], f_X on Z+ in [0.1428,0.3459]
+  X=ctx2(14,+14) Z=ctx1(11,+11): ||Pi_Z E Pi_X||=3.04e-01, f_Z on X+ in [0.2636,0.4430], f_X on Z+ in [0.2039,0.3317]
+  pair (|X|,|Y|)=(11,11): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,14): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,14): k=1 < |X|-8=3 (min-9 = 2)
+== double point-C (11,12,14)  d=22  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(11,+11) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.62e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 8.9e-16, min_{Z+} |N_X+| = 3, #deg3 = 5 (all rigid nbrs: True), rigid in X = 7, positive sizes of Y,Z = 14,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(11,+11) Z=ctx2(14,+14): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 8.9e-16, min_{Z+} |N_X+| = 3, #deg3 = 5 (all rigid nbrs: True), rigid in X = 7, positive sizes of Y,Z = 12,14
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=5.62e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -8.9e-16, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 14,11
+  X=ctx1(12,+12) Z=ctx2(14,+14): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(14,+14) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -8.9e-16, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,11
+  X=ctx2(14,+14) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(11,12): k=1 < |X|-8=3 (min-9 = 2)
+  EQUALITY pair (|X|,|Y|)=(11,14), k=3, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 5.6e-15, ||Pi_Z P_cap|| = 1.3e-15
+  EQUALITY pair (|X|,|Y|)=(12,14), k=4, third |Z|=11: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 5.6e-15, ||Pi_Z P_cap|| = 2.4e-15
+== point-C+point-B (11,13,13)  d=22  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.5e-15
+  X=ctx0(11,+11) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 7.7e-01, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -4.0e-15, min_{Z+} |N_X+| = 3, #deg3 = 5 (all rigid nbrs: True), rigid in X = 7, positive sizes of Y,Z = 13,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(11,+11) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -4.0e-15, min_{Z+} |N_X+| = 3, #deg3 = 5 (all rigid nbrs: True), rigid in X = 7, positive sizes of Y,Z = 13,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+13) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 7.7e-01, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -7.1e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,11
+  X=ctx1(13,+13) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+13) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,11
+  X=ctx2(13,+13) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(11,13): k=2 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,13): k=2 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(13,13): k=4 < |X|-8=5 (min-9 = 4)
+== complex point-C (10,12,13)  d=21  (realization check err 1.0e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 3.1e-15
+  X=ctx0(10,+10) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=4.13e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.7e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.1e-15, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 13,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 7.3e-01, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.1e-15, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=4.13e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.6e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,10
+  X=ctx1(12,+12) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+13) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 7.3e-01, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.2e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx2(13,+13) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(10,13), k=2, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 4.1e-15, ||Pi_Z P_cap|| = 7.6e-16
+  EQUALITY pair (|X|,|Y|)=(12,13), k=4, third |Z|=10: max||E g_x - P_cap g_x/2|| = 2.9e-15, ||Pi_Z E Pi_X|| = 4.1e-15, ||Pi_Z P_cap|| = 1.6e-15
+== degen split B-line, e in C (9,13,13)  d=21  (realization check err 1.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.7e-15
+  X=ctx0(9,+9) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=3.64e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.6e-15, min_{Z+} |N_X+| = 3, #deg3 = 13 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 12,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(9,+9) Z=ctx2(13,+12): ||Pi_Z E Pi_X||=3.63e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.6e-15, min_{Z+} |N_X+| = 3, #deg3 = 12 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 13,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+13) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=3.64e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -7.1e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,9
+  X=ctx1(13,+13) Z=ctx2(13,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+12) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=3.63e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.3e-15, |f-1/3| max 1.4e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -6.2e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,9
+  X=ctx2(13,+12) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  EQUALITY pair (|X|,|Y|)=(9,13), k=1, third |Z|=13: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 6.9e-16
+  EQUALITY pair (|X|,|Y|)=(9,13), k=1, third |Z|=13: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 8.9e-16
+  EQUALITY pair (|X|,|Y|)=(13,13), k=5, third |Z|=9: max||E g_x - P_cap g_x/2|| = 2.5e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 1.3e-15
+== degen split point, e in C (10,12,13)  d=21  (realization check err 1.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.9e-15
+  X=ctx0(10,+10) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.59e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 4.4e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(13,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 8.0e-01, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 4.4e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.59e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx1(12,+12) Z=ctx2(13,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 8.0e-01, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx2(13,+12) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(10,13), k=2, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 5.6e-15, ||Pi_Z P_cap|| = 3.0e-15
+  EQUALITY pair (|X|,|Y|)=(12,13), k=4, third |Z|=10: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 5.6e-15, ||Pi_Z P_cap|| = 1.4e-15
+== degen split point, e in B (10,13,12)  d=21  (realization check err 1.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.9e-15
+  X=ctx0(10,+10) Z=ctx1(13,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 8.0e-01, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 4.4e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.60e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.0e-15, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 4.4e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 8.0e-01, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx1(13,+12) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.60e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.0e-15, |f-1/3| max 1.1e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx2(12,+12) Z=ctx1(13,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  EQUALITY pair (|X|,|Y|)=(10,13), k=2, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 5.6e-15, ||Pi_Z P_cap|| = 2.0e-15
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(12,13), k=4, third |Z|=10: max||E g_x - P_cap g_x/2|| = 2.7e-15, ||Pi_Z E Pi_X|| = 5.6e-15, ||Pi_Z P_cap|| = 1.9e-15
+== blow certified 10_11_29 on ctx1-ctx2  d=49  (realization check err 2.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 3.7e-15
+  X=ctx0(10,+10) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=1.55e-01, f_Z on X+ in [0.2660,0.3689], f_X on Z+ in [0.2971,0.4031]
+  X=ctx0(10,+10) Z=ctx2(30,+30): ||Pi_Z E Pi_X||=2.20e-01, f_Z on X+ in [0.2574,0.3718], f_X on Z+ in [0.2018,0.3076]
+  X=ctx1(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=1.55e-01, f_Z on X+ in [0.2971,0.4031], f_X on Z+ in [0.2660,0.3689]
+  X=ctx1(12,+12) Z=ctx2(30,+30): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2583,0.3398], f_X on Z+ in [0.2552,0.3731]
+  X=ctx2(30,+30) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=2.20e-01, f_Z on X+ in [0.2018,0.3076], f_X on Z+ in [0.2574,0.3718]
+  X=ctx2(30,+30) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2552,0.3731], f_X on Z+ in [0.2583,0.3398]
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  pair (|X|,|Y|)=(10,30): k=1 < |X|-8=2 (min-9 = 1)
+  pair (|X|,|Y|)=(12,30): k=2 < |X|-8=4 (min-9 = 3)
+== blow certified 10_11_29 on ctx0-ctx1  d=49  (realization check err 2.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 3.9e-15
+  X=ctx0(11,+11) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2660,0.3689], f_X on Z+ in [0.2971,0.4031]
+  X=ctx0(11,+11) Z=ctx2(29,+29): ||Pi_Z E Pi_X||=2.20e-01, f_Z on X+ in [0.2574,0.3718], f_X on Z+ in [0.2018,0.3076]
+  X=ctx1(12,+12) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2971,0.4031], f_X on Z+ in [0.2660,0.3689]
+  X=ctx1(12,+12) Z=ctx2(29,+29): ||Pi_Z E Pi_X||=2.63e-01, f_Z on X+ in [0.2583,0.3398], f_X on Z+ in [0.2552,0.3731]
+  X=ctx2(29,+29) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=2.20e-01, f_Z on X+ in [0.2018,0.3076], f_X on Z+ in [0.2574,0.3718]
+  X=ctx2(29,+29) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=2.63e-01, f_Z on X+ in [0.2552,0.3731], f_X on Z+ in [0.2583,0.3398]
+  pair (|X|,|Y|)=(11,12): k=2 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,29): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(12,29): k=1 < |X|-8=4 (min-9 = 3)
+== blow certified 11_11_16 on ctx1-ctx2  d=37  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.8e-15
+  X=ctx0(11,+11) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=2.09e-01, f_Z on X+ in [0.2673,0.3715], f_X on Z+ in [0.2673,0.3713]
+  X=ctx0(11,+11) Z=ctx2(17,+17): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2235,0.3474], f_X on Z+ in [0.2665,0.3675]
+  X=ctx1(12,+12) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=2.09e-01, f_Z on X+ in [0.2673,0.3713], f_X on Z+ in [0.2673,0.3715]
+  X=ctx1(12,+12) Z=ctx2(17,+17): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2233,0.3478], f_X on Z+ in [0.2662,0.3674]
+  X=ctx2(17,+17) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2665,0.3675], f_X on Z+ in [0.2235,0.3474]
+  X=ctx2(17,+17) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2662,0.3674], f_X on Z+ in [0.2233,0.3478]
+  pair (|X|,|Y|)=(11,12): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,17): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(12,17): k=2 < |X|-8=4 (min-9 = 3)
+== blow certified 11_11_16 on ctx0-ctx1  d=37  (realization check err 1.3e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(12,+12) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2673,0.3715], f_X on Z+ in [0.2673,0.3713]
+  X=ctx0(12,+12) Z=ctx2(16,+16): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2235,0.3474], f_X on Z+ in [0.2665,0.3675]
+  X=ctx1(12,+12) Z=ctx0(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.2673,0.3713], f_X on Z+ in [0.2673,0.3715]
+  X=ctx1(12,+12) Z=ctx2(16,+16): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2233,0.3478], f_X on Z+ in [0.2662,0.3674]
+  X=ctx2(16,+16) Z=ctx0(12,+12): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2665,0.3675], f_X on Z+ in [0.2235,0.3474]
+  X=ctx2(16,+16) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=2.22e-01, f_Z on X+ in [0.2662,0.3674], f_X on Z+ in [0.2233,0.3478]
+  pair (|X|,|Y|)=(12,12): k=2 < |X|-8=4 (min-9 = 3)
+  pair (|X|,|Y|)=(12,16): k=1 < |X|-8=4 (min-9 = 3)
+  pair (|X|,|Y|)=(12,16): k=1 < |X|-8=4 (min-9 = 3)
+== point split (10,12,12)  d=21  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(10,+10) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.66e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 4.4e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.68e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = 0.0e+00, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.66e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx1(12,+12) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(12,+12) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.68e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -1.3e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,10
+  X=ctx2(12,+12) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  pair (|X|,|Y|)=(10,12): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(12,12), k=4, third |Z|=10: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 5.7e-15, ||Pi_Z P_cap|| = 1.5e-15
+== line split (9,13,12)  d=21  (realization check err 1.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.6e-15
+  X=ctx0(9,+9) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=2.76e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.5e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.3e-15, min_{Z+} |N_X+| = 3, #deg3 = 13 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 12,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(9,+9) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=2.78e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.4e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.8e-15, min_{Z+} |N_X+| = 3, #deg3 = 12 (all rigid nbrs: True), rigid in X = 9, positive sizes of Y,Z = 13,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+13) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=2.76e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.6e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -8.9e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,9
+  X=ctx1(13,+13) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(12,+12) Z=ctx0(9,+9): ||Pi_Z E Pi_X||=2.78e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.5e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -8.0e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,9
+  X=ctx2(12,+12) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  EQUALITY pair (|X|,|Y|)=(9,13), k=1, third |Z|=12: max||E g_x - P_cap g_x/2|| = 2.6e-15, ||Pi_Z E Pi_X|| = 2.8e-15, ||Pi_Z P_cap|| = 1.8e-15
+  EQUALITY pair (|X|,|Y|)=(9,12), k=1, third |Z|=13: max||E g_x - P_cap g_x/2|| = 2.5e-15, ||Pi_Z E Pi_X|| = 2.8e-15, ||Pi_Z P_cap|| = 1.7e-15
+  EQUALITY pair (|X|,|Y|)=(12,13), k=4, third |Z|=9: max||E g_x - P_cap g_x/2|| = 2.4e-15, ||Pi_Z E Pi_X|| = 2.8e-15, ||Pi_Z P_cap|| = 1.7e-15
+== double point split (11,12,12)  d=22  (realization check err 1.4e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.7e-15
+  X=ctx0(11,+11) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=3.65e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.4e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -3.1e-15, min_{Z+} |N_X+| = 3, #deg3 = 5 (all rigid nbrs: True), rigid in X = 7, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(11,+11) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=3.67e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.4e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -4.0e-15, min_{Z+} |N_X+| = 3, #deg3 = 5 (all rigid nbrs: True), rigid in X = 7, positive sizes of Y,Z = 12,12
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(12,+12) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=3.65e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.4e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.8e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,11
+  X=ctx1(12,+12) Z=ctx2(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(12,+12) Z=ctx0(11,+11): ||Pi_Z E Pi_X||=3.67e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.4e-15, |f-1/3| max 1.6e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -5.8e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 12,11
+  X=ctx2(12,+12) Z=ctx1(12,+12): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(11,12): k=1 < |X|-8=3 (min-9 = 2)
+  pair (|X|,|Y|)=(11,12): k=1 < |X|-8=3 (min-9 = 2)
+  EQUALITY pair (|X|,|Y|)=(12,12), k=4, third |Z|=11: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 3.6e-15, ||Pi_Z P_cap|| = 2.2e-15
+== point-C + B-line split (10,13,13)  d=22  (realization check err 1.7e-15, triangles 0)
+  robust edge formula G = 3ss + 2<E> on all edges: max err 2.9e-15
+  X=ctx0(10,+10) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=4.92e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.2e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -4.4e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 13,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx0(10,+10) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -8.9e-16, min_{Z+} |N_X+| = 3, #deg3 = 8 (all rigid nbrs: True), rigid in X = 8, positive sizes of Y,Z = 13,13
+     |X+| <= 11: Lemma P(4) predictions hold: True
+  X=ctx1(13,+13) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=4.92e-15, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 1.1e-15, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -2.7e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,10
+  X=ctx1(13,+13) Z=ctx2(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  X=ctx2(13,+13) Z=ctx0(10,+10): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.3333,0.3333], f_X on Z+ in [0.3333,0.3333]  ONE-SIDED
+     exact/one-sided: edge err 6.4e-01, |f-1/3| max 1.2e-15, sum_z c_z|N_X+(z)| - |X+|/3 = -2.7e-15, min_{Z+} |N_X+| = 4, #deg3 = 0 (all rigid nbrs: True), rigid in X = 0, positive sizes of Y,Z = 13,10
+  X=ctx2(13,+13) Z=ctx1(13,+13): ||Pi_Z E Pi_X||=5.00e-01, f_Z on X+ in [0.1667,0.1667], f_X on Z+ in [0.1667,0.1667]
+  pair (|X|,|Y|)=(10,13): k=1 < |X|-8=2 (min-9 = 1)
+  EQUALITY pair (|X|,|Y|)=(10,13), k=2, third |Z|=13: max||E g_x - P_cap g_x/2|| = 2.8e-15, ||Pi_Z E Pi_X|| = 4.9e-15, ||Pi_Z P_cap|| = 8.3e-16
+  pair (|X|,|Y|)=(13,13): k=4 < |X|-8=5 (min-9 = 4)

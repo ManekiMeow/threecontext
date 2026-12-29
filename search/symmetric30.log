@@ -1,0 +1,43 @@
+Best support of every annealing chain (search/rotation30.py, search/swap30.py), 11 December 2026.
+"reduced" is the value of the symmetry-reduced program used in the search, "full" an independent solve of the
+Lovasz program on the whole graph.  All graphs are checked to be triangle-free.
+
+Rotation family: contexts of size n, automorphism of order 3 rotating the contexts; 20000 steps per chain.
+  n=10 (30 events) seed= 1  reduced 2.916007  full 2.916006  arcs 32  out-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]  in-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  n=10 (30 events) seed= 2  reduced 2.916007  full 2.916006  arcs 32  out-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]  in-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  n=10 (30 events) seed= 3  reduced 2.916006  full 2.916006  arcs 32  out-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]  in-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]
+  n=10 (30 events) seed= 4  reduced 2.906164  full 2.906164  arcs 32  out-degrees [2, 2, 2, 2, 3, 3, 4, 4, 5, 5]  in-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]
+  n=10 (30 events) seed=11  reduced 2.916006  full 2.916006  arcs 32  out-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]  in-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  n=10 (30 events) seed=12  reduced 2.916007  full 2.916006  arcs 32  out-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]  in-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  n=10 (30 events) seed=13  reduced 2.916011  full 2.916006  arcs 32  out-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]  in-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]
+  n=10 (30 events) seed=14  reduced 2.916011  full 2.916006  arcs 32  out-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]  in-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]
+  n=10 (30 events) seed=15  reduced 2.916006  full 2.916006  arcs 32  out-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]  in-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  n=10 (30 events) seed=16  reduced 2.916006  full 2.916006  arcs 32  out-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]  in-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  n=10 (30 events) seed=17  reduced 2.916006  full 2.916006  arcs 32  out-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]  in-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]
+  n=10 (30 events) seed=18  reduced 2.916007  full 2.916006  arcs 32  out-degrees [2, 2, 2, 2, 3, 4, 4, 4, 4, 5]  in-degrees [2, 2, 3, 3, 3, 3, 4, 4, 4, 4]
+  n=11 (33 events) seed= 1  reduced 2.922676  full 2.922671  arcs 40  out-degrees [2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 6]  in-degrees [2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6]
+  n=11 (33 events) seed= 2  reduced 2.940102  full 2.940101  arcs 40  out-degrees [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 6]  in-degrees [2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4]
+  n=11 (33 events) seed= 3  reduced 2.934600  full 2.934600  arcs 39  out-degrees [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4]  in-degrees [2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5]
+  n=11 (33 events) seed= 4  reduced 2.938537  full 2.938531  arcs 39  out-degrees [2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5]  in-degrees [2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5]
+  n=11 (33 events) seed= 5  reduced 2.930760  full 2.930760  arcs 38  out-degrees [1, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5]  in-degrees [1, 2, 3, 3, 3, 4, 4, 4, 4, 4, 6]
+  n=11 (33 events) seed= 6  reduced 2.934601  full 2.934600  arcs 39  out-degrees [2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5]  in-degrees [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4]
+  n=12 (36 events) seed= 1  reduced 2.994678  full 2.994676  arcs 44  out-degrees [2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4]  in-degrees [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5]
+  n=12 (36 events) seed= 2  reduced 2.983086  full 2.983082  arcs 42  out-degrees [2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5]  in-degrees [2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5]
+  n=12 (36 events) seed= 3  reduced 2.994676  full 2.994676  arcs 44  out-degrees [2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4]  in-degrees [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5]
+  n=12 (36 events) seed= 4  reduced 2.981444  full 2.981441  arcs 43  out-degrees [2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5]  in-degrees [2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5]
+  n=13 (39 events) seed= 1  reduced 3.000000  full 3.000000  arcs 50  out-degrees [3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5]  in-degrees [3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5]
+  n=13 (39 events) seed= 2  reduced 3.000000  full 3.000000  arcs 50  out-degrees [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5]  in-degrees [3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5]
+
+Swap family: nA points, nB blocks, involution exchanging the two copies of the blocks.
+  sizes (9,12,12) (33 events) seed=1 steps=20000  reduced 2.933412  full 2.933412  block sizes [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (9,12,12) (33 events) seed=2 steps=20000  reduced 3.000000  full 3.000000  block sizes [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (10,10,10) (30 events) seed=1 steps=15000  reduced 2.822374  full 2.822374  block sizes [3, 3, 3, 3, 4, 4, 4, 5, 5, 6]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (10,10,10) (30 events) seed=2 steps=15000  reduced 2.831523  full 2.831523  block sizes [3, 3, 3, 3, 4, 4, 4, 4, 6, 6]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (10,10,10) (30 events) seed=3 steps=15000  reduced 2.827272  full 2.827272  block sizes [3, 3, 3, 3, 4, 4, 4, 5, 5, 6]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (10,10,10) (30 events) seed=4 steps=15000  reduced 2.866026  full 2.866025  block sizes [3, 3, 3, 3, 3, 3, 4, 4, 4, 10]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (11,10,10) (31 events) seed=1 steps=15000  reduced 2.830855  full 2.830855  block sizes [3, 3, 3, 4, 4, 4, 4, 5, 6, 7]  point degrees [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (11,10,10) (31 events) seed=2 steps=15000  reduced 2.866026  full 2.866025  block sizes [3, 3, 3, 3, 4, 4, 4, 4, 5, 11]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (12,10,10) (32 events) seed=1 steps=15000  reduced 2.850163  full 2.850163  block sizes [3, 3, 3, 4, 4, 4, 4, 5, 5, 12]  point degrees [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (12,10,10) (32 events) seed=2 steps=15000  reduced 2.866026  full 2.866025  block sizes [3, 3, 3, 4, 4, 4, 4, 5, 5, 10]  point degrees [3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (10,11,11) (32 events) seed=1 steps=15000  reduced 2.832766  full 2.832766  block sizes [2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5]  point degrees [3, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+  sizes (10,11,11) (32 events) seed=2 steps=15000  reduced 2.843766  full 2.843766  block sizes [2, 2, 2, 3, 4, 4, 4, 4, 5, 5, 5]  point degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
