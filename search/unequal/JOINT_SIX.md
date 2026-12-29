@@ -92,3 +92,52 @@ nonnegative forms and 8,655 Gram blocks. Four outward interval
 sweeps bound every coordinate and force 99 zeros. The numerical
 proposal uses 11,760 equations, 89,495 nonnegative forms and 273,320
 triangular Gram entries before the solver's internal reductions.
+
+## First attempt and the model with witnesses
+
+The first attempt on the 4,022 profiles returned `NumericalError`
+at iteration 29 after 4,112 solver seconds. The shifted primal and
+dual objectives were about $3.56\cdot10^{-4}$ and $3.38\cdot10^{-4}$
+with dual residual $0.00246$. After coordinate fitting and rounding
+at $10^{14}$ the integer upper bound at scale $2^{50}$ was
+$21669472399054412507465302112615427561283>0$. This gives
+**no contradiction**. The trial point violated several omitted
+[witness](JOINT_TRIPLES_WITNESS.md) and [threshold](JOINT_TRIPLES_THRESHOLD.md)
+tests. Its moments need not correspond to a graph.
+
+The `--witness` version keeps all 4,022 profiles and both count weights.
+It adds both of those tests and uses the full
+[amplitude matrix](JOINT_TRIPLES_AMPLITUDE.md). For the auxiliary
+covariance blocks only, merge indicators of partners with the same
+two degrees clipped above at four, retaining the contact and clipped
+intersection labels. This groups disjoint events in the covariance
+sum. Every actual degree in the remaining tests stays unchanged.
+
+In addition let $c$ count events of the eleven reaching six, in
+either direction. The [triple theorem](UNIQUE_TRIPLE.md) gives
+$c\in\{0,1\}$. Use $c,1-c$ in the same seven root marks as above,
+selecting partners of source size eleven only. A root in the eleven
+now retains both projection marks. A root in a ten retains the
+projection onto the other ten. This tests correlations with the six
+in the eleven without two separate solves.
+
+The resulting system has 54,984 coordinates, 13,749 equations,
+99,662 nonnegative forms and 8,967 Gram blocks. For the numerical
+proposal only, compute four interval sweeps on the complete system.
+Drop the 99 zero coordinates, then omit empty scalar rows and any
+Gram column whose diagonal becomes identically zero. This last step
+takes a principal submatrix. As before, only the verification step
+requires all the unit and localization rows. The reduced proposal
+keeps 54,885 coordinates, 12,031 equations, 91,093 nonnegative
+forms and 237,106 triangular entries. Restore the original indices
+and pad the omitted multipliers with zeros **before** fitting.
+The verifier uses the complete matrices and all coordinates.
+
+```sh
+python3 -B -S joint_six.py --witness
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
+    --witness --threads 3 --sdp-seconds 11300 --save plus.npz --out plus.json.gz
+```
+
+If an exact certificate is written use
+`python3 -B -S joint_six.py --witness --file plus.json.gz --compare`.

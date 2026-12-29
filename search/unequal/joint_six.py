@@ -35,14 +35,18 @@ from unequal import total
 
 def profiles():
     """A six starting in the eleven is unique across both directions."""
-    return prune({
-        p for p in joint_screen.screened(3, 6)
-        if sum(o[0] == 11 and max(d) == 6 for o, d in marks(p)) <= 1
-    })
+    return prune(
+        {
+            p
+            for p in joint_screen.screened(3, 6)
+            if sum(o[0] == 11 and max(d) == 6 for o, d in marks(p)) <= 1
+        }
+    )
 
 
 def root_weights(s):
     """Use e-1 and 4-e on all seven root marks where available."""
+
     def classify(o, d):
         return "E" if max(d) == 6 else ""
 
@@ -64,16 +68,22 @@ def amplitude(s):
         keys = ((kind, d[1]) for kind, data in enumerate((labels, labels, tags)) for d in data)
         for j, key in enumerate(keys):
             groups.setdefault(key, []).append(j)
-        s.blocks.append([[total(b[i][j] for i in I for j in J) for J in groups.values()]
-                         for I in groups.values()])
+        s.blocks.append(
+            [
+                [total(b[i][j] for i in I for j in J) for J in groups.values()]
+                for I in groups.values()
+            ]
+        )
 
 
-def base():
-    s = joint.extend(joint.build(A, profiles(), twice=True, star=True), 3, 6)
-    joint_covariance.apply(s, "full")
-    joint_screen.apply(s, 3, 6)
-    joint_edge_totals.apply(s)
-    s.dedup()
+def common(rows, lo, hi, mode):
+    """Terms used in both JOINT_SIX and JOINT_LOW, before the specialized tests."""
+    s = joint.extend(joint.build(A, rows, twice=True, star=True), lo, hi)
+    if mode is not None:
+        joint_covariance.apply(s, mode)
+        joint_screen.apply(s, lo, hi)
+        joint_edge_totals.apply(s)
+        s.dedup()
     n = len(s.ids)
     joint_angles.apply(s)
     joint_corr_any.apply(s)
@@ -88,11 +98,44 @@ def base():
     joint_list_balance.apply(s)
     joint_triples_private.apply(s)
     joint_triples_paths.apply(s)
+    if n != len(s.ids):
+        raise ValueError("unmatched variable")
+    return s
+
+
+def binary_weights(s):
+    """Condition on whether the eleven has a six, retaining available projections."""
+
+    def classify(o, d):
+        return "C" if o[0] == 11 and max(d) == 6 else ""
+
+    for o, v in s.views.items():
+        for d in degrees(v):
+            if (o, d) > ((o[0], o[2], o[1]), d[::-1]):
+                continue
+            for sign, k in ((1, 0), (-1, 1)):
+                w = joint_five_marks._weights(s, o, d, "C", {"C": k}, classify)["C"]
+                joint_five_marks._positive(s, o, d, [None if z is None else sign * z for z in w])
+
+
+def base(*, witness=False):
+    s = common(profiles(), 3, 6, "side" if witness else "full")
+    n = len(s.ids)
     joint_triples_packing.apply(s)
     joint_triples_cover.apply(s, partner=True)
-    amplitude(s)
+    if witness:
+        joint_triples_amplitude.apply(s)
+    else:
+        amplitude(s)
     joint_high.moments(s)
     root_weights(s)
+    if witness:
+        import joint_triples_threshold
+        import joint_triples_witness
+
+        joint_triples_threshold.apply(s)
+        joint_triples_witness.apply(s)
+        binary_weights(s)
     if n != len(s.ids):
         raise ValueError("unmatched variable")
     s.dedup()
@@ -101,15 +144,34 @@ def base():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--matched", action="store_true", help="maximum four with degree-two pair matching"
+    )
+    mode.add_argument("--witness", action="store_true", help="test the alternative six model")
+    mode.add_argument("--low", action="store_true", help="test all degrees two to four instead")
     parser.add_argument("--file", type=Path)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     if not __debug__ or (args.compare and not args.file):
         parser.error("enable assertions and supply a file for comparison")
-    s = base()
+    if args.low or args.matched:
+        import joint_low
+
+        s = joint_low.base(matched=args.matched)
+    else:
+        s = base(witness=args.witness)
     joint_high.finish(s)
-    print(len(s.ids), "coordinates,", len(s.eq), "equations,", len(s.pos), "inequalities,",
-          len(s.blocks), "Gram blocks")
+    print(
+        len(s.ids),
+        "coordinates,",
+        len(s.eq),
+        "equations,",
+        len(s.pos),
+        "inequalities,",
+        len(s.blocks),
+        "Gram blocks",
+    )
     if args.file:
         from audit_five import replay, unique
         from joint_five_check import verify
