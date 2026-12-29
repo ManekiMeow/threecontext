@@ -1,0 +1,4 @@
+list graph 0, all 1856 types allowed, 450 occur: entries 628 largest entry 2.3e+03 largest relative deviation 1.5e-15
+list graph 1, all 1856 types allowed, 544 occur: entries 628 largest entry 3.02e+03 largest relative deviation 2.2e-15
+list graph 2, all 1856 types allowed, 412 occur: entries 628 largest entry 2.09e+03 largest relative deviation 4.7e-15
+YZ graphs tested 3 skipped because a pair type lies outside the catalogue 0

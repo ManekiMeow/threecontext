@@ -1,0 +1,150 @@
+built 43.1 50410 116912
+forms 30801 coordinates 13846
+40 1.8
+41 1.2
+42 2.0
+43 1.3
+44 1.8
+45 1.7
+46 1.0
+47 1.1
+48 1.2
+49 1.5
+50 1.4
+51 1.6
+52 1.3
+53 1.3
+54 2.0
+55 1.0
+56 1.2
+57 1.2
+58 1.1
+59 1.0
+60 1.6
+61 1.2
+62 1.9
+63 1.7
+64 1.2
+65 1.3
+66 1.2
+67 1.7
+68 2.2
+69 2.2
+70 1.5
+71 2.2
+72 2.1
+73 2.0
+74 2.1
+75 2.1
+76 2.1
+77 2.2
+78 2.2
+79 2.1
+80 1.9
+81 2.0
+82 1.9
+83 2.0
+84 2.3
+85 1.9
+86 1.8
+87 1.5
+88 0.6
+89 0.8
+90 1.3
+91 0.7
+92 0.6
+93 0.6
+94 0.6
+95 0.6
+96 0.6
+97 0.6
+98 0.6
+99 0.7
+100 1.0
+101 0.9
+102 0.9
+103 1.0
+104 1.0
+105 0.9
+106 0.9
+107 1.0
+108 1.0
+109 1.0
+110 1.0
+111 1.1
+112 1.1
+113 1.0
+114 1.0
+115 1.0
+116 1.1
+117 1.3
+118 1.3
+119 1.3
+120 1.2
+121 1.3
+122 1.1
+123 1.0
+124 1.0
+125 0.8
+126 0.6
+127 0.6
+128 0.6
+129 0.6
+130 0.6
+131 0.8
+132 0.8
+133 0.6
+134 0.6
+135 0.6
+136 0.6
+137 0.6
+138 0.7
+139 0.6
+140 0.6
+141 0.6
+142 0.6
+143 0.6
+144 0.6
+145 0.6
+146 0.6
+147 0.6
+148 0.6
+149 0.6
+150 0.6
+151 0.6
+152 0.6
+153 0.6
+154 0.6
+155 0.6
+156 0.6
+157 0.6
+158 0.8
+159 0.6
+160 0.6
+161 0.6
+162 0.6
+163 0.6
+('joint_capacity.py', 82) rows 25792 nonzero 16992 max rel 4.5e-16 no formula 0
+('joint_covariance.py', 85) rows 300080 nonzero 58430 max rel 5.3e-16 no formula 0
+('joint_covariance.py', 95) rows 28024 nonzero 5557 max rel 3.6e-16 no formula 0
+('joint_covariance.py', 97) rows 6696 nonzero 630 max rel 1.6e-16 no formula 0
+('joint_covariance.py', 101) rows 446152 nonzero 81871 max rel 7.6e-16 no formula 0
+('joint_density.py', 55) rows 55800 nonzero 16762 max rel 3.0e-16 no formula 0
+('joint_density.py', 60) rows 14508 nonzero 4341 max rel 2.3e-16 no formula 0
+('joint_density.py', 80) rows 3224 nonzero 2127 max rel 1.7e-16 no formula 0
+('joint_density.py', 87) rows 3472 nonzero 2286 max rel 5.4e-16 no formula 0
+('joint_density.py', 95) rows 4960 nonzero 3270 max rel 5.7e-16 no formula 0
+('joint_density.py', 117) rows 124 nonzero 124 max rel 3.5e-17 no formula 0
+('joint_middle.py', 42) rows 25792 nonzero 16992 max rel 4.5e-16 no formula 0
+('model.py', 91) rows 16988 nonzero 16988 max rel 0.0e+00 no formula 0
+('model.py', 96) rows 52080 nonzero 52080 max rel 5.8e-16 no formula 0
+('model.py', 130) rows 116436 nonzero 23074 max rel 0.0e+00 no formula 0
+('projections.py', 112) rows 16368 nonzero 3278 max rel 3.1e-16 no formula 0
+('projections.py', 275) rows 27900 nonzero 8381 max rel 3.7e-16 no formula 0
+('unequal.py', 28) rows 2417256 nonzero 576768 max rel 2.1e-15 no formula 0
+('unequal.py', 82) rows 232872 nonzero 46148 max rel 3.4e-16 no formula 0
+('unequal.py', 90) rows 1860 nonzero 177 max rel 1.8e-16 no formula 0
+('unequal.py', 97) rows 3224 nonzero 2127 max rel 1.4e-16 no formula 0
+('unequal.py', 115) rows 12896 nonzero 8508 max rel 6.2e-16 no formula 0
+('unequal.py', 119) rows 6448 nonzero 4254 max rel 5.4e-16 no formula 0
+('unequal.py', 153) rows 372 nonzero 0 max rel 0.0e+00 no formula 372

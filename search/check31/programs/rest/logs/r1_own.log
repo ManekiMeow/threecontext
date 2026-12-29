@@ -1,0 +1,13 @@
+profiles of a 3x3 block with rows of degree at most four and distinct lists: [(4, 1, 1, 0, 1, 0, 0, 3), (5, 1, 1, 0, 0, 0, 0, 3)]
+   status PrimalInfeasible order 31 equations 392 inequalities 49
+  block (4, 1, 1, 0, 1, 0, 0, 3) mass order used: False -> no certificate 0.3
+   status Solved order 31 equations 392 inequalities 50
+  block (4, 1, 1, 0, 1, 0, 0, 3) mass order used: True -> EXCLUDED, scale 100 0.6
+   status Solved order 28 equations 329 inequalities 33
+  block (5, 1, 1, 0, 0, 0, 0, 3) mass order used: False -> EXCLUDED, scale 100 0.8
+   status Solved order 28 equations 327 inequalities 10
+  test one side, mass >= 4/25 -> EXCLUDED, scale 100 1.0
+   status Solved order 40 equations 606 inequalities 19
+  test two supersets -> EXCLUDED, scale 100 1.8
+   status Solved order 40 equations 608 inequalities 19
+  test two subsets -> EXCLUDED, scale 100 2.6

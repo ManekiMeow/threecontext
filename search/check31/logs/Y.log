@@ -1,0 +1,7 @@
+Y 24353 variables 7004 equations 36255 inequalities 4665 blocks
+bound with |x| <= 10: 3230348822634457384913230 False
+round 1 bound None open 5065 1s
+round 2 bound -3.898519063242569e+23 open 0 3s
+round 3 bound -3.900330027907006e+23 open 0 4s
+round 4 bound -3.9015229866991453e+23 open 0 5s
+largest endpoint 698.5326860845888 | constant -396078826274846650054600 | result CONTRADICTION

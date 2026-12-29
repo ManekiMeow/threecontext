@@ -1,0 +1,32 @@
+built 24.1 39273 7263
+blocks 1909 coordinates 21627
+0 1.3
+1 1.3
+2 1.3
+3 1.3
+4 1.3
+5 1.8
+6 1.2
+7 1.2
+8 1.3
+9 1.2
+10 1.3
+11 1.2
+('joint_capacity.py', 84) blocks 60 nonzero 60 max order 19 nonzero entries 2380 max rel 1.4e-15 no formula 0
+('joint_covariance.py', 71) blocks 408 nonzero 280 max order 70 nonzero entries 34900 max rel 8.3e-16 no formula 0
+('joint_covariance.py', 92) blocks 7500 nonzero 1609 max order 3 nonzero entries 14481 max rel 6.0e-16 no formula 0
+('joint_density.py', 61) blocks 972 nonzero 363 max order 2 nonzero entries 1452 max rel 7.3e-16 no formula 0
+('joint_density.py', 88) blocks 144 nonzero 98 max order 2 nonzero entries 392 max rel 3.9e-16 no formula 0
+('joint_density.py', 96) blocks 408 nonzero 280 max order 4 nonzero entries 3360 max rel 4.9e-16 no formula 0
+('joint_density.py', 104) blocks 144 nonzero 98 max order 4 nonzero entries 980 max rel 3.8e-16 no formula 0
+('joint_middle.py', 43) blocks 420 nonzero 290 max order 2 nonzero entries 1160 max rel 1.0e-15 no formula 0
+('joint_quotient.py', 102) blocks 264 nonzero 212 max order 13 nonzero entries 12323 max rel 1.2e-15 no formula 0
+('joint_quotient.py', 174) blocks 12 nonzero 12 max order 57 nonzero entries 22302 max rel 1.1e-15 no formula 0
+('joint_quotient.py', 175) blocks 12 nonzero 12 max order 57 nonzero entries 22302 max rel 1.1e-15 no formula 0
+('joint_refine.py', 68) blocks 408 nonzero 280 max order 80 nonzero entries 56167 max rel 4.3e-16 no formula 0
+('joint_split.py', 56) blocks 528 nonzero 364 max order 40 nonzero entries 25723 max rel 7.1e-16 no formula 0
+('model.py', 160) blocks 8472 nonzero 1972 max order 17 nonzero entries 167173 max rel 2.3e-16 no formula 0
+('projections.py', 274) blocks 1836 nonzero 697 max order 2 nonzero entries 2788 max rel 4.8e-16 no formula 0
+('twice.py', 99) blocks 264 nonzero 182 max order 27 nonzero entries 30103 max rel 4.3e-16 no formula 0
+('twice.py', 101) blocks 528 nonzero 364 max order 14 nonzero entries 28746 max rel 4.3e-16 no formula 0
+('unequal.py', 133) blocks 528 nonzero 364 max order 22 nonzero entries 19096 max rel 4.9e-16 no formula 0

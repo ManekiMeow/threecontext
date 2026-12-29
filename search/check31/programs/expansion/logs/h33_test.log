@@ -1,0 +1,7 @@
+sizes 10 12 smallest v+m over all zero rectangles 12
+sizes 12 10 smallest v+m over all zero rectangles 12
+sizes 12 12 smallest v+m over all zero rectangles 12
+sizes 10 12 smallest v+m over all zero rectangles 12
+sizes 12 10 smallest v+m over all zero rectangles 12
+sizes 12 12 smallest v+m over all zero rectangles 12
+partitions 48 largest equation error 1.6237011735142914e-15 smallest inequality -1.9984014443252818e-15 smallest eigenvalue -9.947927829868199e-16

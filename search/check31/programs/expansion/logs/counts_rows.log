@@ -1,0 +1,28 @@
+34 types 611  two events of a ten with b-5 common neighbours in B: 0  most common neighbours, by b: {10: 3, 11: 3}
+   one-step types (first target, second target private counts): 4 of 284  with one target: 0  both: 4
+    109 {'trivial': 48}   s.pos.append(edges - lo * root)
+    111 {'trivial': 12, 'not trivial': 4}   s.pos.append(hi * root - edges)
+    114 {'trivial': 32}   s.pos.append(count(side, lambda h: h[i] <= 4) - root)
+    117 {'not trivial': 28, 'trivial': 4}   s.pos.extend([large - root, different - 2 * root])
+    120 {'trivial': 96}   s.pos.append(
+    124 {'trivial': 16}   s.pos.append(6 * root - count(0, lambda h: min(h) <= 2))
+    125 {'not trivial': 16}   s.pos.append((b - 2 - d[0]) * root - (a - 1) * total(f(p) for p in A if far(p)))
+    126 {'trivial': 16}   s.pos.append(root - (a - 1) * total(f(p) for p in A if p.counts[1][2] == b - 5))
+    127 {'not trivial': 16}   s.pos.append(b * total(f(p) for p in B if p.edges and p.degree(1)[1] >= 2) - root)
+    129 {'trivial': 8, 'not trivial': 8}   s.pos.append(root - (a - 1) * total(f(p) for p in A if one_step(p)))
+    134 {'trivial': 8}   s.pos.append(t - b * total(p.g[1][2] for p in B if p.edges and p.degree(1)[1] == 1))
+    144 {'other quantities': 6}   s.pos.append(4000 * r - 950 * mass - 825 * t - 128 * cost)
+XYZ types 2420  two events of a ten with b-5 common neighbours in B: 0  most common neighbours, by b: {10: 4, 11: 4}
+   one-step types (first target, second target private counts): 32 of 1052  with one target: 16  both: 16
+    109 {'trivial': 104}   s.pos.append(edges - lo * root)
+    111 {'not trivial': 34}   s.pos.append(hi * root - edges)
+    114 {'trivial': 12, 'not trivial': 56}   s.pos.append(count(side, lambda h: h[i] <= 4) - root)
+    117 {'not trivial': 56, 'trivial': 12}   s.pos.extend([large - root, different - 2 * root])
+    120 {'trivial': 208}   s.pos.append(
+    124 {'trivial': 36}   s.pos.append(6 * root - count(0, lambda h: min(h) <= 2))
+    125 {'not trivial': 36}   s.pos.append((b - 2 - d[0]) * root - (a - 1) * total(f(p) for p in A if far(p)))
+    126 {'trivial': 36}   s.pos.append(root - (a - 1) * total(f(p) for p in A if p.counts[1][2] == b - 5))
+    127 {'not trivial': 36}   s.pos.append(b * total(f(p) for p in B if p.edges and p.degree(1)[1] >= 2) - root)
+    129 {'trivial': 8, 'not trivial': 28}   s.pos.append(root - (a - 1) * total(f(p) for p in A if one_step(p)))
+    134 {'trivial': 18}   s.pos.append(t - b * total(p.g[1][2] for p in B if p.edges and p.degree(1)[1] == 1))
+    144 {'other quantities': 9}   s.pos.append(4000 * r - 950 * mass - 825 * t - 128 * cost)

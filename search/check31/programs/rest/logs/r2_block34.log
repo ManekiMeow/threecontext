@@ -1,0 +1,5 @@
+patterns [(3, 1, 1, 0, 1, 0, 0, 4), (4, 1, 1, 0, 0, 0, 0, 4)]
+   status Solved order 31 equations 392 inequalities 49
+  block (3, 1, 1, 0, 1, 0, 0, 4) EXCLUDED, scale 100 0.5
+   status Solved order 28 equations 329 inequalities 33
+  block (4, 1, 1, 0, 0, 0, 0, 4) EXCLUDED, scale 100 0.8

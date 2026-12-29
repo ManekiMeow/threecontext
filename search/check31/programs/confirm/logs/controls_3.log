@@ -1,0 +1,10 @@
+instance 30 s, variables 6591 digits of the unit 586
+control_full: PASS 24s low -1.1e-15 | (10, 12, 14) variables 6591 eq 4692 pos 6437 PSD 1450
+review_joint_bessel_control: PASS 10s low 0.0e+00 | (10, 10, 11) 6528 matrix entries / (10, 12, 14) 7744 matrix entries
+control_list_balance: PASS 9s low 0.0e+00 | (10, 10, 11) 392 entries 0 PSD checks / (10, 12, 14) 588 entries 3 PSD checks
+control_triples_private: PASS 3s low -3.6e-17 | (10, 12, 14) 1863 private-list entries checked
+control_triples_threshold: PASS 3s low 0.0e+00 | (10, 12, 14) 3536 threshold entries checked
+control_neighbors: PASS 1s low -1.1e-15 | (10, 12, 14) full 2608 entries / (10, 12, 14) side 2161 entries / (10, 12, 14) variables 6591 eq 4692 pos 6539 PSD 1464
+control_neighbor_frame: PASS 1s low -1.1e-15 | (10, 12, 14) full None 4395 entries / (10, 12, 14) side None 3413 entries / (10, 12, 14) full 4 1821 entries / (10, 12, 14) variables 6591 eq 4890 pos 6437 PSD 1462
+control_five_marks: PASS 0s low -5.6e-17 | ocal conditional inequalities 716 blocks 204 / (10, 12, 14) {'X': 9, 'Y': 16, 'Z': 17} marks 1170 edge equalities 154 blocks 192 / (10, 12, 14) excess marks 208 blocks 32
+control_triples_outside: PASS 0s low 0.0e+00 | 

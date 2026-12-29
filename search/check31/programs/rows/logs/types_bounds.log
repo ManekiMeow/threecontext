@@ -1,0 +1,15 @@
+words 40 longest 6
+h33 (9, 12, 12) done
+asymmetric (10, 13, 13) done
+refined (10, 20, 21) done
+  word <= 1                       9600 values, largest |value|/cap 0.3438
+  inc_A <= 1                     15360 values, largest |value|/cap 0.1667
+  rect_mix <= 4                    240 values, largest |value|/cap 0.2315
+  simplex <= 10                  12668 values, largest |value|/cap 0.8889
+  simplex split <= 10             1626 values, largest |value|/cap 0.1667
+  simplex_energy U <= 10           813 values, largest |value|/cap 0.0556
+  simplex_energy D <= 10          1053 values, largest |value|/cap 0.0556
+  simplex_energy Z <= 10           480 values, largest |value|/cap 0.0208
+  cross <= 1                      6236 values, largest |value|/cap 0.2083
+cross, random projections: largest 10|Re<Pf,Pg>| 0.5555 <= 5/9 = 0.5556
+rect_mix bound sqrt((10/9)^3*10) = 3.7037

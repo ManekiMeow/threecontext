@@ -1,0 +1,10 @@
+   smallest eigenvalue (9, 12, 12) -2.6e-14 scalar 7.39e-13
+   smallest eigenvalue (12, 9, 12) -3.1e-13 scalar 3750
+h33 entries 72 largest entry 2.4e+03 largest relative deviation 1.5e-15
+   smallest eigenvalue (10, 13, 13) -2.9e-13 scalar 108.9
+   smallest eigenvalue (13, 10, 13) -1.2e-13 scalar 4303
+asym entries 244 largest entry 2.8e+03 largest relative deviation 6.0e-16
+   smallest eigenvalue (10, 20, 21) -4.7e-13 scalar 55.56
+   smallest eigenvalue (20, 10, 21) -7.0e-13 scalar 1.554e+04
+   smallest eigenvalue (21, 10, 20) -1.6e-14 scalar 1.66e+04
+refined entries 500 largest entry 7.3e+03 largest relative deviation 6.6e-16

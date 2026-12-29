@@ -1,0 +1,16 @@
+   smallest eigenvalue (9, 12, 12) -9.504219798070478e-14 scalar 0.0
+   smallest eigenvalue (12, 9, 12) -6.125360375149215e-14 scalar 5399.999999999998
+h33 entries 72 largest entry 2.4e+03 largest relative deviation 1.5e-15
+   smallest eigenvalue (10, 13, 13) -8.238443576869731e-15 scalar 7.389644451905042e-13
+   smallest eigenvalue (13, 10, 13) -2.5675621009271503e-13 scalar 6300.000000000002
+asym entries 72 largest entry 2.8e+03 largest relative deviation 2.6e-16
+   smallest eigenvalue (10, 20, 21) -2.3328584247221246e-15 scalar 0.0
+   smallest eigenvalue (20, 10, 21) -6.472770427855231e-15 scalar 14849.99999999997
+   smallest eigenvalue (21, 10, 20) -2.631919872551778e-13 scalar 16424.999999999964
+refined entries 108 largest entry 7.3e+03 largest relative deviation 1.6e-15
+formal seed 900 entries 72 largest entry 3.49e+03 largest relative deviation 8.5e-15
+formal seed 901 entries 72 largest entry 4.83e+03 largest relative deviation 4.5e-13
+formal seed 902 entries 72 largest entry 4.83e+03 largest relative deviation 3.0e-15
+formal seed 903 entries 72 largest entry 3.15e+03 largest relative deviation 3.5e-15
+formal seed 904 entries 72 largest entry 4.03e+03 largest relative deviation 4.6e-15
+formal seed 905 entries 72 largest entry 3.47e+03 largest relative deviation 1.4e-13

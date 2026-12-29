@@ -1,0 +1,38 @@
+built 23.3 39273 92333
+forms 23771 coordinates 10580
+0 0.8
+1 0.8
+2 0.8
+3 0.8
+4 0.9
+5 0.8
+6 0.8
+7 0.8
+8 0.8
+9 0.8
+10 0.9
+11 0.8
+('joint_capacity.py', 82) rows 1680 nonzero 1160 max rel 4.0e-16 no formula 0
+('joint_covariance.py', 85) rows 22272 nonzero 4971 max rel 3.8e-16 no formula 0
+('joint_covariance.py', 95) rows 2136 nonzero 448 max rel 4.1e-16 no formula 0
+('joint_covariance.py', 97) rows 456 nonzero 50 max rel 1.5e-16 no formula 0
+('joint_covariance.py', 101) rows 34536 nonzero 7034 max rel 5.2e-16 no formula 0
+('joint_density.py', 55) rows 3672 nonzero 1394 max rel 2.6e-16 no formula 0
+('joint_density.py', 60) rows 972 nonzero 363 max rel 1.6e-16 no formula 0
+('joint_density.py', 80) rows 264 nonzero 182 max rel 1.1e-16 no formula 0
+('joint_density.py', 87) rows 288 nonzero 196 max rel 2.7e-16 no formula 0
+('joint_density.py', 95) rows 408 nonzero 280 max rel 3.9e-16 no formula 0
+('joint_density.py', 117) rows 12 nonzero 12 max rel 2.5e-17 no formula 0
+('joint_middle.py', 42) rows 1680 nonzero 1160 max rel 3.9e-16 no formula 0
+('model.py', 91) rows 1644 nonzero 1644 max rel 0.0e+00 no formula 0
+('model.py', 96) rows 5040 nonzero 5040 max rel 3.8e-16 no formula 0
+('model.py', 130) rows 8472 nonzero 1972 max rel 0.0e+00 no formula 0
+('projections.py', 112) rows 1248 nonzero 276 max rel 1.8e-16 no formula 0
+('projections.py', 275) rows 1836 nonzero 697 max rel 3.1e-16 no formula 0
+('unequal.py', 28) rows 179688 nonzero 50776 max rel 2.0e-15 no formula 0
+('unequal.py', 82) rows 16944 nonzero 3944 max rel 2.5e-16 no formula 0
+('unequal.py', 90) rows 120 nonzero 14 max rel 6.0e-17 no formula 0
+('unequal.py', 97) rows 264 nonzero 182 max rel 1.2e-16 no formula 0
+('unequal.py', 115) rows 1056 nonzero 728 max rel 5.6e-16 no formula 0
+('unequal.py', 119) rows 528 nonzero 364 max rel 4.4e-16 no formula 0
+('unequal.py', 153) rows 36 nonzero 0 max rel 0.0e+00 no formula 36

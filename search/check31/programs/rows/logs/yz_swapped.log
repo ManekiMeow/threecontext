@@ -1,0 +1,79 @@
+built in 3.4 s; ids 33074 {'eq': 8542, 'pos': 21596, 'blocks': 5841}
+planted graphs inside the catalogue 0 of 117 greedy 0 profiles 0 of 1856
+cov 0 max dev 4.1e-15 bad [] 13.1
+cov 1 max dev 2.0e-15 bad [] 19.8
+cov 2 max dev 2.6e-15 bad [] 26.3
+cov 3 max dev 3.8e-15 bad [] 32.8
+cov 4 max dev 8.3e-15 bad [] 39.4
+cov 5 max dev 2.9e-15 bad [] 46.1
+cov 6 max dev 6.7e-15 bad [] 53.3
+cov 7 max dev 2.7e-15 bad [] 59.5
+cov 8 max dev 1.4e-15 bad [] 63.7
+cov 9 max dev 3.9e-15 bad [] 67.7
+cov 10 max dev 5.1e-15 bad [] 71.5
+cov 11 max dev 3.8e-15 bad [] 75.4
+YZ graphs 12 profiles seen 1173 of 1856
+joint_incidence.py:43 G rows 144 nonzero 98 entries 5184 dev 3.1e-16
+joint_incidence.py:53 P rows 792 nonzero 546 entries 792 dev 1.4e-16
+joint_incidence.py:57 P rows 264 nonzero 182 entries 264 dev 1.7e-16
+joint_incidence.py:59 P rows 1584 nonzero 1092 entries 1584 dev 1.9e-16
+joint_incidence.py:62 P rows 1056 nonzero 728 entries 1056 dev 1.6e-16
+joint_incidence.py:100 G rows 972 nonzero 363 entries 24300 dev 4.3e-16
+joint_incidence.py:101 P rows 972 nonzero 363 entries 972 dev 2.0e-15
+joint_incidence.py:123 E rows 1056 nonzero 728 entries 1056 dev 8.3e-15
+joint_incidence.py:140 G rows 144 nonzero 98 entries 5184 dev 4.2e-16
+joint_incidence.py:156 E rows 1584 nonzero 1092 entries 1584 dev 2.8e-16
+joint_incidence.py:157 G rows 264 nonzero 182 entries 6600 dev 1.2e-15
+joint_incidence.py:158 P rows 264 nonzero 182 entries 264 dev 7.3e-16
+joint_incidence.py:169 G rows 264 nonzero 182 entries 6600 dev 4.3e-16
+joint_incidence.py:189 E rows 264 nonzero 182 entries 264 dev 2.0e-16
+joint_incidence.py:202 E rows 264 nonzero 182 entries 264 dev 1.7e-16
+joint_incidence.py:219 G rows 144 nonzero 98 entries 72768 dev 1.3e-15
+joint_incidence.py:220 G rows 144 nonzero 98 entries 11664 dev 1.9e-15
+joint_incidence.py:221 G rows 144 nonzero 98 entries 9216 dev 1.2e-15
+joint_incidence.py:236 G rows 264 nonzero 182 entries 1056 dev 3.9e-15
+joint_incidence.py:242 G rows 264 nonzero 182 entries 1056 dev 4.0e-15
+joint_incidence.py:244 P rows 264 nonzero 182 entries 264 dev 2.8e-15
+joint_incidence.py:260 G rows 288 nonzero 196 entries 5904 dev 4.7e-16
+joint_incidence.py:269 G rows 288 nonzero 196 entries 1152 dev 4.0e-16
+joint_incidence.py:272 G rows 144 nonzero 98 entries 2304 dev 1.4e-15
+joint_incidence.py:305 E rows 72 nonzero 72 entries 72 dev 1.9e-16
+joint_incidence.py:331 E rows 180 nonzero 180 entries 180 dev 5.7e-16
+joint_incidence.py:346 E rows 108 nonzero 108 entries 108 dev 2.4e-16
+joint_incidence.py:348 G rows 36 nonzero 36 entries 1296 dev 9.0e-16
+joint_incidence.py:362 E rows 360 nonzero 240 entries 360 dev 3.9e-16
+joint_incidence.py:384 E rows 6480 nonzero 1484 entries 6480 dev 1.7e-16
+joint_swapped.py:83 G rows 5172 nonzero 1857 entries 34128 dev 1.5e-16
+joint_swapped.py:90 E rows 396 nonzero 117 entries 396 dev 6.0e-17
+joint_swapped.py:96 E rows 72 nonzero 72 entries 72 dev 3.5e-16
+joint_swapped.py:98 E rows 36 nonzero 36 entries 36 dev 3.7e-16
+joint_swapped.py:99 P rows 360 nonzero 277 entries 360 dev 3.6e-16
+joint_swapped.py:100 P rows 360 nonzero 278 entries 360 dev 2.8e-15
+joint_swapped.py:132 G rows 264 nonzero 182 entries 20436 dev 5.2e-16
+joint_swapped.py:135 E rows 144 nonzero 128 entries 144 dev 1.6e-16
+joint_swapped.py:172 G rows 972 nonzero 363 entries 3888 dev 6.7e-18
+joint_swapped.py:174 P rows 1836 nonzero 697 entries 1836 dev 2.9e-16
+joint_swapped.py:180 P rows 528 nonzero 364 entries 528 dev 6.1e-16
+joint_swapped.py:206 G rows 1056 nonzero 552 entries 9504 dev 6.5e-16
+joint_swapped.py:209 E rows 72 nonzero 72 entries 72 dev 3.0e-16
+joint_swapped.py:259 G rows 972 nonzero 363 entries 15552 dev 8.8e-17
+joint_swapped.py:262 P rows 2916 nonzero 1089 entries 2916 dev 6.2e-16
+joint_swapped.py:264 E rows 264 nonzero 182 entries 264 dev 1.5e-16
+joint_swapped.py:288 P rows 2880 nonzero 1591 entries 2880 dev 2.3e-17
+joint_swapped.py:290 E rows 408 nonzero 280 entries 408 dev 2.0e-16
+joint_swapped.py:292 P rows 792 nonzero 488 entries 792 dev 9.5e-17
+joint_swapped.py:297 P rows 792 nonzero 312 entries 792 dev 7.5e-17
+joint_swapped.py:313 G rows 144 nonzero 98 entries 9216 dev 5.2e-16
+joint_swapped.py:358 P rows 396 nonzero 331 entries 396 dev 3.9e-16
+joint_swapped.py:363 P rows 288 nonzero 212 entries 288 dev 3.2e-16
+tt_high_residual.py:145 E rows 1056 nonzero 728 entries 1056 dev 3.6e-16
+tt_high_residual.py:147 E rows 264 nonzero 182 entries 264 dev 9.6e-17
+tt_high_residual.py:154 E rows 528 nonzero 364 entries 528 dev 3.5e-16
+tt_high_residual.py:163 E rows 264 nonzero 182 entries 264 dev 7.7e-16
+tt_high_residual.py:166 E rows 264 nonzero 182 entries 264 dev 6.8e-16
+tt_high_residual.py:169 E rows 264 nonzero 182 entries 264 dev 1.6e-15
+tt_high_residual.py:178 E rows 264 nonzero 182 entries 264 dev 1.0e-15
+tt_high_residual.py:182 E rows 528 nonzero 364 entries 528 dev 9.2e-16
+tt_high_residual.py:184 E rows 264 nonzero 182 entries 264 dev 1.9e-16
+tt_high_residual.py:195 G rows 15300 nonzero 3611 entries 871560 dev 4.5e-15
+tt_high_residual.py:197 G rows 15300 nonzero 3611 entries 871560 dev 6.1e-15

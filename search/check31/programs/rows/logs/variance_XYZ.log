@@ -1,0 +1,3 @@
+model 37288 5.0
+orders [(10, 10, 11), (11, 10, 10)] blocks 2 rows 2
+joint_list_variance.py:57 / :58 comparisons 592 largest [np.float64(1.4873936355571317e-15), np.float64(5.848448358112563e-14)]

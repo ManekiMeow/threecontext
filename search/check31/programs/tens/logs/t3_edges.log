@@ -1,0 +1,15 @@
+49: 4|4 X 6.0 patterns 2 small eigenvalues: max sum of nine r_i -0.111 ((4, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 1), (5, 1)) omitted (5, 0) | large eigenvalue 0.0093
+49: 4|4 X 6.5 patterns 2 small eigenvalues: max sum of nine r_i -0.102 ((4, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 1), (5, 1)) omitted (5, 0) | large eigenvalue -0.0364
+49: 4|4 X 7.0 patterns 2 small eigenvalues: max sum of nine r_i -0.0939 ((4, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 1), (5, 1)) omitted (5, 0) | large eigenvalue -0.0885
+48: 44|44 X 6.0 patterns 20 small eigenvalues: max sum of nine r_i 0.0381 ((4, 0), (4, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 2), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue 0.0913
+48: 44|44 X 6.5 patterns 20 small eigenvalues: max sum of nine r_i 0.0441 ((4, 0), (4, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 2), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue 0.0443
+48: 44|44 X 7.0 patterns 20 small eigenvalues: max sum of nine r_i 0.0496 ((4, 0), (4, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 2), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0089
+48: 44|3 X 6.0 patterns 3 small eigenvalues: max sum of nine r_i -0.0476 ((4, 0), (4, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 2), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue 0.0217
+48: 44|3 X 6.5 patterns 3 small eigenvalues: max sum of nine r_i -0.0406 ((4, 0), (4, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 2), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0259
+48: 44|3 X 7.0 patterns 3 small eigenvalues: max sum of nine r_i -0.0343 ((4, 0), (4, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 2), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0798
+48: 3|44 X 6.0 patterns 11 small eigenvalues: max sum of nine r_i -0.0989 ((3, 2), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue 0.0273
+48: 3|44 X 6.5 patterns 11 small eigenvalues: max sum of nine r_i -0.0893 ((3, 2), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0204
+48: 3|44 X 7.0 patterns 11 small eigenvalues: max sum of nine r_i -0.0806 ((3, 2), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 1), (5, 1), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0744
+48: 3|3 X 6.0 patterns 2 small eigenvalues: max sum of nine r_i -0.1918 ((3, 2), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0426
+48: 3|3 X 6.5 patterns 2 small eigenvalues: max sum of nine r_i -0.1809 ((3, 2), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.0909
+48: 3|3 X 7.0 patterns 2 small eigenvalues: max sum of nine r_i -0.1711 ((3, 2), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 0), (5, 2), (5, 2)) omitted (5, 0) | large eigenvalue -0.1457

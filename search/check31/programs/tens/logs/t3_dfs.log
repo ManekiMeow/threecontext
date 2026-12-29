@@ -1,0 +1,49 @@
+49:4|4 large eigenvalue bound (must be negative) -0.09966091592957746
+48:44|44 large eigenvalue bound (must be negative) -0.020272084366197183
+48:44|3 large eigenvalue bound (must be negative) -0.09132094396244131
+48:3|44 large eigenvalue bound (must be negative) -0.08594345814084507
+48:3|3 large eigenvalue bound (must be negative) -0.15738061975586853
+49:4|4 rows 40 50 50 50 50 50 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.0
+49:4|4 rows 41 50 50 50 50 50 50 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.0
+48:44|44 rows 40 40 50 50 50 51 51 52 52 52 : matrices 126 (semidefinite 124) nodes 22940 max sum of nine -0.09765 time 0.0
+48:44|44 rows 40 40 50 50 51 51 51 51 52 52 : matrices 43 (semidefinite 43) nodes 12089 max sum of nine -0.10824 time 0.0
+48:44|44 rows 40 40 50 51 51 51 51 51 51 52 : matrices 13 (semidefinite 13) nodes 1640 max sum of nine -0.12129 time 0.0
+48:44|44 rows 40 40 51 51 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.0
+48:44|44 rows 40 41 50 50 50 50 51 52 52 52 : matrices 10 (semidefinite 10) nodes 8112 max sum of nine -0.13161 time 0.1
+48:44|44 rows 40 41 50 50 50 51 51 51 52 52 : matrices 8 (semidefinite 8) nodes 4841 max sum of nine -0.19742 time 0.1
+48:44|44 rows 40 41 50 50 51 51 51 51 51 52 : matrices 1 (semidefinite 1) nodes 978 max sum of nine -0.24904 time 0.1
+48:44|44 rows 40 41 50 51 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 123 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 40 42 50 50 50 50 51 51 52 52 : matrices 0 (semidefinite 0) nodes 1062 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 40 42 50 50 50 51 51 51 51 52 : matrices 0 (semidefinite 0) nodes 567 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 40 42 50 50 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 170 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 41 50 50 50 50 50 52 52 52 : matrices 0 (semidefinite 0) nodes 479 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 41 50 50 50 50 51 51 52 52 : matrices 0 (semidefinite 0) nodes 1166 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 41 50 50 50 51 51 51 51 52 : matrices 0 (semidefinite 0) nodes 530 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 41 50 50 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 119 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 42 50 50 50 50 50 51 52 52 : matrices 0 (semidefinite 0) nodes 305 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 42 50 50 50 50 51 51 51 52 : matrices 0 (semidefinite 0) nodes 366 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 41 42 50 50 50 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 42 42 50 50 50 50 50 51 51 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:44|44 rows 42 42 50 50 50 50 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:44|3 rows 40 40 50 50 50 50 50 52 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:44|3 rows 40 42 50 50 50 50 50 50 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:44|3 rows 42 42 50 50 50 50 50 50 50 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 30 50 50 50 50 51 51 52 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 30 50 50 50 51 51 51 51 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 30 50 50 51 51 51 51 51 51 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 30 50 51 51 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 31 50 50 50 50 50 51 52 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 31 50 50 50 50 51 51 51 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 31 50 50 50 51 51 51 51 51 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 31 50 50 51 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 32 50 50 50 50 50 51 51 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 32 50 50 50 50 51 51 51 51 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|44 rows 32 50 50 50 51 51 51 51 51 51 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|3 rows 30 50 50 50 50 50 50 52 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|3 rows 32 50 50 50 50 50 50 50 52 52 : matrices 0 (semidefinite 0) nodes 1 max sum of nine -1000000000.00000 time 0.1
+48:3|3 overall maximum -1000000000.00000
+48:3|44 overall maximum -1000000000.00000
+48:44|3 overall maximum -1000000000.00000
+48:44|44 overall maximum -0.09765
+49:4|4 overall maximum -1000000000.00000
+total 201

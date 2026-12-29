@@ -1,0 +1,11 @@
+instance 20 s, variables 6591 digits of the unit 586
+control_incidence: PASS 28s low -4.9e-16 | (10, 12, 14) incidence entries checked 7254 / (10, 12, 14) variables 5910 eq 5000 pos 5103 PSD 1011
+review_joint_frame_control: PASS 11s low 0.0e+00 | (10, 10, 11) 1080 formal entries checked / (10, 12, 14) 44 PSD blocks and defect compressions
+review_joint_defect_control: PASS 5s low 0.0e+00 | (10, 10, 11) 150 entries checked in formal space / (10, 12, 14) 220 entries checked and PSD
+control_residual: PASS 3s low 0.0e+00 | (10, 12, 14) new exact traces 32 blocks 64
+control_triples_stars: PASS 2s low 0.0e+00 | (10, 12, 14) 396 marked path sums checked
+control_triples_missed: PASS 2s low 0.0e+00 | (10, 12, 14) 124 missed events counted with multiplicity
+control_triples_amplitude: PASS 2s low 0.0e+00 | (10, 12, 14) orders of the checked matrices [8, 8, 9, 10, 10, 10]
+control_capacity: PASS 0s low -1.1e-15 | (10, 12, 14) variables 6591 eq 4692 pos 6521 PSD 1465
+control_edge_totals: PASS 0s low -5.6e-17 | (10, 12, 14) marks 616 PSD 88
+control_terminal_projection: PASS 0s low -1.2e-16 | (10, 12, 14) entries 6275

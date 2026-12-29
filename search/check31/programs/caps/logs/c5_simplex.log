@@ -1,0 +1,4 @@
+g {'B': Fraction(2, 1), 'C': Fraction(6, 5)} coefficient of r 19/8 of q 33/16 P {('B', 1): '0', ('B', 2): '0', ('B', 3): '0', ('C', 1): '0', ('C', 2): '8/25', ('C', 3): '24/25'}
+mask identities: all 7 x 7 patterns ok
+formal numeric control, largest deviation 7.327471962526033e-15
+row: 16*250 = 4000  38*25 = 950  33*25 = 825  (128/25)*25 = 128

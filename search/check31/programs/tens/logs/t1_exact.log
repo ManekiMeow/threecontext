@@ -1,0 +1,17 @@
+trace estimate with D >= 299/40: 8.869885935545875
+c 0 classes 1 {'nonsquare': 1} extensions 0 {} largest certified value 0.0 time 0.7
+c 1 classes 1 {'nonsquare': 1} extensions 0 {} largest certified value 0.0 time 1.4
+c 2 classes 2 {'nonsquare': 2} extensions 0 {} largest certified value 0.0 time 2.1
+c 3 classes 6 {'nonsquare': 5, 'square': 1} extensions 15 {'optimal': 14, 'uniform': 1} largest certified value 8.866876939674457 time 4.5
+c 4 classes 13 {'square': 5, 'nonsquare': 8} extensions 323 {'uniform': 302, 'open': 2, 'optimal': 19} largest certified value 8.866192442298635 time 8.6
+c 5 classes 32 {'nonsquare': 28, 'square': 4} extensions 718 {'uniform': 718} largest certified value 8.863228242432942 time 17.7
+c 6 classes 87 {'nonsquare': 62, 'square': 22, 'indefinite': 2, 'singular': 1} extensions 3821 {'uniform': 3821} largest certified value 8.852911799372123 time 47.0
+cycles 3 3 det 26542080 square False uniform 8.687966390353386
+cycles 3 4 det 50331648 square False uniform 8.754745553408334
+cycles 3 5 det 73728000 square False uniform 8.792272657128935
+cycles 3 6 det 84934656 square True uniform 8.806075822863171
+cycles 4 4 det 50331648 square False uniform 8.798817478751134
+cycles 4 5 det 65536000 square False uniform 8.824774216524593
+open cases: 2
+4 edges [(1, 0, -3), (2, 0, -3), (3, 0, -3), (4, 0, -3)] h [1, 1, 1, 1, 1, -3, -3, -3, -3] 8.879041515289464
+4 edges [(1, 0, 5), (2, 0, -3)] h [1, -3, 5, 1, 1, 1, 1, 1, 1] 8.890906996271534

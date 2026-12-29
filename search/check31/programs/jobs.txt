@@ -85,6 +85,7 @@
 3|rows/spectral|../logs/spectral_XYZ_cov.log|python3 xyz_area.py XYZ 0 40 ../simplex/cov.txt
 3|rows/swapped|../logs/swapped_XYZ_cov.log|python3 xyz_swapped.py XYZ 1500 0 60
 3|rows/triples|../logs/triples_XYZ_cov.log|python3 xyz_feed.py XYZ ../simplex/cov.txt 0 60
+3|rows/spectral|../logs/spectral_smoke.log|python3 xyz_area.py XYZ 0 1
 3|rows/spectral|../logs/spectral_XYZ.log|python3 xyz_area.py XYZ 0 8
 3|rows/swapped|../logs/swapped_XYZ.log|python3 xyz_swapped.py XYZ 1500
 3|rows/triples|../logs/triples_XYZ.log|python3 xyz_feed.py XYZ ../simplex/g_7.txt 0 40

@@ -1,0 +1,14 @@
+built 1.8 types 611 ids 10379
+base equations with known coordinates 2214 of 3465
+fed 8113 of 10379 shared checks {'p.g': 100288, 'p.r': 371, 'second_j': 401, 'product': 371, 'second_i': 371, 'root r': 10, 'root t': 10, 'root second': 10, 'edge table': 1734, 'T': 1533, 'A': 1363, 'swap mix': 78} max dev 2.1316282072803006e-14 t 2.2
+other sources in counts {('mixed_high_budget.py', 252): 2, ('mixed_high_pair.py', 113): 1, ('mixed_high_tens.py', 64): 1}
+other sources in screen {('mixed_high_budget.py', 252): 2, ('mixed_high_pair.py', 113): 1, ('mixed_high_tens.py', 64): 1}
+rows compared {('joint_counts.py', 66): (611, 3.1086244689504383e-15), ('joint_counts.py', 68): (140, 9.769962616701378e-15), ('joint_counts.py', 73): (12, 5.551115123125783e-17), ('joint_counts.py', 109): (84, 3.9968028886505635e-15), ('joint_counts.py', 111): (28, 3.9968028886505635e-15), ('joint_counts.py', 114): (56, 1.9984014443252818e-15), ('joint_counts.py', 117): (56, 3.552713678800501e-15), ('joint_counts.py', 120): (168, 1.4432899320127035e-15), ('joint_counts.py', 124): (28, 8.881784197001252e-16), ('joint_counts.py', 125): (28, 2.220446049250313e-16), ('joint_counts.py', 126): (28, 1.1102230246251565e-16), ('joint_counts.py', 127): (28, 6.661338147750939e-16), ('joint_counts.py', 129): (28, 5.551115123125783e-17), ('joint_counts.py', 134): (14, 1.1102230246251565e-16), ('joint_counts.py', 144): (8, 1.6697754290362354e-12), ('joint_counts.py', 155): (2, 0.0), ('joint_counts.py', 156): (2, 0.0), ('joint_counts.py', 160): (2, 0.0), ('joint_screen.py', 167): (2444, 5.172751116333529e-12), ('joint_screen.py', 179): (1644, 1.7826096154749393e-10), ('joint_screen.py', 181): (206, 7.105427357601002e-13), ('joint_screen.py', 186): (811, 6.661338147750939e-16), ('joint_screen.py', 200): (4622, 6.821210263296962e-12), ('joint_strength.py', 17): (1, 2.2737367544323206e-13), ('joint_strength.py', 24): (411, 3.410605131648481e-13), ('joint_strength.py', 28): (411, 1.7053025658242404e-13), ('joint_strength.py', 29): (411, 1.77351466845721e-11), ('joint_strength.py', 31): (4, 0.0), ('joint_strength.py', 34): (1970, 5.684341886080801e-13), ('joint_strength.py', 39): (14, 4.3655745685100555e-11)}
+projected blocks matched 11 of 11 entries 7499 max dev 6.661338147750939e-15
+projected equations 24 expected 24 max residual 1.7763568394002505e-14
+RESULT OK time 3.0
+screen:203 equals counts:68 as a multiset: True 140 140
+('mixed_high_budget.py', 252) terms 33 value 4.0 constant 4
+('mixed_high_budget.py', 252) terms 33 value 2.0 constant 2
+('mixed_high_pair.py', 113) terms 1 value 1.0 constant 1
+('mixed_high_tens.py', 64) terms 60 value 4.0 constant 4

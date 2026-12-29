@@ -1,0 +1,10 @@
+seed 1 classes {(10, 10, 11): 6, (10, 11, 10): 6, (11, 10, 10): 5} localizing blocks 18
+seed 2 classes {(10, 10, 11): 6, (10, 11, 10): 6, (11, 10, 10): 3} localizing blocks 16
+seed 3 classes {(10, 10, 11): 5, (10, 11, 10): 5, (11, 10, 10): 6} localizing blocks 17
+ 1.4e-15  joint_limits.py:28 rows 2-4
+ 1.1e-15  joint_angles.py:34 moments
+ 1.9e-13  joint_angles.py:47 blocks
+ 3.7e-16  joint_angles.py:77 rows
+ 1.5e-15  frame bound 164
+ 1.6e-15  frame bound 148
+ 3.6e-16  joint_spectral.py:583 rank cut on the ELEVEN

@@ -1,0 +1,3 @@
+c 4 h [1, 1, 1, 1, 1, -3, -3, -3, -3] unordered realizations 24 from 33 rows; nuclear maximum 8.879041 exact bound with the state identity 8.869520239322034 True lam 1.2412
+c 4 h [1, -3, 5, 1, 1, 1, 1, 1, 1] unordered realizations 30 from 37 rows; nuclear maximum 8.890907 exact bound with the state identity 8.868297895873356 True lam 1.2248
+omitted mass > 2431/90000 0.02701111111111111 ; 10 p > 2431/9000

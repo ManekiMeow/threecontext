@@ -1,0 +1,3 @@
+events with exactly three neighbours in a context: 24 | C5: claim <= 16, largest (15.46844234930629, 15.47524234930629, 31, 0) | C2: claim p <= .1109375, largest (0.0864608121453227, 0.0865288121453227, 31, 0)
+one-step pairs or double exchanges in the ten: [] (claims .16, .146, .185) 1 s
+C1: largest ratio p_i (1/x+1/y+1/z) at the interior point (claim <= 1): 0.998197085571191

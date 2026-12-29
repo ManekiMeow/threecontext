@@ -1,0 +1,70 @@
+YZ model 39273 rows of the area 10668 16.2
+sources without test: set()
+57418 forms 19907 coordinates 16.7
+graph 0 profiles 426 compared 57418 nonzero 19016 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 1 profiles 440 compared 57418 nonzero 20608 mismatches 0 max error 9.458744898438454e-11 0.8
+graph 2 profiles 457 compared 57418 nonzero 20056 mismatches 0 max error 5.093170329928398e-11 0.8
+graph 3 profiles 482 compared 57418 nonzero 22098 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 4 profiles 343 compared 57418 nonzero 15654 mismatches 0 max error 7.275957614183426e-11 0.7
+graph 5 profiles 496 compared 57418 nonzero 19394 mismatches 0 max error 8.731149137020111e-11 0.8
+graph 6 profiles 427 compared 57418 nonzero 19596 mismatches 0 max error 5.820766091346741e-11 0.8
+graph 7 profiles 372 compared 57418 nonzero 20171 mismatches 0 max error 1.3096723705530167e-10 0.8
+graph 8 profiles 349 compared 57418 nonzero 15208 mismatches 0 max error 1.7462298274040222e-10 0.7
+graph 9 profiles 401 compared 57418 nonzero 18165 mismatches 0 max error 2.6193447411060333e-10 0.7
+graph 10 profiles 343 compared 57418 nonzero 15775 mismatches 0 max error 6.402842700481415e-10 0.8
+graph 11 profiles 435 compared 57418 nonzero 20808 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 12 profiles 459 compared 57418 nonzero 20133 mismatches 0 max error 5.4569682106375694e-11 0.8
+graph 13 profiles 408 compared 57418 nonzero 18341 mismatches 0 max error 2.9103830456733704e-10 0.8
+graph 14 profiles 427 compared 57418 nonzero 23168 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 15 profiles 389 compared 57418 nonzero 18939 mismatches 0 max error 1.3096723705530167e-10 0.8
+graph 16 profiles 454 compared 57418 nonzero 19610 mismatches 0 max error 1.0186340659856796e-10 0.8
+graph 17 profiles 437 compared 57418 nonzero 21424 mismatches 0 max error 9.458744898438454e-11 0.8
+graph 18 profiles 422 compared 57418 nonzero 19206 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 19 has no data
+graph 20 profiles 479 compared 57418 nonzero 20786 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 21 profiles 502 compared 57418 nonzero 21851 mismatches 0 max error 1.4551915228366852e-10 0.9
+graph 22 profiles 464 compared 57418 nonzero 21413 mismatches 0 max error 8.731149137020111e-11 0.8
+graph 23 profiles 348 compared 57418 nonzero 17245 mismatches 0 max error 1.1641532182693481e-10 0.8
+graph 24 profiles 441 compared 57418 nonzero 19877 mismatches 0 max error 1.0186340659856796e-10 0.8
+graph 25 profiles 410 compared 57418 nonzero 19520 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 26 profiles 469 compared 57418 nonzero 22694 mismatches 0 max error 2.0372681319713593e-10 0.8
+graph 27 profiles 522 compared 57418 nonzero 23041 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 28 profiles 430 compared 57418 nonzero 20068 mismatches 0 max error 1.1641532182693481e-10 0.8
+graph 29 profiles 421 compared 57418 nonzero 21218 mismatches 0 max error 1.2369127944111824e-10 0.8
+YZ total mismatches 0
+YZ graphs 29 pair profiles seen 1496 of 1856 outside the catalogue 0 coordinates 19907
+   ('joint_five.py', 181) forms 3688 nonzero at least once 3688 comparisons 106952 with nonzero terms 72824
+   ('joint_residual.py', 141) forms 12 nonzero at least once 12 comparisons 348 with nonzero terms 325
+   ('joint_residual.py', 142) forms 24 nonzero at least once 24 comparisons 696 with nonzero terms 650
+   ('joint_residual.py', 146) forms 24 nonzero at least once 24 comparisons 696 with nonzero terms 650
+   ('joint_residual.py', 157) forms 492 nonzero at least once 492 comparisons 14268 with nonzero terms 13325
+   ('joint_residual.py', 163) forms 6 nonzero at least once 6 comparisons 174 with nonzero terms 174
+   ('joint_scatter.py', 57) forms 1018 nonzero at least once 889 comparisons 29522 with nonzero terms 9613
+   ('joint_scatter.py', 60) forms 4338 nonzero at least once 3767 comparisons 125802 with nonzero terms 42539
+   ('joint_scatter.py', 199) forms 12 nonzero at least once 12 comparisons 348 with nonzero terms 348
+   ('joint_scatter.py', 201) forms 6 nonzero at least once 6 comparisons 174 with nonzero terms 174
+   ('joint_scatter.py', 204) forms 60 nonzero at least once 60 comparisons 1740 with nonzero terms 1386
+   ('joint_scatter.py', 206) forms 48 nonzero at least once 48 comparisons 1392 with nonzero terms 1300
+   ('joint_scatter.py', 208) forms 60 nonzero at least once 60 comparisons 1740 with nonzero terms 1386
+   ('joint_scatter.py', 224) forms 477 nonzero at least once 425 comparisons 13833 with nonzero terms 5184
+   ('joint_simplex.py', 96) forms 74 nonzero at least once 74 comparisons 2146 with nonzero terms 1713
+   ('joint_simplex.py', 156) forms 3806 nonzero at least once 2238 comparisons 110374 with nonzero terms 38990
+   ('joint_simplex.py', 158) forms 1400 nonzero at least once 980 comparisons 40600 with nonzero terms 17012
+   ('joint_simplex.py', 180) forms 5904 nonzero at least once 2940 comparisons 171216 with nonzero terms 47882
+   ('joint_simplex.py', 182) forms 4428 nonzero at least once 2128 comparisons 128412 with nonzero terms 35103
+   ('joint_simplex.py', 183) forms 12 nonzero at least once 12 comparisons 348 with nonzero terms 348
+   ('joint_simplex_energy.py', 120) forms 20922 nonzero at least once 10138 comparisons 606738 with nonzero terms 172949
+   ('joint_simplex_energy.py', 138) forms 22 nonzero at least once 22 comparisons 638 with nonzero terms 461
+   ('joint_simplex_energy.py', 163) forms 1408 nonzero at least once 1188 comparisons 40832 with nonzero terms 24890
+   ('joint_simplex_energy.py', 189) forms 18 nonzero at least once 18 comparisons 522 with nonzero terms 522
+   ('joint_simplex_energy.py', 224) forms 198 nonzero at least once 198 comparisons 5742 with nonzero terms 4149
+   ('joint_simplex_energy.py', 260) forms 6 nonzero at least once 6 comparisons 174 with nonzero terms 174
+   ('joint_simplex_energy.py', 266) forms 3 nonzero at least once 3 comparisons 87 with nonzero terms 87
+   ('joint_simplex_energy.py', 274) forms 1 nonzero at least once 1 comparisons 29 with nonzero terms 29
+   ('joint_simplex_two.py', 62) forms 6638 nonzero at least once 3342 comparisons 192502 with nonzero terms 54743
+   ('joint_simplex_two.py', 78) forms 2086 nonzero at least once 1326 comparisons 60494 with nonzero terms 22181
+   ('joint_simplex_two.py', 98) forms 73 nonzero at least once 73 comparisons 2117 with nonzero terms 1143
+   ('joint_simplex_two.py', 101) forms 73 nonzero at least once 63 comparisons 2117 with nonzero terms 1083
+   ('joint_simplex_two.py', 105) forms 37 nonzero at least once 37 comparisons 1073 with nonzero terms 824
+   ('joint_simplex_two.py', 113) forms 22 nonzero at least once 22 comparisons 638 with nonzero terms 461
+   ('joint_simplex_two.py', 114) forms 22 nonzero at least once 22 comparisons 638 with nonzero terms 461

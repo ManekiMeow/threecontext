@@ -1,0 +1,8 @@
+types 2420 variables 24668 rows 8070 21118 time 1.9
+degree pairs {(10, 10, 11): [(3, 3), (3, 4), (3, 5), (4, 3), (4, 4), (4, 5), (5, 3), (5, 4), (5, 5)], (10, 11, 10): [(3, 3), (3, 4), (3, 5), (4, 3), (4, 4), (4, 5), (5, 3), (5, 4), (5, 5)], (11, 10, 10): [(3, 3), (3, 4), (3, 5), (4, 3), (4, 4), (4, 5), (5, 3), (5, 4)]}
+(5,5) at the eleven present: False
+mixed_high_budget new equations 0 blocks 0 variables 0 rows [{0: 4}, {0: 2}]
+mixed_high_pair new equations 0 blocks 0 variables 0 rows [{0: 1}]
+mixed_high_tens new equations 0 blocks 0 variables 0 rows [{0: 4}]
+mixed_low_reverse new equations 0 blocks 0 variables 0 rows [{0: 1}, {0: 1}, {0: 1}]
+time 1.9

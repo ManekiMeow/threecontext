@@ -1,0 +1,5 @@
+three lists in seven points: cases 6029 smallest sum 0 attained 3675
+eight points: smallest sum -3 (so the hypothesis |C - N_C(i)| <= 7 is needed)
+families R with d = 3..5: smallest sum 0  smallest sum over the pairs missed by v 0
+three lists of size four, every v: smallest sum 0
+four-cycles: right - left = sum over the cycles of D(missed events) on 300 graphs, smallest 1.447

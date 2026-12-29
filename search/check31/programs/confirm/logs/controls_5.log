@@ -1,0 +1,10 @@
+instance 24 s, variables 6591 digits of the unit 586
+review_joint_centered_control: PASS 22s low 0.0e+00 | (10, 10, 11) 4160 matrix entries 195 blocks including caps / (10, 12, 14) 3264 matrix entries 154 blocks including caps
+review_joint_total_control: PASS 16s low 0.0e+00 | (10, 10, 11) 712 entries 0 PSD checks / (10, 12, 14) 979 entries 22 PSD checks
+control_path_energy: PASS 2s low 0.0e+00 | (10, 12, 14) 273 entries 20 balances 39 cap matrices 20 scatter rows 33 degree-weighted edge Grams
+control_triples_paths: PASS 2s low -1.3e-17 | (10, 12, 14) 2568 path Gram entries checked
+control_scatter: PASS 4s low 0.0e+00 | (10, 12, 14) 340 cells 422 equalities 3420 inequalities
+control_triples_anchor: PASS 2s low -3.6e-16 | (10, 12, 14) 7008 anchored entries checked
+control_triples_cycles: PASS 2s low 0.0e+00 | (10, 12, 14) 32 labeled four-cycles across the tested orders
+control_split: PASS 0s low -1.1e-15 | (10, 12, 14) 2532 entries / (10, 12, 14) variables 6591 eq 4780 pos 6437 PSD 1494
+control_inventory: finished 0s low 0.0e+00 | marked False orbits 213 eq 91 pos 213 / marked True orbits 213 eq 247 pos 4175

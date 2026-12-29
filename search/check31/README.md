@@ -55,8 +55,12 @@ The theorem does not exclude (10,10,11). Events with at most two or at least six
 
 `python3 arithmetic.py CASE` checks one certificate, with CASE = 34, X, Y, Z, XY, XZ, YZ, YZv or XYZ. Logs are in `logs/`.
 
-[`programs/run_all.sh`](programs/run_all.sh) runs all proofs and comparisons of the readers, four at a time.
-[`programs/jobs.txt`](programs/jobs.txt) lists every command with its directory and its log. Needed: Python 3 with numpy, scipy,
-networkx and cvxpy, and a C++ compiler. The numerical attacks of the sixth reader are not in that list, because they depend on
-the time they are given; their logs are in `programs/confirm/logs/`. `programs/rows/` holds the comparison of the conditions with
-direct values, and its result line by line is [`table_full.txt`](programs/rows/table_full.txt).
+[`programs/run_all.sh`](programs/run_all.sh) runs all proofs and comparisons of the readers, four at a time, in about half an
+hour. [`programs/jobs.txt`](programs/jobs.txt) lists every command with its directory and its log. In the run of 29 December
+2026 from this folder every command ended without an error. Needed: Python 3 with numpy, scipy, networkx and cvxpy, and
+a C++ compiler.
+
+* `programs/rows/` compares the conditions with direct values. The result line by line is
+  [`table_full.txt`](programs/rows/table_full.txt).
+* The sixth reader's numerical attacks depend on the time they are given, so they are listed separately, in
+  [`programs/confirm/attacks.txt`](programs/confirm/attacks.txt).

@@ -1,0 +1,2 @@
+zero 3x5 rectangle, 3..5 evaluations 352 largest margin (np.float64(-0.000126), [3, 3, 3, 4, 4, 3, 3, 4, 4, 3], [3, 4, 3, 3, 3, 3, 4, 3, 4, 4])
+zero 4x5 rectangle, 3..5 evaluations 259 largest margin (np.float64(-0.002097), [3, 3, 3, 4, 3, 4, 4, 4, 3, 4], [3, 3, 3, 3, 3, 5, 4, 3, 4, 4])

@@ -1,0 +1,66 @@
+built 44.3 50410 116912
+forms 30801 coordinates 13846
+0 1.1
+1 1.4
+2 1.1
+3 1.0
+4 1.6
+5 1.1
+6 1.0
+7 1.6
+8 1.7
+9 1.2
+10 1.3
+11 1.4
+12 2.0
+13 2.0
+14 1.3
+15 1.1
+16 1.4
+17 1.4
+18 1.5
+19 1.7
+20 1.2
+21 1.1
+22 1.2
+23 1.1
+24 1.4
+25 1.3
+26 1.2
+27 0.8
+28 2.1
+29 2.2
+30 2.4
+31 2.3
+32 2.2
+33 2.2
+34 2.1
+35 2.2
+36 2.1
+37 2.0
+38 2.4
+39 2.3
+('joint_capacity.py', 82) rows 8320 nonzero 5180 max rel 5.7e-16 no formula 0
+('joint_covariance.py', 85) rows 96800 nonzero 17939 max rel 3.5e-16 no formula 0
+('joint_covariance.py', 95) rows 9040 nonzero 1684 max rel 3.0e-16 no formula 0
+('joint_covariance.py', 97) rows 2160 nonzero 188 max rel 1.1e-16 no formula 0
+('joint_covariance.py', 101) rows 143920 nonzero 25256 max rel 6.7e-16 no formula 0
+('joint_density.py', 55) rows 18000 nonzero 5032 max rel 3.0e-16 no formula 0
+('joint_density.py', 60) rows 4680 nonzero 1308 max rel 1.6e-16 no formula 0
+('joint_density.py', 80) rows 1040 nonzero 652 max rel 1.3e-16 no formula 0
+('joint_density.py', 87) rows 1120 nonzero 702 max rel 3.1e-16 no formula 0
+('joint_density.py', 95) rows 1600 nonzero 1003 max rel 4.8e-16 no formula 0
+('joint_density.py', 117) rows 40 nonzero 40 max rel 4.4e-17 no formula 0
+('joint_middle.py', 42) rows 8320 nonzero 5180 max rel 5.9e-16 no formula 0
+('model.py', 91) rows 5480 nonzero 5480 max rel 0.0e+00 no formula 0
+('model.py', 96) rows 16800 nonzero 16800 max rel 4.5e-16 no formula 0
+('model.py', 130) rows 37560 nonzero 7099 max rel 0.0e+00 no formula 0
+('projections.py', 112) rows 5280 nonzero 1016 max rel 2.2e-16 no formula 0
+('projections.py', 275) rows 9000 nonzero 2516 max rel 3.5e-16 no formula 0
+('unequal.py', 28) rows 779760 nonzero 179478 max rel 2.4e-15 no formula 0
+('unequal.py', 82) rows 75120 nonzero 14198 max rel 2.4e-16 no formula 0
+('unequal.py', 90) rows 600 nonzero 52 max rel 1.1e-16 no formula 0
+('unequal.py', 97) rows 1040 nonzero 652 max rel 1.3e-16 no formula 0
+('unequal.py', 115) rows 4160 nonzero 2608 max rel 5.6e-16 no formula 0
+('unequal.py', 119) rows 2080 nonzero 1304 max rel 5.6e-16 no formula 0
+('unequal.py', 153) rows 120 nonzero 0 max rel 0.0e+00 no formula 120

@@ -1,0 +1,5 @@
+joint_limits.py:28 rows True (first row: empty stub sum)
+joint_angles.py:34 moments of the nine squared cosines of the two TENS: True
+joint_angles.py:47 blocks 6 all equal to r P_u - P_u P_v P_u + (1-r)J with u,v the two tens: True
+joint_angles.py:77 rows, A,B the two tens: True
+joint_spectral.py:583 rank_cut: 1 row, orders {(11, 10, 10)} constant [-1000] equal to 900 |CTC|^2-1000 with C the ELEVEN: True

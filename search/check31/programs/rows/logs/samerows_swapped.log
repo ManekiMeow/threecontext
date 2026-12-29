@@ -1,0 +1,9 @@
+swapped coordinates 42681 all names in the final model: True
+   joint_swapped E rows 135 zero 0 all in the final model 0 {'joint_swapped.py': 135}
+   joint_swapped P rows 1193 zero 0 all in the final model 0 {'joint_swapped.py': 1193}
+   joint_swapped G rows 857 zero 0 all in the final model 0 {'joint_swapped.py': 857}
+   joint_incidence E rows 1002 zero 428 all in the final model 0 {'joint_incidence.py': 521, 'joint_spectral.py': 53}
+   joint_incidence P rows 533 zero 0 all in the final model 0 {'joint_incidence.py': 533}
+   joint_incidence G rows 364 zero 0 all in the final model 0 {'joint_incidence.py': 364}
+   tt_high_residual E rows 364 zero 0 all in the final model 0 {'tt_high_residual.py': 364}
+   tt_high_residual G rows 3450 zero 0 all in the final model 0 {'tt_high_residual.py': 3450}

@@ -8,3 +8,4 @@ tens/t3_reg_exact
 confirm/aut
 confirm/c_*.out
 __pycache__/
+rows/table_grouped.md

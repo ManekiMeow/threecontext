@@ -1,0 +1,158 @@
+XYZ model 50410 rows of the area 12587 17.9
+sources without test: set()
+70987 forms 24835 coordinates 18.6
+graph 0 profiles 665 compared 70987 nonzero 28475 mismatches 0 max error 1.1641532182693481e-10 0.9
+graph 1 profiles 618 compared 70987 nonzero 27135 mismatches 0 max error 1.1641532182693481e-10 0.9
+graph 2 profiles 542 compared 70987 nonzero 26635 mismatches 0 max error 1.1641532182693481e-10 0.8
+graph 3 profiles 611 compared 70987 nonzero 25331 mismatches 0 max error 8.731149137020111e-11 0.9
+graph 4 profiles 602 compared 70987 nonzero 28374 mismatches 0 max error 1.4551915228366852e-10 0.9
+graph 5 profiles 611 compared 70987 nonzero 27224 mismatches 0 max error 1.7462298274040222e-10 0.9
+graph 6 profiles 427 compared 70987 nonzero 23351 mismatches 0 max error 1.7462298274040222e-10 0.8
+graph 7 profiles 578 compared 70987 nonzero 26725 mismatches 0 max error 1.7462298274040222e-10 0.8
+graph 8 profiles 459 compared 70987 nonzero 23398 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 9 profiles 568 compared 70987 nonzero 24225 mismatches 0 max error 2.3283064365386963e-10 1.7
+graph 10 profiles 438 compared 70987 nonzero 24773 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 11 profiles 377 compared 70987 nonzero 19235 mismatches 0 max error 1.1641532182693481e-10 0.8
+graph 12 profiles 544 compared 70987 nonzero 28230 mismatches 0 max error 5.820766091346741e-11 0.8
+graph 13 profiles 545 compared 70987 nonzero 23942 mismatches 0 max error 1.1641532182693481e-10 0.9
+graph 14 profiles 370 compared 70987 nonzero 16906 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 15 profiles 541 compared 70987 nonzero 26812 mismatches 0 max error 1.1641532182693481e-10 0.8
+graph 16 profiles 450 compared 70987 nonzero 19651 mismatches 0 max error 2.3283064365386963e-10 0.8
+graph 17 profiles 566 compared 70987 nonzero 24626 mismatches 0 max error 8.731149137020111e-11 0.8
+graph 18 profiles 508 compared 70987 nonzero 24180 mismatches 0 max error 2.0372681319713593e-10 0.9
+graph 19 profiles 579 compared 70987 nonzero 24627 mismatches 0 max error 1.7462298274040222e-10 0.8
+graph 20 profiles 517 compared 70987 nonzero 25156 mismatches 0 max error 1.0186340659856796e-10 0.8
+graph 21 profiles 568 compared 70987 nonzero 24872 mismatches 0 max error 8.731149137020111e-11 0.9
+graph 22 profiles 540 compared 70987 nonzero 24391 mismatches 0 max error 1.0186340659856796e-10 0.9
+graph 23 profiles 446 compared 70987 nonzero 20213 mismatches 0 max error 4.3655745685100555e-11 0.8
+graph 24 profiles 533 compared 70987 nonzero 23847 mismatches 0 max error 3.4924596548080444e-10 0.9
+graph 25 profiles 515 compared 70987 nonzero 24123 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 26 profiles 439 compared 70987 nonzero 21975 mismatches 0 max error 1.4551915228366852e-10 0.8
+graph 27 profiles 437 compared 70987 nonzero 20995 mismatches 0 max error 2.3283064365386963e-10 0.8
+graph 28 profiles 421 compared 70987 nonzero 21828 mismatches 0 max error 1.7462298274040222e-10 0.8
+graph 29 profiles 426 compared 70987 nonzero 20533 mismatches 0 max error 7.275957614183426e-11 0.8
+graph 30 profiles 455 compared 70987 nonzero 22819 mismatches 0 max error 8.731149137020111e-11 0.7
+graph 31 profiles 437 compared 70987 nonzero 21550 mismatches 0 max error 8.003553375601768e-11 0.5
+graph 32 profiles 455 compared 70987 nonzero 20889 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 33 profiles 561 compared 70987 nonzero 25929 mismatches 0 max error 9.458744898438454e-11 0.5
+graph 34 profiles 534 compared 70987 nonzero 27251 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 35 profiles 416 compared 70987 nonzero 23128 mismatches 0 max error 1.0186340659856796e-10 0.5
+graph 36 profiles 434 compared 70987 nonzero 21204 mismatches 0 max error 1.2369127944111824e-10 0.5
+graph 37 profiles 421 compared 70987 nonzero 21248 mismatches 0 max error 5.093170329928398e-11 0.5
+graph 38 profiles 362 compared 70987 nonzero 16163 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 39 profiles 478 compared 70987 nonzero 21572 mismatches 0 max error 4.0745362639427185e-10 0.5
+graph 40 profiles 527 compared 70987 nonzero 26041 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 41 profiles 515 compared 70987 nonzero 23892 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 42 profiles 540 compared 70987 nonzero 24140 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 43 profiles 603 compared 70987 nonzero 26533 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 44 profiles 594 compared 70987 nonzero 25287 mismatches 0 max error 3.2014213502407074e-10 0.5
+graph 45 profiles 459 compared 70987 nonzero 20339 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 46 profiles 532 compared 70987 nonzero 23919 mismatches 0 max error 1.0186340659856796e-10 0.5
+graph 47 profiles 445 compared 70987 nonzero 23473 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 48 profiles 564 compared 70987 nonzero 24352 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 49 profiles 466 compared 70987 nonzero 22477 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 50 profiles 462 compared 70987 nonzero 20801 mismatches 0 max error 5.093170329928398e-11 0.5
+graph 51 profiles 373 compared 70987 nonzero 16094 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 52 profiles 424 compared 70987 nonzero 17598 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 53 profiles 417 compared 70987 nonzero 20862 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 54 profiles 348 compared 70987 nonzero 16377 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 55 profiles 525 compared 70987 nonzero 22101 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 56 profiles 403 compared 70987 nonzero 18295 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 57 profiles 416 compared 70987 nonzero 21293 mismatches 0 max error 1.8917489796876907e-10 0.5
+graph 58 profiles 445 compared 70987 nonzero 20027 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 59 profiles 308 compared 70987 nonzero 15674 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 60 profiles 463 compared 70987 nonzero 22178 mismatches 0 max error 2.0372681319713593e-10 0.5
+graph 61 profiles 466 compared 70987 nonzero 23887 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 62 profiles 441 compared 70987 nonzero 19946 mismatches 0 max error 4.0745362639427185e-10 0.5
+graph 63 profiles 372 compared 70987 nonzero 20232 mismatches 0 max error 7.275957614183426e-11 0.5
+graph 64 profiles 343 compared 70987 nonzero 15841 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 65 profiles 408 compared 70987 nonzero 18417 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 66 profiles 386 compared 70987 nonzero 19888 mismatches 0 max error 4.3655745685100555e-11 0.5
+graph 67 profiles 343 compared 70987 nonzero 14497 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 68 profiles 408 compared 70987 nonzero 19272 mismatches 0 max error 1.3096723705530167e-10 0.5
+graph 69 profiles 518 compared 70987 nonzero 26697 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 70 profiles 479 compared 70987 nonzero 20895 mismatches 0 max error 9.458744898438454e-11 0.5
+graph 71 profiles 624 compared 70987 nonzero 25259 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 72 profiles 464 compared 70987 nonzero 21636 mismatches 0 max error 6.548361852765083e-11 0.5
+graph 73 profiles 534 compared 70987 nonzero 24350 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 74 profiles 330 compared 70987 nonzero 14238 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 75 profiles 469 compared 70987 nonzero 22863 mismatches 0 max error 2.3283064365386963e-10 0.5
+graph 76 profiles 373 compared 70987 nonzero 18730 mismatches 0 max error 7.275957614183426e-11 0.5
+graph 77 profiles 502 compared 70987 nonzero 22101 mismatches 0 max error 8.003553375601768e-11 0.5
+graph 78 profiles 496 compared 70987 nonzero 21652 mismatches 0 max error 8.003553375601768e-11 0.5
+graph 79 profiles 461 compared 70987 nonzero 21141 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 80 profiles 493 compared 70987 nonzero 21181 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 81 profiles 522 compared 70987 nonzero 23354 mismatches 0 max error 9.458744898438454e-11 0.5
+graph 82 profiles 582 compared 70987 nonzero 24245 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 83 profiles 497 compared 70987 nonzero 23838 mismatches 0 max error 5.093170329928398e-11 0.5
+graph 84 profiles 391 compared 70987 nonzero 18898 mismatches 0 max error 1.2369127944111824e-10 0.5
+graph 85 profiles 316 compared 70987 nonzero 16027 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 86 profiles 464 compared 70987 nonzero 20414 mismatches 0 max error 1.0186340659856796e-10 0.5
+graph 87 profiles 437 compared 70987 nonzero 18677 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 88 profiles 541 compared 70987 nonzero 23788 mismatches 0 max error 7.275957614183426e-11 0.5
+graph 89 profiles 499 compared 70987 nonzero 22620 mismatches 0 max error 1.0186340659856796e-10 0.5
+graph 90 profiles 448 compared 70987 nonzero 21752 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 91 profiles 495 compared 70987 nonzero 20715 mismatches 0 max error 1.8917489796876907e-10 0.5
+graph 92 profiles 464 compared 70987 nonzero 21014 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 93 profiles 474 compared 70987 nonzero 21514 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 94 profiles 507 compared 70987 nonzero 21755 mismatches 0 max error 8.003553375601768e-11 0.5
+graph 95 profiles 454 compared 70987 nonzero 23287 mismatches 0 max error 8.003553375601768e-11 0.5
+graph 96 profiles 460 compared 70987 nonzero 19760 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 97 profiles 512 compared 70987 nonzero 23202 mismatches 0 max error 3.4924596548080444e-10 0.5
+graph 98 profiles 478 compared 70987 nonzero 20690 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 99 profiles 415 compared 70987 nonzero 18952 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 100 profiles 401 compared 70987 nonzero 19082 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 101 profiles 431 compared 70987 nonzero 21556 mismatches 0 max error 2.9103830456733704e-10 0.5
+graph 102 profiles 452 compared 70987 nonzero 21569 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 103 profiles 555 compared 70987 nonzero 24767 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 104 profiles 446 compared 70987 nonzero 21204 mismatches 0 max error 1.7462298274040222e-10 0.5
+graph 105 profiles 570 compared 70987 nonzero 25036 mismatches 0 max error 4.3655745685100555e-11 0.5
+graph 106 profiles 385 compared 70987 nonzero 19825 mismatches 0 max error 2.3283064365386963e-10 0.5
+graph 107 profiles 478 compared 70987 nonzero 23157 mismatches 0 max error 5.820766091346741e-11 0.5
+graph 108 profiles 530 compared 70987 nonzero 24479 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 109 profiles 351 compared 70987 nonzero 16094 mismatches 0 max error 5.820766091346741e-11 0.5
+graph 110 profiles 410 compared 70987 nonzero 19635 mismatches 0 max error 2.3283064365386963e-10 0.5
+graph 111 profiles 461 compared 70987 nonzero 21606 mismatches 0 max error 2.0372681319713593e-10 0.5
+graph 112 profiles 374 compared 70987 nonzero 18308 mismatches 0 max error 8.731149137020111e-11 0.5
+graph 113 profiles 503 compared 70987 nonzero 21394 mismatches 0 max error 2.0372681319713593e-10 0.5
+graph 114 profiles 425 compared 70987 nonzero 20184 mismatches 0 max error 1.4551915228366852e-10 0.5
+graph 115 profiles 397 compared 70987 nonzero 18137 mismatches 0 max error 1.1641532182693481e-10 0.5
+graph 116 profiles 370 compared 70987 nonzero 18589 mismatches 0 max error 5.820766091346741e-11 0.5
+graph 117 profiles 456 compared 70987 nonzero 20956 mismatches 0 max error 1.0186340659856796e-10 0.5
+XYZ total mismatches 0
+XYZ graphs 118 pair profiles seen 2408 of 2420 outside the catalogue 0 coordinates 24835
+   ('joint_five.py', 181) forms 4532 nonzero at least once 4532 comparisons 534776 with nonzero terms 332932
+   ('joint_residual.py', 141) forms 12 nonzero at least once 12 comparisons 1416 with nonzero terms 1339
+   ('joint_residual.py', 142) forms 24 nonzero at least once 24 comparisons 2832 with nonzero terms 2678
+   ('joint_residual.py', 146) forms 24 nonzero at least once 24 comparisons 2832 with nonzero terms 2678
+   ('joint_residual.py', 157) forms 492 nonzero at least once 492 comparisons 58056 with nonzero terms 54899
+   ('joint_residual.py', 163) forms 6 nonzero at least once 6 comparisons 708 with nonzero terms 708
+   ('joint_scatter.py', 57) forms 1173 nonzero at least once 1173 comparisons 138414 with nonzero terms 42331
+   ('joint_scatter.py', 60) forms 4944 nonzero at least once 4944 comparisons 583392 with nonzero terms 185822
+   ('joint_scatter.py', 199) forms 12 nonzero at least once 12 comparisons 1416 with nonzero terms 1416
+   ('joint_scatter.py', 201) forms 6 nonzero at least once 6 comparisons 708 with nonzero terms 708
+   ('joint_scatter.py', 204) forms 70 nonzero at least once 70 comparisons 8260 with nonzero terms 6044
+   ('joint_scatter.py', 206) forms 48 nonzero at least once 48 comparisons 5664 with nonzero terms 5356
+   ('joint_scatter.py', 208) forms 70 nonzero at least once 70 comparisons 8260 with nonzero terms 6044
+   ('joint_scatter.py', 224) forms 545 nonzero at least once 545 comparisons 64310 with nonzero terms 22739
+   ('joint_simplex.py', 96) forms 112 nonzero at least once 112 comparisons 13216 with nonzero terms 10100
+   ('joint_simplex.py', 156) forms 4710 nonzero at least once 2740 comparisons 555780 with nonzero terms 175632
+   ('joint_simplex.py', 158) forms 1700 nonzero at least once 1186 comparisons 200600 with nonzero terms 76670
+   ('joint_simplex.py', 180) forms 7520 nonzero at least once 3656 comparisons 887360 with nonzero terms 217735
+   ('joint_simplex.py', 182) forms 5556 nonzero at least once 2620 comparisons 655608 with nonzero terms 159195
+   ('joint_simplex.py', 183) forms 12 nonzero at least once 12 comparisons 1416 with nonzero terms 1416
+   ('joint_simplex_energy.py', 120) forms 26210 nonzero at least once 12472 comparisons 3092780 with nonzero terms 782020
+   ('joint_simplex_energy.py', 138) forms 26 nonzero at least once 26 comparisons 3068 with nonzero terms 2032
+   ('joint_simplex_energy.py', 163) forms 1664 nonzero at least once 1404 comparisons 196352 with nonzero terms 109722
+   ('joint_simplex_energy.py', 189) forms 18 nonzero at least once 18 comparisons 2124 with nonzero terms 2124
+   ('joint_simplex_energy.py', 224) forms 234 nonzero at least once 234 comparisons 27612 with nonzero terms 18288
+   ('joint_simplex_energy.py', 260) forms 6 nonzero at least once 6 comparisons 708 with nonzero terms 708
+   ('joint_simplex_energy.py', 266) forms 3 nonzero at least once 3 comparisons 354 with nonzero terms 354
+   ('joint_simplex_energy.py', 274) forms 1 nonzero at least once 1 comparisons 118 with nonzero terms 118
+   ('joint_simplex_two.py', 62) forms 8418 nonzero at least once 4142 comparisons 993324 with nonzero terms 248581
+   ('joint_simplex_two.py', 78) forms 2570 nonzero at least once 1610 comparisons 303260 with nonzero terms 100056
+   ('joint_simplex_two.py', 98) forms 89 nonzero at least once 89 comparisons 10502 with nonzero terms 5192
+   ('joint_simplex_two.py', 101) forms 89 nonzero at least once 77 comparisons 10502 with nonzero terms 4890
+   ('joint_simplex_two.py', 105) forms 39 nonzero at least once 39 comparisons 4602 with nonzero terms 3506
+   ('joint_simplex_two.py', 113) forms 26 nonzero at least once 26 comparisons 3068 with nonzero terms 2032
+   ('joint_simplex_two.py', 114) forms 26 nonzero at least once 26 comparisons 3068 with nonzero terms 2032

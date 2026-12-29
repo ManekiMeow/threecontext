@@ -1,0 +1,6 @@
+profiles of a 3x3 block 312 with row degrees at most four: [(4, 1, 1, 0, 1, 0, 0, 3), (5, 1, 1, 0, 0, 0, 0, 3)]
+  profile (5, 1, 1, 0, 0, 0, 0, 3) mass order used: False matrix order 22 relations 148 + 18 certificate positive definite
+  profile (4, 1, 1, 0, 1, 0, 0, 3) mass order used: True matrix order 25 relations 189 + 21 certificate positive definite
+  certificate one side constant -99997083006387159040 residual bound 329236533494674241 sum -99667846472892484799
+  certificate two supersets constant -99998693328602677248 residual bound 318704146724484026 sum -99679989181878193222
+  certificate two subsets constant -99999983037106962432 residual bound 3949511012506312 sum -99996033526094456120

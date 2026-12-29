@@ -1,0 +1,4 @@
+F claim <= 2.05 | largest found (corrected, raw, defect, dimension) (2.049038, 2.049039, 6.526332652079248e-07, 20) starts 112
+Q claim <= 22 | largest found (corrected, raw, defect, dimension) (-9000000000.0,) starts 323
+P claim <= 164 | largest found (corrected, raw, defect, dimension) (-108.0, -108.0, -4.440892098500626e-16, 22) starts 23
+R claim <= 148 | largest found (corrected, raw, defect, dimension) (44.0, 44.0, -4.440892098500626e-16, 20) starts 21

@@ -1,0 +1,10 @@
+m 2 contacts 1 order 19 tr(MG)-2sW terms left: 0 minors all positive: True det 3218434506423325505705272050411455940
+m 2 contacts 2 order 19 tr(MG)-2sW terms left: 0 minors all positive: True det 222098575728792664419840
+m 3 contacts 1 order 34 tr(MG)-2sW terms left: 0 minors all positive: True det 8327906606860676373476181826167548740332972945108055604130702993108951060871629640
+m 3 contacts 2 order 34 tr(MG)-2sW terms left: 0 minors all positive: True det 14467289917764580961618171943028454168213951880369291457536
+minors 106
+m=5 (Fraction(1, 15), Fraction(9, 1), Fraction(-1, 15), Fraction(0, 1))
+m=4 1/32 81/8 -65/32 -1  m=6 1/18 481/16 -17/9 -7/2
+sum: 29/16 -9/16 d -1/9 u;  at d=u=3: -5/24
+disconnected case degrees 4k/(k+3): [(2, Fraction(8, 5)), (3, Fraction(2, 1)), (7, Fraction(14, 5)), (8, Fraction(32, 11))]
+m=1: v >= 9*24/25 = 216/25

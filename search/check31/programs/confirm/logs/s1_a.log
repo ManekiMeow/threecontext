@@ -1,0 +1,8 @@
+(i) d=19: largest value of the smallest eigenvalue (claim <= -1) largest found -1.0 starts 113
+(ii) d=19: s1+(four smallest) (claim <= -1) largest found -1.0 starts 182
+(iii) d=18: -(s1+s2) (claim <= -2) largest found -2.0 starts 180
+(iv) d=17: -(s1+..+s4) (claim <= -4) largest found -4.0000008 starts 106
+F claim <= 2.05 largest found (penalized, value, tr abc+1) (np.float64(2.049370374392841), np.float64(2.049701991714314), np.float64(0.00033247422029036855)) starts 62
+Q claim <= 22 largest found (penalized, value, tr abc+1) (-9000000000.0, 0) starts 549
+P claim <= 164 largest found (penalized, value, tr abc+1) (-9000000000.0, 0) starts 25
+R claim <= 148 largest found (penalized, value, tr abc+1) (-9000000000.0, 0) starts 41

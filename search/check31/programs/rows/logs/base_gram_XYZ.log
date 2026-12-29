@@ -1,0 +1,60 @@
+built 42.0 50410 9387
+blocks 2519 coordinates 28306
+0 2.4
+1 1.8
+2 2.2
+3 1.9
+4 3.1
+5 1.7
+6 2.4
+7 2.3
+8 1.5
+9 1.8
+10 2.1
+11 2.4
+12 2.3
+13 2.2
+14 1.9
+15 2.2
+16 2.3
+17 1.7
+18 1.8
+19 2.7
+20 3.2
+21 4.9
+22 3.2
+23 3.1
+24 3.2
+25 3.2
+26 3.2
+27 3.3
+28 3.7
+29 3.5
+30 2.9
+31 2.3
+32 1.8
+33 1.4
+34 1.8
+35 1.0
+36 0.9
+37 0.9
+38 0.9
+39 0.9
+('joint_capacity.py', 84) blocks 240 nonzero 240 max order 19 nonzero entries 10600 max rel 1.6e-15 no formula 0
+('joint_covariance.py', 71) blocks 1600 nonzero 1003 max order 70 nonzero entries 126847 max rel 7.1e-16 no formula 0
+('joint_covariance.py', 92) blocks 32880 nonzero 5791 max order 3 nonzero entries 52119 max rel 6.4e-16 no formula 0
+('joint_density.py', 61) blocks 4680 nonzero 1308 max order 2 nonzero entries 5232 max rel 7.3e-16 no formula 0
+('joint_density.py', 88) blocks 560 nonzero 351 max order 2 nonzero entries 1404 max rel 5.4e-16 no formula 0
+('joint_density.py', 96) blocks 1600 nonzero 1003 max order 4 nonzero entries 12036 max rel 6.5e-16 no formula 0
+('joint_density.py', 104) blocks 560 nonzero 351 max order 4 nonzero entries 3510 max rel 4.8e-16 no formula 0
+('joint_middle.py', 43) blocks 2080 nonzero 1295 max order 2 nonzero entries 5180 max rel 1.0e-15 no formula 0
+('joint_quotient.py', 102) blocks 1040 nonzero 751 max order 13 nonzero entries 46477 max rel 1.6e-15 no formula 0
+('joint_quotient.py', 174) blocks 40 nonzero 40 max order 69 nonzero entries 87105 max rel 1.4e-15 no formula 0
+('joint_quotient.py', 175) blocks 40 nonzero 40 max order 69 nonzero entries 87105 max rel 1.3e-15 no formula 0
+('joint_refine.py', 68) blocks 1600 nonzero 1003 max order 80 nonzero entries 203299 max rel 5.2e-16 no formula 0
+('joint_split.py', 56) blocks 2080 nonzero 1304 max order 40 nonzero entries 93818 max rel 7.1e-16 no formula 0
+('model.py', 160) blocks 37560 nonzero 7099 max order 17 nonzero entries 598698 max rel 2.3e-16 no formula 0
+('projections.py', 274) blocks 9000 nonzero 2516 max order 2 nonzero entries 10064 max rel 5.2e-16 no formula 0
+('twice.py', 99) blocks 1040 nonzero 652 max order 27 nonzero entries 107797 max rel 5.2e-16 no formula 0
+('twice.py', 101) blocks 2080 nonzero 1304 max order 14 nonzero entries 104088 max rel 5.2e-16 no formula 0
+('unequal.py', 133) blocks 2080 nonzero 1304 max order 22 nonzero entries 68681 max rel 5.2e-16 no formula 0

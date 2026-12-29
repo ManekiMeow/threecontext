@@ -1,0 +1,18 @@
+triples coordinates 37288 all names in the final model: True
+   joint_triples P rows 8 zero 0 all in the final model 0 {'joint_triples.py': 8}
+   joint_triples_cycles P rows 2 zero 0 all in the final model 0 {'joint_triples_cycles.py': 2}
+   joint_triples_stars E rows 234 zero 0 all in the final model 0 {'joint_triples_stars.py': 234}
+   joint_triples_outside P rows 4 zero 0 all in the final model 0 {'joint_triples_outside.py': 4}
+   joint_triples_amplitude G rows 3 zero 0 all in the final model 0 {'joint_triples_amplitude.py': 3}
+   joint_triples_paths G rows 2 zero 0 all in the final model 0 {'joint_triples_paths.py': 2}
+   joint_triples_private P rows 756 zero 12 all in the final model 0 {'joint_triples_private.py': 744}
+   joint_triples_private G rows 84 zero 0 all in the final model 0 {'joint_triples_private.py': 84}
+   review_joint_defect P rows 52 zero 0 all in the final model 0 {'review_joint_defect.py': 52}
+   review_joint_defect G rows 52 zero 0 all in the final model 0 {'review_joint_defect.py': 52}
+   review_joint_frame G rows 52 zero 0 all in the final model 0 {'review_joint_frame.py': 52}
+   review_joint_total G rows 28 zero 0 all in the final model 0 {'review_joint_total.py': 28}
+   joint_defect_pair P rows 1725 zero 0 all in the final model 0 {'joint_defect_pair.py': 1725}
+   joint_list_variance P rows 2 zero 0 all in the final model 0 {'joint_list_variance.py': 2}
+   joint_list_variance G rows 2 zero 0 all in the final model 0 {'joint_list_variance.py': 2}
+   joint_five_marks P rows 442 zero 0 all in the final model 0 {'joint_five_marks.py': 442}
+   joint_five_marks G rows 121 zero 0 all in the final model 0 {'joint_five_marks.py': 121}

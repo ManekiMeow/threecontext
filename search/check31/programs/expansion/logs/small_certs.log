@@ -1,0 +1,23 @@
+== ONE_STEP
+one side                             rows not in own list (eq,pos,entries) [0, 0, 0]  eq 243 pos 13 blocks [45, 7]  const -1.000e+20 err 2.337e+18 ok True
+two sides                            rows not in own list (eq,pos,entries) [0, 0, 0]  eq 243 pos 15 blocks [45, 7]  const -9.999e+19 err 3.790e+18 ok True
+chain                                rows not in own list (eq,pos,entries) [0, 0, 0]  eq 459 pos 21 blocks [72, 9]  const -1.000e+20 err 5.416e+17 ok True
+reversed chain                       rows not in own list (eq,pos,entries) [0, 0, 0]  eq 459 pos 21 blocks [72, 9]  const -1.000e+20 err 3.815e+15 ok True
+two supersets                        rows not in own list (eq,pos,entries) [0, 0, 0]  eq 539 pos 24 blocks [81, 10]  const -1.000e+20 err 2.695e+18 ok True
+two subsets                          rows not in own list (eq,pos,entries) [0, 0, 0]  eq 517 pos 24 blocks [79, 10]  const -1.000e+20 err 3.315e+16 ok True
+two supersets without singleton 1    rows not in own list (eq,pos,entries) [0, 0, 0]  eq 437 pos 21 blocks [70, 9]  const -1.000e+20 err 2.121e+18 ok True
+four singletons                      rows not in own list (eq,pos,entries) [0, 0, 0]  eq 367 pos 21 blocks [61, 9]  const -1.000e+20 err 4.357e+18 ok True
+three deletions both sides           rows not in own list (eq,pos,entries) [0, 0, 0]  eq 605 pos 39 blocks [88, 11]  const -1.000e+20 err 7.490e+14 ok True
+three deletions one side             rows not in own list (eq,pos,entries) [0, 0, 0]  eq 599 pos 39 blocks [88, 11]  const -1.000e+20 err 8.382e+17 ok True
+== FAR_GROUPS
+('mass', 1, 77) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 9.195e+13 ok True
+('mass', 2, 62) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 2.416e+13 ok True
+('mass', 3, 47) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 1.225e+15 ok True
+('mass', 4, 35) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 3.190e+13 ok True
+('mass', 5, 23) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 9.061e+13 ok True
+('five', 7, 8) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 1.226e+14 ok True
+('tight', 1, 18) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 1.803e+13 ok True
+('tight', 2, 18) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 2.282e+13 ok True
+('tight', 3, 18) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 1.240e+13 ok True
+('tight', 4, 30) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 2.187e+14 ok True
+('tight', 5, 30) eq not identically true: 0  pos not in own list: 0  entries differing: 0  const -1.000e+20 err 2.881e+13 ok True

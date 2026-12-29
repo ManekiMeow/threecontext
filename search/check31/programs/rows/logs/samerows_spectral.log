@@ -1,0 +1,12 @@
+spectral coordinates 30994 all names in the final model: True
+   joint_spectral.apply E rows 482 zero 0 all in the final model 0 {'joint_spectral.py': 482}
+   joint_spectral.apply P rows 4814 zero 0 all in the final model 0 {'joint_spectral.py': 4799, 'unequal.py': 15}
+   joint_spectral.apply G rows 1474 zero 0 all in the final model 0 {'joint_spectral.py': 1474}
+   rank_cut P rows 1 zero 0 all in the final model 0 {'joint_spectral.py': 1}
+   frame_cut P rows 1 zero 0 all in the final model 0 {'joint_spectral.py': 1}
+   pair_charge G rows 169 zero 0 all in the final model 0 {'joint_spectral.py': 169}
+   population_projections G rows 8 zero 0 all in the final model 0 {'joint_spectral.py': 8}
+   joint_frame P rows 1 zero 0 all in the final model 0 {'joint_frame.py': 1}
+   joint_angles P rows 4 zero 0 all in the final model 0 {'joint_angles.py': 4}
+   joint_limits P rows 10350 zero 0 all in the final model 0 {'joint_screen.py': 10160, 'joint_limits.py': 190}
+   joint_limits G rows 27 zero 0 all in the final model 0 {'joint_angles.py': 27}

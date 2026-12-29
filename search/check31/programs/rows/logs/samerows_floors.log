@@ -1,0 +1,6 @@
+floors coordinates 34501 all names in the final model: True
+   joint_counts P rows 4167 zero 0 all in the final model 0 {'joint_counts.py': 2547, 'unequal.py': 1618, 'model.py': 2}
+   joint_screen P rows 39859 zero 0 all in the final model 0 {'joint_screen.py': 30655, 'joint_spectral.py': 3622, 'joint_counts.py': 2128, 'joint_covariance.py': 2065}
+   joint_strength.floors P rows 13004 zero 0 all in the final model 0 {'joint_strength.py': 13004}
+   joint_strength.projected E rows 24 zero 0 all in the final model 0 {'joint_strength.py': 24}
+   joint_strength.projected G rows 14 zero 0 all in the final model 0 {'joint_strength.py': 14}

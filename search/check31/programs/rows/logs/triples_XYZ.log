@@ -1,0 +1,59 @@
+model 37288 4.3
+not assigned {('moment', ''): 352, ('path_cov', ''): 276, ('wedge_same', ''): 156, ('wedge_cross', ''): 120, ('residual', ''): 24}
+graph 0 profiles 897 zero names 24581 failed [] 3.3
+graph 1 profiles 836 zero names 25306 failed [] 2.8
+graph 2 profiles 796 zero names 25919 failed [] 2.9
+graph 3 profiles 907 zero names 24113 failed [] 2.8
+graph 4 profiles 759 zero names 26576 failed [] 2.6
+graph 5 profiles 779 zero names 26142 failed [] 2.8
+graph 6 profiles 879 zero names 24651 failed [] 2.7
+graph 7 profiles 842 zero names 25209 failed [] 2.7
+graph 8 profiles 894 zero names 23950 failed [] 3.1
+graph 9 profiles 839 zero names 25289 failed [] 2.7
+graph 10 profiles 815 zero names 25632 failed [] 2.6
+graph 11 profiles 870 zero names 24579 failed [] 2.7
+graph 12 profiles 873 zero names 24902 failed [] 2.7
+graph 13 profiles 819 zero names 25579 failed [] 2.7
+graph 14 profiles 865 zero names 24733 failed [] 2.7
+graph 15 profiles 752 zero names 26763 failed [] 2.6
+graph 16 profiles 859 zero names 24859 failed [] 2.7
+graph 17 profiles 884 zero names 24474 failed [] 2.8
+graph 18 profiles 874 zero names 24812 failed [] 2.9
+graph 19 profiles 805 zero names 25731 failed [] 2.8
+graph 20 profiles 863 zero names 25074 failed [] 2.8
+graph 21 profiles 835 zero names 25184 failed [] 2.8
+graph 22 profiles 808 zero names 25874 failed [] 2.7
+graph 23 profiles 702 zero names 27823 failed [] 2.6
+graph 24 profiles 849 zero names 25102 failed [] 3.4
+graph 25 profiles 814 zero names 25624 failed [] 4.4
+graph 26 profiles 766 zero names 26490 failed [] 4.3
+graph 27 profiles 855 zero names 25107 failed [] 4.6
+graph 28 profiles 839 zero names 25291 failed [] 4.3
+graph 29 profiles 819 zero names 25551 failed [] 4.4
+graph 30 profiles 724 zero names 27338 failed [] 4.1
+graph 31 profiles 771 zero names 26493 failed [] 2.8
+graph 32 profiles 760 zero names 26377 failed [] 2.7
+graph 33 profiles 876 zero names 24430 failed [] 2.8
+graph 34 profiles 751 zero names 26541 failed [] 2.9
+graph 35 profiles 772 zero names 26271 failed [] 2.7
+graph 36 profiles 835 zero names 25341 failed [] 2.7
+graph 37 profiles 845 zero names 25265 failed [] 2.8
+graph 38 profiles 811 zero names 25474 failed [] 2.7
+graph 39 profiles 881 zero names 24454 failed [] 2.8
+check_lists          comparisons      480 nonzero     480 largest 1.5e-13 failed 0
+check_cycles         comparisons       80 nonzero      80 largest 7.3e-13 failed 0
+check_stars          comparisons    18720 nonzero   12312 largest 1.1e-14 failed 0
+check_amplitude      comparisons    63560 nonzero   19026 largest 2.9e-13 failed 0
+check_paths          comparisons    81120 nonzero   57674 largest 3.9e-14 failed 0
+check_private        comparisons   302400 nonzero  140745 largest 3.3e-13 failed 0
+check_threshold      comparisons   211960 nonzero   76076 largest 2.4e-12 failed 0
+check_witness        comparisons   149760 nonzero   76066 largest 6.5e-13 failed 0
+check_packing        comparisons    10400 nonzero    9384 largest 1.0e-13 failed 0
+check_defect_pair    comparisons    19829 nonzero   19805 largest 5.6e-13 failed 0
+check_defect         comparisons    10400 nonzero    6840 largest 7.6e-12 failed 0
+check_frame          comparisons   149760 nonzero   98496 largest 1.5e-12 failed 0
+check_total          comparisons    49840 nonzero   32574 largest 6.2e-12 failed 0
+check_wedge          comparisons    53820 nonzero   53820 largest 1.0e-11 failed 0
+check_centered       comparisons   737280 nonzero  163236 largest 4.5e-10 failed 0
+check_marks          comparisons    57120 nonzero   19478 largest 6.5e-10 failed 0
+check_contacts       comparisons    14400 nonzero    9364 largest 1.8e-14 failed 0
