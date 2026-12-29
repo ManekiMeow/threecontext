@@ -15,14 +15,17 @@ AI systems. No person has refereed them.
 * **Conditions and constants.** Five readers derived every condition and every constant again, each with own proofs, programs
   and certificates. Of 67 facts, 65 hold as used. The other two concern events with at most two neighbours or lists that
   cannot occur here, so the theorem does not use them.
-* **The program that writes the conditions.** All 283 places in the code that produce a condition were compared with values
-  computed directly from the definitions, on graphs with fives in all three directions. The largest deviation is 6e-9.
+* **The program that writes the conditions.** The certificates use 297 places in the code that produce a condition.
+  * 283 of them occur in the largest case. 280 were compared with values computed directly from the definitions, on graphs
+    with fives in all three directions. The largest deviation is 6e-9. The other three are elementary bounds, checked by
+    reading.
+  * 14 occur in other cases only. One is proved in [`rest`](reports/rest.md) (R1) and eleven in
+    [`confirm`](reports/confirm.md) (section 2.2). The last two are lines 117 and 121 of `joint_list_variance.py`, used only
+    by the certificate `joint_five_YZ.json.gz`. They were checked after the reports were written, by
+    [`programs/variance/lines117_121.py`](programs/variance/lines117_121.py). A second certificate for the same case,
+    `joint_five_YZ_variance.json.gz`, does not need them.
 * **Attempts to refute.** A sixth reader attacked the facts with other methods, and tested the conditions on a new exact
-  example with contexts of 10, 12 and 14 events. Nothing contradicts a fact. This reader also proved eleven places in the
-  code that no other reader had covered.
-* **The two certificates for fives from the tens in both directions** (`joint_five_YZ.json.gz` and
-  `joint_five_YZ_variance.json.gz`). The first one needs two more conditions (`joint_list_variance.py`, lines 117 and 121).
-  They were checked last, after the sixth report was written: [`programs/variance/`](programs/variance/lines117_121.py).
+  example with contexts of 10, 12 and 14 events. Nothing contradicts a fact.
 
 ## Reports
 
@@ -37,7 +40,7 @@ The readers' own texts; only file names were adapted.
 
 ## What a referee still has to check
 
-1. All three arithmetic programs read the conditions from the same generator (about twenty modules in `../unequal/`). There is
+1. All three arithmetic programs take the conditions from the same generator (about twenty modules in `../unequal/`). There is
    no second, independent generator.
 2. Twelve of the 2420 types of pairs occur in none of the test graphs
    ([`missing_profiles.json`](programs/rows/missing_profiles.json)).
