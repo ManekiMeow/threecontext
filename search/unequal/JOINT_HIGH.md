@@ -135,3 +135,32 @@ An optional [injection through four missed events](JOINT_TRIPLES_COVER.md)
 uses the fact that the union of two distinct lists in four positions
 determines the high event uniquely. It adds 37 Gram blocks with no new
 coordinates. This group is separate from the model counted above.
+
+## First numerical attempt
+
+The joint calculation over all 4,371 profiles ended with
+`AlmostSolved` at iteration 47 after 3,123 solver seconds. The shifted
+objective estimates were $4.79\cdot10^{-8}$ and $2.99\cdot10^{-8}$,
+with dual residual $2.45\cdot10^{-6}$. The original scratch run did
+not pad the inequality multipliers for the additional verification
+rows. Reusing the saved proposal with [the corrected fitter](joint_high_solve.py)
+gave an integer upper bound of
+$25359736597883223728133043172926720423$ at scale $2^{50}$.
+Its **positive sign is inconclusive**.
+
+The trial point assigned $e\simeq1.178$ and $f\simeq0.052$.
+The largest contribution to $e$ was $0.803$ from tens toward the
+eleven. These fractional moments describe a numerical relaxation.
+There is no candidate graph here. Several omitted matrices have
+negative eigenvalues on this point.
+
+| Test added to the trial point | Smallest eigenvalue, approximate |
+|---|---:|
+| [Private lists](JOINT_TRIPLES_PRIVATE.md) | $-16.78$ |
+| [Four missed events](JOINT_TRIPLES_COVER.md) | $-1.80$ |
+| [Centered amplitudes](JOINT_TRIPLES_AMPLITUDE.md) | $-0.31$ |
+| [Two-edge paths](JOINT_TRIPLES_PATHS.md) | $-0.13$ |
+
+These values use different scalings. They motivate including those
+families in a [fresh test of all four remaining cases](JOINT_SIX.md).
+They give no separation estimate after reoptimization.

@@ -27,6 +27,7 @@ def main():
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--save", type=Path, help="save a fresh solve here before fitting")
     source.add_argument("--load", type=Path, help="reuse the given proposal")
+    p.add_argument("--six", action="store_true", help="use the stronger degree-six system")
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--sdp-seconds", type=float)
     p.add_argument("--out", type=Path, required=True, help="write only on exact success")
@@ -39,7 +40,12 @@ def main():
                                         or args.sdp_seconds <= 0):
         p.error("only set a finite positive limit for a new solve")
 
-    s = joint_high.base()
+    if args.six:
+        import joint_six
+
+        s = joint_six.base()
+    else:
+        s = joint_high.base()
     if args.load:
         with np.load(args.load, allow_pickle=False) as data:
             dual = dict(data)
