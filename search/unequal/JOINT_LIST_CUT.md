@@ -78,3 +78,23 @@ To try a new point use `--file PATH` with the appropriate case
 and either `--read` to transfer a cut or `--write NEW.json.gz`
 to generate and check one with NumPy, SciPy and Clarabel. Generation
 may fail. Success on a new point still only separates the stated box.
+
+## Transfer to the fresh solve
+
+The [fresh YZ point](proposal_YZv.json.gz) has different ordinary
+moments. All four scalar variance rows are positive there. The ten-root
+[balance](JOINT_LIST_BALANCE.md) scalar divided by three is about
+$-51.81$. The full $V,L,Q,F,K$ combination from **the old point**
+still rejects the new one, with a radius of $4.4\cdot10^{-7}$.
+Fitting [a new cut](list_cut_YZv.json.gz) raises that guaranteed radius
+to $6\cdot10^{-7}$. Both comparisons allow all independent mixed
+products to be reassigned. Replay with
+
+```sh
+python3 -B -S list_cut.py YZ --file proposal_YZv.json.gz --read list_cut_YZ.json.gz --radius 0.00000044
+python3 -B -S list_cut.py YZ --file proposal_YZv.json.gz --read list_cut_YZv.json.gz --radius 0.00000060
+```
+
+These cuts help diagnose the choice of constraints for a later solve.
+The [global exclusion of YZ](JOINT_FIVE.md#a-five-must-also-start-in-the-eleven)
+uses separate integer multipliers and neither of these scalar cuts.
