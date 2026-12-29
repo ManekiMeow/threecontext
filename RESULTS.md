@@ -189,7 +189,7 @@ Take the graph of nonzero overlaps of a (10,10,11) paradox and complete it to a 
 edges have overlap zero). Count the neighbours of every event in each of the two other contexts.
 
 * **Theorem 1.19 (computer-assisted, exact certificates).** In every such completion, some event has at most two or at
-  least six neighbours in one of the other contexts. *Idea:* the averages of Theorem 1.16, for three different sizes. If
+  least six neighbours in one of the other contexts. *Idea:* the averages of Theorem 1.16, adapted to two tens and an eleven. If
   all numbers were between 3 and 5, fives could occur in three directions: from the eleven to a ten, from a ten to the
   eleven, and between the tens. Each of the eight sets of directions is excluded by one integer certificate.
 * **Open for (10,10,11).** All completions in which one of the numbers is at most 2 or at least 6.

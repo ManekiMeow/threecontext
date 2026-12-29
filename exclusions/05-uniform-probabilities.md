@@ -1,5 +1,7 @@
 # Uniform probabilities
 
+> **Historical scope.** The status statements below predate [Theorem 1.16 and Corollary 1.17](14-ten-ten-ten.md). The current bounds are $31\le n_{\min}\le33$ and $d_{\min}=20$.
+
 [Theorem 3.28a](15-uniform-exclusion.md) now excludes uniform probabilities in every dimension. The earlier conditional results below include the degree and saturation restrictions used in its proof.
 
 Full proofs for [RESULTS.md](../RESULTS.md) §3.4.

@@ -9,9 +9,11 @@ job() {
   cd "$dir" || exit 1
   mkdir -p "$(dirname "$log")"
   bash -c "$cmd" > "$log" 2>&1
-  echo "exit $? $dir $log $SECONDS s"
+  local status=$?
+  echo "exit $status $dir $log $SECONDS s"
+  return "$status"
 }
 export -f job
 for stage in $(seq "${1:-1}" "${2:-4}"); do
-  grep "^$stage|" jobs.txt | tr '\n' '\0' | xargs -0 -P 4 -n 1 bash -c 'job "$0"'
+  grep "^$stage|" jobs.txt | tr '\n' '\0' | xargs -0 -P 4 -n 1 bash -c 'job "$0"' || exit 1
 done

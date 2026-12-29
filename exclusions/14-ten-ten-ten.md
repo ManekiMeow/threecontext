@@ -151,8 +151,8 @@ different ways:
 | | no single neighbour | some single neighbour |
 |---|---|---|
 | equations / inequalities / Gram blocks with a multiplier | 9,678 / 48,859 / 7,307 | 16,630 / 91,571 / 13,068 |
-| remainder divided by \|c\|, first program | ≤ 0.764607 | ≤ 0.297501 |
-| remainder divided by \|c\|, second program | ≤ 0.053471 | ≤ 0.510603 |
+| remainder divided by \|c\|, first program | ≤ 0.764607 | ≤ 0.297502 |
+| remainder divided by \|c\|, second program | ≤ 0.053472 | ≤ 0.510603 |
 
 All numbers in both programs are integers or fractions. Section 1 of [checker](14-ten-ten-ten/checker.md) proves that whatever the first program accepts is a proof; section 2 does this for the second program. ∎
 

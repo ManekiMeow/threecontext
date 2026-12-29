@@ -1,5 +1,7 @@
 # Basic bounds: trace identity, per-event identity, nine-event contexts, rigid events
 
+> **Historical scope.** The status statements below predate [Theorem 1.16 and Corollary 1.17](14-ten-ten-ten.md). The current bounds are $31\le n_{\min}\le33$ and $d_{\min}=20$.
+
 Full proofs for [RESULTS.md](../RESULTS.md) §1.2 and §3.1.
 Statement numbers are those of RESULTS.md ([README.md](README.md#statement-numbers) maps the old ones).
 Section numbers inside the text (§N.M, Section N.M) refer to the layout of RESULTS.md before the
