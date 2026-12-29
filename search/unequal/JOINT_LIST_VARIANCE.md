@@ -175,3 +175,25 @@ The `x` array of each saved proposal contains the primal variables
 after the shift coordinate is discarded and the initial constant one
 is restored. The other arrays are numerical multipliers. Only `x`
 was retained in the two archives.
+
+## Coefficient audit of the two open directions
+
+Run `python3 -B -S audit_list_variance.py YZ XYZ` for the
+[separate coefficient calculation](audit_list_variance.py). It uses the
+[independent profile catalogue](index_joint.py) and the model's map from
+coordinate names to column numbers. It reconstructs the projected list
+products, the reversed-degree correction and its pairing with every
+transfer class in named coordinates. In particular it restores the omitted
+last class by a zero sum, including after transposing equal-size contexts.
+It compares the integer coefficients before substituting any numerical
+proposal or using any equations to identify forms.
+
+| Case | Ordinary Gram entries | Degree-resolved Gram entries | Scalar forms |
+|---|---:|---:|---:|
+| YZ | 72 | 628 | 4 |
+| XYZ | 72 | 884 | 4 |
+
+All 1,656 entries, counting both triangles, and all eight scalar forms
+agree. This audit covers the two variance families. The direct vector
+checks above test their interpretation on physical and formal examples.
+The rest of the model has its own [condition index](JOINT_INDEX.md).
