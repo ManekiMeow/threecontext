@@ -115,3 +115,8 @@ The proposal is saved before fitting. Only a strictly negative integer
 upper bound writes the certificate. If one is obtained, use
 `python3 -B -S joint_high.py --file high.json.gz --compare` for two
 arithmetic checks with a common generator.
+
+An optional [injection through four missed events](JOINT_TRIPLES_COVER.md)
+uses the fact that the union of two distinct lists in four positions
+determines the high event uniquely. It adds 37 Gram blocks with no new
+coordinates. This group is separate from the model counted above.
