@@ -68,29 +68,69 @@ $(B,C,A)$, multiplied by both shifted degrees and summed over class
 pairs. The quotient already uses scale 100 and sums over both events.
 No new coordinates are required.
 
+## Retaining two exterior vectors separately
+
+Let $P=I-A$. The matrix used by the checker has order ten. It keeps
+the preceding eight columns as a principal block and includes the
+exterior vectors of the two list totals separately. Before multiplying
+by 100 and averaging, it is
+$$
+\left(\sum_{i<j} K(X_i-X_j)\right)\oplus 0_{2\times2}
+ \;+\; G(20PZ,\ 5PW_B,\ 5PW_C).
+$$
+Both terms are positive semidefinite. The extra columns allow separate
+control of the contributions of $PW_B$ and $PW_C$. For example, subtract
+four times each extra column from the corresponding list column by
+congruence, then keep positions $1,2,3,4,7,8$. This gives the pure
+pair-difference frame on these six positions because every remaining
+exterior component vanishes. The full matrix also keeps the two
+transfers of the lists in positions 5 and 6.
+
+The bottom two-by-two block is 25 times the [list correction](JOINT_LIST_VARIANCE.md#obtaining-the-matrix).
+The first two rows against the new columns are 100 times that same
+correction. Both factors multiply a correction that already includes
+the common scale 100. The only other new products needed pair
+$PCW_B,PBW_C$ against $PW_B,PW_C$. For any $U,V$ use
+$$
+(PU,PV)=(EU,EV)-(EU,(A-J)V),
+\qquad (x,y)=\operatorname{Re}(x^*y).
+$$
+The first term comes from the four-vector Gram above. For $U=CW_B$
+and $V=W_B$, the second term uses the [same-source products](joint_list_means.py)
+in order $(B,C,A)$, with projections onto $C,A$. Exchange $B,C$ for
+$U=BW_C$ and $V=W_C$. When the sources differ use the two remaining
+[quotient entries](JOINT_QUOTIENT.md#mixed-class-products) in order
+$(B,C,A)$. The third pairs $ECW_B$ with $EAW_C$ and the second
+pairs $EAW_B$ with $EBW_C$. Weight every pair by the two shifted
+degrees toward $A$, using the last target position in each order.
+The placement of the two mixed entries matters when $b\ne c$.
+
 ## Checks
 
 Run `python3 -B -S control_list_frames.py` to compare each entry against
 the three separate context slots in the frame bound, using the centered
-vectors $aX_i-Z$ and adding the exterior Gram of the actual total. The
-formal complex example checks identities only. For the three physical
-examples the generic frame cap is 60.
+vectors $aX_i-Z$ and adding the augmented exterior Gram formed from the
+actual totals. The formal complex example checks 200 identities only.
+For H33 and its splits the generic frame cap is 60. These examples give
+700 entry comparisons and seven integer PSD checks.
 
-For the scalar direction $(1,-1,1,-1,-2,2,-2,2)$ the following values
-include the factor 100 and are divided by 400 for display. The first
-column of values is the summed rooted test before the mean correction.
+The scalar direction is $(1,-1,1,-1,-2,2,-2,2,1,-1)$. The table includes
+the factor 100 and divides by 400 for display. The first values use
+only the summed rooted test. The next values take the eight-column
+principal block, setting the two extra coefficients to zero. The last
+values use the full direction.
 
-| [Archived point](JOINT_LIST_VARIANCE.md#reusing-the-rejected-points) | Root | Before | With correction |
-|---|---:|---:|---:|
-| YZ | 10 | −1.10 | −137.93 |
-| YZ | 11 | −194.48 | −376.52 |
-| XYZ | 10 | 78.84 | −77.88 |
-| XYZ | 11 | 75.28 | −133.43 |
+| [Archived point](JOINT_LIST_VARIANCE.md#reusing-the-rejected-points) | Root | Before | Eight columns | Ten columns |
+|---|---:|---:|---:|---:|
+| YZ | 10 | −1.10 | −137.93 | −138.50 |
+| YZ | 11 | −194.48 | −376.52 | −383.81 |
+| XYZ | 10 | 78.84 | −77.88 | −79.01 |
+| XYZ | 11 | 75.28 | −133.43 | −143.37 |
 
 The two archived points were obtained with different subsets of tests.
 A negative value excludes only the indicated point. No conclusion about
 feasibility after reoptimization follows.
 
 Use `--list-frames` to include these two matrices and scalar rows in
-a directional proposal or its replay. The correction contains a mixed
-product, so a change of quotient coordinates can affect this diagnostic.
+a directional proposal or its replay. The correction contains mixed
+products, so a change of quotient coordinates can affect this diagnostic.

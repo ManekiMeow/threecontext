@@ -1,4 +1,5 @@
 """Recompute the compact frame variance on physical and formal examples."""
+
 from collections import defaultdict
 from fractions import Fraction as Q
 from itertools import permutations
@@ -62,9 +63,10 @@ def check(s, values, contexts, neighbors, high, vec, P, scale, dot, state, posit
                 data.append([n, m, y, z, P(C, n), P(B, m), P(C, y), P(B, z)])
             totals = [combine(col) for col in zip(*data, strict=True)]
             outer = [x + scale(-1, P(A, x)) for x in totals]
+            outer = [scale(20, x) for x in outer] + [scale(5, x) for x in outer[:2]]
             for j, u in enumerate(outer):
-                for k, v in enumerate(outer[:j + 1]):
-                    direct[o, j, k] += Q(40000, len(orders[o])) * dot(u, v)
+                for k, v in enumerate(outer[: j + 1]):
+                    direct[o, j, k] += Q(100, len(orders[o])) * dot(u, v)
 
             slots = [B, C, B, C, C, B, C, B]
             weight = Q(100, a * len(orders[o]) * (high - 20))
@@ -79,7 +81,7 @@ def check(s, values, contexts, neighbors, high, vec, P, scale, dot, state, posit
                     ]
                     triples.append((direct_sum, combine(direct_sum)))
                 for j, (xx, u) in enumerate(triples):
-                    for k, (yy, v) in enumerate(triples[:j + 1]):
+                    for k, (yy, v) in enumerate(triples[: j + 1]):
                         orth = sum(dot(x, y) for x, y in zip(xx, yy, strict=True))
                         direct[o, j, k] += weight * (high * orth - 20 * dot(u, v))
 
@@ -88,7 +90,7 @@ def check(s, values, contexts, neighbors, high, vec, P, scale, dot, state, posit
             for t, x in enumerate(line):
                 y = direct[o, max(r, t), min(r, t)]
                 assert x == y, (o, r, t, x, y)
-        weights = [1, -1, 1, -1, -2, 2, -2, 2]
+        weights = [1, -1, 1, -1, -2, 2, -2, 2, 1, -1]
         assert sum(c * values[i] for i, c in scalar.items()) == sum(
             weights[i] * weights[j] * x for i, line in enumerate(G) for j, x in enumerate(line)
         )
