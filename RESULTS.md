@@ -201,7 +201,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   The three neighbours in the other ten must see three distinct triples among those four. This forces a
   partition of the first ten, excluded by [ten small integer certificates](search/unequal/seven_shadow.py).
   Together with the [four-unit bound](search/unequal/JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)
-  and Theorem 1.19 this leaves one to four events reaching six. This further argument is separate from the check above.
+  and Theorem 1.19 this leaves one to four events reaching six.
+  [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
+  These further arguments are separate from the check above.
 * **Open for (10,10,11).** A completion with a degree one or two, or one with every degree at least three and maximum six.
 
 ---
