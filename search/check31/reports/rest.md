@@ -49,7 +49,7 @@ for all profiles; the catalogue is symmetric, so both endpoints and both directi
 (attained, N_3 up to 7, L_3 up to 2): no counterexample, and the two rows are sharp consequences of the four facts.
 (c) the real `joint_squares.apply` on the real catalogues X, Y, XY, evaluated in exact fractions on 37 + 67 + 35 maximal triangle-free graphs of
 these cases: equal to direct counts, all positive.
-The predecessor's `rows/types/test_squares_inputs.py` checks the author's own certificates for the same five tests in exact arithmetic.
+`rows/types/squares_certificates.py` checks the arithmetic of the authors' own certificates for the same five tests.
 
 ## R2. Presence rows, conditional rows, the eight domains, flags
 

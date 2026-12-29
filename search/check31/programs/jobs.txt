@@ -76,7 +76,7 @@
 2|rows/swapped|../logs/cap3.log|python3 cap3.py
 2|rows/types|../logs/types_bounds.log|python3 test_bounds.py
 2|rows/types|../logs/check_hall.log|python3 check_hall.py
-2|rows/types|../logs/squares_inputs.log|python3 test_squares_inputs.py
+2|rows/types|../logs/squares_certificates.log|python3 squares_certificates.py
 3|rows/base|../logs/base_eq_XYZ.log|python3 t_eq.py XYZ cov.json 0 164
 3|rows/base|../logs/base_pos_XYZ.log|python3 t_pos.py XYZ cov.json 0 40
 3|rows/base|../logs/base_pos_XYZ2.log|python3 t_pos.py XYZ cov.json 40 164

@@ -29,7 +29,7 @@ AI systems. No person has refereed them.
 
 ## Reports
 
-The readers' own texts; only file names were adapted.
+The readers' own texts. Only file names and one remark about a program were adapted.
 
 * [`expansion`](reports/expansion.md): which neighbour lists are possible, pairs of events with nearly equal lists.
 * [`tens`](reports/tens.md): the smallest probability of an event, and two contexts of ten events.
