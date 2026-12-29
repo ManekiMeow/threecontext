@@ -10,6 +10,9 @@ This holds over either field in any dimension, with arbitrary third
 context. For two tens one may omit **any** event. For an eleven
 facing a ten one may omit any pair.
 
+A [later independent proof](AUDIT_HIGH_FLOOR.md) improves the two bounds
+to $H<8.86188$ and omitted probability greater than $1/35$.
+
 Here is a useful extra consequence for two tens. If the omitted
 event $x$ has $p_x\le0.0276$, some other event on that side has
 $p_i<0.09$. Otherwise minimizing the concave sum over
