@@ -1,4 +1,4 @@
-"""Measure new constraints on the two archived numerical proposals. No proof checks."""
+"""Measure new constraints on a saved numerical proposal. No proof checks."""
 
 import argparse
 import gzip
@@ -11,8 +11,8 @@ import joint_list_variance as variance
 from joint_spectral import degrees, root
 
 
-def load(case):
-    path = Path(__file__).with_name(f"proposal_{case}.json.gz")
+def load(case, path=None):
+    path = path or Path(__file__).with_name(f"proposal_{case}.json.gz")
     with gzip.open(path, "rt", encoding="utf-8") as file:
         data = json.load(file)
     if data["case"] != case or data["kind"] != "shifted numerical proposal":
@@ -30,8 +30,8 @@ def load(case):
     return s, x
 
 
-def report(case):
-    s, x = load(case)
+def report(case, path=None):
+    s, x = load(case, path)
 
     def evaluate(row):
         return fsum(x[j] * v for j, v in row.items())
@@ -78,4 +78,6 @@ def report(case):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("case", choices=("YZ", "XYZ"))
-    report(p.parse_args().case)
+    p.add_argument("--file", type=Path)
+    args = p.parse_args()
+    report(args.case, args.file)

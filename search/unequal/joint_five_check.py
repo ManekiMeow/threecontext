@@ -40,6 +40,9 @@ def parse():
     p.add_argument("--transfer", action="store_true")
     p.add_argument("--variance", action="store_true")
     p.add_argument("--strata", action="store_true")
+    p.add_argument("--means", action="store_true")
+    p.add_argument("--list-frames", action="store_true")
+    p.add_argument("--balance", action="store_true")
     p.add_argument("--intervals", action="store_true")
     for g in "XYZ":
         p.add_argument("--" + g, type=int)
@@ -74,6 +77,12 @@ def finish(s, args):
         joint_five.packing(s)
     if args.transfer:
         joint_five.transfer(s)
+    list_tests(s, args)
+    return units
+
+
+def list_tests(s, args):
+    """Keep the same order of the extra rows for proposal and verification."""
     if args.variance:
         import joint_list_variance
 
@@ -82,7 +91,18 @@ def finish(s, args):
         import joint_list_variance
 
         joint_list_variance.split(s)
-    return units
+    if args.means:
+        import joint_list_means
+
+        joint_list_means.apply(s)
+    if args.list_frames:
+        import joint_list_frames
+
+        joint_list_frames.apply(s)
+    if args.balance:
+        import joint_list_balance
+
+        joint_list_balance.apply(s)
 
 
 def check(s, cert, args):

@@ -1,5 +1,7 @@
 # Which contexts can have degree five?
 
+**[Conclusion](#exclusion-of-degrees-three-through-five)** — Every maximal extension has a directed degree outside $[3,5]$. The intermediate restrictions below record the steps in the proof.
+
 See the [plan](PLAN31.md) and the [prior 3–4 result](JOINT_SHORT.md). Consider a maximal triangle-free extension at $(10,10,11)$ with all six directed degrees between three and five at every applicable vertex. Thus every event has two degrees in this range. Use [joint_five.py](joint_five.py). The case label lists **exactly** the families present. The label `34` means that no five occurs.
 
 * $X$ counts events in the eleven with a five towards at least one ten.
@@ -187,7 +189,7 @@ For the analogous question about two distinct events **in the tens**, include th
 $$
 Y\ge 1,\qquad Z\ge 1 .
 $$
-The only directional cases left in this regime are $YZ$ and $XYZ$. The two required directions start in the tens. The statement does not specify which ten or assert that both tens contain a five.
+Up to this step the remaining cases are $YZ$ and $XYZ$. The [next exclusion](#a-five-must-also-start-in-the-eleven) leaves only $XYZ$. The two required directions start in the tens. The statement does not specify which ten or assert that both tens contain a five.
 
 **Proof.** [The first five certificates](#a-five-between-the-tens-and-another-direction-involving-the-eleven) yield $Z\ge1$ and $X+Y\ge1$. If $Y=0$ we are in case $XZ$. In this case [one integer file](joint_five_XZ.json.gz) excludes all positive counts $X,Z$, with no condition fixing either total or the number of contacts. Use the same field and probability hypotheses as above.
 
@@ -258,3 +260,236 @@ $$
 \end{aligned}
 $$
 The numerical proposal used `--lean` and the displayed verification flags, with shift about $0.003440$. The absolute bound ten alone fails on this file. Both tests of coincident sets allow every positive multiplicity. Neither uses the new list variance rows or fixes the contact totals.
+
+## A five must also start in the eleven
+
+**Proved by an integer certificate.** At $(10,10,11)$ in the $[3,5]$
+regime defined above, $X,Y,Z$ must **all** occur. In particular at
+least three distinct events attain five. This holds for positive real
+or complex realizations in any dimension.
+
+The earlier directional tests force $Y,Z>0$. If $X=0$, the case is
+exactly $YZ$. Take the 1,856 ordered profiles from the [independently
+checked catalogue](JOINT_INDEX.md). Keep all positive counts for
+$Y,Z$ and all contact totals. Apply the same [count products](#products-before-averaging)
+and [conditional tests](JOINT_FIVE_MARKS.md), now also imposing
+[variance over the roots and its degree split](JOINT_LIST_VARIANCE.md).
+The two tests come from squared norms and use the actual lists of the
+extension, even if some allowed overlaps vanish.
+
+The [YZ certificate](joint_five_YZ.json.gz) has 39,273 coordinates
+including the constant, 9,369 equations, 60,797 nonnegative forms and
+7,522 PSD blocks in its verification model. The weighted sum is
+nonnegative by the equations, nonnegative multipliers and integer Gram
+factors. With $D=2^{50}$, four rounds of outward interval bounds give
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_jx_j\right)
+&\le -708027949093065864406323213295580084174848\\
+&\quad+529646190837886313506032132613693919102552\\
+&=-178381758255179550900291080681886165072296<0 .
+\end{aligned}
+$$
+This excludes $YZ$. The two arithmetic implementations agreed on every
+residual coefficient and interval endpoint, with no forced zeros.
+They share a model generator. The independent [coefficient audit](JOINT_LIST_VARIANCE.md#coefficient-audit-of-the-two-open-directions)
+covers the two new variance families.
+
+```sh
+python3 -B -S joint_five_check.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --strata --intervals
+python3 -B -S audit_five.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --strata --compare
+```
+
+By [the distinct events result](#the-two-events-can-be-chosen-in-the-tens),
+two different events in the tens can supply $Y$ and $Z$, with at least
+one a single five. The required event in the eleven supplies a third
+and cannot have two fives. There are **at least 100 edges in the
+extension**. Count $5+9\cdot3=32$ between the tens from the side
+supplying $Z$. Count at least $5+10\cdot3=35$ from the eleven
+to one ten and at least $11\cdot3=33$ to the other. The edge count
+includes any allowed zero overlaps.
+
+This leaves $XYZ$ in this degree range at this stage of the proof.
+The [last step](#exclusion-of-degrees-three-through-five) treats it
+without assuming anything about coincident sets in the tens.
+
+## The ordinary variance test suffices for YZ
+
+The [second YZ certificate](joint_five_YZ_variance.json.gz) gives the
+same exclusion without `--strata`. Of the new list tests it requires
+only the two ordinary six-column variance Grams and their scalar rows.
+It keeps the earlier incidence, path, frame and conditional conditions.
+No small mean, list frame or balance test enters either YZ proof.
+The simpler model has 60,795 nonnegative forms and 7,520 Gram blocks.
+
+```sh
+python3 -B -S joint_five_check.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --intervals --file joint_five_YZ_variance.json.gz
+python3 -B -S audit_five.py YZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --compare --file joint_five_YZ_variance.json.gz
+```
+
+Again with $D=2^{50}$ the two arithmetic checks agree on every residual
+coefficient, every interval endpoint and the estimate
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_jx_j\right)
+&\le -709251119620980322354781006927021379420160\\
+&\quad+701548339366402089921250356418645769495778\\
+&=-7702780254578232433530650508375609924382<0 .
+\end{aligned}
+$$
+
+### How the reduction was found
+
+The [mixed-product ranks](JOINT_LIST_COUPLING.md) suggested looking
+at the dual entries pairing the two lists with degree classes. They
+were almost constant over classes for a given list and target. Let
+$M$ be the sum of variance multipliers at one root size, represented in
+the larger basis by summing the split transfers to recover the ordinary
+columns. Include the degree-dependent scalar multiplier as a rank-one
+matrix. Keep the ordinary scalar multiplier on its own row.
+
+Partition $M$ after the two lists. Write $B$ for the first two rows and
+$H$ for their leading two-by-two minor. The part $B^\top H^{-1}B$ is
+positive, and the remainder is positive with zero list rows by the Schur
+complement. Both numerical $H$ here were invertible. Project the first
+part onto the ordinary six columns, averaging the coefficients within
+each transfer target. The remaining matrix uses only the double
+transfers and degree-specific single transfers. At each root degree
+take its principal block on the two double transfers and the two
+applicable single transfers. These four columns already occur in the
+[exterior incidence Gram](JOINT_INCIDENCE.md#projected-incidence).
+Include the root size squared and exchange the target columns when the
+stored order is reversed.
+
+These operations only propose multipliers. The projection loses terms,
+and changes of basis may use equations. Fit equation multipliers by least
+squares, use the [coordinate fit](#faster-fitting-by-coordinate-updates)
+and round. The final replay builds the smaller model directly. It needs
+neither the numerical decomposition nor the larger certificate. This
+proves sufficiency for this case. It does not show that the split is
+redundant in general, or that ordinary variance is necessary.
+
+## Faster fitting by coordinate updates
+
+The optional `--quick` flag in [the proposal script](joint_five_solve.py)
+uses [a coordinate method](joint_five_quick.py) for the residual fit.
+It compiles [a small C++17 helper](joint_five_quick.cpp) in a temporary
+directory. The standard library integer checker is unchanged.
+
+Let $r$ be the residual after projecting the input multipliers onto the
+positive cones. Stack the available equations, nonnegative rows, Gram
+diagonals and squared norms of selected two-column combinations in $A$.
+The target for the multiplier changes $y$ is
+$$
+\min_y\ \max_{x\text{ in the interval box}} (r+A^\top y)^\top x .
+$$
+Equation multipliers are unrestricted. A scalar multiplier may decrease
+only down to zero. Corrections by new squared norms must be nonnegative.
+For the search, subtract a penalty
+$\sum_j (x_j-x_j^0)^2/(2h_j)$ on nonconstant coordinates. The maximizing
+point is obtained by clipping $x^0_j+h_j(r+A^\top y)_j$ to its interval,
+with $x_0=1$. The derivative for a multiplier is its row evaluated there.
+Increase the $h_j$ over several passes, keeping the best **unpenalized**
+box estimate. Only the integer reconstruction can establish an exclusion.
+
+As a control, reusing a numerical proposal for $Z$ alone with the
+[existing flags](#numerical-proposal-and-integer-check) and `--quick`
+gave a second successful rounding. After independent interval replay
+the upper bound was $-2326510269577940890982688906471810609$
+in the checker's integer units. The published $Z$ certificate remains
+the reference. This test exercises the fitting algorithm on a known
+case and adds no assumptions or cases to the proof.
+
+## Keeping a time-limited iterate
+
+For a bounded run pass `--sdp-seconds N --save-only --save FILE.npz` to
+[joint_five_solve.py](joint_five_solve.py), together with the desired model
+and proposal flags. Clarabel can return a `MaxTime` iterate which is still
+useful for diagnostics. Keep the log for its status and residuals. Use
+`--load FILE.npz` with the **same model flags** to try a fit later.
+
+This limit covers the solver. Allow time for model assembly, the end of
+an iteration and writing the result. A separate fitting run or verification
+has its own cost. A time-limited point is a numerical proposal only.
+
+## Exclusion of degrees three through five
+
+**Theorem.** For a positive $(10,10,11)$ GHZ realization over either
+field in any dimension, **every** maximal triangle-free extension
+has an event with at most two or at least six neighbors in some
+one other context.
+
+Here the graph starts with the nonzero overlaps between contexts.
+One may add cross edges of zero overlap until every missing cross
+edge has a common neighbor. All degrees in the theorem refer to the
+resulting extension. The [pair domain](JOINT_INDEX.md#profile-coverage-before-the-first-row)
+uses the [30-event exclusion](../audit30/README.md) and the minimum
+context size ten to rule out mergers.
+
+**Proof.** Fix such an extension and assume every directed degree is in
+$[3,5]$. Record which of $X,Y,Z$ are positive. There are exactly eight
+possibilities for this subset, including the empty set. Their direct
+certificates are
+[34](joint_five_34.json.gz), [X](joint_five_X.json.gz),
+[Y](joint_five_Y.json.gz), [Z](joint_five_Z.json.gz),
+[XY](joint_five_XY.json.gz), [XZ](joint_five_XZ.json.gz),
+[YZ](joint_five_YZ.json.gz) and [XYZ](joint_five_XYZ.json.gz).
+The first seven were checked above. The two auxiliary tests with
+suffix `55` and the earlier chain for degrees three and four are
+unnecessary for this argument.
+
+For the last case keep all 2,420 ordered pair profiles and impose
+$X,Y,Z\ge 1$ with the [marked products](#products-before-averaging)
+and [weighted root tests](JOINT_FIVE_MARKS.md). Leave the counts and
+all edge totals free. A double five in a ten contributes to both $Y$
+and $Z$. The sets counted by $Y$ and $Z$ may overlap arbitrarily
+subject to the model. The only new list test relative to the
+[earlier XYZ proposal](ROUND14.md#next-decision) is
+[ordinary variance](JOINT_LIST_VARIANCE.md), with one six-column Gram
+and one squared norm per root size. Both matrices and both scalar rows
+have nonzero multipliers. There is no degree-resolved variance test.
+
+From this directory, run the following with assertions enabled.
+
+```sh
+python3 -B -S joint_five_check.py XYZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --intervals
+python3 -B -S audit_five.py XYZ --localize --cycles --triples --paths --frames \
+    --conditional --variance --compare
+```
+
+The verification model has 50,410 coordinates including the constant,
+11,117 equations, 79,035 nonnegative forms and 9,731 Gram blocks.
+With $D=2^{50}$, [four outward interval sweeps](#optional-interval-arithmetic)
+and the integer factors give
+$$
+\begin{aligned}
+0\le D\left(b+\sum_j r_j x_j\right)
+&\le -109975708147604215169373479740823830528\\
+&\quad+10788176303845626656174418681487966339\\
+&=-99187531843758588513199061059335864189<0 .
+\end{aligned}
+$$
+This contradicts nonnegativity in the final case. The separate
+[arithmetic replay](AUDIT_FIVE.md) agrees on every residual
+coefficient, every interval endpoint and the final bound. Both checks
+use the same model generator. See the [condition index](JOINT_INDEX.md)
+for the hypotheses and sources of the rows.
+
+**Corollary.** If the extension has minimum directed degree three or
+more, let $d(x)$ be the larger degree of event $x$. Then
+$$
+1\le\sum_x(d(x)-5)_+\le 4 .
+$$
+The lower bound follows from the theorem. The
+[upper bound](JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)
+also shows that only a ten pointing towards the eleven can reach seven
+and no event can exceed seven. For $e=\#\{x:d(x)\ge6\}$ and
+$f=\#\{x:d(x)\ge7\}$ this sum is $e+f$. Thus the theorem removes
+$(0,0)$ from the [nine-count split](CHECKPOINT31.md#original-nine-case-proposal).
+The other eight count pairs and the regime with a degree one or two
+remain open.

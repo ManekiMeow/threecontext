@@ -1,5 +1,7 @@
 # Round 13 · 28–29 December 2026
 
+Update on 29 December. [Round 14](ROUND14.md) completed the proposed fresh solve and excluded $YZ$. The coverage below is the historical record of round 13.
+
 **The event minimum is still between 31 and 33.** The minimum dimension stays 20. This round addresses only the [zero-excess case of the plan](PLAN31.md). It gives a stronger necessary condition in that case, without assumptions on uniformity or dimension.
 
 ## Exact result

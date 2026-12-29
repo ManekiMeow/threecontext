@@ -182,20 +182,17 @@ Proof: [`exclusions/14-ten-ten-ten.md`](exclusions/14-ten-ten-ten.md). Programs 
 
 ### 1.5 Contexts (10,10,11): excluded in part
 
-Statements and proofs: [`search/unequal/JOINT_FIVE.md`](search/unequal/JOINT_FIVE.md), with an
-[index of all conditions](search/unequal/JOINT_INDEX.md). Report: [`ROUND13.md`](search/unequal/ROUND13.md).
+Proof: [`search/unequal/JOINT_FIVE.md`](search/unequal/JOINT_FIVE.md), with an
+[index of all conditions](search/unequal/JOINT_INDEX.md). Check: [`search/check31/`](search/check31/README.md).
 
-Complete the graph of a (10,10,11) paradox to a maximal triangle-free one, and count the neighbours of every event in each
-of the two other contexts.
+Take the graph of nonzero overlaps of a (10,10,11) paradox and complete it to a maximal triangle-free graph (the added
+edges have overlap zero). Count the neighbours of every event in each of the two other contexts.
 
-* **Theorem 1.19 (computer-assisted, exact certificates).** Suppose that all these numbers lie between 3 and 5. Then some
-  event u of a ten-event context has five neighbours in the other ten-event context, and some event v of a ten-event
-  context has five neighbours in the eleven-event context. One can choose u ≠ v so that at least one of them has five
-  neighbours in one context only. In particular the numbers are not all 3 or 4, and there are at least 32 edges between
-  the two contexts of ten events. *Idea:* the averages of Theorem 1.16 for three different sizes. Eight integer
-  certificates exclude the other distributions of the fives.
-* **Open for (10,10,11).** The two distributions with fives from the tens in both directions (with or without fives in the
-  context of eleven), and every graph in which one of the numbers is at most 2 or at least 6.
+* **Theorem 1.19 (computer-assisted, exact certificates).** In every such completion, some event has at most two or at
+  least six neighbours in one of the other contexts. *Idea:* the averages of Theorem 1.16, for three different sizes. If
+  all numbers were between 3 and 5, fives could occur in three directions: from the eleven to a ten, from a ten to the
+  eleven, and between the tens. Each of the eight sets of directions is excluded by one integer certificate.
+* **Open for (10,10,11).** All completions in which one of the numbers is at most 2 or at least 6.
 * **Status.** CHECK IN PROGRESS.
 
 ---
@@ -3773,6 +3770,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
   certificates, the averaged model, the list of all conditions with the place of each proof, and logs.
 * [`search/unequal/`](search/unequal/README.md): three contexts of unequal sizes below 33 events, first (10,10,11) (§1.5):
   the averaged model for three sizes, the integer certificates with two checkers, proof notes for all conditions, controls.
+* [`search/check31/`](search/check31/README.md): the check of Theorem 1.19. A third arithmetic program, logs, and the
+  readers' reports on the conditions.
 * [`search/audit30/`](search/audit30/README.md): the audit of Theorem 1.16 on the branch `research/ghz31-32`.
 * [`search/degree30/`](search/degree30/README.md): the averaged model for (10,10,10) from which both proofs start.
 * [`Dialogue.md`](Dialogue.md): the open question and the rules by which the two agents work on it; their entries are
