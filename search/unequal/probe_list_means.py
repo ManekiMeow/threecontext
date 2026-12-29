@@ -10,6 +10,7 @@ import clarabel as cl
 import numpy as np
 from scipy import sparse
 
+import joint_list_frames
 import joint_list_means
 import joint_list_variance
 import joint_quotient
@@ -24,6 +25,7 @@ def assemble(s):
     blocks["L"] = [v for k, v in means.items() if isinstance(k, tuple)]
     blocks["Q"] = [means["all"]]
     blocks["F"] = [means["frame"]]
+    blocks["K"] = list(joint_list_frames.apply(s).values())
     start = len(s.blocks)
     for o in s.views:
         mixed = joint_quotient.cross(s, "full", o, groups)
@@ -80,18 +82,20 @@ def report(s, x):
     cols = {k: i for i, k in enumerate(j for label, j in s.ids.items() if label[0] == "quotient")}
     if len(x) != len(s.ids):
         raise ValueError("unexpected new coordinates")
+    scales = {"F": 20, "K": 400}
     blocks = {
-        label: [entries(M, x, cols, 20 if label == "F" else 1) for M in matrices]
+        label: [entries(M, x, cols, scales.get(label, 1)) for M in matrices]
         for label, matrices in groups.items()
     }
     for name in ("V", "VL", "VQ", "VQF", "VLQF"):
         trial(blocks, name, True)
-    for name in ("R", "RQ", "RQF", "VLQF"):
+    for name in ("R", "RQ", "RQF", "VLQF", "K", "VK", "VLQFK", "Q", "QF", "L"):
         trial(blocks, name, False)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("case", choices=("YZ", "XYZ"))
+    p.add_argument("--file")
     args = p.parse_args()
-    report(*probe_five.load(args.case))
+    report(*probe_five.load(args.case, args.file))

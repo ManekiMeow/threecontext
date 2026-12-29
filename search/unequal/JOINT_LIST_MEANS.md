@@ -108,3 +108,39 @@ place. Clarabel 0.11.1 returned `Solved` or `AlmostSolved` on these
 runs. They supply no lower bound for the SDP when all variables change.
 Use `--means` for all four extra blocks in a directional proposal or
 its replay. The proposal-only flag `--resolve` separately retains $R$.
+
+## Which tests must be coupled?
+
+Keep all coordinates other than the mixed quotient fixed. Denote by $K$
+the two [ten-column list frame matrices](JOINT_LIST_FRAMES.md), by $B$
+the [degree-sensitive test](JOINT_LIST_BALANCE.md), and by $V,L,Q,F$
+the groups above. The rank below is the dimension of possible changes
+of matrix entries under **unrestricted** changes of the mixed products.
+It includes both root sizes in each row.
+
+| Matrices | YZ | XYZ |
+|---|---:|---:|
+| $B$ | 0 | 0 |
+| $V$ or $V,L$ | 37 | 45 |
+| $K$ | 5 | 5 |
+| $V,K$ | 42 | 50 |
+| $Q$ or $Q,F,K$ | 19 | 19 |
+| $V,Q$ or $V,L,Q,F,K$ | 45 | 53 |
+
+Thus $V$ and $K$ alone allow independent changes. Their joint image
+is a subspace of the product of their individual images with the
+same dimension as that product. This makes their joint minimum common
+shift the larger of the separate minima whenever these exist. In
+contrast, $Q$ sees all five directions used by $K$ and shares
+$11$ directions with $V$, by the dimension of the intersection of
+row spaces. It can couple the two families. These rank statements do
+not imply that any of the PSD tests can be removed.
+
+The [rational check](audit_list_means.py) uses the directional profile
+catalogue and just the incidence and quotient data. Run
+`python3 -B -S audit_list_means.py YZ` and repeat with `XYZ`.
+It also checks absence of mixed coefficients in the six-column
+compression of $K$ and prints one scalar on each of $K,B$. The
+[SDP probe](probe_list_means.py) includes $K/400$ in additional
+common-shift comparisons. Both scripts accept `--file PATH` for
+a different saved point of the same case.

@@ -88,8 +88,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("case", choices=("YZ", "XYZ"))
     p.add_argument("--probe", action="store_true", help="numerical sampling with NumPy and SciPy")
+    p.add_argument("--file")
     args = p.parse_args()
-    s, x = probe_five.load(args.case)
+    s, x = probe_five.load(args.case, args.file)
     for o in sorted(s.views):
         if o[1] > o[2]:
             continue

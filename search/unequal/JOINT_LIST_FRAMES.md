@@ -134,3 +134,9 @@ feasibility after reoptimization follows.
 Use `--list-frames` to include these two matrices and scalar rows in
 a directional proposal or its replay. The correction contains mixed
 products, so a change of quotient coordinates can affect this diagnostic.
+
+In the six-column pair-difference frame obtained by subtracting the
+exterior vectors, the direction $(-2,1,2,-1,4,-8)$ gives $-89.29$
+in $YZ$ and $-24.46$ in $XYZ$ at root size ten on the same archives,
+again divided by 400. [These values](JOINT_LIST_MEANS.md#which-tests-must-be-coupled)
+are independent of every mixed quotient coordinate.
