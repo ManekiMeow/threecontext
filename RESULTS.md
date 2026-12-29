@@ -192,11 +192,17 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   least six neighbours in one of the other contexts. *Idea:* the averages of Theorem 1.16, adapted to two tens and an eleven. If
   all numbers were between 3 and 5, fives could occur in three directions: from the eleven to a ten, from a ten to the
   eleven, and between the tens. Each of the eight sets of directions is excluded by one integer certificate.
-* **Open for (10,10,11).** All completions in which one of the numbers is at most 2 or at least 6.
-* **Status.** Checked, no error found ([`search/check31/`](search/check31/README.md)): three programs confirm every
+* **Status of Theorem 1.19.** Checked, no error found ([`search/check31/`](search/check31/README.md)): three programs confirm every
   certificate, and five readers proved every condition and constant again; a sixth tried to refute them. The proof and the
   check are the work of AI systems; no person has refereed them. All three programs use the same generator of the
   conditions, which was compared with values computed directly from the definitions.
+* **Further restriction (computer-assisted).** If every number is at least three, then
+  [none can exceed six](search/unequal/SEVEN_SHADOW.md). A seven would miss four events in the eleven.
+  The three neighbours in the other ten must see three distinct triples among those four. This forces a
+  partition of the first ten, excluded by [ten small integer certificates](search/unequal/seven_shadow.py).
+  Together with the [four-unit bound](search/unequal/JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)
+  and Theorem 1.19 this leaves one to four events reaching six. This further argument is separate from the check above.
+* **Open for (10,10,11).** A completion with a degree one or two, or one with every degree at least three and maximum six.
 
 ---
 
