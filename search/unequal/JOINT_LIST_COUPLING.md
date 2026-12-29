@@ -128,3 +128,8 @@ Use `python3 -B -S audit_list_coupling.py YZ XYZ` for the rank, support
 and slope checks. Add `--resolve` to a `--lean` numerical proposal to keep
 these blocks. This choice needs no corresponding flag in the integer
 checker, which already retains them in every model.
+
+[Small compressions of the quotient](JOINT_LIST_MEANS.md) constrain
+the combinations directly used in the variance test. There is also a
+[14-column test](JOINT_LIST_BALANCE.md) independent of all mixed
+coordinates, and a [centered frame test](JOINT_LIST_FRAMES.md).

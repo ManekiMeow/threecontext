@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import numpy as np
 import joint_five
-from joint_five_check import counts, parse, finish, check
+from joint_five_check import counts, parse, finish, check, list_tests
 from joint_solve import solve, round_dual
 from joint_five_polish import polish
 
@@ -46,14 +46,7 @@ def lean_proposal(args):
         joint_five.packing(t)
     if args.transfer:
         joint_five.transfer(t)
-    if args.variance:
-        import joint_list_variance
-
-        joint_list_variance.apply(t)
-    if args.strata:
-        import joint_list_variance
-
-        joint_list_variance.split(t)
+    list_tests(t, args)
     keep = np.array([key[0] not in skip for key in t.blocks.origins])
     if args.resolve:
         for j, key in enumerate(t.blocks.origins):

@@ -482,6 +482,9 @@ def main():
     parser.add_argument("--transfer", action="store_true", help="couple path energies and labels")
     parser.add_argument("--variance", action="store_true", help="center lists over root events")
     parser.add_argument("--strata", action="store_true", help="split transfers by root degree")
+    parser.add_argument("--means", action="store_true", help="bound projected class means")
+    parser.add_argument("--list-frames", action="store_true", help="center the frame over roots")
+    parser.add_argument("--balance", action="store_true", help="use quotient-free list tests")
     parser.add_argument("--triples", action="store_true", help="add three-list score rows")
     parser.add_argument(
         "--intervals", action="store_true", help="use four interval sweeps for the residual"
@@ -511,6 +514,9 @@ def main():
         or args.transfer
         or args.variance
         or args.strata
+        or args.means
+        or args.list_frames
+        or args.balance
         or args.intervals
     ) and (not args.case or args.case in SHORT):
         parser.error("these additions require a directional model, including case 34")
@@ -561,13 +567,22 @@ def main():
     else:
         if args.case and args.case not in SHORT:
             flags = [
-                f"--{name}"
+                "--" + name.replace("_", "-")
                 for name in (
                     "localize",
                     "cycles",
                     "triples",
                     "paths",
                     "frames",
+                    "conditional",
+                    "coverage",
+                    "packing",
+                    "transfer",
+                    "variance",
+                    "strata",
+                    "means",
+                    "list_frames",
+                    "balance",
                     "intervals",
                     "model",
                 )
