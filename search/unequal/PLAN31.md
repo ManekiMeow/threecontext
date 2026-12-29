@@ -1,6 +1,6 @@
 # Plan after round 12
 
-**Outcome on 29 December 2026.** [Round 13](ROUND13.md) excludes six of eight directional patterns and requires two distinct events in the tens. The cases $YZ,XYZ$ remain open. See [the next test](ROUND13.md#decision) before starting more cases.
+**Outcome on 29 December 2026.** [Round 14](ROUND14.md) excludes $YZ$ even with just ordinary list variance added to the earlier joint model. [Round 13](ROUND13.md) had already excluded six other directional patterns. In the $[3,5]$ regime only $XYZ$ remains.
 
 **The next question is whether every maximal extension at $(10,10,11)$ must have a degree outside $[3,5]$.** This is case $(0,0)$ of the [nine-count split](joint_excess.py). Pause the other eight cases. Even excluding all nine would only force a degree one or two. The [checkpoint](CHECKPOINT31.md) records the current results. The bounds remain $31\le n_{\min}\le33$ and $d_{\min}=20$.
 

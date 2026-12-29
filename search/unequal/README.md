@@ -4,7 +4,7 @@ The [audited thirty-event exclusion](../audit30/README.md) leaves exactly three 
 
 The same method of averaging marked configurations and certifying an integer contradiction works on restricted classes. Several inputs need to change with the sizes. The results here concern real or complex vectors in arbitrary dimension.
 
-The [round 13 report](ROUND13.md) summarizes the eight new certificates, two surviving cases and [archived numerical points](JOINT_LIST_VARIANCE.md#reusing-the-rejected-points) from the [plan after round 12](PLAN31.md). The [28 December checkpoint](CHECKPOINT31.md) summarizes the proof, open cases, exact checks and the nine possible excess counts. The [joint model for unequal sizes](JOINT.md) develops the stronger averaged conditions and positive controls.
+The [round 14 report](ROUND14.md) excludes $YZ$ in two ways and records the transfer tests on $XYZ$. The [round 13 report](ROUND13.md) summarizes the eight new certificates, two surviving cases and [archived numerical points](JOINT_LIST_VARIANCE.md#reusing-the-rejected-points) from the [plan after round 12](PLAN31.md). The [28 December checkpoint](CHECKPOINT31.md) summarizes the proof, open cases, exact checks and the nine possible excess counts. The [joint model for unequal sizes](JOINT.md) develops the stronger averaged conditions and positive controls.
 
 ## New restrictions
 
