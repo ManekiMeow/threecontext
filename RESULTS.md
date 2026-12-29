@@ -204,6 +204,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   and Theorem 1.19 this leaves one to four events reaching six.
   [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
   These further arguments are separate from the check above.
+* **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
+  can have a degree at most two, counting both directions together. This holds for arbitrary sizes of
+  the two remaining contexts. The proof uses 58 integer certificates of matrix order at most 43.
 * **Single neighbours (computer-assisted).** Of the forty directed degrees starting in the two tens,
   [at most one can be one](search/unequal/OUTGOING_LEAVES.md). Its unique neighbour sees
   [at most four events in reverse](search/unequal/LEAF_WIDTH.md). This holds already on the

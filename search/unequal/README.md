@@ -8,6 +8,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[At most five events of a ten can have degree one or two toward either side combined](FIVE_COMBINED.md)**, with arbitrary other sizes. The proof pairs the four remaining events and bounds the average of six scores using small projection matrices. It applies to the actual support and any triangle-free extension.
+
 * **[At most two events of an eleven facing a ten can have a single neighbor](EIGHT_ROW_STRICT.md)** in either direction combined, by a new probability inequality for any eight rows. In a ten facing a ten, [a singleton leaves at most one other low event](SEVEN_ROW_STRICT.md), counting degree one or two toward either side. Both proofs are analytic. Together with the next restriction this gives at most three distinct singleton events at 31.
 
 * **[At most one of the forty directed degrees starting in the two tens can be one](OUTGOING_LEAVES.md)** at 31 events. This applies to the actual support and to any triangle-free extension. Its target sees [at most four events in reverse](LEAF_WIDTH.md), whether that target lies in a ten or the eleven.

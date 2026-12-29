@@ -15,8 +15,9 @@ or dimension.
   48336\sum_{z\in C-\{c\}:h_z=2}p_z\le 55225.
   $$
   In particular $p_c\le2209/23425<5/53$, or $1-9p_c>8/53$.
-  Thus in **any ten**, at most six events can be low towards either other
-  context, combined, by the unit deficit budget and the singleton bound
+  Thus in **any ten**, the deficit budget alone allows at most six low events
+  toward either context combined. [A joint argument](FIVE_COMBINED.md)
+  reduces six to five. Apply also the singleton bound
   $p\le1/25$. A singleton leaves room for at most two other low events.
   When a second ten is present the [seven-row inequality](SEVEN_ROW_STRICT.md)
   reduces this to one.
