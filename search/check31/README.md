@@ -53,7 +53,7 @@ The readers' own texts. Only file names and one remark about a program were adap
    **Follow-up on the research branch.** The [short determinant argument](../unequal/AUDIT_HIGH_CONTACTS.md)
    gives the required 47-contact cap directly under the degree restrictions, with
    [rational checks](../unequal/audit_high_contacts.py). The [new probability argument](../unequal/AUDIT_HIGH_FLOOR.md)
-   reconstructs the sign matrices independently and gives the stronger omitted mass bound $1/35$.
+   reconstructs the sign matrices independently and gives the stronger omitted mass bound $3/100$.
    The [comparison](../unequal/audit_high_floor.py) finds no missing pairs in the earlier lists for
    costs three through six. These arguments give independent routes to both inputs of point 3.
 4. Some small exact certificates have no numerical cross-check, because no example satisfies their assumptions.

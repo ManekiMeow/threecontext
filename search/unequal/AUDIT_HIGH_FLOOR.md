@@ -4,11 +4,11 @@
 three-context GHZ realization facing a ten $B$. For real or complex
 vectors, in every dimension and for any third context,
 $$
-H=3\sum_{i\in I}\sqrt{p_i}<8.86188,
-\qquad \sum_{i\in A\setminus I}p_i>\frac1{35}.
+H=3\sum_{i\in I}\sqrt{p_i}<8.85435,
+\qquad \sum_{i\in A\setminus I}p_i>\frac3{100}.
 $$
 This strengthens the omitted mass bound $2431/90000$ from
-[the earlier proof](TT_HIGH_STRICT.md) to $1/35$.
+[the earlier proof](TT_HIGH_STRICT.md) to $3/100$.
 It applies to a single event of a ten or the sum of any two events
 of an eleven. In the latter case it gives no floor for either event alone.
 
@@ -16,7 +16,7 @@ This is an independent check of the finite part of [T1](../check31/reports/tens.
 in [referee point 3](../check31/README.md). It retains the reflection,
 variance and state identities and reconstructs actual sign columns
 for each surviving Gram matrix.
-It uses one rational function and fixed trial weights for the trace
+It uses one rational function and explicit trial weights for the trace
 bounds. Run **python3 -B -S audit_high_floor.py** for the [exact checks](audit_high_floor.py).
 The default run reads no previous proof programs or files. Add
 **--compare** to compare the pairs to the earlier catalogue.
@@ -55,39 +55,48 @@ D=\frac{81}{16}\operatorname{tr}((M-I)^2)
 =K-\tfrac12-m+5\sum x_j^2+\sum_{i<j}k_{ij}x_ix_j.
 $$
 
-If $D\ge8.05$ we are done. For a singular value $t\ge b=1.48$ of
+If $D\ge8.6$ we are done. For a singular value $t\ge b=1.494$ of
 $S\sqrt Q$, Cauchy gives $H\le t+\sqrt{8(9-t^2)}$, decreasing on this
 interval and below the target at $b$. Otherwise apply
 $$
 \sqrt u\le a+\frac{u-a^2}{2a}-\frac{(u-a^2)^2}{2a(a+b)^2},
-\qquad a=.923,
+\qquad a=.92,
 $$
 to the nine eigenvalues of $M$. This follows by replacing $b$
 by $\sqrt u$ for equality. Use $\sum u=9$ and
 $\sum (u-a^2)^2=16D/81+9(1-a^2)^2$.
 
-Now suppose $c\ge7$. For $12\le K\le15$ use
-$d=K-7\ge\max d_i$. Also consider $K=11,c\ge8$ with $d=3$.
+Now suppose $c\ge7$. For $14\le K\le17$ use
+$d=K-7\ge\max d_i$. Also consider $K=12,13$ and $c\ge8$ with $d=K-8$.
 Rewriting the quadratic terms of $D$ gives
 $$
 \tfrac12\sum(10-d_i)x_i^2+\tfrac12\sum_{i<j}k_{ij}(x_i+x_j)^2
 \ge \frac{10+d}{4Kd}m^2.
 $$
 This is Cauchy using $\sum d_i^2\le2Kd$ for the first term. The
-resulting bound on $D$ decreases on $[0,d]$ and is at least $8.05$
+resulting bound on $D$ decreases on $[0,d]$ and is at least $8.6$
 at $d$. For arbitrary $K,u$, dropping the cross terms in $D$ and
 completing squares gives
 $$
 D\ge u-\tfrac12-\tfrac1{20}\sum_i(u-K+d_i)_+^2 .
 $$
-For $K\ge16$ take $u=10$. The integers $t_i=(10-K+d_i)_+$ are
-at most three and at most $2K/(K-9)<5$ of them are positive.
-With at most three positive the sum of squares is at most 27.
-With four positive, $\sum t_i\le40-2K\le8$, giving
-$\sum t_i^2\le3\sum t_i\le24$. Either way $D\ge8.15$.
-Thus for $c=7$ we need only $K\le11$, $\max d_i\le4$.
-For $c\ge8$ we need only $K\le10$, giving $c=8$ and
-$\max d_i\le2$ since $\max d_i\ge K/5$.
+For $K\ge18$ take $u=11$. The integers $t_i=(11-K+d_i)_+$ are
+at most four and at most $2K/(K-10)<5$ of them are positive.
+With four positive, $\sum t_i\le44-2K\le8$, giving
+$\sum t_i^2\le4\sum t_i\le32$. With at most three positive the sum of
+squares is at most 36 unless three entries are all at least three.
+Thus $D\ge8.7$ except possibly in this last case.
+
+For those three positions, say $J$, every $d_i\ge K-8$, so
+$k_{ij}\ge d_i+d_j-K\ge K-16\ge2$ for distinct $i,j\in J$.
+Keep these cross terms in the same bound. With $s=\sum_{i\in J} x_i$,
+$$
+D\ge10.5-4s+4\sum_{i\in J}x_i^2+s^2
+ \ge10.5-4s+\tfrac73s^2\ge10.5-\tfrac{12}7>8.6.
+$$
+Thus for $c=7$ we need only $K\le13$, $\max d_i\le6$.
+For $c\ge8$ we need only $K\le11$, giving $c=8$ and
+$\max d_i\le3$ since $\max d_i\ge K/5$.
 
 ## Direct reconstruction
 
@@ -121,12 +130,12 @@ $\max d_i\le2$ since $\max d_i\ge K/5$.
 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
-| 3 | 6 | 30 | 15 | 12 | 3 | 42 |
-| 4 | 13 | 92 | 307 | 261 | 5 | 72 |
-| 5 | 32 | 44 | 718 | 283 | 0 | 0 |
-| 6 | 87 | 768 | 3753 | 475 | 0 | 0 |
-| 7 | 174 | 259 | 112 | 42 | 0 | 0 |
-| 8 | 11 | 6 | 0 | 0 | 0 | 0 |
+| 3 | 6 | 30 | 15 | 10 | 5 | 102 |
+| 4 | 13 | 92 | 307 | 300 | 7 | 84 |
+| 5 | 32 | 44 | 718 | 472 | 0 | 0 |
+| 6 | 87 | 768 | 3753 | 977 | 0 | 0 |
+| 7 | 218 | 301 | 1272 | 351 | 0 | 0 |
+| 8 | 176 | 149 | 22 | 16 | 0 | 0 |
 
 Pairs outside the last two bounds are discharged by the square
 completion with some integer $7\le u\le14$. The optional comparison
@@ -164,34 +173,27 @@ a left orthogonal transformation. Thus check one per $(G,h)$.
 Try $w_i=\max(8,80-a(d_i-b)_+)$ for
 $(a,b)=(4,2),(9,2),(9,3)$, then the table
 $(20,20,20,20,19,18,17,9,7)$ indexed by $\min(d_i,8)$ starting at
-zero. All ordinary successes give $H<8.861813$.
+zero. All ordinary successes give $H<8.854285$.
 
-**Shifted bound.** For the eight remaining pairs check **every**
+**Shifted bound.** For the twelve remaining pairs check **every**
 reconstructed sign matrix with that pair. The positive rational
 $\lambda$ in the following table is checked via
 $\lambda A-B\succ0$, hence $L\prec\lambda I$. Use the first matching
-line.
+line. Degrees here are the ten weights $d_i$ of the switched Gram.
 
-| Case | $w_i$ | $\lambda$ |
-|---|---|---:|
-| $c=3$ | $\max(8,80-4(d_i-2)_+)$ | $9/5$ |
-| Four positions of degree 4 | 39 at degree 4, otherwise 50 | $121/100$ |
-| Maximum degree 5 | 18 at degree 5, otherwise 20 | $3/2$ |
-| Minimum degree 0 | 4 at degree 4, otherwise 5 | $3/2$ |
-| Remaining pair | 4 at degree 4, otherwise 5 | $5/4$ |
+| Case | $w_i$ | $\lambda$ | $m_*$ |
+|---|---|---:|---:|
+| Maximum degree at least 6 | $\max(8,80-4(d_i-2)_+)$ | $37/20$ | 10 |
+| Maximum degree 5 | 18 at degree 5, otherwise 20 | $3/2$ | 20 |
+| Four positions of degree 4 | 39 at degree 4, otherwise 50 | $5/4$ | 5 |
+| Minimum degree 0 | 4 at degree 4, otherwise 5 | $3/2$ | 10 |
+| Remaining pair | 4 at degree 4, otherwise 5 | $5/4$ | 10 |
 
 Set $r_{ij}=T_{ij}-3\theta_i\epsilon_j$ and
-$Z_{ij}=(T_{ij}-u_i r_{ij})\sqrt{q_j}$. For a concrete trial scalar
-take
 $$
-u_i=\operatorname{round}_{10^{-5}}
-\left(\frac{\sum_j w_j r_{ij}(LT)_{ij}}{b_i}\right),
-\quad b_i=\begin{cases}
-  (17/10)\sum_j w_j r_{ij}^2 &\text{second line of the table},\\
-  22\sum_j w_j &\text{otherwise}.
-\end{cases}
+u_i=\frac{\sum_j w_j r_{ij}(LT)_{ij}}{20\sum_j w_j},\qquad
+Z_{ij}=(T_{ij}-u_i r_{ij})\sqrt{q_j}.
 $$
-Round to the nearest multiple, with ties towards $+\infty$.
 The second state identity minus three times the first shows that
 the pairing is unchanged. Expanding the quadratic term and majorizing
 only its last square gives
@@ -200,7 +202,22 @@ $$
 +\sum_{i,j}q_j\left(T_{ij}(LT)_{ij}
  -2u_i r_{ij}(LT)_{ij}+\lambda u_i^2 r_{ij}^2\right).
 $$
-Again use the ten vertices. Fix $\epsilon_1=1$ by simultaneous global
-sign reversal, try all $2^9$ other column signs, and maximize separately
-over the two choices of $\theta_i$ in each row. This gives
-$H<8.861784$, finishing the proof. All comparisons are rational.
+Fix $\epsilon_1=1$ by simultaneous global sign reversal and try all
+$2^9$ other column signs. At each of the ten vertices maximize
+separately over the two choices of $\theta_i$ in each row.
+Let $v_j$ be the resulting bound on $H$ at the vertex with $q_j=0$.
+
+If the maximum is still at least $8.85435$, repeat the test once with
+new trial weights. Write $J=\{j:v_j>8.853\}$, $r=|J|>0$, $W=\sum w_i$.
+Take
+$$
+w'_i=9r(m_*-1)w_i+W(r-\mathbf1_{i\in J}).
+$$
+Normalized to sum one, this is a mixture with fraction $1/m_*$ on
+the mean of the vertices indexed by $J$. Recompute $L$ and the
+$u_i$, check $\lambda A-B\succ0$ again and check **all** vertices
+for the same column signs. The choice of weights depends on the
+signs but is fixed before using the unknown probabilities. Thus
+each successful test bounds the whole simplex. The resulting
+maximum for the shifted cases is below $8.854177$.
+All comparisons are rational.

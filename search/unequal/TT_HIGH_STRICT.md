@@ -11,7 +11,7 @@ context. For two tens one may omit **any** event. For an eleven
 facing a ten one may omit any pair.
 
 A [later independent proof](AUDIT_HIGH_FLOOR.md) improves the two bounds
-to $H<8.86188$ and omitted probability greater than $1/35$.
+to $H<8.85435$ and omitted probability greater than $3/100$.
 
 Here is a useful extra consequence for two tens. If the omitted
 event $x$ has $p_x\le0.0276$, some other event on that side has

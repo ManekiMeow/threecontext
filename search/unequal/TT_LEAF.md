@@ -10,7 +10,9 @@ $$
 and $p_x<3/100$.** These claims hold in every triangle-free extension
 in which $x$ still sees only $b$ in $B$. In particular, if this
 extension is maximal, $x$ sees exactly eight events of $A$.
-A [further reflection inequality](TT_LEAF_REVERSE.md) now excludes reverse degree five altogether.
+The [nine-row probability floor](AUDIT_HIGH_FLOOR.md) gives
+$p_x>3/100$, excluding reverse degree five directly. The earlier
+[further reflection inequality](TT_LEAF_REVERSE.md) is another route.
 
 ## Reduction
 

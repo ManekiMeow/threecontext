@@ -1,4 +1,4 @@
-"""Reconstruct the sign matrices in AUDIT_HIGH_FLOOR.md and check H < 8.86188.
+"""Reconstruct the sign matrices in AUDIT_HIGH_FLOOR.md and check H < 8.85435.
 
 Default run imports no model or previous floor program. Optional --compare
 checks the old necessary pair catalogue against the direct reconstructions.
@@ -9,24 +9,25 @@ from fractions import Fraction as Q
 from itertools import product
 from sys import argv
 
-TARGET = Q("8.86188")
-GAP = Q("8.05")
+TARGET = Q("8.85435")
+GAP = Q("8.6")
 
 
 def analytic():
     # Bound tr sqrt(M) from tr M = 9 and tr((M-I)^2) >= 16*GAP/81.
-    a, b = Q(".923"), Q("1.48")
+    a, b = Q(".92"), Q("1.494")
     assert 1 < b < TARGET and (TARGET - b)**2 > 8 * (9 - b*b)
     upper = 9*a + 9*(1-a*a)/(2*a) - (16*GAP/81 + 9*(1-a*a)**2)/(2*a*(a+b)**2)
     assert upper < TARGET
-    # c >= 7 and K >= 12, or c >= 8 and K = 11.
-    for k in range(11, 16):
-        d = k - (8 if k == 11 else 7)
+    # c >= 7 and K >= 14, or c >= 8 and K in {12, 13}.
+    for k in range(12, 18):
+        d = k - (8 if k < 14 else 7)
         assert d <= 10 and (10+d) <= 2*k
         assert k - Q(1, 2) - d + Q((10+d)*d, 4*k) >= GAP
-    assert 2*16 < 5*(16-9) and 3*(40-2*16) <= 27
-    assert 10 - Q(1, 2) - Q(27, 20) >= GAP
-    assert (1 - (TARGET - 8)**2)/9 > Q(1, 35)
+    assert 2*18 < 5*(18-10) and 4*(44-2*18) <= 36
+    assert 11 - Q(1, 2) - Q(36, 20) >= GAP
+    assert 11 - Q(1, 2) - Q(12, 7) >= GAP
+    assert (1 - (TARGET - 8)**2)/9 > Q(3, 100)
 
 
 def dot(x, y):
@@ -80,7 +81,7 @@ def bases(c):
 
         yield from extend(i+1, left[i])
 
-    for d in degrees(9, 2*c, c if c < 7 else (4 if c == 7 else 2)):
+    for d in degrees(9, 2*c, c if c < 7 else (6 if c == 7 else 3)):
         yield from rec(0, list(d))
 
 
@@ -187,7 +188,7 @@ def adj(A):
     return den, R
 
 
-def dual(T, weights, lam=None, adapt=False):
+def dual(T, weights, lam=None):
     """The rational matrix L = (5I+10M+M²)/(I+10M+5M²) at the trial weights."""
     mass = sum(weights)
     I = [[mass**2 * (i == j) for i in range(9)] for j in range(9)]
@@ -207,31 +208,56 @@ def dual(T, weights, lam=None, adapt=False):
     # L < lam I. Both A and B are polynomials in a real symmetric matrix.
     n, m = lam.as_integer_ratio()
     adj(combine(n, A, -m, B))
-    b = 100000
-    worst = 0
+    return base, da, LT, diag
+
+
+def vertices(T, weights, lam, data, eps):
+    """Maximize over all row signs separately at each deficit vertex."""
+    base, da, LT, diag = data
+    n, m = lam.as_integer_ratio()
+    b = 20*sum(weights)*da
+    values = [m*b*b*(sum(diag)-v) for v in diag]
+    for r, s in zip(T, LT, strict=True):
+        choices = []
+        for theta in (1, -1):
+            z = [v-3*theta*e for v, e in zip(r, eps, strict=True)]
+            rho = [x*y for x, y in zip(z, s, strict=True)]
+            a = dot(weights, rho)
+            f, g = -2*m*a*b, n*da*a*a
+            t = [f*v + g*u*u for v, u in zip(rho, z, strict=True)]
+            tc = sum(t)
+            choices.append([tc-x for x in t])
+        for j, v in enumerate(zip(*choices, strict=True)):
+            values[j] += max(v)
+    return [(base + Q(x, 9*m*da*b*b))/2 for x in values]
+
+
+def shifted(T, d):
+    """For a hard column-sign choice, reevaluate at revised trial weights."""
+    if max(d) >= 6:
+        w, lam, m = [max(8, 80-4*max(0, x-2)) for x in d], Q(37, 20), 10
+    elif max(d) == 5:
+        w, lam, m = [18 if x == 5 else 20 for x in d], Q(3, 2), 20
+    elif d.count(4) == 4:
+        w, lam, m = [39 if x == 4 else 50 for x in d], Q(5, 4), 5
+    else:
+        w, lam, m = [4 if x == 4 else 5 for x in d], Q(5, 4) if min(d) else Q(3, 2), 10
+    data = dual(T, w, lam)
+    cache = {}
+    worst = Q(0)
     for tail in product((-1, 1), repeat=9):
         eps = (1,) + tail
-        values = [m*b*b*(sum(diag)-v) for v in diag]
-        for r, s in zip(T, LT, strict=True):
-            choices = []
-            for theta in (1, -1):
-                z = [v-3*theta*e for v, e in zip(r, eps, strict=True)]
-                rho = [x*y for x, y in zip(z, s, strict=True)]
-                # Use a/b as approximation to the trial scalar.
-                num = b*dot(weights, rho)
-                den = 22*mass*da
-                if adapt:
-                    num *= 10
-                    den = 17*da*dot(weights, [v*v for v in z])
-                a = (2*num + den)//(2*den)
-                f, g = -2*m*a*b, n*da*a*a
-                t = [f*v + g*u*u for v, u in zip(rho, z, strict=True)]
-                tc = sum(t)
-                choices.append([tc-x for x in t])
-            for j, v in enumerate(zip(*choices, strict=True)):
-                values[j] += max(v)
+        values = vertices(T, w, lam, data, eps)
+        if max(values) >= TARGET:
+            hot = tuple(x > Q("8.853") for x in values)
+            if hot not in cache:
+                r = sum(hot)
+                v = [9*r*(m-1)*y + sum(w)*(r-t) for y, t in zip(w, hot, strict=True)]
+                cache[hot] = v, dual(T, v, lam)
+            v, updated = cache[hot]
+            values = vertices(T, v, lam, updated, eps)
         worst = max(worst, max(values))
-    return (base + Q(worst, 9*m*da*b*b))/2
+    return worst
 
 
 def ordinary(T, degrees):
@@ -254,7 +280,7 @@ def check(c):
         initial = [(dot(r, r)-89)//8 for r in G]
         assert sum(initial) == 2*c
         covered = set()
-        special = {}
+        special = set()
         for U in realize(G):
             square += 1
             cols = list(zip(*U, strict=True))
@@ -268,7 +294,7 @@ def check(c):
                 w = [(x*x-1)//8 for x in h]
                 deg = [d+y for d, y in zip(initial, w, strict=True)] + [sum(w)]
                 k = c + sum(w)
-                if max(deg) > deg[-1] or (c >= 7 and k >= 12) or (c >= 8 and k >= 11):
+                if max(deg) > deg[-1] or (c >= 7 and k >= 14) or (c >= 8 and k >= 12):
                     continue
                 T = tuple(r+(x,) for r, x in zip(U, v, strict=True))
                 if h not in special:
@@ -286,15 +312,8 @@ def check(c):
                         covered.add(h)
                         continue
                     shifted_count += 1
-                    if c == 3:
-                        special[h] = [max(8, 80-4*max(0, d-2)) for d in deg], Q(9, 5)
-                    elif deg.count(4) == 4:
-                        special[h] = [39 if d == 4 else 50 for d in deg], Q(121, 100), True
-                    elif max(deg) == 5:
-                        special[h] = [18 if d == 5 else 20 for d in deg], Q(3, 2)
-                    else:
-                        special[h] = [4 if d == 4 else 5 for d in deg], Q(5, 4) if min(deg) else Q(3, 2)
-                b = dual(T, *special[h])
+                    special.add(h)
+                b = shifted(T, deg)
                 assert b < TARGET
                 max_shifted = max(max_shifted, b)
                 shifted_signs += 1
