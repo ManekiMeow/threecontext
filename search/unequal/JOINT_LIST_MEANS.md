@@ -144,3 +144,7 @@ compression of $K$ and prints one scalar on each of $K,B$. The
 [SDP probe](probe_list_means.py) includes $K/400$ in additional
 common-shift comparisons. Both scripts accept `--file PATH` for
 a different saved point of the same case.
+
+The [integer cuts](JOINT_LIST_CUT.md) give exact lower bounds on the
+joint shift and on how far ordinary moments must move at the two saved
+points, with the mixed products unrestricted.

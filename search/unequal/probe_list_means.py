@@ -75,6 +75,7 @@ def trial(blocks, names, only_variance):
         print(f"primal {sol.obj_val:.8g} dual {sol.obj_val_dual:.8g}", flush=True)
     else:
         print("no estimate", flush=True)
+    return sol
 
 
 def report(s, x):
