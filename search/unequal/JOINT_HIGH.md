@@ -78,10 +78,13 @@ and [defect](JOINT_DEFECT_PAIR.md) tests. Of particular relevance at
 these larger degrees are the [unique pair with five exceptions](UNIQUE_COMMON.md)
 in either target, its [sharper mass bound for target ten](PAIR_FIVE.md),
 the [absence of a three-by-four between tens](THREE_BY_FOUR.md) and
-the [47 contact cap](UPPER_47.md). The sign defect lower bound 192
+the [47 contact cap](UPPER_47.md). For this last input a
+[shorter determinant proof](AUDIT_HIGH_CONTACTS.md) applies because
+the degrees between tens are at most six. The sign defect lower bound 192
 is omitted.
 
-The additional groups are the [cycle and list](JOINT_TRIPLES.md),
+The additional groups are the [cycle](JOINT_TRIPLES.md),
+[three-list](JOINT_TRIPLES_LISTS.md),
 [star](JOINT_TRIPLES_STARS.md), [outside](JOINT_TRIPLES_OUTSIDE.md),
 [total](JOINT_REVIEW_TOTAL.md), [ordinary variance](JOINT_LIST_VARIANCE.md)
 and [balance](JOINT_LIST_BALANCE.md) tests, followed by the population

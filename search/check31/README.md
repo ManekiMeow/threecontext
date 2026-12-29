@@ -50,6 +50,9 @@ The readers' own texts. Only file names and one remark about a program were adap
    Point 1 remains open.
 3. Two computer enumerations were confirmed only by numerical tests of their conclusion: the exceptional pairs behind the
    smallest probability, and the 2398 matrices for 48 edges between the tens.
+   **Follow-up on the research branch.** The [short determinant argument](../unequal/AUDIT_HIGH_CONTACTS.md)
+   gives the required 47-contact cap directly under the degree restrictions, with
+   [rational checks](../unequal/audit_high_contacts.py). The probability bound remains to be checked separately.
 4. Some small exact certificates have no numerical cross-check, because no example satisfies their assumptions.
 5. The proof uses the exclusion of contexts (10,10,10) (Theorem 1.16), which is itself computer-assisted.
 
