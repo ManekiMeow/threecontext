@@ -8,6 +8,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[A six from the eleven forces a second common neighbor](SIX_COMMON.md)** under minimum degree three. Its three neighbors in the other ten have exactly two common neighbors in the eleven, including the original event. The [first step](SIX_FROM_ELEVEN.md) and the [second step](SIX_COMMON.md) leave two possible size patterns out of sixteen.
+
 * **[Every maximal triangle-free extension at 31 events has a directed degree at most two or at least six](JOINT_FIVE.md#exclusion-of-degrees-three-through-five).** Degrees count neighbors in a single opposite context. Added edges may have zero overlap. All eight patterns of occurrence of degree five are excluded when every degree lies in $[3,5]$. The last proof covers all 2,420 ordered pair profiles for $XYZ$ without fixing any counts. [Ordinary variance](JOINT_LIST_VARIANCE.md) suffices among the new list tests for both $YZ$ and $XYZ$.
 
 * **[One to four units above five](JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)** if all directed degrees are at least three. Sum the positive excess of the larger degree at each event. Of the [eight count pairs](ROUND15.md#remaining-cases) covered by the [joint test](JOINT_HIGH.md), the [degree-seven exclusion](SEVEN_SHADOW.md) removes four. This leaves one to four events reaching six. Extensions with a degree one or two remain a separate open problem.
