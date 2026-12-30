@@ -172,7 +172,8 @@ covers therefore needs at least 17 bases in total. An [analytic
 proof](parity_omissions.md) shows that each ray is absent from at least
 eight labels. At thirteen labels only multiplicities 1, 3 and 5 remain,
 [at least seven labels](parity13_singletons.md) carry singletons and
-[exactly $d/2$ singletons](parity13_minimal.md) would require $d\ge18$.
+[exactly $d/2$ singletons](parity13_minimal.md) would require
+[$d\ge20$](parity13_eighteen.md).
 
 ## A family where strict rank gaps can be proved
 

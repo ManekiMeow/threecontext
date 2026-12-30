@@ -3149,7 +3149,9 @@ An independent [analytic argument](ks/parity_omissions.md) gives a restriction a
 odd number of labels. Every ray omits at least eight labels. At thirteen labels
 only multiplicities 1, 3 and 5 occur and [at least seven different labels](ks/parity13_singletons.md)
 contain rays of multiplicity one. There are at least d/2 such rays, with
-[equality requiring d ≥ 18](ks/parity13_minimal.md). These arguments concern parity
+[equality requiring d ≥ 18](ks/parity13_minimal.md). An analysis of the three
+unitary blocks in [the equality case at d = 18](ks/parity13_eighteen.md)
+raises this to **d ≥ 20 for exactly d/2 singletons**. These arguments concern parity
 proofs. General KS uncolourability has no such incidence hypothesis. The earlier conditional structure
 and the direct argument for one trine pattern are retained below.
 

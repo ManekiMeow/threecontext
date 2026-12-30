@@ -115,3 +115,7 @@ Hence $m\ge9$, as asserted. For the consequence below dimension
 eighteen, at most eight singleton ranks distributed over at least
 seven labels guarantee both a missing label and a rank-one label.
 $\square$
+
+At $d=18$ every simple label would require equality in this count.
+The [analysis of that equality](parity13_eighteen.md) excludes this
+case too. Since $d$ is even, $s=d/2$ now requires $d\ge20$.
