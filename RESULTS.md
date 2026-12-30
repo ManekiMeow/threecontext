@@ -46,7 +46,7 @@ were renumbered on 8 December 2026. Scripts, logs and briefings still use the ol
 * [**No multiplier-family KS graph for any prime p and index e ≤ 5**](ks/multiplier_theorem.md) (§5.7, computer-assisted). Exact neighbourhood certificates exclude 829 support patterns and [shared projector moments](ks/multiplier_moments.md) exclude the other 29. The latter include the ten index-4 and nineteen index-5 patterns that passed the earlier census.
 * The [orthogonal rank exceeds p](ks/multiplier_templates.md) for all K4-free multiplier supports with e ≤ 5, even with arbitrary extra zeros. At index six [six patterns remain](ks/index6/README.md), all with one class per part pair. The general existence question remains open.
 
-**KS-uncolourable skeletons without a realization exist** (Section 5.8, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.9. **Proposition 5.20 (§5.9)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.10), so it does not exclude that candidate either. Section 5.11 shows that phase parity is exhausted on the other candidates. Section 5.12 and the [parity bounds](ks/parity_bounds.md) require at least eleven bases after toggling the covers, and at least thirteen in dimensions below twenty. Section 5.13 gives a local colouring criterion (Proposition 5.25), shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29.
+**KS-uncolourable skeletons without a realization exist** (Section 5.8, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.9. **Proposition 5.20 (§5.9)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.10), so it does not exclude that candidate either. Section 5.11 shows that phase parity is exhausted on the other candidates. Section 5.12 and the [eleven-label exclusion](ks/parity11.md) require at least thirteen bases after toggling the covers in a parity proof, in every dimension. Section 5.13 gives a local colouring criterion (Proposition 5.25), shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29.
 
 ---
 
@@ -3054,9 +3054,10 @@ supports. The shared moment proof in Theorem 5.18a now excludes them all.
 
 **Stronger bounds.** The [signed projection proof](ks/parity_bounds.md) excludes the
 nine-label case in **every dimension**, including all three patterns below in d = 6.
-Eleven labels require d ≥ 20. Thus a parity proof has at least eleven bases after
-toggling the cover, and at least thirteen if d < 20. For a proof containing all
-four covers this counts the additional internal bases. The argument does not assume
+The [fifth-order trace certificate](ks/parity11.md) also excludes eleven labels
+in every dimension. Thus a parity proof has **at least thirteen bases after
+toggling the cover**. If it contains all four covers, these thirteen bases are
+internal and at least seventeen bases are needed in total. The argument does not assume
 that every KS contradiction admits a parity proof. The earlier conditional structure
 and the direct argument for one trine pattern are retained below.
 
@@ -3811,8 +3812,8 @@ has a ray in the three-dimensional space R of §5.16.
 Collected from the sections above, with pointers to the tools.
 
 **Route B, small dimension.**
-1. *Larger parity proofs.* Can the [eleven-label obstruction](ks/parity_bounds.md) be extended to all dimensions?
-   In dimension eight the first remaining case after toggling the cover has thirteen labels (§5.12).
+1. *Larger parity proofs.* Can the [eleven-label obstruction](ks/parity11.md) be extended to thirteen
+   labels after toggling the cover (§5.12)?
 2. *d = 7 in general* (28 rays). Fix [a ray with two four-element supports](ks/seven.md).
    The remaining blocker shapes are 322, 3211 and 2221. Can the
    [short-chain argument](ks/support3/README.md) be adapted to a row of size four?

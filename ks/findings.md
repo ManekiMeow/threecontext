@@ -66,7 +66,8 @@ assignments do not make the covering cliques complete measurements.
 
 There are separate [parity bounds](parity_bounds.md). After taking the
 symmetric difference with the four covers, a parity proof has at least
-11 bases, or at least 13 below dimension 20.
+[13 bases in every dimension](parity11.md). A parity proof using all four
+covers therefore needs at least 17 bases in total.
 
 ## A family where strict rank gaps can be proved
 

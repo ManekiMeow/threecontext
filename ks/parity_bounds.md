@@ -1,5 +1,11 @@
 # Parity bounds for four covering bases
 
+**Current bound.** The proof below excludes nine labels. The
+[eleven-label certificate](parity11.md) extends the exclusion to eleven
+in all dimensions using the same weighted identity. After toggling the
+four covers, at least **thirteen** bases are needed. The earlier conditional
+dimension bound below is retained for its structural constraints.
+
 **Proposition (nine labels are impossible in every dimension).** Let four
 pairwise disjoint orthonormal bases cover their union of $4d$ rays in
 $\mathbb C^d$. An odd family of contained bases in which every ray occurs

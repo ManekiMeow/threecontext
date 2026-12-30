@@ -11,6 +11,7 @@ python3 ks/route_b_examples.py
 python3 ks/route_b_rank.py
 python3 ks/route_b_exact.py
 python3 ks/dimension_bounds.py
+python3 -I ks/parity11.py
 python3 -I ks/support3/check.py
 python3 -I ks/flat_by_pair.py
 
