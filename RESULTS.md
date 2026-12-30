@@ -2170,9 +2170,10 @@ after the support reduction, without SAT.
 in one other cover must have [at least eight in each of the remaining two](ks/three_chain.md)
 in a KS union. The integer check treats an unbounded third support.
 
-**Dimensions nine and ten.** The [first-exchange argument](ks/support9/README.md)
-and [refinement of the chains](ks/support10/README.md) give minimum support at least
-four in both dimensions, using a further 1 and 22 integer certificates respectively.
+**Dimensions nine through eleven.** The [first-exchange argument](ks/support9/README.md),
+[refinement of the chains](ks/support10/README.md) and
+[analysis of the middle positions](ks/support11/README.md) give minimum support
+at least four, using another 1, 22 and 25 integer certificates respectively.
 Thus in dimension nine the minimum must be **four or five**.
 
 **A restriction using the zero-weight rays.** If the positive parts of the remaining
@@ -4003,7 +4004,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 ## Files
 
 * [Four-cover rank bounds](ks/orthogonal_rank.md), [global count](ks/triangle_count.md),
-  [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md) and [dimension-ten](ks/support10/README.md) checks.
+  [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md), [dimension-ten](ks/support10/README.md) and [dimension-eleven](ks/support11/README.md) checks.
   See [grouped projections](ks/hit/README.md) for the one- and two-basis tests and [short supports](ks/three_chain.md) for the three-by-seven test.
   Run `bash ks/check_dimension.sh` for the two Route B rank calculations, multiplier
   enumerations and integer verifiers. The dimension-six SAT checks and the optional

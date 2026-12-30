@@ -60,8 +60,9 @@ every full clique. The exact minimum here is unknown.
   any other cover must be **four or five**. The [support reduction](six_dense.md)
   and [the first set of certificates](support3/README.md) exclude
   supports below four through dimension eight. An [endpoint
-  argument](support9/README.md) and a [chain argument](support10/README.md)
-  extend this to dimensions nine and ten. In the other direction, a
+  argument](support9/README.md), a [chain argument](support10/README.md)
+  and the [five-position case](support11/README.md) extend this through
+  dimension eleven. In the other direction, a
   [colouring theorem](two_thirds.md) forces some support strictly below
   two thirds of the dimension. The [local Gram argument](double4.md)
   also proves that any two support sizes at a ray sum to at least nine.
