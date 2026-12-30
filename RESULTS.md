@@ -2993,6 +2993,9 @@ then **d ≥ 25** by the [integer count](ks/flat_by_pair.py) and the [exclusion 
 With a single common modulus 1/√k, [third moments across the four bases](ks/flat_density.md)
 also give **d > 7k/4**. See the [covariance inequality](ks/projection_general.md)
 and [collision probability estimate](ks/effective.md) for variable amplitudes.
+A [phase-sensitive count](ks/universal12.md) forces at least one nonzero squared
+overlap **≤ 1/12** in every dimension, with strict inequality if all supports have
+size at most eleven. In [dimension 21](ks/angle27.md) the upper bound is **strictly below 2/27**.
 The unrestricted d = 21 case remains open.
 
 **Earlier local constraints.** Before applying this global count, in d = 20 every ray would have 31, 32 or 33

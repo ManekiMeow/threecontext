@@ -107,7 +107,10 @@ If each transition is flat on its support, [the equality
 obstruction](flat24.md) gives $d\ge25$. For a single common degree $k$,
 [third moments](flat_density.md) give $d>7k/4$. The [covariance
 inequality](projection_general.md) and [collision probability
-bound](effective.md) also apply to unequal amplitudes.
+bound](effective.md) also apply to unequal amplitudes. Every example
+has [a nonzero squared overlap at most $1/12$](universal12.md).
+In [dimension 21](angle27.md) some nonzero squared overlap is
+strictly below $2/27$.
 
 In every dimension a ray with just three contacts in one cover needs
 [at least eight in each other cover](three_chain.md) for a KS union.
