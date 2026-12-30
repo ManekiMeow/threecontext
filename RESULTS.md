@@ -1863,7 +1863,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 | Pauli eigenbases | impossible (Theorem 5.8) | impossible (Theorem 5.8) |
 | parity proofs | — | need ≥ 9 internal bases (Proposition 5.22); in d = 6 a normal form with three patterns, one excluded (Proposition 5.24) |
 | built from H33 | impossible (Theorem 5.30) | every completion in d = 20 with the GHZ ray ψ in the fourth cover is colourable (Theorem 5.32) |
-| candidates | many skeletons pass every combinatorial and local test (Theorem 5.18); p = 97 excluded by phases (Proposition 5.21); none realized | none known |
+| candidates | many skeletons pass every combinatorial and local test (Theorem 5.18); p = 97 excluded by phases (Proposition 5.21); none realized | completeness excludes [two abstract graphs](#route-b-graphs-with-every-transversal-blocked) that pass both theta tests |
 
 **How this section is organised.**
 * §§5.1–5.4, both routes: the covers are disjoint, which internal bases matter, no example in d ≤ 5, and what graph
@@ -2236,6 +2236,81 @@ ray is non-orthogonal to D rays:
   * Route A searches may stay inside regular or vertex-transitive graphs. These must satisfy the inequalities of
     Proposition 5.13, d ≥ 20, D ≥ 31 with ≥ 9 per basis, and GHZ local graphs.
   * Route B searches must leave the vertex-transitive and strongly regular worlds altogether.
+
+#### Route B graphs with every transversal blocked
+
+Two graphs pass both theta tests, have a K4 through every vertex, and block **every** K4.
+Neither admits a ray realization in the indicated dimension, even allowing additional orthogonalities.
+Here H records allowed nonorthogonal pairs, G = complement(H), and a *basis* in the graph means a d-clique of G.
+The four covers partition the vertices. The bases column counts the covers as well as all internal bases.
+
+| d | vertices | edges of H | bases | blockers | K4s in H | unblocked | χ_f(G) | χ(G) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 32 | 216 | 12 | 4 | 88 | 0 | 28/3 | 10 |
+| 16 | 64 | 860 | 10 | 6 | 3,440 | 0 | 18 | 18 |
+
+**Construction and exact checks.** Start with two disjoint Shrikhande graphs on ℤ₄², with differences
+±(1,0), ±(0,1), ±(1,1). The four covers group vertices by the two coordinate parities across both layers.
+Add edges between different covers as specified in [`ks/route_b_examples.py`](ks/route_b_examples.py).
+For d = 8 all 120 added edges run between layers. For d = 16 first add 119 edges, then replace each of the
+32 vertices by two independent clones in H and each edge by all four edges between the corresponding groups.
+Use labels `kxy` at d = 8 and `xyk` at d = 16, where k is the layer and x,y are the coordinates.
+
+Each Shrikhande layer has independence number four. Hence a basis takes four vertices from each layer
+before cloning. After cloning it must take both clones of each of those eight vertices. A K4 takes at most
+one clone from each group, so the 215 K4s before cloning give 215 · 2⁴ = 3,440 afterwards.
+The checker enumerates these sets and verifies the table, including rational primal and dual certificates
+for χ_f(G) and explicit colourings. Run `python ks/route_b_examples.py` with standard Python.
+
+**Theta values.** A K4 and the four covers give 4 = α(G) ≤ ϑ(G) ≤ χ(H) = 4. Every neighbourhood in H
+likewise contains a triangle and has a three-colouring, so its complement has theta three.
+For the other direction let A be the adjacency matrix of the two original layers before adding edges.
+Each layer has degree six and its adjacency S satisfies S² = 4I + 2J, so J − 4A has largest eigenvalue eight.
+For any trace-one feasible X in the theta SDP for H, tr(AX) = 0. Thus tr(JX) ≤ 8 before cloning.
+Tensoring J − 4A with the 2 × 2 all-ones matrix gives the bound 16 after cloning. A cover attains the
+bound in each case, so ω(G) = α(H) = ϑ(H) = d.
+
+**d = 8. Test the internal bases too.** Four internal bases use two covers each and meet every K4.
+The other four have shape 4+2+2 and each blocks 26 K4s. Of the 88 K4s, 80 miss one basis and eight miss
+three. For example, `{000,001,110,111}` misses `{002,010,022,030,100,102,121,123}`.
+
+The graph passes the structural checks of §5.3, including the support tests through the four covers.
+Yet expanding an inner product through *any* basis D forces x ⊥ y if x,y lie outside D and have
+no common H-neighbour in D. Apply this to x = `010`. Its only possible neighbours in the basis
+`{001,003,020,022,100,112,120,132}` are `003,020,120`. The two bases below eliminate all three.
+
+| y | Basis D with no common neighbour of x and y |
+|---|---|
+| `003` | `{002,011,020,033,102,111,120,133}` |
+| `020` or `120` | `{003,011,023,031,110,112,131,133}` |
+
+Thus `010` would be orthogonal to an entire basis.
+
+**d = 16. Compare two sums of basis probabilities.** Five blockers have shape 8+4+4 and one has
+shape 4+4+4+4. Of the 3,440 K4s, 1,840 miss one blocker and 1,600 miss three. The support tests
+now pass through **all ten bases**. Every edge outside a basis has a common neighbour in that basis,
+and a nonedge never has exactly one, since common neighbours come in clone pairs.
+
+Take either clone of `100` as the state. Let p(v) be the total Born probability of the two clones
+in group v. Each row below has total probability one on its listed support. A group label in a
+basis stands for both clones.
+
+| Basis | Allowed support in the state |
+|---|---|
+| Cover of parity (0,0) | `000 021 200` |
+| Cover of parity (1,1) | `110 111 130 310 330 331` |
+| `000 111 120 131 200 301 320 321` | `000 111 200` |
+| `021 101 110 130 221 300 301 320` | `021 110 130` |
+
+Subtracting the last two sums from the first two gives p(310) + p(330) + p(331) = 0.
+In particular, every clone of `100` is orthogonal to every clone of `310`.
+
+Even this one forced group orthogonality suffices. Delete the edge `100–310` from the 32-group graph.
+In each round delete simultaneously every remaining edge whose endpoints have no common neighbour
+in some original basis containing neither endpoint. Each deletion is valid for all four clone pairs
+by the same basis expansion as at d = 8. The original bases remain bases as orthogonalities are added.
+The nine rounds delete 2, 7, 13, 21, 37, 44, 48, 36 and 6 edges, exhausting all 214 remaining edges.
+This contradicts completeness of the covers.
 
 ### 5.5 Route A: the combinatorial skeleton
 
@@ -3909,6 +3984,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `references/`: the rank-constrained-hierarchy paper with notes. `briefings/`: daily briefings.
 * `ks/smalld_cegar.py`: second, independent encoding (selection variables, lazy completion/span clauses).
 * `ks/smalld_soundness.py`: the geometric clauses hold for patterns of real configurations; `ks/smalld_d5.log`: run log.
+* `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
 * `ks/h33_completion_checks.py` checks the H33 basis selections, the nine-neighbour bound and its local example, and the Gram identities in §§5.15–5.18.
