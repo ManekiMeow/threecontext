@@ -30,7 +30,7 @@ def main():
         name = f"2-{h}22"
         z = system(2, (h, 2, 2), ())
         assert [z.n[i] for i in z.C[0]] == [1, 1, 1, 7]
-        z.pos.append(1000 * total(z.p(i) for i in range(3)) - 271 * z.one)
+        z.pos.append(1000 * total(z.p(i) for i in range(3)) - 270 * z.one)
         if generate:
             import joint_solve as js
 

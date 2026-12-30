@@ -96,6 +96,29 @@ and thus misses $x'$ as well as $x$. Its $A$-list lies in
 $N_A(y_i)$ by maximality and hence lies in $D_i$. This gives at
 most two neighbors in $A$, a contradiction.
 
+## An antichain on the entire ten containing the triple
+
+**No two distinct members of $T$ have comparable lists towards
+either context.** In particular each of the two collections of ten
+lists is an antichain under inclusion.
+
+It suffices to check lists towards $B$, since inclusion on one side
+reverses on the other by maximality. No list properly contained in
+a list of a $y_i$ can have size three. The three lists are distinct,
+and no outside list can contain one of them by the previous paragraph.
+Thus any comparable pair must lie outside $Y$.
+
+The [triple mass certificates](FIVE_ROW.md#application-to-a-six-from-the-eleven)
+still give strict contradictions with the threshold reduced from
+$.271$ to $.270$. The two integer upper bounds are
+$-28374551149355224589$ and $-949697188558720966$.
+The pair has mass below $8/45$ by the [chain inequality](CHAIN.md).
+This leaves five events of $T$ with scaled mass
+$$
+9\sum p_i>9-9(.270)-9(8/45)=4.970>4.96687889,
+$$
+contradicting [the five-row theorem](FIVE_ROW.md) facing $B$.
+
 ## Verification
 
 Use the [grouped Gram test](SEVEN_SHADOW.md#verification) with coordinate

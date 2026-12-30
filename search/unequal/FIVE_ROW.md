@@ -186,11 +186,11 @@ ten $B$. Write $T$ for the other ten and $Y$ for the three neighbors
 in $T$. **At most one event of $T$ has degree six towards $B$.**
 
 By [the classification](SIX_COMMON.md), only the cases `2-122` and
-`2-222` are possible. In each case $Y$ has mass below $.271$. Use
+`2-222` are possible. In each case $Y$ has mass below $.270$. Use
 exactly the [first grouping](SIX_FROM_ELEVEN.md#the-same-four-missed-columns)
 with $x$ and its second common neighbor separate and the three $y_i$
 as singletons. Append the single inequality
-$1000\sum_{y\in Y}p_y-271\ge0$ to [the grouped projection
+$1000\sum_{y\in Y}p_y-270\ge0$ to [the grouped projection
 test](SEVEN_SHADOW.md#verification). Two [integer certificates](five_row_mass.json.gz)
 give contradictions with residual coordinate bound ten.
 
@@ -198,7 +198,7 @@ Any two events of $T$ seeing six members of $B$ have total probability
 below $.177$ by the [two-row bound](MIXED_HIGH_TENS.md).
 Neither belongs to $Y$, whose members each have degree three
 towards $B$. The remaining five events in $T$ have scaled mass
-above $9(1-.271-.177)=4.968$, contradicting the theorem.
+above $9(1-.270-.177)=4.977$, contradicting the theorem.
 
 Run `python3 -B -S five_row.py` for the [rational comparisons](five_row.py)
 and `python3 -B -S five_row_mass.py` for [the two integer checks](five_row_mass.py).
