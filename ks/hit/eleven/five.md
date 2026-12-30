@@ -67,29 +67,9 @@ complements the unretained exclusives $U,V$ in the cover of $x$
 are orthogonal. Their total rank is therefore at most three. The
 certificate **c4u12h3** excludes these counts.
 
-If $r\le2$, then $b<0.385$ and $h>0.444$. Phase each of the four $y$
-in $Q^+$ so $s_y=\langle y,x\rangle>0$. For $o$ an omitted contact
-of $x$ put $z_o=\langle o,x\rangle$, $v_o=\langle o,Qx\rangle$ and
-let $k_o$ count the $y$ seeing $o$. As in the reflection argument, the
-common neighbours of $x,y$ are orthogonal omissions. For their span
-projection $T_y$,
-$$
- \|(2T_y-I)x-3s_y y\|^2=1-9s_y^2.
-$$
-Projecting onto these common neighbours, summing over $y$ and applying
-Cauchy–Schwarz gives
-$$
- \left\|v-\tfrac13\operatorname{diag}(k_o)z\right\|
- \le\tfrac23\sqrt{4-9h}<0.043.
-$$
-On the other hand $\|z\|^2=1+h$, $\langle z,v\rangle=2h$ and
-$\|z-v\|^2=(1-h)b$. Thus with $\alpha=2h/(1+h)$,
-$$
- \|v-\alpha z\|^2=(1-h)\left(b-\frac{1-h}{1+h}\right)<0.015^2 .
-$$
-But $0.61<\alpha\le8/13$, so every $k_o/3$ differs from $\alpha$ by at
-least $2/39$. This gives a distance of at least
-$(2/39)\sqrt{1+h}>0.061$, contradicting the two upper bounds.
+If $r\le2$, then $b\le2/(3\sqrt3)<77/200$, whereas the
+[strengthened reflection estimate](reflection.md) gives $b>77/200$
+at $c=4$.
 
 ### Excluding two common contacts
 
@@ -203,19 +183,14 @@ $$
 $$
 The respective maxima are $1/(6\sqrt3)$ and $1/27$. For $p=3,4$
 the upper bound $4/(6\sqrt3)+3/27<1/2$ is impossible. For $p=2$
-the $\alpha_i$ sum to at most two and are individually at most one.
-Taking $j$ maximizing $g(u_j)$, the right side is at most
+the $\alpha_i$ sum to at most two and the $\beta_i$ to at most
+$1-h<3/4$. The same estimate, retaining $b$ as the middle quantity
+between the left and right sides, gives
 $$
- 4\max f+\min_i f(u_i)+(1-h)g(u_j)
- \le \frac{2}{3\sqrt3}+f(u_j)+\frac23 g(u_j)+\frac{1/3-h}{27}.
+ b\le\frac5{6\sqrt3}+\frac1{36}<\frac{16}{31}.
 $$
-But $2/(3\sqrt3)<77/200$ and
-$$
- f(u)+\tfrac23g(u)=\frac{5u-4u^2-u^3}{12}
- \le\frac{17u/4-4u^2+1/4}{12}\le\frac{353}{3072}<\frac{23}{200}.
-$$
-The first inequality uses the tangent $u^3\ge3u/4-1/4$. Thus the bound
-is strictly less than $1/2+(1/3-h)/27\le (1-h)/(1+h)$.
+This contradicts the [strengthened reflection estimate](reflection.md)
+at $c=3$.
 Hence $p=1$. At the other edge this gives $y=1$, excluded by **sy1**.
 
 ### Two edges each of size three
