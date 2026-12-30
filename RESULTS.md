@@ -2266,6 +2266,12 @@ equations to give D/r ≥ 9 and 35/4 at the level of 32 groups, and short trace 
 at 9 for the first graph. The H33 completion shows why χ_f cannot be used directly as a
 quantum lower bound even for four disjoint covers. Run `python ks/dimension_bounds.py` for the integer checks.
 
+For larger examples, [sharing projector products between roots](ks/dimension_paths.md)
+gives quantitative dimension lower bounds on all ten index-four patterns. For p = 97
+the required dimension for rays is at least **113**, although each neighbourhood
+separately saturates every proposed basis. The same test takes arbitrary graphs as
+input. Run `python ks/dimension_paths.py` to check the ten integer certificates.
+
 #### Route B graphs with every transversal blocked
 
 Two graphs pass both theta tests, have a K4 through every vertex, and block **every** K4.
@@ -2834,6 +2840,8 @@ satisfies (K4), (DEG), (C2), (C4) and (TRI), and has ϑ < 3 at some basis:
   with diagonal 1/72 fails positive semidefiniteness. The checker gives a negative integer quadratic form.
 
 The pair-block phase argument of §5.11 excludes exact support at p = 97. The [four-projector proof](ks/multiplier_moments.md) also excludes every subpattern.
+The [quantitative test with unused projections](ks/dimension_paths.md) gives
+D/r ≥ 112.38 for that graph.
 
 **Small d.** By Corollary 1.18, a skeleton with d ≤ 19 that passes the local test would be
 locally consistent yet unrealizable. There is none among small Cayley skeletons. Already the combinatorial encoding (K4, DEG, C2, C4, TRI,

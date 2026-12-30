@@ -44,6 +44,11 @@ Integer certificates cancel all unknown pair and triangle coefficients.
 Explicit coordinate assignments attain the bounds. These higher-dimensional
 assignments do not make the covering cliques complete measurements.
 
+For the ten index-four examples the [shared projector products](dimension_paths.md)
+give larger lower bounds. The size-97 example needs **at least 113 dimensions**
+even though the [separate neighbourhood tests](dimension_bounds.md) can saturate
+every full clique. The exact minimum here is unknown.
+
 ## Two concrete research targets
 
 * **Route B in dimension eight.** [The support reduction](six_dense.md)

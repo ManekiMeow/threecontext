@@ -19,7 +19,9 @@ graph in the candidate list. The [sharp calculations](orthogonal_rank.md)
 give more information at arbitrary multiplicity for the two Route B
 examples. One weighted neighbourhood bound recovers their integer minima and
 gives the two larger lower bounds. The size-97 example shows why the
-same method alone cannot settle every case.
+same method alone cannot settle every case. The [coupled path
+bound](dimension_paths.md) handles that example and gives a lower
+bound of **113** in place of its 97-dimensional target.
 
 ## Upper bounds for KS dimension
 
