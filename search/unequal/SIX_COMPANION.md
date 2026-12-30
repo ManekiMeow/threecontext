@@ -1,0 +1,120 @@
+# The second common neighbor in the eleven
+
+Assume a positive $(10,10,11)$ realization over either field in any
+dimension and a maximal triangle-free extension with all directed
+degrees at least three. Keep the notation of
+[the common-neighbor result](SIX_COMMON.md). Suppose $x$ in the
+eleven $A$ sees six in a ten $B$. Its neighbors in the remaining
+ten $T$ are $Y=\{y_1,y_2,y_3\}$ and there is exactly one other
+$x'\in A$ seeing all of $Y$. Then **$x'$ sees at most four in
+$B$**. In fact **only partition `2-222` is possible**.
+Thus each $y_i$ sees exactly four members of the eleven. The degrees
+$(d_T(x'),d_B(x'))$ must be $(4,4),(4,3)$ or $(5,3)$.
+
+Let $W=N_B(x)$ and $U=B\setminus W=\{b_1,b_2,b_3,b_*\}$.
+The $B$-list at $y_i$ is $U\setminus\{b_i\}$.
+Hence $N_B(x')\subseteq W$. Put
+$$
+K=N_T(x')\setminus Y,\qquad H=W\setminus N_B(x'),\qquad
+k=|K|,\quad h=|H|.
+$$
+By list distinctness, the [uniqueness of a six into a ten](SIX_INTO_TENS.md)
+and the minimum degree, $k=1,2$ and $h=1,2,3$. Every member of $K$
+sees a member of $H$, by maximality on its missing pair with $x$.
+Conversely all members of $H$ need witnesses in $K$ on their missing
+pairs with $x'$. Thus $K,H$ are completely joined when either has
+size one.
+
+## The partitions
+
+Besides $x,x'$, the eleven has the classes $D_i$ seeing just $y_i$
+in $Y$ and just $b_i$ in $U$, and a class $E$ seeing none of $Y$.
+Write the sizes of the three $D_i$ as $(l,2,2)$ for $l=1,2$.
+Then $|E|=5-l$. Only $E$ can see $b_*$, so if $l=2$ all of $E$
+does. Use these contacts and the two root lists. Separate $K$ from
+the rest of $T\setminus Y$, and $H$ from the rest of $W$.
+
+* For $h=1$ the grouped test excludes $(l,k)=(1,1),(1,2),(2,2)$.
+* For $(l,k,h)=(2,1,1)$ the sole member of $K$ sees the member of
+  $H$ and at least two positions of $U$. It cannot see all four,
+  since then it misses every $D_i$ and $E$ and has only $x'$ as a
+  possible neighbor in $A$. Mark its exact neighbors in $U$ by
+  bits $1,2,4,8$ in the order $b_1,b_2,b_3,b_*$. Up to permutation
+  of the first three bits this leaves $3,9,7,11$. Exclude contacts
+  to $D_i$ for bit $2^{i-1}$ and to $E$ for the final bit. The four tests
+  give contradictions.
+
+This proves $h\ge2$ in both partitions.
+
+## Separating the singleton class
+
+Take $l=1$. The grouped test already excludes $(k,h)=(2,2)$.
+For the refinements use [the earlier restrictions](SIX_COMMON.md)
+$$
+E_1=E\cap N_A(b_1),\qquad Z=(T\setminus Y)\cap N_T(b_1),
+\qquad |E_1|=2,\quad |Z|=1,2 .
+$$
+Separate $E_1$ from the other two members of $E$. Subdivide
+$T\setminus Y$ by membership in $K,Z$, dropping empty groups.
+Record the exact contacts at $b_1$. Each member of $Z$ misses
+$D_1,E_1$ by triangle freedom and misses $b_*$ by the earlier
+result. There is no assumption on how the contacts of $K$ to $H$
+split when both classes have more than one member.
+
+The complete refinement counts are
+
+| $k$ | $h$ | One member in $Z$ | Two members in $Z$ |
+| --- | --- | --- | --- |
+| 1 | 2 | 2 | 2 |
+| 1 | 3 | 2 | 2 |
+| 2 | 3 | 2 | 3 |
+
+Here each count is $1+\min(k,|Z|)$, since the seven positions
+outside $Y$ allow every intersection size from zero to the smaller
+of the two set sizes. All thirteen refinements give strict
+contradictions. This eliminates $l=1$.
+
+## Separating the common position when all three differences have size two
+
+Take $l=2$. Put $J=N_T(b_*)\setminus Y$. The position $b_*$ sees
+all of $Y$. It sees at most five in $T$, since $x$ already accounts
+for the only six into a ten. Thus $|J|=0,1,2$. Split $T\setminus Y$
+by membership in $K,J$, omitting empty groups. Record the exact list
+of $b_*$, including all of $E$. Each member of $J$ therefore misses
+all of $E$.
+
+For $(k,h)=(2,2)$ this excludes all six possibilities for
+$(|J|,|J\cap K|)$. For $(k,h)=(1,2),(1,3),(2,3)$ it excludes
+all seven possibilities across the three cases with
+$|J\cap K|>0$. Hence $J$ and $K$ are disjoint. Each member of $K$
+misses $b_*$ and must see a member of $E$ by maximality, since the
+$A$-list of $b_*$ is exactly $E$.
+
+A further consequence is that no $t\in T\setminus Y$ can have a
+$B$-list containing the list of any $y_i$. Otherwise it sees $b_*$
+and thus misses $x'$ as well as $x$. Its $A$-list lies in
+$N_A(y_i)$ by maximality and hence lies in $D_i$. This gives at
+most two neighbors in $A$, a contradiction.
+
+## Verification
+
+Use the [grouped Gram test](SEVEN_SHADOW.md#verification) with coordinate
+bound ten. Average over permutations of the three indices preserving
+the sizes and any marked mask. For $l=1$ the first index stays fixed.
+No symmetry of the original graph is required.
+
+* Run `python3 -B -S six_companion.py` for the
+  [first 21 certificates](six_companion.json.gz), then
+  `python3 -B -S audit_companion.py`. The latter reconstructs the
+  partitions, contacts and grouped conditions, checks 430,253 ordered
+  pairs of columns, and compares two integer expansions. The largest
+  upper bound is $-145483135373985362$.
+* Run `python3 -B -S six_companion_star.py` for the
+  [last 13 certificates](six_companion_star.json.gz), then
+  `python3 -B -S audit_companion_star.py`. The second reconstruction
+  checks 255,679 column pairs and both expansions. The largest upper
+  bound is $-965855025214901499$.
+
+The two primary scripts accept `--generate` for optional numerical
+regeneration. None of the three remaining degree pairs asserts
+realizability.

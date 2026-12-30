@@ -203,6 +203,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   Together with the [four-unit bound](search/unequal/JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)
   and Theorem 1.19 this leaves one to four events reaching six.
   [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
+  In that case its three neighbours in the other ten each see exactly four in the eleven.
+  The [only other event seeing that same triple](search/unequal/SIX_COMPANION.md)
+  sees at most four in the first ten and at most eight in total.
   Every event seeing six members of a ten [sees exactly three in the remaining context](search/unequal/SIX_ACROSS.md).
   The [same-direction](search/unequal/SIX_DISJOINT.md) and [opposite-direction](search/unequal/SIX_ADJACENT.md)
   exclusions allow **at most one six between the tens, counting both directions together**.
