@@ -1,8 +1,9 @@
-# Two supports of four in arbitrary dimension
+# Two support sizes must sum to at least nine
 
-**Proposition (computer-assisted).** Suppose four disjoint orthonormal
-bases have all cross-basis support sizes at least four. If some ray has
-two supports of size four then their union admits a KS colouring.
+**Proposition (computer-assisted).** For four disjoint orthonormal bases,
+if two support sizes of a ray $w$ sum to at most eight, there is a KS
+colouring through $w$. The dimension and the third support size are
+unrestricted.
 Together with [the dimension-seven reduction](seven.md) and
 [the support-three result](support3/README.md), this excludes dimension seven.
 
@@ -12,15 +13,16 @@ floating point, then verifies each proposed separation over the integers.
 
 ## The local rows
 
-Assume no colouring exists. Take a unit ray $w$ of the fourth cover $D$.
+Assume no colouring through $w$ exists. Take a unit representative
+of $w$ in the fourth cover $D$. First treat the pairs $(3,5)$ and $(4,4)$.
 Write $A,B,C$ for the sets of rays in the first three covers seeing $w$,
-where $|A|=|B|=4$. A prime denotes the rest of the same cover.
+where $(|A|,|B|)$ is one of these pairs. A prime denotes the rest of the same cover.
 Use $f_x=P_xw$, $p_x=\|f_x\|^2$, and $f(S)=\sum_{x\in S} f_x$.
 Each of $A,B,C$ expands $w$. The bipartite graph $L$ on $A,B$ records
-**nonzero** overlaps. It has no isolated vertices. Each connected
-component has at least two vertices on each side. Indeed the two partial
-sums of $f_x$ agree on that component, by orthogonality between components.
-A singleton side would thus have support at most three in the other cover.
+**nonzero** overlaps. It has no isolated vertices. It has no isolated edge
+$ab$ either. Otherwise $f_a=f_b$ since the partial sums of $f_x$ agree
+on each connected component, by orthogonality between components.
+This would give a shared ray.
 
 For each contained basis missing $w$, retain just the rays seeing it.
 Write the result as $s\cup K_s$ with $s\subseteq A\cup B$ and $K_s\subseteq C$.
@@ -33,10 +35,6 @@ $$
 $$
 Indeed $c$ sees a term of any expansion of $w$ into orthogonal rays.
 If $c$ misses $s$, the only possible such term is $c$ itself.
-Apart from the full rows $A,B$, a nonempty row with $K_s=\varnothing$
-must have two members of each side. The equations
-$f(A\setminus s)=f(B\cap s)$ and $f(B\setminus s)=f(A\cap s)$
-would otherwise express a singleton on at most three rays.
 
 Choose a maximal independent list of the eight-coordinate indicator
 rows starting with $A,B$, and write $R$ for their matrix. Thus there
@@ -83,17 +81,15 @@ and $\operatorname{tr}(TM)>0$, since $M$ is nonzero.
 
 ## Exhaustion
 
-The single file [double4.cpp](double4.cpp) enumerates the $4\times4$
-graphs up to row and column permutations and transposition. It tests
+The single file [double4.cpp](double4.cpp) enumerates the $3\times5$ and
+$4\times4$ graphs up to row and column permutations, also allowing
+transposition for square graphs. It tests
 independent row families in a fixed order. The following shortcuts
 are used.
 
 * For any two actual rows $s,t$, if $m\cap s$ and $m\cap t$ are both nonempty
   they cannot differ by just one element. Subtract the two equations
-  for the coefficients of $f_c$. This comparison uses actual rows.
-  The code represents a constant-one bit by 255 for some tests.
-  That mask is the union of two rows, so this particular comparison
-  skips it and uses the two separate rows instead. Also $(h_s(m),h_t(m))$ must occur on
+  for the coefficients of $f_c$. Also $(h_s(m),h_t(m))$ must occur on
   an edge. In fact
   $$
     \sum_c p_c h_s(m_c)h_t(m_c)=\sum_e z_e h_s(e)h_t(e)
@@ -120,10 +116,10 @@ are used.
   cannot survive any extension. All mask requirements above can be
   checked on this enlarged list of possibilities.
 
-The code uses bits $1,2,4,8$ for $a_1,a_2,a_3,a_*$ and $16,32,64,128$
-for $t,b_1,b_2,b_3$. Rank modulo $1009$ is exact after quotienting by
-the full rows. Each part uses the three differences from its fourth
-entry. The resulting minors have modulus at most $6^3$ by Hadamard.
+The code uses consecutive bits in $A,B$ order. In the $4\times4$ case
+the labels are $a_1,a_2,a_3,a_*,t,b_1,b_2,b_3$. Rank modulo $1009$
+is exact after quotienting by the full rows. In each part subtract the
+last entry from each preceding entry. The resulting minors have modulus at most $6^3$ by Hadamard.
 The subspaces are computed by integer elimination. The matrix check uses
 positive leading minors on an integer basis of each subspace. Arithmetic
 bounds are checked in the code. Run with a C++20 compiler supporting
@@ -133,8 +129,14 @@ bounds are checked in the code. Run with a C++20 compiler supporting
 g++ -O3 -std=c++20 ks/double4.cpp -o /tmp/double4 && /tmp/double4
 ~~~
 
-The run visits 23,437,991 families on 96 graphs. Of 1,123,319 separator
-tests, twelve families reach the exception check. That check verifies
+The two runs give the following counts.
+
+| Sizes | Graphs | Families visited | Separator tests | Exceptional families |
+|---|---:|---:|---:|---:|
+| $3,5$ | 83 | 20,583,169 | 1,038,427 | 0 |
+| $4,4$ | 101 | 18,866,483 | 1,221,965 | 12 |
+
+Thus only $4,4$ remains. For those twelve families the code verifies
 the following necessary descriptions directly, up to swapping the
 two covers. No conclusion relies on failure of a numerical search.
 
@@ -203,4 +205,25 @@ $$
  \langle d_i,d_j\rangle=\|f_t-u\|^2/4>0 .
 $$
 Indeed $U$ misses every $b_l$ and every $a_l$, whereas $t$ sees
-every $a_l$. This contradiction proves the proposition.
+every $a_l$. This proves the assertion for two supports of size four.
+
+## Smaller supports
+
+Disjointness excludes support one. For support two, the
+[two-coordinate argument](six_dense.md) already gives a colouring
+through the given root. This leaves pairs $3,3$ and $3,4$ up to order.
+
+Tensor the space with $\mathbb C^5$ and fix a unit vector $v$ in this
+auxiliary factor. Replace each original ray $x$ by the five product
+rays $x\otimes v_{x,l}$ using an auxiliary orthonormal basis chosen
+separately for $x$. Take $v$ itself among the five choices at $w$.
+Assign a positive integer to each ray of the first small support, with
+sum three, and likewise on the second with sum five. At each such $x$ choose the auxiliary basis so
+$v$ has exactly the assigned number of nonzero coordinates. All other
+choices are arbitrary.
+
+The enlarged covers are disjoint and $w\otimes v$ has support sizes
+three and five. A colouring through it projects to a colouring through $w$.
+At most one copy of each ray is chosen, and nonorthogonal copies have
+nonorthogonal originals. Every original contained basis lifts to a
+contained basis by including all copies, so all are hit.

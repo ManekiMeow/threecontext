@@ -1,4 +1,4 @@
-// Exhaust the rooted four-by-four patterns in double4.md.
+// Exhaust the rooted 4 x 4 and 3 x 5 patterns in double4.md.
 // g++ -O3 -std=c++20 double4.cpp -o double4 && ./double4
 #include <algorithm>
 #include <array>
@@ -15,7 +15,8 @@
 using namespace std;
 using Z = int64_t;
 using Bits = bitset<256>;
-using Graph = array<int, 4>;
+using Graph = array<int, 4>; // unused fourth row is zero for 3 x 5
+int na, nb, maskA, maskB;
 
 void check(bool ok) {
     if (!ok)
@@ -30,8 +31,8 @@ struct Basis {
         constexpr int p = 1009;
         int v[6];
         for (int j = 0; j < 6; ++j) {
-            int k = j < 3 ? 0 : 4;
-            v[j] = ((s >> (k + j % 3)) & 1) - ((s >> (k + 3)) & 1);
+            int k = j < na - 1 ? 0 : 1;
+            v[j] = ((s >> (k + j)) & 1) - ((s >> (k ? 7 : na - 1)) & 1);
         }
         for (int i = 0; i < n; ++i) {
             int a = v[pivot[i]], b = row[i][pivot[i]];
@@ -58,10 +59,10 @@ struct Space {
     Space(int m, int n, const int *s) {
         Z a[8][8]{};
         for (int i = 0; i < n; ++i) {
-            int t = i == 0 ? 15 : i == 1 ? 240 : s[i];
+            int t = i == 0 ? maskA : i == 1 ? maskB : s[i];
             for (int j = 0; j < 8; ++j)
                 if (!m || (m >> j & 1))
-                    a[i][j] = ((t >> j) & 1) - ((t & m) && j < 4);
+                    a[i][j] = ((t >> j) & 1) - ((t & m) && j < na);
         }
         int rank = 0, pivot[8], used = 0;
         constexpr Z cap = Z(1) << 25;
@@ -109,7 +110,7 @@ struct Space {
         int seen = 0;
         bool sum = false;
         for (int i = 0; i < r; ++i) {
-            if (accumulate(u[i], u[i] + 4, 0))
+            if (accumulate(u[i], u[i] + na, 0))
                 sum = true;
             for (int j = 0; j < 8; ++j)
                 if (u[i][j])
@@ -269,6 +270,7 @@ struct Test {
     // A with B. The three indexed A or B members in the written ordering
     // correspond to bits 1,2,4 or 32,64,128 in this program.
     void special(int n, const Bits &q) {
+        check(na == 4);
         check(g == Graph{3, 5, 9, 14} || g == Graph{3, 5, 9, 15});
         int perm[8] = {5, 6, 7, 4, 3, 0, 1, 2};
         auto swap_AB = [&](int v) {
@@ -313,15 +315,12 @@ struct Test {
     }
 
     // Test obligations between rows, also using 0 and 255 to represent
-    // constant 0 and constant 1. A nontrivial row with K empty is 2+2.
+    // constant 0 and constant 1.
     bool demand(const Bits &q, int n) const {
         if (!needed(q, 255))
             return false;
         for (int i = 2; i < n; ++i) {
             int t = s[i];
-            if (size(t & 15) != 2 || size(t >> 4) != 2)
-                if ((q & ~hit[t]).none())
-                    return false;
             for (int j = 0; j < i; ++j) {
                 int v = s[j];
                 if (!needed(q & (hit[t] ^ hit[v]), req[t][v]))
@@ -381,15 +380,15 @@ struct Test {
 
     void run(Graph graph) {
         g = graph;
-        for (int i = 0; i < 4; ++i)
-            for (int j = 4; j < 8; ++j)
-                if (g[i] >> (j - 4) & 1) {
+        for (int i = 0; i < na; ++i)
+            for (int j = na; j < 8; ++j)
+                if (g[i] >> (j - na) & 1) {
                     adj[i] |= 1 << j;
                     adj[j] |= 1 << i;
                     edges.push_back((1 << i) | (1 << j));
                 }
         for (int m = 0; m < 256; ++m)
-            if ((m & 15) && (m >> 4)) {
+            if ((m & maskA) && (m & maskB)) {
                 profiles.set(m);
                 for (int i = 0; i < 8; ++i)
                     if (m >> i & 1)
@@ -404,7 +403,7 @@ struct Test {
                                 blocks[i][t].set(m);
             }
         for (int t = 1; t < 255; ++t) {
-            if ((t & 15) == 15 || (t >> 4) == 15)
+            if ((t & maskA) == maskA || (t & maskB) == maskB)
                 continue;
             bool ok = true;
             for (int e : edges)
@@ -413,13 +412,13 @@ struct Test {
             if (ok)
                 rows.push_back(t);
         }
-        stable_sort(rows.begin(), rows.end(), [](int a, int b) { return size(a) > size(b); });
+        stable_sort(rows.begin(), rows.end(), [](int a, int b) { return size(a) < size(b); });
         for (int i = int(rows.size()) - 1; i >= 0; --i)
             for (int j = 0; j < int(edges.size()); ++j)
                 suffix[i][j] = suffix[i + 1][j] | ((rows[i] & edges[j]) ? 0 : rows[i]);
 
         auto both = rows;
-        both.insert(both.end(), {0, 255, 15, 240});
+        both.insert(both.end(), {0, 255, maskA, maskB});
         for (int t : both)
             for (int v : both) {
                 auto pair_code = [&](int m) { return int(bool(m & t)) + 2 * int(bool(m & v)); };
@@ -447,7 +446,7 @@ struct Test {
                 }
             }
         for (int t : rows)
-            pass[t][0] &= pass[t][15] & pass[t][240];
+            pass[t][0] &= pass[t][maskA] & pass[t][maskB];
         visit(2, 0, Basis{}, profiles);
     }
 };
@@ -462,37 +461,54 @@ Graph transpose(Graph g) {
 }
 
 bool representative(Graph g) {
-    if (!is_sorted(g.begin(), g.end()))
+    if (!is_sorted(g.begin(), g.begin() + na) || !g[0])
         return false;
-    for (Graph h : {g, transpose(g)}) {
-        for (int i = 0; i < 4; ++i) {
+    int seen = 0;
+    for (int i = 0; i < na; ++i) {
+        seen |= g[i];
+        if (has_single_bit(unsigned(g[i]))) {
             bool shared = false;
-            for (int j = 0; j < 4; ++j)
-                if (i != j && (h[i] & h[j]))
+            for (int j = 0; j < na; ++j)
+                if (i != j && (g[i] & g[j]))
                     shared = true;
             if (!shared)
-                return false;
+                return false; // isolated edge
         }
-        Graph p{0, 1, 2, 3};
+    }
+    if (seen != (1 << nb) - 1)
+        return false;
+    for (int rev = 0; rev <= (na == nb); ++rev) {
+        Graph h = rev ? transpose(g) : g;
+        array<int, 5> p{0, 1, 2, 3, 4};
         do {
             Graph k{};
-            for (int i = 0; i < 4; ++i)
-                for (int j = 0; j < 4; ++j)
+            for (int i = 0; i < na; ++i)
+                for (int j = 0; j < nb; ++j)
                     if (h[i] >> j & 1)
                         k[i] |= 1 << p[j];
-            sort(k.begin(), k.end());
+            if (na == 3)
+                sort(k.begin(), k.begin() + 3);
+            else
+                sort(k.begin(), k.end());
             if (k < g)
                 return false;
-        } while (next_permutation(p.begin(), p.end()));
+        } while (next_permutation(p.begin(), p.begin() + nb));
     }
     return true;
 }
 
-int main() {
+void run(int a) {
+    check(a == 3 || a == 4);
+    na = a;
+    nb = 8 - a;
+    maskA = (1 << na) - 1;
+    maskB = 255 ^ maskA;
     int graphs = 0;
     long long nodes = 0, tried = 0, exceptions = 0;
-    for (int k = 0; k < 65536; ++k) {
-        Graph g{k >> 12, (k >> 8) & 15, (k >> 4) & 15, k & 15};
+    for (int k = 0; k < (1 << (na * nb)); ++k) {
+        Graph g{};
+        for (int i = 0; i < na; ++i)
+            g[i] = (k >> (i * nb)) & ((1 << nb) - 1);
         if (!representative(g))
             continue;
         ++graphs;
@@ -503,7 +519,15 @@ int main() {
         exceptions += t->exceptions;
         delete t;
     }
-    cout << graphs << " graphs, " << nodes << " families, " << tried << " separator tests, "
-         << exceptions << " exceptional families\n";
-    check(graphs == 96 && exceptions == 12);
+    cout << na << " x " << nb << ": " << graphs << " graphs, " << nodes << " families, " << tried
+         << " separator tests, " << exceptions << " exceptional families" << endl;
+    if (na == 3)
+        check(graphs == 83 && nodes == 20583169 && tried == 1038427 && !exceptions);
+    else
+        check(graphs == 101 && nodes == 18866483 && tried == 1221965 && exceptions == 12);
+}
+
+int main() {
+    run(3);
+    run(4);
 }
