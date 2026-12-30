@@ -1,0 +1,106 @@
+# How much dimension do four covering bases require?
+
+**The general existence problem is open.** The current bounds are **at least
+7** for any four-cover Kochen–Specker set and **at least 21** if there is
+no pairwise nonorthogonal transversal. The first open dimension on the
+second route, where every transversal misses an internal basis, is seven.
+The arguments work over the complex numbers.
+
+## Why orthogonal rank addresses both routes
+
+Let $G$ prescribe orthogonality on four disjoint groups of $d$ vertices.
+Each group is a clique. A transversal takes one vertex per group, with
+no prescribed orthogonality between any two selections. A colouring
+is such a transversal meeting every $d$-clique. On Route A there are
+no transversals. On Route B they exist but each misses a $d$-clique.
+
+Write $\xi_{\mathbb C}(G)$ for the least dimension in which every vertex
+can be assigned a unit vector satisfying the prescribed orthogonalities.
+The four cliques give $\xi_{\mathbb C}(G)\ge d$. Equality makes every
+$d$-clique a complete basis, so a colouring of the resulting rays would
+pull back to a graph colouring of the stated kind. This remains true
+with extra orthogonalities and repeated nonadjacent labels. Conversely,
+a genuine KS union supplies such a graph with equality.
+
+Thus the general nonexistence question is precisely whether **every**
+such uncolourable graph has a strict dimension gap. Failure to realize
+an exact zero pattern alone would give a weaker conclusion.
+
+## What is settled for the examples
+
+| Graph | Cover size | Least real and complex dimension |
+|---|---:|---:|
+| Route A, Shrikhande construction with $r$ copies | $4r$ | $\lceil16r/3\rceil$ |
+| Route B, first construction with $r$ copies | $8r$ | $\lceil28r/3\rceil$ |
+| Route B, second construction with $r$ copies | $8r$ | $9r$ |
+
+Here each original vertex is replaced by $r$ mutually orthogonal copies,
+with all orthogonalities between groups retained. The two example graphs
+in [§5.4](../RESULTS.md) use $r=1,2$ respectively, giving **10 versus 8**
+and **18 versus 16**. Their elementary graph bounds equal the cover size.
+The [sharp lower bounds](orthogonal_rank.md) use traces of products
+of projections and the projection left over by each orthogonal clique.
+Integer certificates cancel all unknown pair and triangle coefficients.
+Explicit coordinate assignments attain the bounds. These higher-dimensional
+assignments do not make the covering cliques complete measurements.
+
+## Two concrete research targets
+
+* **Route B in dimension seven.** [The support reduction](six_dense.md)
+  and [21 integer certificates](support3/README.md) exclude a transition
+  row with at most three nonzero entries through dimension eight. In
+  dimension six the two remaining blocker shapes are both impossible
+  by independently checked SAT proofs. In dimension seven [one ray must
+  see exactly four rays in each of two other covers](seven.md). Only
+  blocker shapes $3+2+2$, $3+2+1+1$ and $2+2+2+1$ remain. A next test
+  can fix those two four-element supports at the same ray and derive
+  the local projection equations there.
+* **Route A in dimension 21.** [Counting triangles](triangle_count.md)
+  forces a 31- or 32-event neighbourhood, itself a three-context GHZ
+  paradox. [Every local support has size 10–12](route_a_extensions.md).
+  The possible small neighbourhoods therefore have sizes $(10,10,11)$,
+  $(10,10,12)$ or $(10,11,11)$. Excluding just these shapes in dimension
+  21 with the four-cover overlap cap would raise the bound to 22. Proving
+  event minimality of H33 would also suffice. Neither implication settles
+  the unrestricted question.
+
+There are separate [parity bounds](parity_bounds.md). After taking the
+symmetric difference with the four covers, a parity proof has at least
+11 bases, or at least 13 below dimension 20.
+
+## A family where strict rank gaps can be proved
+
+Use four copies of the prime field and require the allowed nonorthogonality
+graph to be invariant under simultaneous translations and multiplication
+by nonzero $e$-th powers. For $e\le5$ and any prime $p$ with $e\mid p-1$,
+[every such four-partite graph with no transversal](multiplier_templates.md)
+forces orthogonal rank at least $p+1$ on its complement. Extra zeros can
+break the symmetry. When the *actual* graph has this symmetry, a single
+transversal already gives a colouring by translation averaging.
+
+For $e=6$, 6,764 of 6,770 enumerated actual support patterns are excluded.
+The [six remaining patterns](index6/README.md) occur at primes 1033,
+1297, 2089, 2281, 2341 and 3457. Their survival gives no construction.
+At primes 1801 and 1933 exact rational witnesses pass the specified
+[aggregated fourth-order tests](multiplier_fourth_witness.md) while
+[fifth-order products](multiplier_fifth.md) give exact contradictions.
+
+## Reproduction
+
+Run these commands from the repository root with Python assertions enabled.
+The first three use the Python standard library. The last rebuilds the
+multiplier lists, checks rank certificates and includes the first three
+checks. It needs Bash, GNU C++17, xz, Python 3 and NumPy.
+
+```sh
+python3 ks/route_b_exact.py
+python3 -I ks/support3/check.py
+python3 -I ks/flat_by_pair.py
+bash ks/check_dimension.sh
+```
+
+The two large SAT proofs are regenerated separately with python-sat and
+drat-trim using the [dimension-six instructions](six_dense.md#reproduction).
+Both returned `s VERIFIED`. The certificates check the finite calculations.
+The mathematical reductions and the SAT encoding remain part of the proof
+to review.
