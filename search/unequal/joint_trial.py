@@ -20,6 +20,7 @@ import joint_strength
 import joint_triples_threshold
 import joint_triples_witness
 import joint_two_x
+import joint_walk
 
 
 def extra(s, x, name, test, **kwargs):
@@ -101,6 +102,8 @@ def report(s, x):
             full=True,
             threshold=q,
         )
+    if any(key[0] == "pair_t2" for key in s.ids):
+        extra(s, x, "walk tallies", joint_walk.apply)
     by_mark = {}
     for (o, d, tag), row in joint_endpoint.balances(s):
         value = abs(sum(x[i] * v for i, v in row.items()))
