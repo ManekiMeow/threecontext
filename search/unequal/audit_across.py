@@ -112,7 +112,7 @@ def conditions(z, sizes, matrix):
     perms = set(map(tuple, z.autos))
     assert {tuple(p[q[i]] for i in V) for p in perms for q in perms} == perms
     for p in perms:
-        assert all({p[i] for i in C} == set(C) for C in z.C)
+        assert {frozenset(p[i] for i in C) for C in z.C} == set(map(frozenset, z.C))
         assert [sizes[p[i]] for i in V] == sizes
         assert [[matrix[p[i]][p[j]] for j in V] for i in V] == matrix
     checked = check_entries(z, matrix)
@@ -177,8 +177,8 @@ def conditions(z, sizes, matrix):
             else:
                 v = [(1, (i, h)), (-1, (flip[i], flip[h]))]
             j = len(found)
-            if entry(v, v) == block[j][j] and all(
-                entry(v, w) == block[j][k] for k, w in enumerate(found)
+            if entry(v, v) == linear([(1, block[j][j])]) and all(
+                entry(v, w) == linear([(1, block[j][k])]) for k, w in enumerate(found)
             ):
                 found.append(v)
                 if len(found) == len(block):

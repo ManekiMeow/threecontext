@@ -59,7 +59,7 @@ These restrictions give the following table, omitting $t_4=0$.
 Use the [grouped projection inequalities](SEVEN_SHADOW.md#verification)
 with the eight marked rows and columns as singletons. Group $W$ and
 $T\setminus Y$ separately, and split off $x$ from $S$. Use the above
-contacts on $Y,U$ and all contacts of $x$. Nine of the eleven rows of
+contacts on $Y,U$ and all contacts of $x$. Nine of the eleven entries in
 the partition list give integer contradictions at this stage.
 
 * For $s=1$, $t=2222$, the sole member of $E$ sees every position of
