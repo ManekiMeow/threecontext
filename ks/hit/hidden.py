@@ -12,7 +12,7 @@ from pathlib import Path
 from math import ceil
 
 
-def build(k, degree=False):
+def build(k, degree=False, fixed=False, fix_label=False):
     """Use total dimension, or keep only words involving a retained group."""
     assert k in (1, 2, 3) or (degree and k == 4)
     mask = (1 << k) - 1
@@ -28,7 +28,11 @@ def build(k, degree=False):
     letters = [I] + list(range(w + 1))
     sym = []
     for perm in permutations(range(3)):
+        if fixed and perm[0] != 0:
+            continue
         for lab in permutations(range(k)):
+            if fix_label and lab[0] != 0:
+                continue
             sym.append(
                 [
                     cells.index(
@@ -167,6 +171,11 @@ def build(k, degree=False):
         middle = letters
         if degree and not any(all(x in anchors for _, x in op) for op in (q, r)):
             middle = anchors
+        elif degree and k == 4 and not any(
+            op in (((1, w),), ((1, I),)) for op in (q, r)
+        ):
+            # A smaller principal submatrix suffices with four labels.
+            middle = [I] + anchors
         ls = [i for i in middle if entry(q, r, i, i)]
         if ls:
             blocks.append((len(ls), [entry(q, r, i, j) for i in ls for j in ls]))
@@ -193,6 +202,17 @@ def build(k, degree=False):
         for b in extra:
             b.update(gap)
             ineq.append(b)
+        if k == 2 and (fixed or fix_label):
+            info = [mon(x) for x in retained]
+            return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap, info
+        if fixed:
+            # At least eight retained vertices of rank r, with r >= q.
+            assert k == 1
+            first = C()
+            for x in covers[0]:
+                first.update(mon(x))
+            first.subtract({i: 8 * v for i, v in W.items()})
+            return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap, first
         return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap
     return blocks, linear, list(unique(ineq)), len(keys), W, T, gap
 
@@ -232,9 +252,41 @@ def case(k, m, d, a, degree=False):
     return B, L, H + [row], n, next(iter(w))
 
 
+def degree8():
+    B, L, H, n, w, N, g, first = build(1, True, True)
+    row = C({i: 355 * v for i, v in w.items()})
+    row.subtract({i: 16 * v for i, v in N.items()})
+    row.subtract({i: 64 * v for i, v in g.items()})
+    return B, L, H + [row, first], n, next(iter(w))
+
+
+def degree18():
+    for first in (False, True):
+        B, L, H, n, w, N, g, cells = build(2, True, first, not first)
+
+        def combination(a, *pairs):
+            v = C({i: a * x for i, x in w.items()})
+            for col, coeff in zip(pairs[::2], pairs[1::2]):
+                v.update({i: coeff * x for i, x in col.items()})
+            return v
+
+        def model(limit, *equalities):
+            row = combination(36, N, -2, g, -8)
+            return B, L + list(equalities), H + [row, limit], n, next(iter(w))
+
+        if not first:
+            # First label only in at least five vertices.
+            yield "exclusive", model(combination(-5, cells[1], 3))
+            continue
+        total = sum(cells[:4], C())
+        yield "seven", model(combination(-7, total, 1))
+        six = combination(0, N, 1, total, -3)
+        yield "even", model(combination(-4, cells[0], 1, cells[3], 1), six)
+
+
 cases = [(1, 63, 5, 0), (2, 83, 8, 3), (3, 15, 2, 3)]
 
-degrees = [(1, 43, 2, 4), (2, 35, 2, 4), (3, 29, 2, 8)]
+degrees = [(1, 43, 2, 4), (2, 35, 2, 4), (3, 29, 2, 8), (4, 22, 2, 32)]
 
 
 if __name__ == "__main__":
@@ -247,14 +299,26 @@ if __name__ == "__main__":
         with lzma.open(Path(__file__).with_name(f"{name}{k}.xz"), "rt") as f:
             certificate = json.load(f)
         base, err = check(inputs, certificate)
-        limit = ceil(m / d)
+        limit = ceil(m / d) + int(degree and k == 4)
         assert base + limit * err < 0
         if degree:
             # Raising t by 1/e in the final row changes only the
-            # root coefficient. The moment bound is unchanged.
-            e = {1: 2, 2: 8, 3: 8}[k]
+            # root coefficient. For k=4 the moment bound is raised from 11 to 12.
+            e = {1: 2, 2: 8, 3: 8, 4: 4}[k]
             assert m * e + 1 <= limit * d * e
             assert e * (base + limit * err) + certificate[1][-1] < 0
         print(
             f"{name} k={k}: {len(inputs[0])} Gram matrices, {inputs[3]} moments, upper bound {base+limit*err}"
         )
+    with lzma.open(Path(__file__).with_name("degree8.xz"), "rt") as f:
+        base, err = check(degree8(), json.load(f))
+    assert base + 23 * err < 0
+    print("degree k=1, eight in first cover", base + 23 * err)
+    for test, inputs in degree18():
+        with lzma.open(Path(__file__).with_name(f"degree18_{test}.xz"), "rt") as f:
+            certificate = json.load(f)
+        base, err = check(inputs, certificate)
+        # Raise 36 to 36 + 1/9 in the penultimate inequality.
+        bound = 9 * (base + 19 * err) + certificate[1][-2]
+        assert bound < 0
+        print("degree k=2, n=18", test, bound)

@@ -3459,10 +3459,13 @@ among any three rows.
 
 **[Degree versus dimension](ks/hit/degree.md).** Suppose a transversal through a
 vertex of allowed degree m cannot hit k further d-cliques missing it.
-For k = 1, 2, 3 respectively, any rank-r representation of the
+For k = 1, 2, 3, 4 respectively, any rank-r representation of the
 prescribed orthogonalities has D/r − d strictly greater than
-(87−4m)/364, (281−16m)/1469, (233−16m)/1526. These hold in every dimension.
-At D = dr one needs at least **22, 18, 15 neighbours**, respectively.
+(87−4m)/364, (281−16m)/1469, (233−16m)/1526, (89−8m)/879.
+In the first two cases a count by covers and memberships gives
+additional bounds of 3/1484 for m ≤ 22 and 1/1697 for m ≤ 18.
+These hold in every dimension. At D = dr one needs at least
+**23, 19, 15, 12 neighbours**, respectively.
 Only trace products containing the root or a retained group enter the
 proof, so the rounding bound is independent of the ambient dimension.
 
