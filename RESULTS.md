@@ -1855,7 +1855,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 | | Route A (K4-free) | Route B (K4s exist, all blocked) |
 |---|---|---|
 | dimension | [d ≥ 21](ks/triangle_count.md) (§5.9) | d ≥ 6 (Theorem 5.10) |
-| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis (≥ 12 in the other two if one has exactly 9); all cross overlaps ≤ 1/3 (Lemma 5.9) | lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
+| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis (≥ 12 in the other two if one has exactly 9); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover](ks/six_dense.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
 | internal bases | irrelevant | blockers meet ≥ 3 covers (Lemma 5.5) |
 | symmetry | allowed; with a group transitive on every cover, KS iff one ray's neighbourhood is triangle-free (Corollary 5.7) | no group transitive on all four covers (Corollary 5.7) |
 | orthogonality graph | may be regular or vertex-transitive, never strongly regular (Theorem 5.11) | never strongly regular, vertex-transitive (Theorem 5.12) or doubly Hoffman-tight regular (Proposition 5.13) |
@@ -2108,8 +2108,7 @@ d ≤ 5 by SAT.
     * the blockers are encoded with selection variables instead of one variable per d-subset;
     * unique completion and span equalities are added lazily (CEGAR);
     * it is about 10× smaller (228k static clauses at d = 5) and settles d = 4 in 3 s (both shapes UNSAT);
-    * it is the intended tool for d = 6, where the first encoding does not fit (the five shapes there are 411,
-      321, 222, 3111 and 2211).
+    * it provides an alternative for d = 6, where the unrestricted first encoding does not fit.
   * Soundness: `ks/smalld_soundness.py` fixes the variables to the patterns of genuine configurations, and every
     geometric clause is satisfied. The configurations tested:
     * disjoint bases from the {0, ±1} alphabet, hill-climbed to have 3–5 internal bases meeting ≥ 3 covering bases
@@ -2131,6 +2130,12 @@ d ≥ 6 (previously d ≥ 5).
     contradicts Theorem 5.10.
   * At d = 5, adding completion and span clauses lazily is slower than adding them all at once. So for d = 6 a
     hybrid is the better design: completion clauses static, span clauses lazy.
+
+**A restriction for both routes.** [The two-context coupling argument](ks/six_dense.md) shows that
+every ray has at least three nonorthogonal neighbours in each other cover. This rules out shape 411 at d = 6.
+If all supports had size at least four, only 222 and 2211 could block. Both cases are UNSAT in
+[`ks/six_dense.py`](ks/six_dense.py), with independent DRAT verification. Thus **any dimension-six example
+must have a row with exactly three nonzero entries** in a change of basis matrix.
 
 **Alphabet search, d = 6** (`ks/alphabet6.py`, `ks/ks4search.py`). All 1365 rays with entries in {0, 1, ω, ω²} and
 their 1609 bases. Local search over 4-tuples of bases, counting all internal bases and KS colourings exactly by SAT:
@@ -3746,9 +3751,9 @@ Collected from the sections above, with pointers to the tools.
 **Route B, small dimension.**
 1. *Larger parity proofs.* Can the [eleven-label obstruction](ks/parity_bounds.md) be extended to all dimensions?
    In dimension six the first remaining case after toggling the cover has thirteen labels (§5.12).
-2. *d = 6 in general* (24 rays, the dimension of the 21-ray set). Run `ks/smalld_cegar.py` over the five blocker
-   shapes 411, 321, 222, 3111 and 2211, with completion clauses static and span clauses lazy (§5.3). The outcome is
-   either a 24-ray example or d ≥ 7.
+2. *d = 6 in general* (24 rays, the dimension of the 21-ray set). Fix one row of support exactly three
+   by the [support restriction](ks/six_dense.md). The possible blocker shapes are 321, 222, 3111 and 2211.
+   The two dense cases of §5.3 leave all four shapes open when a support of size three occurs.
 3. *Realizability inside the search.* Test each SAT model with `ks/realize.py` (only the prescribed zeros need
    fitting, by Lemma 5.2) and block unrealizable patterns by minimal unrealizable sub-patterns, proved with Gröbner
    bases as in Li–Bright–Ganesh's minimum-KS work. Stronger clauses could come from zero patterns of unitaries and
