@@ -40,11 +40,10 @@ were renumbered on 8 December 2026. Scripts, logs and briefings still use the ol
 | (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). **Contexts (10,10,10), and with them dimension 19, are excluded completely (Theorem 1.16).** The earlier partial results on this case do not use the computer-assisted theorem: a dimension-19 realization would have no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). In all four partitions below 33 events, every pair involving a 10-event context meets only in ψ and has exactly nine principal-angle blocks (Corollaries 3.56, 3.62, 3.66), and no pair of contexts is exact (Lemma 3.65). In these partitions, with all probabilities positive, pair supports with a 10-event context are connected in every dimension (Proposition 3.82), and a 10-event context has at most one event with a single neighbour in another context, of probability at most 1/25 (Proposition 3.83). If Ω has rank one on a context of a dimension-19 realization, the three subspaces are real in a suitable basis, and the pair support of the other two contexts has maximum degree at least 4 (Proposition 3.84, Corollary 3.85). In dimension 19 every probability would exceed 1/326, and each combination Y_XY − Y_XZY_ZY of overlap matrices would have rank 9 with no vanishing 9 × 9 minor (Theorem 3.94, Proposition 3.100). An event a with a single neighbour b in another context would be joined by 3-paths to at least eight of the other nine events of its context, and b would have exactly four neighbours in the context of a unless c_a > 0.045c_b (Proposition 3.116). Further partial results have numbers that end in a letter (from the branch `research/ghz31-32`, see the note in §3): for example, in (10,10,10) every event has total degree at most nine (Theorem 3.93m), and between any two contexts of ten events some event has at least four neighbours (Theorem 3.22e). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. The pair reduction gives certified GHZ graphs with contexts (11,11,14) (36 events), (11,11,16) and (10,11,29) (§3.10). |
 | (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 31 rays in the other bases, and the dimension must be at least **21** by the [global triangle count](ks/triangle_count.md) in §5.9. Dimension 21 would require a 31- or 32-event three-context paradox. The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.3, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.6–5.7):**
-* e = 2 and e = 3 give no example for any p (Theorem 5.15, Corollary 5.17).
-* e = 4 gives exactly ten skeletons passing the conditions of §5.7 (Theorem 5.18; p = 97 to 457, 388 to 1828 rays).
-* e = 5 gives 19 and e = 6 at least 111.
+* [**No multiplier-family KS graph for any prime p and index e ≤ 5**](ks/multiplier_theorem.md) (§5.7, computer-assisted). Exact neighbourhood certificates exclude 829 support patterns and [shared projector moments](ks/multiplier_moments.md) exclude the other 29. The latter include the ten index-4 and nineteen index-5 patterns that passed the earlier census.
+* At index 6 the earlier census listed at least 111 candidates. The general existence question remains open.
 
-These conditions do not suffice for exact-support realizability: Proposition 5.21 excludes the p = 97 pattern for arbitrary complex overlaps. No realization was found numerically, but the searches are only weak evidence (Section 5.8). Flat realizations are excluded for p = 97 by a counting proof (Proposition 5.19). **KS-uncolourable skeletons without a realization exist** (Section 5.8, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.9. **Proposition 5.20 (§5.9)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.10), so it does not exclude that candidate either. Section 5.11 shows that phase parity is exhausted on the other candidates. Section 5.12 and the [parity bounds](ks/parity_bounds.md) require at least eleven bases after toggling the covers, and at least thirteen in dimensions below sixteen. Section 5.13 gives a local colouring criterion (Proposition 5.25), shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29. |
+**KS-uncolourable skeletons without a realization exist** (Section 5.8, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.9. **Proposition 5.20 (§5.9)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.10), so it does not exclude that candidate either. Section 5.11 shows that phase parity is exhausted on the other candidates. Section 5.12 and the [parity bounds](ks/parity_bounds.md) require at least eleven bases after toggling the covers, and at least thirteen in dimensions below sixteen. Section 5.13 gives a local colouring criterion (Proposition 5.25), shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29. |
 
 ---
 
@@ -1863,7 +1862,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 | Pauli eigenbases | impossible (Theorem 5.8) | impossible (Theorem 5.8) |
 | parity proofs | — | [≥ 11 after toggling the four covers, ≥ 13 if d < 16](ks/parity_bounds.md) (§5.12) |
 | built from H33 | impossible (Theorem 5.30) | every completion in d = 20 with the GHZ ray ψ in the fourth cover is colourable (Theorem 5.32) |
-| candidates | many skeletons pass every combinatorial and local test (Theorem 5.18); p = 97 excluded by phases (Proposition 5.21); none realized | [exact ranks 10 and 18](ks/orthogonal_rank.md) for two graphs with cover sizes 8 and 16 that pass both theta tests |
+| candidates | [all multiplier families with e ≤ 5 excluded](ks/multiplier_theorem.md), including the ten graphs of Theorem 5.18 | [exact ranks 10 and 18](ks/orthogonal_rank.md) for two graphs with cover sizes 8 and 16 that pass both theta tests |
 
 **How this section is organised.**
 * §§5.1–5.4, both routes: the covers are disjoint, which internal bases matter, no example in d ≤ 5, and what graph
@@ -2438,7 +2437,7 @@ passes every test we have.
     matrices that are complex weighing matrices W(137, 34);
   * every non-orthogonal pair has exactly 6 + 6 common non-orthogonal rays, just above the flat bound √34 = 5.83 per
     basis.
-* Realizability in ℂ¹³⁷ (548 rays) is open:
+* The [four-projector calculation](ks/multiplier_moments.md) excludes realizability in ℂ¹³⁷ (548 rays). Earlier observations follow.
   * Douglas–Rachford on the 548 × 548 Gram matrix (`cayley4.realize` projections) does not converge. From four
     random starts (two run to 3000 iterations, two to 900) it plateaus at residual ≈ 15.7. With the overlaps forced
     flat (modulus 1/√34 on the pattern), two runs of 2000 iterations plateau at ≈ 27.3. A d = 137 control with a
@@ -2452,7 +2451,7 @@ passes every test we have.
     and 3. So for every x the spans of {(2, x + 3H₄)} and {(3, x + 3H₄)}, both 34-dimensional, meet in at least 2
     dimensions; likewise for bases 0, 1 with (2, x), (3, x).
 * None of these points is evidence against realizability (§5.8): DR also stalls on a realizable control, the
-  covariant case is special, and the parameter count also fails for the realizable control. Realizability is open.
+  covariant case is special, and the parameter count also fails for the realizable control. The proof uses the shared moments.
 
 **The candidate is one member of a family.** I scanned every pattern in which each S_kl is a single class of index 4
 (4⁶ patterns, up to multiplying by a generator) for the primes p ≡ 1 mod 4 with 41 ≤ p ≤ 229, through (DEG), (K4),
@@ -2573,7 +2572,7 @@ up to multiplying by a generator:
 exactly; ϑ = 3 is a numerical SDP value. The all-H₄ members are the most symmetric possible: all four bases are
 equivalent under graph automorphisms.
 
-**Beyond e = 4: the families grow** (logs in `ks/multiplier_runs/`). Isomorphism is basis
+**Beyond e = 4: more graphs pass the earlier tests** (logs in `ks/multiplier_runs/`). Isomorphism is basis
 permutations together with multiplying by a generator.
 * **e = 5.** The single-class scan is complete up to p₀ = 31126; K4-free patterns end at p = 941.
   * Single-class survivors of every condition: **ten classes**, at p = 191, 211 (two), 241, 251 and 281, and the
@@ -2592,6 +2591,18 @@ permutations together with multiplying by a generator.
     undecided.
 * So the multiplier families are empty for e ≤ 3, give ten skeletons for e = 4, and grow with e. All of these pass
   the earlier screens used for the census. Proposition 5.21 shows that these conditions are insufficient for exact-support realizability.
+
+**Theorem 5.18a (computer-assisted). No four-cover KS graph belongs to F(p,e) with e ≤ 5.**
+This holds for every prime p and includes unions of classes with or without zero.
+The [full proof and reproduction commands](ks/multiplier_theorem.md) use a fresh enumeration
+through the integer bounds of Proposition 5.16. It leaves 15, 151 and 692 support patterns at
+indices 3, 4 and 5 respectively. Integer neighbourhood certificates exclude 829 of these 858.
+The [remaining 29 certificates](ks/multiplier_moments.md) couple the neighbourhoods by sharing
+real traces of projector products. In particular these 29 graphs still fail if more zeros
+are allowed. The enumeration requires the actual graph to have the multiplier symmetry.
+No unitary implementation of the graph automorphisms is assumed.
+
+**Earlier realizability searches.** The calculations below predate Theorem 5.18a.
 
 **Realizability: calibration first** (`ks/realize_search.py`).
 * The control is four bases of (ℂ²)⁶, basis k a Hadamard on a set Q_k of qubits with |Q_k Δ Q_l| = 4. It has
@@ -2765,7 +2776,7 @@ satisfies (K4), (DEG), (C2), (C4) and (TRI), and has ϑ < 3 at some basis:
 * The symmetric optimum (moduli 1/24, edge entries 1/360) satisfies the extra convex cuts from Lemma 1.1
   (probabilities ≤ 1/9) and Lemma 5.9 (|⟨c|c′⟩| ≤ 1/3).
 
-The pair-block phase argument of §5.11 bypasses the local theta face at p = 97.
+The pair-block phase argument of §5.11 excludes exact support at p = 97. The [four-projector proof](ks/multiplier_moments.md) also excludes every subpattern.
 
 **Small d.** By Corollary 1.18, a skeleton with d ≤ 19 that passes the local test would be
 locally consistent yet unrealizable. There is none among small Cayley skeletons. Already the combinatorial encoding (K4, DEG, C2, C4, TRI,
@@ -2974,7 +2985,7 @@ by unimodular row reduction (log `ks/cocycle_phase.log`). It reproduces the p = 
 certificate, and p = 97 is the only stored candidate for which the system is non-empty. In the other 19, every entry
 of every product U_kl U_lm that has a path has at least four (p = 191, e = 5), and elsewhere at least six. So there are
 no two-term cancellations and no forced single products, and no argument from short cancellations can exclude these
-supports. Excluding them would need bounds on the magnitudes, not phase parity.
+supports. The shared moment proof in Theorem 5.18a now excludes them all.
 
 ### 5.12 Route B: parity proofs and the nine-label normal form
 
@@ -3747,15 +3758,11 @@ Collected from the sections above, with pointers to the tools.
    pure roots with exact Born marginals do not always work.
 
 **Route A.**
-5. *Realizability of the zoo* (§§5.6–5.8). Phase parity is exhausted on it (§5.11), so excluding the remaining
-   skeletons needs bounds on magnitudes. Options: a global argument for p = 97 through several neighbourhoods
-   (4-cycle relations through orthogonal pairs, with moduli free), or for a strict subpattern of p = 97; an extension
-   of Proposition 5.19 to p = 137 and the all-H₄ members; a search calibrated on a non-flat, non-product control of
-   comparable size (planting such a control is itself the hard part); level 2 of the rank hierarchy with the
-   Z_p ⋊ H₄ symmetry at p = 97, which cannot see the local test but might see a global obstruction.
-6. *More symmetric families.* Resume the undecided multiplier instances, the h = 2 instances and the group family
-   (`ks/cayley4_run.py` resumes from `ks/cayley4_runs/` or `ks/cayley4_mult/`; `--only` selects jobs). Finish the
-   e = 5, 6 scans up to p₀(e) = 31126 and 105841.
+5. *Beyond index five.* Extend the [multiplier theorem](ks/multiplier_theorem.md)
+   to larger indices. Which surviving graphs require projector products of length five or more?
+6. *More symmetric families.* Resume the h = 2 instances and the group family
+   (`ks/cayley4_run.py` resumes from `ks/cayley4_runs/` or `ks/cayley4_mult/`).
+   The single-class scans at e = 5, 6 are complete (§5.7).
 7. *Non-regular monomial symmetry.* By Corollary 5.7 a covariant configuration is KS iff one ray's neighbourhood is
    triangle-free. Take a finite group G, a representation ρ of degree d ≥ 20 and four inequivalent monomial
    structures ρ ≅ Ind_{H_k}^G χ_k (H_k of index d, χ_k linear). Overlaps follow from Mackey theory:
