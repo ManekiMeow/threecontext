@@ -78,6 +78,11 @@ def main():
     source.add_argument("--load", type=Path, help="reuse the given proposal")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument(
+        "--lists",
+        action="store_true",
+        help="six-degree model with the new list restrictions",
+    )
+    mode.add_argument(
         "--hub",
         action="store_true",
         help="twos in the eleven with centered neighbor sums",
@@ -126,13 +131,18 @@ def main():
 
     reduced = (
         args.witness
+        or args.lists
         or args.matched
         or args.frames
         or args.two_x
         or args.balanced
         or args.hub
     )
-    if args.two_x or args.balanced or args.hub:
+    if args.lists:
+        import joint_six_profile
+
+        s = joint_six_profile.base()
+    elif args.two_x or args.balanced or args.hub:
         import joint_two_x
 
         s = joint_two_x.hub() if args.hub else joint_two_x.base(balanced=args.balanced)

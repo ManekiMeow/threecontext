@@ -141,3 +141,48 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
 
 If an exact certificate is written use
 `python3 -B -S joint_six.py --witness --file plus.json.gz --compare`.
+
+## Result of the witness test
+
+The solver returned `AlmostSolved` at iteration 51 after 11,537
+seconds, with objectives about $6.5032\cdot10^{-7}$ and
+$5.7161\cdot10^{-7}$. The fitted integer upper endpoint in units
+of $2^{-50}$ was
+$$
+-2358048071753126303683060699821506560
++355876505418295262064990808221407112397
+=353518457346542135761307747521585605837.
+$$
+This is **inconclusive**. The first term was negative but the bound
+on the residual coefficients more than cancelled it.
+
+Use `python3 -B joint_trial.py witness plus.npz` to diagnose the
+approximate point. It gives a mean of 1.167969 events with a six,
+of which 0.145033 start in the eleven. Of the 465 unordered event
+pairs it assigns weight about 0.096217 to profiles violating the
+new degree or edge conditions and a further 0.802111 to profiles
+violating the [list tests](SIX_PROFILES.md). These are sums of
+frequencies times sampling multiplicities. Across the six physical
+orders, use $ab/2$ for two marks in different contexts and
+$a(a-1)/4$ in the same context. The extra factor two in the second
+denominator accounts for exchanging the two unmarked contexts.
+
+The point also violates all eight omitted population projection
+matrices, both compressed [center tests](JOINT_HUB.md), and the
+[walk identities](JOINT_WALK.md) with maximum coefficient-normalized
+error about 0.00149. The [matching test](JOINT_SELECTED.md) at
+level two shows what the extra three columns contribute. Combining
+labels by the two flags for degree at least four, the least eigenvalues
+in the two orders with targets of size ten and eleven were as follows.
+
+| Target | Original five columns | Plus two selected columns | All eight |
+| --- | ---: | ---: | ---: |
+| 10 | 1.146 | -5.009 | -10.51 |
+| 11 | 2.278 | 0.139 | -0.934 |
+
+These values are specific to the candidate and the scaling. They
+motivate the [next system](SIX_PROFILES.md#joint-test-on-the-reduced-tables),
+which builds successfully with 49,901 coordinates, 13,665 equations,
+89,866 nonnegative forms and 8,238 Gram blocks. The new system has
+not been solved. It does not impose all the omitted population
+projection tests.

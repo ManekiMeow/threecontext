@@ -124,8 +124,10 @@ def binary_weights(s):
                 )
 
 
-def base(*, witness=False):
-    s = common(profiles(), 3, 6, "side" if witness else "full")
+def base(*, witness=False, rows=None):
+    s = common(
+        profiles() if rows is None else rows, 3, 6, "side" if witness else "full"
+    )
     n = len(s.ids)
     joint_triples_packing.apply(s)
     joint_triples_cover.apply(s, partner=True)
@@ -151,6 +153,11 @@ def base(*, witness=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--lists",
+        action="store_true",
+        help="six-degree model with the new list restrictions",
+    )
     mode.add_argument(
         "--hub",
         action="store_true",
@@ -183,7 +190,11 @@ def main():
     args = parser.parse_args()
     if not __debug__ or (args.compare and not args.file):
         parser.error("enable assertions and supply a file for comparison")
-    if args.two_x or args.balanced or args.hub:
+    if args.lists:
+        import joint_six_profile
+
+        s = joint_six_profile.base()
+    elif args.two_x or args.balanced or args.hub:
         import joint_two_x
 
         s = joint_two_x.hub() if args.hub else joint_two_x.base(balanced=args.balanced)

@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 import joint_endpoint
+import joint_five_cover
 import joint_high
 import joint_hub
 import joint_low
@@ -14,7 +15,9 @@ import joint_neighbor_projection
 import joint_neighbor_root
 import joint_population
 import joint_same
+import joint_selected
 import joint_six
+import joint_six_profile
 import joint_spectral
 import joint_strength
 import joint_triples_threshold
@@ -104,6 +107,34 @@ def report(s, x):
         )
     if any(key[0] == "pair_t2" for key in s.ids):
         extra(s, x, "walk tallies", joint_walk.apply)
+    for j in (1, 2, 3):
+        extra(
+            s,
+            x,
+            f"selected matching level {j}",
+            joint_selected.apply,
+            full=True,
+            levels=(j,),
+        )
+    for o in sorted(s.views):
+        if o[0] <= o[2]:
+            for level in (1, 2):
+                labels, block = joint_selected.build(
+                    s, o, level, group=lambda d: (d[0] >= 4, d[1] >= 4)
+                )
+                if not labels:
+                    continue
+                G = np.array(
+                    [
+                        [sum(x[i] * v for i, v in row.items()) for row in line]
+                        for line in block
+                    ]
+                )
+                scores = []
+                for slots in (5, 7, 8):
+                    take = [i for i, (_, _, j) in enumerate(labels) if j < slots]
+                    scores.append(np.linalg.eigvalsh(G[np.ix_(take, take)])[0])
+                print("matching flags", o, "level", level, "5/7/8 columns", *scores)
     by_mark = {}
     for (o, d, tag), row in joint_endpoint.balances(s):
         value = abs(sum(x[i] * v for i, v in row.items()))
@@ -117,6 +148,7 @@ if __name__ == "__main__":
     models = {
         "high": joint_high.base,
         "six": joint_six.base,
+        "lists": joint_six_profile.base,
         "witness": lambda: joint_six.base(witness=True),
         "matched": lambda: joint_low.base(matched=True),
         "frames": joint_low.frames,
@@ -128,4 +160,12 @@ if __name__ == "__main__":
     p.add_argument("file", type=Path)
     args = p.parse_args()
     with np.load(args.file, allow_pickle=False) as data:
-        report(models[args.model](), data["x"])
+        system = models[args.model]()
+        point = data["x"]
+        report(system, point)
+        if args.model in ("six", "witness"):
+            print(
+                "unordered profile weights", joint_six_profile.diagnostic(system, point)
+            )
+            extra(system, point, "into-tens partitions", joint_six_profile.apply)
+            extra(system, point, "five positions", joint_five_cover.apply)
