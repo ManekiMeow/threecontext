@@ -14,6 +14,8 @@ python3 ks/dimension_bounds.py
 python3 ks/dimension_paths.py
 python3 -I ks/parity11.py
 python3 -I ks/support3/check.py
+python3 -I ks/support9/check.py
+python3 -I ks/support10/check.py
 python3 -I ks/flat_by_pair.py
 python3 ks/flat_density_check.py
 g++ -O3 -std=c++17 ks/nine_support.cpp -o "$work/nine_support"

@@ -56,17 +56,17 @@ every full clique. The exact minimum here is unknown.
 
 ## Two concrete research targets
 
-* **Route B in dimension nine.** [The support reduction](six_dense.md)
-  and [21 integer certificates](support3/README.md) exclude a transition
-  row with at most three nonzero entries through dimension eight. In
-  dimension six the two remaining blocker shapes are both impossible
-  by independently checked SAT proofs. In dimension seven [one ray must
-  see exactly four rays in each of two other covers](seven.md).
-  The [local Gram argument](double4.md) proves that any two support
-  sizes sum to at least nine. That excludes dimension seven and
-  supplies an essential constraint for the [dimension-eight
-  exclusion](eight.md). In dimension nine a ray seeing only three
-  rays of one cover must see at least six in each other cover.
+* **Route B in dimension nine.** The minimum number of contacts into
+  any other cover must be **four or five**. The [support reduction](six_dense.md)
+  and [the first set of certificates](support3/README.md) exclude
+  supports below four through dimension eight. An [endpoint
+  argument](support9/README.md) and a [chain argument](support10/README.md)
+  extend this to dimensions nine and ten. In the other direction, a
+  [colouring theorem](two_thirds.md) forces some support strictly below
+  two thirds of the dimension. The [local Gram argument](double4.md)
+  also proves that any two support sizes at a ray sum to at least nine.
+  That excludes [dimension seven](seven.md) and supplies an essential
+  constraint for the [dimension-eight exclusion](eight.md).
 * **Route A in dimension 21.** [Counting triangles](triangle_count.md)
   forces a 31- or 32-event neighbourhood, itself a three-context GHZ
   paradox. [Every local support has size 10–12](route_a_extensions.md).
@@ -132,7 +132,8 @@ python3 -I ks/flat_by_pair.py
 bash ks/check_dimension.sh
 ```
 
-The two large SAT proofs are regenerated separately with python-sat and
+The two large SAT proofs, now optional by [the two-thirds bound](two_thirds.md),
+are regenerated separately with python-sat and
 drat-trim using the [dimension-six instructions](six_dense.md#reproduction).
 Both returned `s VERIFIED`. The certificates check the finite calculations.
 The mathematical reductions and the SAT encoding remain part of the proof

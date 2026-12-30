@@ -2158,6 +2158,19 @@ In any dimension, two support sizes at the same ray must sum to at least nine.
    using rank and contact constraints. Every such list permits a colouring or violates
    a necessary condition for realization.
 
+**A dimension-independent upper bound on the minimum support.**
+If every ray sees at least two thirds of the rays of each other basis,
+[the union admits a colouring](ks/two_thirds.md). Intersecting blockers have
+many common rays. There are at most two classes of intersecting blockers.
+At equality a failed extension would create an additional basis disjoint
+from the blockers of both classes. This gives another proof of step 3
+after the support reduction, without SAT.
+
+**Dimensions nine and ten.** The [first-exchange argument](ks/support9/README.md)
+and [refinement of the chains](ks/support10/README.md) give minimum support at least
+four in both dimensions, using a further 1 and 22 integer certificates respectively.
+Thus in dimension nine the minimum must be **four or five**.
+
 **A restriction using the zero-weight rays.** If the positive parts of the remaining
 blockers lie in just two of the other covers and are [nested](ks/nested.md), there
 is a colouring through the root whenever it has at most five contacts in the third.
@@ -3839,9 +3852,9 @@ Collected from the sections above, with pointers to the tools.
 **Route B, small dimension.**
 1. *Larger parity proofs.* Can the [eleven-label obstruction](ks/parity11.md) be extended to thirteen
    labels after toggling the cover (§5.12)?
-2. *Dimension nine* (36 rays). Can the [three-coordinate argument](ks/support3/README.md)
-   be extended to dimension nine? The [two-support obstruction](ks/double4.md)
-   restricts the possible chains of projection identities.
+2. *Dimension nine* (36 rays). Can the [dimension-eight enumeration](ks/eight.md)
+   be extended to dimension nine? [The endpoint restriction](ks/support9/README.md)
+   and the [two-thirds theorem](ks/two_thirds.md) leave minimum support four or five.
 3. *Realizability inside the search.* Test each SAT model with `ks/realize.py` (only the prescribed zeros need
    fitting, by Lemma 5.2) and block unrealizable patterns by minimal unrealizable sub-patterns, proved with Gröbner
    bases as in Li–Bright–Ganesh's minimum-KS work. Stronger clauses could come from zero patterns of unitaries and
@@ -3971,7 +3984,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 ## Files
 
 * [Four-cover rank bounds](ks/orthogonal_rank.md), [global count](ks/triangle_count.md),
-  [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight.
+  [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md) and [dimension-ten](ks/support10/README.md) checks.
   Run `bash ks/check_dimension.sh` for the two Route B rank calculations, multiplier
   enumerations and integer verifiers. The dimension-six SAT checks and the optional
   parity sign-table checks have their own commands in the linked notes.

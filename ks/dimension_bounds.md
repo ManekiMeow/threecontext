@@ -65,6 +65,12 @@ assignment in dimension $m$ would be an uncolourable union of four
 bases. Repeated rays between covers would give a colouring by
 [§5.1](../RESULTS.md), and extra orthogonalities can only decrease the
 actual supports. Thus each condition gives a contradiction.
+For $m\le10$ even a single allowed support of size at most three gives
+a gap by the [short-chain certificates](support10/README.md).
+In the other direction, the [two-thirds upper bound](two_thirds.md)
+requires some *actual* support below $2m/3$. Additional zeros matter
+for this latter test.
+
 For rank-$r$ projections replace $m,s_i$ in the test and the lower
 bound by $rm,rs_i$. Resolve each projection into $r$ rays. A colouring
 would select at most one copy per vertex and hit the lift of every

@@ -119,6 +119,10 @@ earlier SAT search. For $d=6$ the two dense cases above finish the proof.
 
 ## A complementary bound when all supports are large
 
+The [two-thirds theorem](two_thirds.md) now gives the conclusion for all
+$d\ge3s$, including $d=6$, $s=2$. The earlier argument below is shorter
+in its narrower range.
+
 **Proposition.** Put $s\ge2$ and let $d=4s-1$ or $4s$. If every ray has
 at most $s$ zero coordinates in each other cover then the union is
 colourable. Thus a four-cover KS set in dimension seven must have a
