@@ -3442,7 +3442,10 @@ forbidden by the graph then [D/r > d + 2·10⁻⁹](ks/hit/complement/gap.md).
 In a shortest list of six bases for rays, [the
 three-factor trace inequality](ks/hit/disjoint.md) forces the two
 unions of three rows to intersect. In dimension ten the intersection
-has [at least four rays](ks/hit/threecross.md). A useful intermediate
+has [at least four rays](ks/hit/threecross.md), including a
+[nonorthogonal pair](ks/hit/crosscontact.md). Every ray occurring at
+least twice in the six must have [at least five contacts](ks/fourk6/README.md)
+in each other cover. A useful intermediate
 result in every dimension is that, for a shortest list of length at
 most eight, [at most d − 2 rays](ks/hit/line.md) can occur at least twice
 among any three rows.
@@ -4253,6 +4256,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
 * `ks/hit/eleven/four.py` checks the [four-row result in dimension eleven](ks/hit/eleven/four.md).
 * `ks/hit/complement/check.py` and `gap.py` check the [complementary triple theorem](ks/hit/complement/triple10.md) and its uniform gap at six rows.
+* `ks/fourfour/check.py` and `ks/fourk6/check.py` check the [support-four restriction for six rows](ks/fourk6/README.md).
 * `ks/hit/fourtriples/check.py` checks the [number of triple memberships](ks/hit/fourtriples/four.md).
 * `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten.
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).

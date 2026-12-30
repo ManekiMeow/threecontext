@@ -13,13 +13,17 @@ a dimension gap uniform in rank. There is also a [dimension-nine proof](triple.m
 and a [quantitative bound](sixgap.md) on the case of at most two
 memberships. In a shortest list with six rows, the [two unions of
 three rows must intersect](disjoint.md). In dimension ten there are
-[at least four rays in the intersection](threecross.md).
+[at least four rays in the intersection](threecross.md), including
+[a nonorthogonal pair](crosscontact.md).
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](hidden.md)
 to see that no ray can belong to four or more of the six. Every triply
 used ray must see at least five rays in each other cover by the
-[small-support theorem](../hit4/README.md).
+[small-support theorem](../hit4/README.md). In dimension ten the
+same restriction holds at [every doubly used ray](../fourk6/README.md).
+There is also a [count of singly used neighbours](few-singles.md)
+in terms of the squared overlap mass at a triply used ray.
 
 ## The case of at most two memberships
 

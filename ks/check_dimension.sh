@@ -25,6 +25,8 @@ python3 -I ks/hit/complement/gap.py
 python3 -I ks/hit/fourtriples/check.py
 python3 -I ks/hit/eleven/four.py
 python3 -I ks/hit4/check.py
+python3 -I ks/fourfour/check.py
+python3 -I ks/fourk6/check.py
 g++ -O3 -std=c++20 -DCOLUMNS=7 ks/three_chain.cpp -o "$work/three_chain"
 "$work/three_chain"
 python3 -I ks/flat_by_pair.py

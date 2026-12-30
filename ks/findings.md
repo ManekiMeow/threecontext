@@ -132,7 +132,10 @@ For rays in
 a shortest list of six, the [three-factor trace argument](hit/disjoint.md)
 forces the two triples of bases to have intersecting unions. In
 dimension ten [at least four rays](hit/threecross.md) must be in both
-unions. The proof combines [a sign identity](hit/sign3.md) on the
+unions, including a [nonorthogonal pair](hit/crosscontact.md).
+Every ray used at least twice among the six must have
+[at least five contacts per other cover](fourk6/README.md). The
+intersection proof combines [a sign identity](hit/sign3.md) on the
 common subspace with an inverse bound for a sum of projections.
 For a prescribed graph, failure to hit five given cliques forces
 [$D/r>d+(21-2d)/471$](hit/fivegap.md) through dimension ten, even
