@@ -19,6 +19,7 @@ def build(k, mode):
     ranks = mode if isinstance(mode, tuple) else None
     five, six, triple = mode == "five", mode == "six", mode == "triple"
 
+    four = mode in ("four", "fourpart", "fourpair")
     cross = mode in ("cross", "crosspart")
     mask = (1 << k) - 1
     w = 3 << k
@@ -32,12 +33,12 @@ def build(k, mode):
     I = -1
     G = []
     for pp in permutations(range(3)):
-        if mode in ("cover", "crosspart") and pp[0] != 0:
+        if mode in ("cover", "crosspart", "fourpart") and pp[0] != 0:
             continue
         for pm in permutations(range(k)):
             if (five or six or triple or cross) and pm != tuple(range(k)):
                 continue
-            if mode == "pair" and (pp[0] != pm[0] or pp[1] != pm[1]):
+            if mode in ("pair", "fourpair") and (pp[0] != pm[0] or pp[1] != pm[1]):
                 continue
             G.append(
                 [
@@ -65,6 +66,16 @@ def build(k, mode):
         + [lift(I) + tuple((-1, x) for x in q) for q in cliques]
         + [tuple((1, x) for x in q) + ((-1, w),) for q in cliques]
     )
+
+    if four:
+        assert k == 2
+        outside = [x for x in p if (x & mask) == 0]
+        doubles = [x for x in p if (x & mask) == mask]
+        singles = [x for x in p if (x & mask) in (1, 2)]
+        ops.append(
+            ((4, I),) + tuple((-2, x) for x in outside) + tuple((-1, x) for x in singles)
+        )
+        ops.append(((2, I),) + tuple((-1, x) for x in outside))
 
     if five or triple:
         doubles = [x for x in p if (x & mask) == mask]
@@ -195,6 +206,16 @@ def build(k, mode):
             f = mon(i)
             f.subtract(C({E((w, i)): 5 if triple else 9}))
             ineq.append(f)
+    if four:
+        # (O - D - I) W = 0 for the retained groups.
+        for i, j in product([I] + allv, repeat=2):
+            f = C()
+            for b in outside:
+                f.update(mon(w, b, i, j))
+            for b in doubles:
+                f.subtract(mon(w, b, i, j))
+            f.subtract(mon(w, i, j))
+            linear.append(f)
     seen = set()
     # Gram blocks of two-sided paths, one per symmetry orbit.
     for qi, ri in combinations_with_replacement(range(len(ops)), 2):
@@ -266,9 +287,11 @@ def limits(k, mode, d, extra):
         )
     if mode == "crosspart":
         rows.update(a=C({keys[(7,)]: 1}))
-    if k == 2 and mode == "pair":
+    if k == 2 and mode in ("pair", "fourpair"):
         rows.update(y=C({keys[(1, 6)]: 1}))
-    if k == 2 and mode == "cover":
+    if mode == "fourpart":
+        rows.update(z=C({keys[(4, 8)]: 1}))
+    if k == 2 and mode in ("cover", "fourpart"):
         rows.update(
             b=C({keys[(3,)]: 1}),
             o=C({keys[(0,)]: 1}),
@@ -333,6 +356,21 @@ def cases():
     yield "lowh", 3, "triple", 9, [dict(w=2, a=-3)]
     yield "lowO", 3, "triple", 9, [dict(w=3, f=-8), dict(w=4, o=-1)]
     yield "highO", 3, "triple", 9, [dict(w=3, f=-8), dict(w=-5, o=1)]
+    yield "four/joint", 2, "four", 10, [dict(c=-1)]
+    yield "four/ten", 2, "four", 10, [dict(w=9, u=-1)]
+    yield "four/single", 2, "fourpart", 10, [dict(w=1, x=-1)]
+    yield "four/omitted", 2, "fourpart", 10, [dict(w=1, o=-1)]
+    yield "four/five", 2, "fourpart", 10, [dict(w=4, a=-1)]
+    yield "four/allpairs", 2, "fourpair", 10, [dict(y=-1)]
+    yield "four/oo", 2, "fourpart", 10, [dict(z=-1)]
+    yield "four/d5", 2, "fourpart", 10, [dict(w=-6, c=1)]
+    yield "four/s6d1", 2, "fourpart", 10, [dict(w=6, n=-1, u=1), dict(w=1, b=-1)]
+    seven = [dict(w=7, n=-1, u=1), dict(b=-1)]
+    yield "four/s7d0u10", 2, "fourpart", 10, seven + [dict(w=10, u=-1)]
+    seven3 = seven[::-1] + [dict(w=-3, o=1)]
+    yield "four/d0o3t4", 2, "fourpart", 10, seven3 + [dict(w=-4, c=1)]
+    yield "four/d0o3l3", 2, "fourpart", 10, seven3 + [dict(w=-3, x=1)]
+    yield "four/d0o3u12", 2, "fourpart", 10, seven3 + [dict(w=-12, u=1)]
     for ranks in profiles():
         yield "cases/" + "".join(map(str, ranks)), 2, ranks, 9, []
 

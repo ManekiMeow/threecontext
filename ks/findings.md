@@ -63,7 +63,9 @@ every full clique. The exact minimum here is unknown.
 
 ## Two concrete research targets
 
-* **Route B in dimension ten.** The minimum number of contacts into
+* **Route B in dimension ten.** Any KS example would require
+  [at least five independent additional bases](ten_four.md) and the
+  forty ray projectors could span at most 32 dimensions. The minimum number of contacts into
   any other cover must be **four, five or six**. The [support reduction](six_dense.md)
   and [the first set of certificates](support3/README.md) exclude
   supports below four through dimension eight. An [endpoint

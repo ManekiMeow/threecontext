@@ -9,6 +9,8 @@ Fix a ray $w$. A transversal through $w$ can hit
 
 In dimension nine, [a further trace identity](five.md) gives a transversal
 hitting **any five** contained bases when the root may be chosen freely.
+In dimension ten, the same freedom gives [any four](../ten_four.md)
+using the tests in [four](four/) and a finite incidence check.
 
 There is also a graph-only quantitative version. Let $G$ prescribe
 orthogonalities on a vertex set partitioned into four cliques of size $d$. A transversal

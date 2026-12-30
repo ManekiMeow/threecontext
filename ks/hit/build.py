@@ -55,6 +55,7 @@ def make(inputs, d):
 
 if __name__ == "__main__":
     Path("cases").mkdir()
+    Path("four").mkdir()
     for name, k, a, d, x in cases():
         print(name, k, a, d, x, flush=True)
         c = make(limits(k, a, d, x), d)

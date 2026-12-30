@@ -37,6 +37,8 @@ g++ -O3 -std=c++20 ks/eight.cpp -o "$work/eight"
 "$work/eight"
 g++ -O3 -march=native -std=c++20 ks/nine.cpp -o "$work/nine"
 "$work/nine"
+g++ -O3 -march=native -std=c++20 ks/ten_four.cpp -o "$work/ten_four"
+"$work/ten_four"
 
 g++ -O3 -std=c++17 ks/multiplier_enumerate.cpp -o "$work/base"
 g++ -O3 -std=c++17 ks/multiplier_audit/enumerate6.cpp -o "$work/list"
