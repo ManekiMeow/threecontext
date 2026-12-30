@@ -13,7 +13,7 @@ import joint_endpoint as endpoint
 import unequal
 
 
-def direct(orders, neighbors, G):
+def geometry(G):
     """Integer Gaussian arithmetic, with the state at the last index of G."""
     state = len(G) - 1
     den = lcm(*(G[x][x][0] for x in range(state)))
@@ -39,7 +39,11 @@ def direct(orders, neighbors, G):
                 z += r * (u * t + v * w) + s * (v * t - u * w)
         return z
 
-    psi = vector([state])
+    return vector, inner, vector([state]), den**2 * one
+
+
+def direct(orders, neighbors, G):
+    vector, inner, psi, unit = geometry(G)
     sums = defaultdict(int)
     pairs = witnesses = 0
     for A, B, C in orders:
@@ -77,7 +81,7 @@ def direct(orders, neighbors, G):
                 for u, left in columns.items():
                     for w, right in columns.items():
                         sums[u, w] += 10 * inner(left, right)
-    return sums, den**2 * one * len(orders), pairs, witnesses
+    return sums, unit * len(orders), pairs, witnesses
 
 
 def check(s, values, contexts, neighbors, G, *, physical):
@@ -143,20 +147,20 @@ def check(s, values, contexts, neighbors, G, *, physical):
     )
 
 
-def positive(sizes, gram):
+def positive(sizes, gram, checker=check):
     named, orders, records = control.observe(sizes, gram)
     s = unequal.build(sizes, records=records)
     values, _ = control.assignment(named, orders, s)
     G = [[(r, 0) for r in row] for row in named.data.G]
-    check(s, values, named.data.C, named.data.E, G, physical=True)
+    checker(s, values, named.data.C, named.data.E, G, physical=True)
 
 
-def formal():
+def formal(checker=check):
     import review_joint as v
 
     d = v.Check()
     d.run()
-    check(d.s, d.values, v.contexts, v.N, v.G, physical=False)
+    checker(d.s, d.values, v.contexts, v.N, v.G, physical=False)
 
 
 if __name__ == "__main__":

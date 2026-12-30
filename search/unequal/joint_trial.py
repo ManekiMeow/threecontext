@@ -7,6 +7,7 @@ import numpy as np
 
 import joint_endpoint
 import joint_high
+import joint_hub
 import joint_low
 import joint_neighbor_frame
 import joint_neighbor_projection
@@ -88,6 +89,7 @@ def report(s, x):
     extra(s, x, "private thresholds", joint_triples_threshold.apply)
     extra(s, x, "witnesses", joint_triples_witness.apply)
     extra(s, x, "missing endpoints", joint_endpoint.apply, full=True)
+    extra(s, x, "center and both neighbor lists", joint_hub.apply, full=True)
     by_mark = {}
     for (o, d, tag), row in joint_endpoint.balances(s):
         value = abs(sum(x[i] * v for i, v in row.items()))
