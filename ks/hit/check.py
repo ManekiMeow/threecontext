@@ -17,12 +17,12 @@ from itertools import product, permutations, combinations_with_replacement
 @ft.lru_cache(4)
 def build(k, mode):
     ranks = mode if isinstance(mode, tuple) else None
-    five, six = mode == "five", mode == "six"
+    five, six, triple = mode == "five", mode == "six", mode == "triple"
 
     mask = (1 << k) - 1
     w = 3 << k
     p = [x for x in range(w) if not ranks or ranks[x]]
-    if five or six:
+    if five or six or triple:
         assert k == 3
         p = [x for x in p if (x & mask) in (0, 1, 7)]
         if six:
@@ -34,7 +34,7 @@ def build(k, mode):
         if mode == "cover" and pp[0] != 0:
             continue
         for pm in permutations(range(k)):
-            if (five or six) and pm != tuple(range(k)):
+            if (five or six or triple) and pm != tuple(range(k)):
                 continue
             if mode == "pair" and (pp[0] != pm[0] or pp[1] != pm[1]):
                 continue
@@ -56,7 +56,7 @@ def build(k, mode):
     cliques = [[x for x in p if x >> k == i] for i in range(3)] + [
         [x for x in p if (x >> j) & 1] for j in range(k)
     ]
-    if five or six:
+    if five or six or triple:
         cliques = cliques[:3]
     ops = (
         [lift(I)]
@@ -65,13 +65,20 @@ def build(k, mode):
         + [tuple((1, x) for x in q) + ((-1, w),) for q in cliques]
     )
 
-    if five:
+    if five or triple:
         doubles = [x for x in p if (x & mask) == mask]
         outside = [x for x in p if (x & mask) == 0]
-        for group in (doubles, outside):
+        for group in ([doubles] if triple else [doubles, outside]):
             ops.extend(
                 [tuple((1, x) for x in group), lift(I) + tuple((-1, x) for x in group)]
             )
+
+    if triple:
+        # Positive operator 3I - 2O_ret - L_ret.
+        singles = [x for x in p if (x & mask) == 1]
+        ops.append(
+            ((3, I),) + tuple((-2, x) for x in outside) + tuple((-1, x) for x in singles)
+        )
 
     def norm(s):
         return min(s[i:] + s[:i] for i in range(len(s))) if s else s
@@ -90,6 +97,8 @@ def build(k, mode):
             return True
         if (i >> k) == (j >> k):
             return False
+        if triple:
+            return i not in doubles or j not in doubles
         if six:
             return True
         if five:
@@ -111,7 +120,10 @@ def build(k, mode):
         if any(not compatible(x, y) for x, y in zip(t, t[1:] + t[:1])):
             return None
         if len(t) == 3 and w not in t:
-            if six:
+            if triple:
+                if sum(2 * (x in doubles) + (x in singles) for x in t) >= 3:
+                    return None
+            elif six:
                 if any((x & mask) == mask for x in t):
                     return None
             elif five:
@@ -169,7 +181,7 @@ def build(k, mode):
                     f.update(mon(w, b, i, j))
             f.subtract(mon(w, i, j))
             linear.append(f)
-    if five:
+    if five or triple:
         for i, j in product([I] + allv, repeat=2):
             f = C()
             for b in doubles:
@@ -180,7 +192,7 @@ def build(k, mode):
     for i in p:
         if i & mask == mask:
             f = mon(i)
-            f.subtract(C({E((w, i)): 9}))
+            f.subtract(C({E((w, i)): 5 if triple else 9}))
             ineq.append(f)
     seen = set()
     # Gram blocks of two-sided paths, one per symmetry orbit.
@@ -245,6 +257,12 @@ def limits(k, mode, d, extra):
     ineq = list(ineq)
     rows = dict(d=dims, w=identity, u=rank, c=joint, n=total, h=part)
     spec = [dict(w=d, d=-1)] + extra
+    if mode == "triple":
+        rows.update(
+            a=C({keys[(7, 24)]: 3}),
+            f=C({keys[(0, 8)]: 6}),
+            o=C({keys[(0,)]: 3}),
+        )
     if k == 2 and mode == "pair":
         rows.update(y=C({keys[(1, 6)]: 1}))
     if k == 2 and mode == "cover":
@@ -307,6 +325,9 @@ def cases():
 
     yield "five108", 3, "five", 11, [dict(w=108, d=-10)]
     yield "six124", 3, "six", 13, [dict(w=124, d=-10)]
+    yield "lowh", 3, "triple", 9, [dict(w=2, a=-3)]
+    yield "lowO", 3, "triple", 9, [dict(w=3, f=-8), dict(w=4, o=-1)]
+    yield "highO", 3, "triple", 9, [dict(w=3, f=-8), dict(w=-5, o=1)]
     for ranks in profiles():
         yield "cases/" + "".join(map(str, ranks)), 2, ranks, 9, []
 

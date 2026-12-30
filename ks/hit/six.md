@@ -4,7 +4,9 @@
 union of four disjoint bases in dimension nine. If no transversal hits
 all six, some ray lies in three of them. In fact the triples of labels
 occurring on such rays have **empty total intersection**. The rays
-omitted by all six cannot be pairwise orthogonal.
+omitted by all six cannot be pairwise orthogonal. A [further
+argument](triple.md) forces two nonorthogonal rays with complementary
+triples of labels.
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](README.md)

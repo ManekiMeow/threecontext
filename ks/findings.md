@@ -111,7 +111,8 @@ freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
 rank-one projectors span a real space of dimension at most **27**.
 With [six blockers](hit/six.md), triple memberships are necessary
-and no blocker belongs to every realized triple.
+and there must be [two nonorthogonal rays with complementary
+triples](hit/triple.md).
 In any dimension, a ray seeing at most four members of one other
 cover can hit [any three further bases](hit4/README.md) at once.
 For [nested families](nested.md), the argument uses the unselected

@@ -3408,7 +3408,8 @@ The trace of the cube forces all rays omitted by the five bases to be
 pairwise orthogonal. One more certificate then gives a transversal
 through any doubly used ray. In an obstruction with [six blockers](ks/hit/six.md),
 some ray must lie in three. The triples of labels that occur have empty
-total intersection.
+total intersection. In fact there are [two nonorthogonal rays with complementary
+triples](ks/hit/triple.md).
 
 **Short support in arbitrary dimension.** At any ray seeing at most four
 members of one other cover, a transversal can hit [any three further
