@@ -2,10 +2,11 @@
 
 **Theorem (computer-assisted).** Given four disjoint bases in complex
 dimension $d\le10$, a pairwise nonorthogonal transversal can pass through
-**any prescribed ray and hit any two further contained bases**. With the
+**any prescribed ray and hit any two further contained bases**.
+For $d\le7$ it can also hit **any three** further bases. With the
 starting ray free, it can hit **any five**. The assertions hold also for
 rank-$r$ projections in dimension $dr$, with contact defined by nonzero
-product. In the first assertion the two further bases can be arbitrary
+product. In the first assertion the further bases can be arbitrary
 rows of $d$ mutually orthogonal projections from the four covers.
 
 For the first assertion we obtain a quantitative lower bound. Let $G$
@@ -21,11 +22,13 @@ $$
  \begin{array}{c|cc}
  k & h & a\\ \hline
  1 & 63/5 & 0\\
- 2 & 83/8 & 3
+ 2 & 83/8 & 3\\
+ 3 & 15/2 & 3
  \end{array}
 $$
 In particular at $d=10,k=2$ one needs $D/r>10+1/149$.
 For ordinary rays this means at least eleven dimensions.
+At $d=7,k=3$ one needs $D/r>7+1/98$.
 The [earlier bound](README.md) with $h=81/10$ at two cliques counted
 only the neighbours of the specified vertex. In this proof, the rest
 of the two cliques must also fit in the available dimension.
@@ -62,11 +65,13 @@ of its vertex projections. Now also keep these **hidden groups**.
 
 * For each of the four covers and each additional row, group the
   unretained vertices of that cover belonging to just that row.
-* With two additional rows, group all unretained vertices common to
-  the two, regardless of cover. This is a projection because they
-  belong to one clique.
+* For each subset of at least two additional rows, group all unretained
+  vertices having exactly those memberships, regardless of cover. Each
+  group gives one projection since its members share a row. Any two
+  of these groups are orthogonal since two subsets of size at least
+  two among at most three labels have nonempty intersection.
 
-We make no orthogonality deduction from the cover of this last group.
+We make no orthogonality deduction from the covers of these last groups.
 All hidden projections are perpendicular to $W$. For groups with known
 covers, two different groups in the same cover are orthogonal. Different
 groups sharing an additional membership are orthogonal. In particular
@@ -128,8 +133,9 @@ moment is bounded in absolute value by $T\le h$.
 |---:|---:|---:|---:|
 | 1 | 60 | 112 | $-3964014559812186511$ |
 | 2 | 231 | 172 | $-151447397292181663$ |
+| 3 | 655 | 231 | $-895599185501202987$ |
 
-Both upper bounds contradict the required nonnegativity. The optional
+All three upper bounds contradict the required nonnegativity. The optional
 [search program](build_hidden.py) uses numerical optimization to find
 integer witnesses. The verifier uses the Python standard library alone.
 

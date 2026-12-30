@@ -3426,7 +3426,12 @@ some ray must lie in three. The triples of labels that occur have empty
 total intersection. In dimension nine there are [two nonorthogonal rays with complementary
 triples](ks/hit/triple.md).
 
-**Short support in arbitrary dimension.** At any ray seeing at most four
+**Short support in arbitrary dimension.** [A pair estimate](ks/pair_labels.md)
+gives an overlap cap of (k²+k+1+η)/(k²+3k+3+η) when the two endpoints
+cannot extend to a transversal meeting k further bases missing them
+(η = k mod 2). In particular a ray with at most three contacts into
+one cover can hit any two further bases, and a ray with at most two
+contacts can hit any four. At any ray seeing at most four
 members of one other cover, a transversal can hit [any three further
 bases simultaneously](ks/hit4/README.md). Twenty test vectors suffice.
 Project them onto the rays and require the sum of their projected Gram
@@ -4216,7 +4221,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
-* `ks/hit/hidden.py` checks the [quantitative one- and two-basis bounds](ks/hit/hidden.md), including two bases in dimension ten.
+* `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten.
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).
 * `ks/nine.cpp` checks the [dimension-nine exclusion](ks/nine.md), together with `ks/hit/check.py` and the support tests.
 * `ks/nine_support.cpp` and `ks/nine_pairs.cpp` check the two triple designs in [the nine-neighbour bound](ks/no9.md).

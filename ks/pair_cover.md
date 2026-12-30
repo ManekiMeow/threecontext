@@ -100,7 +100,8 @@ $$
  \boxed{\quad |\langle x,y\rangle|\le\frac{k+1}{k+3}.\quad}
 $$
 This gives $1/3,1/2,3/5,2/3$ for $k=0,1,2,3$. For higher rank it
-bounds $\|P_xP_y\|$.
+bounds $\|P_xP_y\|$. The [exclusive-vertex count](pair_labels.md)
+improves this for every $k\ge2$, beginning with $7/13$ and $7/11$.
 
 Indeed use the two remaining covers and the $k$ bases as expansions
 between unit vectors $u,v$ in the two ranges. Only common neighbours

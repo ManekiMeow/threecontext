@@ -55,6 +55,9 @@ clique** using two other cliques. The bounds $190/21$ and $196/11$
 round up to the exact minima 10 and 18. For complete bases the same
 idea limits an overlap to $(k+1)/(k+3)$ if no transversal through
 the pair can hit $k$ further bases missing it.
+[Counting vertices seeing just one endpoint](pair_labels.md) improves
+the cap for every $k\ge2$. The new bound starts with $7/13$ at
+$k=2$ and $7/11$ at $k=3$.
 
 For the ten index-four examples the [shared projector products](dimension_paths.md)
 give larger lower bounds. The size-97 example needs **at least 113 dimensions**

@@ -13,15 +13,16 @@ from math import ceil
 
 
 def build(k):
-    assert k in (1, 2)
+    assert k in (1, 2, 3)
     mask = (1 << k) - 1
     # (cover, membership, retained). Cover 3 contains the root.
     cells = [(i, m, True) for i in range(3) for m in range(1 << k)]
     # A vertex perpendicular to the root and in exactly one extra row.
     cells += [(i, 1 << a, False) for i in range(4) for a in range(k)]
-    # The hidden intersection is a single projection, its cover unknown.
-    if k == 2:
-        cells.append((-1, 3, False))
+    # At most three labels. Every pair of label sets of size
+    # at least two here shares a label. Their groups are orthogonal,
+    # so we can store them together with cover index -1.
+    cells.extend((-1, m, False) for m in range(1, mask + 1) if m.bit_count() > 1)
     w = len(cells)
     I = -1
     letters = [I] + list(range(w + 1))
@@ -204,7 +205,7 @@ def case(k, m, d, a):
     return B, L, H + [row], n, next(iter(w))
 
 
-cases = [(1, 63, 5, 0), (2, 83, 8, 3)]
+cases = [(1, 63, 5, 0), (2, 83, 8, 3), (3, 15, 2, 3)]
 
 if __name__ == "__main__":
     if not __debug__:

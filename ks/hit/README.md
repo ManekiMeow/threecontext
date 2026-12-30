@@ -5,7 +5,8 @@ A transversal selects one ray per cover with all six inner products nonzero.
 Fix a ray $w$. A transversal through $w$ can hit
 
 * any one further contained basis if $d\le13$,
-* [any two further contained bases simultaneously](hidden.md) if $d\le10$.
+* [any two further contained bases simultaneously](hidden.md) if $d\le10$,
+* [any three further contained bases simultaneously](hidden.md) if $d\le7$.
 
 With the starting ray free, [any five](five.md) can be hit through
 dimension ten. The [full-row proof](hidden.md) applies to projections
