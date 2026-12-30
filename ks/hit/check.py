@@ -1,7 +1,8 @@
-"""Integer trace certificates for one or two further bases through a root.
+"""Exact traces for transversals through one ray and the five-basis obstruction.
 
 Each ordinary label is a cover number followed by k membership bits.
-The extra label w is the root projection, I is the identity.
+The extra label w is the root projection, I is the identity. In the five-basis
+case the labels 0,1,7 denote zero, one and two memberships respectively.
 Run this file with Python 3 and assertions enabled.
 """
 
@@ -13,40 +14,62 @@ from collections import Counter as C
 from itertools import product, permutations, combinations_with_replacement
 
 
-@ft.lru_cache(None)
-def build(k, asym=False):
+@ft.lru_cache(4)
+def build(k, mode):
+    ranks = mode if isinstance(mode, tuple) else None
+    five = mode == "five"
 
     mask = (1 << k) - 1
     w = 3 << k
-    p = list(range(w))
+    p = [x for x in range(w) if not ranks or ranks[x]]
+    if five:
+        assert k == 3
+        p = [x for x in p if (x & mask) in (0, 1, 7)]
     allv = p + [w]
     I = -1
     G = []
     for pp in permutations(range(3)):
-        if asym and pp[0] != 0:
+        if mode == "cover" and pp[0] != 0:
             continue
         for pm in permutations(range(k)):
+            if five and pm != tuple(range(k)):
+                continue
+            if mode == "pair" and (pp[0] != pm[0] or pp[1] != pm[1]):
+                continue
             G.append(
                 [
                     pp[x >> k] * (mask + 1)
                     + sum(1 << pm[j] for j in range(k) if (x >> j) & 1)
-                    for x in p
+                    for x in range(w)
                 ]
                 + [w]
             )
 
+    if ranks:
+        G = [a for a in G if all(ranks[x] == ranks[a[x]] for x in p)]
+
     def lift(a):
         return ((1, a),)
 
-    cliques = [list(range(i * (1 << k), (i + 1) * (1 << k))) for i in range(3)] + [
+    cliques = [[x for x in p if x >> k == i] for i in range(3)] + [
         [x for x in p if (x >> j) & 1] for j in range(k)
     ]
+    if five:
+        cliques = cliques[:3]
     ops = (
         [lift(I)]
         + list(map(lift, allv))
         + [lift(I) + tuple((-1, x) for x in q) for q in cliques]
         + [tuple((1, x) for x in q) + ((-1, w),) for q in cliques]
     )
+
+    if five:
+        doubles = [x for x in p if (x & mask) == mask]
+        outside = [x for x in p if (x & mask) == 0]
+        for group in (doubles, outside):
+            ops.extend(
+                [tuple((1, x) for x in group), lift(I) + tuple((-1, x) for x in group)]
+            )
 
     def norm(s):
         return min(s[i:] + s[:i] for i in range(len(s))) if s else s
@@ -61,7 +84,13 @@ def build(k, asym=False):
     cache = {}
 
     def compatible(i, j):
-        return i == w or j == w or i == j or ((i >> k) != (j >> k) and not i & j & mask)
+        if i == w or j == w or i == j:
+            return True
+        if (i >> k) == (j >> k):
+            return False
+        if five:
+            return (i & mask) != (j & mask) or (i & mask) == 1
+        return not i & j & mask
 
     @ft.lru_cache(None)
     def E(v):
@@ -77,8 +106,12 @@ def build(k, asym=False):
             return cache[t]
         if any(not compatible(x, y) for x, y in zip(t, t[1:] + t[:1])):
             return None
-        if len(t) == 3 and w not in t and (t[0] | t[1] | t[2]) & mask == mask:
-            return None
+        if len(t) == 3 and w not in t:
+            if five:
+                if sorted(x & mask for x in t) != [0, 1, 1]:
+                    return None
+            elif (t[0] | t[1] | t[2]) & mask == mask:
+                return None
         u = min(min(act(t, a), act(t[::-1], a)) for a in G)
         cache[t] = keys.setdefault(u, len(keys))
         return cache[t]
@@ -98,6 +131,20 @@ def build(k, asym=False):
     blocks = []
     linear = []
     ineq = []
+    if ranks:
+        assert k == 2 and len(ranks) == w
+        for j in p:
+            f = mon(j)
+            f.subtract(C({E((w,)): ranks[j]}))
+            linear.append(f)
+        # Singleton exclusive groups in different covers must be in contact.
+        # Neither endpoint can share a neighbour with the other in the third cover.
+        for i, j in product(range(3), repeat=2):
+            if i == j:
+                continue
+            x, y, z = 4 * i + 1, 4 * j + 2, 4 * (3 - i - j)
+            if ranks[x] == ranks[y] == 1:
+                linear.append(mon(x, z, y, z))
     identity = mon(w)
     dims = mon()
 
@@ -105,6 +152,14 @@ def build(k, asym=False):
         for i, j in product([I] + allv, repeat=2):
             f = mon(w, i, j)
             for b in q:
+                f.subtract(mon(w, b, i, j))
+            linear.append(f)
+    if five:
+        for i, j in product([I] + allv, repeat=2):
+            f = C()
+            for b in doubles:
+                f.update(mon(w, b, i, j))
+            for b in outside:
                 f.subtract(mon(w, b, i, j))
             linear.append(f)
     for i in p:
@@ -170,14 +225,17 @@ def build(k, asym=False):
     return blocks, linear, ineq, keys, identity, dims, rank, joint, total, part
 
 
-def limits(k, asym, d, extra):
-    blocks, lin, ineq, keys, identity, dims, rank, joint, total, part = build(k, asym)
+def limits(k, mode, d, extra):
+    blocks, lin, ineq, keys, identity, dims, rank, joint, total, part = build(k, mode)
     ineq = list(ineq)
     rows = dict(d=dims, w=identity, u=rank, c=joint, n=total, h=part)
     spec = [dict(w=d, d=-1)] + extra
-    if k == 2 and asym:
+    if k == 2 and mode == "pair":
+        rows.update(y=C({keys[(1, 6)]: 1}))
+    if k == 2 and mode == "cover":
         rows.update(
             b=C({keys[(3,)]: 1}),
+            o=C({keys[(0,)]: 1}),
             a=C({keys[(0,)]: 1, keys[(1,)]: 2, keys[(3,)]: 1}),
             x=C({keys[(1,)]: 2}),
         )
@@ -189,22 +247,47 @@ def limits(k, asym, d, extra):
     return blocks, lin, ineq, len(keys), next(iter(identity))
 
 
+def profiles():
+    # Order within a part is outside, S-only, T-only, both.
+    types = [
+        (o, e, f, b)
+        for o in (2, 3)
+        for e, f in [(1, 1), (2, 1), (1, 2)]
+        for b in range(3)
+        if 5 <= o + e + f + b <= 7
+    ]
+    for x in combinations_with_replacement(types, 3):
+        if x > tuple(sorted((o, f, e, b) for o, e, f, b in x)):
+            continue
+        o, e, f, b = map(sum, zip(*x))
+        u = e + f + b
+        if 1 <= b <= 4 and (u == 10 or u == 11 and b == 2) and 16 <= o + u <= 20:
+            yield sum(x, ())
+
+
 def cases():
-    yield "one25", 1, False, 13, [dict(w=25, d=-2)]
-    yield "one13", 1, False, 13, [dict(u=1, w=-10)]
-    yield "two81", 2, False, 9, [dict(w=81, d=-10)]
-    yield "small", 2, False, 9, [dict(w=9, u=-1)]
-    yield "large", 2, False, 9, [dict(w=-12, u=1)]
-    yield "shared", 2, False, 9, [dict(w=-5, c=1)]
-    yield "low", 2, False, 9, [dict(w=-11, u=1), dict(w=1, c=-1)]
-    yield "high", 2, False, 9, [dict(w=-11, u=1), dict(w=-3, c=1)]
-    yield "minste", 2, False, 9, [dict(w=15, n=-1)]
-    yield "maxste", 2, False, 9, [dict(w=-21, n=1)]
-    yield "minpart", 2, True, 9, [dict(w=4, a=-1)]
-    yield "maxpart", 2, True, 9, [dict(w=-8, a=1)]
-    yield "cap", 2, True, 9, [dict(w=-3, b=1)]
-    yield "minxor", 2, True, 9, [dict(w=1, x=-1)]
-    yield "maxxor", 2, True, 9, [dict(w=-4, x=1)]
+    yield "one25", 1, "all", 13, [dict(w=25, d=-2)]
+    yield "one13", 1, "all", 13, [dict(u=1, w=-10)]
+    yield "two81", 2, "all", 9, [dict(w=81, d=-10)]
+    yield "small", 2, "all", 9, [dict(w=9, u=-1)]
+    yield "large", 2, "all", 9, [dict(w=-12, u=1)]
+    yield "shared", 2, "all", 9, [dict(w=-5, c=1)]
+    yield "low", 2, "all", 9, [dict(w=-11, u=1), dict(w=1, c=-1)]
+    yield "high", 2, "all", 9, [dict(w=-11, u=1), dict(w=-3, c=1)]
+    yield "minste", 2, "all", 9, [dict(w=15, n=-1)]
+    yield "maxste", 2, "all", 9, [dict(w=-21, n=1)]
+    yield "minpart", 2, "cover", 9, [dict(w=4, a=-1)]
+    yield "maxpart", 2, "cover", 9, [dict(w=-8, a=1)]
+    yield "cap", 2, "cover", 9, [dict(w=-3, b=1)]
+    yield "minxor", 2, "cover", 9, [dict(w=1, x=-1)]
+    yield "maxxor", 2, "cover", 9, [dict(w=-4, x=1)]
+    yield "few", 2, "cover", 9, [dict(w=1, o=-1)]
+    yield "many", 2, "cover", 9, [dict(w=-4, o=1)]
+    yield "miss", 2, "pair", 9, [dict(y=-1)]
+
+    yield "five108", 3, "five", 11, [dict(w=108, d=-10)]
+    for i, ranks in enumerate(profiles()):
+        yield f"cases/test{i}", 2, ranks, 9, []
 
 
 def check(inputs, certificate):
@@ -235,9 +318,9 @@ def check(inputs, certificate):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions for the integer checks.")
-    for name, k, asym, d, extra in cases():
-        inputs = limits(k, asym, d, extra)
-        with lzma.open(Path(__file__).with_name(name + ".xz"), "rt") as f:
+    for name, k, mode, d, extra in cases():
+        inputs = limits(k, mode, d, extra)
+        with lzma.open(Path(__file__).parent / (name + ".xz"), "rt") as f:
             a, r = check(inputs, json.load(f))
         assert a + d * r < 0
         print(name, a, d * r)

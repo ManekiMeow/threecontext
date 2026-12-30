@@ -5,7 +5,10 @@ A transversal selects one ray per cover with all six inner products nonzero.
 Fix a ray $w$. A transversal through $w$ can hit
 
 * any one further contained basis if $d\le13$,
-* any two further contained bases simultaneously if $d\le8$.
+* any two further contained bases simultaneously if $d\le9$.
+
+In dimension nine, [a further trace identity](five.md) gives a transversal
+hitting **any five** contained bases when the root may be chosen freely.
 
 There is also a graph-only quantitative version. Let $G$ prescribe
 orthogonalities on four disjoint cliques of size $d$. A transversal
@@ -25,7 +28,7 @@ $d\le8$ with two. The hypothesis only needs to hold at **one** root.
 For instance at $d=8$ a failure with two cliques forces $D/r>8+1/415$.
 The bound permits additional zeros.
 
-## What an obstruction in dimension nine must look like
+## Reducing dimension nine to a short list of counts
 
 Return to rays. Suppose no transversal through $w$ hits two contained
 bases. Denote their positive parts at $w$ by $S,T$, i.e. retain just
@@ -42,11 +45,12 @@ $$
  |S\cap T\cap A|\le2,\qquad
  2\le |(S\mathbin{\triangle}T)\cap A|\le3 .
 $$
-Here $\triangle$ is symmetric difference. For instance a ray seeing
-only four members of one other basis can always hit any two further
-bases in dimension nine. In a minimal obstruction with four blockers,
-a ray shared by two has to pass all these tests for the other two.
-In particular those other two must intersect as well.
+Here $\triangle$ is symmetric difference. Two more tests force
+$2\le |(N\setminus(S\cup T))\cap A|\le3$. Finally for **any two
+distinct covers** $A,B$ other than the root cover, there is a contact
+between $(S\setminus T)\cap A$ and $(T\setminus S)\cap B$. In particular
+each of these exclusive groups has size one or two. These conditions
+leave 88 cases, all excluded below.
 
 ## The projection model
 
@@ -114,7 +118,8 @@ In [check.py](check.py), each case tests the impossibility of the
 listed extra inequalities. Let $u,c,n$ denote the normalized traces
 of the union, the intersection and all retained groups respectively.
 For an individual cover $a$ counts all retained groups, $b$ the
-intersection and $x$ the exclusive members. All these traces reduce
+intersection, $x$ the exclusive members and $o$ the members of neither
+basis. All these traces reduce
 to counts for rays.
 
 | Test | $k$ | Upper bound on $D/q$ | Other assumptions being excluded |
@@ -129,6 +134,8 @@ to counts for rays.
 | minpart, maxpart | 2 | 9 | $a\le4$ or $a\ge8$ |
 | cap | 2 | 9 | $b\ge3$ |
 | minxor, maxxor | 2 | 9 | $x\le1$ or $x\ge4$ |
+| few, many | 2 | 9 | $o\le1$ or $o\ge4$ |
+| miss | 2 | 9 | no contact between the specified exclusive groups |
 
 In the two nonintegral cases the code also includes the ceiling of
 the bound, used to control rounding. For each certificate take an
@@ -148,6 +155,35 @@ since otherwise its neighbourhood would give a three-context paradox
 in dimension below twenty. This also handles a required basis already
 containing the root. In dimension nine, $u\ge10$ and the three bounds
 $x\le3$ imply $c\ge1$. The rest follows by integrality.
+
+## The last 88 cases
+
+In **miss**, fix exclusive groups $E$ and $F$ from the first and second
+remaining covers belonging just to the first and second further basis,
+respectively. They have codes 1 and 6. The test excludes
+$\tau(P_E P_F)\le0$, averaging only over the identity and the simultaneous
+exchange of these covers and the two labels. This proves the claimed
+contact. Relabelling gives the same statement for every ordered pair.
+
+For each of the three remaining covers list the four counts in order
+*neither, first only, second only, both*. The routine **profiles** loops
+over all possibilities satisfying the bounds above. Sort the three
+tuples and keep the smaller list under swapping the two labels.
+For each remaining profile set the group traces equal to their counts,
+omit empty groups and average over just the permutations preserving
+this profile.
+
+There is an extra equality when $E=\{e\}$ and $F=\{f\}$ are singletons.
+They see each other by **miss**. If $Z$ is the group belonging to neither
+basis in the third remaining cover, no $z\in Z$ sees both $e,f$.
+Otherwise $w,e,f,z$ would be a transversal hitting both bases. Thus
+$P_E P_Z P_F=0$ term by term, giving the linear constraint
+$$
+ \tau(P_E P_Z P_F P_Z)=0 .
+$$
+Use this for every such pair. The certificates in [cases](cases)
+exclude all 88 profiles. This completes the proof for rays in dimension
+nine. The same checker also verifies [the five-basis result](five.md).
 
 Run from the repository root with Python 3 and assertions enabled.
 

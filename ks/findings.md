@@ -95,11 +95,12 @@ bound](effective.md) also apply to unequal amplitudes.
 In every dimension a ray with just three contacts in one cover needs
 [at least eight in each other cover](three_chain.md) for a KS union.
 Through dimension thirteen a transversal through any ray can hit
-[any one further basis](hit/README.md), and through eight it can hit
-any two. The same certificates give quantitative projective-rank
-bounds for prescribed graphs. In dimension nine, failure to hit
-two bases requires all three supports to have size 5–7 and the two
-positive parts together to contain 10 or 11 distinct rays.
+[any one further basis](hit/README.md), and through nine it can hit
+any two. The same method gives quantitative projective-rank bounds
+for prescribed graphs. In dimension nine, if the root can be chosen
+freely, [any five further bases](hit/five.md) can be hit at once. A KS
+example needs at least **six independent blocker rows** and its
+rank-one projectors span a real space of dimension at most **27**.
 For [nested families](nested.md), the argument uses the unselected
 rays completing each basis. An [explicit local example](chain29.md)
 demonstrates the limitation of dropping those rays.

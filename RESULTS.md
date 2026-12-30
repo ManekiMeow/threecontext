@@ -3384,24 +3384,31 @@ these facts give a colouring. With three, either two intersect and a shared ray
 misses at most one, or all three are disjoint and every K4 hits them by Proposition
 5.27. ∎
 
-The [same projection argument](ks/hit/README.md) handles two further bases
-through dimension eight. In dimension nine a ray that cannot hit two specified
-bases must have 5–7 contacts in each other cover, 16–20 in total. The positive
-parts of the bases together use 10 or 11 distinct rays.
+**Dimension nine.** The [same projection argument](ks/hit/README.md)
+handles two further bases through dimension eight. An integer refinement
+with **88 cases** extends this to dimension nine. Thus every ray must
+miss at least three retained blockers in a dimension-nine KS example.
+There is also a transversal meeting [any five specified bases](ks/hit/five.md)
+when the root may be chosen freely. If no ray belongs to three of the
+five, subtract the four cover resolutions from the five basis resolutions.
+The trace of the cube forces all rays omitted by the five bases to be
+pairwise orthogonal. One more certificate then gives a transversal
+through any doubly used ray.
 
 **Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
 vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any
 internal rows already known to be hit by every K4, including those discarded in Proposition 5.27.
 Write k for the dimension added to U₀ by all remaining basis rows. A four-cover KS example needs
 k ≥ 4 in d = 6–13. In particular its rank-one ray projectors must span a real space of
-dimension at most 4d−7, giving at most **29 in dimension nine**.
+dimension at most 4d−7. In **dimension nine** the stronger bounds are
+**k ≥ 6** and projector span of dimension **at most 27**.
 
 *Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
 every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
 these k rows, and therefore annihilates every basis row. Apply the proof of Corollary 5.28 just to
 the chosen bases. For example, with three generators in d ≤ 13 a ray shared by two allows the third
-to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. This reasoning does
-not limit the total number of internal bases.
+to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. In dimension nine
+the five-basis result rules out k ≤ 5. This reasoning does not limit the total number of internal bases.
 
 The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension
 dim U₀ + k, and hence contributes dim U₀ + k − 1 kernel dimensions. Since the four disjoint cover

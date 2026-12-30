@@ -2,6 +2,7 @@
 containing check.py and build.py with NumPy, SciPy, CVXPY and Clarabel."""
 
 from check import check, limits, cases
+from pathlib import Path
 import json
 import lzma
 import numpy as np
@@ -53,6 +54,7 @@ def make(inputs, d):
 
 
 if __name__ == "__main__":
+    Path("cases").mkdir()
     for name, k, a, d, x in cases():
         print(name, k, a, d, x, flush=True)
         c = make(limits(k, a, d, x), d)
