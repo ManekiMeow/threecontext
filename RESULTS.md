@@ -206,6 +206,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   In that case its three neighbours in the other ten each see exactly four in the eleven.
   The [only other event seeing that same triple](search/unequal/SIX_COMPANION.md)
   sees at most four in the first ten and at most eight in total.
+  The ten containing the triple has [no comparable neighbour lists](search/unequal/SIX_COMPANION.md#an-antichain-on-the-entire-ten-containing-the-triple)
+  towards either context. The [four positions missed by the six](search/unequal/SIX_COMPANION.md#the-four-positions-missed-by-the-six)
+  also have incomparable lists and each sees at most four members of the eleven.
   Every event seeing six members of a ten [sees exactly three in the remaining context](search/unequal/SIX_ACROSS.md).
   The [same-direction](search/unequal/SIX_DISJOINT.md) and [opposite-direction](search/unequal/SIX_ADJACENT.md)
   exclusions allow **at most one six between the tens, counting both directions together**.

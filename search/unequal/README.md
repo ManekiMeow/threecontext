@@ -4,6 +4,8 @@ The [audited thirty-event exclusion](../audit30/README.md) leaves exactly three 
 
 The same method of averaging marked configurations and certifying an integer contradiction works on restricted classes. Several inputs need to change with the sizes. The results here concern real or complex vectors in arbitrary dimension.
 
+The [round 16 report](ROUND16.md) records the remaining alternatives, new restrictions, referee checks and results of both long solves. The [companion theorem](SIX_COMPANION.md) forces one partition and two antichains when the eleven has a six and the minimum degree is three.
+
 The [round 15 report](ROUND15.md) closes the degree-three-through-five case with an [integer certificate for XYZ](joint_five_XYZ.json.gz). See the [proof and case split](JOINT_FIVE.md#exclusion-of-degrees-three-through-five) and [condition index](JOINT_INDEX.md). Earlier steps are recorded in [round 14](ROUND14.md), [round 13](ROUND13.md) and the [28 December checkpoint](CHECKPOINT31.md). The [joint model for unequal sizes](JOINT.md) develops the averaged conditions and positive controls.
 
 ## New restrictions
