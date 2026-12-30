@@ -101,6 +101,8 @@ for prescribed graphs. In dimension nine, if the root can be chosen
 freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
 rank-one projectors span a real space of dimension at most **27**.
+With [six blockers](hit/six.md), triple memberships are necessary
+and no blocker belongs to every realized triple.
 For [nested families](nested.md), the argument uses the unselected
 rays completing each basis. An [explicit local example](chain29.md)
 demonstrates the limitation of dropping those rays.

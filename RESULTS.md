@@ -3386,14 +3386,16 @@ misses at most one, or all three are disjoint and every K4 hits them by Proposit
 
 **Dimension nine.** The [same projection argument](ks/hit/README.md)
 handles two further bases through dimension eight. An integer refinement
-with **88 cases** extends this to dimension nine. Thus every ray must
+with **117 cases** extends this to dimension nine. Thus every ray must
 miss at least three retained blockers in a dimension-nine KS example.
 There is also a transversal meeting [any five specified bases](ks/hit/five.md)
 when the root may be chosen freely. If no ray belongs to three of the
 five, subtract the four cover resolutions from the five basis resolutions.
 The trace of the cube forces all rays omitted by the five bases to be
 pairwise orthogonal. One more certificate then gives a transversal
-through any doubly used ray.
+through any doubly used ray. In an obstruction with [six blockers](ks/hit/six.md),
+some ray must lie in three. The triples of labels that occur have empty
+total intersection.
 
 **Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
 vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any

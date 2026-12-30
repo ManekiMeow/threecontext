@@ -1,7 +1,7 @@
-"""Exact traces for transversals through one ray and the five-basis obstruction.
+"""Exact traces for transversals through one ray and short lists of bases.
 
 Each ordinary label is a cover number followed by k membership bits.
-The extra label w is the root projection, I is the identity. In the five-basis
+The extra label w is the root projection, I is the identity. In the five- or six-basis
 case the labels 0,1,7 denote zero, one and two memberships respectively.
 Run this file with Python 3 and assertions enabled.
 """
@@ -17,14 +17,16 @@ from itertools import product, permutations, combinations_with_replacement
 @ft.lru_cache(4)
 def build(k, mode):
     ranks = mode if isinstance(mode, tuple) else None
-    five = mode == "five"
+    five, six = mode == "five", mode == "six"
 
     mask = (1 << k) - 1
     w = 3 << k
     p = [x for x in range(w) if not ranks or ranks[x]]
-    if five:
+    if five or six:
         assert k == 3
         p = [x for x in p if (x & mask) in (0, 1, 7)]
+        if six:
+            p = [x for x in p if x & mask]
     allv = p + [w]
     I = -1
     G = []
@@ -32,7 +34,7 @@ def build(k, mode):
         if mode == "cover" and pp[0] != 0:
             continue
         for pm in permutations(range(k)):
-            if five and pm != tuple(range(k)):
+            if (five or six) and pm != tuple(range(k)):
                 continue
             if mode == "pair" and (pp[0] != pm[0] or pp[1] != pm[1]):
                 continue
@@ -54,7 +56,7 @@ def build(k, mode):
     cliques = [[x for x in p if x >> k == i] for i in range(3)] + [
         [x for x in p if (x >> j) & 1] for j in range(k)
     ]
-    if five:
+    if five or six:
         cliques = cliques[:3]
     ops = (
         [lift(I)]
@@ -88,6 +90,8 @@ def build(k, mode):
             return True
         if (i >> k) == (j >> k):
             return False
+        if six:
+            return True
         if five:
             return (i & mask) != (j & mask) or (i & mask) == 1
         return not i & j & mask
@@ -107,7 +111,10 @@ def build(k, mode):
         if any(not compatible(x, y) for x, y in zip(t, t[1:] + t[:1])):
             return None
         if len(t) == 3 and w not in t:
-            if five:
+            if six:
+                if any((x & mask) == mask for x in t):
+                    return None
+            elif five:
                 if sorted(x & mask for x in t) != [0, 1, 1]:
                     return None
             elif (t[0] | t[1] | t[2]) & mask == mask:
@@ -153,6 +160,14 @@ def build(k, mode):
             f = mon(w, i, j)
             for b in q:
                 f.subtract(mon(w, b, i, j))
+            linear.append(f)
+    if six:
+        for i, j in product([I] + allv, repeat=2):
+            f = C()
+            for b in p:
+                if (b & mask) == mask:
+                    f.update(mon(w, b, i, j))
+            f.subtract(mon(w, i, j))
             linear.append(f)
     if five:
         for i, j in product([I] + allv, repeat=2):
@@ -249,20 +264,25 @@ def limits(k, mode, d, extra):
 
 def profiles():
     # Order within a part is outside, S-only, T-only, both.
+    # Form every labelled triple before quotienting by the two symmetries.
     types = [
         (o, e, f, b)
-        for o in (2, 3)
-        for e, f in [(1, 1), (2, 1), (1, 2)]
-        for b in range(3)
-        if 5 <= o + e + f + b <= 7
+        for o, e, f, b in product((2, 3), (1, 2), (1, 2), range(3))
+        if e + f <= 3 and 5 <= o + e + f + b <= 7
     ]
-    for x in combinations_with_replacement(types, 3):
-        if x > tuple(sorted((o, f, e, b) for o, e, f, b in x)):
-            continue
+    labelled = 0
+    representatives = set()
+    for x in product(types, repeat=3):
         o, e, f, b = map(sum, zip(*x))
         u = e + f + b
-        if 1 <= b <= 4 and (u == 10 or u == 11 and b == 2) and 16 <= o + u <= 20:
-            yield sum(x, ())
+        if not (1 <= b <= 4 and (u == 10 or u == 11 and b == 2) and 16 <= o + u <= 20):
+            continue
+        labelled += 1
+        direct = tuple(sorted(x))
+        swapped = tuple(sorted((o, f, e, b) for o, e, f, b in x))
+        representatives.add(sum(min(direct, swapped), ()))
+    assert labelled == 1116 and len(representatives) == 117
+    yield from sorted(representatives)
 
 
 def cases():
@@ -286,8 +306,9 @@ def cases():
     yield "miss", 2, "pair", 9, [dict(y=-1)]
 
     yield "five108", 3, "five", 11, [dict(w=108, d=-10)]
-    for i, ranks in enumerate(profiles()):
-        yield f"cases/test{i}", 2, ranks, 9, []
+    yield "six124", 3, "six", 13, [dict(w=124, d=-10)]
+    for ranks in profiles():
+        yield "cases/" + "".join(map(str, ranks)), 2, ranks, 9, []
 
 
 def check(inputs, certificate):

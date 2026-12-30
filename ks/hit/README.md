@@ -50,7 +50,7 @@ $2\le |(N\setminus(S\cup T))\cap A|\le3$. Finally for **any two
 distinct covers** $A,B$ other than the root cover, there is a contact
 between $(S\setminus T)\cap A$ and $(T\setminus S)\cap B$. In particular
 each of these exclusive groups has size one or two. These conditions
-leave 88 cases, all excluded below.
+leave 117 cases, all excluded below.
 
 ## The projection model
 
@@ -156,7 +156,7 @@ in dimension below twenty. This also handles a required basis already
 containing the root. In dimension nine, $u\ge10$ and the three bounds
 $x\le3$ imply $c\ge1$. The rest follows by integrality.
 
-## The last 88 cases
+## The last 117 cases
 
 In **miss**, fix exclusive groups $E$ and $F$ from the first and second
 remaining covers belonging just to the first and second further basis,
@@ -167,8 +167,11 @@ contact. Relabelling gives the same statement for every ordered pair.
 
 For each of the three remaining covers list the four counts in order
 *neither, first only, second only, both*. The routine **profiles** loops
-over all possibilities satisfying the bounds above. Sort the three
-tuples and keep the smaller list under swapping the two labels.
+over all possibilities satisfying the bounds above. There are **1,116 ordered triples** of such tuples. For every one,
+sort the tuples with the given labels and sort again with the two
+labels swapped. Keep the smaller of these two sorted lists and take
+the set of all distinct results. The checker verifies both counts.
+The filename of each certificate gives the twelve counts in order.
 For each remaining profile set the group traces equal to their counts,
 omit empty groups and average over just the permutations preserving
 this profile.
@@ -182,8 +185,9 @@ $$
  \tau(P_E P_Z P_F P_Z)=0 .
 $$
 Use this for every such pair. The certificates in [cases](cases)
-exclude all 88 profiles. This completes the proof for rays in dimension
-nine. The same checker also verifies [the five-basis result](five.md).
+exclude all 117 profiles. This completes the proof for rays in dimension
+nine. The same checker also verifies [the five-basis result](five.md) and
+[the restriction on six bases](six.md).
 
 Run from the repository root with Python 3 and assertions enabled.
 
