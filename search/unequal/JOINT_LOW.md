@@ -167,3 +167,43 @@ Use `python3 -B joint_trial.py frames frames4.npz` to check a saved
 trial. Both trial points fail necessary tests, although the tests
 they fail differ. In particular these numbers do not give a feasible
 point of the combined model.
+
+## Twos only in the eleven
+
+Restrict the matched domain to profiles in which **both degrees of
+each marked event of a ten are at least three**. The resulting
+[model](joint_two_x.py) has 1,183 ordered profiles, reconstructed by
+[the independent profile check](check_low_profiles.py). The split is
+851 within one context, 248 missing pairs across contexts and 84
+contacts across contexts. By [the earlier bound](JOINT.md#allowing-degree-two)
+the number of events with a two lies between one and eight in this
+case. The new test uses the lower bound and the direction caps.
+
+Use the [indexed joint tests](JOINT_INDEX.md#generators-and-proofs)
+with degrees two through four, including the full refinements,
+population, covariance, screening, projection and rectangle tests.
+Use the same threshold-three neighborhood tests as in `--frames`.
+Keep the second projections, threshold and witness blocks this time.
+Also use the terminal, capacity, angle, simplex and edge tests,
+ordinary square constraints and the unrestricted angle limits with
+the optional sign-gap cut disabled. Include the triple, list,
+path, defect and two-neighbor tests listed in the builder. In
+particular the triple scores keep the corrections for centers
+with degree two. Do not import packing or four-position subtraction
+rules requiring minimum three in the eleven.
+
+There are 25,798 coordinates, 7,476 equations, 39,695 nonnegative
+forms and 5,125 PSD blocks before the numerical reduction. The
+proposal omits 322 zero coordinates. As in the preceding tests, check
+any certificate on the complete system.
+
+```sh
+python3 -B -S check_low_profiles.py
+python3 -B -S joint_six.py --two-x
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
+    --two-x --threads 1 --sdp-seconds 5300 --save twoX.npz --out twoX.json.gz
+```
+
+For a certificate use
+`python3 -B -S joint_six.py --two-x --file twoX.json.gz --compare`.
+Numerical diagnostics use `python3 -B joint_trial.py two-x twoX.npz`.

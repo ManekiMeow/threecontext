@@ -16,6 +16,7 @@ import joint_spectral
 import joint_strength
 import joint_triples_threshold
 import joint_triples_witness
+import joint_two_x
 
 
 def extra(s, x, name, test, **kwargs):
@@ -84,6 +85,7 @@ if __name__ == "__main__":
         "witness": lambda: joint_six.base(witness=True),
         "matched": lambda: joint_low.base(matched=True),
         "frames": joint_low.frames,
+        "two-x": joint_two_x.base,
     }
     p.add_argument("model", choices=sorted(models))
     p.add_argument("file", type=Path)

@@ -73,6 +73,7 @@ def main():
     source.add_argument("--save", type=Path, help="save a fresh solve here before fitting")
     source.add_argument("--load", type=Path, help="reuse the given proposal")
     mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--two-x", action="store_true", help="maximum four, twos only out of the eleven")
     mode.add_argument("--frames", action="store_true", help="matched model with class projections")
     mode.add_argument(
         "--matched", action="store_true", help="maximum four with degree-two pair matching"
@@ -95,7 +96,11 @@ def main():
     ):
         p.error("only set a finite positive limit for a new solve")
 
-    if args.low or args.matched or args.frames:
+    if args.two_x:
+        import joint_two_x
+
+        s = joint_two_x.base()
+    elif args.low or args.matched or args.frames:
         import joint_low
 
         s = joint_low.frames() if args.frames else joint_low.base(matched=args.matched)
@@ -105,20 +110,20 @@ def main():
         s = joint_six.base(witness=args.witness)
     else:
         s = joint_high.base()
-    if args.witness or args.matched or args.frames:
+    if args.witness or args.matched or args.frames or args.two_x:
         m = len(s.pos)
         joint_high.finish(s)
     if args.load:
         with np.load(args.load, allow_pickle=False) as data:
             dual = dict(data)
     else:
-        if args.witness or args.matched or args.frames:
+        if args.witness or args.matched or args.frames or args.two_x:
             dual = reduced_proposal(s, m, args.sdp_seconds, args.threads)
         else:
             dual = solve(s, {}, eps=0, shift=True, threads=args.threads, seconds=args.sdp_seconds)
         with args.save.open("xb") as file:
             np.savez(file, **dual)
-    if not (args.witness or args.matched or args.frames):
+    if not (args.witness or args.matched or args.frames or args.two_x):
         finish(s, dual)
     quick_polish(s, dual, intervals=True)
     cert = round_dual(s, dual, 10**14, target=False)

@@ -143,6 +143,15 @@ def check():
     compact = {p for p in domain if allowed(p)}
     assert len(compact) == 2145 and compact == joint_low.domain()
     print(len(compact), "profiles after maximality test")
+    import joint_two_x
+
+    eleven = {
+        p for p in compact if all(o[0] == 11 or 2 not in d for o, d in marks(p))
+    }
+    assert eleven == joint_two_x.profiles()
+    counts = Counter(t + int(e) for _, t, e, _ in eleven)
+    assert counts == {0: 851, 1: 248, 2: 84}
+    print(len(eleven), "profiles with twos only in the eleven", counts)
     seen = Counter()
     degrees = set()
     for p in sorted(domain):
