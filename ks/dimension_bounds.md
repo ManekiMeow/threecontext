@@ -76,6 +76,10 @@ bound by $rm,rs_i$. Resolve each projection into $r$ rays. A colouring
 would select at most one copy per vertex and hit the lift of every
 prescribed $m$-clique, which is impossible.
 
+For any K₄-free allowed graph on four parts of size $m\le20$,
+[the perturbed triangle count](projective_gap.md) gives $D/r>m+1/250$.
+This separates the infimum over all ranks from the cover size.
+
 **Partial data without specified covers.** Additional orthogonalities can
 increase $U(G)$, so it is unsafe to use this number as an upper bound
 for an arbitrary completion. A different bound survives all completions.

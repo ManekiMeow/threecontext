@@ -2943,6 +2943,10 @@ Route A needs d ≥ 22. This argument uses K4-freeness and gives no such bound f
 outcomes per measurement and holds for every rank r when the four measurements
 are complete and have no transversal. At d = 21 there are strictly fewer than 66d
 contacts, so a 31- or 32-event neighbourhood is required also at higher rank.
+For every K4-free allowed graph on four parts of size d ≤ 20, even with
+incomplete measurements, [the quantitative estimate](ks/projective_gap.md)
+gives **D/r > d + 1/250**. Through 19 the gap exceeds 1/5 and through 18
+it is at least 1/3. These bounds are uniform in the projection rank r.
 
 **[Further restrictions on Route A](ks/route_a_extensions.md).** A [nine-event support](ks/no9.md) forces **d ≥ 34**, or **d ≥ 44** if one of the two triple designs is affine.
 For d = 21 every transition row has 10–12 nonzeros, and for d = 22 it has 10–13.
