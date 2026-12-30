@@ -3452,6 +3452,15 @@ result in every dimension is that, for a shortest list of length at
 most eight, [at most d − 2 rays](ks/hit/line.md) can occur at least twice
 among any three rows.
 
+**[Degree versus dimension](ks/hit/degree.md).** Suppose a transversal through a
+vertex of allowed degree m cannot hit k further d-cliques missing it.
+For k = 1, 2, 3 respectively, any rank-r representation of the
+prescribed orthogonalities has D/r − d strictly greater than
+(43−2m)/180, (35−2m)/183, (29−2m)/190. These hold in every dimension.
+At D = dr one needs at least **22, 18, 15 neighbours**, respectively.
+Only trace products containing the root or a retained group enter the
+proof, so the rounding bound is independent of the ambient dimension.
+
 **Short support in arbitrary dimension.** [A pair estimate](ks/pair_labels.md)
 gives an overlap cap of (k²+k+1+η)/(k²+3k+3+η) when the two endpoints
 cannot extend to a transversal meeting k further bases missing them
@@ -4263,7 +4272,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/hit/complement/check.py` and `gap.py` check the [complementary triple theorem](ks/hit/complement/triple10.md) and its uniform gap at six rows.
 * `ks/fourfour/check.py` and `ks/fourk6/check.py` check the [support-four restriction for six rows](ks/fourk6/README.md).
 * `ks/hit/fourtriples/check.py` checks the [number of triple memberships](ks/hit/fourtriples/four.md).
-* `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten.
+* `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten, and the [degree bounds](ks/hit/degree.md).
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).
 * `ks/nine.cpp` checks the [dimension-nine exclusion](ks/nine.md), together with `ks/hit/check.py` and the support tests.
 * `ks/nine_support.cpp` and `ks/nine_pairs.cpp` check the two triple designs in [the nine-neighbour bound](ks/no9.md).

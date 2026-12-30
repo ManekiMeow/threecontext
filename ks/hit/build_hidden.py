@@ -1,6 +1,6 @@
 """Optional search with NumPy, SciPy, CVXPY and Clarabel. See hidden.md."""
 
-from hidden import check, case, cases
+from hidden import check, case, cases, degrees
 from math import ceil
 from pathlib import Path
 import numpy as np, json, lzma
@@ -28,6 +28,7 @@ def make(inputs, d):
     P = cp.Problem(cp.Maximize(t), cons)
     val = P.solve(
         solver="CLARABEL",
+        max_threads=1,
         tol_gap_abs=1e-10,
         tol_gap_rel=1e-10,
         tol_feas=1e-10,
@@ -52,9 +53,11 @@ def make(inputs, d):
 
 
 if __name__ == "__main__":
-    for k, m, d, a in cases:
-        certificate = make(case(k, m, d, a), ceil(m / d))
+    for k, m, d, a in cases + degrees:
+        degree = (k, m, d, a) in degrees
+        name = "degree" if degree else "hidden"
+        certificate = make(case(k, m, d, a, degree), ceil(m / d))
         if not certificate:
             raise RuntimeError("No exact certificate obtained")
-        with lzma.open(Path(__file__).with_name(f"hidden{k}.xz"), "wt") as f:
+        with lzma.open(Path(__file__).with_name(f"{name}{k}.xz"), "wt") as f:
             json.dump(certificate, f, separators=(",", ":"))

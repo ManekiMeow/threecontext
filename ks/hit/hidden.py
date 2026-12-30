@@ -1,4 +1,4 @@
-"""Integer certificates with invisible groups retained. See hidden.md.
+"""Integer certificates with invisible groups retained. See hidden.md and degree.md.
 
 Only the Python standard library is needed. The generation script
 build_hidden.py is optional and its numerical output is never trusted.
@@ -12,16 +12,16 @@ from pathlib import Path
 from math import ceil
 
 
-def build(k):
-    assert k in (1, 2, 3)
+def build(k, degree=False):
+    """Use total dimension, or keep only words involving a retained group."""
+    assert k in (1, 2, 3) or (degree and k == 4)
     mask = (1 << k) - 1
     # (cover, membership, retained). Cover 3 contains the root.
     cells = [(i, m, True) for i in range(3) for m in range(1 << k)]
     # A vertex perpendicular to the root and in exactly one extra row.
     cells += [(i, 1 << a, False) for i in range(4) for a in range(k)]
-    # At most three labels. Every pair of label sets of size
-    # at least two here shares a label. Their groups are orthogonal,
-    # so we can store them together with cover index -1.
+    # Unretained groups with multiple labels. Cover -1 means unknown.
+    # Within one mask these form a projection by a shared label.
     cells.extend((-1, m, False) for m in range(1, mask + 1) if m.bit_count() > 1)
     w = len(cells)
     I = -1
@@ -51,7 +51,7 @@ def build(k):
             return cells[min(x, y)][2]
         i, m, _ = cells[x]
         j, n, _ = cells[y]
-        return i != j and not (m & n)
+        return (i != j or i == -1) and not (m & n)
 
     keys = {}
 
@@ -134,11 +134,14 @@ def build(k):
                 yield dict(key)
 
     W = mon(w)
-    T = mon()
-    # Normalized trace of the unused projection of a full extra row.
-    gap = C(T)
-    for x in full[0]:
-        gap.subtract(mon(x))
+    retained = [x for x, (_, _, active) in enumerate(cells) if active]
+    anchors = retained + [w]
+    if not degree:
+        T = mon()
+        # Normalized trace of the unused projection of a full extra row.
+        gap = C(T)
+        for x in full[0]:
+            gap.subtract(mon(x))
     lines = []
     for q in rows:
         for i, j in product(letters, repeat=2):
@@ -161,12 +164,36 @@ def build(k):
         if key in seen:
             continue
         seen.add(key)
-        ls = [i for i in letters if entry(q, r, i, i)]
+        middle = letters
+        if degree and not any(all(x in anchors for _, x in op) for op in (q, r)):
+            middle = anchors
+        ls = [i for i in middle if entry(q, r, i, i)]
         if ls:
             blocks.append((len(ls), [entry(q, r, i, j) for i in ls for j in ls]))
     for x in list(keys):
         if len(x) == 4 and (x[0] == x[2] or x[1] == x[3]):
             ineq.append(mon(*x))
+    if degree:
+        # g is a separate scalar. For a retained resolution R and
+        # unused projection J of a full row, tr(R J) <= tr(J).
+        N = C()
+        for x in retained:
+            N.update(mon(x))
+        extra = []
+        for row in full:
+            for a in rows:
+                b = C()
+                for x in a:
+                    b.subtract(mon(x))
+                    for y in row:
+                        b.update(mon(x, y))
+                extra.append(b)
+        assert all(any(i in anchors for i in word) for word in keys)
+        gap = C({len(keys): 1})
+        for b in extra:
+            b.update(gap)
+            ineq.append(b)
+        return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap
     return blocks, linear, list(unique(ineq)), len(keys), W, T, gap
 
 
@@ -196,9 +223,9 @@ def check(inputs, certificate):
     return r[w], sum(abs(c) for i, c in r.items() if i != w)
 
 
-def case(k, m, d, a):
-    # Exclude d*(T+a*gap) <= m, where T=D/rank(W).
-    B, L, H, n, w, t, gap = build(k)
+def case(k, m, d, a, degree=False):
+    # Exclude d*(T+a*gap) <= m. In degree mode use T=N.
+    B, L, H, n, w, t, gap = build(k, degree)
     row = C({i: m * v for i, v in w.items()})
     row.subtract({i: d * v for i, v in t.items()})
     row.subtract({i: d * a * v for i, v in gap.items()})
@@ -207,16 +234,21 @@ def case(k, m, d, a):
 
 cases = [(1, 63, 5, 0), (2, 83, 8, 3), (3, 15, 2, 3)]
 
+degrees = [(1, 43, 2, 4), (2, 35, 2, 4), (3, 29, 2, 8)]
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
-    for k, m, d, a in cases:
-        inputs = case(k, m, d, a)
-        with lzma.open(Path(__file__).with_name(f"hidden{k}.xz"), "rt") as f:
+    for k, m, d, a in cases + degrees:
+        degree = (k, m, d, a) in degrees
+        inputs = case(k, m, d, a, degree)
+        name = "degree" if degree else "hidden"
+        with lzma.open(Path(__file__).with_name(f"{name}{k}.xz"), "rt") as f:
             certificate = json.load(f)
         base, err = check(inputs, certificate)
         limit = ceil(m / d)
         assert base + limit * err < 0
         print(
-            f"k={k}: {len(inputs[0])} Gram matrices, {inputs[3]} moments, upper bound {base+limit*err}"
+            f"{name} k={k}: {len(inputs[0])} Gram matrices, {inputs[3]} moments, upper bound {base+limit*err}"
         )

@@ -33,6 +33,9 @@ The [earlier bound](README.md) with $h=81/10$ at two cliques counted
 only the neighbours of the specified vertex. In this proof, the rest
 of the two cliques must also fit in the available dimension.
 
+A [second set of certificates](degree.md) trades dimension for the
+number of neighbours of the root. The same checker verifies both sets.
+
 ## A common subspace
 
 Write $s=D-dr\ge0$. Every row, meaning a cover or additional clique,
