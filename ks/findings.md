@@ -91,9 +91,14 @@ obstruction](flat24.md) gives $d\ge25$. For a single common degree $k$,
 inequality](projection_general.md) and [collision probability
 bound](effective.md) also apply to unequal amplitudes.
 
-In dimension nine a [transversal through any ray can hit any one
-specified basis](one_more.md). Thus at least four independent internal
-bases are needed and the projectors span at most 29 real dimensions.
+In every dimension a ray with just three contacts in one cover needs
+[at least eight in each other cover](three_chain.md) for a KS union.
+Through dimension thirteen a transversal through any ray can hit
+[any one further basis](hit/README.md), and through eight it can hit
+any two. The same certificates give quantitative projective-rank
+bounds for prescribed graphs. In dimension nine, failure to hit
+two bases requires all three supports to have size 5–7 and the two
+positive parts together to contain 10 or 11 distinct rays.
 For [nested families](nested.md), the argument uses the unselected
 rays completing each basis. An [explicit local example](chain29.md)
 demonstrates the limitation of dropping those rays.

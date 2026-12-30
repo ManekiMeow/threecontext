@@ -67,6 +67,9 @@ bases. Repeated rays between covers would give a colouring by
 actual supports. Thus each condition gives a contradiction.
 For $m\le10$ even a single allowed support of size at most three gives
 a gap by the [short-chain certificates](support10/README.md).
+In every dimension a vertex with at most three allowed contacts in one
+cover and at most seven in another gives a gap by the
+[second short support argument](three_chain.md).
 In the other direction, the [two-thirds upper bound](two_thirds.md)
 requires some *actual* support below $2m/3$. Additional zeros matter
 for this latter test.
@@ -79,6 +82,11 @@ prescribed $m$-clique, which is impossible.
 For any K₄-free allowed graph on four parts of size $m\le20$,
 [the perturbed triangle count](projective_gap.md) gives $D/r>m+1/250$.
 This separates the infimum over all ranks from the cover size.
+
+For a vertex through which no transversal hits a specified $m$-clique
+missing that vertex, [grouped projection products](hit/README.md)
+give $D/r>m+(25/2-m)/51$ when $m\le12$. If the obstruction needs
+two such cliques the bound is $D/r>m+(81-10m)/415$ when $m\le8$.
 
 **Partial data without specified covers.** Additional orthogonalities can
 increase $U(G)$, so it is unsafe to use this number as an upper bound

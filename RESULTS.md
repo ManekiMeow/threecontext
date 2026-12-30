@@ -2166,6 +2166,10 @@ At equality a failed extension would create an additional basis disjoint
 from the blockers of both classes. This gives another proof of step 3
 after the support reduction, without SAT.
 
+**A second short support.** In any dimension a ray with just three contacts
+in one other cover must have [at least eight in each of the remaining two](ks/three_chain.md)
+in a KS union. The integer check treats an unbounded third support.
+
 **Dimensions nine and ten.** The [first-exchange argument](ks/support9/README.md)
 and [refinement of the chains](ks/support10/README.md) give minimum support at least
 four in both dimensions, using a further 1 and 22 integer certificates respectively.
@@ -3360,30 +3364,35 @@ Fix a ray w and let F consist of the retained blockers missing w.
   pairs and keeps the contributions of bases that actually require hitting. It gives a sufficient
   upper-bound test for an explicit transport; failure of a chosen transport proves nothing.
 
-**Corollary 5.28 (few active bases).** In dimensions 6–9, a four-cover KS example needs
+**Corollary 5.28 (few active bases).** In dimensions 6–13, a four-cover KS example needs
 at least four retained blockers even after the redundancy removal in Proposition 5.27.
 Every ray misses at least two retained blockers.
 
-*Proof.* Every ray lies on a transversal, since its neighbourhood has at most 27 rays.
-For d ≤ 8 a ray w missing exactly one retained blocker D has squared overlap at least
-1/d > 1/9 with some ray of D. Proposition 5.27 applies. In dimension nine the
-[equality argument](ks/one_more.md) still gives a transversal through w hitting D.
+*Proof.* Each ray lies on a transversal since otherwise its neighbourhood gives
+a three-context paradox in dimension below twenty. A transversal through any ray
+can also hit any one prescribed basis, by the [grouped projection argument](ks/hit/README.md).
+Through dimension nine the [equality argument](ks/one_more.md) already suffices.
 A ray missing none also extends to a colouring. With at most two retained blockers
 these facts give a colouring. With three, either two intersect and a shared ray
 misses at most one, or all three are disjoint and every K4 hits them by Proposition
 5.27. ∎
 
+The [same projection argument](ks/hit/README.md) handles two further bases
+through dimension eight. In dimension nine a ray that cannot hit two specified
+bases must have 5–7 contacts in each other cover, 16–20 in total. The positive
+parts of the bases together use 10 or 11 distinct rays.
+
 **Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
 vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any
 internal rows already known to be hit by every K4, including those discarded in Proposition 5.27.
 Write k for the dimension added to U₀ by all remaining basis rows. A four-cover KS example needs
-k ≥ 4 in d = 6–9. In particular its rank-one ray projectors must span a real space of
+k ≥ 4 in d = 6–13. In particular its rank-one ray projectors must span a real space of
 dimension at most 4d−7, giving at most **29 in dimension nine**.
 
 *Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
 every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
 these k rows, and therefore annihilates every basis row. Apply the proof of Corollary 5.28 just to
-the chosen bases. For example, with three generators in d ≤ 9 a ray shared by two allows the third
+the chosen bases. For example, with three generators in d ≤ 13 a ray shared by two allows the third
 to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. This reasoning does
 not limit the total number of internal bases.
 
@@ -3989,6 +3998,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 
 * [Four-cover rank bounds](ks/orthogonal_rank.md), [global count](ks/triangle_count.md),
   [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md) and [dimension-ten](ks/support10/README.md) checks.
+  See [grouped projections](ks/hit/README.md) for the one- and two-basis tests and [short supports](ks/three_chain.md) for the three-by-seven test.
   Run `bash ks/check_dimension.sh` for the two Route B rank calculations, multiplier
   enumerations and integer verifiers. The dimension-six SAT checks and the optional
   parity sign-table checks have their own commands in the linked notes.
