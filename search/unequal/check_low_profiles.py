@@ -45,7 +45,9 @@ def marks(profile):
     for h in range(2):
         order = [home[h]] + [i for i in range(3) if i != home[h]]
         sizes = tuple(o[j] for j in order)
-        degrees = tuple(n[j][h] + n[j][2] + int(edge and j == home[1 - h]) for j in order[1:])
+        degrees = tuple(
+            n[j][h] + n[j][2] + int(edge and j == home[1 - h]) for j in order[1:]
+        )
         yield sizes, degrees
 
 
@@ -98,9 +100,13 @@ def cells(profile):
                     continue
                 mandatory = sum(k == y and bits >> j & 1 for j, k in enumerate(home))
                 masks = (o[y] - home.count(y) - sum(n[y]), *n[y])
-                available = tuple(t for t, m in enumerate(masks) if not t & bits for _ in range(m))
+                available = tuple(
+                    t for t, m in enumerate(masks) if not t & bits for _ in range(m)
+                )
                 miss = sum(
-                    1 << j for j, k in enumerate(home) if k != x and k != y and not bits >> j & 1
+                    1 << j
+                    for j, k in enumerate(home)
+                    if k != x and k != y and not bits >> j & 1
                 )
                 if edge and mandatory:
                     miss = 0
@@ -145,13 +151,34 @@ def check():
     print(len(compact), "profiles after maximality test")
     import joint_two_x
 
-    eleven = {
-        p for p in compact if all(o[0] == 11 or 2 not in d for o, d in marks(p))
-    }
+    eleven = {p for p in compact if all(o[0] == 11 or 2 not in d for o, d in marks(p))}
     assert eleven == joint_two_x.profiles()
     counts = Counter(t + int(e) for _, t, e, _ in eleven)
     assert counts == {0: 851, 1: 248, 2: 84}
     print(len(eleven), "profiles with twos only in the eleven", counts)
+
+    def supplies(p):
+        for x, bits, count, y, mandatory, available, miss in cells(p):
+            lo = (3 if p[0][x] == 10 else 2) - mandatory
+            total = 0
+            for k in range(lo, 5 - mandatory):
+                for sub in combinations(available, k):
+                    covered = 0
+                    for mask in sub:
+                        covered |= mask
+                    if covered & miss == miss:
+                        total += 1
+                        if total == count:
+                            break
+                if total == count:
+                    break
+            if total < count:
+                return False
+        return True
+
+    balanced = {p for p in eleven if supplies(p)}
+    assert len(balanced) == 1133 and balanced == joint_two_x.reduced()
+    print(len(balanced), "profiles after source-specific list check")
     seen = Counter()
     degrees = set()
     for p in sorted(domain):
@@ -179,7 +206,10 @@ def check():
         assert joint_screen.upper(o, d) == upper(o, d)
     print("Domain", len(domain), Counter(t + int(e) for _, t, e, _ in domain))
     print(
-        "Degree labels", len(degrees), "cap distribution", Counter(upper(o, d) for o, d in degrees)
+        "Degree labels",
+        len(degrees),
+        "cap distribution",
+        Counter(upper(o, d) for o, d in degrees),
     )
     print(dict(seen))
 

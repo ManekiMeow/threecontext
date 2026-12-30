@@ -52,7 +52,9 @@ def reduced_proposal(s, m, sec, threads):
         take = [i for i, line in enumerate(b) if f(line[i])]
         if take:
             t.blocks.append([[f(b[i][h]) for h in take] for i in take])
-            terms.extend(offset + i * (i + 1) // 2 + h for i in take for h in take if h <= i)
+            terms.extend(
+                offset + i * (i + 1) // 2 + h for i in take for h in take if h <= i
+            )
         offset += len(b) * (len(b) + 1) // 2
     print("Omit", len(skip), m - len(rows), offset - len(terms), flush=True)
     dual = solve(t, {}, eps=0, shift=True, threads=threads, seconds=sec, reg=1e-7)
@@ -70,22 +72,43 @@ def reduced_proposal(s, m, sec, threads):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group(required=True)
-    source.add_argument("--save", type=Path, help="save a fresh solve here before fitting")
+    source.add_argument(
+        "--save", type=Path, help="save a fresh solve here before fitting"
+    )
     source.add_argument("--load", type=Path, help="reuse the given proposal")
     mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--two-x", action="store_true", help="maximum four, twos only out of the eleven")
-    mode.add_argument("--frames", action="store_true", help="matched model with class projections")
     mode.add_argument(
-        "--matched", action="store_true", help="maximum four with degree-two pair matching"
+        "--balanced",
+        action="store_true",
+        help="twos in the eleven with endpoint balances",
     )
-    mode.add_argument("--low", action="store_true", help="maximum four allowing degree two")
     mode.add_argument(
-        "--witness", action="store_true", help="alternative six model with interval reduction"
+        "--two-x", action="store_true", help="maximum four, twos only out of the eleven"
     )
-    mode.add_argument("--six", action="store_true", help="use the stronger degree-six system")
+    mode.add_argument(
+        "--frames", action="store_true", help="matched model with class projections"
+    )
+    mode.add_argument(
+        "--matched",
+        action="store_true",
+        help="maximum four with degree-two pair matching",
+    )
+    mode.add_argument(
+        "--low", action="store_true", help="maximum four allowing degree two"
+    )
+    mode.add_argument(
+        "--witness",
+        action="store_true",
+        help="alternative six model with interval reduction",
+    )
+    mode.add_argument(
+        "--six", action="store_true", help="use the stronger degree-six system"
+    )
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--sdp-seconds", type=float)
-    p.add_argument("--out", type=Path, required=True, help="write only on exact success")
+    p.add_argument(
+        "--out", type=Path, required=True, help="write only on exact success"
+    )
     args = p.parse_args()
     if not __debug__:
         p.error("run with assertions enabled")
@@ -96,10 +119,11 @@ def main():
     ):
         p.error("only set a finite positive limit for a new solve")
 
-    if args.two_x:
+    reduced = args.witness or args.matched or args.frames or args.two_x or args.balanced
+    if args.two_x or args.balanced:
         import joint_two_x
 
-        s = joint_two_x.base()
+        s = joint_two_x.base(balanced=args.balanced)
     elif args.low or args.matched or args.frames:
         import joint_low
 
@@ -110,26 +134,30 @@ def main():
         s = joint_six.base(witness=args.witness)
     else:
         s = joint_high.base()
-    if args.witness or args.matched or args.frames or args.two_x:
+    if reduced:
         m = len(s.pos)
         joint_high.finish(s)
     if args.load:
         with np.load(args.load, allow_pickle=False) as data:
             dual = dict(data)
     else:
-        if args.witness or args.matched or args.frames or args.two_x:
+        if reduced:
             dual = reduced_proposal(s, m, args.sdp_seconds, args.threads)
         else:
-            dual = solve(s, {}, eps=0, shift=True, threads=args.threads, seconds=args.sdp_seconds)
+            dual = solve(
+                s, {}, eps=0, shift=True, threads=args.threads, seconds=args.sdp_seconds
+            )
         with args.save.open("xb") as file:
             np.savez(file, **dual)
-    if not (args.witness or args.matched or args.frames or args.two_x):
+    if not reduced:
         finish(s, dual)
     quick_polish(s, dual, intervals=True)
     cert = round_dual(s, dual, 10**14, target=False)
     verify(s, cert)
     with args.out.open("xb") as file:
-        file.write(gzip.compress(json.dumps(cert, separators=(",", ":")).encode(), mtime=0))
+        file.write(
+            gzip.compress(json.dumps(cert, separators=(",", ":")).encode(), mtime=0)
+        )
 
 
 if __name__ == "__main__":

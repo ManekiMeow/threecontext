@@ -207,3 +207,44 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
 For a certificate use
 `python3 -B -S joint_six.py --two-x --file twoX.json.gz --compare`.
 Numerical diagnostics use `python3 -B joint_trial.py two-x twoX.npz`.
+
+This first solve stopped at a memory guard after iteration 28 while
+a separate projection test was allocating its matrices. It did not
+produce a proposal. The next test retains the same degree assumptions
+and adds the following conditions.
+
+## Including both endpoints
+
+For the `--balanced` test start with the 1,183 profiles and remove
+50 more. For two roots on the same side, suppose their $k>0$ common
+neighbors on one side must place their lists among the $s$ positions
+on the third side outside both root lists. Let $m=3$ if the common
+neighbors are in a ten, $m=2$ if they are in the eleven. Then
+$$
+s\ge m+[k>1].
+$$
+Indeed their lists have size at least $m$ and must be distinct by
+merging. The [separate check](check_low_profiles.py) recovers the
+same 1,133 profiles by counting eligible individual lists in each
+cell. This count tests the number of possible lists for that cell
+and does not require that a simultaneous assignment exist.
+
+Add the [endpoint balances and witness matrices](JOINT_ENDPOINT.md),
+grouping by the two flags for degree two. Also include the population
+and root-mark tests for $8-D$ as for $D-1$, now using the
+[conditional bound of eight](JOINT.md#allowing-degree-two) in the
+eleven. These tests are made before averaging over the two tens.
+The system has 24,865 coordinates, 7,402 equations, 38,585 nonnegative
+forms and 5,027 Gram blocks. Four interval sweeps did not force
+any further coordinates to zero.
+
+```sh
+python3 -B -S joint_six.py --balanced
+python3 -B -S control_endpoint.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
+    --balanced --threads 1 --sdp-seconds 3850 --save balanced.npz --out balanced.json.gz
+```
+
+Check any certificate with
+`python3 -B -S joint_six.py --balanced --file balanced.json.gz --compare`.
+Use `python3 -B joint_trial.py balanced balanced.npz` for diagnostics.

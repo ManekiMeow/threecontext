@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+import joint_endpoint
 import joint_high
 import joint_low
 import joint_neighbor_frame
@@ -30,9 +31,16 @@ def extra(s, x, name, test, **kwargs):
     if len(s.ids) != len(x):
         raise ValueError(f"{name} requires additional coordinates")
     error = max(
-        (abs(value(r)) / max(1, max(map(abs, r.values()), default=0)) for r in s.eq[n:]), default=0
+        (
+            abs(value(r)) / max(1, max(map(abs, r.values()), default=0))
+            for r in s.eq[n:]
+        ),
+        default=0,
     )
-    eigen = [np.linalg.eigvalsh([[value(r) for r in line] for line in b])[0] for b in s.blocks[k:]]
+    eigen = [
+        np.linalg.eigvalsh([[value(r) for r in line] for line in b])[0]
+        for b in s.blocks[k:]
+    ]
     print(
         name,
         "scaled equation error",
@@ -66,7 +74,11 @@ def report(s, x):
             )
             counts.append(mass)
         print(
-            name, "in each context", *(round(t, 6) for t in counts), "total", round(sum(counts), 6)
+            name,
+            "in each context",
+            *(round(t, 6) for t in counts),
+            "total",
+            round(sum(counts), 6),
         )
     extra(s, x, "projected partners", joint_strength.projected, mode="flags")
     extra(s, x, "population projections", joint_spectral.population_projections)
@@ -75,6 +87,13 @@ def report(s, x):
     extra(s, x, "class projections", joint_neighbor_projection.apply, threshold=3)
     extra(s, x, "private thresholds", joint_triples_threshold.apply)
     extra(s, x, "witnesses", joint_triples_witness.apply)
+    extra(s, x, "missing endpoints", joint_endpoint.apply, full=True)
+    by_mark = {}
+    for (o, d, tag), row in joint_endpoint.balances(s):
+        value = abs(sum(x[i] * v for i, v in row.items()))
+        by_mark[tag] = max((value, o, d), by_mark.get(tag, (0, (), ())))
+    for tag, (value, o, d) in sorted(by_mark.items()):
+        print("maximum unscaled endpoint error", tag, value, o, d)
 
 
 if __name__ == "__main__":
@@ -86,6 +105,7 @@ if __name__ == "__main__":
         "matched": lambda: joint_low.base(matched=True),
         "frames": joint_low.frames,
         "two-x": joint_two_x.base,
+        "balanced": lambda: joint_two_x.base(balanced=True),
     }
     p.add_argument("model", choices=sorted(models))
     p.add_argument("file", type=Path)

@@ -65,7 +65,11 @@ def amplitude(s):
     for o in sorted(s.views):
         labels, tags, _, b = joint_triples_amplitude.matrix(s, o)
         groups = {}
-        keys = ((kind, d[1]) for kind, data in enumerate((labels, labels, tags)) for d in data)
+        keys = (
+            (kind, d[1])
+            for kind, data in enumerate((labels, labels, tags))
+            for d in data
+        )
         for j, key in enumerate(keys):
             groups.setdefault(key, []).append(j)
         s.blocks.append(
@@ -115,7 +119,9 @@ def binary_weights(s):
                 continue
             for sign, k in ((1, 0), (-1, 1)):
                 w = joint_five_marks._weights(s, o, d, "C", {"C": k}, classify)["C"]
-                joint_five_marks._positive(s, o, d, [None if z is None else sign * z for z in w])
+                joint_five_marks._positive(
+                    s, o, d, [None if z is None else sign * z for z in w]
+                )
 
 
 def base(*, witness=False):
@@ -145,22 +151,37 @@ def base(*, witness=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--two-x", action="store_true", help="maximum four, twos only out of the eleven")
-    mode.add_argument("--frames", action="store_true", help="matched model with class projections")
     mode.add_argument(
-        "--matched", action="store_true", help="maximum four with degree-two pair matching"
+        "--balanced",
+        action="store_true",
+        help="twos in the eleven with endpoint balances",
     )
-    mode.add_argument("--witness", action="store_true", help="test the alternative six model")
-    mode.add_argument("--low", action="store_true", help="test all degrees two to four instead")
+    mode.add_argument(
+        "--two-x", action="store_true", help="maximum four, twos only out of the eleven"
+    )
+    mode.add_argument(
+        "--frames", action="store_true", help="matched model with class projections"
+    )
+    mode.add_argument(
+        "--matched",
+        action="store_true",
+        help="maximum four with degree-two pair matching",
+    )
+    mode.add_argument(
+        "--witness", action="store_true", help="test the alternative six model"
+    )
+    mode.add_argument(
+        "--low", action="store_true", help="test all degrees two to four instead"
+    )
     parser.add_argument("--file", type=Path)
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     if not __debug__ or (args.compare and not args.file):
         parser.error("enable assertions and supply a file for comparison")
-    if args.two_x:
+    if args.two_x or args.balanced:
         import joint_two_x
 
-        s = joint_two_x.base()
+        s = joint_two_x.base(balanced=args.balanced)
     elif args.low or args.matched or args.frames:
         import joint_low
 
@@ -189,7 +210,9 @@ def main():
             *_, other = replay(s, cert, compare=True)
             if upper != other:
                 raise ValueError("integer upper bounds disagree")
-            print("All residual coefficients, interval endpoints and the final bound agree.")
+            print(
+                "All residual coefficients, interval endpoints and the final bound agree."
+            )
 
 
 if __name__ == "__main__":

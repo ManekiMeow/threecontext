@@ -19,8 +19,25 @@ def profiles():
     )
 
 
-def base():
-    rows = profiles()
+def enough_room(profile):
+    """Common neighbors starting in a ten each need at least three positions."""
+    order, target, _, cells = profile
+    if not target:
+        for i, other in [(1, 2), (2, 1)]:
+            k = cells[i][2]
+            if k and order[other] - sum(cells[other]) < 3 - int(order[i] == 11) + int(
+                k > 1
+            ):
+                return False
+    return True
+
+
+def reduced():
+    return a.joint_catalog.prune({p for p in profiles() if enough_room(p)})
+
+
+def base(*, balanced=False):
+    rows = reduced() if balanced else profiles()
     s = a.joint.extend(a.joint.build(a.A, rows, twice=True, star=True), 2, 4)
     a.joint_refine.apply(s, "full")
     a.joint_population.apply(s, "full")
@@ -67,6 +84,11 @@ def base():
     joint_two_cells.apply(s)
     joint_low.weights(s)
     joint_low.direction_caps(s)
+    if balanced:
+        import joint_endpoint
+
+        joint_endpoint.apply(s)
+        joint_low.weights(s, upper_only=True)
     if n != len(s.ids):
         raise ValueError("unmatched variable")
     s.dedup()

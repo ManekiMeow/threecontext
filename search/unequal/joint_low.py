@@ -11,14 +11,18 @@ from joint_spectral import degrees
 from unequal import total
 
 
-def weights(s, *, compact=False):
+def weights(s, *, compact=False, upper_only=False):
     """Multiply population and root marks by D-1 and 4-H in physical order."""
     gram, centre = joint_population.rows(s)
     labels = sorted({i for i, j in centre})
-    for sign, k, fn in [
+    tests = [
         (1, 1, lambda size, d: min(d) == 2),
         (-1, 4, lambda size, d: size == 11 and d == (4, 4)),
-    ]:
+    ]
+    if upper_only:
+        # Only the case with twos confined to the eleven has this cap.
+        tests = [(-1, 8, lambda size, d: size == 11 and min(d) == 2)]
+    for sign, k, fn in tests:
         chosen = [(i, 0) for i in labels if fn(s.context_sizes[i[0]], i[1])]
 
         def slack(x, chosen=chosen, k=k, sign=sign):
@@ -38,7 +42,9 @@ def weights(s, *, compact=False):
                 if (o, d) > ((o[0], o[2], o[1]), d[::-1]):
                     continue
                 w = joint_five_marks._weights(s, o, d, "D", {"D": k}, classify)["D"]
-                joint_five_marks._positive(s, o, d, [None if z is None else sign * z for z in w])
+                joint_five_marks._positive(
+                    s, o, d, [None if z is None else sign * z for z in w]
+                )
 
 
 def cover(p, upper=4):
@@ -128,8 +134,14 @@ def frames():
     with index_joint.trace():
         s = base(matched=True)
     # Omit only these Gram blocks. Keep the underlying variables and all other rows.
-    omit = {"../degree30/twice.py", "joint_triples_threshold.py", "joint_triples_witness.py"}
-    s.blocks = [b for k, b in zip(s.blocks.origins, s.blocks, strict=True) if k[0] not in omit]
+    omit = {
+        "../degree30/twice.py",
+        "joint_triples_threshold.py",
+        "joint_triples_witness.py",
+    }
+    s.blocks = [
+        b for k, b in zip(s.blocks.origins, s.blocks, strict=True) if k[0] not in omit
+    ]
     n = len(s.ids)
     joint_strength.projected(s, mode="flags")
     joint_spectral.population_projections(s, "full")
