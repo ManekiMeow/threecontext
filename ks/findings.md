@@ -147,8 +147,9 @@ Otherwise two new bases impose all three conditions. Through eight
 blockers a [weighted counting argument](hit/line.md) lowers the cap
 from $d-1$ to $d-2$, in every dimension.
 
-In dimension eleven, [any five bases with multiplicities at most
-two](hit/five.md#dimension-eleven-with-multiplicity-at-most-two) can be hit together.
+In dimension eleven [any five bases](hit/eleven/five.md) can be hit
+together. This extends the six-row lower bound to dimension eleven,
+where the 44 projectors span at most 35 real dimensions in a KS union.
 
 In any dimension, a ray seeing at most four members of one other
 cover can hit [any three further bases](hit4/README.md) at once.

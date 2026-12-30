@@ -24,6 +24,7 @@ python3 -I ks/hit/complement/check.py
 python3 -I ks/hit/complement/gap.py
 python3 -I ks/hit/fourtriples/check.py
 python3 -I ks/hit/eleven/four.py
+python3 -I ks/hit/eleven/five.py
 python3 -I ks/hit4/check.py
 python3 -I ks/fourfour/check.py
 python3 -I ks/fourk6/check.py

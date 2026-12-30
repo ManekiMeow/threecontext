@@ -37,9 +37,10 @@ most three rays of one cover is one of them. This follows here from
 * In a three-space, two disjoint bases have a transition with at
   most one zero. A row or column with two zeros would identify
   a ray, and zeros in distinct rows and columns would leave a
-  one-term orthogonality equation. A basis using two covers forces
-  the others to avoid both covers, by the small-subspace fact applied
-  to the two rays in the same cover. This would require the other
+  one-term orthogonality equation. A basis in one cover is impossible by the small-subspace fact applied
+  to a ray of another basis. A basis using exactly two covers forces
+  the others to avoid both. A ray sharing one of its covers would
+  expand on at most two vectors in the other cover. This would require the other
   two bases to share two covers. If each uses at least three covers
   then any two likewise share two covers. Both situations force two
   zeros.

@@ -2178,7 +2178,7 @@ In any dimension, two support sizes at the same ray must sum to at least **ten**
     support six, [the common subspace of a triple](ks/ten_six.md)
     gives a geometric contradiction. Minimum support four or five
     remains open.
-11. In dimension eleven [any four further bases can be hit](ks/hit/eleven/four.md).
+11. In dimension eleven [any five further bases can be hit](ks/hit/eleven/five.md).
     With the same geometric argument as in dimension ten this leaves
     minimum support four, five or six.
 
@@ -2198,7 +2198,8 @@ in a KS union. The integer check treats an unbounded third support.
 [refinement of the chains](ks/support10/README.md) and
 [analysis of the middle positions](ks/support11/README.md) give minimum support
 at least four, using another 1, 22 and 25 integer certificates respectively.
-Thus in dimensions ten and eleven the minimum must be in **4–6** and **4–7**, respectively.
+Together with the [geometric reduction](ks/ten_six.md), this forces the
+minimum to be **4 or 5** in dimension ten and **4, 5 or 6** in dimension eleven.
 
 **A restriction using the zero-weight rays.** If the positive parts of the remaining
 blockers lie in just two of the other covers and are [nested](ks/nested.md), there
@@ -3472,8 +3473,8 @@ k ≥ 4 in d = 6–13. In particular its rank-one ray projectors must span a rea
 dimension at most 4d−7. In **dimension nine** the stronger bounds are
 **k ≥ 6** and projector span of dimension **at most 27**.
 In **dimension ten** one needs **k ≥ 6** and the projector span has
-dimension **at most 31**. In dimension eleven one needs **k ≥ 5**
-and the projector span has dimension at most 36.
+dimension **at most 31**. In dimension eleven one needs **k ≥ 6**
+and the projector span has dimension at most 35.
 
 *Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
 every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
@@ -3481,9 +3482,11 @@ these k rows, and therefore annihilates every basis row. Apply the proof of Coro
 the chosen bases. For example, with three generators in d ≤ 13 a ray shared by two allows the third
 to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. In dimensions nine and ten
 the [five-basis result](ks/hit/hidden.md) rules out k ≤ 5.
-In dimension eleven the [four-row result](ks/hit/eleven/four.md) rules out k ≤ 4.
-If k = 5, every generating list of five needs some ray in three of the
-five by the [multiplicity bound](ks/hit/five.md#dimension-eleven-with-multiplicity-at-most-two).
+In dimension eleven the [four-row result](ks/hit/eleven/four.md) and its
+[five-row extension](ks/hit/eleven/five.md) also exclude k ≤ 5. The proof
+handles the [case of multiplicity at most two](ks/hit/five.md#dimension-eleven-with-multiplicity-at-most-two)
+separately. At higher multiplicity it uses the negative eigenspaces of
+symmetrized products of two projections and eight additional integer certificates.
 This reasoning does not limit the total number of internal bases.
 
 The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension
@@ -4255,6 +4258,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
 * `ks/hit/eleven/four.py` checks the [four-row result in dimension eleven](ks/hit/eleven/four.md).
+* `ks/hit/eleven/five.py` checks the [five-row extension](ks/hit/eleven/five.md).
 * `ks/hit/complement/check.py` and `gap.py` check the [complementary triple theorem](ks/hit/complement/triple10.md) and its uniform gap at six rows.
 * `ks/fourfour/check.py` and `ks/fourk6/check.py` check the [support-four restriction for six rows](ks/fourk6/README.md).
 * `ks/hit/fourtriples/check.py` checks the [number of triple memberships](ks/hit/fourtriples/four.md).

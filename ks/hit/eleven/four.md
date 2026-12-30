@@ -13,6 +13,7 @@ The one-basis input is [proved here](../README.md). Together with
 at most six in dimension eleven. By [Corollary 5.29](../../../RESULTS.md)
 a KS example here needs at least five independent additional basis
 constraints, so the real span of its projectors has dimension at most 36.
+The [five-row extension](five.md) improves these bounds to six and 35.
 
 ## Doubles and their contacts
 
