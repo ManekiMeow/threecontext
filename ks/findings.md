@@ -119,8 +119,8 @@ Through dimension thirteen a transversal through any ray can hit
 [any two](hit/hidden.md). The same method gives quantitative projective-rank bounds
 for prescribed graphs. In **every dimension**, failure to hit
 one, two, three or four rows through a root requires at least
-[23, 19, 15 or 12 neighbours](hit/degree.md) respectively at
-equal rank in $D=dr$. Below those thresholds $D/r>d+1/1697$
+[24, 19, 15 or 12 neighbours](hit/degree.md) respectively at
+equal rank in $D=dr$. Below those thresholds $D/r>d+1/2308$
 is necessary. With at most 21, 17 or 14 neighbours in the first
 three cases the gap is greater than $1/170$. In dimensions nine and ten, if the root can be chosen
 freely, [any five further bases](hit/five.md) can be hit at once. A KS

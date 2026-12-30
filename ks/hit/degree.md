@@ -10,14 +10,14 @@ these edges, write $\delta=D/r-d$. Then
 
 | Extra cliques $k$ | Bound on $\delta$ | Minimum $m$ if $D=dr$ |
 |---:|---:|---:|
-| 1 | $\delta>(87-4m)/364$ | 23 |
+| 1 | $\delta>(87-4m)/364$ | 24 |
 | 2 | $\delta>(281-16m)/1469$ | 19 |
 | 3 | $\delta>(233-16m)/1526$ | 15 |
 | 4 | $\delta>(89-8m)/879$ | 12 |
 
 These bounds apply in every dimension. For the first two rows, the
 last column uses the additional counting arguments below. They give
-$\delta>3/1484$ at $k=1,m\le22$ and $\delta>1/1697$ at $k=2,m\le18$.
+$\delta>1/2308$ at $k=1,m\le23$ and $\delta>1/1697$ at $k=2,m\le18$.
 
 For example, if in a union
 of four bases a ray sees 14 or fewer rays across the other three,
@@ -121,7 +121,7 @@ the right-hand side. This proves the four linear estimates.
 
 ## An extra neighbour for one clique
 
-For $k=1$ the minimum $m$ at $D=dr$ improves to **23**.
+We first raise the bound to **23** for $k=1$, before treating the next integer below.
 In fact if $m\le22$ we have $\delta>3/1484$.
 When $q=0$ this follows from $\delta\ge1/4$. When $n\le21$
 the first degree estimate with $n$ in place of $m$ gives at least
@@ -177,3 +177,136 @@ $$
  324r+72s>325q\ge325(r-5s),
 $$
 giving the stated gap.
+
+## One clique with twenty-three neighbours
+
+The minimum $m$ at $D=dr$ improves further to **24** for $k=1$.
+If $m\le23$ then $\delta>1/2308$. As before the cases $q=0$ and
+$n\le22$ already follow from the previous estimates, which only
+need the retained count. Thus suppose $n=m=23$.
+
+For the three other covers let $A_i$ be the retained vertices in
+the additional clique, $B_i$ the remaining retained vertices,
+$n_i=|A_i|+|B_i|$, $c_i=|A_i|$, and $c=\sum_i c_i$.
+Suppose
+$$
+ 24(N+4g)\le553 .
+$$
+Six integer certificates use the same moment model. In each, raise
+$46$ to $46+1/12$ in $46-2N-8g\ge0$. This is the penultimate
+inequality for the named tests and the last inequality for the three
+numerical tests. Use the moment bound 24.
+
+* **nine** fixes the first cover and excludes retained normalized
+  trace at least nine there. Since $r/q\ge1$ this gives
+  $n_i\le8$ for all $i$. Relabel so $(n_1,n_2,n_3)=(7,8,8)$.
+* The remaining tests do not average over covers. **four** and
+  **five** fix the retained traces in the first two covers to
+  $7N/23,8N/23$. They exclude $\tau(A_1)\ge4$ and
+  $\tau(A_3)\ge5$, respectively, using sets for projection sums.
+  Thus $c_1\le3$ and $c_2,c_3\le4$ by exchange of the last covers.
+* If $c\ge10$, then up to that exchange the only possibilities for
+  $(c_1,c_2,c_3)$ are **334**, **344**, **244**. The three
+  corresponding tests exclude these counts. Each fixes the six
+  normalized traces to the group sizes times $N/23=r/q$.
+
+It remains to exclude $c\le9$. Consider matrices with real inner
+product $\langle X,Y\rangle=\operatorname{Re}\tau(X^*Y)$.
+Put $v_z=P_zW$ and $X_i=\sum_{y\in A_i}v_y$, so $W=\sum_i X_i$.
+For $y\in A_k$ let $T_y$ be the projection sum of retained vertices
+in the two remaining covers seeing $y$. They are mutually orthogonal
+by the forbidden transversal, and all are outside the additional
+clique. As in the reflection argument, expanding $W$ in both covers
+gives
+$$
+ \|(2T_y-I)W-3v_y\|^2=1-9\|v_y\|^2 .
+$$
+The sum of $\|v_y\|^2$ over the retained clique vertices is one.
+Thus $c=9$, with equality throughout and $2T_yW=W+3v_y$ for all
+such $y$.
+
+For $z\in B_j$, let $d_{zi}$ count the vertices of $A_i$ seeing $z$.
+Multiplying the equality at $y$ by $P_z$ gives $P_zv_y=v_z/3$ when
+they see one another. Otherwise $P_zv_y=0$. Since $v_z\ne0$, summing
+over $y$ gives $d_{zi}+d_{zk}=3$ for the other two labels $i,k$.
+In particular $d_{zi}d_{zk}\le2$.
+
+Sum $2T_yW=W+3v_y$ over $y\in A_k$ and take the inner product with
+$X_i$. The terms from $B_i$ vanish, and
+$\langle X_i,v_z\rangle=d_{zi}\|v_z\|^2/3$ for $z\in B_j$.
+Consequently
+$$
+ \frac{c_i c_k}{9}
+ =\frac23\sum_{z\in B_j}d_{zi}d_{zk}\|v_z\|^2
+ \le\frac43\left(1-\frac{c_j}{9}\right).
+$$
+But two counts $c_i,c_k$ must each be at least three since all
+counts are at most four and they sum to nine. Those counts violate
+$c_i c_k\le 4(c_i+c_k)/3$, a contradiction.
+
+We conclude $552r+96s>553q\ge553(r-4s)$, giving the stated gap.
+
+## All-dimensional nine-contact consequence
+
+The argument for $c=9$ also shows, without any bound on $m$, that
+the nine retained clique vertices must all belong to **one** cover.
+Suppose at least two counts are positive. Choose the largest two
+$c_i\ge c_k>0$. If $c_k\ge3$, the inequality
+$c_i c_k\le 4(c_i+c_k)/3$ fails. If $c_k=2$, then $c_i\ge5$
+and it fails again. If $c_k=1$, then $c_i\ge7$. Here
+$d_{zk}\in\{0,1\}$, so $d_{zi}d_{zk}=2d_{zk}$.
+Moreover
+$$
+ \sum_{z\in B_j}d_{zk}\|v_z\|^2
+ =3\langle X_k,W-X_j\rangle=1/3 .
+$$
+The equality in the counting argument gives $c_i/9=4/9$,
+a contradiction. This proves concentration in one cover. That
+cover has no other retained vertices, as $W$ lies in the span
+of these nine.
+
+In particular when $D=dr$ and $x$ already lies in any transversal
+of **actual** nonzero products, a failed extension to one further
+clique needs at least ten neighbours of $x$ in that clique, in any
+dimension and at any common rank.
+
+## A gap in dimension thirteen for one prescribed clique
+
+With one additional clique, the bound in every dimension and at every
+common rank improves to
+$$
+ \frac Dr>d+\frac{157-12d}{640} .
+$$
+For $d=13$ this gives a gap of $1/640$.
+
+Assume $q>0$ as in the [full-row argument](hidden.md) and use $W$ and $\tau$ from
+there. As above let $c$ count the retained clique vertices. The
+reflection estimate implies $c\ge9$.
+
+When $c\ge10$, the normalized trace of the retained clique projection
+is $cr/q\ge10$. The integer certificate [**one13**](check.py) then implies
+$D/q>157/12$. Namely, replace 13 by $13+1/12$ on the right hand side
+of the dimension constraint. The same integer combination has upper
+bound, multiplied by 12,
+$$
+ 12(-29294101905982278932 +14\cdot9423569153345)
+ +335764091110981894144<0.
+$$
+Here 14 bounds the moments and the last summand is the multiplier on
+the dimension constraint. Equivalently, if the checker returns
+$A,E$ and the inequality multipliers are $z$, check
+$12(A+14E)+z_{-2}<0$, indexing backwards from the last element.
+
+When $c=9$, the concentration argument shows all retained vertices
+in one cover belong to that clique. Thus no three retained vertices
+in pairwise contact exist. Every retained vertex now satisfies
+the same $1/3$ overlap bound by reflection, so each other cover
+has at least nine retained vertices and $n\ge27$. Let $F$ sum the
+retained projections and write $h=\operatorname{tr}(F^2)$.
+The absence of contact triangles gives
+$\operatorname{tr}(F^3)=3h-2nr$, by expansion. Hence
+$h^2\le nr(3h-2nr)$, so $h\le2nr$ and
+$D\ge(nr)^2/h\ge27r/2$. Again $D/q>157/12$.
+
+Finally $q\ge r-4(D-dr)$ gives $12D>157(r-4(D-dr))$,
+also true if $q=0$. Rearranging gives the stated result.

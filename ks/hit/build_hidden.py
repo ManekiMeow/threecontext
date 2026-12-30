@@ -1,6 +1,6 @@
 """Optional search with NumPy, SciPy, CVXPY and Clarabel. See hidden.md."""
 
-from hidden import check, case, cases, degrees, degree8, degree18
+from hidden import check, case, cases, degrees, degree8, degree18, degree23
 from math import ceil
 from pathlib import Path
 import numpy as np, json, lzma
@@ -71,4 +71,10 @@ if __name__ == "__main__":
         if not certificate:
             raise RuntimeError("No exact certificate obtained")
         with lzma.open(Path(__file__).with_name(f"degree18_{test}.xz"), "wt") as f:
+            json.dump(certificate, f, separators=(",", ":"))
+    for test, inputs in degree23():
+        certificate = make(inputs, 24)
+        if not certificate:
+            raise RuntimeError("No exact certificate obtained")
+        with lzma.open(Path(__file__).with_name(f"degree23_{test}.xz"), "wt") as f:
             json.dump(certificate, f, separators=(",", ":"))

@@ -12,7 +12,9 @@ from pathlib import Path
 from math import ceil
 
 
-def build(k, degree=False, fixed=False, fix_label=False):
+def build(
+    k, degree=False, fixed=False, fix_label=False, ordered=False, report_cells=False
+):
     """Use total dimension, or keep only words involving a retained group."""
     assert k in (1, 2, 3) or (degree and k == 4)
     mask = (1 << k) - 1
@@ -28,6 +30,8 @@ def build(k, degree=False, fixed=False, fix_label=False):
     letters = [I] + list(range(w + 1))
     sym = []
     for perm in permutations(range(3)):
+        if ordered and perm != (0, 1, 2):
+            continue
         if fixed and perm[0] != 0:
             continue
         for lab in permutations(range(k)):
@@ -171,8 +175,8 @@ def build(k, degree=False, fixed=False, fix_label=False):
         middle = letters
         if degree and not any(all(x in anchors for _, x in op) for op in (q, r)):
             middle = anchors
-        elif degree and k == 4 and not any(
-            op in (((1, w),), ((1, I),)) for op in (q, r)
+        elif (
+            degree and k == 4 and not any(op in (((1, w),), ((1, I),)) for op in (q, r))
         ):
             # A smaller principal submatrix suffices with four labels.
             middle = [I] + anchors
@@ -202,17 +206,9 @@ def build(k, degree=False, fixed=False, fix_label=False):
         for b in extra:
             b.update(gap)
             ineq.append(b)
-        if k == 2 and (fixed or fix_label):
+        if fixed or fix_label or report_cells:
             info = [mon(x) for x in retained]
             return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap, info
-        if fixed:
-            # At least eight retained vertices of rank r, with r >= q.
-            assert k == 1
-            first = C()
-            for x in covers[0]:
-                first.update(mon(x))
-            first.subtract({i: 8 * v for i, v in W.items()})
-            return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap, first
         return blocks, linear, list(unique(ineq)), len(keys) + 1, W, N, gap
     return blocks, linear, list(unique(ineq)), len(keys), W, T, gap
 
@@ -253,7 +249,9 @@ def case(k, m, d, a, degree=False):
 
 
 def degree8():
-    B, L, H, n, w, N, g, first = build(1, True, True)
+    B, L, H, n, w, N, g, cells = build(1, True, True)
+    first = sum(cells[:2], C())
+    first.subtract({i: 8 * v for i, v in w.items()})
     row = C({i: 355 * v for i, v in w.items()})
     row.subtract({i: 16 * v for i, v in N.items()})
     row.subtract({i: 64 * v for i, v in g.items()})
@@ -282,6 +280,38 @@ def degree18():
         yield "seven", model(combination(-7, total, 1))
         six = combination(0, N, 1, total, -3)
         yield "even", model(combination(-4, cells[0], 1, cells[3], 1), six)
+
+
+def degree23():
+    for ordered in (False, True):
+        B, L, H, n, w, N, g, cells = build(1, True, True, ordered=ordered)
+
+        def combination(a, *pairs):
+            v = C({i: a * x for i, x in w.items()})
+            for col, coeff in zip(pairs[::2], pairs[1::2]):
+                v.update({i: coeff * x for i, x in col.items()})
+            return v
+
+        def model(eq, *limits):
+            row = combination(46, N, -2, g, -8)
+            return B, L + eq, H + [row, *limits], n, next(iter(w))
+
+        u, v, p, q, _, z = cells
+        if not ordered:
+            yield "nine", model([], combination(-9, u, 1, v, 1))
+            continue
+        sizes = [
+            combination(0, N, 7, u, -23, v, -23),
+            combination(0, N, 8, p, -23, q, -23),
+        ]
+        yield "four", model(sizes, combination(-4, v, 1))
+        yield "five", model(sizes, combination(-5, z, 1))
+        for a, b, c in ((3, 3, 4), (3, 4, 4), (2, 4, 4)):
+            counts = (7 - a, a, 8 - b, b, 8 - c, c)
+            eq = [
+                combination(0, N, count, col, -23) for col, count in zip(cells, counts)
+            ]
+            yield f"{a}{b}{c}", model(eq)
 
 
 cases = [(1, 63, 5, 0), (2, 83, 8, 3), (3, 15, 2, 3)]
@@ -322,3 +352,12 @@ if __name__ == "__main__":
         bound = 9 * (base + 19 * err) + certificate[1][-2]
         assert bound < 0
         print("degree k=2, n=18", test, bound)
+    for test, inputs in degree23():
+        with lzma.open(Path(__file__).with_name(f"degree23_{test}.xz"), "rt") as f:
+            certificate = json.load(f)
+        base, err = check(inputs, certificate)
+        # Raise 46 to 46 + 1/12 in the count inequality.
+        coeff = certificate[1][-1 if test.isdigit() else -2]
+        bound = 12 * (base + 24 * err) + coeff
+        print("degree k=1, n=23", test, bound)
+        assert bound < 0

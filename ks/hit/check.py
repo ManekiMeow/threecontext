@@ -419,6 +419,10 @@ if __name__ == "__main__":
     for name, k, mode, d, extra in cases():
         inputs = limits(k, mode, d, extra)
         with lzma.open(Path(__file__).parent / (name + ".xz"), "rt") as f:
-            a, r = check(inputs, json.load(f))
+            certificate = json.load(f)
+            a, r = check(inputs, certificate)
+        if name == "one13":
+            # Use 157/12 in place of 13 in the dimension inequality.
+            assert 12 * (a + 14 * r) + certificate[1][-2] < 0
         assert a + d * r < 0
         print(name, a, d * r)

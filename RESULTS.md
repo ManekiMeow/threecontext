@@ -3463,9 +3463,10 @@ For k = 1, 2, 3, 4 respectively, any rank-r representation of the
 prescribed orthogonalities has D/r − d strictly greater than
 (87−4m)/364, (281−16m)/1469, (233−16m)/1526, (89−8m)/879.
 In the first two cases a count by covers and memberships gives
-additional bounds of 3/1484 for m ≤ 22 and 1/1697 for m ≤ 18.
+additional bounds of 1/2308 for m ≤ 23 and 1/1697 for m ≤ 18.
 These hold in every dimension. At D = dr one needs at least
-**23, 19, 15, 12 neighbours**, respectively.
+**24, 19, 15, 12 neighbours**, respectively. For one further clique,
+the same proof gives D/r > d + (157−12d)/640 through d = 13.
 Only trace products containing the root or a retained group enter the
 proof, so the rounding bound is independent of the ambient dimension.
 
