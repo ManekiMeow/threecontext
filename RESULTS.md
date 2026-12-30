@@ -204,6 +204,8 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   and Theorem 1.19 this leaves one to four events reaching six.
   [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
   Every event seeing six members of a ten [sees exactly three in the remaining context](search/unequal/SIX_ACROSS.md).
+  For all [sixes between the tens](search/unequal/SIX_SHARED.md), these triples in the eleven are
+  disjoint, so there are at most three such events across the two directions combined.
   These further arguments are separate from the check above.
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of

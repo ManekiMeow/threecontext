@@ -20,6 +20,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 * **[At most one triple on four positions across two tens](UNIQUE_TRIPLE.md).** In either direction take three events, each with at least three neighbors in the opposite ten and with four neighbors in union. Across both directions together there is at most one such triple. Its mass is below $3/11$. The third context has arbitrary size. At 31 events with minimum degree three, this allows at most one event of the eleven reaching six in either direction.
 
+* **[At most three sixes between the tens combined](SIX_SHARED.md)** at minimum degree three. Their triples of neighbors in the eleven are pairwise disjoint. In particular [opposite sixes are adjacent](SIX_OPPOSED.md) in the maximal extension.
+
 * **[Any six towards a ten forces exactly three neighbors on the other side](SIX_ACROSS.md)** in a maximal extension at 31 events with minimum degree three. Fifteen small certificates exclude four neighbors in the eleven when the six is between the tens.
 
 * **[A six from the eleven forces a second common neighbor](SIX_COMMON.md)** under minimum degree three. Its three neighbors in the other ten have exactly two common neighbors in the eleven, including the original event. The [first step](SIX_FROM_ELEVEN.md) and the [second step](SIX_COMMON.md) leave two possible size patterns out of sixteen.

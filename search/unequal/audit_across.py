@@ -102,10 +102,10 @@ def normalize(rows, eq=False):
             yield tuple(sorted((i, x // d) for i, x in row.items()))
 
 
-def conditions(z, sizes, matrix):
+def conditions(z, sizes, matrix, *, limit=7):
     """Check all scalar tests and trace blocks, and identify the Gram congruences."""
     V = range(len(sizes))
-    assert sizes == z.n and max(sizes) <= 7
+    assert sizes == z.n and max(sizes) <= limit <= 10
     assert [sum(sizes[i] for i in C) for C in z.C] == [11, 10, 10]
     assert [i for C in z.C for i in C] == list(V)
     assert matrix == [[z.adj(i, j) for j in V] for i in V]
@@ -149,7 +149,8 @@ def conditions(z, sizes, matrix):
     assert set(normalize(equations, True)) == set(normalize(z.eq, True))
     assert set(normalize(pos)) == set(normalize(z.pos))
     traces = [i for i in V if sizes[i] > 1]
-    for i, block in zip(traces, z.blocks[2:], strict=True):
+    restricted = 1 if len(perms) == 1 else 2
+    for i, block in zip(traces, z.blocks[restricted:], strict=True):
         targets = [i] + [h for h in V if matrix[i][h] != 0]
         assert len(block) == len(targets)
         for a, h in enumerate(targets):
@@ -161,6 +162,20 @@ def conditions(z, sizes, matrix):
                     key = min((q[i], q[targets[max(a, b)]]) for q in perms)
                     factors.append((1, {z.ids[("tr", *key)]: 1}))
                 assert linear(factors) == block[a][b]
+    if restricted == 1:
+        # Without a transposition the generator keeps a principal submatrix.
+        found = []
+        block = z.blocks[0]
+        for x in cols:
+            j = len(found)
+            if G[x, x] == block[j][j] and all(
+                G[x, y] == block[j][k] for k, y in enumerate(found)
+            ):
+                found.append(x)
+                if len(found) == len(block):
+                    break
+        assert len(found) == len(block)
+        return checked
     # Each restricted Gram must be a principal submatrix of the complete
     # list of differences or sums. No assumption on deleted dependencies.
     flip = next(q for q in z.autos if q != list(V) and all(q[q[i]] == i for i in V))
