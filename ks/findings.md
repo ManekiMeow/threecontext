@@ -137,8 +137,10 @@ a shortest list of six, the [three-factor trace argument](hit/disjoint.md)
 forces the two triples of bases to have intersecting unions. In
 dimension ten [at least four rays](hit/threecross.md) must be in both
 unions, with [at least two nonorthogonal pairs](hit/oneedge.md).
-If exactly four rays are shared, [at least three pairs](hit/twoedges.md)
-are nonorthogonal.
+If exactly four rays are shared, they are
+[linearly independent](hit/four_independent.md),
+[at least three pairs](hit/twoedges.md) are nonorthogonal and their
+contact graph [cannot be a star](hit/star.md).
 Every ray used at least twice among the six must have
 [at least five contacts per other cover](fourk6/README.md). The
 intersection proof combines [a sign identity](hit/sign3.md) on the

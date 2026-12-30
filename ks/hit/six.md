@@ -18,7 +18,12 @@ They cannot be [mutually orthogonal](crosscontact.md) or have
 [only one contact](oneedge.md). If there are precisely four crossings,
 [at least three pairs are in contact](twoedges.md). When all four
 are used exactly twice, [one of their overlaps](pure.md) has modulus
-strictly above $1/\sqrt8$.
+strictly above $1/\sqrt8$. A [star is excluded](star.md) and
+[a four-vertex path](path.md) forces four doubly used rays.
+In fact the four crossings are [linearly independent](four_independent.md)
+and one of the two residual spaces is a plane. The proof uses
+a [comparison in principal-angle coordinates](principal_angles.md)
+which applies to any number of crossings.
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](hidden.md)

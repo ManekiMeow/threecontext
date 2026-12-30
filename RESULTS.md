@@ -3445,7 +3445,10 @@ three-factor trace inequality](ks/hit/disjoint.md) forces the two
 unions of three rows to intersect. In dimension ten the intersection
 has [at least four rays](ks/hit/threecross.md), with
 [at least two nonorthogonal pairs](ks/hit/oneedge.md) and
-[at least three such pairs](ks/hit/twoedges.md) at size four. Every ray occurring at
+[at least three such pairs](ks/hit/twoedges.md) at size four.
+Four shared rays are [linearly independent](ks/hit/four_independent.md),
+one residual space has dimension two, and their contact graph
+[cannot be a star](ks/hit/star.md). Every ray occurring at
 least twice in the six must have [at least five contacts](ks/fourk6/README.md)
 in each other cover. A useful intermediate
 result in every dimension is that, for a shortest list of length at
