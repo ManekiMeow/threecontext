@@ -2170,10 +2170,11 @@ In any dimension, two support sizes at the same ray must sum to at least **ten**
    a crossing between two triples would require at least ten doubly used
    neighbours in three covers with room for at most three in each.
    Two integer Gram tests certify these incompatible bounds.
-10. In dimension ten [any four further bases can be hit](ks/ten_four.md).
-    A hypothetical obstruction would give the same projector sum for
-    rays used twice and those omitted. Thirteen local tests on that
-    identity leave 56 contact searches, all contradictory.
+10. In dimension ten [one specified ray and two further bases](ks/hit/hidden.md)
+    can be hit simultaneously. Keep the perpendicular rays in the full
+    basis sums. This gives five further bases with the root chosen freely.
+    There is also an [independent four-basis calculation](ks/ten_four.md)
+    using a trace identity and 56 contact searches.
 
 **A dimension-independent upper bound on the minimum support.**
 If every ray sees at least two thirds of the rays of each other basis,
@@ -3409,10 +3410,12 @@ these facts give a colouring. With three, either two intersect and a shared ray
 misses at most one, or all three are disjoint and every K4 hits them by Proposition
 5.27. ∎
 
-**Dimension nine.** The [same projection argument](ks/hit/README.md)
-handles two further bases through dimension eight. An integer refinement
-with **117 cases** extends this to dimension nine. Thus every ray must
-miss at least three retained blockers in a dimension-nine KS example.
+**Dimensions nine and ten.** The [full-row projection argument](ks/hit/hidden.md)
+handles two further bases through dimension ten. It applies at arbitrary
+rank and also proves that failure at a root in a prescribed graph at
+d = 10 forces **D/r > 10 + 1/149**. An independent proof in dimension
+nine uses [117 cases](ks/hit/README.md). Every ray in a KS example in
+this range would miss at least three retained blockers.
 There is also a transversal meeting [any five specified bases](ks/hit/five.md)
 when the root may be chosen freely. If no ray belongs to three of the
 five, subtract the four cover resolutions from the five basis resolutions.
@@ -3420,7 +3423,7 @@ The trace of the cube forces all rays omitted by the five bases to be
 pairwise orthogonal. One more certificate then gives a transversal
 through any doubly used ray. In an obstruction with [six blockers](ks/hit/six.md),
 some ray must lie in three. The triples of labels that occur have empty
-total intersection. In fact there are [two nonorthogonal rays with complementary
+total intersection. In dimension nine there are [two nonorthogonal rays with complementary
 triples](ks/hit/triple.md).
 
 **Short support in arbitrary dimension.** At any ray seeing at most four
@@ -3439,16 +3442,15 @@ Write k for the dimension added to U₀ by all remaining basis rows. A four-cove
 k ≥ 4 in d = 6–13. In particular its rank-one ray projectors must span a real space of
 dimension at most 4d−7. In **dimension nine** the stronger bounds are
 **k ≥ 6** and projector span of dimension **at most 27**.
-In **dimension ten** one needs **k ≥ 5** and the projector span has
-dimension **at most 32**.
+In **dimension ten** one needs **k ≥ 6** and the projector span has
+dimension **at most 31**.
 
 *Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
 every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
 these k rows, and therefore annihilates every basis row. Apply the proof of Corollary 5.28 just to
 the chosen bases. For example, with three generators in d ≤ 13 a ray shared by two allows the third
-to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. In dimension nine
-the five-basis result rules out k ≤ 5. In dimension ten apply the
-[four-basis result](ks/ten_four.md) to rule out k ≤ 4. This reasoning does not limit the total number of internal bases.
+to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. In dimensions nine and ten
+the [five-basis result](ks/hit/hidden.md) rules out k ≤ 5. This reasoning does not limit the total number of internal bases.
 
 The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension
 dim U₀ + k, and hence contributes dim U₀ + k − 1 kernel dimensions. Since the four disjoint cover
@@ -3922,8 +3924,8 @@ Collected from the sections above, with pointers to the tools.
 2. *Dimension ten* (40 rays). Can the [shortest-list argument](ks/nine.md)
    be extended to dimension ten? [The chain bound](ks/support10/README.md)
    and the [two-thirds theorem](ks/two_thirds.md) leave minimum support four, five or six.
-   At [five blockers](ks/ten_four.md), a ray used three times is necessary
-   by the [five-row identity and grouped test](ks/hit/five.md).
+   The [full-row argument](ks/hit/hidden.md) forces at least six blockers.
+   At six, some ray must have exactly three memberships.
 3. *Realizability inside the search.* Test each SAT model with `ks/realize.py` (only the prescribed zeros need
    fitting, by Lemma 5.2) and block unrealizable patterns by minimal unrealizable sub-patterns, proved with Gröbner
    bases as in Li–Bright–Ganesh's minimum-KS work. Stronger clauses could come from zero patterns of unitaries and
@@ -4205,6 +4207,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
+* `ks/hit/hidden.py` checks the [quantitative one- and two-basis bounds](ks/hit/hidden.md), including two bases in dimension ten.
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).
 * `ks/nine.cpp` checks the [dimension-nine exclusion](ks/nine.md), together with `ks/hit/check.py` and the support tests.
 * `ks/nine_support.cpp` and `ks/nine_pairs.cpp` check the two triple designs in [the nine-neighbour bound](ks/no9.md).

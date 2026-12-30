@@ -1,15 +1,15 @@
-# Hitting five bases in dimension nine
+# Hitting five bases through dimension ten
 
 **Theorem (computer-assisted).** Given four disjoint orthonormal bases in
-complex dimension nine, **any five** further bases from their union can
+complex dimension $d\le10$, **any five** further bases from their union can
 be hit simultaneously by a pairwise nonorthogonal transversal. In a KS
 example the blocker rows must therefore add at least **six independent
 constraints** to the rows already hit by every transversal. In particular
-the ray projectors span a real space of dimension at most **27**.
+the ray projectors span a real space of dimension at most **$4d-9$**.
 
 Take five bases. If some ray lies in at least three, use [the two-basis
-theorem](README.md) at that ray. Otherwise some ray belongs to exactly
-two, by counting $45$ memberships on $36$ rays. The rest of the proof
+theorem](hidden.md) at that ray. Otherwise some ray belongs to exactly
+two, by counting $5d$ memberships on $4d$ rays. The rest of the proof
 works at any such ray. It uses only one more integer certificate.
 
 ## Unused vertices are mutually orthogonal
@@ -76,12 +76,11 @@ Consequently in dimension $dr$ with $d\le10$ the required transversal
 through $x$ exists. This also applies if only prescribed orthogonalities
 must be avoided, since every nonzero product avoids such a prescription.
 
-The unrestricted result in dimension nine uses rank one in the
-[separate case of a triply used ray](README.md). Finally select a basis
+The [triply used case](hidden.md) also works at arbitrary rank. Finally select a basis
 of the quotient of incidence rows as in Corollary 5.29. If five or
 fewer suffice, repeat rows to apply the theorem, or just choose a
 transversal if none are needed. Any transversal hitting the generators
 hits all bases. Thus the quotient has dimension at least six for a KS
 union. The four cover rows contribute another four and all basis rows
 map to $I$ under the projector sum. This gives at least nine linear
-dependencies and hence the bound $36-9=27$.
+dependencies and hence the bound $4d-9$, giving 27 and 31 in dimensions nine and ten.

@@ -5,12 +5,14 @@ A transversal selects one ray per cover with all six inner products nonzero.
 Fix a ray $w$. A transversal through $w$ can hit
 
 * any one further contained basis if $d\le13$,
-* any two further contained bases simultaneously if $d\le9$.
+* [any two further contained bases simultaneously](hidden.md) if $d\le10$.
 
-In dimension nine, [a further trace identity](five.md) gives a transversal
-hitting **any five** contained bases when the root may be chosen freely.
-In dimension ten, the same freedom gives [any four](../ten_four.md)
-using the tests in [four](four/) and a finite incidence check.
+With the starting ray free, [any five](five.md) can be hit through
+dimension ten. The [full-row proof](hidden.md) applies to projections
+of arbitrary equal rank and has an independent verifier. Below are the
+earlier bound with only the retained groups and a separate proof for
+rays in dimension nine. Another [independent check](../ten_four.md)
+gives four further bases in dimension ten.
 
 There is also a graph-only quantitative version. Let $G$ prescribe
 orthogonalities on a vertex set partitioned into four cliques of size $d$. A transversal
@@ -28,7 +30,8 @@ $$
 This gives a strict gap for $d\le12$ with one clique and for
 $d\le8$ with two. The hypothesis only needs to hold at **one** root.
 For instance at $d=8$ a failure with two cliques forces $D/r>8+1/415$.
-The bound permits additional zeros.
+The bound permits additional zeros. The [stronger version](hidden.md)
+extends the gap to $d=10$ with two additional cliques.
 
 ## Reducing dimension nine to a short list of counts
 

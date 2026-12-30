@@ -1,0 +1,221 @@
+"""Integer certificates with invisible groups retained. See hidden.md.
+
+Only the Python standard library is needed. The generation script
+build_hidden.py is optional and its numerical output is never trusted.
+"""
+
+from collections import Counter as C
+from itertools import product, permutations, combinations_with_replacement
+from functools import lru_cache
+import json, lzma
+from pathlib import Path
+from math import ceil
+
+
+def build(k):
+    assert k in (1, 2)
+    mask = (1 << k) - 1
+    # (cover, membership, retained). Cover 3 contains the root.
+    cells = [(i, m, True) for i in range(3) for m in range(1 << k)]
+    # A vertex perpendicular to the root and in exactly one extra row.
+    cells += [(i, 1 << a, False) for i in range(4) for a in range(k)]
+    # The hidden intersection is a single projection, its cover unknown.
+    if k == 2:
+        cells.append((-1, 3, False))
+    w = len(cells)
+    I = -1
+    letters = [I] + list(range(w + 1))
+    sym = []
+    for perm in permutations(range(3)):
+        for lab in permutations(range(k)):
+            sym.append(
+                [
+                    cells.index(
+                        (
+                            perm[i] if 0 <= i <= 2 else i,
+                            sum(1 << lab[a] for a in range(k) if m >> a & 1),
+                            r,
+                        )
+                    )
+                    for i, m, r in cells
+                ]
+                + [w]
+            )
+
+    def meet(x, y):
+        """Can the two projection factors have nonzero product?"""
+        if I in (x, y) or x == y:
+            return True
+        if w in (x, y):
+            return cells[min(x, y)][2]
+        i, m, _ = cells[x]
+        j, n, _ = cells[y]
+        return i != j and not (m & n)
+
+    keys = {}
+
+    @lru_cache(None)
+    def term(xs):
+        t = []
+        for x in xs:
+            if x != I and (not t or t[-1] != x):
+                t.append(x)
+        if len(t) > 1 and t[0] == t[-1]:
+            t.pop()
+        if any(not meet(x, y) for x, y in zip(t, t[1:] + t[:1])):
+            return None
+        # A nonzero summand would complete a forbidden transversal.
+        if len(t) == 3 and all(x < w and cells[x][2] for x in t):
+            a, b, c = (cells[x][1] for x in t)
+            if a | b | c == mask:
+                return None
+        return index(tuple(t))
+
+    @lru_cache(None)
+    def index(t):
+        if not t:
+            return keys.setdefault((), len(keys))
+
+        def orbit():
+            for perm in sym:
+                v = tuple(perm[x] for x in t)
+                for i in range(len(t)):
+                    z = v[i:] + v[:i]
+                    yield z
+                    yield z[::-1]
+
+        return keys.setdefault(min(orbit()), len(keys))
+
+    def mon(*xs):
+        i = term(xs)
+        return C({i: 1}) if i is not None else C()
+
+    def complement(q):
+        return ((1, I),) + tuple((-1, x) for x in q)
+
+    def span(q):
+        return tuple((1, x) for x in q) + ((-1, w),)
+
+    # Each retained row contains W in its span. The full rows
+    # have rank exactly dr, including the hidden intersection.
+    covers = [
+        [x for x, (i, m, r) in enumerate(cells) if i == j and r] for j in range(3)
+    ]
+    pieces = [[x for x, (i, m, r) in enumerate(cells) if i == j] for j in range(4)]
+    full = [[x for x, (i, m, r) in enumerate(cells) if m >> a & 1] for a in range(k)]
+    rows = covers + [[x for x in q if cells[x][2]] for q in full]
+    ops = (
+        [((1, x),) for x in letters]
+        + [complement(q) for q in rows]
+        + [span(q) for q in rows]
+    )
+    ops.extend(complement(q) for q in pieces + full)
+
+    def act(q, a):
+        return tuple(sorted((c, a[x] if x >= 0 else x) for c, x in q))
+
+    def entry(q, r, i, j):
+        z = C()
+        for a, x in q:
+            for b, y in r:
+                t = term((x, i, y, j))
+                if t is not None:
+                    z[t] += a * b
+        return z
+
+    # Keep one copy of each nontrivial equality or inequality.
+    def unique(rows):
+        seen = set()
+        for v in rows:
+            key = tuple(sorted((i, x) for i, x in v.items() if x))
+            if key and key not in seen:
+                seen.add(key)
+                yield dict(key)
+
+    W = mon(w)
+    T = mon()
+    # Normalized trace of the unused projection of a full extra row.
+    gap = C(T)
+    for x in full[0]:
+        gap.subtract(mon(x))
+    lines = []
+    for q in rows:
+        for i, j in product(letters, repeat=2):
+            a = mon(w, i, j)
+            for x in q:
+                a.subtract(mon(w, x, i, j))
+            lines.append(a)
+    linear = list(unique(lines))
+    ineq = []
+    for x, (_, m, r) in enumerate(cells):
+        if r and m == mask:
+            b = mon(x)
+            b.subtract({i: 9 * v for i, v in mon(x, w).items()})
+            ineq.append(b)
+    # One Gram matrix per orbit of pairs of exterior projections.
+    blocks = []
+    seen = set()
+    for q, r in combinations_with_replacement(ops, 2):
+        key = min(tuple(sorted([act(q, a), act(r, a)])) for a in sym)
+        if key in seen:
+            continue
+        seen.add(key)
+        ls = [i for i in letters if entry(q, r, i, i)]
+        if ls:
+            blocks.append((len(ls), [entry(q, r, i, j) for i in ls for j in ls]))
+    for x in list(keys):
+        if len(x) == 4 and (x[0] == x[2] or x[1] == x[3]):
+            ineq.append(mon(*x))
+    return blocks, linear, list(unique(ineq)), len(keys), W, T, gap
+
+
+def check(inputs, certificate):
+    B, L, H, n, w = inputs
+    y, z, F = certificate
+    assert len(y) == len(L) and len(z) == len(H) and len(F) == len(B)
+    assert all(0 <= i < n for row in L + H for i in row)
+    r = C()
+
+    def add(c, f):
+        assert type(c) is int
+        for i, v in f.items():
+            r[i] += v * c
+
+    for c, f in zip(y, L):
+        add(c, f)
+    for c, f in zip(z, H):
+        assert c >= 0
+        add(c, f)
+    for (m, A), M in zip(B, F):
+        for v in M:
+            assert len(v) == m and all(type(x) is int for x in v)
+            for i, c in enumerate(v):
+                for j, b in enumerate(v):
+                    add(c * b, A[i * m + j])
+    return r[w], sum(abs(c) for i, c in r.items() if i != w)
+
+
+def case(k, m, d, a):
+    # Exclude d*(T+a*gap) <= m, where T=D/rank(W).
+    B, L, H, n, w, t, gap = build(k)
+    row = C({i: m * v for i, v in w.items()})
+    row.subtract({i: d * v for i, v in t.items()})
+    row.subtract({i: d * a * v for i, v in gap.items()})
+    return B, L, H + [row], n, next(iter(w))
+
+
+cases = [(1, 63, 5, 0), (2, 83, 8, 3)]
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
+    for k, m, d, a in cases:
+        inputs = case(k, m, d, a)
+        with lzma.open(Path(__file__).with_name(f"hidden{k}.xz"), "rt") as f:
+            certificate = json.load(f)
+        base, err = check(inputs, certificate)
+        limit = ceil(m / d)
+        assert base + limit * err < 0
+        print(
+            f"k={k}: {len(inputs[0])} Gram matrices, {inputs[3]} moments, upper bound {base+limit*err}"
+        )

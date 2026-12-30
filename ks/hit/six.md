@@ -1,15 +1,15 @@
 # The sixth basis forces triple memberships
 
 **Proposition (computer-assisted).** Consider six contained bases in a
-union of four disjoint bases in dimension nine. If no transversal hits
+union of four disjoint bases through dimension ten. If no transversal hits
 all six, some ray lies in three of them. In fact the triples of labels
 occurring on such rays have **empty total intersection**. The rays
-omitted by all six cannot be pairwise orthogonal. A [further
+omitted by all six cannot be pairwise orthogonal. In dimension nine a [further
 argument](triple.md) forces two nonorthogonal rays with complementary
 triples of labels.
 
 Here a transversal chooses one ray per cover with all six pairwise
-inner products nonzero. We use the [two-basis theorem](README.md)
+inner products nonzero. We use the [two-basis theorem](hidden.md)
 to see that no ray can belong to four or more of the six. Every triply
 used ray must see at least five rays in each other cover by the
 [small-support theorem](../hit4/README.md).
@@ -83,7 +83,7 @@ The five-row trace identity would make $O$ orthogonal, a contradiction.
 
 ## Longer lists with at most two memberships
 
-In dimension nine a list with no ray used three times cannot obstruct
+Through dimension ten a list with no ray used three times cannot obstruct
 colouring even if it is longer. Counting memberships gives at most
 eight rows. With eight, every ray has two memberships, so any
 transversal works. With seven, removing any two rows makes the omitted

@@ -12,6 +12,9 @@ rows. Its 40 projectors span a real space of dimension at most **32**
 by [Corollary 5.29](../RESULTS.md). Existence in dimension ten remains
 open.
 
+The [full-row bound](hit/hidden.md) independently proves the theorem
+and strengthens these conclusions to six constraints and span at most 31.
+
 ## Equal sums of projectors
 
 Assume a shortest list of contained bases with no such transversal has

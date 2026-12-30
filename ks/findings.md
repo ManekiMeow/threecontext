@@ -64,8 +64,8 @@ every full clique. The exact minimum here is unknown.
 ## Two concrete research targets
 
 * **Route B in dimension ten.** Any KS example would require
-  [at least five independent additional bases](ten_four.md) and the
-  forty ray projectors could span at most 32 dimensions. The minimum number of contacts into
+  [at least six independent additional bases](hit/hidden.md) and the
+  forty ray projectors could span at most 31 dimensions. The minimum number of contacts into
   any other cover must be **four, five or six**. The [support reduction](six_dense.md)
   and [the first set of certificates](support3/README.md) exclude
   supports below four through dimension eight. An [endpoint
@@ -106,14 +106,14 @@ bound](effective.md) also apply to unequal amplitudes.
 In every dimension a ray with just three contacts in one cover needs
 [at least eight in each other cover](three_chain.md) for a KS union.
 Through dimension thirteen a transversal through any ray can hit
-[any one further basis](hit/README.md), and through nine it can hit
-any two. The same method gives quantitative projective-rank bounds
-for prescribed graphs. In the proof for dimension nine, if the root can be chosen
+[any one further basis](hit/README.md), and through ten it can hit
+[any two](hit/hidden.md). The same method gives quantitative projective-rank bounds
+for prescribed graphs. In dimensions nine and ten, if the root can be chosen
 freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
-rank-one projectors span a real space of dimension at most **27**.
+rank-one projectors span a real space of dimension at most **27** and **31**, respectively.
 With [six blockers](hit/six.md), triple memberships are necessary
-and there must be [two nonorthogonal rays with complementary
+and in dimension nine there must be [two nonorthogonal rays with complementary
 triples](hit/triple.md).
 The [shortest-list argument](nine.md) rules out all list lengths.
 Its replacement lemma holds in every dimension. Among any three
