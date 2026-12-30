@@ -29,6 +29,9 @@ python3 -I ks/hit4/check.py
 python3 -I ks/hit4/gap.py
 python3 -I ks/fourfour/support3.py
 python3 -I ks/support35/check.py
+python3 -I ks/support36/check.py
+python3 -I ks/hit5/check.py
+python3 -I ks/hit5/count.py
 python3 -I ks/fourfour/check.py
 python3 -I ks/fourk6/check.py
 g++ -O3 -std=c++20 -DCOLUMNS=7 ks/three_chain.cpp -o "$work/three_chain"

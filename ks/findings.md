@@ -119,9 +119,10 @@ Through dimension thirteen a transversal through any ray can hit
 [any two](hit/hidden.md). The same method gives quantitative projective-rank bounds
 for prescribed graphs. In **every dimension**, failure to hit
 one, two, three or four rows through a root requires at least
-[24, 19, 15 or 12 neighbours](hit/degree.md) respectively at
+[24, 19, 16 or 12 neighbours](hit/degree.md) respectively at
 equal rank in $D=dr$. Below those thresholds $D/r>d+1/2308$
-is necessary. With at most 21, 17 or 14 neighbours in the first
+is necessary. [Five contacts in each other cover](hit5/README.md)
+suffice to hit three further rows. With at most 21, 17 or 15 neighbours in the first
 three cases the gap is greater than $1/170$. In dimensions nine and ten, if the root can be chosen
 freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
@@ -164,6 +165,8 @@ where the 44 projectors span at most 35 real dimensions in a KS union.
 In any dimension, a ray seeing at most four members of one other
 cover can hit [any three further bases](hit4/README.md) at once.
 At most three contacts suffice for [any five](support35/README.md).
+For six further bases [only two of 196 patterns](support36/README.md)
+remain possible at three contacts. Both are impossible at two contacts.
 In the prescribed graph, failure forces $D/r\ge d+1/15$ for
 [the first test](hit4/gap.md) and $D/r\ge d+1/8$ for the second.
 For [nested families](nested.md), the argument uses the unselected

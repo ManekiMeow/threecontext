@@ -12,22 +12,20 @@ these edges, write $\delta=D/r-d$. Then
 |---:|---:|---:|
 | 1 | $\delta>(87-4m)/364$ | 24 |
 | 2 | $\delta>(281-16m)/1469$ | 19 |
-| 3 | $\delta>(233-16m)/1526$ | 15 |
+| 3 | $\delta>(233-16m)/1526$ | 16 |
 | 4 | $\delta>(89-8m)/879$ | 12 |
 
 These bounds apply in every dimension. For the first two rows, the
 last column uses the additional counting arguments below. They give
 $\delta>1/2308$ at $k=1,m\le23$ and $\delta>1/1697$ at $k=2,m\le18$.
 
-For example, if in a union
-of four bases a ray sees 14 or fewer rays across the other three,
-it can be included in a transversal meeting **any three** further
-bases. For a graph that forbids such an extension at this degree,
-$D/r>d+1/170$ even if extra orthogonalities are allowed. The
-[short-support result](../hit4/README.md) already guarantees those
-three hits for rays by the pigeonhole principle. The present theorem
-extends the degree bound to arbitrary rank and gives an explicit
-penalty in dimension away from complete measurements.
+For the third row, [the degree-fifteen proof](../hit5/README.md)
+gives $\delta>1/154$ for $m\le15$. In particular a ray with five
+contacts in each other cover can hit **any three** further bases.
+For $m\le14$ the [short-support bound](../hit4/gap.md) gives
+$\delta\ge1/15$ by the pigeonhole principle. Similarly for the
+fourth row, $m\le11$ implies $\delta\ge1/7$ by the
+[three-coordinate case](../fourfour/support3.md).
 
 In an obstruction given by a list of cliques, take $k$ to be the
 number of listed cliques **missing** $x$. A transversal through it
