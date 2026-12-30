@@ -2137,7 +2137,7 @@ d ≥ 6 (previously d ≥ 5).
     hybrid is the better design: completion clauses static, span clauses lazy.
 
 **Theorem 5.10a (computer-assisted).** No four-context KS set exists in dimension at most eight.
-In any dimension, two support sizes at the same ray must sum to at least nine.
+In any dimension, two support sizes at the same ray must sum to at least **ten**.
 
 1. [Two-context coupling](ks/six_dense.md) shows that every support has at least three entries.
 2. [Short chains of projection identities](ks/support3/README.md) exclude support three through dimension
@@ -2152,11 +2152,16 @@ In any dimension, two support sizes at the same ray must sum to at least nine.
 6. [A local Gram matrix separation](ks/double4.md) rules out support pairs (4,4) and (3,5)
    in all dimensions. The integer check leaves twelve families for (4,4). The unused
    projections of three basis expansions are forced to be both orthogonal and
-   nonorthogonal. This excludes dimension seven and gives the support sum bound.
+   nonorthogonal. This excludes dimension seven and gives a minimum sum of nine.
 7. In dimension eight the [minimal blocker enumeration](ks/eight.md) uses steps 2 and 6.
    It exhausts the possible lists of independent blockers with no three disjoint,
    using rank and contact constraints. Every such list permits a colouring or violates
    a necessary condition for realization.
+8. The [three-coordinate test](ks/three_chain.md) excludes (3,6) and
+   (3,7). A [joint test for completing mixed bases](ks/four_five.md)
+   excludes (4,5), giving the stated minimum sum of ten in every
+   dimension. It uses the same contribution for each ray in every basis
+   containing it, even for rays perpendicular to the root.
 
 **A dimension-independent upper bound on the minimum support.**
 If every ray sees at least two thirds of the rays of each other basis,

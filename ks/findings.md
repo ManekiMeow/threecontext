@@ -72,9 +72,11 @@ every full clique. The exact minimum here is unknown.
   dimension eleven. In the other direction, a
   [colouring theorem](two_thirds.md) forces some support strictly below
   two thirds of the dimension. The [local Gram argument](double4.md)
-  also proves that any two support sizes at a ray sum to at least nine.
-  That excludes [dimension seven](seven.md) and supplies an essential
+  excludes support pairs summing to eight. That excludes [dimension seven](seven.md) and supplies an essential
   constraint for the [dimension-eight exclusion](eight.md).
+  A [joint test over the completed bases](four_five.md) strengthens
+  the minimum sum to **ten**. A four-contact ray must therefore have
+  at least six contacts in each remaining cover.
 * **Route A in dimension 21.** [Counting triangles](triangle_count.md)
   forces a 31- or 32-event neighbourhood, itself a three-context GHZ
   paradox. [Every local support has size 10–12](route_a_extensions.md).

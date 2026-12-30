@@ -54,19 +54,19 @@ make the proposed cliques complete measurements.
 **A graph-only gap for small or sparse covers.** Assume that no
 independent set hits every prescribed $m$-clique. For a vertex $u$
 write $s_i(u)$ for its degree in $H$ towards another cover $i$.
-The [exclusion through eight](eight.md) and [local argument](double4.md) give
+The [exclusion through eight](eight.md) and [joint test](four_five.md) give
 $$
  \boxed{\xi_{\mathbb C}(G)\ge m+1}
  \quad\text{if }m\le8,\quad\min_{u,i}s_i(u)\le2,\quad
- \text{or }\min_{u,i\ne j}(s_i(u)+s_j(u))\le8 .
+ \text{or }\min_{u,i\ne j}(s_i(u)+s_j(u))\le9 .
 $$
 Here and below the three conditions are alternatives. Indeed, any
 assignment in dimension $m$ would be an uncolourable union of four
 bases. Repeated rays between covers would give a colouring by
 [§5.1](../RESULTS.md), and extra orthogonalities can only decrease the
 actual supports. Thus each condition gives a contradiction.
-For $m\le10$ even a single allowed support of size at most three gives
-a gap by the [short-chain certificates](support10/README.md).
+For $m\le11$ even a single allowed support of size at most three gives
+a gap by the [short-chain certificates](support11/README.md).
 In every dimension a vertex with at most three allowed contacts in one
 cover and at most seven in another gives a gap by the
 [second short support argument](three_chain.md).

@@ -31,6 +31,8 @@ test "$(wc -l < "$work/supports.txt")" -eq 555
 "$work/nine_pairs" 25 < "$work/supports.txt"
 g++ -O3 -std=c++20 ks/double4.cpp -o "$work/double4"
 "$work/double4"
+g++ -O3 -march=native -std=c++20 ks/four_five.cpp -o "$work/four_five"
+"$work/four_five"
 g++ -O3 -std=c++20 ks/eight.cpp -o "$work/eight"
 "$work/eight"
 
