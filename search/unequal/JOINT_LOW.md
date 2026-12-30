@@ -153,3 +153,17 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
 
 If a certificate is written run
 `python3 -B -S joint_six.py --frames --file frames4.json.gz --compare`.
+
+This test returned `AlmostSolved` after 2,804 solver seconds, stopping
+at iteration 37. The returned objective was about $1.02\cdot10^{-9}$.
+The rounded integer upper bound at scale $2^{50}$ was
+$319457210403559572954332712585345096>0$, so again there was
+**no exclusion**. In the numerical point, the count of events with
+a two was about 7.96 including 4.27 in the eleven. The eight class
+projection blocks now had minimum eigenvalue about $.000782$.
+Nine of the fifty omitted [witness blocks](JOINT_TRIPLES_WITNESS.md)
+had eigenvalues below $-10^{-5}$, the worst near $-.0472$.
+Use `python3 -B joint_trial.py frames frames4.npz` to check a saved
+trial. Both trial points fail necessary tests, although the tests
+they fail differ. In particular these numbers do not give a feasible
+point of the combined model.
