@@ -144,3 +144,29 @@ def apply(s, *, full=False, global_sums=True):
         labels, block = build(s, o, group, global_sums)
         s.eq.extend(row for _, row in relations(labels, block))
         s.blocks.append(block)
+
+
+def compact(labels, block):
+    """Keep both flags on neighbors and only the incoming flag on whole classes."""
+    groups = defaultdict(list)
+    for i, (side, d, slot) in enumerate(labels):
+        if side > 2:
+            d = d[:1]
+        # Omit baseline counts, vectors and center projections.
+        if side and not any(d) and slot in (0, 1, 4, 5):
+            continue
+        groups[side, d, slot].append(i)
+    return [
+        [total(block[i][j] for i in rows for j in cols) for cols in groups.values()]
+        for rows in groups.values()
+    ]
+
+
+def reduced(s):
+    """A smaller test with whole-class sums. Its Gram is a fixed congruence."""
+    for o in sorted(s.views):
+        if o[1] > o[2]:
+            continue
+        labels, block = build(s, o, group=lambda d: (d[0] >= 4, d[1] >= 4))
+        s.eq.extend(row for _, row in relations(labels, block))
+        s.blocks.append(compact(labels, block))

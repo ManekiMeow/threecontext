@@ -78,6 +78,11 @@ def main():
     source.add_argument("--load", type=Path, help="reuse the given proposal")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument(
+        "--hub",
+        action="store_true",
+        help="twos in the eleven with centered neighbor sums",
+    )
+    mode.add_argument(
         "--balanced",
         action="store_true",
         help="twos in the eleven with endpoint balances",
@@ -119,11 +124,18 @@ def main():
     ):
         p.error("only set a finite positive limit for a new solve")
 
-    reduced = args.witness or args.matched or args.frames or args.two_x or args.balanced
-    if args.two_x or args.balanced:
+    reduced = (
+        args.witness
+        or args.matched
+        or args.frames
+        or args.two_x
+        or args.balanced
+        or args.hub
+    )
+    if args.two_x or args.balanced or args.hub:
         import joint_two_x
 
-        s = joint_two_x.base(balanced=args.balanced)
+        s = joint_two_x.hub() if args.hub else joint_two_x.base(balanced=args.balanced)
     elif args.low or args.matched or args.frames:
         import joint_low
 

@@ -152,6 +152,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--hub",
+        action="store_true",
+        help="twos in the eleven with centered neighbor sums",
+    )
+    mode.add_argument(
         "--balanced",
         action="store_true",
         help="twos in the eleven with endpoint balances",
@@ -178,10 +183,10 @@ def main():
     args = parser.parse_args()
     if not __debug__ or (args.compare and not args.file):
         parser.error("enable assertions and supply a file for comparison")
-    if args.two_x or args.balanced:
+    if args.two_x or args.balanced or args.hub:
         import joint_two_x
 
-        s = joint_two_x.base(balanced=args.balanced)
+        s = joint_two_x.hub() if args.hub else joint_two_x.base(balanced=args.balanced)
     elif args.low or args.matched or args.frames:
         import joint_low
 

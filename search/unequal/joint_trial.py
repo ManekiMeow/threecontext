@@ -90,6 +90,7 @@ def report(s, x):
     extra(s, x, "witnesses", joint_triples_witness.apply)
     extra(s, x, "missing endpoints", joint_endpoint.apply, full=True)
     extra(s, x, "center and both neighbor lists", joint_hub.apply, full=True)
+    extra(s, x, "compact center tests", joint_hub.reduced)
     by_mark = {}
     for (o, d, tag), row in joint_endpoint.balances(s):
         value = abs(sum(x[i] * v for i, v in row.items()))
@@ -108,6 +109,7 @@ if __name__ == "__main__":
         "frames": joint_low.frames,
         "two-x": joint_two_x.base,
         "balanced": lambda: joint_two_x.base(balanced=True),
+        "hub": joint_two_x.hub,
     }
     p.add_argument("model", choices=sorted(models))
     p.add_argument("file", type=Path)

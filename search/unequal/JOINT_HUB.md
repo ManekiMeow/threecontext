@@ -14,7 +14,8 @@ neighbor list. Both lists retain the projections onto the center itself.
 
 Use physical order $(A,B,C)$ of sizes $(a,b,c)$, state-weighted vectors
 $f_x$ summing to the unit state $\psi$, and real parts of inner products.
-Let $P_x$ denote the orthogonal projection onto event $x$, and $S_D(y)$
+Let $P_x$ denote the orthogonal projection onto the span of $f_x$
+(even for a higher-rank measurement), and $S_D(y)$
 the sum of the $f_i$ over neighbors of $y$ in $D$.
 
 For each $x\in A$ form the following columns.
@@ -71,16 +72,28 @@ four identities with every column separately on both sides.
 
 Thus no additional moment coordinates are required.
 
+## Smaller test for the degree-two solve
+
+The `--hub` test uses both flags $d_A(y)\ge4,d_E(y)\ge4$ in
+step 2 and only $d_A(y)\ge4$ in step 3. In the all-false class
+of each step omit the $\psi,f_y,f_x$ and (when present) $P_x f_y$
+columns. These are recovered by subtraction from the corresponding
+totals. In step 3 those totals are $|D|\psi,\psi,|D|f_x$.
+Keep the step 2 identities against every column before compression.
+The smaller test is a fixed congruence, so its necessity does not
+depend on the reconstruction argument.
+
 ## Verification
 
 Run `python3 -B -S control_hub.py`. The control sums the columns
 directly at the individual centers, then compares them to the expressions
 in the pair tables. It tests full labels and labels grouped by the two
 indicators for degree at least four, both with and without step 3.
-Across 302 center occurrences it checks 313,780 matrix entries and
-30,976 scalar identities. All 48 matrices on H33, an asymmetric
+It also checks the smaller test directly. Across 302 center
+occurrences this covers 353,824 matrix entries and
+30,976 scalar identities. All 60 matrices on H33, an asymmetric
 variant and a further refinement pass exact positivity checks. The
-remaining twelve matrices use a formal complex example of the target
+remaining fifteen matrices use a formal complex example of the target
 sizes with an indefinite Hermitian form. These verify identities only.
 The shared Hermitian arithmetic is also exercised by
 `python3 -B -S control_endpoint.py`.

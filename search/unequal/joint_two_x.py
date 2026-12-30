@@ -93,3 +93,13 @@ def base(*, balanced=False):
         raise ValueError("unmatched variable")
     s.dedup()
     return s
+
+
+def hub():
+    """Add the centered neighbor and whole-class Gram conditions."""
+    import joint_hub
+
+    s = base(balanced=True)
+    joint_hub.reduced(s)
+    s.dedup()
+    return s

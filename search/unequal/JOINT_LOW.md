@@ -248,3 +248,30 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
 Check any certificate with
 `python3 -B -S joint_six.py --balanced --file balanced.json.gz --compare`.
 Use `python3 -B joint_trial.py balanced balanced.npz` for diagnostics.
+
+The balanced proposal returned `AlmostSolved` at iteration 42 after
+1,679 seconds. The upper endpoint after multiplying by $2^{50}$ was
+$31670728365952611526464342716016649573$, positive. The averaged
+number of events with a two was 4.425568. None of the previously
+compared projection or witness families had an eigenvalue below
+$-10^{-5}$ at the proposed point. Both new [center matrices](JOINT_HUB.md)
+with exact degree labels did, with least eigenvalues about $-12.949$
+and $-6.296$ in the generator's scaling. These are diagnostics of the
+approximate point only.
+
+## Testing both neighbor lists at once
+
+Keep the whole balanced system and add the [smaller center matrices](JOINT_HUB.md#smaller-test-for-the-degree-two-solve)
+and their associated equations. No new coordinates are needed. The
+proposal has 7,939 equations after the addition.
+
+```sh
+python3 -B -S joint_six.py --hub
+python3 -B -S control_hub.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
+    --hub --threads 1 --sdp-seconds 2390 --save hub.npz --out hub.json.gz
+```
+
+Check any certificate with
+`python3 -B -S joint_six.py --hub --file hub.json.gz --compare`.
+Use `python3 -B joint_trial.py hub hub.npz` for diagnostics.
