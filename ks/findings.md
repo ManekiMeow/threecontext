@@ -103,6 +103,8 @@ example needs at least **six independent blocker rows** and its
 rank-one projectors span a real space of dimension at most **27**.
 With [six blockers](hit/six.md), triple memberships are necessary
 and no blocker belongs to every realized triple.
+In any dimension, a ray seeing at most four members of one other
+cover can hit [any three further bases](hit4/README.md) at once.
 For [nested families](nested.md), the argument uses the unselected
 rays completing each basis. An [explicit local example](chain29.md)
 demonstrates the limitation of dropping those rays.

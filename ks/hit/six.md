@@ -8,7 +8,9 @@ omitted by all six cannot be pairwise orthogonal.
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](README.md)
-to see that no ray can belong to four or more of the six.
+to see that no ray can belong to four or more of the six. Every triply
+used ray must see at least five rays in each other cover by the
+[small-support theorem](../hit4/README.md).
 
 ## The case of at most two memberships
 

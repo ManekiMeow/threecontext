@@ -3397,6 +3397,15 @@ through any doubly used ray. In an obstruction with [six blockers](ks/hit/six.md
 some ray must lie in three. The triples of labels that occur have empty
 total intersection.
 
+**Short support in arbitrary dimension.** At any ray seeing at most four
+members of one other cover, a transversal can hit [any three further
+bases simultaneously](ks/hit4/README.md). Twenty test vectors suffice.
+Project them onto the rays and require the sum of their projected Gram
+matrices to be identical in all seven bases. This includes the rays
+of zero probability. There are 65 integer certificates. Hence a triply
+used ray in the six-blocker case above needs at least five contacts
+in each other cover.
+
 **Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
 vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any
 internal rows already known to be hit by every K4, including those discarded in Proposition 5.27.
