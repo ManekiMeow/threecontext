@@ -90,7 +90,7 @@ The [rank-$r$ bound](rankr.md) gives a strict dimension gap for
 **every** K₄-free support graph on four parts of size $d\le20$.
 Representing the prescribed orthogonalities by rank-$r$ projections
 requires $D\ge rd+1$. The [quantitative form](projective_gap.md) gives
-$D/r>d+1/250$, improving to $D/r>d+1/5$ through 19 and
+$D/r>d+1/200$, improving to $D/r\ge d+152/557$ through 19 and
 $D/r\ge d+1/3$ through 18. Even at $d=21$, a complete representation
 requires a 31- or 32-event three-context paradox.
 

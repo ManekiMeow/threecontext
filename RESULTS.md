@@ -2971,7 +2971,7 @@ are complete and have no transversal. At d = 21 there are strictly fewer than 66
 contacts, so a 31- or 32-event neighbourhood is required also at higher rank.
 For every K4-free allowed graph on four parts of size d ≤ 20, even with
 incomplete measurements, [the quantitative estimate](ks/projective_gap.md)
-gives **D/r > d + 1/250**. Through 19 the gap exceeds 1/5 and through 18
+gives **D/r > d + 1/200**. Through 19 the gap is at least 152/557 and through 18
 it is at least 1/3. These bounds are uniform in the projection rank r.
 
 **[Further restrictions on Route A](ks/route_a_extensions.md).** A [nine-event support](ks/no9.md) forces **d ≥ 34**, or **d ≥ 44** if one of the two triple designs is affine.

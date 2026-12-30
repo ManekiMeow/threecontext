@@ -80,7 +80,7 @@ would select at most one copy per vertex and hit the lift of every
 prescribed $m$-clique, which is impossible.
 
 For any K₄-free allowed graph on four parts of size $m\le20$,
-[the perturbed triangle count](projective_gap.md) gives $D/r>m+1/250$.
+[the perturbed triangle count](projective_gap.md) gives $D/r>m+1/200$.
 This separates the infimum over all ranks from the cover size.
 
 For a vertex through which no transversal hits a specified $m$-clique
