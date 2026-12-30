@@ -13,6 +13,7 @@ import joint_neighbor_frame
 import joint_neighbor_projection
 import joint_neighbor_root
 import joint_population
+import joint_same
 import joint_six
 import joint_spectral
 import joint_strength
@@ -91,6 +92,15 @@ def report(s, x):
     extra(s, x, "missing endpoints", joint_endpoint.apply, full=True)
     extra(s, x, "center and both neighbor lists", joint_hub.apply, full=True)
     extra(s, x, "compact center tests", joint_hub.reduced)
+    for q in (0, 4, 6):
+        extra(
+            s,
+            x,
+            f"same-context endpoints threshold {q}",
+            joint_same.apply,
+            full=True,
+            threshold=q,
+        )
     by_mark = {}
     for (o, d, tag), row in joint_endpoint.balances(s):
         value = abs(sum(x[i] * v for i, v in row.items()))
