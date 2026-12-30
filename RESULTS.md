@@ -2174,7 +2174,10 @@ In any dimension, two support sizes at the same ray must sum to at least **ten**
     can be hit simultaneously. Keep the perpendicular rays in the full
     basis sums. This gives five further bases with the root chosen freely.
     There is also an [independent four-basis calculation](ks/ten_four.md)
-    using a trace identity and 56 contact searches.
+    using a trace identity and 56 contact searches. Under minimum
+    support six, [the common subspace of a triple](ks/ten_six.md)
+    gives a geometric contradiction. Minimum support four or five
+    remains open.
 
 **A dimension-independent upper bound on the minimum support.**
 If every ray sees at least two thirds of the rays of each other basis,
@@ -3423,8 +3426,11 @@ The trace of the cube forces all rays omitted by the five bases to be
 pairwise orthogonal. One more certificate then gives a transversal
 through any doubly used ray. In an obstruction with [six blockers](ks/hit/six.md),
 some ray must lie in three. The triples of labels that occur have empty
-total intersection. In dimension nine there are [two nonorthogonal rays with complementary
-triples](ks/hit/triple.md).
+total intersection. Through dimension ten there are
+[two nonorthogonal rays with complementary triples](ks/hit/complement/triple10.md)
+even for equal-rank projections. This follows by averaging over the
+triply used vertices with a common projection onto the span of
+omitted vertices.
 
 **Short support in arbitrary dimension.** [A pair estimate](ks/pair_labels.md)
 gives an overlap cap of (k²+k+1+η)/(k²+3k+3+η) when the two endpoints
@@ -3472,6 +3478,10 @@ rank-r projections. The bound also applies to an uncolourable graph
 with at most five independent generators in Corollary 5.29. The proof
 controls the total squared overlap between omitted vertices by
 (49/2)(D−dr), allowing every clique to have unused dimensions.
+The [six-row argument](ks/hit/sixgap.md) also gives **D/r > d + 1/3000**
+through dimension ten for any blocking list in which every vertex
+occurs at most twice. Through dimension seven **D/r > d + 1/750**
+holds for up to six additional rows with arbitrary membership counts.
 
 **Implication for the existence problem.** A proof of universal colourability can still look for a
 root that extends while satisfying the actual blockers, or a state and a K4 mixture as in Lemma 5.6.
@@ -3937,9 +3947,9 @@ Collected from the sections above, with pointers to the tools.
    [singleton argument](ks/parity13_singletons.md) exclude thirteen labels after toggling the cover (§5.12)?
 2. *Dimension ten* (40 rays). Can the [shortest-list argument](ks/nine.md)
    be extended to dimension ten? [The chain bound](ks/support10/README.md)
-   and the [two-thirds theorem](ks/two_thirds.md) leave minimum support four, five or six.
+   and the [three-row proof](ks/ten_six.md) leave minimum support four or five.
    The [full-row argument](ks/hit/hidden.md) forces at least six blockers.
-   At six, some ray must have exactly three memberships.
+   At six, a complementary pair of triples in contact is necessary.
 3. *Realizability inside the search.* Test each SAT model with `ks/realize.py` (only the prescribed zeros need
    fitting, by Lemma 5.2) and block unrealizable patterns by minimal unrealizable sub-patterns, proved with Gröbner
    bases as in Li–Bright–Ganesh's minimum-KS work. Stronger clauses could come from zero patterns of unitaries and
@@ -4221,6 +4231,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
+* `ks/hit/complement/check.py` checks the [complementary triple theorem](ks/hit/complement/triple10.md) at six rows.
 * `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten.
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).
 * `ks/nine.cpp` checks the [dimension-nine exclusion](ks/nine.md), together with `ks/hit/check.py` and the support tests.

@@ -4,9 +4,11 @@
 union of four disjoint bases through dimension ten. If no transversal hits
 all six, some ray lies in three of them. In fact the triples of labels
 occurring on such rays have **empty total intersection**. The rays
-omitted by all six cannot be pairwise orthogonal. In dimension nine a [further
-argument](triple.md) forces two nonorthogonal rays with complementary
-triples of labels.
+omitted by all six cannot be pairwise orthogonal. The [averaged proof](complement/triple10.md)
+forces two nonorthogonal rays with complementary triples of labels
+through dimension ten. There is also a [dimension-nine proof](triple.md)
+and a [quantitative bound](sixgap.md) on the case of at most two
+memberships.
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](hidden.md)

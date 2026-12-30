@@ -20,6 +20,7 @@ python3 -I ks/support10/check.py
 python3 -I ks/support11/check.py
 python3 -I ks/hit/check.py
 python3 -I ks/hit/hidden.py
+python3 -I ks/hit/complement/check.py
 python3 -I ks/hit4/check.py
 g++ -O3 -std=c++20 -DCOLUMNS=7 ks/three_chain.cpp -o "$work/three_chain"
 "$work/three_chain"

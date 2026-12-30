@@ -69,14 +69,15 @@ every full clique. The exact minimum here is unknown.
 * **Route B in dimension ten.** Any KS example would require
   [at least six independent additional bases](hit/hidden.md) and the
   forty ray projectors could span at most 31 dimensions. The minimum number of contacts into
-  any other cover must be **four, five or six**. The [support reduction](six_dense.md)
+  any other cover must be **four or five**. The [support reduction](six_dense.md)
   and [the first set of certificates](support3/README.md) exclude
   supports below four through dimension eight. An [endpoint
   argument](support9/README.md), a [chain argument](support10/README.md)
   and the [five-position case](support11/README.md) extend this through
   dimension eleven. In the other direction, a
   [colouring theorem](two_thirds.md) forces some support strictly below
-  two thirds of the dimension. The [local Gram argument](double4.md)
+  two thirds of the dimension. A [three-row geometric argument](ten_six.md)
+  excludes six in dimension ten. The [local Gram argument](double4.md)
   excludes support pairs summing to eight. That excludes [dimension seven](seven.md) and supplies an essential
   constraint for the [dimension-eight exclusion](eight.md).
   A [joint test over the completed bases](four_five.md) strengthens
@@ -116,8 +117,9 @@ freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
 rank-one projectors span a real space of dimension at most **27** and **31**, respectively.
 With [six blockers](hit/six.md), triple memberships are necessary
-and in dimension nine there must be [two nonorthogonal rays with complementary
-triples](hit/triple.md).
+and there must be [two nonorthogonal rays with complementary
+triples](hit/complement/triple10.md). This last implication holds
+at arbitrary rank in dimension $dr$ with $d\le10$.
 For a prescribed graph, failure to hit five given cliques forces
 [$D/r>d+(21-2d)/471$](hit/fivegap.md) through dimension ten, even
 with extra zeros. In dimension nine the [shortest-list argument](nine.md)
