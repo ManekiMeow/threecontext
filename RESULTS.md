@@ -3456,7 +3456,7 @@ among any three rows.
 vertex of allowed degree m cannot hit k further d-cliques missing it.
 For k = 1, 2, 3 respectively, any rank-r representation of the
 prescribed orthogonalities has D/r − d strictly greater than
-(43−2m)/180, (35−2m)/183, (29−2m)/190. These hold in every dimension.
+(87−4m)/364, (281−16m)/1469, (233−16m)/1526. These hold in every dimension.
 At D = dr one needs at least **22, 18, 15 neighbours**, respectively.
 Only trace products containing the root or a retained group enter the
 proof, so the rounding bound is independent of the ambient dimension.

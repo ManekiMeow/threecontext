@@ -249,6 +249,12 @@ if __name__ == "__main__":
         base, err = check(inputs, certificate)
         limit = ceil(m / d)
         assert base + limit * err < 0
+        if degree:
+            # Raising t by 1/e in the final row changes only the
+            # root coefficient. The moment bound is unchanged.
+            e = {1: 2, 2: 8, 3: 8}[k]
+            assert m * e + 1 <= limit * d * e
+            assert e * (base + limit * err) + certificate[1][-1] < 0
         print(
             f"{name} k={k}: {len(inputs[0])} Gram matrices, {inputs[3]} moments, upper bound {base+limit*err}"
         )

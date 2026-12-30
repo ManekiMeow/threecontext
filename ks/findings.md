@@ -121,7 +121,7 @@ for prescribed graphs. In **every dimension**, failure to hit
 one, two or three rows through a root requires at least
 [22, 18 or 15 neighbours](hit/degree.md) respectively, even at
 equal rank in $D=dr$. Below the corresponding threshold
-$D/r>d+1/190$ is necessary. In dimensions nine and ten, if the root can be chosen
+$D/r>d+1/170$ is necessary. In dimensions nine and ten, if the root can be chosen
 freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
 rank-one projectors span a real space of dimension at most **27** and **31**, respectively.
