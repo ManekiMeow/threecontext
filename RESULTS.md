@@ -1846,7 +1846,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 * The *neighbourhood* N(w) of a ray w consists of the rays of the other three covers not orthogonal to w. In state
   w each of these three restricted contexts has total probability 1.
 
-[Dimension bounds, exact ranks and reproduction guide](ks/findings.md)
+[Summary of the dimension argument](ks/guide.md) · [Proof index and reproduction guide](ks/findings.md)
 
 **Two routes.**
 * **Route A (K4-free).** There is no K4 at all, and internal bases are irrelevant. The neighbourhood of every ray is

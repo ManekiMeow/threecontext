@@ -83,10 +83,19 @@ For any K₄-free allowed graph on four parts of size $m\le20$,
 [the perturbed triangle count](projective_gap.md) gives $D/r>m+1/200$.
 This separates the infimum over all ranks from the cover size.
 
-For a vertex through which no transversal hits a specified $m$-clique
-missing that vertex, [grouped projection products](hit/README.md)
-give $D/r>m+(25/2-m)/51$ when $m\le12$. If the obstruction needs
-two such cliques the bound is $D/r>m+(81-10m)/415$ when $m\le8$.
+For a vertex through which no transversal hits $k$ specified
+$m$-cliques missing the vertex, [grouped projection products](hit/hidden.md)
+and [the one-row refinement](hit/degree.md) give
+$$
+ D/r>m+\begin{cases}
+ (157-12m)/640 & k=1,\quad m\le13,\\
+ (83-8m)/447 & k=2,\quad m\le10,\\
+ (15-2m)/98 & k=3,\quad m\le7.
+ \end{cases}
+$$
+In every dimension the [degree bounds](hit/degree.md) give strict
+gaps at fewer than 24, 19, 16 or 12 allowed neighbours for
+$k=1,2,3,4$ respectively.
 
 **Partial data without specified covers.** Additional orthogonalities can
 increase $U(G)$, so it is unsafe to use this number as an upper bound
