@@ -3106,8 +3106,14 @@ nine-label case in **every dimension**, including all three patterns below in d 
 The [fifth-order trace certificate](ks/parity11.md) also excludes eleven labels
 in every dimension. Thus a parity proof has **at least thirteen bases after
 toggling the cover**. If it contains all four covers, these thirteen bases are
-internal and at least seventeen bases are needed in total. The argument does not assume
-that every KS contradiction admits a parity proof. The earlier conditional structure
+internal and at least seventeen bases are needed in total.
+
+An independent [analytic argument](ks/parity_omissions.md) gives a restriction at any
+odd number of labels. Every ray omits at least eight labels. At thirteen labels
+only multiplicities 1, 3 and 5 occur and [at least seven different labels](ks/parity13_singletons.md)
+contain rays of multiplicity one. There are at least d/2 such rays, with
+[equality requiring d ≥ 18](ks/parity13_minimal.md). These arguments concern parity
+proofs. General KS uncolourability has no such incidence hypothesis. The earlier conditional structure
 and the direct argument for one trine pattern are retained below.
 
 Parity proofs are not excluded once internal bases are counted. For a parity proof using all four disjoint covering bases, each ray lies in
@@ -3863,8 +3869,8 @@ has a ray in the three-dimensional space R of §5.16.
 Collected from the sections above, with pointers to the tools.
 
 **Route B, small dimension.**
-1. *Larger parity proofs.* Can the [eleven-label obstruction](ks/parity11.md) be extended to thirteen
-   labels after toggling the cover (§5.12)?
+1. *Larger parity proofs.* Can the [omission bound](ks/parity_omissions.md) and
+   [singleton argument](ks/parity13_singletons.md) exclude thirteen labels after toggling the cover (§5.12)?
 2. *Dimension nine* (36 rays). Can the [dimension-eight enumeration](ks/eight.md)
    be extended to dimension nine? [The endpoint restriction](ks/support9/README.md)
    and the [two-thirds theorem](ks/two_thirds.md) leave minimum support four or five.

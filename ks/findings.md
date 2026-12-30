@@ -106,7 +106,11 @@ demonstrates the limitation of dropping those rays.
 There are separate [parity bounds](parity_bounds.md). After taking the
 symmetric difference with the four covers, a parity proof has at least
 [13 bases in every dimension](parity11.md). A parity proof using all four
-covers therefore needs at least 17 bases in total.
+covers therefore needs at least 17 bases in total. An [analytic
+proof](parity_omissions.md) shows that each ray is absent from at least
+eight labels. At thirteen labels only multiplicities 1, 3 and 5 remain,
+[at least seven labels](parity13_singletons.md) carry singletons and
+[exactly $d/2$ singletons](parity13_minimal.md) would require $d\ge18$.
 
 ## A family where strict rank gaps can be proved
 

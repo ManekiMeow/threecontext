@@ -6,6 +6,12 @@ in all dimensions using the same weighted identity. After toggling the
 four covers, at least **thirteen** bases are needed. The earlier conditional
 dimension bound below is retained for its structural constraints.
 
+The [analytic omission bound](parity_omissions.md) gives a separate
+proof and applies also at thirteen labels. In that case the only
+multiplicities are one, three and five. At least [seven labels have
+singleton classes](parity13_singletons.md), and the [minimum singleton
+count](parity13_minimal.md) of $d/2$ requires dimension at least 18.
+
 **Proposition (nine labels are impossible in every dimension).** Let four
 pairwise disjoint orthonormal bases cover their union of $4d$ rays in
 $\mathbb C^d$. An odd family of contained bases in which every ray occurs

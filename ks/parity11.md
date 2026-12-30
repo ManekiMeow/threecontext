@@ -15,6 +15,9 @@ the minimum size of this family to **thirteen in every dimension**.
 If the original proof includes the four covers, it therefore needs at
 least seventeen bases in all. This concerns parity proofs only.
 
+The [analytic omission bound](parity_omissions.md) gives an independent
+proof and constrains [thirteen labels](parity13_singletons.md) as well.
+
 ## Reduction to triple and quintuple classes
 
 Number the eleven bases by labels. For a ray $v$ let $m(v)$ count its
