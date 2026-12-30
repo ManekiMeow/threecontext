@@ -87,3 +87,20 @@ hits all bases. Thus the quotient has dimension at least six for a KS
 union. The four cover rows contribute another four and all basis rows
 map to $I$ under the projector sum. This gives at least nine linear
 dependencies and hence the bound $4d-9$, giving 27 and 31 in dimensions nine and ten.
+
+## Dimension eleven with multiplicity at most two
+
+In dimension eleven the same argument works through every doubly used
+ray if no ray belongs to three of the five rows. Use the same model
+as in **five108**, fixing the first other cover under the averaging,
+and add the positive operator $3I-2B-\sum_i L_i$. Indeed the sum of
+all single projectors is $5I-2M=3I-2Q$, so removing the unretained
+parts preserves the positive inequality. The traces $n-u$ and $o$ in
+the checker count respectively all retained omissions and those in
+the first other cover.
+
+The tests **five11low** and **five11high** exclude at most three and at
+least five retained omissions respectively. Thus there are four, since
+the normalized trace is an integer at equal rank. But after fixing this total, **five11cap**
+excludes two or more retained omissions in any one other cover. The
+three other covers then have room for only three in total.

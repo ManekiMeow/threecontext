@@ -124,7 +124,11 @@ rank-one projectors span a real space of dimension at most **27** and **31**, re
 With [six blockers](hit/six.md), triple memberships are necessary
 and there must be [two nonorthogonal rays with complementary
 triples](hit/complement/triple10.md). This last implication holds
-at arbitrary rank in dimension $dr$ with $d\le10$. For rays in
+at arbitrary rank in dimension $dr$ with $d\le10$. In that setting
+[at least four vertices](hit/fourtriples/four.md) must each occur three
+times. If all complementary contacts are forbidden, the
+[error estimate](hit/complement/gap.md) gives $D/r>d+2\cdot10^{-9}$.
+For rays in
 a shortest list of six, the [three-factor trace argument](hit/disjoint.md)
 forces the two triples of bases to have intersecting unions.
 For a prescribed graph, failure to hit five given cliques forces
@@ -134,6 +138,9 @@ rules out all list lengths.
 Its replacement lemma holds in every dimension. Among any three
 blockers in a shortest list, fewer than $d$ rays occur at least twice.
 Otherwise two new bases impose all three conditions.
+
+In dimension eleven, [any five bases with multiplicities at most
+two](hit/five.md#dimension-eleven-with-multiplicity-at-most-two) can be hit together.
 
 In any dimension, a ray seeing at most four members of one other
 cover can hit [any three further bases](hit4/README.md) at once.

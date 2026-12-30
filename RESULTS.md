@@ -3436,7 +3436,10 @@ total intersection. Through dimension ten there are
 [two nonorthogonal rays with complementary triples](ks/hit/complement/triple10.md)
 even for equal-rank projections. This follows by averaging over the
 triply used vertices with a common projection onto the span of
-omitted vertices. In a shortest list of six bases for rays, [the
+omitted vertices. There must be [at least four vertices with three
+labels each](ks/hit/fourtriples/four.md). If complementary contacts are
+forbidden by the graph then [D/r > d + 2·10⁻⁹](ks/hit/complement/gap.md).
+In a shortest list of six bases for rays, [the
 three-factor trace inequality](ks/hit/disjoint.md) forces the two
 unions of three rows to intersect.
 
@@ -3472,6 +3475,8 @@ the chosen bases. For example, with three generators in d ≤ 13 a ray shared by
 to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. In dimensions nine and ten
 the [five-basis result](ks/hit/hidden.md) rules out k ≤ 5.
 In dimension eleven the [four-row result](ks/hit/eleven/four.md) rules out k ≤ 4.
+If k = 5, every generating list of five needs some ray in three of the
+five by the [multiplicity bound](ks/hit/five.md#dimension-eleven-with-multiplicity-at-most-two).
 This reasoning does not limit the total number of internal bases.
 
 The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension
@@ -4243,7 +4248,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
 * `ks/hit/eleven/four.py` checks the [four-row result in dimension eleven](ks/hit/eleven/four.md).
-* `ks/hit/complement/check.py` checks the [complementary triple theorem](ks/hit/complement/triple10.md) at six rows.
+* `ks/hit/complement/check.py` and `gap.py` check the [complementary triple theorem](ks/hit/complement/triple10.md) and its uniform gap at six rows.
+* `ks/hit/fourtriples/check.py` checks the [number of triple memberships](ks/hit/fourtriples/four.md).
 * `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten.
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).
 * `ks/nine.cpp` checks the [dimension-nine exclusion](ks/nine.md), together with `ks/hit/check.py` and the support tests.

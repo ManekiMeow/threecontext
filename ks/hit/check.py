@@ -17,8 +17,8 @@ from itertools import product, permutations, combinations_with_replacement
 @ft.lru_cache(4)
 def build(k, mode):
     ranks = mode if isinstance(mode, tuple) else None
-    five, six, triple = mode == "five", mode == "six", mode == "triple"
-
+    five = mode in ("five", "five11part")
+    six, triple = mode == "six", mode == "triple"
     # Same groups and contact restrictions as at a triple, allowing
     # nonorthogonal omitted groups and no extra operator or angle cap.
     loose = mode == "fivegap"
@@ -37,7 +37,7 @@ def build(k, mode):
     I = -1
     G = []
     for pp in permutations(range(3)):
-        if mode in ("cover", "crosspart", "fourpart") and pp[0] != 0:
+        if mode in ("cover", "crosspart", "fourpart", "five11part") and pp[0] != 0:
             continue
         for pm in permutations(range(k)):
             if (five or six or triple or cross) and pm != tuple(range(k)):
@@ -89,10 +89,10 @@ def build(k, mode):
                 [tuple((1, x) for x in group), lift(I) + tuple((-1, x) for x in group)]
             )
 
-    if triple:
-        singles = [x for x in p if (x & mask) == 1]
-    if triple and not loose:
+    if triple or mode == "five11part":
         # Positive operator 3I - 2O_ret - L_ret.
+        singles = [x for x in p if (x & mask) == 1]
+    if (triple and not loose) or mode == "five11part":
         ops.append(
             ((3, I),) + tuple((-2, x) for x in outside) + tuple((-1, x) for x in singles)
         )
@@ -290,6 +290,8 @@ def limits(k, mode, d, extra):
             f=C({keys[(0, 8)]: 6}),
             o=C({keys[(0,)]: 3}),
         )
+    if mode == "five11part":
+        rows.update(o=C({keys[(0,)]: 1}))
     if mode == "crosspart":
         rows.update(a=C({keys[(7,)]: 1}))
     if k == 2 and mode in ("pair", "fourpair"):
@@ -355,6 +357,11 @@ def cases():
     yield "miss", 2, "pair", 9, [dict(y=-1)]
 
     yield "fivegap", 3, "fivegap", 11, [dict(w=21, d=-2, f=-14)]
+    yield "five11low", 3, "five11part", 11, [dict(w=3, n=-1, u=1)]
+    yield "five11high", 3, "five11part", 11, [dict(w=-5, n=1, u=-1)]
+    yield "five11cap", 3, "five11part", 11, [
+        dict(w=-2, o=1), dict(w=4, n=-1, u=1), dict(w=-4, n=1, u=-1)
+    ]
     yield "five108", 3, "five", 11, [dict(w=108, d=-10)]
     yield "six124", 3, "six", 13, [dict(w=124, d=-10)]
     yield "cross0", 3, "cross", 9, [dict(w=9, c=-1)]

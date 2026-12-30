@@ -6,7 +6,10 @@ all six, some ray lies in three of them. In fact the triples of labels
 occurring on such rays have **empty total intersection**. The rays
 omitted by all six cannot be pairwise orthogonal. The [averaged proof](complement/triple10.md)
 forces two nonorthogonal rays with complementary triples of labels
-through dimension ten. There is also a [dimension-nine proof](triple.md)
+through dimension ten. [A further test](fourtriples/four.md) shows that
+at least four vertices must be used three times. If complementary
+contacts are forbidden, [the error estimate](complement/gap.md) gives
+a dimension gap uniform in rank. There is also a [dimension-nine proof](triple.md)
 and a [quantitative bound](sixgap.md) on the case of at most two
 memberships. In a shortest list with six rows, the [two unions of
 three rows must intersect](disjoint.md).
