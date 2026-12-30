@@ -12,6 +12,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 * **[At most five events of a ten can have degree one or two toward either side combined](FIVE_COMBINED.md)**, with arbitrary other sizes. The proof pairs the four remaining events and bounds the average of six scores using small projection matrices. It applies to the actual support and any triangle-free extension.
 
+* **[Any five events facing a ten](FIVE_ROW.md)** satisfy $9\sum p_i < 4.96687889$. The proof uses the state equation across the two degree parity classes. At minimum degree three, if the eleven has a six towards a particular ten, [at most one event of the other ten can have a six towards the same target](FIVE_ROW.md#application-to-a-six-from-the-eleven).
+
 * **[At most two events of an eleven facing a ten can have a single neighbor](EIGHT_ROW_STRICT.md)** in either direction combined, by a new probability inequality for any eight rows. In a ten facing a ten, [a singleton leaves at most one other low event](SEVEN_ROW_STRICT.md), counting degree one or two toward either side. Both proofs are analytic. Together with the next restriction this gives at most three distinct singleton events at 31.
 
 * **[At most one of the forty directed degrees starting in the two tens can be one](OUTGOING_LEAVES.md)** at 31 events. This applies to the actual support and to any triangle-free extension. Its target sees [at most four events in reverse](LEAF_WIDTH.md), whether that target lies in a ten or the eleven.
