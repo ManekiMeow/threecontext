@@ -87,15 +87,19 @@ more common neighbours, measure the probability of hitting a sampled
 basis. The best possible probability $\lambda$ bounds a
 [weighted sum of path matrices](shared_paths.md) at every root.
 On either route each pair admits weights with $\lambda<1$.
-The open question is whether these strict bounds can all hold in a
-single consistent table of moments when the covers are complete.
+**All those strict bounds can hold simultaneously.** The
+[shared path counterexamples](shared/README.md) give one table per graph
+at full cover dimension, with all clique remainders tested in pairs.
+The minimum scores are $1/2$ on the first family and at most $2/3$
+on the second. The first table violates an exact identity for rays.
+Thus these tests alone leave the KS question open.
 
 There is a [limit to scalar tests](cycle_cancellation.md).
 Even in a system where every contact transversal is a colouring,
 the complex cyclic four-projector sums can vanish in every order
 after fixing any three rays and summing over the last one.
-Any proof based on the full matrices needs to use information
-lost in these sums.
+The matrix counterexamples above address the stronger question
+left by that cancellation.
 
 ## What rules out dimension nine
 

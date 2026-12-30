@@ -14,6 +14,11 @@ python3 ks/dimension_bounds.py
 python3 ks/pair_cover.py
 python3 ks/dimension_paths.py
 python3 ks/shared_paths.py
+python3 -I ks/shared/check_geometry.py
+python3 -I ks/shared/route_b_lift.py
+python3 ks/shared/verify_ray.py 1801 3457
+python3 -I ks/shared/parity_paths_check.py
+python3 -I ks/shared/parity_paths_gap.py
 python3 ks/cycle_cancellation.py
 python3 -I ks/parity11.py
 python3 -I ks/support3/check.py

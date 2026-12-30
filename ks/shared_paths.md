@@ -148,17 +148,22 @@ on the amount of unused space.
 
 ## The all-dimensions question
 
-A precise conjecture to try to break is that feasibility of the
-[shared path relaxation](dimension_paths.md) at $D/r=d$, imposing
-all the full basis identities through degree four, implies that
-**some** allowed pair has $\min_p\lambda(p)=1$. This would imply
-nonexistence in every dimension. A feasible table of formal moments
-on an uncolourable graph would refute that stronger conjecture.
-It would still need an actual rank-one realization to answer the KS
-question positively.
+**The proposed implication fails on both routes.** Feasibility of the
+[shared path relaxation](dimension_paths.md) at $D/r=d$, even imposing
+every full basis identity through degree four and allowing every clique
+remainder at both endpoints, need not give an allowed pair with
+$\min_p\lambda(p)=1$.
 
-The inequalities above do not prove this implication. A
-[cycle cancellation example](cycle_cancellation.md) rules out one
+The [Hermitian unital example](shared/unital.md) has minimum score
+$1/2$ at every contact. A [six-sector construction](shared/route_b_lift.md)
+gives contacting transversals, all missing the same full basis, with
+minimum scores at most $2/3$. Every allowed contact has positive
+second moment in both examples. These are formal moment tables.
+The question for genuine rays is open. See the [scope and exact
+checks](shared/README.md) for what survives adding repeated-vertex
+identities of rays.
+
+A [cycle cancellation example](cycle_cancellation.md) rules out one
 shortcut. Even with three labels fixed, summing over the last label
 can give zero for every choice and every order in a colourable
 realization. The separate middle labels and the positive semidefinite

@@ -26,6 +26,10 @@ Thus the general nonexistence question is precisely whether **every**
 such uncolourable graph has a strict dimension gap. Failure to realize
 an exact zero pattern alone would give a weaker conclusion.
 
+The [shared path examples](shared/README.md) show that the fourth-order
+path relaxation need not detect a strict gap, even with all clique
+remainders at both endpoints. Whether a true gap always exists is open.
+
 In particular, on an uncolourable graph the [strict inequality
 $\xi_{\mathbb C}(G)\ge d+1$](dimension_bounds.md) holds whenever
 $d\le9$ or some ray has at most nine allowed contacts across two

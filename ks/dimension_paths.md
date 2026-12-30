@@ -30,6 +30,11 @@ Here p137 is the [candidate](cayley4_candidate_p137.json). The
 [other size-137 graph](unrealizable_p137.json) has a different support
 pattern. The table gives lower bounds. The exact minima remain open.
 
+The [shared path counterexamples](shared/README.md) show that the
+test below can attain the cover size on uncolourable graphs, even with
+all cliques included. These examples leave the bounds in this table
+unchanged.
+
 ## A graph-only test at arbitrary dimension
 
 Write $G$ for prescribed orthogonality and $H$ for its complement, the

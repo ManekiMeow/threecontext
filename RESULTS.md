@@ -4120,8 +4120,21 @@ Thus even sums weighted by arbitrary sums of functions of at most three labels c
 missing both. Write λ for the largest probability of hitting a sampled basis with a compatible selection
 of common neighbours. The [weighted matrix inequality](ks/shared_paths.md) bounds a sum of path matrices
 at every root by λ times the corresponding identity block. On either route every pair admits λ < 1.
-It is open whether joint feasibility of the full path constraints at D/r = d implies one pair with λ = 1
-for every such distribution. An affirmative answer would rule out four-cover KS sets in all dimensions.
+
+**Counterexamples to the shared path conjecture.** Even one common cyclic moment table through length
+four at D/r = d, with all full basis identities and every pair of clique remainders tested, need
+not give a pair with minimum λ = 1. In the [Hermitian unital construction](ks/shared/unital.md)
+there are no contacting transversals and the minimum is 1/2 at every contact. It works for all
+sufficiently large odd prime powers q with $d=2^{\lceil6\log_2(q+1)\rceil}q^2(q^2-q+1)$.
+The [six-sector construction](ks/shared/route_b_lift.md) gives cover size 6d and minimum λ at most 2/3
+at every contact. There are contacting transversals, but all miss the same full orthogonality clique.
+In both constructions the contact graph is connected and every contact has positive second moment.
+
+The first construction violates the repeated-vertex identity of rank-one projections.
+The [exact finite tables](ks/shared/README.md) separate several weaker tests and include examples
+satisfying that identity with restricted families of clique endpoints. At 1801 and 3457 the
+real path matrices at contacts have ranks 57 and 129 respectively. Complex rays permit rank at
+most two. The existence of actual four-cover KS sets remains open.
 
 **(d) Both routes as exclusion problems.**
 * A K4 (x₁,…,x₄) is blocked by an internal basis iff there are projections E_k, diagonal in B_k, with ΣE_k = 1 and
@@ -4148,6 +4161,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 
 ## Files
 
+* [Limits of shared projector products](ks/shared/README.md), the [asymptotic proof](ks/shared/unital.md),
+  the [Route B construction](ks/shared/route_b_lift.md) and exact checks for §5.21(c).
 * [Four-cover rank bounds](ks/orthogonal_rank.md), [global count](ks/triangle_count.md),
   [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md), [dimension-nine proof](ks/nine.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md), [dimension-ten](ks/support10/README.md) and [dimension-eleven](ks/support11/README.md) checks.
   See [grouped projections](ks/hit/README.md) for the one- and two-basis tests and [short supports](ks/three_chain.md) for the three-by-seven test.
