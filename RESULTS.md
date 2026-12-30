@@ -1860,7 +1860,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 | symmetry | allowed; with a group transitive on every cover, KS iff one ray's neighbourhood is triangle-free (Corollary 5.7) | no group transitive on all four covers (Corollary 5.7) |
 | orthogonality graph | may be regular or vertex-transitive, never strongly regular (Theorem 5.11) | never strongly regular, vertex-transitive (Theorem 5.12) or doubly Hoffman-tight regular (Proposition 5.13) |
 | Pauli eigenbases | impossible (Theorem 5.8) | impossible (Theorem 5.8) |
-| parity proofs | — | [≥ 11 after toggling the four covers, ≥ 13 if d < 16](ks/parity_bounds.md) (§5.12) |
+| parity proofs | — | [≥ 11 after toggling the four covers, ≥ 13 if d < 20](ks/parity_bounds.md) (§5.12) |
 | built from H33 | impossible (Theorem 5.30) | every completion in d = 20 with the GHZ ray ψ in the fourth cover is colourable (Theorem 5.32) |
 | candidates | [all multiplier families with e ≤ 5 excluded](ks/multiplier_theorem.md), including the ten graphs of Theorem 5.18 | [exact ranks 10 and 18](ks/orthogonal_rank.md) for two graphs with cover sizes 8 and 16 that pass both theta tests |
 
@@ -2996,8 +2996,8 @@ supports. The shared moment proof in Theorem 5.18a now excludes them all.
 
 **Stronger bounds.** The [signed projection proof](ks/parity_bounds.md) excludes the
 nine-label case in **every dimension**, including all three patterns below in d = 6.
-Eleven labels require d ≥ 16. Thus a parity proof has at least eleven bases after
-toggling the cover, and at least thirteen if d < 16. For a proof containing all
+Eleven labels require d ≥ 20. Thus a parity proof has at least eleven bases after
+toggling the cover, and at least thirteen if d < 20. For a proof containing all
 four covers this counts the additional internal bases. The argument does not assume
 that every KS contradiction admits a parity proof. The earlier conditional structure
 and the direct argument for one trine pattern are retained below.
