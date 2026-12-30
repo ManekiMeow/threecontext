@@ -141,3 +141,46 @@ No symmetry of the original graph is required.
 The two primary scripts accept `--generate` for optional numerical
 regeneration. None of the three remaining degree pairs asserts
 realizability.
+
+## The four positions missed by the six
+
+**All four members of $U$ see at most four members of $A$.**
+In fact $b_*$ sees exactly three. Each $b_i$ sees its two
+members of $D_i$ and either one or two of the three members of $E$.
+
+To prove this, suppose after relabeling that $b_1$ sees all of $E$.
+Its $A$-list contains the $A$-list of $b_*$. By maximality its
+$T$-list is contained in the $T$-list of $b_*$. In $Y$ it sees
+exactly $y_2,y_3$. Thus
+$$
+Z=N_T(b_1)\setminus Y\subseteq J,\qquad 1\le |Z|\le 2.
+$$
+Since $J$ misses $K$, each member of $Z$ misses $x,x'$ as well as
+$D_1,E$. It must miss both $b_2,b_3$, because seeing either would
+remove another pair $D_i$ and leave at most two neighbors in $A$.
+If $|Z|=2$, then $J=Z$.
+
+Use the same grouped projection test, splitting off $K$ and $Z$
+in $T\setminus Y$. Impose the displayed contacts and absences
+and the exact lists of $b_1$ in both contexts. Leave the contacts
+of $b_*$ to the remaining positions of $T$ free when $|Z|=1$.
+Average only over the simultaneous exchange of indices two and
+three. For each of $(k,h)=(1,2),(1,3),(2,3)$ both sizes of $Z$
+give strict contradictions.
+
+Run `python3 -B -S six_companion_full.py` for the
+[six integer certificates](six_companion_full.json.gz) and
+`python3 -B -S audit_companion_full.py` for a second construction of
+the contact conditions and comparison of both arithmetic expansions.
+The latter checks 109,356 ordered column pairs. The largest upper
+bound is $-7377755390418898478$.
+
+Consequently $b_i$ and $b_*$ have incomparable $A$-lists. The same
+holds in $T$. In particular each $b_i$ sees some $t\notin Y\cup J$.
+Every such $t$ must see a member of $E\setminus N_A(b_i)$, since it
+misses $b_*$ and sees $b_i$. If $b_i$ sees two members of $E$, that
+witness is unique.
+
+Distinct $b_i,b_j$ already have incomparable intersections with
+$Y$. Hence **the four positions in $U$ also form an antichain
+towards both other contexts**.
