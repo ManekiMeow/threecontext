@@ -183,4 +183,6 @@ In particular at $(d,s)=(11,4)$ or $(14,5)$ there can be at most
 cannot be in just one cover, as $5s<2d$. Thus each meeting has at
 least $2d-4s>d/2$ rays. With no triple, each row meets at most one
 other. A selection of one row per connected component gives pairwise
-disjoint blockers, so there are at most two components.
+disjoint blockers, so there are at most two components. The [four-row result in dimension
+eleven](hit/eleven/four.md) thus also excludes $(11,4)$. A KS example
+in dimension eleven must have minimum support four, five or six.

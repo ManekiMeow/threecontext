@@ -77,7 +77,9 @@ every full clique. The exact minimum here is unknown.
   dimension eleven. In the other direction, a
   [colouring theorem](two_thirds.md) forces some support strictly below
   two thirds of the dimension. A [three-row geometric argument](ten_six.md)
-  excludes six in dimension ten. The [local Gram argument](double4.md)
+  excludes six in dimension ten. It also combines with
+  [the four-row result](hit/eleven/four.md) to exclude seven in dimension
+  eleven. The [local Gram argument](double4.md)
   excludes support pairs summing to eight. That excludes [dimension seven](seven.md) and supplies an essential
   constraint for the [dimension-eight exclusion](eight.md).
   A [joint test over the completed bases](four_five.md) strengthens
@@ -119,7 +121,9 @@ rank-one projectors span a real space of dimension at most **27** and **31**, re
 With [six blockers](hit/six.md), triple memberships are necessary
 and there must be [two nonorthogonal rays with complementary
 triples](hit/complement/triple10.md). This last implication holds
-at arbitrary rank in dimension $dr$ with $d\le10$.
+at arbitrary rank in dimension $dr$ with $d\le10$. For rays in
+a shortest list of six, the [three-factor trace argument](hit/disjoint.md)
+forces the two triples of bases to have intersecting unions.
 For a prescribed graph, failure to hit five given cliques forces
 [$D/r>d+(21-2d)/471$](hit/fivegap.md) through dimension ten, even
 with extra zeros. In dimension nine the [shortest-list argument](nine.md)

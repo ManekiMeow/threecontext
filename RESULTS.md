@@ -2178,6 +2178,9 @@ In any dimension, two support sizes at the same ray must sum to at least **ten**
     support six, [the common subspace of a triple](ks/ten_six.md)
     gives a geometric contradiction. Minimum support four or five
     remains open.
+11. In dimension eleven [any four further bases can be hit](ks/hit/eleven/four.md).
+    With the same geometric argument as in dimension ten this leaves
+    minimum support four, five or six.
 
 **A dimension-independent upper bound on the minimum support.**
 If every ray sees at least two thirds of the rays of each other basis,
@@ -3430,7 +3433,9 @@ total intersection. Through dimension ten there are
 [two nonorthogonal rays with complementary triples](ks/hit/complement/triple10.md)
 even for equal-rank projections. This follows by averaging over the
 triply used vertices with a common projection onto the span of
-omitted vertices.
+omitted vertices. In a shortest list of six bases for rays, [the
+three-factor trace inequality](ks/hit/disjoint.md) forces the two
+unions of three rows to intersect.
 
 **Short support in arbitrary dimension.** [A pair estimate](ks/pair_labels.md)
 gives an overlap cap of (k²+k+1+η)/(k²+3k+3+η) when the two endpoints
@@ -3454,14 +3459,17 @@ k ≥ 4 in d = 6–13. In particular its rank-one ray projectors must span a rea
 dimension at most 4d−7. In **dimension nine** the stronger bounds are
 **k ≥ 6** and projector span of dimension **at most 27**.
 In **dimension ten** one needs **k ≥ 6** and the projector span has
-dimension **at most 31**.
+dimension **at most 31**. In dimension eleven one needs **k ≥ 5**
+and the projector span has dimension at most 36.
 
 *Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
 every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
 these k rows, and therefore annihilates every basis row. Apply the proof of Corollary 5.28 just to
 the chosen bases. For example, with three generators in d ≤ 13 a ray shared by two allows the third
 to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. In dimensions nine and ten
-the [five-basis result](ks/hit/hidden.md) rules out k ≤ 5. This reasoning does not limit the total number of internal bases.
+the [five-basis result](ks/hit/hidden.md) rules out k ≤ 5.
+In dimension eleven the [four-row result](ks/hit/eleven/four.md) rules out k ≤ 4.
+This reasoning does not limit the total number of internal bases.
 
 The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension
 dim U₀ + k, and hence contributes dim U₀ + k − 1 kernel dimensions. Since the four disjoint cover
@@ -4231,6 +4239,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
+* `ks/hit/eleven/four.py` checks the [four-row result in dimension eleven](ks/hit/eleven/four.md).
 * `ks/hit/complement/check.py` checks the [complementary triple theorem](ks/hit/complement/triple10.md) at six rows.
 * `ks/hit/hidden.py` checks the [quantitative bounds for one to three further bases](ks/hit/hidden.md), including two bases in dimension ten.
 * `ks/ten_four.cpp` and `ks/hit/check.py` check the [four-blocker result in dimension ten](ks/ten_four.md).
