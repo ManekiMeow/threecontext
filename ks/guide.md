@@ -79,6 +79,24 @@ with endpoints $R_C$. At size 97 the [integer certificate](dimension_paths.md)
 gives $D/r\ge112.38$. This excludes 97 and proves the ray bound of 113.
 It gives no construction in dimension 113.
 
+## Can shared products settle both routes?
+
+Fix a contacting pair. Give the bases it still needs to hit a
+probability distribution. For any compatible choice of at most two
+more common neighbours, measure the probability of hitting a sampled
+basis. The best possible probability $\lambda$ bounds a
+[weighted sum of path matrices](shared_paths.md) at every root.
+On either route each pair admits weights with $\lambda<1$.
+The open question is whether these strict bounds can all hold in a
+single consistent table of moments when the covers are complete.
+
+There is a [limit to scalar tests](cycle_cancellation.md).
+Even in a system where every contact transversal is a colouring,
+the complex cyclic four-projector sums can vanish in every order
+after fixing any three rays and summing over the last one.
+Any proof based on the full matrices needs to use information
+lost in these sums.
+
 ## What rules out dimension nine
 
 A short list of internal bases that no transversal hits simultaneously

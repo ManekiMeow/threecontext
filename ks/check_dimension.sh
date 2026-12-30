@@ -13,6 +13,8 @@ python3 ks/route_b_exact.py
 python3 ks/dimension_bounds.py
 python3 ks/pair_cover.py
 python3 ks/dimension_paths.py
+python3 ks/shared_paths.py
+python3 ks/cycle_cancellation.py
 python3 -I ks/parity11.py
 python3 -I ks/support3/check.py
 python3 -I ks/support9/check.py

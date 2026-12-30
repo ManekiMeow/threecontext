@@ -4109,6 +4109,20 @@ Sq = ΣC over transversals with a ⊥ c and b ⊥ d (induced four-cycles). Then
 * Remark on why no linear identity does more: a sum over transversals is fixed by completeness only if every ray enters once
   as a ket and once as a bra. Such sums are products over disjoint cycles, and K4 has odd degrees.
 
+**A limit to the scalar identity.** There exist four disjoint bases with contact transversals, all
+of which are KS colourings, such that in every cyclic order the complex sum of C over those transversals
+vanishes even after fixing any three labels. The [construction and proof](ks/cycle_cancellation.md)
+work over the complex numbers and by doubling over the reals. The [symbolic check](ks/cycle_cancellation.py)
+verifies the eight-dimensional seed. The final example uses tensor products in much larger dimension.
+Thus even sums weighted by arbitrary sums of functions of at most three labels can miss all the colourings.
+
+**A matrix question for both routes.** For a contact x,z, put a probability distribution on all bases
+missing both. Write λ for the largest probability of hitting a sampled basis with a compatible selection
+of common neighbours. The [weighted matrix inequality](ks/shared_paths.md) bounds a sum of path matrices
+at every root by λ times the corresponding identity block. On either route every pair admits λ < 1.
+It is open whether joint feasibility of the full path constraints at D/r = d implies one pair with λ = 1
+for every such distribution. An affirmative answer would rule out four-cover KS sets in all dimensions.
+
 **(d) Both routes as exclusion problems.**
 * A K4 (x₁,…,x₄) is blocked by an internal basis iff there are projections E_k, diagonal in B_k, with ΣE_k = 1 and
   E_k x_k = 0. Its Gram matrix is then a sum of four PSD matrices, the k-th with zero k-th row and column, and
