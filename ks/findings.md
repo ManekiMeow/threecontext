@@ -140,7 +140,8 @@ unions, with [at least two nonorthogonal pairs](hit/oneedge.md).
 If exactly four rays are shared, they are
 [linearly independent](hit/four_independent.md),
 [at least three pairs](hit/twoedges.md) are nonorthogonal and their
-contact graph [cannot be a star](hit/star.md).
+contact graph [cannot be a star](hit/star.md). With a [bipartite
+contact graph](hit/four_bipartite.md) each crossing occurs exactly twice.
 Every ray used at least twice among the six must have
 [at least five contacts per other cover](fourk6/README.md). The
 intersection proof combines [a sign identity](hit/sign3.md) on the
