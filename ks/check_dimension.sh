@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild the multiplier lists and verify all rank and template certificates.
-# Requires Bash, GNU C++17, xz, and Python 3 with NumPy. See six_dense.md for SAT.
+# Requires Bash, GNU C++20, xz, and Python 3 with NumPy. See six_dense.md for SAT.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -14,6 +14,8 @@ python3 ks/dimension_bounds.py
 python3 -I ks/parity11.py
 python3 -I ks/support3/check.py
 python3 -I ks/flat_by_pair.py
+g++ -O3 -std=c++20 ks/double4.cpp -o "$work/double4"
+"$work/double4"
 
 g++ -O3 -std=c++17 ks/multiplier_enumerate.cpp -o "$work/base"
 g++ -O3 -std=c++17 ks/multiplier_audit/enumerate6.cpp -o "$work/list"

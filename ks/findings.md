@@ -1,9 +1,9 @@
 # How much dimension do four covering bases require?
 
 **The general existence problem is open.** The current bounds are **at least
-7** for any four-cover Kochen–Specker set and **at least 21** if there is
+8** for any four-cover Kochen–Specker set and **at least 21** if there is
 no pairwise nonorthogonal transversal. The first open dimension on the
-second route, where every transversal misses an internal basis, is seven.
+second route, where every transversal misses an internal basis, is eight.
 The arguments work over the complex numbers.
 
 ## Why orthogonal rank addresses both routes
@@ -46,15 +46,14 @@ assignments do not make the covering cliques complete measurements.
 
 ## Two concrete research targets
 
-* **Route B in dimension seven.** [The support reduction](six_dense.md)
+* **Route B in dimension eight.** [The support reduction](six_dense.md)
   and [21 integer certificates](support3/README.md) exclude a transition
   row with at most three nonzero entries through dimension eight. In
   dimension six the two remaining blocker shapes are both impossible
   by independently checked SAT proofs. In dimension seven [one ray must
-  see exactly four rays in each of two other covers](seven.md). Only
-  blocker shapes $3+2+2$, $3+2+1+1$ and $2+2+2+1$ remain. A next test
-  can fix those two four-element supports at the same ray and derive
-  the local projection equations there.
+  see exactly four rays in each of two other covers](seven.md).
+  The [local Gram argument](double4.md) rules out this combination
+  when all supports have size at least four, excluding dimension seven and restricting eight.
 * **Route A in dimension 21.** [Counting triangles](triangle_count.md)
   forces a 31- or 32-event neighbourhood, itself a three-context GHZ
   paradox. [Every local support has size 10–12](route_a_extensions.md).

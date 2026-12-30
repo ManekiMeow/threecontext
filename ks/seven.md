@@ -1,5 +1,8 @@
 # A ray with two four-element supports in dimension seven
 
+The [local Gram obstruction](double4.md) now excludes the necessary pair
+of supports proved below, completing the exclusion of dimension seven.
+
 **Proposition.** Suppose four covering bases of a KS set have dimension
 seven. Some ray has support of size four in **two** of the other covers.
 Moreover, no mixed basis has shape $3+3+1$.
