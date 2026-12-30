@@ -2255,6 +2255,15 @@ ray is non-orthogonal to D rays:
     Proposition 5.13, d ≥ 20, D ≥ 31 with ≥ 9 per basis, and GHZ local graphs.
   * Route B searches must leave the vertex-transitive and strongly regular worlds altogether.
 
+#### Comparing rank to the dimension required by a KS proof
+
+The [graph bounds and proofs](ks/dimension_bounds.md) give an upper bound on the dimension of a KS
+realization and lower bounds on the dimension required by the orthogonalities. Weighting internal cliques together with covers in a
+local theta test recovers both integer minima below, 10 and 18. An independent proof uses common-state
+equations to give D/r ≥ 9 and 35/4 at the level of 32 groups, and short trace identities exclude equality
+at 9 for the first graph. The H33 completion shows why χ_f cannot be used directly as a
+quantum lower bound even for four disjoint covers. Run `python ks/dimension_bounds.py` for the integer checks.
+
 #### Route B graphs with every transversal blocked
 
 Two graphs pass both theta tests, have a K4 through every vertex, and block **every** K4.
@@ -2787,6 +2796,11 @@ certificates, about 4 minutes):
   combinatorial condition, and passes the local GHZ test at three quarters of its rays. It still has no
   realization. The local test is decided per basis, and one basis is enough to kill it.
 
+**Quantitative rank bounds.** Weighting the other three parts separately and adding the deficits over a
+whole cover gives [D ≥ 45 and D ≥ 155](ks/dimension_bounds.md) for these specific p = 41 and p = 137
+patterns, respectively. These lower bounds allow arbitrary extra zeros. The calculation uses
+[integer local matrices](ks/dimension_weights.json) with no symmetry assumption on the vectors.
+
 Near misses of this kind are the rule in F(p, 4), single-class patterns (`ks/realize_runs/nov1/nearscan.py`,
 `nearscan_e4.log`). Every pattern listed
 satisfies (K4), (DEG), (C2), (C4) and (TRI), and has ϑ < 3 at some basis:
@@ -2812,8 +2826,10 @@ satisfies (K4), (DEG), (C2), (C4) and (TRI), and has ϑ < 3 at some basis:
   * so they cannot pin them either.
 * Only 12 completeness relations close inside {u} ∪ N(u), exactly the 12 used in Proposition 5.19. A proof confined to
   one neighbourhood therefore cannot exclude non-flat realizations.
-* The symmetric optimum (moduli 1/24, edge entries 1/360) satisfies the extra convex cuts from Lemma 1.1
-  (probabilities ≤ 1/9) and Lemma 5.9 (|⟨c|c′⟩| ≤ 1/3).
+* [Exact local witnesses](ks/dimension_bounds.md#a-limit-of-the-weighted-bound-at-size-97) have uniform
+  probabilities 1/24 and nonuniform edge entries, respecting the caps of Lemmas 1.1 and 5.9.
+  Every local witness saturates every 97-clique. The previously stated constant edge entry 1/360
+  with diagonal 1/72 fails positive semidefiniteness. The checker gives a negative integer quadratic form.
 
 The pair-block phase argument of §5.11 excludes exact support at p = 97. The [four-projector proof](ks/multiplier_moments.md) also excludes every subpattern.
 

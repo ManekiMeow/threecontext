@@ -16,6 +16,11 @@ the full orthogonality graph of a four-cover KS set would attain $D=d$.
 Thus a universal strict inequality for these uncolourable graphs would settle
 the question. This note proves strict inequalities for particular families.
 
+The [general dimension bounds](dimension_bounds.md) compare the KS upper
+bound with neighbourhood, span and trace lower bounds. They give 45 and
+155 for the two obstructed prime-field examples and recover the two
+integer Route B minima using short identities.
+
 ## A trace bound for both routes
 
 Allow each vertex $v$ a rank-$r$ orthogonal projection $P_v$ in dimension $D$,
