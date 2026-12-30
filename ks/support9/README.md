@@ -10,6 +10,30 @@ Every exchange in a chain uses at least four rays. For a pair label omitting $j$
 
 Apply the twenty tests of [the earlier checker](../support3/check.py) that omit the dimension-eight restriction. These are all cases except `3335551777`. The only case left has the three proper labels $\{1,2\},\{1,3\},\{1\}$, all nonempty as families. The full chain has exactly four steps.
 
+### A shorter route to the support bound
+
+Only a two-support sum of **seven** is needed above. It leaves at most
+$18-7=11$ rays for a pair-label chain, still allowing only two steps.
+Here is a way to obtain this without the two-support enumeration.
+
+If there were two supports of size three at the same ray, take $|C|=3$
+and $|D|\le9$. Every exchange of a pair label omitting $j$ uses at
+most three available rays on the $C$ side and at most six on the $D$
+side since the latter miss $b_j$. The whole chain therefore uses at
+most nine rays and has at most two steps. The full label uses at most
+twelve rays and thus at most three steps. The twenty unrestricted
+certificates already exclude this case. Since minimum support is at
+least three, the sum is at least seven. This leaves the rest of the
+endpoint argument unchanged.
+
+Once minimum support four is known, the [four-by-five
+test](../four_five.md) covers both remaining pairs of sum below ten.
+Indeed the [tensor padding argument](../double4.md) turns $(4,4)$ into
+$(4,5)$ by splitting one positive ray on the second side. Every
+contained basis lifts to all its copies, and a colouring through the
+lifted root descends. Thus the dimension-nine deduction can omit both
+the double-four and three-coordinate C++ enumerations.
+
 ## Orienting the full chain
 
 Write $C_l,D_l$ for the sets entering and leaving in step $l$, with $1\le l\le4$. They partition $C,D$, respectively. We have $x(C_l)=x(D_l)\ne0$ and $C_i\perp D_j$ when $i<j$. Every pair in $C_1\times D_1$ hits the full chain.

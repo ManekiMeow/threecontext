@@ -72,7 +72,8 @@ struct Space {
                 ++p;
             if (p == n)
                 continue;
-            swap(a[p], a[rank]);
+            if (p != rank)
+                swap(a[p], a[rank]);
             for (int i = 0; i < n; ++i)
                 if (i != rank && a[i][j]) {
                     Z x = a[rank][j], y = a[i][j], g = 0;

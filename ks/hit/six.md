@@ -24,8 +24,7 @@ are pairwise orthogonal. They include $O$ and the singly used vertices
 from the removed row. Varying that row shows that $O$ is an orthogonal
 set perpendicular to every member of $L$.
 
-Each ray lies on a transversal since otherwise its neighbourhood would
-give a three-context paradox in dimension below twenty. A transversal
+Each ray lies on a transversal by the [root argument](README.md#existence-of-a-transversal-through-the-root). A transversal
 through a member of $O$ has three members of $D$, which cover all six
 labels. Thus $O$ must be empty. Subtraction of the four cover resolutions
 from the six row resolutions then gives

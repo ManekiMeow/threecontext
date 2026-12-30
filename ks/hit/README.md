@@ -11,7 +11,7 @@ In dimension nine, [a further trace identity](five.md) gives a transversal
 hitting **any five** contained bases when the root may be chosen freely.
 
 There is also a graph-only quantitative version. Let $G$ prescribe
-orthogonalities on four disjoint cliques of size $d$. A transversal
+orthogonalities on a vertex set partitioned into four cliques of size $d$. A transversal
 now need only avoid prescribed orthogonalities. Suppose no transversal
 through a given vertex hits all of $k$ specified $d$-cliques missing it.
 Assign rank-$r$ projections in dimension $D$ respecting $G$. Then
@@ -150,11 +150,23 @@ and rearranging proves the boxed inequality. For rays in dimension
 thirteen, the remaining case $u\le9$ follows from the
 [analytic equality argument](../one_more.md) when the positive
 part uses two or more covers. A positive part entirely in one cover
-is hit by any transversal through the root. Such a transversal exists
-since otherwise its neighbourhood would give a three-context paradox
-in dimension below twenty. This also handles a required basis already
-containing the root. In dimension nine, $u\ge10$ and the three bounds
+is hit by any transversal through the root. The following elementary observation guarantees
+such a transversal and handles a required basis containing the root. In dimension nine, $u\ge10$ and the three bounds
 $x\le3$ imply $c\ge1$. The rest follows by integrality.
+
+## Existence of a transversal through the root
+
+Here is a short argument in dimensions through thirteen. Suppose no
+transversal passes through $w$. Each contact with $w$ has modulus
+at most $1/3$ by the common-neighbour projection argument. Thus
+there are $n\ge27$ neighbours in the other three covers. Let $F$
+be the sum of their rank-one projections and put $h=\operatorname{tr} F^2$.
+There are no triangles of contacts among distinct neighbours. Expanding
+the cube gives $\operatorname{tr} F^3=3h-2n$. Cauchy–Schwarz gives
+$$
+ h^2\le n\operatorname{tr} F^3=3nh-2n^2,\qquad n^2\le d h.
+$$
+It follows that $h\le2n$ and $d\ge n/2>13$, a contradiction.
 
 ## The last 117 cases
 

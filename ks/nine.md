@@ -288,8 +288,8 @@ available for extensions.
 
 ### Generating all relevant lists
 
-Start with the three rows of a realized triple, in particular the
-first two intersect. Generate all ordered piece sizes summing to
+Start with three rows containing a common ray, so the first two
+intersect. In **Four** this ray may have more labels. Generate all ordered piece sizes summing to
 nine with at least three nonzero pieces and none larger than five.
 While appending a row, rays with the same membership in each cover
 are interchangeable. Use prefixes in each class. Reject a row with
