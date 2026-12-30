@@ -3480,7 +3480,12 @@ members of one other cover, a transversal can hit [any three further
 bases simultaneously](ks/hit4/README.md). Twenty test vectors suffice.
 Project them onto the rays and require the sum of their projected Gram
 matrices to be identical in all seven bases. This includes the rays
-of zero probability. There are 65 integer certificates. Hence a triply
+of zero probability. The same 65 integer certificates give a
+[gap of at least 1/15 in D/r](ks/hit4/gap.md) for a failed extension.
+With just three allowed contacts in a cover, failure to hit
+[four additional bases](ks/fourfour/support3.md) or
+[five](ks/support35/README.md) gives a gap of at least 1/7 or 1/8,
+respectively. Hence a triply
 used ray in the six-blocker case above needs at least five contacts
 in each other cover. The [full exclusion](ks/nine.md) uses these restrictions.
 

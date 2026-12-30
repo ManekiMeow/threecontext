@@ -2,6 +2,9 @@
 
 **Theorem (computer-assisted).** Consider four disjoint orthonormal bases in any finite dimension. Suppose a ray $w$ in one cover has at most four nonzero overlaps with another cover. Given **any three** further orthonormal bases contained in the union, there is a pairwise nonorthogonal transversal through $w$ hitting all three.
 
+See also [the gap for rank-$r$ projections](gap.md), and the
+[corresponding five-basis theorem at support three](../support35/README.md).
+
 The argument uses 20 test vectors. For each of the seven bases, project the test vectors onto its rays and sum the resulting Gram matrices. This gives the same answer for all seven bases. A ray shared by several bases must contribute the very same matrix to each sum, even when it is orthogonal to $w$.
 
 ## Types

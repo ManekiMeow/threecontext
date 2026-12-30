@@ -42,7 +42,7 @@ def forbidden(a, b, labels):
     return bool(available)  # a nonorthogonal pair would give a colouring
 
 
-def system(labels):
+def system(labels, slot_equations=None):
     """Return equations and positive semidefinite matrix expressions for these labels."""
     I = range(4)
     L = range(3)
@@ -117,9 +117,12 @@ def system(labels):
     eq = []
     blocks = []
 
-    def add(row, rhs=0):
+    slots = []
+
+    def add(row, rhs=0, slot=None):
         if row:
             eq.append((row, rhs))
+            slots.append(slot)
 
     def psd(B, f):
         g = {}
@@ -243,7 +246,7 @@ def system(labels):
                     for a, t in enumerate(B)
                     if T[a][1] >> l & 1
                 )
-                add(lin((-1, R), (1, rv), (1, gather(t(i, j) for t in Lh))))
+                add(lin((-1, R), (1, rv), (1, gather(t(i, j) for t in Lh))), slot=(l, i, j))
 
     def simplify(row):
         co = {}
@@ -253,20 +256,22 @@ def system(labels):
 
     neweq = []
     seen = set()
-    for row, rhs in eq:
+    for (row, rhs), slot in zip(eq, slots):
         r = simplify(row)
         t = (tuple(r), rhs)
         if r and t not in seen:
             seen.add(t)
             neweq.append((r, rhs))
+            if slot_equations is not None:
+                slot_equations.append(slot)
     eq = neweq
     blocks = [(sz, {ij: simplify(row) for ij, row in g.items()}) for sz, g in blocks]
     return n, len(idx), eq, blocks
 
 
-def check(labels, certificate):
+def check(labels, certificate, slot_equations=None):
     """Test that the right side plus the absolute coefficient sum is negative."""
-    n, nvars, eq, blocks = system(labels)
+    n, nvars, eq, blocks = system(labels, slot_equations)
     linear, factors = certificate
     if len(eq) != len(linear) or len(blocks) != len(factors):
         raise ValueError("wrong certificate size")

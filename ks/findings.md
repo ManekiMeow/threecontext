@@ -163,6 +163,9 @@ where the 44 projectors span at most 35 real dimensions in a KS union.
 
 In any dimension, a ray seeing at most four members of one other
 cover can hit [any three further bases](hit4/README.md) at once.
+At most three contacts suffice for [any five](support35/README.md).
+In the prescribed graph, failure forces $D/r\ge d+1/15$ for
+[the first test](hit4/gap.md) and $D/r\ge d+1/8$ for the second.
 For [nested families](nested.md), the argument uses the unselected
 rays completing each basis. An [explicit local example](chain29.md)
 demonstrates the limitation of dropping those rays.
