@@ -13,8 +13,12 @@ a dimension gap uniform in rank. There is also a [dimension-nine proof](triple.m
 and a [quantitative bound](sixgap.md) on the case of at most two
 memberships. In a shortest list with six rows, the [two unions of
 three rows must intersect](disjoint.md). In dimension ten there are
-[at least four rays in the intersection](threecross.md), including
-[a nonorthogonal pair](crosscontact.md).
+[at least four rays in the intersection](threecross.md).
+They cannot be [mutually orthogonal](crosscontact.md) or have
+[only one contact](oneedge.md). If there are precisely four crossings,
+[at least three pairs are in contact](twoedges.md). When all four
+are used exactly twice, [one of their overlaps](pure.md) has modulus
+strictly above $1/\sqrt8$.
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](hidden.md)

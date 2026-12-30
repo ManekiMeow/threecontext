@@ -1,8 +1,5 @@
 # Five additional bases in dimension eleven
 
-**Theorem.** For four disjoint covers in dimension eleven, any five
-additional bases in their union can be hit simultaneously by a transversal.
-
 **Theorem (computer-assisted).** In complex dimension eleven any
 five bases from a union of four disjoint covering bases can be hit
 simultaneously by a pairwise nonorthogonal transversal. By
@@ -148,7 +145,8 @@ $\operatorname{tr}(PQ)$ is at least one, but each row of the transition
 matrix sees exactly three entries of modulus at most $1/3$. Thus equality
 holds, the matrix has rank one, and phasing reduces the nonzero columns
 to the all-$1/3$ matrix. There are exactly three such columns. The
-saturation argument of the four-row theorem applies because
+saturation argument of the four-row theorem, counting only these three
+nonzero columns in $k_o$ even if $q=4$, applies because
 $Ox=x+Qx$ for every $x$ in this group. In particular
 $POP=P+PQP\succeq P$, so the analysis map for the omitted vectors is
 injective on $\operatorname{ran}P$. Thus a synthesis matrix of

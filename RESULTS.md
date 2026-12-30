@@ -3443,8 +3443,9 @@ forbidden by the graph then [D/r > d + 2·10⁻⁹](ks/hit/complement/gap.md).
 In a shortest list of six bases for rays, [the
 three-factor trace inequality](ks/hit/disjoint.md) forces the two
 unions of three rows to intersect. In dimension ten the intersection
-has [at least four rays](ks/hit/threecross.md), including a
-[nonorthogonal pair](ks/hit/crosscontact.md). Every ray occurring at
+has [at least four rays](ks/hit/threecross.md), with
+[at least two nonorthogonal pairs](ks/hit/oneedge.md) and
+[at least three such pairs](ks/hit/twoedges.md) at size four. Every ray occurring at
 least twice in the six must have [at least five contacts](ks/fourk6/README.md)
 in each other cover. A useful intermediate
 result in every dimension is that, for a shortest list of length at
