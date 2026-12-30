@@ -85,3 +85,59 @@ there are 1,401 profiles, comprising 569 same-context pairs, 657
 missing pairs and 175 edges. Requiring that every surviving degree
 have an available partner of each necessary kind makes no further
 change. A surviving profile need not occur in any graph.
+
+## Two common neighbors of sixes toward the eleven
+
+Take the tens $T,A$ and eleven $B$. Fix distinct $y,z\in T$ with
+$m$ common neighbors in $A$. Let $u=|N_B(y)\cup N_B(z)|$ and
+let $c$ count the common neighbors with six neighbors in $B$. Then
+$$
+c\le
+\begin{cases}
+\min(m,6-u)&u=4,5,\\
+0&\text{otherwise}.
+\end{cases}
+$$
+Indeed, the two distinct lists in $B$ have at least three members
+each. A common neighbor counted by $c$ needs six positions outside
+their union. For $u=5$ its list is determined, so there is at most
+one by merging.
+
+Suppose $u=4$ and there are three such neighbors. Each sees exactly
+three in $T$ by [the repeated-six result](SIX_FOUR.md). Thus their
+three lists in $T$ consist of $y,z$ and one distinct extra position
+each. Their three lists in $B$ omit one distinct position each from
+the same seven positions. Every pair differs by one exchange on both
+sides. By [the simultaneous exchange result](ONE_STEP.md#incomparable-lists-differing-by-one-exchange)
+both sides must add one distinct position to a common core. The
+three lists in $B$ have only four common positions, a contradiction.
+
+### Matrix inequality
+
+For each degree of $y$, weight the real Gram matrix of
+$$
+\psi, f_y, S_A(y), S_B(y),P_B f_y, f_z
+$$
+by ten times the unused capacity in this inequality and sum over
+ordered pairs $y,z$. Here $S$ denotes the list sum of state-weighted
+vectors and $P_B$ projects onto their span in $B$. The same weighting
+of the deficit $1-9p_i$ is nonnegative on each part of the partitions
+$y,z,T\setminus\{y,z\}$, $N_A(y)$ and its complement in $A$,
+and $N_B(y)$ and its complement in $B$.
+
+For the capacity use a factor 90 on the table of distinct $T$ pairs.
+For the subtraction use a factor 100 on edges $y,x$ to $A$ with
+$d_B(x)=6$. Sum over $z\in N_T(x)\setminus\{y\}$. Entries
+independent of $z$ get the factor $d_T(x)-1$. For any entry
+involving the last column use the sum over that whole cell with
+no extra factor, including on the diagonal by orthogonality.
+Thus the two-root data suffice.
+
+[Code](joint_five_cover.py) · [Verification](control_five_cover.py).
+Run `python3 -B -S control_five_cover.py`. Two formal signed-flow
+examples check all 258 entries and deficit sums, including multiplicity
+two and both sizes of $N_T(x)$. They test the subtraction algebra on
+triangle-free supports satisfying the stated capacities. They are
+neither physical examples nor tests of all the minimality assumptions.
+The control shares the table builder with
+`python3 -B -S control_triples_two.py`.

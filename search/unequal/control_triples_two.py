@@ -54,6 +54,12 @@ def fixture(o):
     for X, Y, Z in permutations((C, A, B)):
         assert len({frozenset(n[i] & Y) for i in X}) == len(X)
         assert all((j in n[i]) == (not (n[j] & n[i] & Z)) for i in X for j in Y)
+    return flows((C, A, B), n)
+
+
+def flows(contexts, n):
+    C, A, B = contexts
+    o = tuple(map(len, contexts))
     # Construct formal event Grams, with equal totals and different
     # probabilities. An allowed edge may still have inner product zero.
     den = 100
@@ -92,9 +98,9 @@ def fixture(o):
     return (C, A, B), n, gram, den
 
 
-def check(o):
+def tables(contexts, n, gram, den):
+    o = tuple(map(len, contexts))
     c, a, _b = o
-    contexts, n, gram, den = fixture(o)
     C, A, B = contexts
     mass = [gram[i][i] for i in range(len(n))]
     scale = lcm(*mass)
@@ -156,6 +162,14 @@ def check(o):
     def evaluate(form):
         return sum(t * values[j] for j, t in form.items())
 
+    return s, values, evaluate, step, unit, plain, projection, entries
+
+
+def check(o):
+    contexts, n, gram, den = fixture(o)
+    C, A, B = contexts
+    mass = [gram[i][i] for i in range(len(n))]
+    s, values, evaluate, step, unit, plain, projection, entries = tables(contexts, n, gram, den)
     # Build the residual from unmatched partners only. No subtraction of
     # aggregate pair quantities, and no use of p.degree or p.counts.
     direct = defaultdict(Counter)
