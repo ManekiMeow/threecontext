@@ -102,11 +102,11 @@ def normalize(rows, eq=False):
             yield tuple(sorted((i, x // d) for i, x in row.items()))
 
 
-def conditions(z, sizes, matrix, *, limit=7):
+def conditions(z, sizes, matrix, *, limit=7, extra=False, order=(11, 10, 10)):
     """Check all scalar tests and trace blocks, and identify the Gram congruences."""
     V = range(len(sizes))
     assert sizes == z.n and max(sizes) <= limit <= 10
-    assert [sum(sizes[i] for i in C) for C in z.C] == [11, 10, 10]
+    assert [sum(sizes[i] for i in C) for C in z.C] == list(order)
     assert [i for C in z.C for i in C] == list(V)
     assert matrix == [[z.adj(i, j) for j in V] for i in V]
     perms = set(map(tuple, z.autos))
@@ -149,7 +149,7 @@ def conditions(z, sizes, matrix, *, limit=7):
     assert set(normalize(equations, True)) == set(normalize(z.eq, True))
     assert set(normalize(pos)) == set(normalize(z.pos))
     traces = [i for i in V if sizes[i] > 1]
-    restricted = 1 if len(perms) == 1 else 2
+    restricted = 1 if len(perms) == 1 else 2 + int(extra)
     for i, block in zip(traces, z.blocks[restricted:], strict=True):
         targets = [i] + [h for h in V if matrix[i][h] != 0]
         assert len(block) == len(targets)
@@ -183,10 +183,13 @@ def conditions(z, sizes, matrix, *, limit=7):
     def entry(x, y):
         return linear((a * b, G[i, j]) for a, i in x for b, j in y)
 
-    for use_sums, block in enumerate(z.blocks[:2]):
+    for mode, block in enumerate(z.blocks[:restricted]):
+        if mode == 2:
+            flip = z.autos[2]
+            assert all(flip[flip[i]] == i for i in V)
         found = []
         for i, h in cols:
-            if use_sums:
+            if mode == 1:
                 terms = Counter((q[i], q[h]) for q in perms)
                 v = [(a, y) for y, a in terms.items()]
             else:

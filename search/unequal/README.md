@@ -22,7 +22,7 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 * **[At most one triple on four positions across two tens](UNIQUE_TRIPLE.md).** In either direction take three events, each with at least three neighbors in the opposite ten and with four neighbors in union. Across both directions together there is at most one such triple. Its mass is below $3/11$. The third context has arbitrary size. At 31 events with minimum degree three, this allows at most one event of the eleven reaching six in either direction.
 
-* **[At most one six from each ten into the other](SIX_DISJOINT.md)** at minimum degree three. The [shared-neighbor proof](SIX_SHARED.md) forces disjoint triples of neighbors in the eleven. The [opposite sixes](SIX_OPPOSED.md), if present, must be adjacent in the maximal extension.
+* **[At most one six between the tens, counting both directions](SIX_ADJACENT.md)** at minimum degree three. The [same-direction proof](SIX_DISJOINT.md) and [opposite-direction reduction](SIX_OPPOSED.md) leave only two adjacent events. Marking contacts from both ends rules them out. Thus at most two sixes in total can point into tens.
 
 * **[Any six towards a ten forces exactly three neighbors on the other side](SIX_ACROSS.md)** in a maximal extension at 31 events with minimum degree three. Fifteen small certificates exclude four neighbors in the eleven when the six is between the tens.
 

@@ -204,9 +204,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   and Theorem 1.19 this leaves one to four events reaching six.
   [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
   Every event seeing six members of a ten [sees exactly three in the remaining context](search/unequal/SIX_ACROSS.md).
-  For all [sixes between the tens](search/unequal/SIX_SHARED.md), these triples in the eleven are
-  disjoint. The [disjoint case](search/unequal/SIX_DISJOINT.md) then allows at most one
-  such event in each direction.
+  The [same-direction](search/unequal/SIX_DISJOINT.md) and [opposite-direction](search/unequal/SIX_ADJACENT.md)
+  exclusions allow **at most one six between the tens, counting both directions together**.
+  Thus at most two sixes in total can point into tens.
   These further arguments are separate from the check above.
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of
