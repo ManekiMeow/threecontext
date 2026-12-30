@@ -1860,7 +1860,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 | | Route A (K4-free) | Route B (K4s exist, all blocked) |
 |---|---|---|
 | dimension | [d ≥ 21](ks/triangle_count.md) (§5.9) | [d ≥ 9](ks/eight.md) (Theorem 5.10a) |
-| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis ([≥ 10 if d ≤ 30](ks/route_a_extensions.md)); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover](ks/six_dense.md), [any two of the three support sizes sum to ≥ 9](ks/double4.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
+| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis ([≥ 10 if d ≤ 33](ks/no9.md)); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover](ks/six_dense.md), [any two of the three support sizes sum to ≥ 9](ks/double4.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
 | internal bases | irrelevant | blockers meet ≥ 3 covers (Lemma 5.5) |
 | symmetry | allowed; with a group transitive on every cover, KS iff one ray's neighbourhood is triangle-free (Corollary 5.7) | no group transitive on all four covers (Corollary 5.7) |
 | orthogonality graph | may be regular or vertex-transitive, never strongly regular (Theorem 5.11) | never strongly regular, vertex-transitive (Theorem 5.12) or doubly Hoffman-tight regular (Proposition 5.13) |
@@ -2920,12 +2920,14 @@ In d = 21 the same argument gives Δ ≤ 6 and the equality analysis forces m < 
 Thus some neighbourhood has **31 or 32 events**. If H33 is minimal by event count,
 Route A needs d ≥ 22. This argument uses K4-freeness and gives no such bound for Route B.
 
-**[Further restrictions on Route A](ks/route_a_extensions.md).** A nine-event support forces d ≥ 31.
+**[Further restrictions on Route A](ks/route_a_extensions.md).** A [nine-event support](ks/no9.md) forces **d ≥ 34**, or **d ≥ 44** if one of the two triple designs is affine.
 For d = 21 every transition row has 10–12 nonzeros, and for d = 22 it has 10–13.
 In particular the only possible 35-event neighbourhood in d = 21 has shape (11,12,12).
 If each of the six transitions is flat on its own support, even allowing six different moduli,
-then **d ≥ 24** by the [integer count](ks/flat_by_pair.py). Equality forces all support sizes to
-be 12 and every edge to have four common neighbours in each of the two remaining bases.
+then **d ≥ 25** by the [integer count](ks/flat_by_pair.py) and the [exclusion at equality](ks/flat24.md).
+With a single common modulus 1/√k, [third moments across the four bases](ks/flat_density.md)
+also give **d > 7k/4**. See the [covariance inequality](ks/projection_general.md)
+and [collision probability estimate](ks/effective.md) for variable amplitudes.
 The unrestricted d = 21 case remains open.
 
 **Earlier local constraints.** Before applying this global count, in d = 20 every ray would have 31, 32 or 33
@@ -3561,7 +3563,7 @@ is non-abelian, the other three actions are intransitive, or internal bases are 
 10,000-ray orbit in §5.14 moves between different choices of bases and does not provide that
 transitivity for a fixed cover.
 
-**A restriction on other K4-free candidates, without a symmetry assumption.** The [general nine-neighbour bound](ks/route_a_extensions.md) gives D ≥ 31. The next special case is sharper. Suppose a root
+**A restriction on other K4-free candidates, without a symmetry assumption.** The [general nine-neighbour bound](ks/no9.md) gives D ≥ 34. The next special case is sharper. Suppose a root
 has nine neighbours in one basis and twelve or thirteen in a second. It must have **at least
 36 neighbours in the third**, so D ≥ 44 by Corollary 1.5. In particular **a K4-free four-cover
 in dimensions 20 and 21 must have at least ten neighbours per other basis** (dimension 19 is excluded). Indeed in these
@@ -4112,6 +4114,8 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
+* `ks/nine_support.cpp` and `ks/nine_pairs.cpp` check the two triple designs in [the nine-neighbour bound](ks/no9.md).
+* `ks/flat_density_check.py` checks polynomial signs in [the third-moment estimate](ks/flat_density.md).
 * `ks/h33_completion_checks.py` checks the H33 basis selections, the nine-neighbour bound and its local example, and the Gram identities in §§5.15–5.18.
 * `ks/h33_attempt.py`, `ks/h33_attempt.log`: §5.14 driver (Theorem 5.30 check, structure, all attempts). Modules:
   `ks/h33model.py` (explicit coordinates), `ks/h33ctx.py` (NCF and contextual-state search), `ks/h33design.py`

@@ -26,6 +26,11 @@ Thus the general nonexistence question is precisely whether **every**
 such uncolourable graph has a strict dimension gap. Failure to realize
 an exact zero pattern alone would give a weaker conclusion.
 
+In particular, on an uncolourable graph the [strict inequality
+$\xi_{\mathbb C}(G)\ge d+1$](dimension_bounds.md) holds whenever
+$d\le8$ or some ray has at most eight allowed contacts across two
+other covers combined. No numerical optimization is needed for this test.
+
 ## What is settled for the examples
 
 | Graph | Cover size | Least real and complex dimension |
@@ -71,6 +76,13 @@ every full clique. The exact minimum here is unknown.
   event minimality of H33 would also suffice. Neither implication settles
   the unrestricted question.
 
+On Route A, a [nine-element support](no9.md) forces $d\ge34$.
+If each transition is flat on its support, [the equality
+obstruction](flat24.md) gives $d\ge25$. For a single common degree $k$,
+[third moments](flat_density.md) give $d>7k/4$. The [covariance
+inequality](projection_general.md) and [collision probability
+bound](effective.md) also apply to unequal amplitudes.
+
 There are separate [parity bounds](parity_bounds.md). After taking the
 symmetric difference with the four covers, a parity proof has at least
 [13 bases in every dimension](parity11.md). A parity proof using all four
@@ -98,7 +110,7 @@ At primes 1801 and 1933 exact rational witnesses pass the specified
 Run these commands from the repository root with Python assertions enabled.
 The first three use the Python standard library. The last rebuilds the
 multiplier lists, checks rank certificates and includes the first three
-checks. It needs Bash, GNU C++17, xz, Python 3 and NumPy.
+checks. It needs Bash, GNU C++20, xz, Python 3, NumPy and SymPy.
 
 ```sh
 python3 ks/route_b_exact.py

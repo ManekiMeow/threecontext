@@ -2,6 +2,12 @@
 
 Use the notation of [the global triangle count](triangle_count.md). Numbered results refer to [RESULTS.md](../RESULTS.md). A flag consists of an edge e and a choice of a third basis. Let hₑ, jₑ be its two common-neighbour counts in the other two bases. Both are positive by expansion in those bases.
 
+The elementary nine-event argument below gives d ≥ 31. The
+[computer-assisted strengthening](no9.md) gives **d ≥ 34** under the
+B–C overlap cap alone. It therefore also applies after merging events
+in A. The final **d ≥ 25** bound for six individually flat transitions
+uses [the analytic exclusion](flat24.md) of the last case below.
+
 ## An unweighted count and strictness
 
 Let L denote the minimum over triangles of the **sum** of their three support sizes in the fourth basis. Then
@@ -105,7 +111,7 @@ Suppose C has d−8 events. In ψ-perp the reduced C-projection has codimension 
 
 Consequently A–B is exact, with cross entries 3√(p_a p_b) on contacts and neighbourhood masses 1/3. In the A-span the kernel of projection into B has dimension |A|−9, supported on the deficient A-events. For the latter assertion, the kernel consists of the extra A-directions off ψ and the trine planes. A rigid event has no component there by the equality description or by applying E, which acts as 1/2 on these directions and annihilates rigid events.
 
-For any d ≤ 30, order A,B by size and suppose |A| ≤ 11. The preceding bound gives |A| ≥ 10. We show that merging groups of A-events having identical B-neighbourhoods produces a nine-event context. Such a group can be replaced by its normalized state-weighted sum. Orthogonality within A and the state expansion are preserved. A C-ray meeting the new event met some old member, and hence meets no B-ray in the common neighbourhood. Thus the compressed triple is triangle-free. All B–C entries are unchanged. The preceding nine-event bound now applies, a contradiction.
+For any d ≤ 33, order A,B by size and suppose |A| ≤ 11. The preceding bound gives |A| ≥ 10. We show that merging groups of A-events having identical B-neighbourhoods produces a nine-event context. Such a group can be replaced by its normalized state-weighted sum. Orthogonality within A and the state expansion are preserved. A C-ray meeting the new event met some old member, and hence meets no B-ray in the common neighbourhood. Thus the compressed triple is triangle-free. All B–C entries are unchanged. The [strengthened nine-event bound](no9.md) now applies, a contradiction.
 
 For |A| = 10 the merging assertion is Theorem 1.8, step 4, whose argument only needs exactness and rank nine. Every B-neighbourhood is either a rigid triple or contains all deficient events. The deficient rows are proportional, and rank nine allows exactly two of them.
 
@@ -117,9 +123,9 @@ In particular 3t ≤ binom(r,2)/12, so r ≥ 6. If r = 6 then Pr(J=0) = 1−r/3+
 
 At r = 8 the remaining three events have total mass 1/9. Every B-neighbourhood meets either all of them or none. At r = 7 the four deficient events have total mass 2/9. Restrict the A–B incidence matrix to these rows. It has rank two because positive row and column scaling recovers the overlap matrix, whose two-dimensional left kernel is supported on these four rows. Its column span contains the all-ones vector by the B-mass identity. Choose any nonconstant binary column. Every other column is constant on its two level sets. Hence these four rows form two groups with identical B-neighbourhoods within groups, proving the merging assertion.
 
-Thus for d ≤ 30 a support of size d−8 requires the other two sizes to be at least twelve. Corollary 1.5 gives |A|+|B| ≤ d+1, excluding this for d = 21 and 22. In d = 21 the only surviving shape with 35 events is therefore (11,12,12). A 31- or 32-event neighbourhood is required by [the global count](triangle_count.md).
+Thus for d ≤ 33 a support of size d−8 requires the other two sizes to be at least twelve. Corollary 1.5 gives |A|+|B| ≤ d+1, excluding this for d = 21 and 22. In d = 21 the only surviving shape with 35 events is therefore (11,12,12). A 31- or 32-event neighbourhood is required by [the global count](triangle_count.md).
 
-## If each of the six transitions is flat on its own support, then d ≥ 24
+## If each of the six transitions is flat on its own support, then d ≥ 25
 
 The six moduli are allowed to differ. For a pair of bases i,j write the common nonzero modulus as 1/√kᵢⱼ. Then each row and column of this transition has kᵢⱼ contacts, by unitarity. Suppose d ≤ 24. The short integer check [flat_by_pair.py](flat_by_pair.py) leaves just two lists up to relabelling, in order AB, AC, AD, BC, BD, CD:
 
@@ -132,13 +138,16 @@ The loop uses 9 ≤ kᵢⱼ ≤ 16 and each row sum ≤ 41 by the 1/3 bound and 
 
 with both factors nonnegative. These follow from expansion in c and d' and residual Cauchy–Schwarz. On a triple of bases the number of triangles divided by the dimension belongs to each side's interval of t times its possible common counts towards the third basis. Finally every edge belongs to a triangle on each such triple. In the fourth basis the three supports have union of size at most 24, so their pair counts sum to at least the three support sizes minus 24. This last test can be iterated, deleting impossible pairs of counts until no further change.
 
-In the second list every sum of three supports in the fourth basis is 38. Both common counts are at least four and their sum is at most nine by the displayed inequalities. Thus hₑjₑ/(hₑ+jₑ) ≤ 20/9, and the unweighted count gives d ≥ 38−120/9 > 24. In the first list the counts are both four, and the same count gives d ≥ 36−12 = 24. At equality every triangle has δ_T = 0.
+In the second list every sum of three supports in the fourth basis is 38. Both common counts are at least four and their sum is at most nine by the displayed inequalities. Thus hₑjₑ/(hₑ+jₑ) ≤ 20/9, and the unweighted count gives d ≥ 38−120/9 > 24. In the first list the counts are both four, and the same count gives d ≥ 36−12 = 24. At equality every triangle has δ_T = 0. This last case is [impossible](flat24.md) by
+diagonalizing a sum of three projections and testing the complex phases.
 
 For the special case of a single common modulus 1/√k, no search is needed. The two counts are each at least ⌈√k⌉ and their sum at most H = ⌊k−√k⌋. This excludes k = 10 and 11. The unweighted count gives
 
     d ≥ 3k − 6 ⌊H²/4⌋ / H ≥ 3(k+√k)/2,
 
-and k = 9 contradicts Theorem 1.2.
+and k = 9 contradicts Theorem 1.2. The [covariance inequality](projection_general.md)
+gives an additional bound, and the [cubic bound](flat_density.md) improves
+the asymptotic coefficient to 7/4.
 
 ## A quantitative restriction on common counts in d = 21
 

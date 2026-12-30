@@ -51,6 +51,25 @@ one of the prescribed graph. Thus the difficult side is $\xi(G)>m$.
 The higher-dimensional coordinate assignments in the table do not
 make the proposed cliques complete measurements.
 
+**A graph-only gap for small or sparse covers.** Assume that no
+independent set hits every prescribed $m$-clique. For a vertex $u$
+write $s_i(u)$ for its degree in $H$ towards another cover $i$.
+The [exclusion through eight](eight.md) and [local argument](double4.md) give
+$$
+ \boxed{\xi_{\mathbb C}(G)\ge m+1}
+ \quad\text{if }m\le8,\quad\min_{u,i}s_i(u)\le2,\quad
+ \text{or }\min_{u,i\ne j}(s_i(u)+s_j(u))\le8 .
+$$
+Here and below the three conditions are alternatives. Indeed, any
+assignment in dimension $m$ would be an uncolourable union of four
+bases. Repeated rays between covers would give a colouring by
+[§5.1](../RESULTS.md), and extra orthogonalities can only decrease the
+actual supports. Thus each condition gives a contradiction.
+For rank-$r$ projections replace $m,s_i$ in the test and the lower
+bound by $rm,rs_i$. Resolve each projection into $r$ rays. A colouring
+would select at most one copy per vertex and hit the lift of every
+prescribed $m$-clique, which is impossible.
+
 **Partial data without specified covers.** Additional orthogonalities can
 increase $U(G)$, so it is unsafe to use this number as an upper bound
 for an arbitrary completion. A different bound survives all completions.
