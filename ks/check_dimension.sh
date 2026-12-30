@@ -10,6 +10,7 @@ trap 'rm -rf -- "$work"' EXIT
 python3 ks/route_b_examples.py
 python3 ks/route_b_rank.py
 python3 ks/route_b_exact.py
+python3 -I ks/support3/check.py
 
 g++ -O3 -std=c++17 ks/multiplier_enumerate.cpp -o "$work/base"
 g++ -O3 -std=c++17 ks/multiplier_audit/enumerate6.cpp -o "$work/list"

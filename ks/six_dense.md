@@ -99,5 +99,58 @@ do
 done
 ```
 
-The expected verdict in both cases is `s VERIFIED`. The branch with
-a three-element support is open.
+The expected verdict in both cases is `s VERIFIED`.
+
+## The combined dimension bound
+
+**Theorem.** A four-cover KS set requires $d\ge 7$. In dimensions seven and
+eight all support sizes must be at least four.
+
+The first proof in this note gives minimum support three. The
+[short-chain argument and integer certificates](support3/README.md)
+then exclude a row of size three through dimension eight. This leaves
+minimum support four. For $d\le5$ there is no possible mixed basis,
+because each of its four pieces has size at most $d-4$ and
+$4(d-4)<d$. A nonorthogonal transversal exists by choosing
+successive rays and avoiding at most one forbidden ray per previous
+choice when $4\le d\le5$. Smaller dimensions cannot have support four.
+This gives a second proof through dimension five, independent of the
+earlier SAT search. For $d=6$ the two dense cases above finish the proof.
+
+## A complementary bound when all supports are large
+
+**Proposition.** Put $s\ge2$ and let $d=4s-1$ or $4s$. If every ray has
+at most $s$ zero coordinates in each other cover then the union is
+colourable. Thus a four-cover KS set in dimension seven must have a
+transition row of size **exactly four**. In dimension eight the minimum
+support is four or five.
+
+By §5.1 it suffices to treat disjoint covers. Every mixed basis has at
+most $s$ rays in each cover. It therefore has three pieces of size $s$
+and one of size $s-1$, or four of size $s$.
+
+Two distinct mixed bases must be disjoint. Indeed, suppose they share
+a ray in part $i$. There is another part $j$ in which both pieces are
+full (size $s$), since at most two parts are short in either basis
+combined. The two pieces in $j$ are identical, since both exhaust the
+zeros of the common ray in $j$. A ray of this common piece has at most
+$s$ zeros in each other part. Thus the union of the two bases has at
+most $4s\le d+1$ rays. Distinct orthonormal bases cannot share $d-1$
+rays since the last ray is uniquely determined.
+
+There are now at most four mixed bases. Assign them distinct parts
+where they have a full piece. Hall's condition holds for any subfamily
+of at most three because each basis has at least three full pieces.
+Four bases cannot all be short in the same part since their full pieces
+would require $4s$ places in another part of size $4s-1$.
+
+Select a ray from each assigned piece, successively, maintaining pairwise
+nonorthogonality. A previous selection in a full part of the current
+basis cannot conflict. All zeros there are already used by the current
+basis, which is disjoint from the previous one. There is at most one
+previous selection in the short part. It can forbid at most one ray of
+the assigned piece, since the earlier basis uses at least $s-1$ of its
+zeros in the assigned part. This leaves a choice because $s\ge2$.
+Finally fill any unchosen parts in order. At most $3s<d$ rays are
+forbidden at each step. The transversal meets every mixed basis, proving
+the proposition.
