@@ -2158,6 +2158,12 @@ In any dimension, two support sizes at the same ray must sum to at least nine.
    using rank and contact constraints. Every such list permits a colouring or violates
    a necessary condition for realization.
 
+**A restriction using the zero-weight rays.** If the positive parts of the remaining
+blockers lie in just two of the other covers and are [nested](ks/nested.md), there
+is a colouring through the root whenever it has at most five contacts in the third.
+This uses all the bases completing the positive parts. A [179-dimensional example](ks/chain29.md)
+shows why retaining only the positive parts can lose this conclusion.
+
 **Alphabet search, d = 6** (`ks/alphabet6.py`, `ks/ks4search.py`). All 1365 rays with entries in {0, 1, ω, ω²} and
 their 1609 bases. Local search over 4-tuples of bases, counting all internal bases and KS colourings exactly by SAT:
 the best unions contain 16 internal bases but still have ≥ 162 KS colourings.
@@ -2920,6 +2926,11 @@ In d = 21 the same argument gives Δ ≤ 6 and the equality analysis forces m < 
 Thus some neighbourhood has **31 or 32 events**. If H33 is minimal by event count,
 Route A needs d ≥ 22. This argument uses K4-freeness and gives no such bound for Route B.
 
+**[Equal-rank projections](ks/rankr.md).** The bound **d ≥ 21** is on the number of
+outcomes per measurement and holds for every rank r when the four measurements
+are complete and have no transversal. At d = 21 there are strictly fewer than 66d
+contacts, so a 31- or 32-event neighbourhood is required also at higher rank.
+
 **[Further restrictions on Route A](ks/route_a_extensions.md).** A [nine-event support](ks/no9.md) forces **d ≥ 34**, or **d ≥ 44** if one of the two triple designs is affine.
 For d = 21 every transition row has 10–12 nonzeros, and for d = 22 it has 10–13.
 In particular the only possible 35-event neighbourhood in d = 21 has shape (11,12,12).
@@ -3332,34 +3343,31 @@ Fix a ray w and let F consist of the retained blockers missing w.
   pairs and keeps the contributions of bases that actually require hitting. It gives a sufficient
   upper-bound test for an explicit transport; failure of a chosen transport proves nothing.
 
-**Corollary 5.28 (few active bases).** A four-cover KS example needs at least four retained
-blockers in dimensions 6–8, and at least three in dimension 9, even after the redundancy removal
-in Proposition 5.27. More generally, in dimensions 6–8 every ray misses at least two retained blockers.
+**Corollary 5.28 (few active bases).** In dimensions 6–9, a four-cover KS example needs
+at least four retained blockers even after the redundancy removal in Proposition 5.27.
+Every ray misses at least two retained blockers.
 
-*Proof.* For d ≤ 8 a ray w missing exactly one retained blocker D has squared overlap at least 1/d > 1/9
-with some ray of D. Proposition 5.27 applies. A ray missing none also extends to a colouring.
-With at most two retained blockers these facts give a colouring. With three, either two intersect
-and a shared ray misses at most one, or all three are disjoint and every K4 hits them by Proposition
-5.27. A K4 exists in these dimensions.
-
-For d = 9 and two disjoint retained blockers D,E, choose a cover met by both (each meets at least three
-covers). A ray w of D in that cover is orthogonal to at least one ray of E in the same cover.
-Consequently E has at most eight positive probabilities in w and some squared overlap exceeds 1/9.
-The pair hits both bases. If D and E intersect, use a shared ray. Zero or one active basis is covered
-by choosing any root in it when present. ∎
+*Proof.* Every ray lies on a transversal, since its neighbourhood has at most 27 rays.
+For d ≤ 8 a ray w missing exactly one retained blocker D has squared overlap at least
+1/d > 1/9 with some ray of D. Proposition 5.27 applies. In dimension nine the
+[equality argument](ks/one_more.md) still gives a transversal through w hitting D.
+A ray missing none also extends to a colouring. With at most two retained blockers
+these facts give a colouring. With three, either two intersect and a shared ray
+misses at most one, or all three are disjoint and every K4 hits them by Proposition
+5.27. ∎
 
 **Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
 vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any
 internal rows already known to be hit by every K4, including those discarded in Proposition 5.27.
 Write k for the dimension added to U₀ by all remaining basis rows. A four-cover KS example needs
-k ≥ 4 in d = 6–8 and k ≥ 3 in d = 9. In particular its rank-one ray projectors must span a real
-space of dimension at most 4d−7 and 4d−6, respectively.
+k ≥ 4 in d = 6–9. In particular its rank-one ray projectors must span a real space of
+dimension at most 4d−7, giving at most **29 in dimension nine**.
 
 *Proof.* Choose k actual remaining bases whose rows span the quotient. A K4 hitting all k satisfies
 every basis constraint: its incidence vector minus the constant vector (1/d)1 annihilates U₀ and
 these k rows, and therefore annihilates every basis row. Apply the proof of Corollary 5.28 just to
-the chosen bases. For example, with three generators in d ≤ 8 a ray shared by two allows the third
-to be hit by Lemma 5.9. Three disjoint generators are already hit by every K4. This reasoning does
+the chosen bases. For example, with three generators in d ≤ 9 a ray shared by two allows the third
+to be hit by Corollary 5.28. Three disjoint generators are already hit by every K4. This reasoning does
 not limit the total number of internal bases.
 
 The map b ↦ Σ_r b_r P_r sends every basis row to I. The span of all basis rows has dimension

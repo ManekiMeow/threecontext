@@ -76,12 +76,25 @@ every full clique. The exact minimum here is unknown.
   event minimality of H33 would also suffice. Neither implication settles
   the unrestricted question.
 
+The [rank-$r$ bound](rankr.md) gives a strict dimension gap for
+**every** K₄-free support graph on four parts of size $d\le20$.
+Representing the prescribed orthogonalities by rank-$r$ projections
+requires $D\ge rd+1$. Even at $d=21$, a complete representation
+requires a 31- or 32-event three-context paradox.
+
 On Route A, a [nine-element support](no9.md) forces $d\ge34$.
 If each transition is flat on its support, [the equality
 obstruction](flat24.md) gives $d\ge25$. For a single common degree $k$,
 [third moments](flat_density.md) give $d>7k/4$. The [covariance
 inequality](projection_general.md) and [collision probability
 bound](effective.md) also apply to unequal amplitudes.
+
+In dimension nine a [transversal through any ray can hit any one
+specified basis](one_more.md). Thus at least four independent internal
+bases are needed and the projectors span at most 29 real dimensions.
+For [nested families](nested.md), the argument uses the unselected
+rays completing each basis. An [explicit local example](chain29.md)
+demonstrates the limitation of dropping those rays.
 
 There are separate [parity bounds](parity_bounds.md). After taking the
 symmetric difference with the four covers, a parity proof has at least
