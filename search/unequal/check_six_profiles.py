@@ -8,7 +8,6 @@ from collections import defaultdict
 from functools import cache
 from itertools import combinations, permutations
 
-
 # Actual neighbor lists in the six four-row types of SIX_INTO_ELEVEN.md.
 FOUR_ROWS = (
     ("bcde", "acde", "abe", "abd"),
@@ -80,15 +79,19 @@ def degree_tests(sizes, roots, lists):
     if None not in targets:
         if all(sizes[j] == 10 for j in targets):
             return False
-        if roots[0][0] == roots[1][0] and all(sizes[j] == 11 for j in targets):
-            if any(sum(map(len, row.values())) != 9 for row in lists):
-                return False
+        if (
+            roots[0][0] == roots[1][0]
+            and all(sizes[j] == 11 for j in targets)
+            and (any(sum(map(len, row.values())) != 9 for row in lists))
+        ):
+            return False
     # Adjacent marks in opposite tens must leave one position uncovered.
     eleven = sizes.index(11)
-    if all(i != eleven for i, _ in roots) and roots[1] in lists[0][roots[1][0]]:
-        if len(lists[0][eleven] | lists[1][eleven]) == 11:
-            return False
-    return True
+    return not (
+        all(i != eleven for i, _ in roots)
+        and roots[1] in lists[0][roots[1][0]]
+        and len(lists[0][eleven] | lists[1][eleven]) == 11
+    )
 
 
 def root_test(sizes, x, w, X, W):
@@ -136,9 +139,12 @@ def root_test(sizes, x, w, X, W):
         # Equal lists in a single target are forbidden by merging.
         if sizes[a] == 11 and len(complete) >= 2:
             continue
-        if sizes[t] == 11 and complete:
-            if forced > 5 or forced == 5 and len(complete) > 1:
-                continue
+        if (
+            sizes[t] == 11
+            and complete
+            and (forced > 5 or forced == 5 and len(complete) > 1)
+        ):
+            continue
         if sizes[t] == 10:
             if sum(len(W[b]) - len(L) == 1 for L in complete) >= 2:
                 continue
@@ -148,6 +154,45 @@ def root_test(sizes, x, w, X, W):
                 if len(complete) >= 2 and forced >= 5:
                     continue
         return True
+    return False
+
+
+def partner_test(sizes, x, w, X, W):
+    """Count available positions in the eleven using partition 2-222."""
+    a = x[0]
+    b = six(X)
+    if sizes[a] != 11 or b is None:
+        return True
+    t = next(i for i in X if i not in (a, b))
+    Y = X[t]
+    if w[0] == a:
+        if Y <= W[t]:
+            extra = len(W[t] - Y)
+            omitted = len(X[b] - W[b])
+            assert W[b] <= X[b]
+            return omitted in (2, 3) and omitted >= extra + 1
+        return True
+    if w[0] == b:
+        if w in X[b]:
+            return True
+        if Y <= W[t]:
+            return len(W[a]) == 3
+        # The two positions in D_i and at most two in E.
+        e = len(W[a]) - 2
+        return e <= 2
+    if w in Y:
+        return len(W[a]) == 2 + 2 and len(W[b]) == 4 - 1
+    r = len(W[b] - X[b])
+    if not r:
+        return True
+    # Without the star, at least one E is forbidden. With the star
+    # neither x' nor E is available. Each hit b_i removes its pair.
+    for star in (False, True):
+        available = 3 - (r - int(star))
+        if available < 0:
+            continue
+        if len(W[a]) <= 2 * available + (0 if star else 1 + 2):
+            return True
     return False
 
 
@@ -224,6 +269,22 @@ def check():
         selected = valid
     assert selected == model.profiles()
     print("After partner checks", len(selected))
+    final = set()
+    for p in selected:
+        (x, w), (X, W) = labeled(p)
+        first = partner_test(p[0], x, w, X, W)
+        second = partner_test(p[0], w, x, W, X)
+        assert first == model.companion(p), p
+        if first and second:
+            final.add(p)
+    print("With companion restrictions", len(final))
+    while True:
+        valid = supported(final)
+        if valid == final:
+            break
+        final = valid
+    assert final == model.current()
+    print("Final partner checks", len(final))
     print("All decisions agree")
 
 

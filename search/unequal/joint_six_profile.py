@@ -26,30 +26,22 @@ def into_tens(s):
 
 
 def eleven(s):
-    """In the eleven the triple has one further common neighbor and 5 or 6 single contacts."""
+    """In the eleven the triple has one further common neighbor and six single contacts."""
     o, d = (11, 10, 10), (6, 3)
     v = s.views[o]
     if not any(True for p in v.rows(0, d)):
         return
     base = _moments(s, o, d)
     same = [(p.counts[2][2], marks(s, o, p)) for p in v.rows(0, d)]
-    t = [(p.degree(1)[0], marks(s, o, p, True)) for p in v.rows(1, d[::-1]) if p.edges]
     b = [(p.counts[2][2], marks(s, o, p)) for p in v.rows(1, d) if not p.edges]
-    low, high = [], []
     for j, f in enumerate(base):
         repeat = 10 * total(w[j] for n, w in same if n == 3)
         singles = 10 * total(w[j] for n, w in same if n == 1)
         s.eq.append(repeat - f)
-        if j != 6:
-            small = 10 * total(w[j] for n, w in t if n == 3)
-            s.eq.append(singles + small - 6 * f)
+        s.eq.append(singles - 6 * f)
         if j != 5:
             common = 10 * total(w[j] for n, w in b if n == 3)
             s.eq.append(common - f)
-        low.append(singles - 5 * f)
-        high.append(6 * f - singles)
-    _positive(s, o, d, low)
-    _positive(s, o, d, high)
 
 
 def apply(s):
@@ -64,6 +56,7 @@ def diagnostic(s, x):
     """Measure which ordered profiles in a previous proposal are now forbidden."""
     from collections import Counter
     from itertools import permutations
+
     import six_profiles
 
     count = Counter()
@@ -92,14 +85,23 @@ def base():
     import joint_same
     import joint_selected
     import joint_six
+    import joint_triples_cover as cover
     import joint_walk
     import six_profiles
 
-    s = joint_six.base(witness=True, rows=six_profiles.profiles())
+    s = joint_six.base(witness=True, rows=six_profiles.current())
     n = len(s.ids)
     apply(s)
     joint_walk.apply(s)
     joint_five_cover.apply(s)
+    order = (10, 11, 10)
+    for key, block in cover.rows(s, order, partner=True, triples=False, companion=True):
+        s.blocks.append(block)
+        s.pos.extend(cover.deficits(order, key, block))
+    eleven_order = (11, 10, 10)
+    if any(True for p in s.views[eleven_order].rows(0, (6, 3))):
+        vals = _moments(s, eleven_order, (6, 3))
+        s.pos.append(270 * vals[0] - 100 * vals[4])
     s.eq.extend(row for _, row in joint_endpoint.balances(s))
     for o in sorted(s.views):
         if o[1] <= o[2]:

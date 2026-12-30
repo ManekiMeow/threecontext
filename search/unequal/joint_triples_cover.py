@@ -3,13 +3,15 @@
 from unequal import Form
 
 
-def rows(s, o, *, partner=False, triples=True):
+def rows(s, o, *, partner=False, triples=True, companion=False):
     """The first root y is in C, its partner is z in C or x in A.
 
     For key (d, 0) take all eligible z, and for (d, 3) only d_B(z)=3.
     With partner=True the first test also retains f_z as a seventh column.
     """
     c, a, b = o
+    if companion and (o != (10, 11, 10) or not partner or triples):
+        raise ValueError("The exact companion test requires two tens around the eleven")
     v = s.views[o]
     blocks = {}
 
@@ -39,6 +41,8 @@ def rows(s, o, *, partner=False, triples=True):
         if size != b - 4 or k < 2:
             continue
         d = p.degree()
+        if companion and (k != 3 or d != (4, 3)):
+            raise ValueError("The companion profiles are required")
         if d[1] not in (3, 4):
             raise ValueError("Four-cover test needs minimum C-to-B degree three and no triangles")
         # The second root x is in A. Take psi minus its B-neighbour sum.
@@ -51,6 +55,8 @@ def rows(s, o, *, partner=False, triples=True):
     for p in v.rows(0):
         d = p.degree()
         if not p.counts[1][2] or sum(p.counts[2]) != 4 or (d, 0) not in blocks:
+            continue
+        if companion and p.counts[1:] != ((2, 2, 2), (1, 1, 2)):
             continue
         # The second root z is in C. Take all occupied B-cells.
         last = [(1, j) for j, (side, _) in enumerate(p.cells, 3) if side == 2]

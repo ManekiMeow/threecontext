@@ -182,7 +182,8 @@ in the two orders with targets of size ten and eleven were as follows.
 
 These values are specific to the candidate and the scaling. They
 motivate the [next system](SIX_PROFILES.md#joint-test-on-the-reduced-tables),
-which builds successfully with 49,901 coordinates, 13,665 equations,
-89,866 nonnegative forms and 8,238 Gram blocks. The new system has
+which now includes the [companion constraints](SIX_COMPANION.md)
+and builds with 49,382 coordinates, 13,592 equations, 88,762
+nonnegative forms and 8,158 Gram blocks. The new system has
 not been solved. It does not impose all the omitted population
 projection tests.

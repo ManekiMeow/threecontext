@@ -4,8 +4,8 @@ from functools import cache
 
 import joint_catalog
 import joint_six
-from profiles import sym
 import six_into_eleven
+from profiles import sym
 
 
 @cache
@@ -40,9 +40,7 @@ def allowed_pair(p):
         return False
     if not dest and targets.count(11) == 2 and (min(d) != 3 or min(e) != 3):
         return False
-    if edge and o[2] == 11 and d[1] + e[1] > 10:
-        return False
-    return True
+    return not (edge and o[2] == 11 and d[1] + e[1] > 10)
 
 
 @cache
@@ -108,6 +106,38 @@ def profiles():
     return joint_catalog.prune({p for p in joint_six.profiles() if keep(p)})
 
 
+def companion(p):
+    """Additional conditions after restricting the eleven to partition 2-222."""
+    o, dest, edge, n = p
+    if o[0] != 11:
+        return True
+    (_, d), (_, e) = joint_catalog.marks(p)
+    if 6 not in d:
+        return True
+    b = 1 + d.index(6)
+    t = 3 - b
+    if not dest:
+        if n[t][2] == 3:
+            return (e[t - 1], e[b - 1]) in {(4, 4), (4, 3), (5, 3)}
+    elif dest == t:
+        if edge:
+            return e == (4, 3)
+        r = n[b][1]
+        if r:
+            return e[0] <= 9 - 2 * r
+    elif not edge:
+        if n[t][2] == 3:
+            return e[0] == 3
+        return e[0] <= 4
+    return True
+
+
+def current():
+    return joint_catalog.prune(
+        {p for p in profiles() if all(companion(q) for q, _, _ in sym(*p))}
+    )
+
+
 if __name__ == "__main__":
     before = joint_six.profiles()
     basic = {p for p in before if allowed_pair(p)}
@@ -116,3 +146,4 @@ if __name__ == "__main__":
     print("degree and edge restrictions", joint_catalog.stats(basic))
     print("checking the lists", joint_catalog.stats(after))
     print("after pruning", joint_catalog.stats(joint_catalog.prune(after)))
+    print("with the companion", joint_catalog.stats(current()))

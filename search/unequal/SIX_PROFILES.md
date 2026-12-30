@@ -142,29 +142,64 @@ neither physical examples nor tests of all the minimality assumptions.
 The control shares the table builder with
 `python3 -B -S control_triples_two.py`.
 
+## Using the unique partition in the eleven
+
+When $A$ is the eleven use the [companion theorem](SIX_COMPANION.md).
+This forces the other row containing $Y$ to have degrees
+$(d_T,d_B)=(4,4),(4,3)$ or $(5,3)$. Each $y_i$ has degrees
+$(d_A,d_B)=(4,3)$. The position in all three $B$-lists has
+$d_A=3$ and the three other members of $U$ have $d_A\le4$.
+
+For $w\in T\setminus Y$ write $r=|N_B(w)\cap U|$. If $r>0$
+then $d_A(w)\le9-2r$. Indeed, if $w$ sees $b_*$, it misses
+$x,x'$, all three of $E$ and $r-1$ disjoint pairs $D_i$,
+leaving at most $8-2r$ positions. Otherwise it misses $x$,
+the $r$ pairs and at least one member of $E$, since each $b_i$
+sees at least one of $E$.
+
+These conditions remove 40 more profiles. Both programs above
+give **3,602 ordered profiles**, or 1,383 up to symmetry, of which
+567 are same-context pairs, 642 are missing pairs and 174 are
+edges. This checks local consequences of the partition. It does
+not enforce the entire antichain conditional on the existence of $x$.
+
+For each ordered pair of distinct $y_i,y_j$ in $Y$, count the
+positions private to each row and common to both, in that order.
+The counts are $(2,2,2)$ in $A$ and $(1,1,2)$ in $B$ by the
+explicit lists in the companion theorem. In the
+[seven-column subtraction](JOINT_TRIPLES_COVER.md) use only
+this exact profile as the available pairs. The six ordered pairs
+used by $x$ all occur here, and cannot be reused since there is
+at most one six into either ten. Keep the Gram matrix and the
+eight partition deficits on the unused pairs.
+
+Run `python3 -B -S control_six_companion.py`. A formal signed flow
+has six pairs used, two spare and additional pairs with the right
+union size but wrong intersection size. Directly summing the two
+spare pairs reproduces all 49 entries and eight slacks. This
+tests the formula only, without requiring the example to satisfy
+positivity or minimality.
+
 ## Joint test on the reduced tables
 
 The [builder](joint_six_profile.py) keeps the
-[witness model](JOINT_SIX.md) with its table replaced by the 3,642
+[witness model](JOINT_SIX.md) with its table replaced by the 3,602
 profiles above. Add the following conditions before rounding.
 
 * Let $I$ count all events with a six into a ten. Use $I$ and $1-I$
   as nonnegative weights on all available
   [root marks](JOINT_FIVE_MARKS.md#multiply-before-averaging).
   The earlier test counting sixes out of the eleven is retained.
-* Use the two partitions in [SIX_COMMON](SIX_COMMON.md) at a root
-  $x$ of the eleven with degree six into $B$ and three into $T$.
-  Exactly one other row meets all of $Y=N_T(x)$, and exactly one
-  member of $U=B\setminus N_B(x)$ meets all of $Y$.
-  Let $D$ count other rows of the eleven meeting just one member
-  of $Y$, and let $L$ count members of $Y$ seeing just three in the
-  eleven. The two partitions give $(D,L)=(5,1)$ or $(6,0)$.
-  Enforce both counts of one and $D+L=6$ on every available root
-  mark. Apply the nonnegative root tests with weights $D-5$ and
-  $6-D$. In these equations and inequalities use a factor ten on
-  **each** paired table, for the ten other rows or all of a ten.
-  Omit the projection onto the partner's context when that partner
-  is external to the root's context.
+* For $x$ in the eleven seeing six in $B$ and three in $T$,
+  exactly one other row meets all of $Y=N_T(x)$ and exactly
+  six other rows meet one member each. Impose both equations on
+  all seven root marks. Exactly one member of $U$ meets all of $Y$.
+  Impose this equation on all marks except the projection onto
+  $B$. Each paired table uses a factor ten. For the
+  [mass bound](FIVE_ROW.md#application-to-a-six-from-the-eleven)
+  append $270r-100m_T\ge0$, where $r$ is the root indicator
+  average and $m_T$ averages that indicator times $10p(Y)$.
+  Include the exact seven-column subtraction above.
 * Include the [capacity for sixes into the eleven](#two-common-neighbors-of-sixes-toward-the-eleven),
   the [walk identities](JOINT_WALK.md), the [endpoint balances and
   matrices](JOINT_ENDPOINT.md) with flags for degrees at least four,
@@ -188,3 +223,8 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
 For a certificate run
 `python3 -B -S joint_six.py --lists --file lists.json.gz --compare`.
 Use `python3 -B joint_trial.py lists lists.npz` for diagnostics.
+
+
+The build has 49,382 coordinates, 13,592 equations, 88,762 scalar
+inequalities and 8,158 Gram blocks. Only the build and controls have
+been run for this version.
