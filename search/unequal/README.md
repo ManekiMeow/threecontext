@@ -24,7 +24,7 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 * **[At most one event of each ten can have degrees four toward the other ten and six toward the eleven](SIX_INTO_ELEVEN.md)** at minimum degree three. Its four neighbors in the opposite ten use one of six list types. More generally the endpoints of any contact between the tens must leave at least one member of the eleven uncovered.
 
-* **[At most one six between the tens, counting both directions](SIX_ADJACENT.md)** at minimum degree three. The [same-direction proof](SIX_DISJOINT.md) and [opposite-direction reduction](SIX_OPPOSED.md) leave only two adjacent events. Marking contacts from both ends rules them out. Thus at most two sixes in total can point into tens.
+* **[At most one of the 42 directed degrees pointing into tens can be six](SIX_INTO_TENS.md)** at minimum degree three. The [same-direction proof](SIX_DISJOINT.md) and [opposite-direction exclusion](SIX_ADJACENT.md) allow only one between the tens. A six starting in the eleven excludes even that one. If there are two or more sixes, all but at most one must point into the eleven.
 
 * **[Any six towards a ten forces exactly three neighbors on the other side](SIX_ACROSS.md)** in a maximal extension at 31 events with minimum degree three. Fifteen small certificates exclude four neighbors in the eleven when the six is between the tens.
 
