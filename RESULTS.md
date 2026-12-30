@@ -1858,7 +1858,7 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
 | | Route A (K4-free) | Route B (K4s exist, all blocked) |
 |---|---|---|
 | dimension | [d ≥ 21](ks/triangle_count.md) (§5.9) | [d ≥ 7](ks/six_dense.md) (Theorem 5.10a) |
-| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis (≥ 12 in the other two if one has exactly 9); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover and ≥ 4 for d ≤ 8](ks/six_dense.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
+| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis ([≥ 10 if d ≤ 30](ks/route_a_extensions.md)); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover and ≥ 4 for d ≤ 8](ks/six_dense.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
 | internal bases | irrelevant | blockers meet ≥ 3 covers (Lemma 5.5) |
 | symmetry | allowed; with a group transitive on every cover, KS iff one ray's neighbourhood is triangle-free (Corollary 5.7) | no group transitive on all four covers (Corollary 5.7) |
 | orthogonality graph | may be regular or vertex-transitive, never strongly regular (Theorem 5.11) | never strongly regular, vertex-transitive (Theorem 5.12) or doubly Hoffman-tight regular (Proposition 5.13) |
@@ -2885,6 +2885,14 @@ In d = 21 the same argument gives Δ ≤ 6 and the equality analysis forces m < 
 Thus some neighbourhood has **31 or 32 events**. If H33 is minimal by event count,
 Route A needs d ≥ 22. This argument uses K4-freeness and gives no such bound for Route B.
 
+**[Further restrictions on Route A](ks/route_a_extensions.md).** A nine-event support forces d ≥ 31.
+For d = 21 every transition row has 10–12 nonzeros, and for d = 22 it has 10–13.
+In particular the only possible 35-event neighbourhood in d = 21 has shape (11,12,12).
+If each of the six transitions is flat on its own support, even allowing six different moduli,
+then **d ≥ 24** by the [integer count](ks/flat_by_pair.py). Equality forces all support sizes to
+be 12 and every edge to have four common neighbours in each of the two remaining bases.
+The unrestricted d = 21 case remains open.
+
 **Earlier local constraints.** Before applying this global count, in d = 20 every ray would have 31, 32 or 33
 neighbours, **10 or 11 in each other basis**. *Proof:* the neighbourhood is a paradox in dimension 20, so it has at most 33
 events (Corollary 1.5) and at least 31 (Corollary 1.17). Contexts (10,10,12) need d ≥ 21 (Corollary 3.56). With 33 events the
@@ -3517,7 +3525,7 @@ is non-abelian, the other three actions are intransitive, or internal bases are 
 10,000-ray orbit in §5.14 moves between different choices of bases and does not provide that
 transitivity for a fixed cover.
 
-**A restriction on other K4-free candidates, without a symmetry assumption.** Suppose a root
+**A restriction on other K4-free candidates, without a symmetry assumption.** The [general nine-neighbour bound](ks/route_a_extensions.md) gives D ≥ 31. The next special case is sharper. Suppose a root
 has nine neighbours in one basis and twelve or thirteen in a second. It must have **at least
 36 neighbours in the third**, so D ≥ 44 by Corollary 1.5. In particular **a K4-free four-cover
 in dimensions 20 and 21 must have at least ten neighbours per other basis** (dimension 19 is excluded). Indeed in these
