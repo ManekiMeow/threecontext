@@ -187,7 +187,8 @@ $$
 Use this for every such pair. The certificates in [cases](cases)
 exclude all 117 profiles. This completes the proof for rays in dimension
 nine. The same checker also verifies [the five-basis result](five.md) and
-[the restriction on six bases](six.md).
+[the restriction on six bases](six.md). The two tests **cross0** and
+**cross1** are used in [the seven-row argument](../nine.md).
 
 Run from the repository root with Python 3 and assertions enabled.
 

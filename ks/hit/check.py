@@ -19,22 +19,23 @@ def build(k, mode):
     ranks = mode if isinstance(mode, tuple) else None
     five, six, triple = mode == "five", mode == "six", mode == "triple"
 
+    cross = mode in ("cross", "crosspart")
     mask = (1 << k) - 1
     w = 3 << k
     p = [x for x in range(w) if not ranks or ranks[x]]
-    if five or six or triple:
+    if five or six or triple or cross:
         assert k == 3
         p = [x for x in p if (x & mask) in (0, 1, 7)]
-        if six:
+        if six or cross:
             p = [x for x in p if x & mask]
     allv = p + [w]
     I = -1
     G = []
     for pp in permutations(range(3)):
-        if mode == "cover" and pp[0] != 0:
+        if mode in ("cover", "crosspart") and pp[0] != 0:
             continue
         for pm in permutations(range(k)):
-            if (five or six or triple) and pm != tuple(range(k)):
+            if (five or six or triple or cross) and pm != tuple(range(k)):
                 continue
             if mode == "pair" and (pp[0] != pm[0] or pp[1] != pm[1]):
                 continue
@@ -56,7 +57,7 @@ def build(k, mode):
     cliques = [[x for x in p if x >> k == i] for i in range(3)] + [
         [x for x in p if (x >> j) & 1] for j in range(k)
     ]
-    if five or six or triple:
+    if five or six or triple or cross:
         cliques = cliques[:3]
     ops = (
         [lift(I)]
@@ -99,7 +100,7 @@ def build(k, mode):
             return False
         if triple:
             return i not in doubles or j not in doubles
-        if six:
+        if six or cross:
             return True
         if five:
             return (i & mask) != (j & mask) or (i & mask) == 1
@@ -123,8 +124,8 @@ def build(k, mode):
             if triple:
                 if sum(2 * (x in doubles) + (x in singles) for x in t) >= 3:
                     return None
-            elif six:
-                if any((x & mask) == mask for x in t):
+            elif six or cross:
+                if sum((x & mask) == mask for x in t) >= (2 if cross else 1):
                     return None
             elif five:
                 if sorted(x & mask for x in t) != [0, 1, 1]:
@@ -173,11 +174,11 @@ def build(k, mode):
             for b in q:
                 f.subtract(mon(w, b, i, j))
             linear.append(f)
-    if six:
+    if six or cross:
         for i, j in product([I] + allv, repeat=2):
             f = C()
             for b in p:
-                if (b & mask) == mask:
+                if (b & mask) == (1 if cross else mask):
                     f.update(mon(w, b, i, j))
             f.subtract(mon(w, i, j))
             linear.append(f)
@@ -190,7 +191,7 @@ def build(k, mode):
                 f.subtract(mon(w, b, i, j))
             linear.append(f)
     for i in p:
-        if i & mask == mask:
+        if not cross and i & mask == mask:
             f = mon(i)
             f.subtract(C({E((w, i)): 5 if triple else 9}))
             ineq.append(f)
@@ -263,6 +264,8 @@ def limits(k, mode, d, extra):
             f=C({keys[(0, 8)]: 6}),
             o=C({keys[(0,)]: 3}),
         )
+    if mode == "crosspart":
+        rows.update(a=C({keys[(7,)]: 1}))
     if k == 2 and mode == "pair":
         rows.update(y=C({keys[(1, 6)]: 1}))
     if k == 2 and mode == "cover":
@@ -325,6 +328,8 @@ def cases():
 
     yield "five108", 3, "five", 11, [dict(w=108, d=-10)]
     yield "six124", 3, "six", 13, [dict(w=124, d=-10)]
+    yield "cross0", 3, "cross", 9, [dict(w=9, c=-1)]
+    yield "cross1", 3, "crosspart", 9, [dict(w=-4, a=1)]
     yield "lowh", 3, "triple", 9, [dict(w=2, a=-3)]
     yield "lowO", 3, "triple", 9, [dict(w=3, f=-8), dict(w=4, o=-1)]
     yield "highO", 3, "triple", 9, [dict(w=3, f=-8), dict(w=-5, o=1)]

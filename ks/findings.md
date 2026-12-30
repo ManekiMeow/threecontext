@@ -1,9 +1,9 @@
 # How much dimension do four covering bases require?
 
 **The general existence problem is open.** The current bounds are **at least
-9** for any four-cover Kochen–Specker set and **at least 21** if there is
+[10](nine.md)** for any four-cover Kochen–Specker set and **at least 21** if there is
 no pairwise nonorthogonal transversal. The first open dimension on the
-second route, where every transversal misses an internal basis, is nine.
+second route, where every transversal misses an internal basis, is ten.
 The arguments work over the complex numbers.
 
 ## Why orthogonal rank addresses both routes
@@ -28,7 +28,7 @@ an exact zero pattern alone would give a weaker conclusion.
 
 In particular, on an uncolourable graph the [strict inequality
 $\xi_{\mathbb C}(G)\ge d+1$](dimension_bounds.md) holds whenever
-$d\le8$ or some ray has at most eight allowed contacts across two
+$d\le9$ or some ray has at most nine allowed contacts across two
 other covers combined. No numerical optimization is needed for this test.
 
 ## What is settled for the examples
@@ -63,8 +63,8 @@ every full clique. The exact minimum here is unknown.
 
 ## Two concrete research targets
 
-* **Route B in dimension nine.** The minimum number of contacts into
-  any other cover must be **four or five**. The [support reduction](six_dense.md)
+* **Route B in dimension ten.** The minimum number of contacts into
+  any other cover must be **four, five or six**. The [support reduction](six_dense.md)
   and [the first set of certificates](support3/README.md) exclude
   supports below four through dimension eight. An [endpoint
   argument](support9/README.md), a [chain argument](support10/README.md)
@@ -106,13 +106,18 @@ In every dimension a ray with just three contacts in one cover needs
 Through dimension thirteen a transversal through any ray can hit
 [any one further basis](hit/README.md), and through nine it can hit
 any two. The same method gives quantitative projective-rank bounds
-for prescribed graphs. In dimension nine, if the root can be chosen
+for prescribed graphs. In the proof for dimension nine, if the root can be chosen
 freely, [any five further bases](hit/five.md) can be hit at once. A KS
 example needs at least **six independent blocker rows** and its
 rank-one projectors span a real space of dimension at most **27**.
 With [six blockers](hit/six.md), triple memberships are necessary
 and there must be [two nonorthogonal rays with complementary
 triples](hit/triple.md).
+The [shortest-list argument](nine.md) rules out all list lengths.
+Its replacement lemma holds in every dimension. Among any three
+blockers in a shortest list, fewer than $d$ rays occur at least twice.
+Otherwise two new bases impose all three conditions.
+
 In any dimension, a ray seeing at most four members of one other
 cover can hit [any three further bases](hit4/README.md) at once.
 For [nested families](nested.md), the argument uses the unselected

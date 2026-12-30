@@ -54,10 +54,10 @@ make the proposed cliques complete measurements.
 **A graph-only gap for small or sparse covers.** Assume that no
 independent set hits every prescribed $m$-clique. For a vertex $u$
 write $s_i(u)$ for its degree in $H$ towards another cover $i$.
-The [exclusion through eight](eight.md) and [joint test](four_five.md) give
+The [exclusion through nine](nine.md) and [joint test](four_five.md) give
 $$
  \boxed{\xi_{\mathbb C}(G)\ge m+1}
- \quad\text{if }m\le8,\quad\min_{u,i}s_i(u)\le2,\quad
+ \quad\text{if }m\le9,\quad\min_{u,i}s_i(u)\le2,\quad
  \text{or }\min_{u,i\ne j}(s_i(u)+s_j(u))\le9 .
 $$
 Here and below the three conditions are alternatives. Indeed, any

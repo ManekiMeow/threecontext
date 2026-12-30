@@ -39,7 +39,7 @@ were renumbered on 8 December 2026. Scripts, logs and briefings still use the ol
 | (3) applications | §2. H33 self-tests its realization (Theorem 2.1) with error O(√ε) and an explicit constant (Proposition 2.2). The three H33 measurements give an N-player parity game with quantum optimum (2 + √3)/4 and local optimum [1 + (2/3)^(N−1)]/2 (Theorem 2.3). Two H33 measurements implement the readouts for 2D hidden linear function circuits (Proposition 2.4). One copy admits exact one-way costs of 33 private-coin classical values, 21 public-coin classical values, and quantum dimension 20. The public-coin classical optimum for k copies is 21^k (Theorem 2.5). |
 | (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). **Contexts (10,10,10), and with them dimension 19, are excluded completely (Theorem 1.16).** The earlier partial results on this case do not use the computer-assisted theorem: a dimension-19 realization would have no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). In all four partitions below 33 events, every pair involving a 10-event context meets only in ψ and has exactly nine principal-angle blocks (Corollaries 3.56, 3.62, 3.66), and no pair of contexts is exact (Lemma 3.65). In these partitions, with all probabilities positive, pair supports with a 10-event context are connected in every dimension (Proposition 3.82), and a 10-event context has at most one event with a single neighbour in another context, of probability at most 1/25 (Proposition 3.83). If Ω has rank one on a context of a dimension-19 realization, the three subspaces are real in a suitable basis, and the pair support of the other two contexts has maximum degree at least 4 (Proposition 3.84, Corollary 3.85). In dimension 19 every probability would exceed 1/326, and each combination Y_XY − Y_XZY_ZY of overlap matrices would have rank 9 with no vanishing 9 × 9 minor (Theorem 3.94, Proposition 3.100). An event a with a single neighbour b in another context would be joined by 3-paths to at least eight of the other nine events of its context, and b would have exactly four neighbours in the context of a unless c_a > 0.045c_b (Proposition 3.116). Further partial results have numbers that end in a letter (from the branch `research/ghz31-32`, see the note in §3): for example, in (10,10,10) every event has total degree at most nine (Theorem 3.93m), and between any two contexts of ten events some event has at least four neighbours (Theorem 3.22e). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. The pair reduction gives certified GHZ graphs with contexts (11,11,14) (36 events), (11,11,16) and (10,11,29) (§3.10). |
-| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 31 rays in the other bases, and the dimension must be at least **21** by the [global triangle count](ks/triangle_count.md) in §5.9. Dimension 21 would require a 31- or 32-event three-context paradox. The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **[No example exists in d ≤ 8](ks/eight.md), so d ≥ 9** (§5.3, computer-assisted). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. |
+| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 31 rays in the other bases, and the dimension must be at least **21** by the [global triangle count](ks/triangle_count.md) in §5.9. Dimension 21 would require a 31- or 32-event three-context paradox. The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **[No example exists in d ≤ 9](ks/nine.md), so d ≥ 10** (§5.3, computer-assisted). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. |
 
 **Multiplier families (Sections 5.6–5.7)**
 
@@ -1853,14 +1853,14 @@ orthogonal rays. Three contexts never suffice (§5.1). Five suffice in d = 8 (th
   triangle-free, so (w, N(w)) is a three-context GHZ paradox with state w. So every ray has at least 31 neighbours
   by Corollary 1.18. Counting triangles across all four bases gives d ≥ 21 (§5.9).
 * **Route B (K4s exist, all blocked).** A blocking basis must meet at least three covers (Lemma 5.5). The best lower
-  bound is [d ≥ 9](ks/eight.md) (Theorem 5.10a, computer-assisted).
+  bound is [d ≥ 10](ks/nine.md) (Theorem 5.10a, computer-assisted).
 
 **What is known.**
 
 | | Route A (K4-free) | Route B (K4s exist, all blocked) |
 |---|---|---|
-| dimension | [d ≥ 21](ks/triangle_count.md) (§5.9) | [d ≥ 9](ks/eight.md) (Theorem 5.10a) |
-| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis ([≥ 10 if d ≤ 33](ks/no9.md)); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover](ks/six_dense.md), [any two of the three support sizes sum to ≥ 9](ks/double4.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
+| dimension | [d ≥ 21](ks/triangle_count.md) (§5.9) | [d ≥ 10](ks/nine.md) (Theorem 5.10a) |
+| each ray | neighbourhood is a three-context GHZ graph with ≥ 31 rays, ≥ 9 in each other basis ([≥ 10 if d ≤ 33](ks/no9.md)); all cross overlaps ≤ 1/3 (Lemma 5.9) | [≥ 3 neighbours in each other cover](ks/six_dense.md), [any two of the three support sizes sum to ≥ 10](ks/four_five.md), lies in a K4 if d ≤ 19 (§5.2); its Born vector is not a mixture of transversal triples (§5.1); pairs with overlap > 1/3 lie in a K4 |
 | internal bases | irrelevant | blockers meet ≥ 3 covers (Lemma 5.5) |
 | symmetry | allowed; with a group transitive on every cover, KS iff one ray's neighbourhood is triangle-free (Corollary 5.7) | no group transitive on all four covers (Corollary 5.7) |
 | orthogonality graph | may be regular or vertex-transitive, never strongly regular (Theorem 5.11) | never strongly regular, vertex-transitive (Theorem 5.12) or doubly Hoffman-tight regular (Proposition 5.13) |
@@ -2136,7 +2136,7 @@ d ≥ 6 (previously d ≥ 5).
   * At d = 5, adding completion and span clauses lazily is slower than adding them all at once. So for d = 6 a
     hybrid is the better design: completion clauses static, span clauses lazy.
 
-**Theorem 5.10a (computer-assisted).** No four-context KS set exists in dimension at most eight.
+**Theorem 5.10a (computer-assisted).** No four-context KS set exists in dimension at most nine.
 In any dimension, two support sizes at the same ray must sum to at least **ten**.
 
 1. [Two-context coupling](ks/six_dense.md) shows that every support has at least three entries.
@@ -2162,6 +2162,14 @@ In any dimension, two support sizes at the same ray must sum to at least **ten**
    excludes (4,5), giving the stated minimum sum of ten in every
    dimension. It uses the same contribution for each ray in every basis
    containing it, even for rays perpendicular to the root.
+9. In dimension nine use the [shortest-list proof](ks/nine.md). For any
+   three blockers, the rays used at least twice form an orthogonal set.
+   If there were nine, the three blockers could be replaced by two.
+   This restricts every stage of the enumeration. The cases where triples
+   of labels are disjoint use a separate projector count. At seven rows,
+   a crossing between two triples would require at least ten doubly used
+   neighbours in three covers with room for at most three in each.
+   Two integer Gram tests certify these incompatible bounds.
 
 **A dimension-independent upper bound on the minimum support.**
 If every ray sees at least two thirds of the rays of each other basis,
@@ -2179,7 +2187,7 @@ in a KS union. The integer check treats an unbounded third support.
 [refinement of the chains](ks/support10/README.md) and
 [analysis of the middle positions](ks/support11/README.md) give minimum support
 at least four, using another 1, 22 and 25 integer certificates respectively.
-Thus in dimension nine the minimum must be **four or five**.
+Thus in dimensions ten and eleven the minimum must be in **4–6** and **4–7**, respectively.
 
 **A restriction using the zero-weight rays.** If the positive parts of the remaining
 blockers lie in just two of the other covers and are [nested](ks/nested.md), there
@@ -3418,7 +3426,7 @@ Project them onto the rays and require the sum of their projected Gram
 matrices to be identical in all seven bases. This includes the rays
 of zero probability. There are 65 integer certificates. Hence a triply
 used ray in the six-blocker case above needs at least five contacts
-in each other cover.
+in each other cover. The [full exclusion](ks/nine.md) uses these restrictions.
 
 **Corollary 5.29 (independent blocker constraints and projector rank).** Work with incidence
 vectors b_D ∈ ℝ^(4d) of all contained bases D. Let U₀ be the span of the cover rows and any
@@ -3904,9 +3912,9 @@ Collected from the sections above, with pointers to the tools.
 **Route B, small dimension.**
 1. *Larger parity proofs.* Can the [omission bound](ks/parity_omissions.md) and
    [singleton argument](ks/parity13_singletons.md) exclude thirteen labels after toggling the cover (§5.12)?
-2. *Dimension nine* (36 rays). Can the [dimension-eight enumeration](ks/eight.md)
-   be extended to dimension nine? [The endpoint restriction](ks/support9/README.md)
-   and the [two-thirds theorem](ks/two_thirds.md) leave minimum support four or five.
+2. *Dimension ten* (40 rays). Can the [shortest-list argument](ks/nine.md)
+   be extended to dimension ten? [The chain bound](ks/support10/README.md)
+   and the [two-thirds theorem](ks/two_thirds.md) leave minimum support four, five or six.
 3. *Realizability inside the search.* Test each SAT model with `ks/realize.py` (only the prescribed zeros need
    fitting, by Lemma 5.2) and block unrealizable patterns by minimal unrealizable sub-patterns, proved with Gröbner
    bases as in Li–Bright–Ganesh's minimum-KS work. Stronger clauses could come from zero patterns of unitaries and
@@ -4036,7 +4044,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 ## Files
 
 * [Four-cover rank bounds](ks/orthogonal_rank.md), [global count](ks/triangle_count.md),
-  [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md), [dimension-ten](ks/support10/README.md) and [dimension-eleven](ks/support11/README.md) checks.
+  [parity bounds](ks/parity_bounds.md) and [dimension-six exclusion](ks/six_dense.md), the [two-support obstruction](ks/double4.md), [dimension-eight enumeration](ks/eight.md), [dimension-nine proof](ks/nine.md) and [integer certificates](ks/support3/README.md) for support three through dimension eight. See also the [dimension-nine](ks/support9/README.md), [dimension-ten](ks/support10/README.md) and [dimension-eleven](ks/support11/README.md) checks.
   See [grouped projections](ks/hit/README.md) for the one- and two-basis tests and [short supports](ks/three_chain.md) for the three-by-seven test.
   Run `bash ks/check_dimension.sh` for the two Route B rank calculations, multiplier
   enumerations and integer verifiers. The dimension-six SAT checks and the optional
@@ -4188,6 +4196,7 @@ more than one neighbourhood, since every single-ray condition found so far is sa
 * `ks/route_b_examples.py` verifies the two Route B graphs in §5.4 and their nonrealizability certificates.
 * `ks/srg_check.py`, `ks/srg_check.log`: §5.4 checks (SRG parameter families, rook/Shrikhande, regular-graph spectral bounds).
 * `ks/h33_blockers.py` checks Proposition 5.31 and Theorem 5.32 on an exact example with five independent switches and blocked parallel-pair K4s.
+* `ks/nine.cpp` checks the [dimension-nine exclusion](ks/nine.md), together with `ks/hit/check.py` and the support tests.
 * `ks/nine_support.cpp` and `ks/nine_pairs.cpp` check the two triple designs in [the nine-neighbour bound](ks/no9.md).
 * `ks/flat_density_check.py` checks polynomial signs in [the third-moment estimate](ks/flat_density.md).
 * `ks/h33_completion_checks.py` checks the H33 basis selections, the nine-neighbour bound and its local example, and the Gram identities in §§5.15–5.18.
