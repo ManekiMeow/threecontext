@@ -19,6 +19,10 @@ def build(k, mode):
     ranks = mode if isinstance(mode, tuple) else None
     five, six, triple = mode == "five", mode == "six", mode == "triple"
 
+    # Same groups and contact restrictions as at a triple, allowing
+    # nonorthogonal omitted groups and no extra operator or angle cap.
+    loose = mode == "fivegap"
+    triple = triple or loose
     four = mode in ("four", "fourpart", "fourpair")
     cross = mode in ("cross", "crosspart")
     mask = (1 << k) - 1
@@ -86,8 +90,9 @@ def build(k, mode):
             )
 
     if triple:
-        # Positive operator 3I - 2O_ret - L_ret.
         singles = [x for x in p if (x & mask) == 1]
+    if triple and not loose:
+        # Positive operator 3I - 2O_ret - L_ret.
         ops.append(
             ((3, I),) + tuple((-2, x) for x in outside) + tuple((-1, x) for x in singles)
         )
@@ -202,7 +207,7 @@ def build(k, mode):
                 f.subtract(mon(w, b, i, j))
             linear.append(f)
     for i in p:
-        if not cross and i & mask == mask:
+        if not cross and not loose and i & mask == mask:
             f = mon(i)
             f.subtract(C({E((w, i)): 5 if triple else 9}))
             ineq.append(f)
@@ -279,7 +284,7 @@ def limits(k, mode, d, extra):
     ineq = list(ineq)
     rows = dict(d=dims, w=identity, u=rank, c=joint, n=total, h=part)
     spec = [dict(w=d, d=-1)] + extra
-    if mode == "triple":
+    if mode in ("triple", "fivegap"):
         rows.update(
             a=C({keys[(7, 24)]: 3}),
             f=C({keys[(0, 8)]: 6}),
@@ -349,6 +354,7 @@ def cases():
     yield "many", 2, "cover", 9, [dict(w=-4, o=1)]
     yield "miss", 2, "pair", 9, [dict(y=-1)]
 
+    yield "fivegap", 3, "fivegap", 11, [dict(w=21, d=-2, f=-14)]
     yield "five108", 3, "five", 11, [dict(w=108, d=-10)]
     yield "six124", 3, "six", 13, [dict(w=124, d=-10)]
     yield "cross0", 3, "cross", 9, [dict(w=9, c=-1)]

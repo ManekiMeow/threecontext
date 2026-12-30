@@ -7,6 +7,9 @@ example the blocker rows must therefore add at least **six independent
 constraints** to the rows already hit by every transversal. In particular
 the ray projectors span a real space of dimension at most **$4d-9$**.
 
+The [quantitative extension](fivegap.md) bounds the dimension even
+when each row has unused dimensions.
+
 Take five bases. If some ray lies in at least three, use [the two-basis
 theorem](hidden.md) at that ray. Otherwise some ray belongs to exactly
 two, by counting $5d$ memberships on $4d$ rays. The rest of the proof

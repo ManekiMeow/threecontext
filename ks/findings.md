@@ -115,7 +115,10 @@ rank-one projectors span a real space of dimension at most **27** and **31**, re
 With [six blockers](hit/six.md), triple memberships are necessary
 and in dimension nine there must be [two nonorthogonal rays with complementary
 triples](hit/triple.md).
-The [shortest-list argument](nine.md) rules out all list lengths.
+For a prescribed graph, failure to hit five given cliques forces
+[$D/r>d+(21-2d)/471$](hit/fivegap.md) through dimension ten, even
+with extra zeros. In dimension nine the [shortest-list argument](nine.md)
+rules out all list lengths.
 Its replacement lemma holds in every dimension. Among any three
 blockers in a shortest list, fewer than $d$ rays occur at least twice.
 Otherwise two new bases impose all three conditions.

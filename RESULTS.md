@@ -3459,6 +3459,15 @@ internal blockers, including where the K4-free hypothesis of Proposition 5.20 is
 For an actual dimension-six candidate, a projector rank of at least 18 suffices to rule out KS
 without listing its K4s. ∎
 
+**Uniform gap for five generators.** In any graph of prescribed
+orthogonalities as above, if no transversal hits five specified
+d-cliques simultaneously and d ≤ 10, [the quantitative five-row
+argument](ks/hit/fivegap.md) gives **D/r > d + (21−2d)/471** for
+rank-r projections. The bound also applies to an uncolourable graph
+with at most five independent generators in Corollary 5.29. The proof
+controls the total squared overlap between omitted vertices by
+(49/2)(D−dr), allowing every clique to have unused dimensions.
+
 **Implication for the existence problem.** A proof of universal colourability can still look for a
 root that extends while satisfying the actual blockers, or a state and a K4 mixture as in Lemma 5.6.
 It cannot require exact Born marginals at a covering root of every irreducible input. For d = 6 the

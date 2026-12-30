@@ -135,6 +135,8 @@ integer witnesses. The verifier uses the Python standard library alone.
 
 ## Five further bases and the KS bound
 
+See also the [uniform gap for five prescribed rows](fivegap.md).
+
 Take $D=dr$ and $d\le10$. If a specified row contains the root, remove
 it and pad the remaining list to length two with other cover rows,
 which every transversal hits. For a list of five further bases, a vertex
