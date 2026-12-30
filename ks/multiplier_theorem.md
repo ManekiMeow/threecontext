@@ -9,7 +9,9 @@ a nonzero $e$-th power and $b$ arbitrary. Then their union is KS-colourable.
 The affine permutations need only preserve the graph. They need not be
 implemented by unitaries. This includes graphs with zero offset allowed
 between some pairs of bases, and arbitrary unions of multiplier classes.
-The proof does not cover arbitrary four bases.
+The proof does not cover arbitrary four bases. A [stronger rank theorem](multiplier_templates.md)
+also handles $K_4$-free allowed supports when extra zeros break symmetry.
+The [index-six calculation](index6/README.md) reduces the next index to a finite list.
 
 ## Reduction to a finite calculation
 

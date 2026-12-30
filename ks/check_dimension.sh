@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Rebuild the multiplier lists and verify all rank and template certificates.
+# Requires Bash, GNU C++17, xz, and Python 3 with NumPy. See six_dense.md for SAT.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+
+python3 ks/route_b_examples.py
+python3 ks/route_b_rank.py
+python3 ks/route_b_exact.py
+
+g++ -O3 -std=c++17 ks/multiplier_enumerate.cpp -o "$work/base"
+g++ -O3 -std=c++17 ks/multiplier_audit/enumerate6.cpp -o "$work/list"
+g++ -O3 -std=c++17 ks/multiplier_audit/alternative6.cpp -o "$work/alt"
+g++ -O3 -std=c++17 ks/multiplier_audit/localcheck.cpp -o "$work/local"
+"$work/base" > "$work/base.txt" 2> "$work/base.log"
+cmp ks/multiplier_census.txt "$work/base.txt"
+python3 ks/multiplier_census.py "$work/base.txt"
+
+"$work/list" > "$work/lists.txt" 2> "$work/lists.log"
+cat ks/multiplier_census.txt ks/index6/census.txt | cmp - "$work/lists.txt"
+"$work/alt" > "$work/alt.txt" 2> "$work/alt.log"
+cmp ks/index6/census.txt "$work/alt.txt"
+xz -dc ks/index6/local.txt.xz | "$work/local" "$work/alt.txt" > "$work/left.txt"
+python3 -u ks/multiplier_index6.py "$work/left.txt"
+python3 ks/multiplier_fourth_witness.py
+
+"$work/list" --templates > "$work/all.txt" 2> "$work/all.log"
+"$work/alt" --templates > "$work/second.txt" 2> "$work/second.log"
+grep '^6 ' "$work/all.txt" | cmp - "$work/second.txt"
+xz -dc ks/index6/template_local.txt.xz | "$work/local" "$work/all.txt" > "$work/others.txt"
+python3 ks/multiplier_templates.py "$work/all.txt" "$work/others.txt"

@@ -34,6 +34,16 @@ def canonical(pattern, p, e):
 @lru_cache(None)
 def census(e, kind):
     patterns = set()
+    if kind in ("n", "t"):
+        assert e == 6
+        path = ROOT / "index6" / ("additional.txt" if kind == "n" else "templates.txt")
+        graphs = {}
+        for i, line in enumerate(path.read_text().splitlines()):
+            index, p, g, *masks = map(int, line.split())
+            assert index == 6 and len(masks) == 6 and all(0 < m < 64 for m in masks)
+            pattern = tuple(tuple(a for a in range(e) if m >> a & 1) for m in masks)
+            graphs[f"e6{kind}{i:02}_p{p}"] = (p, pattern)
+        return graphs
     if kind == "s":
         for line in (LOGS / f"tmin_e{e}.log").read_text().splitlines():
             match = re.match(r"p=(\d+) pattern (.*?):", line)
@@ -56,7 +66,7 @@ def census(e, kind):
 
 
 def graph(name):
-    match = re.fullmatch(r"e([56])([su])\d+_p\d+", name)
+    match = re.fullmatch(r"e([56])([sunt])\d+_p\d+", name)
     if not match:
         return json.loads((ROOT / f"cayley4_candidate_{name}.json").read_text())
     e = int(match[1])

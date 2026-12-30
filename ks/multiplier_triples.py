@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 def geometry(path):
-    data = json.loads(path.read_text())
+    data = path if isinstance(path, dict) else json.loads(path.read_text())
     p, e = data["p"], data["e"]
     assert all(p % i for i in range(2, isqrt(p) + 1)) and (p - 1) % e == 0
     h = (p - 1) // e
@@ -90,7 +90,8 @@ def verify(path, rows):
         t = values[(len(values) - 1) // 2]
         upper += t + sum(abs(x - t) for x in values)
     assert upper < 0
-    print(f"{path.stem}: {len(rows)} tests, upper bound {upper}")
+    label = path.stem if isinstance(path, Path) else f"p={path['p']}"
+    print(f"{label}: {len(rows)} tests, upper bound {upper}")
     return upper
 
 

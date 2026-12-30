@@ -16,7 +16,7 @@ from multiplier_triples import verify
 
 
 def blocks(path):
-    data = json.loads(path.read_text())
+    data = path if isinstance(path, dict) else json.loads(path.read_text())
     p, e = data["p"], data["e"]
     h = (p - 1) // e
     r = next(i for i in range(2, p) if len({pow(i, j, p) for j in range(p - 1)}) == p - 1)

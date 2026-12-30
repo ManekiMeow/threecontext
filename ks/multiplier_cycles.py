@@ -9,10 +9,10 @@ from collections import Counter
 from itertools import combinations, permutations
 from fractions import Fraction
 from math import gcd
+from pathlib import Path
 import sys
 
 from multiplier_catalog import graph
-from pathlib import Path
 
 
 class Pattern:

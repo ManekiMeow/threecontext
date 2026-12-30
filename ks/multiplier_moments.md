@@ -4,8 +4,8 @@ The 10 index-4 and 19 index-5 patterns listed in
 [§5.7](../RESULTS.md#57-route-a-multiplier-families-no-quadratic-or-cubic-examples-a-finite-quartic-list)
 all fail. This includes the nine index-5 unions and the possibility of
 additional zeros. No flatness, phase constraint or covariant realization is
-assumed. This calculation takes the census as input. It does not certify the
-earlier search for all candidate patterns.
+assumed. The [full enumeration](multiplier_theorem.md) verifies that these are
+all the cases left after the integer neighbourhood tests.
 
 | Group of patterns | Shared triples | Four-projector products | Aggregated projections | Total excluded |
 |---|---|---|---|---|

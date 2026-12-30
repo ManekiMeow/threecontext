@@ -39,11 +39,11 @@ were renumbered on 8 December 2026. Scripts, logs and briefings still use the ol
 | (3) applications | §2. H33 self-tests its realization (Theorem 2.1) with error O(√ε) and an explicit constant (Proposition 2.2). The three H33 measurements give an N-player parity game with quantum optimum (2 + √3)/4 and local optimum [1 + (2/3)^(N−1)]/2 (Theorem 2.3). Two H33 measurements implement the readouts for 2D hidden linear function circuits (Proposition 2.4). One copy admits exact one-way costs of 33 private-coin classical values, 21 public-coin classical values, and quantum dimension 20. The public-coin classical optimum for k copies is 21^k (Theorem 2.5). |
 | (4) exclusions | §3 and [`exclusions/`](exclusions/README.md). **Contexts (10,10,10), and with them dimension 19, are excluded completely (Theorem 1.16).** The earlier partial results on this case do not use the computer-assisted theorem: a dimension-19 realization would have no event of probability 1/9; the generic projection shape with not all pairs isoclinic (Theorems 3.7–3.8); connected pair supports with perfect matchings; no context-preserving symmetry transitive on a context, and no C5-double symmetry (Theorems 3.35, 3.36); α(H) ≤ 13. With uniform probabilities, no isoclinic pair and no cubic pair support (Theorems 3.9, 3.27). The most rigid aligned case (E² scalar) is reduced to 55 degree profiles (Lemma 3.29, Theorem 3.30 and Lemmas 3.31–3.33). All balanced linear-incidence generalizations of H33 and all regular unweighted Hoffman constructions on 30 events are excluded (Theorem 3.43, Proposition 3.23). In all four partitions below 33 events, every pair involving a 10-event context meets only in ψ and has exactly nine principal-angle blocks (Corollaries 3.56, 3.62, 3.66), and no pair of contexts is exact (Lemma 3.65). In these partitions, with all probabilities positive, pair supports with a 10-event context are connected in every dimension (Proposition 3.82), and a 10-event context has at most one event with a single neighbour in another context, of probability at most 1/25 (Proposition 3.83). If Ω has rank one on a context of a dimension-19 realization, the three subspaces are real in a suitable basis, and the pair support of the other two contexts has maximum degree at least 4 (Proposition 3.84, Corollary 3.85). In dimension 19 every probability would exceed 1/326, and each combination Y_XY − Y_XZY_ZY of overlap matrices would have rank 9 with no vanishing 9 × 9 minor (Theorem 3.94, Proposition 3.100). An event a with a single neighbour b in another context would be joined by 3-paths to at least eight of the other nine events of its context, and b would have exactly four neighbours in the context of a unless c_a > 0.045c_b (Proposition 3.116). Further partial results have numbers that end in a letter (from the branch `research/ghz31-32`, see the note in §3): for example, in (10,10,10) every event has total degree at most nine (Theorem 3.93m), and between any two contexts of ten events some event has at least four neighbours (Theorem 3.22e). |
 | (5) other examples | §4. Tri-Cayley graphs over Z13, Z14 and Z2×Z6 (36–42 events), the vertex-critical graphs H36 and H37, the affine family H(q, r) (H33 is H(3,4)), and Perkel. Realization dimensions are determined by the graph for H33, H36 and Perkel; H37 has a 92-dimensional optimal face. The pair reduction gives certified GHZ graphs with contexts (11,11,14) (36 events), (11,11,16) and (10,11,29) (§3.10). |
-| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 31 rays in the other bases, and the dimension must be at least **21** by the [global triangle count](ks/triangle_count.md) in §5.9. Dimension 21 would require a 31- or 32-event three-context paradox. The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.3, Theorem 5.10). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.6–5.7):**
+| (6) four-context KS set | Not found. Sufficient criterion: four orthonormal bases whose non-orthogonality graph is K4-free. Consequences in that setting: every ray is non-orthogonal to at least 31 rays in the other bases, and the dimension must be at least **21** by the [global triangle count](ks/triangle_count.md) in §5.9. Dimension 21 would require a 31- or 32-event three-context paradox. The K4-free case is the only one in which this bound applies. Numerical searches found nothing. **Reductions (Section 5.2):** rays outside every basis are redundant, so the problem is exactly "four disjoint orthonormal bases with a KS union". Only internal bases meeting ≥ 3 of the four can block a K4. A symmetry group transitive on all four bases forces the K4-free case. Four Pauli eigenbases are never KS. In the K4-free case every cross overlap is at most 1/3. **Computer-assisted: no example exists in d ≤ 5, so d ≥ 6** (Section 5.3, Theorem 5.10). Any dimension-six example [needs a transition row with support exactly three](ks/six_dense.md). **The orthogonality graph is never strongly regular, and a vertex-transitive one forces the K4-free case** (Section 5.4). **H33 cannot be used in the K4-free route** (two of its contexts have overlap 1/2 > 1/3; Theorem 5.30). **In dimension 20 every completion of H33 with ψ in the fourth basis is KS-colourable** (Theorem 5.32). Proposition 5.31 classifies all contained bases through ψ. Each of the 24 parallel line pairs extends to a colouring of a disjoint cover. The affine-plane equations also force at least 36 neighbours in the third basis of a K4-free cover if a root has nine and twelve or thirteen in the first two (§5.17). Section 5.14 describes the duality and the 10000-ray orbit. **Symmetric families (Section 5.6, computer-assisted):** Cayley skeletons over Z_p that are invariant under the e-th powers are empty for 56 pairs (p, e) with p ≤ 151, including every e = 2, 3. **Multiplier families (Sections 5.6–5.7):**
 * [**No multiplier-family KS graph for any prime p and index e ≤ 5**](ks/multiplier_theorem.md) (§5.7, computer-assisted). Exact neighbourhood certificates exclude 829 support patterns and [shared projector moments](ks/multiplier_moments.md) exclude the other 29. The latter include the ten index-4 and nineteen index-5 patterns that passed the earlier census.
-* At index 6 the earlier census listed at least 111 candidates. The general existence question remains open.
+* The [orthogonal rank exceeds p](ks/multiplier_templates.md) for all K4-free multiplier supports with e ≤ 5, even with arbitrary extra zeros. At index six [six patterns remain](ks/index6/README.md), all with one class per part pair. The general existence question remains open.
 
-**KS-uncolourable skeletons without a realization exist** (Section 5.8, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.9. **Proposition 5.20 (§5.9)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.10), so it does not exclude that candidate either. Section 5.11 shows that phase parity is exhausted on the other candidates. Section 5.12 and the [parity bounds](ks/parity_bounds.md) require at least eleven bases after toggling the covers, and at least thirteen in dimensions below sixteen. Section 5.13 gives a local colouring criterion (Proposition 5.25), shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29. |
+**KS-uncolourable skeletons without a realization exist** (Section 5.8, exact certificates): the 16-ray Shrikhande pattern; a d = 41 skeleton satisfying every combinatorial condition; and a d = 137 skeleton in the zoo's family that passes the local GHZ test at three of its four bases. More certified non-realizable skeletons (the historical d = 6 SAT model, Shrikhande blow-ups up to d = 20) are in Section 5.9. **Proposition 5.20 (§5.9)** turns the duality of Proposition 3.44 into a global rank test: a realizable skeleton's ϑ-optimal face must contain a point of rank ≥ 2d − c_kl (the Gram matrix of the projectors). All 20 multiplier candidates pass it. In d = 19, Theorem 3.35 also forbids ray stabilisers that are transitive on a neighbour set. A moment relaxation that couples the neighbourhoods of different rays is strictly feasible for p = 97 (§5.10), so it does not exclude that candidate either. Section 5.11 shows that phase parity is exhausted on the other candidates. Section 5.12 and the [parity bounds](ks/parity_bounds.md) require at least eleven bases after toggling the covers, and at least thirteen in dimensions below twenty. Section 5.13 gives a local colouring criterion (Proposition 5.25), shows that exact Born couplings can fail at every root of a colourable union, and derives the blocker and projector-rank bounds of Corollaries 5.28–5.29. |
 
 ---
 
@@ -2319,9 +2319,13 @@ This contradicts completeness of the covers.
 **Exact dimensions.** The [orthogonal-rank calculation](ks/orthogonal_rank.md) gives
 minimum complex and real dimensions **10 and 18** respectively for the two prescribed
 graphs, with further orthogonalities and coincident nonadjacent labels allowed. The
-lower bounds come from integer sums of squared norms and the upper bounds from the
-colourings above. Run `python ks/route_b_rank.py` to verify both. The same note gives
-the exact dimension ⌈16t/3⌉ for every t-fold Shrikhande example of §5.9.
+same calculation is sharp at every common projection rank. With r clones of each
+of the 32 groups the minima are **⌈28r/3⌉ and 9r**. Thus even allowing higher-rank
+outcomes leaves a strict dimension gap. The lower bounds combine the Gram matrices
+of projector products with projections onto the complements of eight-group cliques.
+Run `python ks/route_b_exact.py` to check the integer cancellations and matching
+colourings. The same note gives the exact dimension ⌈16t/3⌉ for every t-fold
+Shrikhande example of §5.9.
 
 ### 5.5 Route A: the combinatorial skeleton
 
@@ -2591,9 +2595,8 @@ permutations together with multiplying by a generator.
 * **e = 6.** The single-class scan is complete up to p₀ = 105841; K4-free patterns end at p = 3457.
   * Single-class survivors: **76 classes** over 42 primes from 223 to 3457. For p ≥ 769 there is one per prime.
   * Union patterns at p ≥ 283 add 35 classes over 13 primes from 307 to 661.
-  * The enumeration of union patterns for p < 283 is unfinished; the boxes at p = 277 alone run to hundreds of
-    thousands. Where only unions can meet (DEG): p = 19 is UNSAT in the SAT run; p = 31, 37 and 43 are
-    undecided.
+  * The original search left unions for p < 283 unfinished. The new enumeration in Theorem 5.18b
+    includes those primes and excludes every union pattern with actual multiplier support.
 * So the multiplier families are empty for e ≤ 3, give ten skeletons for e = 4, and grow with e. All of these pass
   the earlier screens used for the census. Proposition 5.21 shows that these conditions are insufficient for exact-support realizability.
 
@@ -2607,7 +2610,24 @@ real traces of projector products. In particular these 29 graphs still fail if m
 are allowed. The enumeration requires the actual graph to have the multiplier symmetry.
 No unitary implementation of the graph automorphisms is assumed.
 
-**Earlier realizability searches.** The calculations below predate Theorem 5.18a.
+**Theorem 5.18b (computer-assisted).** Suppose the graph H of allowed nonorthogonalities is
+K4-free and belongs to F(p,e). If e ≤ 5, then **ξℂ(H̄) ≥ p + 1**, including when the actual
+overlaps break the multiplier symmetry. At e = 6 the same holds unless H contains one of the
+[six remaining patterns](ks/index6/README.md) up to relabelling. The [proof for allowed supports](ks/multiplier_templates.md)
+accounts for 55,113 patterns. For actual supports, the 6,770 index-six cases reduce to just two
+families, listed in part-pair order 01, 02, 03, 12, 13, 23. Write K for the sixth powers and g
+for the least primitive root.
+
+| Six sets of differences | Remaining primes |
+|---|---|
+| K, g²K, g⁴K, g⁴K, g²K, K | 1033, 1297 |
+| K, K, K, K, K, K | 2089, 2281, 2341, 3457 |
+
+The [fifth-order certificates](ks/multiplier_fifth.md) exclude the first pattern at 601
+and the second at 1801 and 1933. All verdicts use exact checks. The unexcluded graphs
+have no known realization.
+
+**Earlier realizability searches.** The calculations below predate Theorems 5.18a and 5.18b.
 
 **Realizability: calibration first** (`ks/realize_search.py`).
 * The control is four bases of (ℂ²)⁶, basis k a Hadamard on a set Q_k of qubits with |Q_k Δ Q_l| = 4. It has
@@ -3160,6 +3180,10 @@ gives another screen: if the *orthogonality* graph of one rooted neighbourhood i
 its stable-set polytope is described by nonnegativity and clique inequalities, which the Born
 weights satisfy by Bessel. Each part has mass one, so a stable-set decomposition chooses one ray
 per part almost surely. Thus every root of a KS example must have an imperfect neighbourhood.
+A [quantitative extension](ks/orthogonal_rank.md#even-one-perfect-neighbourhood-can-force-a-strict-gap)
+gives a dimension gap at arbitrary common rank. On Route A any deletion making a
+neighbourhood bipartite must remove at least nine vertices, and every neighbour
+lies on an induced odd cycle using only that vertex from its part.
 
 The sufficient condition in §5.1 asks for a distribution on nonorthogonal transversals through w with the
 one-ray marginals of the pure state w. Call this a Born coupling at w. A colouring through w only asks for
@@ -3763,13 +3787,13 @@ Collected from the sections above, with pointers to the tools.
    pure roots with exact Born marginals do not always work.
 
 **Route A.**
-5. *Beyond index five.* Extend the [multiplier theorem](ks/multiplier_theorem.md)
-   to larger indices. Which surviving graphs require projector products of length five or more?
+5. *Index six.* Settle the [remaining multiplier graphs](ks/index6/README.md).
+   Can the fifth-order tests be strengthened or replaced by an analytic inequality?
 6. *More symmetric families.* Resume the h = 2 instances and the group family
    (`ks/cayley4_run.py` resumes from `ks/cayley4_runs/` or `ks/cayley4_mult/`).
    The single-class scans at e = 5, 6 are complete (§5.7).
 7. *Non-regular monomial symmetry.* By Corollary 5.7 a covariant configuration is KS iff one ray's neighbourhood is
-   triangle-free. Take a finite group G, a representation ρ of degree d ≥ 20 and four inequivalent monomial
+   triangle-free. Take a finite group G, a representation ρ of degree d ≥ 21 and four inequivalent monomial
    structures ρ ≅ Ind_{H_k}^G χ_k (H_k of index d, χ_k linear). Overlaps follow from Mackey theory:
    ⟨b_k|ρ(g)b_l⟩ ≠ 0 only if χ_k = χ_l^g on H_k ∩ gH_lg⁻¹. Filters: ρ restricted to H₄ has multiplicities (§5.2),
    G does not contain the Pauli group (Theorem 5.8), each ray has ≥ 31 neighbours. Only the regular case H_k = 1 has
@@ -3780,7 +3804,7 @@ Collected from the sections above, with pointers to the tools.
 9. *A global identity.* Σ_{a∈B₁, b∈B₂, c∈B₃} ⟨a|b⟩⟨b|c⟩⟨c|a⟩ = d, while K4-freeness forces
    Σ_{w∈B₄} |⟨w|a⟩⟨w|b⟩⟨w|c⟩|² = 0 for every pairwise non-orthogonal (a, b, c). Equivalently,
    tr((I−Q₁)(I−Q₂)(I−Q₃)) = 0 for each w ∈ B₄, with Q_k the projector onto the rays of B_k orthogonal to w. Combining
-   such identities over all four bases might raise d ≥ 20 or exclude Route A. Results on admissible zero patterns of
+   such identities over all four bases gave [d ≥ 21](ks/triangle_count.md). Can they give a larger bound? Results on admissible zero patterns of
    unitaries with U₁₂U₂₃ = U₁₃ may give conditions beyond (C4).
 
 **Both routes.**
@@ -3881,6 +3905,12 @@ evade this argument already for three contexts and a state, so it gives no evide
 more than one neighbourhood, since every single-ray condition found so far is satisfied by actual paradoxes.
 
 ## Files
+
+* [Four-cover rank bounds](ks/orthogonal_rank.md), [global count](ks/triangle_count.md),
+  [parity bounds](ks/parity_bounds.md) and [dimension-six support restriction](ks/six_dense.md).
+  Run `bash ks/check_dimension.sh` for the two Route B rank calculations, multiplier
+  enumerations and integer verifiers. The dimension-six SAT checks and the optional
+  parity sign-table checks have their own commands in the linked notes.
 
 * [`exclusions/`](exclusions/README.md): full proofs of §3, one file per topic, each listing the
   computation files it uses.
