@@ -48,7 +48,8 @@ def arrays(s):
 
 
 def solve(
-    s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100, *, shift=False, seconds=None
+    s, q, eps=1e-8, method="faer", reg=1e-8, threads=1, maxiter=100, *, shift=False, seconds=None,
+    chordal=True
 ):
     E, P, G, sizes, diag, offsets = arrays(s)
     n = len(s.ids)
@@ -88,6 +89,7 @@ def solve(
     ]
     opts = cl.DefaultSettings()
     opts.direct_solve_method = method
+    opts.chordal_decomposition_enable = chordal
     opts.max_threads = threads
     opts.static_regularization_constant = reg
     opts.dynamic_regularization_delta = 20 * reg

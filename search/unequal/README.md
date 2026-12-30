@@ -22,7 +22,7 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 * **[At most one triple on four positions across two tens](UNIQUE_TRIPLE.md).** In either direction take three events, each with at least three neighbors in the opposite ten and with four neighbors in union. Across both directions together there is at most one such triple. Its mass is below $3/11$. The third context has arbitrary size. At 31 events with minimum degree three, this allows at most one event of the eleven reaching six in either direction.
 
-* **[At most one event of each ten can have degrees four toward the other ten and six toward the eleven](SIX_INTO_ELEVEN.md)** at minimum degree three. Its four neighbors in the opposite ten use one of six list types. More generally the endpoints of any contact between the tens must leave at least one member of the eleven uncovered.
+* **[If two or more events of one ten see six in the eleven, each has just three neighbors in the opposite ten](SIX_FOUR.md)** at minimum degree three. A six with four other neighbors is [restricted to six list types](SIX_INTO_ELEVEN.md). More generally the endpoints of any contact between the tens must leave at least one member of the eleven uncovered.
 
 * **[At most one of the 42 directed degrees pointing into tens can be six](SIX_INTO_TENS.md)** at minimum degree three. The [same-direction proof](SIX_DISJOINT.md) and [opposite-direction exclusion](SIX_ADJACENT.md) allow only one between the tens. A six starting in the eleven excludes even that one. If there are two or more sixes, all but at most one must point into the eleven.
 
