@@ -68,8 +68,7 @@ But the squared length of the projection of $Fz_i$ onto the span
 of $Fz_j,Fz_k$ is at least
 $$
  \frac{|g_{ij}|^2+|g_{ik}|^2-2\operatorname{Re}(g_{ij}g_{jk}g_{ki})}
- {1-|g_{jk}|^2}
- > |g_{ij}|^2+|g_{ik}|^2.
+ {1-|g_{jk}|^2} > |g_{ij}|^2+|g_{ik}|^2.
 $$
 Indeed $Fz_j,Fz_k$ are independent, as dependence would make the
 cyclic product real nonnegative. Their Gram matrix is bounded above

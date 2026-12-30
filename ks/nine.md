@@ -249,8 +249,7 @@ see $z$.
 There is an extra test using **two expansions** of $x$. For bases
 $A,B$ missing $x$ subtract their common terms. Then
 $$
- \sum_{a\in A\setminus B} P_a x
- =
+ \sum_{a\in A\setminus B} P_a x =
  \sum_{b\in B\setminus A} P_b x .
 $$
 If the left side has no possible term, all terms on the right must
