@@ -7,7 +7,8 @@ ray, meaning $T_A$ and $T_B$ are both nonempty. This is possible
 by the [complementary-pair theorem](complement/triple10.md).
 Call a ray used on both sides a **crossing**. We first prove
 that at least three crossings are necessary. The
-[final estimate](threecross.md) increases this to **at least four**.
+[three-crossing argument](threecross.md) increases this to four,
+and the [four-crossing exclusion](mixed.md) to **at least five**.
 
 Write $T_A,D_i,S_i,E_A$ as in the
 [common-subspace argument](disjoint.md), with $t_A,e_A$ the ranks

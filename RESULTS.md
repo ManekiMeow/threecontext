@@ -3445,12 +3445,15 @@ forbidden by the graph then [D/r > d + 2·10⁻⁹](ks/hit/complement/gap.md).
 In a shortest list of six bases for rays, [the
 three-factor trace inequality](ks/hit/disjoint.md) forces the two
 unions of three rows to intersect. In dimension ten the intersection
-has [at least four rays](ks/hit/threecross.md), with
-[at least two nonorthogonal pairs](ks/hit/oneedge.md) and
-[at least three such pairs](ks/hit/twoedges.md) at size four.
-Four shared rays are [linearly independent](ks/hit/four_independent.md),
-one residual space has dimension two, and their contact graph
-[cannot be a star](ks/hit/star.md). Every ray occurring at
+has [at least five rays](ks/hit/mixed.md), with
+[at least two nonorthogonal pairs](ks/hit/oneedge.md).
+The proof first [excludes three crossings](ks/hit/threecross.md).
+Four crossings would be [linearly independent](ks/hit/four_independent.md)
+and contain a [triangle of contacts](ks/hit/triangle.md).
+Comparing the two remaining singleton groups along a triangle edge
+excludes [four double memberships](ks/hit/puretriangles.md).
+A [modified estimate](ks/hit/mixed.md) excludes a triple membership
+at the fourth crossing. Every ray occurring at
 least twice in the six must have [at least five contacts](ks/fourk6/README.md)
 in each other cover. A useful intermediate
 result in every dimension is that, for a shortest list of length at
