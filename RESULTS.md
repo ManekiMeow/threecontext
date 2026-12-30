@@ -2295,6 +2295,14 @@ equations to give D/r ≥ 9 and 35/4 at the level of 32 groups, and short trace 
 at 9 for the first graph. The H33 completion shows why χ_f cannot be used directly as a
 quantum lower bound even for four disjoint covers. Run `python ks/dimension_bounds.py` for the integer checks.
 
+A [linear proof using common neighbours](ks/pair_cover.md) also recovers
+both minima. For projections of rank r, adding 26 or 20 inequalities gives
+D/r ≥ 190/21 or 196/11, respectively. All coefficients can be checked by
+integer addition with `python ks/pair_cover.py`. For complete covers, the
+same idea generalizes the overlap cap of Lemma 5.9. If no transversal
+through a pair hits k further bases missing both, their overlap modulus
+is at most (k+1)/(k+3).
+
 For larger examples, [sharing projector products between roots](ks/dimension_paths.md)
 gives quantitative dimension lower bounds on all ten index-four patterns. For p = 97
 the required dimension for rays is at least **113**, although each neighbourhood

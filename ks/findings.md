@@ -49,6 +49,13 @@ Integer certificates cancel all unknown pair and triangle coefficients.
 Explicit coordinate assignments attain the bounds. These higher-dimensional
 assignments do not make the covering cliques complete measurements.
 
+A [shorter proof for both Route B graphs](pair_cover.md) uses just
+26 and 20 linear inequalities. It bounds the **total overlap with a
+clique** using two other cliques. The bounds $190/21$ and $196/11$
+round up to the exact minima 10 and 18. For complete bases the same
+idea limits an overlap to $(k+1)/(k+3)$ if no transversal through
+the pair can hit $k$ further bases missing it.
+
 For the ten index-four examples the [shared projector products](dimension_paths.md)
 give larger lower bounds. The size-97 example needs **at least 113 dimensions**
 even though the [separate neighbourhood tests](dimension_bounds.md) can saturate

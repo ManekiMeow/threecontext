@@ -108,6 +108,10 @@ of selected rays in it is one, with at most one possible. The finitely
 many bases are therefore hit simultaneously almost surely. This would
 be a colouring.
 
+An [elementary linear alternative](pair_cover.md) recovers both
+integer minima on Route B by adding 26 or 20 inequalities. It uses
+the unused dimensions of incomplete cliques to control pair overlaps.
+
 ## A lower bound from weighted neighbourhoods
 
 Use rank-$r$ projections $P_u$ in dimension $D$ and write $t=D/r$,
