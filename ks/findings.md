@@ -130,14 +130,19 @@ times. If all complementary contacts are forbidden, the
 [error estimate](hit/complement/gap.md) gives $D/r>d+2\cdot10^{-9}$.
 For rays in
 a shortest list of six, the [three-factor trace argument](hit/disjoint.md)
-forces the two triples of bases to have intersecting unions.
+forces the two triples of bases to have intersecting unions. In
+dimension ten [at least four rays](hit/threecross.md) must be in both
+unions. The proof combines [a sign identity](hit/sign3.md) on the
+common subspace with an inverse bound for a sum of projections.
 For a prescribed graph, failure to hit five given cliques forces
 [$D/r>d+(21-2d)/471$](hit/fivegap.md) through dimension ten, even
 with extra zeros. In dimension nine the [shortest-list argument](nine.md)
 rules out all list lengths.
 Its replacement lemma holds in every dimension. Among any three
 blockers in a shortest list, fewer than $d$ rays occur at least twice.
-Otherwise two new bases impose all three conditions.
+Otherwise two new bases impose all three conditions. Through eight
+blockers a [weighted counting argument](hit/line.md) lowers the cap
+from $d-1$ to $d-2$, in every dimension.
 
 In dimension eleven, [any five bases with multiplicities at most
 two](hit/five.md#dimension-eleven-with-multiplicity-at-most-two) can be hit together.

@@ -3441,7 +3441,11 @@ labels each](ks/hit/fourtriples/four.md). If complementary contacts are
 forbidden by the graph then [D/r > d + 2·10⁻⁹](ks/hit/complement/gap.md).
 In a shortest list of six bases for rays, [the
 three-factor trace inequality](ks/hit/disjoint.md) forces the two
-unions of three rows to intersect.
+unions of three rows to intersect. In dimension ten the intersection
+has [at least four rays](ks/hit/threecross.md). A useful intermediate
+result in every dimension is that, for a shortest list of length at
+most eight, [at most d − 2 rays](ks/hit/line.md) can occur at least twice
+among any three rows.
 
 **Short support in arbitrary dimension.** [A pair estimate](ks/pair_labels.md)
 gives an overlap cap of (k²+k+1+η)/(k²+3k+3+η) when the two endpoints

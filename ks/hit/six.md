@@ -12,7 +12,8 @@ contacts are forbidden, [the error estimate](complement/gap.md) gives
 a dimension gap uniform in rank. There is also a [dimension-nine proof](triple.md)
 and a [quantitative bound](sixgap.md) on the case of at most two
 memberships. In a shortest list with six rows, the [two unions of
-three rows must intersect](disjoint.md).
+three rows must intersect](disjoint.md). In dimension ten there are
+[at least four rays in the intersection](threecross.md).
 
 Here a transversal chooses one ray per cover with all six pairwise
 inner products nonzero. We use the [two-basis theorem](hidden.md)
