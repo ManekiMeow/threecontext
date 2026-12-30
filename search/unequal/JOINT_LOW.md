@@ -275,3 +275,24 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -u -B joint_high_solve.py \
 Check any certificate with
 `python3 -B -S joint_six.py --hub --file hub.json.gz --compare`.
 Use `python3 -B joint_trial.py hub hub.npz` for diagnostics.
+
+## Result of the center test
+
+The solver reported `AlmostSolved` at iteration 49, after 2,136
+seconds. The integer upper endpoint multiplied by $2^{50}$ was
+$28016508127479267630954765919675143283$, positive. The average
+number of events with a two in the proposed point was 4.392973.
+There is no exclusion even in this restricted test.
+
+The compressed center matrices passed at that point. On repeating
+the test with exact degree labels **both** center matrices failed,
+with minimum eigenvalue about $-9.426$ across the two. The marked
+[walk counts](JOINT_WALK.md) had maximum coefficient-normalized
+error about 0.000259. No [same-context endpoint](JOINT_SAME.md)
+matrix had an eigenvalue below $-10^{-5}$. The
+[matching matrices](JOINT_SELECTED.md) at level two using flags
+for degree at least four had least eigenvalues of $-4.212$ and
+$-6.195$ for targets of size ten and eleven. Even the principal
+matrices on the original five columns failed here. These are
+comparisons within the saved proposal. The numerical values do
+not bound what a different feasible point could attain.
