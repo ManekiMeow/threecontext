@@ -207,6 +207,8 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   The [same-direction](search/unequal/SIX_DISJOINT.md) and [opposite-direction](search/unequal/SIX_ADJACENT.md)
   exclusions allow **at most one six between the tens, counting both directions together**.
   Thus at most two sixes in total can point into tens.
+  For [sixes pointing into the eleven](search/unequal/SIX_INTO_ELEVEN.md), at most one event
+  of each ten can also see four members of the other ten. The rest see three.
   These further arguments are separate from the check above.
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of
