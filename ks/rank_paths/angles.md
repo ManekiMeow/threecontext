@@ -101,3 +101,34 @@ The finite [rational witnesses](../shared/multiplier.md) have varying
 triangle moments. The uniform triangle test alone does not exclude
 those lower-order data. See the [three-cycle obstruction](cycle.md)
 for a different hypothesis which allows variable triangle moments.
+
+## No uniform blow-up repairs the data
+
+Replace each label by $t$ independent copies, joining two sets of
+copies completely when the two original labels contact. One can
+also apply the six-sector lift after making these copies. Prescribe
+the same uniform lower moments as in the hypothesis, now with degree
+$tk$ and codegree $th$ before the lift. The local double cover stays
+connected. Put $B=th^2-mk$. By (1), $B>0$ and
+$$
+ 4B\mid tk\gcd(th^2,4mk),\qquad B\mid mtk^2.
+$$
+Multiplying by $h^2$ and using $th^2=B+mk$ gives
+$$
+ B\mid m^2k^3.
+$$
+This bound is independent of the number $t$ of copies.
+
+For the six multiplier patterns the [divisor enumeration](angles.py)
+leaves only $k=380$, $t=380m$ as candidates. Both $m=1$ and $m=3$
+then fail (1) itself.
+
+For the unital family first cancel $s$ from $B\mid mtk^2$ to obtain
+$$
+ tsq^4-2mA \mid 4mtsA^2.
+$$
+Multiply by $q^4$ and reduce modulo the left side. This would give
+$tsq^4-2mA\mid 8m^2A^3$, impossible for large $q$ because the left
+side is at least of order $q^{10}$ and the right side is of order
+$q^9$. The exclusion holds simultaneously for all positive integers
+$t$ and both routes.

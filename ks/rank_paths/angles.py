@@ -1,5 +1,5 @@
 """Finite checks for the uniform triangle obstruction. Run with Python 3."""
-from math import gcd
+from math import gcd, isqrt
 from itertools import product
 from pathlib import Path
 import sys
@@ -27,6 +27,21 @@ def obstruction(k, h, m):
     return divisor
 
 
+def check_blowups(k, h, m):
+    # For any possible clone count t, t*h^2 - m*k must divide m^2*k^3.
+    n = m*m*k**3
+    candidates = []
+    for i in range(1, isqrt(n)+1):
+        if n % i:
+            continue
+        for divisor in {i, n//i}:
+            t, rem = divmod(divisor+m*k, h*h)
+            if rem == 0:
+                candidates.append(t)
+                obstruction(t*k, t*h, m)
+    assert sorted(candidates) == ([380*m] if k == 380 else [])
+
+
 def check_prime(p):
     assert all(p % i for i in range(2, int(p**0.5)+1))
     H = {pow(x, 6, p) for x in range(1, p)}
@@ -41,6 +56,8 @@ def check_prime(p):
             break
     assert reached == H
     k, h = len(H), len(S)
+    for m in (1, 3):
+        check_blowups(k, h, m)
     print(p, k, h, obstruction(k, h, 1), obstruction(k, h, 3))
 
 
