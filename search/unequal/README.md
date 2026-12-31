@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[If two events cover a partner context, the other eight have incomparable lists](PAIR_UNION.md)** at minimum degree three. The bound on their combined mass gives three possible degree patterns for the covering pair and at most one far pair among the other eight.
+
 * **[98 distributions remain opposite a six into the eleven](SIX_TRIPLES.md)** after 25 additional direct tests. Of these, 46 allow a second common neighbor of the triple, required if the same source has a six between the tens.
 
 * **[The three neighbors opposite a six into the eleven have pairwise incomparable lists](SIX_INCOMPARABLE.md)** on both sides. This removes the last comparable omission pattern and its eleven distributions, leaving 123.
