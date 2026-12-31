@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[At most two companions of a six between tens at minimum degree three](SIX_TWO_COMPANIONS.md)** in a maximal extension at 31 events. Every other six from that ten must be a companion. The two triples in the opposite ten then meet in one or two positions if both occur.
+
 * **[If a far pair in a ten covers one context, it misses at least eight events in the other](FAR_SHARP.md)**. A real example from two copies of H33 attains eight in a triangle-free extension of sizes $(10,24,16)$.
 
 * **[Any pair in a ten misses at least four events](PAIR_COVER.md)** across the two partners, whatever their sizes. The two rows agree in at least five positions. In $(10,10,11)$ their union size is at most 17 and their Hamming distance at most 16.

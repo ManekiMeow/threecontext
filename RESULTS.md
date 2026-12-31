@@ -216,6 +216,8 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   The [same-direction](search/unequal/SIX_DISJOINT.md) and [opposite-direction](search/unequal/SIX_ADJACENT.md)
   exclusions allow **at most one six between the tens, counting both directions together**.
   Any further six must point into the eleven.
+  If a six goes between the tens, [at most two other events of its source](search/unequal/SIX_TWO_COMPANIONS.md)
+  have lists contained in that six. Every other six from this source must be one of them.
   **Every event reaching six has exactly three neighbours on its other side.**
   For a six into the eleven, [the six possible four-row list types](search/unequal/SIX_INTO_ELEVEN.md)
   give [222 distributions of the opposite ten](search/unequal/SIX_ROLES.md), all excluded
