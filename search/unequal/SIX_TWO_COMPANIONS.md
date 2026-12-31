@@ -13,7 +13,8 @@ neighbors in $A$, including $z$.
 In addition, **every event of $A$ reaching six in the eleven is
 one of those companions**. Their lists in $T$ are triples inside $Q$
 and if there are two such triples, they intersect in one or two
-positions. The case of a sole six between the tens remains open.
+positions. The [overlap theorem](SIX_OVERLAP.md) now forces exactly
+one in this situation. The case of a sole six between the tens remains open.
 
 ## The common setup
 

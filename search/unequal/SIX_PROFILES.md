@@ -88,6 +88,10 @@ change. A surviving profile need not occur in any graph.
 
 ## Two common neighbors of sixes toward the eleven
 
+**Update.** The [overlap theorem](SIX_OVERLAP.md) now gives $c\le1$
+even for $u=4$. The earlier numerical model below uses the original
+weaker condition.
+
 Take the tens $T,A$ and eleven $B$. Fix distinct $y,z\in T$ with
 $m$ common neighbors in $A$. Let $u=|N_B(y)\cup N_B(z)|$ and
 let $c$ count the common neighbors with six neighbors in $B$. Then

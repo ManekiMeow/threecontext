@@ -227,6 +227,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   [at most two common neighbours in the first ten](search/unequal/SIX_TWINS.md).
   Their total degrees are at most eight each and at most 23 together.
   Their lists [are pairwise incomparable](search/unequal/SIX_INCOMPARABLE.md) in both other contexts.
+  If two events in one ten each see six in the eleven, [their triples in the opposite ten
+  intersect in at most one event](search/unequal/SIX_OVERLAP.md). If a third event
+  of the same ten sees six in the opposite ten, the intersection has size exactly one.
   These further arguments are separate from the check above.
 * **[All pairs (computer-assisted)](search/unequal/PAIR_COVER.md).** In a ten, every pair
   misses at least four events across the other two contexts combined, for arbitrary sizes.

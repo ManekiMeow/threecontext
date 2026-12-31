@@ -4,6 +4,8 @@ The [audited thirty-event exclusion](../audit30/README.md) leaves exactly three 
 
 The same method of averaging marked configurations and certifying an integer contradiction works on restricted classes. Several inputs need to change with the sizes. The results here concern real or complex vectors in arbitrary dimension.
 
+The [round 17 report](ROUND17.md) collects the exclusion of sixes from the eleven, the remaining directions, the pair bounds and the outcomes of the large solves.
+
 The [reciprocal simplex tests](JOINT_DUAL_LABELS.md) detect violations in both earlier numerical proposals and use the existing two-root coordinates. The [sparse projection basis](JOINT_SECTORS.md) makes the 3,602-profile test smaller.
 
 The [round 16 report](ROUND16.md) records the remaining alternatives, new restrictions, referee checks and results of both long solves. The [companion theorem](SIX_COMPANION.md) forces one partition and two antichains when the eleven has a six and the minimum degree is three.
@@ -15,6 +17,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 **At minimum degree three, every event with a six has exactly three neighbors on its other side.** The [case of a six into the eleven](SIX_ROLES.md) uses 222 integer certificates to exclude all four-neighbor partitions and 26 more for triples. A six between the tens cannot be adjacent to a six into the eleven from the opposite ten.
 
 ## New restrictions
+
+* **[Two sixes from one ten into the eleven share at most one neighbor in the other ten](SIX_OVERLAP.md)** at minimum degree three. If the same source also has a six between the tens, the two triples must intersect in exactly one event.
 
 * **[Two rigid events in the ten of $(10,11,11)$ constrain their common neighbors](RIGID_PAIR.md)**. Each common neighbor has degree two or three towards the opposite eleven. If either actual degree is two, all contacts between the two groups of four missed positions fit a two-by-three rectangle or smaller.
 
