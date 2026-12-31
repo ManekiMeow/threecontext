@@ -398,7 +398,9 @@ Proofs: [01-basic-bounds](exclusions/01-basic-bounds.md), [03-dimension-19](excl
   at least 11 events in each other context, and three force at least 12. *Idea:* rigid events have overlaps
   √c_x towards their neighbours, and two rigid events share neighbour mass exactly 1/12; then count classes.
 * **Nearly rigid events.** With at most 32 events, the counts of Theorem 3.1 also hold for events of probability
-  above (1 − ε)/9, with a non-explicit ε (compactness).
+  above (1 − ε)/9 by compactness. In fact [ε = 1/2500 works](search/unequal/RIGID_THREE.md)
+  even at equality and in arbitrary sizes. Two such events facing eleven have one common
+  neighbour and three private neighbours each in that context.
 * **Corollary 3.2.** In (10,10,10), (10,10,11) and (10,10,12) no event is rigid; in (10,11,11) only the 10-event context
   can contain one. *Idea:* a rigid event has neighbourhood weight 1/3 in a 10-event context, which forces three rigid
   events there.

@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[An explicit threshold for Theorem 3.1](RIGID_THREE.md)** gives at most two events of deficit at most $1/2500$ facing an eleven. Two require exactly one common neighbor. This addresses the ten in $(10,11,11)$.
+
 * **[At most three companions of a six between tens](SIX_BALANCED.md)** have lists of at least three inside its six neighbors, regardless of the third size. Three force a single pattern of triples and total probability below $7/20$ across the four rows.
 
 * **[A far pair in a ten misses at least five events](FAR_COVER.md)** across the two other contexts combined, for arbitrary sizes. The direct proof gives strictly more than $36p$ misses for combined mass $p$ in any source. At 31 events the endpoints have combined total degree at most 16. This includes the low-degree cases.
