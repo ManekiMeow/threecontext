@@ -10,7 +10,7 @@ The [round 16 report](ROUND16.md) records the remaining alternatives, new restri
 
 The [round 15 report](ROUND15.md) closes the degree-three-through-five case with an [integer certificate for XYZ](joint_five_XYZ.json.gz). See the [proof and case split](JOINT_FIVE.md#exclusion-of-degrees-three-through-five) and [condition index](JOINT_INDEX.md). Earlier steps are recorded in [round 14](ROUND14.md), [round 13](ROUND13.md) and the [28 December checkpoint](CHECKPOINT31.md). The [joint model for unequal sizes](JOINT.md) develops the averaged conditions and positive controls.
 
-A [partition of the opposite ten](SIX_ROLES.md) leaves only a path of four omitted pairs if a six into the eleven has four other neighbors.
+**At minimum degree three, every event with a six has exactly three neighbors on its other side.** The [case of a six into the eleven](SIX_ROLES.md) uses 222 integer certificates to exclude all four-neighbor partitions and six more for restrictions on triples.
 
 ## New restrictions
 
@@ -32,7 +32,7 @@ A [partition of the opposite ten](SIX_ROLES.md) leaves only a path of four omitt
 
 * **[At most one triple on four positions across two tens](UNIQUE_TRIPLE.md).** In either direction take three events, each with at least three neighbors in the opposite ten and with four neighbors in union. Across both directions together there is at most one such triple. Its mass is below $3/11$. The third context has arbitrary size. At 31 events with minimum degree three, this allows at most one event of the eleven reaching six in either direction.
 
-* **[If two or more events of one ten see six in the eleven, each has just three neighbors in the opposite ten](SIX_FOUR.md)** at minimum degree three. A six with four other neighbors is [restricted to six list types](SIX_INTO_ELEVEN.md). More generally the endpoints of any contact between the tens must leave at least one member of the eleven uncovered.
+* The [earlier restriction for two sixes from one ten](SIX_FOUR.md) is now covered by the [single-event result](SIX_ROLES.md). More generally the endpoints of any contact between the tens must leave at least one member of the eleven uncovered.
 
 * **[At most one of the 42 directed degrees pointing into tens can be six](SIX_INTO_TENS.md)** at minimum degree three. The [same-direction proof](SIX_DISJOINT.md) and [opposite-direction exclusion](SIX_ADJACENT.md) allow only one between the tens. A six starting in the eleven excludes even that one. If there are two or more sixes, all but at most one must point into the eleven.
 

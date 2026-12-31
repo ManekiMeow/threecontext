@@ -1,5 +1,9 @@
 # A six towards the eleven
 
+**Update.** The [partition proof](SIX_ROLES.md) now excludes all six
+four-row types left by the argument below. The initial reduction to
+six types remains an input to that proof.
+
 In a maximal triangle-free extension at $(10,10,11)$ with all
 directed degrees at least three, let $x$ of a ten $A$ see six
 members of the eleven $B$. Put $U=B\setminus N_B(x)$ and let

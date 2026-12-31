@@ -10,10 +10,15 @@ neighbors in the other ten. Then $k=|Y|$ is three or four. Each
 $y_i\in Y$ sees three or four positions of $U$. Encode its omissions
 $M_i=U\setminus N_B(y_i)$ by bits $1,2,4,8,16$.
 
-**Result.** For $k=3$ at most two of the three rows can see four
-positions of $U$. If two do, the third must omit two positions
-different from both singleton omissions. For $k=4$ all four rows see exactly three positions of $U$,
-and the four omitted pairs form a path on the five positions.
+**Result. Every event seeing six in the eleven sees exactly three in the other ten.**
+Of those three neighbors, at most two can see four positions of $U$.
+If two do, the third must omit two positions different from both
+singleton omissions.
+
+Together with the [six into a ten](SIX_ACROSS.md), this forces the
+directed degrees at **every** event attaining six to be $(6,3)$
+in some order. This does not exclude such events, or apply to
+completions with a degree one or two.
 
 ## Distributing the nine other events of A
 
@@ -96,12 +101,14 @@ Every actual example would give one of the tested systems.
 | 4 | $(1,6,10,20)$ | 32 | 32 |
 | 4 | $(3,5,6,24)$ | 41 | 41 |
 | 4 | $(3,5,9,18)$ | 42 | 42 |
+| 4 | $(3,5,10,20)$ | 86 | 86 |
 
-The only other three-row family with at least two singleton omissions
-is $(1,2,12)$, giving the stated disjointness. For four rows, of
-[the six earlier families](SIX_INTO_ELEVEN.md#four-lists-on-five-positions)
-only $(3,5,10,20)$ remains. Its omitted pairs are the consecutive
-pairs along the path $8,2,1,4,16$, naming each position by its bit.
+This exhausts the [six four-row families](SIX_INTO_ELEVEN.md#four-lists-on-five-positions).
+The final family has four omitted pairs along the path $8,2,1,4,16$,
+naming each position by its bit. The only other three-row family
+with at least two singleton omissions is $(1,2,12)$, giving the
+stated disjointness. No assumption on which six directions occur
+elsewhere is used beyond the cited bounds.
 
 To keep the numerical proposals within memory, some tests used a
 principal submatrix of the largest Gram block. Insert zero rows
@@ -110,8 +117,8 @@ This leaves the integer contraction unchanged. The checker always
 works on the full blocks. No condition on the numerical solve or
 its choice of principal submatrix is needed for verification.
 
-Run `python3 -B -S six_roles.py`. All 142 upper bounds are strictly
-negative. The largest is $-615761622017060943$. Regeneration is
+Run `python3 -B -S six_roles.py`. All 228 upper bounds are strictly
+negative. The largest is $-117994730855495594$. Regeneration is
 optional with `python3 -B six_roles.py --generate`. A surviving family
 need not be realizable.
 
@@ -138,3 +145,4 @@ initial four-row types the counts are 426 and 222. It compares all
 choices and permutations. Only the families in the table above are
 claimed excluded here. For those it also reconstructs the grouped
 conditions and compares two integer expansions of each certificate.
+This replay checked 4,025,941 ordered pairs of columns.

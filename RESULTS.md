@@ -214,9 +214,13 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   exclusions allow **at most one six between the tens, counting both directions together**.
   These two possibilities [cannot coexist](search/unequal/SIX_INTO_TENS.md). Hence **at most
   one of the 42 directed degrees pointing into tens can be six**.
-  An event [seeing six in the eleven](search/unequal/SIX_INTO_ELEVEN.md) sees three or four in
-  the other ten. If [two or more events of a ten](search/unequal/SIX_FOUR.md) see six in the
-  eleven, each sees exactly three in the other ten.
+  **Every event reaching six has exactly three neighbours on its other side.**
+  For a six into the eleven, [the six possible four-row list types](search/unequal/SIX_INTO_ELEVEN.md)
+  give [222 distributions of the opposite ten](search/unequal/SIX_ROLES.md), all excluded
+  by integer certificates. For a six from the eleven the common position
+  [has at most one neighbour outside the triple](search/unequal/SEVEN_LABELS.md).
+  The remaining seven rows of the ten containing the triple have
+  [strictly positive length-three overlap sums in both orders](search/unequal/SIX_RIM.md).
   These further arguments are separate from the check above.
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of
