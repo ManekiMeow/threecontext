@@ -12,11 +12,12 @@ FILE = Path(__file__).with_suffix(".json.gz")
 CASES = ((0, 5), (1, 3), (2, 2))
 
 
-def system(a, b):
-    # The first context consists of x, y and the remaining group.
-    # In each partner context use the x and y lists, then uncovered
-    # individual events, allowing padding with zero columns.
-    cells = [(side, r) for side, n in enumerate((3, 2 + a, 2 + b)) for r in range(n)]
+def system(a, b, *, shared=False):
+    """Use one unrestricted group for each allowed nonzero mask."""
+    masks_b = [1, 2] + [3] * shared + [0] * a
+    masks_c = [1, 2] + [3] * (shared and a > 0) + [0] * b
+    cells = [(0, i) for i in range(3)]
+    cells += [(1, m) for m in masks_b] + [(2, m) for m in masks_c]
     classes = [[i for i, (side, _) in enumerate(cells) if side == c] for c in range(3)]
 
     def relation(i, j):
@@ -24,14 +25,11 @@ def system(a, b):
         if g == h:
             return 0
         if g == 0:
-            return int(r == t) if r < 2 else None
-        if r == t and r < 2:
-            return 0
-        return None
+            return int(t >> r & 1) if r < 2 else None
+        return 0 if r & t else None
 
-    # Only the singleton flags enter gram(). A 2 marks an unrestricted
-    # group. There are no cardinality tests or energy coordinates.
-    flags = [1 if ((side == 0) == (r < 2)) else 2 for side, r in cells]
+    # A flag of 2 means unrestricted, including an empty group.
+    flags = [1 if (r < 2 if side == 0 else r == 0) else 2 for side, r in cells]
     z = Cover(flags, classes, relation, [list(range(len(flags)))])
     cols = [(i, i) for i in z.V] + [(i, h) for h in z.V for i in z.N[h]]
     deleted = set()

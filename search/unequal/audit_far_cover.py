@@ -10,11 +10,11 @@ from audit_five import expand, unique
 from audit_seven import check_entries
 
 
-def check(a, b, z):
+def check(a, b, z, *, shared=False):
     # x,y and each padded vacancy are singletons. All list sizes are free.
     A = ["x", "y", "other"]
-    B = ["Bx", "By"] + [f"b{i}" for i in range(a)]
-    C = ["Cx", "Cy"] + [f"c{i}" for i in range(b)]
+    B = ["Bx", "By"] + (["Bxy"] if shared else []) + [f"b{i}" for i in range(a)]
+    C = ["Cx", "Cy"] + (["Cxy"] if shared and a else []) + [f"c{i}" for i in range(b)]
     names = A + B + C
     context = {name: side for side in (A, B, C) for name in side}
 
@@ -22,10 +22,10 @@ def check(a, b, z):
         if y in context[x]:
             return 0
         if x in ("x", "y"):
-            return int(y in ("B" + x, "C" + x))
+            return int(x in y[1:])
         if y in ("x", "y"):
             return value(y, x)
-        if {x, y} in ({"Bx", "Cx"}, {"By", "Cy"}):
+        if set(x[1:]) & set(y[1:]) & {"x", "y"}:
             return 0
         return None
 
@@ -33,7 +33,9 @@ def check(a, b, z):
     V = range(len(names))
     assert z.autos == [list(V)]
     assert z.C == [[names.index(x) for x in side] for side in (A, B, C)]
-    assert [names[i] for i in V if z.n[i] != 1] == ["other", "Bx", "By", "Cx", "Cy"]
+    assert [i for i in V if z.n[i] == 1] == [
+        i for i, name in enumerate(names) if name[0] in "xybc"
+    ]
     assert M == [[z.adj(i, j) for j in V] for i in V]
     count = check_entries(z, M)
     cols = [(i, i) for i in V] + [
@@ -78,7 +80,6 @@ def check(a, b, z):
 
 
 def main():
-    from verify import residual
 
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -87,12 +88,22 @@ def main():
     for a, b in product(range(6), repeat=2):
         if a + b <= 4 or not min(a, b) and a + b == 5:
             assert any(min(a, b) <= u and max(a, b) <= v for u, v in cases)
-    with gzip.open(proof.FILE, "rt") as fp:
+    verify_cases(proof, cases, False)
+    import pair_cover
+
+    assert set(pair_cover.CASES) == {(0, 3), (1, 2)}
+    verify_cases(pair_cover, set(pair_cover.CASES), True)
+
+
+def verify_cases(module, cases, shared):
+    from verify import residual
+
+    with gzip.open(module.FILE, "rt") as fp:
         data = json.load(fp, object_pairs_hook=unique)
     for a, b in sorted(cases):
-        z = proof.system(a, b)
-        checked, order = check(a, b, z)
-        c = data.pop(f"{a}{b}")
+        z = proof.system(a, b, shared=shared)
+        checked, order = check(a, b, z, shared=shared)
+        c = data.pop(module.key(a, b) if shared else f"{a}{b}")
         row = expand(z, c)
         k, v = residual(z, c)
         assert row == [k] + [v.get(i, 0) for i in range(1, len(z.ids))]

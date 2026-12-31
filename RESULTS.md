@@ -225,6 +225,10 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   [at most two common neighbours in the first ten](search/unequal/SIX_TWINS.md).
   Their total degrees are at most eight each and at most 23 together.
   These further arguments are separate from the check above.
+* **[All pairs (computer-assisted)](search/unequal/PAIR_COVER.md).** In a ten, every pair
+  misses at least four events across the other two contexts combined, for arbitrary sizes.
+  In (10,10,11) the union of their lists has size at most 17. The two binary rows agree
+  in at least five positions by combining this with the next result.
 * **[Far pairs](search/unequal/FAR_COVER.md).** In any context, two events of combined
   probability $p$ without a common neighbour in either other context together miss strictly
   more than $36p$ events across those contexts. The proof uses a norm inequality for two

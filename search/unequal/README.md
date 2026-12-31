@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[Any pair in a ten misses at least four events](PAIR_COVER.md)** across the two partners, whatever their sizes. The two rows agree in at least five positions. In $(10,10,11)$ their union size is at most 17 and their Hamming distance at most 16.
+
 * **[An explicit threshold for Theorem 3.1](RIGID_THREE.md)** gives at most two events of deficit at most $1/2500$ facing an eleven. Two require exactly one common neighbor. This addresses the ten in $(10,11,11)$.
 
 * **[At most three companions of a six between tens](SIX_BALANCED.md)** have lists of at least three inside its six neighbors, regardless of the third size. Three force a single pattern of triples and total probability below $7/20$ across the four rows.
