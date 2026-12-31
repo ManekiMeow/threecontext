@@ -13,7 +13,8 @@ $$
   36(p_x+p_y)<u+v.
 $$
 Thus if $p_x+p_y\ge1/9$ then $u+v\ge5$. Under this mass hypothesis,
-if one of $u,v$ is zero, the other is at least six.
+if one of $u,v$ is zero, the other is [at least seven and at least
+eight in a ten](FAR_SHARP.md).
 In fact if the pair
 covers either context then $p_x+p_y\le1/9$.
 
@@ -128,8 +129,8 @@ Thus $\|V\|^2=2/3$ and $v\ge6$ by the cap. The other order is identical.
 The following independent verification of the integer counting claims
 is optional. Suppose $p\ge1/9$. Up to exchanging the last two contexts it
 suffices to exclude $(u,v)$ bounded componentwise by $(0,5)$,
-$(1,3)$ or $(2,2)$. These cover every failure of the two counting
-claims. Pad a shorter list of uncovered positions with zero
+$(1,3)$ or $(2,2)$. These cover failures of the five-miss bound and of the preliminary
+six-miss bound with a covered side. Pad a shorter list of uncovered positions with zero
 vectors and zero projections.
 
 Use three groups $x,y,A\setminus\{x,y\}$ in $A$. In each partner
