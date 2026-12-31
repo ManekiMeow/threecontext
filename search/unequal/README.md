@@ -14,6 +14,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[All three remaining events see noncentral positions](SIX_EMPTY.md)** when a six starts in the eleven. Hall's theorem leaves a matching or one specific exception.
+
 * **[A six starting in the eleven is the only six](SIX_MEET.md)** at minimum degree three. This makes [the test with one six](JOINT_ONE.md) sufficient to address this entire direction. If there are multiple sixes they all start in tens.
 
 * **[At most two common neighbors of a triple](SIX_TWINS.md)** for an event in a ten seeing six in the eleven. Its three neighbors in the opposite ten have total degrees at most eight each and at most 23 together. This excludes 19 of the 153 remaining partitions.
