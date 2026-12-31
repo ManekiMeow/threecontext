@@ -78,6 +78,11 @@ def main():
     source.add_argument("--load", type=Path, help="reuse the given proposal")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument(
+        "--sectors",
+        action="store_true",
+        help="list model in a basis adapted to the orthogonal subspaces",
+    )
+    mode.add_argument(
         "--lists",
         action="store_true",
         help="six-degree model with the new list restrictions",
@@ -132,16 +137,17 @@ def main():
     reduced = (
         args.witness
         or args.lists
+        or args.sectors
         or args.matched
         or args.frames
         or args.two_x
         or args.balanced
         or args.hub
     )
-    if args.lists:
+    if args.lists or args.sectors:
         import joint_six_profile
 
-        s = joint_six_profile.base()
+        s = joint_six_profile.base(sectors=args.sectors)
     elif args.two_x or args.balanced or args.hub:
         import joint_two_x
 

@@ -226,5 +226,16 @@ Use `python3 -B joint_trial.py lists lists.npz` for diagnostics.
 
 
 The build has 49,382 coordinates, 13,592 equations, 88,762 scalar
-inequalities and 8,158 Gram blocks. Only the build and controls have
+inequalities and 8,158 Gram blocks. Before the first pilot only the build and controls had
 been run for this version.
+
+## Sparse form
+
+The [projection and exchange basis](JOINT_SECTORS.md) keeps the
+3,602 profiles and all label groups. The initial `--lists` pilot
+stopped at the memory guard before the first iterate. The
+`--sectors` version has 49,382 coordinates, 14,413 equations,
+88,762 scalar inequalities and 8,161 Gram blocks. With the given
+proposal settings the reported number of nonzeros in the system
+matrix fell from 33,255,260 to 10,001,245 and in its triangular
+factor from 1,109,662,479 to 1,049,775,940.

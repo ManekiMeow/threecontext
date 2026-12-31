@@ -154,6 +154,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--sectors",
+        action="store_true",
+        help="list model in a basis adapted to the orthogonal subspaces",
+    )
+    mode.add_argument(
         "--lists",
         action="store_true",
         help="six-degree model with the new list restrictions",
@@ -190,10 +195,10 @@ def main():
     args = parser.parse_args()
     if not __debug__ or (args.compare and not args.file):
         parser.error("enable assertions and supply a file for comparison")
-    if args.lists:
+    if args.lists or args.sectors:
         import joint_six_profile
 
-        s = joint_six_profile.base()
+        s = joint_six_profile.base(sectors=args.sectors)
     elif args.two_x or args.balanced or args.hub:
         import joint_two_x
 

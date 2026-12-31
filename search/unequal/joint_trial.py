@@ -149,6 +149,7 @@ if __name__ == "__main__":
         "high": joint_high.base,
         "six": joint_six.base,
         "lists": joint_six_profile.base,
+        "sectors": lambda: joint_six_profile.base(sectors=True),
         "witness": lambda: joint_six.base(witness=True),
         "matched": lambda: joint_low.base(matched=True),
         "frames": joint_low.frames,

@@ -77,13 +77,9 @@ def diagnostic(s, x):
     return count
 
 
-def base():
+def base(*, sectors=False):
     """All four possible counts and every direction, with the new profile restrictions."""
-    import joint_endpoint
     import joint_five_cover
-    import joint_hub
-    import joint_same
-    import joint_selected
     import joint_six
     import joint_triples_cover as cover
     import joint_walk
@@ -102,6 +98,24 @@ def base():
     if any(True for p in s.views[eleven_order].rows(0, (6, 3))):
         vals = _moments(s, eleven_order, (6, 3))
         s.pos.append(270 * vals[0] - 100 * vals[4])
+    if sectors:
+        import joint_sectors
+
+        joint_sectors.apply(s)
+    else:
+        original(s)
+    if n != len(s.ids):
+        raise ValueError("unmatched variable")
+    s.dedup()
+    return s
+
+
+def original(s):
+    import joint_endpoint
+    import joint_hub
+    import joint_same
+    import joint_selected
+
     s.eq.extend(row for _, row in joint_endpoint.balances(s))
     for o in sorted(s.views):
         if o[1] <= o[2]:
@@ -118,7 +132,3 @@ def base():
             )
             s.blocks.append(block)
     joint_hub.reduced(s)
-    if n != len(s.ids):
-        raise ValueError("unmatched variable")
-    s.dedup()
-    return s
