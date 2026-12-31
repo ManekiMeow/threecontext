@@ -408,6 +408,11 @@ Proofs: [01-basic-bounds](exclusions/01-basic-bounds.md), [03-dimension-19](excl
   above (1 − ε)/9 by compactness. In fact [ε = 1/2500 works](search/unequal/RIGID_THREE.md)
   even at equality and in arbitrary sizes. Two such events facing eleven have one common
   neighbour and three private neighbours each in that context.
+* **[Two rigid events in (10,11,11)](search/unequal/RIGID_PAIR.md).** Each eleven has
+  a single common neighbour of the two rigid events in the ten. This neighbour sees
+  exactly two or three events in the opposite eleven. If either actual degree is two,
+  the nonzero overlaps between the two groups of four missed positions lie in a
+  rectangle of size at most two by three, up to transposition.
 * **Corollary 3.2.** In (10,10,10), (10,10,11) and (10,10,12) no event is rigid; in (10,11,11) only the 10-event context
   can contain one. *Idea:* a rigid event has neighbourhood weight 1/3 in a 10-event context, which forces three rigid
   events there.
