@@ -27,12 +27,15 @@ def profiles():
 ALLOWED = {(0, 2, 2, 0, 2, 0, 0, 4), (1, 2, 2, 0, 1, 0, 0, 4)}
 
 
-def system(counts):
+def system(counts, marks=3):
+    """Projection Gram matrices for marked rows and their column masks in two tens."""
+    if marks not in (3, 4) or len(counts) != 1 << marks or sum(counts) != 10:
+        raise ValueError("expected a count at each mask over ten columns")
     cells = [(s, m) for s, m in enumerate(counts) if m]
-    size = 1 + 3 * (3 + len(cells))
+    size = 1 + 3 * (marks + len(cells))
     basis = iter(tuple(int(i == j) for j in range(size)) for i in range(size))
     state = next(basis)
-    X = [tuple(next(basis) for _ in range(3)) for _ in range(3)]
+    X = [tuple(next(basis) for _ in range(3)) for _ in range(marks)]
     Y = [tuple(next(basis) for _ in range(3)) for _ in cells]
     eq, pos = [], []
 
@@ -69,8 +72,8 @@ def system(counts):
                 for z in (1, 2):
                     eq.append(sub(g(x[z], y[z]), g(x[0], y[z])))
     f, t, c = (rest(group) for group in zip(*X))
-    pos.append(sub(g(f, state), g(t, c), 6, 8))
-    pos.append(sub(g(state, state), g(f, state), 7, 9))
+    pos.append(sub(g(f, state), g(t, c), 9 - marks, 8))
+    pos.append(sub(g(state, state), g(f, state), 10 - marks, 9))
     for i, (f, t, c) in enumerate(X):
         for (u, _), (h, projected, d) in zip(cells, Y):
             eq.extend(
