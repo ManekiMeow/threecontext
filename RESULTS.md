@@ -225,6 +225,12 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   [at most two common neighbours in the first ten](search/unequal/SIX_TWINS.md).
   Their total degrees are at most eight each and at most 23 together.
   These further arguments are separate from the check above.
+* **[Far pairs (computer-assisted)](search/unequal/FAR_COVER.md).** In a ten, two events
+  without a common neighbour in either other context together miss at least five events
+  across those contexts. Three integer certificates suffice for arbitrary partner sizes.
+  If another context is a ten, each other context has at least one missed event.
+  Thus in (10,10,11) the two total degrees sum to at most 16. This includes extensions
+  with low degrees and does not require maximality.
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of
   the two remaining contexts. The proof uses 58 integer certificates of matrix order at most 43.

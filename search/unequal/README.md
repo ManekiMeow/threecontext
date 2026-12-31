@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[A far pair in a ten misses at least five events](FAR_COVER.md)** across the two other contexts combined, for arbitrary sizes. At 31 events the endpoints have combined total degree at most 16. This includes the low-degree cases.
+
 * **[All three remaining events see noncentral positions](SIX_EMPTY.md)** when a six starts in the eleven. The [matching proof](SIX_MATCHING.md) excludes the exception in Hall's theorem and forces exactly one extra neighbor of the common position.
 
 * **[A six starting in the eleven is the only six](SIX_MEET.md)** at minimum degree three. The [new exclusion](SIX_ORIGIN.md) supersedes this reduction and settles the entire direction independently of [the test with one six](JOINT_ONE.md).
