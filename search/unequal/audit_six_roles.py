@@ -330,6 +330,16 @@ def main():
     check(family)
     with gzip.open(family.FILE, "rt") as f:
         data = json.load(f, object_pairs_hook=unique)
+    expected = Counter()
+    for seq in family.groups(3):
+        for counts, _ in family.populations(seq):
+            ten = [inds(s) for s, n in counts.items() for _ in range(n)]
+            if any(sum(i in a for a in ten) == 6 for i in range(3)):
+                assert family.key(seq, counts) in data
+                expected[seq] += 1
+    assert expected == {(1, 3, 12): 3, (3, 5, 24): 2}
+    assert set(family.groups(4)) <= set(family.PROVED)
+    assert {(1, 2, 4), (1, 2, 5), (1, 3, 6)} <= set(family.PROVED)
     values = []
     inspected = 0
     for name, seq, counts, choices in family.cases():

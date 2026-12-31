@@ -14,6 +14,7 @@ FILE = Path(__file__).with_suffix(".json.gz")
 PROVED = (
     (1, 2, 4),
     (1, 2, 5),
+    (1, 3, 6),
     (1, 2, 12, 20),
     (1, 6, 10, 18),
     (1, 6, 10, 20),
@@ -197,11 +198,16 @@ def key(seq, counts):
     )
 
 
+def opposite_six(counts):
+    return any(sum(n for s, n in counts.items() if s >> i & 1) == 6 for i in range(3))
+
+
 def cases():
-    for seq in PROVED:
-        assert seq in groups(len(seq))
-        for counts, options in populations(seq):
-            yield key(seq, counts), seq, counts, options
+    for k in (3, 4):
+        for seq in groups(k):
+            for counts, options in populations(seq):
+                if seq in PROVED or (k == 3 and opposite_six(counts)):
+                    yield key(seq, counts), seq, counts, options
 
 
 def main():

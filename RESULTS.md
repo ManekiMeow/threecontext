@@ -217,7 +217,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   **Every event reaching six has exactly three neighbours on its other side.**
   For a six into the eleven, [the six possible four-row list types](search/unequal/SIX_INTO_ELEVEN.md)
   give [222 distributions of the opposite ten](search/unequal/SIX_ROLES.md), all excluded
-  by integer certificates. For a six from the eleven the common position
+  by integer certificates. Five more distributions exclude a contact between a six from
+  one ten into the eleven and a six from the opposite ten into the first.
+  For a six from the eleven the common position
   [has at most one neighbour outside the triple](search/unequal/SEVEN_LABELS.md).
   The remaining seven rows of the ten containing the triple have
   [strictly positive length-three overlap sums in both orders](search/unequal/SIX_RIM.md).

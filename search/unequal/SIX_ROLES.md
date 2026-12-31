@@ -13,7 +13,12 @@ $M_i=U\setminus N_B(y_i)$ by bits $1,2,4,8,16$.
 **Result. Every event seeing six in the eleven sees exactly three in the other ten.**
 Of those three neighbors, at most two can see four positions of $U$.
 If two do, the third must omit two positions different from both
-singleton omissions.
+singleton omissions. If two of the three lists are comparable,
+the three omissions must be $(1,3,12)$ up to relabeling.
+
+**A six from one ten into the eleven cannot be adjacent to a six
+from the opposite ten into the first.** Equivalently, every member
+of $Y$ sees at most five events of $A$.
 
 Together with the [six into a ten](SIX_ACROSS.md), this forces the
 directed degrees at **every** event attaining six to be $(6,3)$
@@ -96,6 +101,9 @@ Every actual example would give one of the tested systems.
 | ---: | --- | ---: | ---: |
 | 3 | $(1,2,4)$ | 1 | 1 |
 | 3 | $(1,2,5)$ | 5 | 5 |
+| 3 | $(1,3,6)$ | 15 | 15 |
+| 3 | $(1,3,12)$ with a six into $A$ | 3 | 3 |
+| 3 | $(3,5,24)$ with a six into $A$ | 2 | 2 |
 | 4 | $(1,2,12,20)$ | 14 | 14 |
 | 4 | $(1,6,10,18)$ | 7 | 7 |
 | 4 | $(1,6,10,20)$ | 32 | 32 |
@@ -107,8 +115,19 @@ This exhausts the [six four-row families](SIX_INTO_ELEVEN.md#four-lists-on-five-
 The final family has four omitted pairs along the path $8,2,1,4,16$,
 naming each position by its bit. The only other three-row family
 with at least two singleton omissions is $(1,2,12)$, giving the
-stated disjointness. No assumption on which six directions occur
-elsewhere is used beyond the cited bounds.
+stated disjointness. A comparable pair requires a singleton
+contained in a double omission. Among the ten three-row types only
+$(1,2,5),(1,3,6),(1,3,12)$ have such a pair.
+
+To check the last two three-row entries of the table, count the
+neighbors of each $y_i$ by summing the sizes of all classes with
+$i\in S$. Among all 179 distributions only five give a six.
+For $(1,3,12)$ their nonzero sizes in mask order $7,4,3,2,0$
+are $(2,1,k,4-k,3)$ for $k=1,2,3$. For $(3,5,24)$ they have
+sizes $(s,6-s,1,1,2)$ in mask order $7,4,2,1,0$, with $s=2,3$.
+Here the bits of a class encode membership in $Y$ in the displayed
+order, starting at bit 1. This covers every possible contact
+between the two kinds of six. It leaves nonadjacent pairs open.
 
 To keep the numerical proposals within memory, some tests used a
 principal submatrix of the largest Gram block. Insert zero rows
@@ -117,7 +136,7 @@ This leaves the integer contraction unchanged. The checker always
 works on the full blocks. No condition on the numerical solve or
 its choice of principal submatrix is needed for verification.
 
-Run `python3 -B -S six_roles.py`. All 228 upper bounds are strictly
+Run `python3 -B -S six_roles.py`. All 248 upper bounds are strictly
 negative. The largest is $-117994730855495594$. Regeneration is
 optional with `python3 -B six_roles.py --generate`. A surviving family
 need not be realizable.
@@ -145,4 +164,4 @@ initial four-row types the counts are 426 and 222. It compares all
 choices and permutations. Only the families in the table above are
 claimed excluded here. For those it also reconstructs the grouped
 conditions and compares two integer expansions of each certificate.
-This replay checked 4,025,941 ordered pairs of columns.
+This replay checked 4,258,115 ordered pairs of columns.

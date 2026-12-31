@@ -10,7 +10,7 @@ The [round 16 report](ROUND16.md) records the remaining alternatives, new restri
 
 The [round 15 report](ROUND15.md) closes the degree-three-through-five case with an [integer certificate for XYZ](joint_five_XYZ.json.gz). See the [proof and case split](JOINT_FIVE.md#exclusion-of-degrees-three-through-five) and [condition index](JOINT_INDEX.md). Earlier steps are recorded in [round 14](ROUND14.md), [round 13](ROUND13.md) and the [28 December checkpoint](CHECKPOINT31.md). The [joint model for unequal sizes](JOINT.md) develops the averaged conditions and positive controls.
 
-**At minimum degree three, every event with a six has exactly three neighbors on its other side.** The [case of a six into the eleven](SIX_ROLES.md) uses 222 integer certificates to exclude all four-neighbor partitions and six more for restrictions on triples.
+**At minimum degree three, every event with a six has exactly three neighbors on its other side.** The [case of a six into the eleven](SIX_ROLES.md) uses 222 integer certificates to exclude all four-neighbor partitions and 26 more for triples. A six between the tens cannot be adjacent to a six into the eleven from the opposite ten.
 
 ## New restrictions
 
