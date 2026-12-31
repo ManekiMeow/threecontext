@@ -113,3 +113,6 @@ or 1,377 up to symmetry. The count is unchanged by the degree
 availability check. The [3,602-profile solve](JOINT_SECTORS.md)
 uses the earlier tables. No existence assertion follows from
 surviving the filters.
+
+The [projected simplex test](SEVEN_LABELS.md) now gives
+$|J|\le1$, using the bounds above with $|J|=2$.

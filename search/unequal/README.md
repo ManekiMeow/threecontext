@@ -10,6 +10,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[At most one extra neighbor at the common position](SEVEN_LABELS.md)** in the companion pattern. A projected simplex on seven events forces at least six of them to meet the group of three events avoiding the triple.
+
 * **[Positive length-three path sums on seven rows](SIX_RIM.md)** when a six starts in the eleven at minimum degree three. The two orientations are strictly positive on all 21 pairs of rows outside its triple. The local degree bounds leave 3,584 ordered profiles.
 
 * **At most 21 of the 62 directed degrees are at most two** in any maximal triangle-free extension at 31 events. Count each direction separately. The bounds are [five in each ten](FIVE_DIRECTIONS.md) and [eleven in the eleven](ELEVEN_DIRECTIONS.md). An event with both degrees two has scaled probability $9p<.64$ in a ten and $9p<.648$ in the eleven.
