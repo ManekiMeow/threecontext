@@ -76,6 +76,7 @@ def report(s, x):
 
 def counts(s, x):
     """Report directed mean counts and unordered pair weights in the six models."""
+    import joint_catalog
     import six_profiles
     import six_rim
 
@@ -99,6 +100,8 @@ def counts(s, x):
                     category = "rim"
                 elif not all(seven(q) for q, _, _ in sym(*record)):
                     category = "common-position"
+                elif any(6 in d and 4 in d for _, d in joint_catalog.marks(record)):
+                    category = "four-six"
             pairs[category] += weight * factor
     print("directions of sixes", sorted(means.items()), "total", sum(means.values()))
     print(
@@ -125,6 +128,10 @@ def tables(name):
         return joint_six.profiles()
     if name == "hub":
         return joint_two_x.reduced()
+    if name == "only-eleven":
+        import joint_one
+
+        return joint_one.rows()
     if name == "sectors":
         import six_profiles
 
@@ -134,14 +141,14 @@ def tables(name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=["witness", "hub", "sectors"])
+    parser.add_argument("model", choices=["witness", "hub", "sectors", "only-eleven"])
     parser.add_argument("file", type=Path)
     args = parser.parse_args()
     with np.load(args.file, allow_pickle=False) as data:
         x = data["x"]
     s = unequal.build((10, 10, 11), records=tables(args.model), twice=True, star=True)
     print("using", len(s.ids), "base coordinates of", len(x), flush=True)
-    expected = {"sectors": 49382, "hub": 24865, "witness": 54984}
+    expected = {"only-eleven": 36730, "sectors": 49382, "hub": 24865, "witness": 54984}
     if len(x) != expected[args.model]:
         raise ValueError("Check file, model and proposal version")
     if args.model != "hub":

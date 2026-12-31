@@ -78,6 +78,11 @@ def main():
     source.add_argument("--load", type=Path, help="reuse the given proposal")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument(
+        "--only-eleven",
+        action="store_true",
+        help="all degrees at least three, with the only six starting in the eleven",
+    )
+    mode.add_argument(
         "--sectors",
         action="store_true",
         help="list model in a basis adapted to the orthogonal subspaces",
@@ -138,13 +143,18 @@ def main():
         args.witness
         or args.lists
         or args.sectors
+        or args.only_eleven
         or args.matched
         or args.frames
         or args.two_x
         or args.balanced
         or args.hub
     )
-    if args.lists or args.sectors:
+    if args.only_eleven:
+        import joint_one
+
+        s = joint_one.base()
+    elif args.lists or args.sectors:
         import joint_six_profile
 
         s = joint_six_profile.base(sectors=args.sectors)

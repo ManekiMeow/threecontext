@@ -77,7 +77,7 @@ def diagnostic(s, x):
     return count
 
 
-def base(*, sectors=False):
+def base(*, sectors=False, rows=None):
     """All four possible counts and every direction, with the new profile restrictions."""
     import joint_five_cover
     import joint_six
@@ -85,7 +85,9 @@ def base(*, sectors=False):
     import joint_walk
     import six_profiles
 
-    s = joint_six.base(witness=True, rows=six_profiles.current())
+    s = joint_six.base(
+        witness=True, rows=six_profiles.current() if rows is None else rows
+    )
     n = len(s.ids)
     apply(s)
     joint_walk.apply(s)

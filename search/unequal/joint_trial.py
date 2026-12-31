@@ -13,6 +13,7 @@ import joint_low
 import joint_neighbor_frame
 import joint_neighbor_projection
 import joint_neighbor_root
+import joint_one
 import joint_population
 import joint_same
 import joint_selected
@@ -148,6 +149,7 @@ if __name__ == "__main__":
     models = {
         "high": joint_high.base,
         "six": joint_six.base,
+        "only-eleven": joint_one.base,
         "lists": joint_six_profile.base,
         "sectors": lambda: joint_six_profile.base(sectors=True),
         "witness": lambda: joint_six.base(witness=True),

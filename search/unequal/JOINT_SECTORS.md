@@ -152,3 +152,15 @@ python3 -B joint_trial.py sectors sectors.npz
 
 If a certificate is produced, check it with
 `python3 -B -S joint_six.py --sectors --file sectors.json.gz --compare`.
+
+## First full attempt
+
+The original basis reached the memory guard before the first
+iteration. With the new basis the coefficient matrix of the
+factorization had 10,001,245 nonzeros, down from 33,255,260.
+The new run reached iteration 26 with about 13.3 GiB resident.
+It was interrupted during a workspace transition before saving a
+proposal. Its last reported primal residual was $3.23\,10^{-5}$.
+No certificate or conclusion about feasibility resulted. The next
+[test with a unique six](JOINT_ONE.md) uses the same basis on a
+smaller class and adds the reciprocal labels.
