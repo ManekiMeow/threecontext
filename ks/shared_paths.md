@@ -159,7 +159,7 @@ $1/2$ at every contact. A [six-sector construction](shared/route_b_lift.md)
 gives contacting transversals, all missing the same full basis, with
 minimum scores at most $2/3$. Every allowed contact has positive
 second moment in both examples. These are formal moment tables.
-The question for genuine rays is open. See the [scope and exact
+The [dimension-64 and dimension-192 examples](four64/README.md) answer the question for genuine rays. See the [scope and exact
 checks](shared/README.md) for what survives adding repeated-vertex
 identities of rays.
 

@@ -12,8 +12,8 @@ For this graph the [minimum hit score](../shared_paths.md) of **every**
 contacting pair equals $1/2$. A [second construction](route_b_lift.md)
 gives graphs of cover size $6n$ with contacting transversals, all missing
 one full orthogonality clique, with minimum scores at most $2/3$ at every
-contacting pair. Both conclusions concern the formal relaxation. The
-existence of a four-cover Kochen–Specker set remains open.
+contacting pair. Both conclusions concern the formal relaxation. Separate [real constructions](../four64/README.md) give actual
+four-cover Kochen–Specker sets on both routes.
 
 ## The implication being tested
 

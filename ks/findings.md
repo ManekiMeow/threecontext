@@ -1,6 +1,6 @@
 # How much dimension do four covering bases require?
 
-**The general existence problem is open.** The current bounds are **at least
+**Both routes have [real examples](four64/README.md), at dimensions 64 and 192 respectively.** The current bounds are **at least
 [10](nine.md)** for any four-cover Kochen–Specker set and **at least 21** if there is
 no pairwise nonorthogonal transversal. The first open dimension on the
 second route, where every transversal misses an internal basis, is ten.
@@ -28,7 +28,7 @@ an exact zero pattern alone would give a weaker conclusion.
 
 The [shared path examples](shared/README.md) show that the fourth-order
 path relaxation need not detect a strict gap, even with all clique
-remainders at both endpoints. Whether a true gap always exists is open.
+remainders at both endpoints. The genuine examples attain equality on both routes.
 
 In particular, on an uncolourable graph the [strict inequality
 $\xi_{\mathbb C}(G)\ge d+1$](dimension_bounds.md) holds whenever

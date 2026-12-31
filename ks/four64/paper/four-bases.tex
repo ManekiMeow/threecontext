@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,graphicx,microtype,fancyhdr}
+\usepackage[pdfencoding=auto,pdftitle={Four covering bases suffice for Kochen-Specker uncolourability}]{hyperref}
+\definecolor{ink}{HTML}{163448}
+\definecolor{accent}{HTML}{006F68}
+\definecolor{muted}{HTML}{526A79}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{accent} FOUR COVERING BASES}
+\fancyhead[R]{\sffamily\small\color{muted} Kochen--Specker sets}
+\fancyfoot[L]{\sffamily\small\color{muted} Research note \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage\ / 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.4pt}\linespread{1.045}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\sect}[1]{\par\addvspace{6pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}#1\par}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\Delta}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\done}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+\titleline{Four covering bases suffice for\\Kochen--Specker uncolourability}
+\textbf{Theorem 1.} There are four orthonormal bases in $\R^{64}$ whose 256 rays are distinct and for which every choice of one ray per basis contains an orthogonal pair.
+
+A Kochen--Specker (KS) colouring selects exactly one ray from every orthonormal basis contained in the set and never selects two orthogonal rays. The theorem rules out a colouring using the four displayed bases alone. We prove that four is optimal on page 2 and give an example with a different obstruction on page 3.
+
+\sect{A permutation of eight points}
+Let $V=\F^3$. All bit arithmetic is modulo two. Write $\odot$ for coordinatewise multiplication and $e_k$ for the $k$th coordinate vector. Put
+\[
+  \pi(u)=(u_1+u_2,\ u_2+u_3,\ u_1u_2+u_2u_3+u_3u_1).
+\]
+The first two outputs determine $u$ up to adding $111$, which flips the last output. Hence $\pi$ is a permutation. Its differences $\dd_k\pi(u)=\pi(u+e_k)+\pi(u)$ are
+\[
+ (1,0,u_2+u_3),\qquad (1,1,u_1+u_3),\qquad (0,1,u_1+u_2).
+\]
+Their sum is zero at every $u$. This will make six contact conditions incompatible.
+
+\sect{The four bases}
+Use the even-weight masks $\M=\{000,110,101,011\}$ and set $\eta_m=\ind_{\{m=000\}}$.
+For each mask $m$, take the 64 vectors labelled by $a,b\in V$. At coordinate $(x,u)\in V\times V$, set
+\begin{equation}
+ \boxed{\displaystyle v_{m,a,b}(x,u)=\frac18\,(-1)^{a\cdot x+b\cdot\pi(u)+x\cdot(m\odot u)+\eta_m u_1}.}
+\end{equation}
+For fixed $m$ the last two terms apply the same coordinate signs to all 64 vectors. Removing these signs and permuting $u$ by $\pi$ gives the normalized Walsh basis on $V\times V$.
+
+\sect{What a nonzero overlap requires}
+Choose one vector $v_m$ from each basis, with labels $a_m,b_m$. Summing first over $x$ gives
+\begin{equation}
+ \ip{v_m}{v_n}=\frac18
+ \sum_{\substack{u\in V\\(m+n)\odot u=a_m+a_n}}
+ (-1)^{(b_m+b_n)\cdot\pi(u)+(\eta_m+\eta_n)u_1}.
+\end{equation}
+Indeed, summing a binary character over the eight $x$ gives eight when its coefficient is zero and vanishes otherwise. Two distinct masks agree at a unique coordinate $k$. The sum in (2) is empty or consists of two terms differing in $u_k$. Thus all cross overlaps lie in $\{0,\pm1/4\}$ and the 256 rays are distinct.
+
+The squared overlaps with any basis sum to one. Each ray therefore contacts exactly 16 rays in each other basis, all with overlap magnitude $1/4$.
+\newpage
+\titleline{Six contacts would imply $0=1$}
+Suppose all six pairs contact, meaning that all their inner products are nonzero. For each coordinate $k$, equation (2) forces $a_{m,k}$ to be constant on the two masks with $m_k=0$, and likewise on the two with $m_k=1$. Let $c_k$ be the first value and $r_k$ the sum of the two values. Then
+\[
+ a_m=c+m\odot r\qquad (m\in\M).
+\]
+Thus a single $r\in V$ works for all six pairs. For a pair agreeing at coordinate $k$, the two surviving inputs in (2) are $r$ and $r+e_k$. Their signs must agree, so
+\begin{equation}
+ (b_m+b_n)\cdot\dd_k\pi(r)=(\eta_m+\eta_n)\ind_{\{k=1\}}.
+\end{equation}
+
+\includegraphics[width=\linewidth]{matchings.pdf}
+{\small\color{muted}\sffamily Each line represents one of the six equations. Its label gives the right-hand side.}
+
+Add (3) over all six pairs in $\F$. Each mask occurs once for each $k$, so the coefficient of every $b_m$ is $\dd_1\pi(r)+\dd_2\pi(r)+\dd_3\pi(r)=0$. Only the pair $000,011$ contributes on the right. This gives $0=1$, proving Theorem 1.\done
+
+\sect{Why three covering bases always admit a colouring}
+Take any three bases $A,B,C$ and fix $w\in A$. Give each ray $v$ of $B$ or $C$ weight $|\ip{w}{v}|^2$. For $S\subseteq B$ let $N(S)$ consist of the rays of $C$ contacting some member of $S$. Since $\operatorname{span}S\subseteq\operatorname{span}N(S)$, projecting $w$ shows that the weight of $S$ is at most that of $N(S)$. By the weighted Hall theorem there is a distribution on contacting pairs $b,c$ with exactly those marginals.
+
+Select $w,b,c$. Almost surely they are pairwise nonorthogonal. A selected ray occurring in another basis forces that same choice there. Each distinct ray therefore has its Born probability in state $w$. The number of selected rays in any internal basis is at most one, with expectation one. All bases are hit almost surely. This proves that four covers are necessary, also over $\mathbb C$.
+
+\sect{Consequence for the rank-constrained conjecture}
+Take the actual projections $P_v=vv^T$ and ordinary trace. Opposite repeats factor, and each path matrix at $v,w$ is the outer product of the scalars $v^TW_iw$, hence has rank at most one. Here $W_i$ ranges over the identity and the vertex projections. For projection endpoints $Q,R$, including clique remainders, and symmetric $f$, we have $\operatorname{tr}(QfRf)=\|QfR\|_F^2\ge0$. All the proposed tests hold on this uncolourable graph. Orthogonal direct sums give the same obstruction in every positive multiple of dimension 64, since a contacting transversal would lie in one summand.
+\newpage
+\titleline{One internal basis blocks every choice}
+\textbf{Theorem 2.} In $\R^{192}$ there are four orthonormal bases with pairwise nonorthogonal transversals, every one of which misses the same basis in their union.
+
+\sect{Mix three orthogonal copies}
+Call the four bases from (1) $A,B,C,D$ in mask order $000,110,101,011$. Write $t=(a,b)$ for a label and $\sigma(t)=(a,b+e_1)$. The vectors $C_t$ and $C_{\sigma(t)}$ have exactly the same contacts in $D$. Indeed the masks of $C,D$ agree at coordinate 3, and the first coordinate of $\dd_3\pi$ is zero. Whenever two terms survive in (2), either both signs change or neither changes.
+
+Take copies numbered $0,1,2$ in orthogonal summands, denoted by superscripts. Relabel $C$ in copy 1 only, so that $C_t^1$ is a copy of $C_{\sigma(t)}$. Use the following four bases, with $t$ running over all 64 labels and $R=2J_3/3-I_3$, where $J_3$ is all ones.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cover & Unmixed vectors & Mixed vectors\\
+\midrule
+First &$A_t^0$ & $(A_t^1\pm A_t^2)/\sqrt2$\\
+Second &$B_t^1$ & $(B_t^0\pm B_t^2)/\sqrt2$\\
+Third &$C_t^2$ & $(C_t^0\pm C_t^1)/\sqrt2$\\
+Fourth &None & $\sum_{j=0}^2 R_{sj} D_t^j$ for $s=0,1,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are orthonormal bases by the two-dimensional Hadamard transformations and orthogonality of $R$. Different covers use different sets of occupied copies for their vectors, so their rays are distinct.
+
+\sect{Why the unmixed basis blocks every transversal}
+The 192 unmixed vectors form a basis $L$. Suppose a pairwise nonorthogonal transversal uses an unmixed vector in copy $j$. All four choices must have a component there. Each pair of the first three choices overlaps in at most one copy, so all three contacts hold in copy $j$.
+
+The fourth vector uses a single $D$ label throughout. Each of the first three choices contacts it in at least one copy. Contact with that $D$ label is unchanged between the occupied copies, by the property of $\sigma$ for $C$ and identical labelling for $A,B$. Thus all six contacts hold in copy $j$, contradicting Theorem 1. Every transversal misses $L$.
+
+\sect{A transversal does exist}
+Let $o=(0,0)$ and $p=(0,e_1)$. Choose the plus signs at labels $p,o,o$ in the first three covers and $s=0,t=o$ in the fourth. In the first three covers the contributing pairs are $A_p,B_o$ in copy 2, $A_p,C_p$ in copy 1 and $B_o,C_o$ in copy 0. By (2), after scaling the four choices by $8\sqrt2,8\sqrt2,8\sqrt2,24$, the six inner products in pair order $12,13,14,23,24,34$ are $16,16,64,16,16,16$. All are nonzero.\done
+
+{\small\sffamily\color{muted} Exact integer checks in \texttt{verify.py} and \texttt{verify\_b.py} count zero transversals for Theorem 1 and 98,304 for Theorem 2. None of the latter meets $L$.}
+\end{document}

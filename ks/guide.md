@@ -1,12 +1,13 @@
 # The dimension gap for four covering bases
 
-**A four-cover Kochen–Specker set would need dimension at least ten.**
+**A four-cover Kochen–Specker set needs dimension at least ten.**
 This is a computer-assisted lower bound over the complex numbers.
 When no pairwise nonorthogonal transversal exists, the bound rises
-to 21. The existence question
-remains open on both routes.
+to 21. Real examples exist in [dimension 64](four64/README.md) on Route A
+and [dimension 192](four64/route_b.md) on Route B. The minimum dimension
+remains open.
 
-## What it would take to settle the problem
+## The dimension question
 
 Let $G$ prescribe orthogonality on four disjoint cliques of size $d$.
 An allowed contact is a pair of different vertices with no prescribed
@@ -28,8 +29,8 @@ The proposed covers give two inequalities in opposite directions.
 * A KS realization using these cliques as complete measurements needs
   exactly $d$ dimensions. Hence it requires $\xi_{\mathbb C}(G)\le d$.
 
-This turns the general nonexistence question into a precise conjecture.
-**Every uncolourable four-cover graph has $\xi_{\mathbb C}(G)>d$.**
+The [real examples](four64/README.md) disprove the conjecture that
+every uncolourable four-cover graph has $\xi_{\mathbb C}(G)>d$.
 In fact equality makes all prescribed $d$-cliques complete. Any colouring
 of the resulting rays would pull back to a graph colouring, even with
 extra zeros or repeated labels. Conversely a four-cover KS set would
@@ -92,7 +93,7 @@ On either route each pair admits weights with $\lambda<1$.
 at full cover dimension, with all clique remainders tested in pairs.
 The minimum scores are $1/2$ on the first family and at most $2/3$
 on the second. The first table violates an exact identity for rays.
-Thus these tests alone leave the KS question open.
+The actual examples pass these tests.
 
 There is a [limit to scalar tests](cycle_cancellation.md).
 Even in a system where every contact transversal is a colouring,

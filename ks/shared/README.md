@@ -24,7 +24,7 @@ to pass the positive semidefinite tests at *both* opposite pairs. The
 polarity of the unital controls those two descriptions of the same
 cycle. An expansion estimate then handles all the incomplete cliques.
 
-**The KS existence problem remains open.** In the first table an allowed
+**[Genuine KS examples](../four64/README.md) now exist on both routes.** In the first table an allowed
 contact of second moment $p$ has alternating fourth moment asymptotic to
 $2\delta p$ for fixed $\delta>0$. Rays would require $p^2$. Two further
 tests worth separating are the rank bound of two on each real path
@@ -33,7 +33,7 @@ two-letter words. Neither was a condition of the conjecture.
 
 The [rank-constrained question](../rank_paths/README.md) adds the
 repeat and rank conditions simultaneously. Its colouring implication
-remains open.
+fails even for the genuine examples.
 
 ## Independent finite calculations
 

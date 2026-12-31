@@ -1,6 +1,12 @@
 # Can the rank-two bound force a colouring?
 
-**Open.** The previous [shared path conjecture](../shared/README.md)
+**Disproved on both routes by real bases.** The [dimension-64 construction](../four64/README.md)
+has no contacting transversal. In [dimension 192](../four64/route_b.md)
+all transversals miss the same basis. The true moments have real
+vertex path rank at most one. The earlier attempts below explain
+why recovering a quantum model from the formal table is itself difficult.
+
+The previous [shared path conjecture](../shared/README.md)
 failed on both routes. Here we retain all its conditions, including
 every pair of incomplete-clique remainders. For four disjoint covers
 of size $d$ take $\tau(I)=d$, $\tau(P_x)=1$ and write $p_{xy}=\tau(P_xP_y)$.
@@ -17,7 +23,7 @@ are necessary for a realization by complex rays, since the path
 vectors at endpoints $x,z$ are complex numbers
 $\langle x|W_i|z\rangle$ with their real inner product.
 
-**Question.** Does every graph admitting such a table have four
+**Original question.** Does every graph admitting such a table have four
 mutually contacting vertices meeting every orthogonality clique of
 size $d$? This would treat lack of a transversal (Route A) and
 failure to meet all internal bases (Route B) together.
