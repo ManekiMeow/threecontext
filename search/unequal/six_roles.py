@@ -11,7 +11,7 @@ import six_into_eleven
 from six_from_eleven import Cover, verify
 
 FILE = Path(__file__).with_suffix(".json.gz")
-PROVED = ((1, 2, 4), (1, 2, 5), (1, 2, 12, 20), (1, 6, 10, 18))
+PROVED = ((1, 2, 4), (1, 2, 5), (1, 2, 12, 20), (1, 6, 10, 18), (3, 5, 6, 24))
 
 
 def groups(k):
@@ -129,7 +129,7 @@ def populations(seq):
             yield counts, options
 
 
-def model(seq, counts, options):
+def layout(seq, counts, options):
     k = len(seq)
     x = k + 1
     full = (1 << k) - 1
@@ -173,7 +173,11 @@ def model(seq, counts, options):
             g[x + j] = x + keys.index(code[s], 1)
         assert all(rel(i, j) == rel(g[i], g[j]) for i in g for j in g)
         autos.append(g)
-    z = Cover(n, c, rel, autos)
+    return n, c, rel, autos
+
+
+def model(seq, counts, options):
+    z = Cover(*layout(seq, counts, options))
     z.build()
     return z
 

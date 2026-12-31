@@ -93,15 +93,42 @@ Every actual example would give one of the tested systems.
 | 3 | $(1,2,5)$ | 5 | 5 |
 | 4 | $(1,2,12,20)$ | 14 | 14 |
 | 4 | $(1,6,10,18)$ | 7 | 7 |
+| 4 | $(3,5,6,24)$ | 41 | 41 |
 
 The only other three-row family with at least two singleton omissions
 is $(1,2,12)$, giving the stated disjointness. For four rows the
 [first of the six earlier families](SIX_INTO_ELEVEN.md#four-lists-on-five-positions)
 is the only one with two singleton omissions. The second four-row
 exclusion also removes the configuration with one singleton omission
-and three two-element omissions sharing a position.
+and three two-element omissions sharing a position. The third
+removes the case with three omissions forming a triangle on three
+positions and the fourth using the other two.
 
-Run `python3 -B -S six_roles.py`. All 27 upper bounds are strictly
+Run `python3 -B -S six_roles.py`. All 68 upper bounds are strictly
 negative. The largest is $-946830432120939063$. Regeneration is
 optional with `python3 -B six_roles.py --generate`. A surviving family
 need not be realizable.
+
+## Coverage check
+
+Use `python3 -B -S audit_six_roles.py` for the
+[independent reconstruction](audit_six_roles.py). It first builds
+the initial families from column masks. For each class $S$ it
+computes its largest possible contact set
+$$
+ H_S=U\setminus\bigcup_{i\in S}N_B(y_i).
+$$
+A subset of $H_S$ works for this class exactly when it hits
+every $N_B(y_i)$ for $i\notin S$. Thus whenever the class
+exists, $H_S$ itself works. For the degree and witness lower bounds
+alone all other events may take these largest sets. This permits a
+one-step check of the forced positions independent of the propagation
+loop.
+
+Across all ten initial three-row types the checker finds 282
+labelled distributions, or 179 after relabeling. Across all six
+initial four-row types the counts are 426 and 222. It compares all
+401 representatives, including the forced contacts, remaining subset
+choices and permutations. Only the families in the table above are
+claimed excluded here. For those it also reconstructs the grouped
+conditions and compares two integer expansions of each certificate.
