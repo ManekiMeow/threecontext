@@ -119,9 +119,13 @@ def audit_labels(old, z, sizes, table, root, limits):
         j, r = b
         return linear([(-q, old.gram(a, b))] + ([(q, C(t, i, j))] if r == t else []))
 
-    # Orbit sums followed by differences for the exchange of indices 2,3.
-    # The repeated b, D and y cells have the same ordering in both tests.
-    flip = next(g for g in old.autos if g[0:3] == [0, 2, 1])
+    # All source cells are fixed. Use the same first involution as seven_labels.
+    assert all(all(g[i] == i for i in root) for g in old.autos)
+    flip = next(
+        g
+        for g in old.autos
+        if any(g[i] != i for i in old.V) and all(g[g[i]] == i for i in old.V)
+    )
     sums = [[(1, None)]]
     diffs = []
     for i, t in cols:

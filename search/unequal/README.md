@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[The three neighbors opposite a six into the eleven have pairwise incomparable lists](SIX_INCOMPARABLE.md)** on both sides. This removes the last comparable omission pattern and its eleven distributions, leaving 123.
+
 * **[At most two companions of a six between tens at minimum degree three](SIX_TWO_COMPANIONS.md)** in a maximal extension at 31 events. Every other six from that ten must be a companion. The two triples in the opposite ten then meet in one or two positions if both occur.
 
 * **[If a far pair in a ten covers one context, it misses at least eight events in the other](FAR_SHARP.md)**. A real example from two copies of H33 attains eight in a triangle-free extension of sizes $(10,24,16)$.
