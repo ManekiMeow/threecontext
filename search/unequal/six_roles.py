@@ -11,7 +11,15 @@ import six_into_eleven
 from six_from_eleven import Cover, verify
 
 FILE = Path(__file__).with_suffix(".json.gz")
-PROVED = ((1, 2, 4), (1, 2, 5), (1, 2, 12, 20), (1, 6, 10, 18), (3, 5, 6, 24))
+PROVED = (
+    (1, 2, 4),
+    (1, 2, 5),
+    (1, 2, 12, 20),
+    (1, 6, 10, 18),
+    (1, 6, 10, 20),
+    (3, 5, 6, 24),
+    (3, 5, 9, 18),
+)
 
 
 def groups(k):

@@ -12,8 +12,8 @@ $M_i=U\setminus N_B(y_i)$ by bits $1,2,4,8,16$.
 
 **Result.** For $k=3$ at most two of the three rows can see four
 positions of $U$. If two do, the third must omit two positions
-different from both singleton omissions. For $k=4$ at most one
-of the four rows can see four positions of $U$.
+different from both singleton omissions. For $k=4$ all four rows see exactly three positions of $U$,
+and the four omitted pairs form a path on the five positions.
 
 ## Distributing the nine other events of A
 
@@ -93,19 +93,25 @@ Every actual example would give one of the tested systems.
 | 3 | $(1,2,5)$ | 5 | 5 |
 | 4 | $(1,2,12,20)$ | 14 | 14 |
 | 4 | $(1,6,10,18)$ | 7 | 7 |
+| 4 | $(1,6,10,20)$ | 32 | 32 |
 | 4 | $(3,5,6,24)$ | 41 | 41 |
+| 4 | $(3,5,9,18)$ | 42 | 42 |
 
 The only other three-row family with at least two singleton omissions
-is $(1,2,12)$, giving the stated disjointness. For four rows the
-[first of the six earlier families](SIX_INTO_ELEVEN.md#four-lists-on-five-positions)
-is the only one with two singleton omissions. The second four-row
-exclusion also removes the configuration with one singleton omission
-and three two-element omissions sharing a position. The third
-removes the case with three omissions forming a triangle on three
-positions and the fourth using the other two.
+is $(1,2,12)$, giving the stated disjointness. For four rows, of
+[the six earlier families](SIX_INTO_ELEVEN.md#four-lists-on-five-positions)
+only $(3,5,10,20)$ remains. Its omitted pairs are the consecutive
+pairs along the path $8,2,1,4,16$, naming each position by its bit.
 
-Run `python3 -B -S six_roles.py`. All 68 upper bounds are strictly
-negative. The largest is $-946830432120939063$. Regeneration is
+To keep the numerical proposals within memory, some tests used a
+principal submatrix of the largest Gram block. Insert zero rows
+and columns in the triangular factor at every omitted index.
+This leaves the integer contraction unchanged. The checker always
+works on the full blocks. No condition on the numerical solve or
+its choice of principal submatrix is needed for verification.
+
+Run `python3 -B -S six_roles.py`. All 142 upper bounds are strictly
+negative. The largest is $-615761622017060943$. Regeneration is
 optional with `python3 -B six_roles.py --generate`. A surviving family
 need not be realizable.
 
