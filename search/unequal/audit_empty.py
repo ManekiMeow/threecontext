@@ -28,7 +28,7 @@ ag = [[x], [c]] + list(D.values())
 bg = [[i] for i in sorted(U)]
 
 
-def check(z, groups, J, L):
+def check(z, groups, J, L=None, marked=None):
     g = [[None] * 31 for _ in range(31)]
 
     def row(i, context, target):
@@ -57,6 +57,17 @@ def check(z, groups, J, L):
         row(f, B, {star, 25, 26})
         for i, s in enumerate(L):
             row(i + 25, T, s)
+    if marked is not None:
+        K, H, forced = marked
+        assert not K & J
+        row(c, T, Y | K)
+        row(c, B, W - H)
+        for i in K:
+            row(i, W - H, set())
+            if len(K) == 1:
+                row(i, H, H)
+        for b, (allowed, required) in forced.items():
+            row(b, required | (E - allowed), required)
     assert sorted(i for r in groups for i in r) == list(range(31))
 
     def grouped(a, b):
