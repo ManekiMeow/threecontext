@@ -202,18 +202,20 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   partition of the first ten, excluded by [ten small integer certificates](search/unequal/seven_shadow.py).
   Together with the [four-unit bound](search/unequal/JOINT.md#four-units-above-five-when-all-degrees-are-at-least-three)
   and Theorem 1.19 this leaves one to four events reaching six.
-  [At most one of them can belong to the eleven](search/unequal/UNIQUE_TRIPLE.md).
-  In that case its three neighbours in the other ten each see exactly four in the eleven.
-  The [only other event seeing that same triple](search/unequal/SIX_COMPANION.md)
-  sees at most four in the first ten and at most eight in total.
-  The ten containing the triple has [no comparable neighbour lists](search/unequal/SIX_COMPANION.md#an-antichain-on-the-entire-ten-containing-the-triple)
-  towards either context. The [four positions missed by the six](search/unequal/SIX_COMPANION.md#the-four-positions-missed-by-the-six)
-  also have incomparable lists and each sees at most four members of the eleven.
+  **[None of them can belong to the eleven](search/unequal/SIX_ORIGIN.md).**
+  In that direction the [companion argument](search/unequal/SIX_COMPANION.md)
+  forces a triple in one ten and four positions in the other.
+  A [projected simplex](search/unequal/SEVEN_LABELS.md) and
+  [six coverage certificates](search/unequal/SIX_EMPTY.md) allow a reduction
+  by Hall's theorem. [Nine certificates](search/unequal/SIX_MATCHING.md) force
+  a perfect matching. Four final certificates exclude every remaining case.
+  In particular the neighbours of any event of the eleven in one ten must
+  collectively see at least five events in the other ten, even before maximal
+  completion if all directed degrees are already at least three.
   Every event seeing six members of a ten [sees exactly three in the remaining context](search/unequal/SIX_ACROSS.md).
   The [same-direction](search/unequal/SIX_DISJOINT.md) and [opposite-direction](search/unequal/SIX_ADJACENT.md)
   exclusions allow **at most one six between the tens, counting both directions together**.
-  These two possibilities [cannot coexist](search/unequal/SIX_INTO_TENS.md). Hence **at most
-  one of the 42 directed degrees pointing into tens can be six**.
+  Any further six must point into the eleven.
   **Every event reaching six has exactly three neighbours on its other side.**
   For a six into the eleven, [the six possible four-row list types](search/unequal/SIX_INTO_ELEVEN.md)
   give [222 distributions of the opposite ten](search/unequal/SIX_ROLES.md), all excluded
@@ -222,12 +224,6 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   The three neighbours of a six into the eleven in the opposite ten have
   [at most two common neighbours in the first ten](search/unequal/SIX_TWINS.md).
   Their total degrees are at most eight each and at most 23 together.
-  **[A six from the eleven is the only six](search/unequal/SIX_MEET.md)**.
-  Indeed, 28 integer certificates exclude any second six into the eleven.
-  For a six from the eleven the common position
-  [has at most one neighbour outside the triple](search/unequal/SEVEN_LABELS.md).
-  The remaining seven rows of the ten containing the triple have
-  [strictly positive length-three overlap sums in both orders](search/unequal/SIX_RIM.md).
   These further arguments are separate from the check above.
 * **Low degrees (computer-assisted).** In a ten, [at most five events](search/unequal/FIVE_COMBINED.md)
   can have a degree at most two, counting both directions together. This holds for arbitrary sizes of

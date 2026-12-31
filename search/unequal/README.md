@@ -10,13 +10,15 @@ The [round 16 report](ROUND16.md) records the remaining alternatives, new restri
 
 The [round 15 report](ROUND15.md) closes the degree-three-through-five case with an [integer certificate for XYZ](joint_five_XYZ.json.gz). See the [proof and case split](JOINT_FIVE.md#exclusion-of-degrees-three-through-five) and [condition index](JOINT_INDEX.md). Earlier steps are recorded in [round 14](ROUND14.md), [round 13](ROUND13.md) and the [28 December checkpoint](CHECKPOINT31.md). The [joint model for unequal sizes](JOINT.md) develops the averaged conditions and positive controls.
 
+**[No six starts in the eleven](SIX_ORIGIN.md)** if every directed degree is at least three. In a maximal triangle-free extension satisfying this hypothesis, one to four events must reach six. They all belong to tens. At most one six goes between the tens.
+
 **At minimum degree three, every event with a six has exactly three neighbors on its other side.** The [case of a six into the eleven](SIX_ROLES.md) uses 222 integer certificates to exclude all four-neighbor partitions and 26 more for triples. A six between the tens cannot be adjacent to a six into the eleven from the opposite ten.
 
 ## New restrictions
 
 * **[All three remaining events see noncentral positions](SIX_EMPTY.md)** when a six starts in the eleven. The [matching proof](SIX_MATCHING.md) excludes the exception in Hall's theorem and forces exactly one extra neighbor of the common position.
 
-* **[A six starting in the eleven is the only six](SIX_MEET.md)** at minimum degree three. This makes [the test with one six](JOINT_ONE.md) sufficient to address this entire direction. If there are multiple sixes they all start in tens.
+* **[A six starting in the eleven is the only six](SIX_MEET.md)** at minimum degree three. The [new exclusion](SIX_ORIGIN.md) supersedes this reduction and settles the entire direction independently of [the test with one six](JOINT_ONE.md).
 
 * **[At most two common neighbors of a triple](SIX_TWINS.md)** for an event in a ten seeing six in the eleven. Its three neighbors in the opposite ten have total degrees at most eight each and at most 23 together. This excludes 19 of the 153 remaining partitions.
 

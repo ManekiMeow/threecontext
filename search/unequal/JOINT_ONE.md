@@ -1,4 +1,6 @@
-# The only six starts in the eleven
+# Joint test when the only six starts in the eleven
+
+**Update.** The [local proof](SIX_ORIGIN.md) now excludes this entire direction independently of the joint test.
 
 [Constructor](joint_one.py) · [Proposal](joint_high_solve.py) · [Checker](joint_six.py)
 

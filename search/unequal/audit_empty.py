@@ -5,8 +5,6 @@ import json
 from collections import Counter
 from itertools import permutations
 
-from verify import residual
-
 import six_empty as proof
 from audit_across import conditions
 from audit_five import expand, unique
@@ -115,6 +113,8 @@ def empty():
 
 
 def audit(file, cases):
+    from verify import residual
+
     with gzip.open(file, "rt") as fp:
         data = json.load(fp, object_pairs_hook=unique)
     total = 0

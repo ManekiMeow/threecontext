@@ -26,8 +26,12 @@ def key(mode, k, h, j):
 
 
 def entry(mode, r, b):
-    if mode == "hall":
-        return 1 if r == b else None
+    if mode in ("hall", "pair"):
+        if r == b:
+            return 1
+        if mode == "pair" and min(r, b) > 0:
+            return 0
+        return None
     return (int(mode[b]) >> r) & 1
 
 

@@ -18,15 +18,9 @@ def reconstruct(k, h):
     old = star(k, h, 2, 0)
     checked = conditions(old, sizes, table, order=(10, 11, 10))
     z = seven_labels.system(k, h)
-    assert z.autos == old.autos and z.n == sizes
-    assert z.pos == old.pos and z.blocks[: len(old.blocks)] == old.blocks
-    assert all(z.ids[name] == id_ for name, id_ in old.ids.items())
-    new = set(z.ids) - set(old.ids)
-
     # Read the positions using the independent contact table.
     root = (3, 4, 5)
     assert sizes[3:6] == [k, 2, 5 - k]
-    q = lcm(k, 2, 5 - k)
     companion, E, star_pos = 7, 11, 15
     limits = {companion: (k, k), E: (3, 4), star_pos: (2, 2)}
     for y in range(3):
@@ -35,7 +29,21 @@ def reconstruct(k, h):
         limits[b] = (1, 3)  # two Y contacts
     for w in range(16, 18):
         limits[w] = (3, 5)  # no Y contacts
-    assert set(limits) == {t for t in range(18) if any(table[t][i] != 0 for i in root)}
+    return z, checked, audit_labels(old, z, sizes, table, root, limits)
+
+
+def audit_labels(old, z, sizes, table, root, limits):
+    """Reconstruct a simplex on seven events with each source cell fixed."""
+    assert sum(sizes[i] for i in root) == 7
+    q = lcm(*(sizes[i] for i in root))
+    assert z.autos == old.autos and z.n == sizes
+    assert z.pos == old.pos and z.blocks[: len(old.blocks)] == old.blocks
+    assert all(z.ids[name] == id_ for name, id_ in old.ids.items())
+    new = set(z.ids) - set(old.ids)
+
+    assert set(limits) == {
+        t for t in range(len(sizes)) if any(table[t][i] != 0 for i in root)
+    }
     masks = {t: [i for i in root if table[t][i] != 0] for t in limits}
 
     # Reconstruct the inner products using C = seven times the inverse-count
@@ -112,6 +120,7 @@ def reconstruct(k, h):
         return linear([(-q, old.gram(a, b))] + ([(q, C(t, i, j))] if r == t else []))
 
     # Orbit sums followed by differences for the exchange of indices 2,3.
+    # The repeated b, D and y cells have the same ordering in both tests.
     flip = next(g for g in old.autos if g[0:3] == [0, 2, 1])
     sums = [[(1, None)]]
     diffs = []
@@ -134,7 +143,7 @@ def reconstruct(k, h):
         assert len(expected) == len(actual)
         for i, j in product(range(len(expected)), repeat=2):
             assert expected[i][j] == linear([(1, actual[i][j])])
-    return z, checked, sum(len(b) ** 2 for b in B)
+    return sum(len(b) ** 2 for b in B)
 
 
 def main():
