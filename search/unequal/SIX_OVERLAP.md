@@ -148,3 +148,36 @@ It checked 1,252,925 ordered column pairs. The largest of the 71
 integer upper bounds including residuals was $-55871326990779780$.
 Optional numerical generation uses `python3 -B six_overlap.py --generate`.
 It is separate from checking the published integers.
+
+## If four sixes from one ten use the fewest possible neighbors
+
+Suppose four members of $A$ see six in $B$. Their four triples use
+at least six members of $T$, since the sum of their sizes is 12
+and the sum of pairwise intersections is at most six. Equality
+requires every pair to meet once and no position to be in three
+triples. Thus the six members of $T$ are indexed by the edges of a
+complete graph on the four roots, each root using its three incident
+edges.
+
+**In this equality case the four roots have exactly four common
+neighbors in the eleven. Of the six members of $T$, at most one
+sees four members of the eleven and all others see three.**
+
+Let $U$ be the union of the four five-sets $U_i$ missed by the
+roots in $B$. This is precisely the set reached by the six edge
+positions, so $|U|\ge7$ by [strict expansion](SHIFTED_HALL.md).
+For $b\in U$ let $m_b$ count the five-sets containing $b$.
+Each such $b$ sees some edge position, so $2\le m_b\le4$.
+Every edge position seeing $b$ has both ends among these $m_b$
+roots. Therefore the number of contacts from the six positions
+to $U$ is at most
+$$
+ \sum_{b\in U}\min\left(5,\binom{m_b}{2}\right)
+ =\sum_{b\in U}(2m_b-3)=40-3|U|,
+$$
+where five uses the [exclusion of a six from the eleven](SIX_ORIGIN.md).
+The minimum degree gives at least 18 contacts, so $|U|=7$ and
+there are at most 19 contacts. This proves both assertions.
+The four common neighbors each see at least three of the other
+four members of $T$ and none of the six edge positions. It remains
+open whether even this equality case is possible.

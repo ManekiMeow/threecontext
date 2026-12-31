@@ -111,3 +111,15 @@ These share some underlying code and earlier results. They check
 the arithmetic and the indicated models, without replacing review
 of the mathematical reductions. The sparse basis and label controls
 include H33 and labeled refinements.
+
+## Best next test
+
+Test a single six between tens first, with zero, one or two companions.
+The partition on its four missed positions persists without any other
+six. For repetitions into the eleven use the new capacity one in
+the [marked pair inequality](SIX_PROFILES.md#matrix-inequality).
+If four such events in one ten use only six positions in the other,
+[the last counting argument](SIX_OVERLAP.md#if-four-sixes-from-one-ten-use-the-fewest-possible-neighbors)
+forces exactly four common neighbors in the eleven. The separate
+low-degree branch still needs a test rooted at a degree one or two
+that permits large reverse degrees.
