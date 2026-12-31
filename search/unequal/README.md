@@ -16,6 +16,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[98 distributions remain opposite a six into the eleven](SIX_TRIPLES.md)** after 25 additional direct tests. Of these, 46 allow a second common neighbor of the triple, required if the same source has a six between the tens.
+
 * **[The three neighbors opposite a six into the eleven have pairwise incomparable lists](SIX_INCOMPARABLE.md)** on both sides. This removes the last comparable omission pattern and its eleven distributions, leaving 123.
 
 * **[At most two companions of a six between tens at minimum degree three](SIX_TWO_COMPANIONS.md)** in a maximal extension at 31 events. Every other six from that ten must be a companion. The two triples in the opposite ten then meet in one or two positions if both occur.
