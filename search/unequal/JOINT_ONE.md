@@ -9,6 +9,9 @@ directed degree five. By [Theorem 1.19](JOINT_FIVE.md#exclusion-of-degrees-three
 [the upper bound](SEVEN_SHADOW.md) and [uniqueness](SIX_INTO_TENS.md),
 exactly one event has a six. It belongs to the eleven.
 
+By the [exclusion of a second six](SIX_MEET.md), this now covers
+every minimum-three case with a six starting in the eleven.
+
 Start with the [list model](SIX_PROFILES.md#joint-test-on-the-reduced-tables)
 and use the [sparse projection basis](JOINT_SECTORS.md). Apply the
 [rim restrictions](SIX_RIM.md), remove all pairs where either ten

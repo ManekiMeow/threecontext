@@ -222,6 +222,8 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   The three neighbours of a six into the eleven in the opposite ten have
   [at most two common neighbours in the first ten](search/unequal/SIX_TWINS.md).
   Their total degrees are at most eight each and at most 23 together.
+  **[A six from the eleven is the only six](search/unequal/SIX_MEET.md)**.
+  Indeed, 28 integer certificates exclude any second six into the eleven.
   For a six from the eleven the common position
   [has at most one neighbour outside the triple](search/unequal/SEVEN_LABELS.md).
   The remaining seven rows of the ten containing the triple have

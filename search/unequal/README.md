@@ -14,6 +14,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[A six starting in the eleven is the only six](SIX_MEET.md)** at minimum degree three. This makes [the test with one six](JOINT_ONE.md) sufficient to address this entire direction. If there are multiple sixes they all start in tens.
+
 * **[At most two common neighbors of a triple](SIX_TWINS.md)** for an event in a ten seeing six in the eleven. Its three neighbors in the opposite ten have total degrees at most eight each and at most 23 together. This excludes 19 of the 153 remaining partitions.
 
 * **[At most one extra neighbor at the common position](SEVEN_LABELS.md)** in the companion pattern. A projected simplex on seven events forces at least six of them to meet the group of three events avoiding the triple.
