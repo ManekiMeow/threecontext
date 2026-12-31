@@ -54,3 +54,24 @@ python3 -B joint_label_trial.py only-eleven one.npz
 Use fresh filenames. If the certificate is written, verify with
 `python3 -B -S joint_six.py --only-eleven --file one.json.gz --compare`.
 A saved numerical proposal alone gives no exclusion.
+
+## Outcome on 31 December
+
+The narrower solve reached its time limit after 32 iterations and
+5,122 seconds of solver time. The limit is checked between iterations.
+Peak sampled process RSS was 7,996,948 KiB. The reported primal and dual
+shifts were about $0.00022001$ and $0.00021336$, with relative residuals
+$4.45\cdot 10^{-6}$ and $5.51\cdot 10^{-4}$. After polishing, integer
+rounding and charging the residuals, the upper bound in units of
+$2^{-50}$ was **positive**,
+$9830750997454711348891886480362405177699$. The verifier rejected it.
+
+The saved iterate is also unsuitable as a feasible point. With the
+additional column refinement and taking the smallest eigenvalue over
+label scales $(1,1),(2,1),(1,2)$, 28 of 28 hit families and 27 of 28
+miss families fell below $-10^{-5}$, both with and without partial
+centering. These diagnostics say nothing decisive about feasibility
+of the original relaxation. The [local proof](SIX_ORIGIN.md) uses
+neither this solve nor its diagnostics. The run used a development
+driver whose generated linear and matrix forms were compared with
+the published constructor before interpreting the output.
