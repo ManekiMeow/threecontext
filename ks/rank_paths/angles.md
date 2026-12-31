@@ -132,3 +132,33 @@ $tsq^4-2mA\mid 8m^2A^3$, impossible for large $q$ because the left
 side is at least of order $q^{10}$ and the right side is of order
 $q^9$. The exclusion holds simultaneously for all positive integers
 $t$ and both routes.
+
+## The two finite witnesses with varying triangle data
+
+The actual [finite tables](../shared/multiplier.md) at $1801,3457$
+also cannot be repaired by changing the fourth moments, for a
+different local reason. Use endpoints with labels $0,1$ in different
+covers and one further cover. Write $T_y=k\tau(0,y,1)$ for the
+stored triangle entry. Normalize each nonzero middle vector to length
+one and take the identity direction as horizontal. The horizontal
+coordinate is $\sqrt k\,T_y$. Hence the remaining coordinate is
+$$
+ \pm \sqrt{1-k T_y^2}.
+$$
+Completeness requires exactly zero vertical sum. This condition
+uses no symmetry of the fourth moments or of the sign choices.
+
+The [integer check](finite.py) reads the triangle entries directly.
+When $T_y=N_y/D$, enclose $D$ times the vertical magnitude between
+$\lfloor\sqrt{D^2-kN_y^2}\rfloor$ and that integer plus one.
+At 1801 the 29 terms fall into six groups of equal magnitudes.
+Enumerating the possible signed counts in each group gives absolute
+sum of the rounded integers at least $6099901$. The total rounding
+error is less than $29$, so the absolute vertical sum exceeds
+$6099872/6000000000>0.001$. At 3457, even 33 copies of the smallest
+lower bound exceed 32 copies of the largest upper bound. The absolute
+vertical sum is larger than $0.443$.
+
+These strict gaps also exclude perturbations with total absolute
+change in the vertical magnitudes below the respective bounds.
+The argument leaves open larger changes to the first three orders.

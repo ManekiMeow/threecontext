@@ -42,6 +42,8 @@ is difficult.
   either asymptotic counterexample is impossible, even with arbitrary
   fourth moments. The two planar descriptions of the same squares
   force an integer divisibility condition that fails in both families.
+  A separate signed-sum check excludes keeping the varying triangle
+  data of the two stored finite witnesses.
 * [Cycling three covers](cycle.md). On the six sixth-power graphs,
   a positive table cannot be invariant under even one three-cycle of
   the covers. All nonzero probabilities may vary. There are also
