@@ -14,6 +14,8 @@ The [round 15 report](ROUND15.md) closes the degree-three-through-five case with
 
 ## New restrictions
 
+* **[At most two common neighbors of a triple](SIX_TWINS.md)** for an event in a ten seeing six in the eleven. Its three neighbors in the opposite ten have total degrees at most eight each and at most 23 together. This excludes 19 of the 153 remaining partitions.
+
 * **[At most one extra neighbor at the common position](SEVEN_LABELS.md)** in the companion pattern. A projected simplex on seven events forces at least six of them to meet the group of three events avoiding the triple.
 
 * **[Positive length-three path sums on seven rows](SIX_RIM.md)** when a six starts in the eleven at minimum degree three. The two orientations are strictly positive on all 21 pairs of rows outside its triple. The local degree bounds leave 3,584 ordered profiles.

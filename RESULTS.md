@@ -219,6 +219,9 @@ edges have overlap zero). Count the neighbours of every event in each of the two
   give [222 distributions of the opposite ten](search/unequal/SIX_ROLES.md), all excluded
   by integer certificates. Five more distributions exclude a contact between a six from
   one ten into the eleven and a six from the opposite ten into the first.
+  The three neighbours of a six into the eleven in the opposite ten have
+  [at most two common neighbours in the first ten](search/unequal/SIX_TWINS.md).
+  Their total degrees are at most eight each and at most 23 together.
   For a six from the eleven the common position
   [has at most one neighbour outside the triple](search/unequal/SEVEN_LABELS.md).
   The remaining seven rows of the ten containing the triple have
