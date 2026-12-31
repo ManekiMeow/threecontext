@@ -31,6 +31,10 @@ tests worth separating are the rank bound of two on each real path
 matrix between rays and positivity of a joint Gram matrix on all ordered
 two-letter words. Neither was a condition of the conjecture.
 
+The [rank-constrained question](../rank_paths/README.md) adds the
+repeat and rank conditions simultaneously. Its colouring implication
+remains open.
+
 ## Independent finite calculations
 
 * [Sixth powers](multiplier.md) at 1801 and 3457 give rational witnesses

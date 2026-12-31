@@ -1,0 +1,103 @@
+# Why changing only the fourth moments fails on both routes
+
+Take four copies of a loopless $k$-regular contact graph $F$, with
+contacts only between different covers and adjacent labels. Suppose
+adjacent labels have $h>0$ common neighbours. Consider also the
+[six-sector lift](../shared/route_b_lift.md) with arbitrary within-sector
+bijections. Use $m=1$ for the original graph and $m=3$ for the lift.
+
+**Hypothesis.** Keep the pair moments $p=1/(mk)$ on contacts and the
+triangle moments $p/h$ on every triangle in a single original block.
+For the lift, we do not need to prescribe the moments of triangles
+spanning different blocks. These data include the first three orders
+of the previous unital counterexamples. No symmetry, even within
+blocks, is required of the fourth moments.
+
+**Test.** Suppose that for some $a$ the bipartite double cover of
+$F[N(a)]$ is connected. A [rank-constrained table](README.md) with
+the specified lower moments requires
+$$
+ h^2>mk,\qquad
+ \frac{4(h^2-mk)}{\gcd(h^2,4mk)}\ \Big|\ k.                         \tag{1}
+$$
+
+## Proof
+
+Use two copies $x,z$ of label $a$ in distinct covers. In the lift,
+choose the block $0013$ and its sectors $(1,0),(2,1)$, with cover
+numbers starting at zero. The only common neighbouring sectors are
+$(0,0),(3,3)$ in that same block, by [direct enumeration](angles.py).
+Thus the only nonzero middle vectors for $x,z$ are indexed by the
+two remaining copies of $N(a)$ in the block. Each has length $p$
+by the repeat condition. In either remaining cover the $k$ vectors
+sum to zero, since the identity vector has squared norm $p_{xz}=0$.
+Divide them by $p$ to get unit vectors in a real plane.
+
+Consider an edge $b,c$ between these two copies of $N(a)$.
+Read the same fourth moment at the opposite endpoints $b,c$.
+The middle vectors for $x,z$ there, normalized to unit length, each
+have correlation
+$$
+ \gamma=\frac{p/h}{p\sqrt p}=\frac{\sqrt{mk}}{h}
+$$
+with the normalized identity vector. This is impossible for $\gamma>1$.
+For $\gamma=1$ the vectors coincide and connectivity makes a zero sum
+impossible. Otherwise put $\theta=\arccos\gamma$. In a plane their
+mutual correlation is either $1$ or $\cos(2\theta)$. The same
+correlation holds on the original edge by cyclicity and the equal
+normalizations.
+
+Identify the plane with $\mathbb C$. Starting from one unit vector,
+along every edge we can rotate by $0,2\theta$ or $-2\theta$. By
+connectivity all unit vectors are powers of $u=\exp(2i\theta)$ up
+to a common rotation. A zero sum of $k$ of them gives an integer
+polynomial $f(u)=0$ with $f(1)=k$ after removing negative powers.
+As $u$ is nonreal, its primitive quadratic polynomial is
+$$
+ \frac{h^2 X^2-(4mk-2h^2)X+h^2}{\gcd(h^2,4mk)}.
+$$
+It divides $f$ in the integers by Gauss's lemma. Evaluating at one
+gives (1).
+
+## The unital family
+
+In the [Hermitian unital graphs](../shared/unital.md) let
+$A=(q+1)(q^2-1)$, $k=2sA$, $h=q^2s$, with
+$4s=2^{\lceil6\log_2(q+1)\rceil}$. The local graph is $h$-regular.
+Its nonconstant eigenvalues are $O(h/\sqrt q)$ by (5) there, so
+for sufficiently large $q$ it is connected and nonbipartite. This
+is equivalent to connectivity of its bipartite double cover.
+
+The divisor in (1) is
+$$
+ \frac{4H}{g},\qquad H=s q^4-2mA,\qquad g=\gcd(s q^4,8m A).
+$$
+The odd part of $H$ is coprime to $k$, since $s$ is a power of
+two and $q$ is coprime to $A$. For large $q$, $s>2mA$ so the
+power of two dividing $H$ is exactly the power dividing $2mA$.
+Consequently the odd part of $H$ is at least $H/(2mA)>8mA\ge g$.
+It cannot divide $gk$, as (1) would require. This excludes the
+proposed repair in both families for all sufficiently large $q$.
+
+## Sixth powers
+
+For the sixth-power graphs the local graph at zero is the
+multiplicative Cayley graph on the sixth powers with generators
+$H\cap(1+H)$, here writing $H$ for that subgroup. The [check](angles.py)
+reaches the whole subgroup by walks of a single common length,
+which implies the required connectivity. The last two columns give
+the required divisor. None divides $k$.
+
+| Prime | $k$ | $h$ | Original | Lift |
+|---:|---:|---:|---:|---:|
+| 1801 | 300 | 29 | 2164 | $\gamma>1$ |
+| 1933 | 322 | 36 | 487 | 55 |
+| 2089 | 348 | 47 | 7444 | 4660 |
+| 2281 | 380 | 39 | 4564 | 508 |
+| 2341 | 390 | 44 | 773 | 383 |
+| 3457 | 576 | 65 | 14596 | 9988 |
+
+The finite [rational witnesses](../shared/multiplier.md) have varying
+triangle moments. The uniform triangle test alone does not exclude
+those lower-order data. See the [three-cycle obstruction](cycle.md)
+for a different hypothesis which allows variable triangle moments.

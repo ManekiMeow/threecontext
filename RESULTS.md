@@ -4136,6 +4136,16 @@ satisfying that identity with restricted families of clique endpoints. At 1801 a
 real path matrices at contacts have ranks 57 and 129 respectively. Complex rays permit rank at
 most two. The existence of actual four-cover KS sets remains open.
 
+**[Rank-constrained shared paths](ks/rank_paths/README.md).** Add opposite-repeat factorization
+and the real rank bound of two for every vertex pair. Whether this forces a colouring remains open.
+[Keeping the first three orders](ks/rank_paths/angles.md) of either asymptotic table is impossible.
+A [single three-cycle of the covers](ks/rank_paths/cycle.md) rules out positive tables on the six
+sixth-power graphs. A proof by reconstructing all moments would face explicit counterexamples.
+At [dimension nine](ks/rank_paths/phase_examples.md) even a mixture of complex ray tables cannot
+give the specified angles. At [dimension 22](ks/rank_paths/biplane.md) the precise positive
+support is impossible for rays even with different probabilities. The latter table passes the
+joint Gram test on all ordered two-letter words as well. Both graphs admit colourings.
+
 **(d) Both routes as exclusion problems.**
 * A K4 (x₁,…,x₄) is blocked by an internal basis iff there are projections E_k, diagonal in B_k, with ΣE_k = 1 and
   E_k x_k = 0. Its Gram matrix is then a sum of four PSD matrices, the k-th with zero k-th row and column, and
