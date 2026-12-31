@@ -10,6 +10,8 @@ The [round 16 report](ROUND16.md) records the remaining alternatives, new restri
 
 The [round 15 report](ROUND15.md) closes the degree-three-through-five case with an [integer certificate for XYZ](joint_five_XYZ.json.gz). See the [proof and case split](JOINT_FIVE.md#exclusion-of-degrees-three-through-five) and [condition index](JOINT_INDEX.md). Earlier steps are recorded in [round 14](ROUND14.md), [round 13](ROUND13.md) and the [28 December checkpoint](CHECKPOINT31.md). The [joint model for unequal sizes](JOINT.md) develops the averaged conditions and positive controls.
 
+A [partition of the opposite ten](SIX_ROLES.md) rules out four list patterns at a six into the eleven, with integer certificates.
+
 ## New restrictions
 
 * **[At most one extra neighbor at the common position](SEVEN_LABELS.md)** in the companion pattern. A projected simplex on seven events forces at least six of them to meet the group of three events avoiding the triple.

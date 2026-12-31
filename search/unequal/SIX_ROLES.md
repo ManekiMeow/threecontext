@@ -1,0 +1,107 @@
+# Partitioning the ten opposite a six into the eleven
+
+[Generator and checker](six_roles.py) · [Integer certificates](six_roles.json.gz) · [Earlier list restrictions](SIX_INTO_ELEVEN.md)
+
+Assume a positive $(10,10,11)$ realization over either field in any
+dimension and a maximal triangle-free extension with all directed
+degrees at least three. In one ten $A$, let $x$ see six members $W$
+of the eleven $B$. Write $U=B\setminus W$ and $Y=N_T(x)$ for the
+neighbors in the other ten. Then $k=|Y|$ is three or four. Each
+$y_i\in Y$ sees three or four positions of $U$. Encode its omissions
+$M_i=U\setminus N_B(y_i)$ by bits $1,2,4,8,16$.
+
+**Result.** For $k=3$ at most two of the three rows can see four
+positions of $U$. If two do, the third must omit two positions
+different from both singleton omissions. For $k=4$ at most one
+of the four rows can see four positions of $U$.
+
+## Distributing the nine other events of A
+
+For $a\in A$ write $P(a)=N_B(a)\cap U$. Its neighbors in $Y$
+are determined by
+$$
+ S(a)=\{i:P(a)\subseteq M_i\}.
+$$
+Indeed, contact with $y_i$ forbids intersection with $U\setminus M_i$
+by triangle freedom. A missing pair must have such an intersection
+by maximality. In particular $S(a)$ is full exactly when $P(a)$ is
+empty, since the lists at $Y$ cover $U$.
+
+Partition the ten by $S(a)$, separating $x$ as a singleton. Generate
+the possible classes from the subsets of the five positions. Distribute
+nine events among these classes by nonnegative counts, reducing by
+the permutations of $U$ that preserve the collection of omissions.
+This step uses no choices of contacts in $W$ or $T\setminus Y$.
+
+For the resulting lists $L_i=N_A(y_i)$ use the following tests.
+
+1. Their sizes lie between three and six by the minimum degree and
+   the [degree-seven exclusion](SEVEN_SHADOW.md), and at most
+   [one can be six](SIX_INTO_TENS.md).
+2. $M_i\supseteq M_j$ holds exactly when $L_i\supseteq L_j$ by
+   [reverse inclusion](CHAIN.md). For three rows, if every pair has
+   one private position on each side for each endpoint, both sets of
+   lists must be [additions to a common core](ONE_STEP.md#incomparable-lists-differing-by-one-exchange).
+   Thus the intersection of those three $L$ lists has size $|L_i|-1$
+   and the union of their three omissions has size $|M_i|+1$.
+3. Three $L$ lists have at most three common positions and four
+   lists have at most two by the
+   [three-by-four exclusion](THREE_BY_FOUR.md). For $k=3$ with
+   three common positions, one of these positions is $x$, which
+   has no private neighbor relative to the other two. Thus $Y$ must
+   be the heavier side of this
+   [three-by-three](THREE_BY_THREE.md). Each member must have a
+   private neighbor in $A$, every $L$ list has size at least four
+   and at least one has size at least five.
+
+For each nonempty class keep the possible subsets $P$ producing that
+class. The next two rules discard subsets. Repeat until unchanged.
+
+* Each $b\in U$ needs three neighbors in $A$. Count every event in
+  a class where some retained subset contains $b$. Fewer than three
+  is impossible. At exactly three, all these events must see $b$.
+* For every $b\in M_i$, the pair $b,y_i$ needs a common neighbor in
+  $A$. Count the same events with $i\in S(a)$. Zero is impossible,
+  and a unique possible witness must see $b$.
+
+Stop a case if some occupied class has no subset left. If two
+positions of $U$ have identical membership in every remaining
+subset in every occupied class, they have identical $A$-lists.
+Merging their weighted vectors would violate the
+[exclusion at thirty](../audit30/README.md).
+
+## Grouped projection test
+
+Use $x$ and the remaining nonempty classes in $A$, the individual
+$y_i$ and the rest of $T$, and the five individual positions of $U$
+and the group $W$ in $B$. Specify the exact lists of $x$ and each
+$y_i$. For a class in $A$, prescribe a contact to a position of $U$
+only if all of its remaining subsets contain that position. Forbid
+the contact if none contains it. Leave all other cross contacts open.
+
+Use the [grouped projection conditions](SEVEN_SHADOW.md#verification)
+with the integer residual bound ten. Average only over permutations
+of $U$ preserving both the omissions and the occupied class sizes
+under the induced permutation of $Y$. Where the group is trivial
+keep a principal submatrix of the full Gram after deleting dependent
+columns. The test only depends on the specified group relations.
+Every actual example would give one of the tested systems.
+
+| $k$ | Omission masks up to relabeling | Class distributions | Strict contradictions |
+| ---: | --- | ---: | ---: |
+| 3 | $(1,2,4)$ | 1 | 1 |
+| 3 | $(1,2,5)$ | 5 | 5 |
+| 4 | $(1,2,12,20)$ | 14 | 14 |
+| 4 | $(1,6,10,18)$ | 7 | 7 |
+
+The only other three-row family with at least two singleton omissions
+is $(1,2,12)$, giving the stated disjointness. For four rows the
+[first of the six earlier families](SIX_INTO_ELEVEN.md#four-lists-on-five-positions)
+is the only one with two singleton omissions. The second four-row
+exclusion also removes the configuration with one singleton omission
+and three two-element omissions sharing a position.
+
+Run `python3 -B -S six_roles.py`. All 27 upper bounds are strictly
+negative. The largest is $-946830432120939063$. Regeneration is
+optional with `python3 -B six_roles.py --generate`. A surviving family
+need not be realizable.
