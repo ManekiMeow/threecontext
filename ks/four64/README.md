@@ -5,7 +5,8 @@ in dimension 64**, partitioned into four orthonormal bases.
 The graph joining nonorthogonal rays has no $K_4$.
 
 Consequently four covering bases suffice, and the [three-cover
-bound](#4-why-four-is-the-minimum) makes four optimal. The minimum dimension is a separate question.
+bound](#4-why-four-is-the-minimum) makes four optimal. The [dimension bounds](dimension.md) show that 64 is optimal for real Walsh
+bases with arbitrary coordinate signs. The unrestricted minimum is open.
 
 ## 1. Four bases
 

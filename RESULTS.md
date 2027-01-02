@@ -3007,6 +3007,15 @@ overlap **≤ 1/12** in every dimension, with strict inequality if all supports 
 size at most eleven. In [dimension 21](ks/angle27.md) the upper bound is **strictly below 2/27**.
 The unrestricted d = 21 case remains open.
 
+**[Dimension bounds for real Route A bases](ks/four64/dimension.md).**
+If all nonzero cross overlaps have one common magnitude, then **d ≥ 32**.
+At magnitude 1/4, every ray has an incident contact with at most ten common
+neighbours across the two remaining bases. In d = 32 this limits the
+contact graph to 12,244 triangles. For four copies of the same real binary
+Walsh basis with arbitrary coordinate signs fixed per basis, d = 32 would
+force magnitude 1/4 and at least 12,288 triangles. Hence the
+[dimension-64 construction](ks/four64/README.md) is optimal in this family.
+
 **Earlier local constraints.** Before applying this global count, in d = 20 every ray would have 31, 32 or 33
 neighbours, **10 or 11 in each other basis**. *Proof:* the neighbourhood is a paradox in dimension 20, so it has at most 33
 events (Corollary 1.5) and at least 31 (Corollary 1.17). Contexts (10,10,12) need d ≥ 21 (Corollary 3.56). With 33 events the
