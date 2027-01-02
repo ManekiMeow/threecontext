@@ -176,8 +176,9 @@ eleven](hit/eleven/five.md) also requires six or more independent
 blockers there.
 
 **Route A, dimension 21.** The neighbourhood of any ray is a
-three-context GHZ paradox. The [triangle count](triangle_count.md)
-requires one with only 31 or 32 events. The four-cover overlap cap
+three-context GHZ paradox. The [cross-basis count](density/README.md)
+strengthens the [triangle count](triangle_count.md) by requiring at least
+three rays with only 31 or 32 neighbours each. The four-cover overlap cap
 leaves just the sizes $(10,10,11)$, $(10,10,12)$ and $(10,11,11)$.
 The three-context minimality work therefore has a direct application
 here. Excluding these three shapes under the additional overlap

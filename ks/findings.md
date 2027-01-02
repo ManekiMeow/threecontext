@@ -89,9 +89,9 @@ every full clique. The exact minimum here is unknown.
   A [joint test over the completed bases](four_five.md) strengthens
   the minimum sum to **ten**. A four-contact ray must therefore have
   at least six contacts in each remaining cover.
-* **Route A in dimension 21.** [Counting triangles](triangle_count.md)
-  forces a 31- or 32-event neighbourhood, itself a three-context GHZ
-  paradox. [Every local support has size 10–12](route_a_extensions.md).
+* **Route A in dimension 21.** The [density bound](density/README.md)
+  strengthens the [triangle count](triangle_count.md). At least three rays
+  have 31- or 32-event neighbourhoods, each a three-context GHZ paradox. [Every local support has size 10–12](route_a_extensions.md).
   The possible small neighbourhoods therefore have sizes $(10,10,11)$,
   $(10,10,12)$ or $(10,11,11)$. Excluding just these shapes in dimension
   21 with the four-cover overlap cap would raise the bound to 22. Proving
@@ -114,7 +114,9 @@ inequality](projection_general.md) and [collision probability
 bound](effective.md) also apply to unequal amplitudes. Every example
 has [a nonzero squared overlap at most $1/12$](universal12.md).
 In [dimension 21](angle27.md) some nonzero squared overlap is
-strictly below $2/27$.
+strictly below $2/27$. For [real bases](four64/dimension.md) a common
+nonzero modulus forces $d\ge32$, and the minimum for real binary Walsh
+bases with arbitrary coordinate signs is 64.
 
 In every dimension a ray with just three contacts in one cover needs
 [at least eight in each other cover](three_chain.md) for a KS union.

@@ -45,6 +45,9 @@ g++ -O3 -std=c++20 -DCOLUMNS=7 ks/three_chain.cpp -o "$work/three_chain"
 "$work/three_chain"
 python3 -I ks/flat_by_pair.py
 python3 ks/flat_density_check.py
+python3 -I -S ks/density/check.py
+python3 -I -S ks/density/exclusive.py
+python3 -I -S ks/density/example.py
 python3 -I -S ks/angle27.py
 python3 -I -S ks/universal12.py
 g++ -O3 -std=c++17 ks/nine_support.cpp -o "$work/nine_support"

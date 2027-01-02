@@ -10,7 +10,8 @@ pairwise nonorthogonal transversal. A [dimension-192 example](ks/four64/route_b.
 has transversals, all missing one internal basis. Both proofs are analytic
 and include independent exact checks. The [real Walsh family](ks/four64/dimension.md)
 attains its minimum in dimension 64. The unrestricted Route A minimum
-remains between 21 and 64.
+remains between 21 and 64. The [cross-basis counts](ks/density/README.md)
+constrain the first two open dimensions.
 
 * [`RESULTS.md`](RESULTS.md): H33 and the minimality bounds (§1), applications: self-testing and one-way
   communication (§2), exclusions (§3), other three-context GHZ examples (§4) and four-context Kochen–Specker sets (§5); code in `search/` and `ks/`.
